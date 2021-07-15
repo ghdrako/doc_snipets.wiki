@@ -46,4 +46,7 @@ to your computer, keep only the part between BEGIN CERTIFICATE and END CERTIFICA
 ````
 curl --cacert cert.pem https://example.com:8443/cli/agentCLI -u username:password
 ````
-
+Verbose mode
+````
+curl -v url
+````
