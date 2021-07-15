@@ -43,5 +43,7 @@ echo "HEAD / HTTP/1.0\n Host: example.com\n\n EOT\n" |
 openssl s_client -prexit -connect example.com:8443 > cert.pem
 ````
 to your computer, keep only the part between BEGIN CERTIFICATE and END CERTIFICATE within the file (including the BEGIN/END lines) and give it as parameter to the --cacert option, you might also download it. Then you'll get to authenticate your server each time you connect!
+````
 curl --cacert cert.pem https://example.com:8443/cli/agentCLI -u username:password
+````
 
