@@ -9,3 +9,5 @@ Zaspisywanie zmian w konenerze jako obras
 ````
 docker commit <id-contenera> <image-name>
 ````
+URI 
+{adres rejestru}/{przestrzen nazw}/{nazwa repozytorium}:{tag}
