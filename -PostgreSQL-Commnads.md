@@ -1,0 +1,137 @@
+----------------
+### Databases
+----------------
+````
+\l           -- list database
+\l+
+
+\l+ <db_name>  -- show info about db ex size
+select pg_database_size('<db_name>');
+
+\c <db_name> -- connect to db or if not exist create 
+
+CREATE DATABASE my_database WITH OWNER my_user;
+
+createdb <db_name> -- Note that outside the PostgreSQL console you can also create a database with createdb
+
+ALTER USER my_user CREATEDB; -- give a user the ability to create new databases
+````
+------------------
+### List objecs in db:
+------------------
+````
+\dn          - list schemas
+
+\du          - list users
+
+\d           - list object in curent database
+\dt          - list tables in current db in public schema
+\dt+         - get more information on tables
+\dt <schema> - list tables in schematu
+\dt <schema>.*
+\dt *.*      - List tables from all schemas
+
+
+\df <schema> - list stored procedures
+\df+
+
+\dv <schema> - list views
+
+\di          - list indexes
+
+\dx+ pg_trgm - show info about extension
+````
+----------------
+### Auxilary commands
+----------------
+````
+psql -V           - Check psql Client version
+
+Select version(); - Check Postgres server version
+
+\g           - seeing previous command
+
+\timing
+
+\e           - execute last command 
+
+\x           - Show query output in the pretty-format - extended mode
+
+\h CREATE DATABASE - show help for command
+
+\?             - list postgres commands
+
+\q           - quit console
+
+````
+------------------
+### Output
+------------------
+````
+\pset format csv - format outpu as csv
+select ...      
+
+````
+-------------------
+### Tables
+-------------------
+````
+\d <table>   - describe table
+\d+ <table>  - Get detailed information on a table
+
+\copy (SELECT * FROM __table_name__) TO 'file_path_and_name.csv' WITH CSV  - Copy table data to CSV file
+
+SELECT * FROM pg_indexes WHERE tablename='<table>' AND schemaname='<schema>'; - Check indexes for a table 
+
+ANALYZE [<table>] - Collects statistics about the contents of tables in pg_statistic system catalog
+
+SELECT reltuples AS card FROM pg_class WHERE relname = '<table_name>'; - Approximate Table Row count / Table Cardinality
+
+````
+--------------------
+### Service - instancja
+--------------------
+````
+service postgresql <stop|start|restart>
+
+show all - Display configuration parameters
+select * from pg_settings; - Display configuration parameters using sql
+
+SELECT current_setting('max_connections'); - Show current setting from “max_connections”
+
+show config_file; - Show Postgres config file location
+
+
+````
+-------------------
+### Functions
+-------------------
+````
+\df+            - List functions
+\ef myfunction  - Edit function
+
+$$
+CREATE FUNCTION add(integer, integer) RETURNS integer
+ AS 'select $1 + $2;'
+ LANGUAGE SQL
+ IMMUTABLE
+ RETURNS NULL ON NULL INPUT;
+$$ 	
+
+select add(5,9);
+
+````
+--------------------
+### Users - in Postgres called Roles
+--------------------
+````
+\password username  - Set/Reset postgres user password
+
+\du                     - Show all users
+select * from pg_user;
+
+psql -U testuser mytest - Login & enter postgres terminal
+
+CREATE ROLE my_user WITH LOGIN PASSWORD 'my_password';
+	
+````
