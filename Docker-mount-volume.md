@@ -8,3 +8,8 @@ docker run -it -v //d/projects/docker/flask/app:/app python:alpine sh
 docker run -it -v //d/projects/docker/flask/app:/app -w  /app python:alpine sh run.sh
 docker run -it -v $(pwd):/app -w  /app python:alpine sh run.sh  # dziala z konsoli git-bash
 ````
+````
+docker run -it -v $(pwd):/app  --name flask_test -p 9090:8080 -w /app python:alpine sh run.sh  # dziala z konsoli git-bash
+curl -v $(docker inspect $(docker ps -a -q -f name=flask_test) {{.NettworkSettings.IPAddress}}):8080
+curl -v 127.0.0.1:9090
+````
