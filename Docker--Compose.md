@@ -66,3 +66,18 @@ docker-compose creates the server and db containers and joins the webapp_default
 the server container can connect to the database using its container port and hostname as follows: postgres://db:5432. Similarly, the database is reachable from the host machine by host port 8032 as follows: postgres://localhost:8032.
 
 ### Volumes
+````
+version: "3"
+services:
+  database:
+    image: my-db-service
+    volumes:
+      - data:/database
+  backup:
+    image: my-backup-service
+    volumes:
+      - data:/backup
+volumes:
+  data:
+````
+docker-compose will create a volume named data using the default volume plugin in Docker Engine. This volume will be mounted to the /database path of the database container and the /backup path of the backup container.
