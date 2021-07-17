@@ -28,7 +28,7 @@ docker exec -it <container hash/name> sh   # start in container another process
 docker attach <container hash/name> # attach to container pocess
 
 docker run <image> python -c 'print("Hello")'
-
+docker run --restart=always redis #  restart policy of always so that if the container exits, Docker will restart it.
 
 curl -k http://localhost:9090/encode?input=test
 ````
