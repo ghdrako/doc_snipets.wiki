@@ -182,5 +182,6 @@ volumes:
 ### Inheritance using multiple configuration files
 ````
 docker-compose -f docker-compose.yml -f docker-compose-simply.yml up -d
+docker-compose -f docker-compose.yml -f docker-compose-simple.yml -f dockercompose-simple-dev.yml up -d
 ````
 We can use three or more configuration files as well. Each additional file specified on the command line further extends the containers and options specified within.
