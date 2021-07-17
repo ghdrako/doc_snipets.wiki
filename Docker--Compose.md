@@ -126,3 +126,18 @@ server:
 
 ***
 ## Service Dependency
+Docker Compose starts the containers in the order of init, pre, and main
+````
+version: "3"
+services:
+  init:
+    image: busybox
+  pre:
+    image: busybox
+    depends_on:
+    - "init"
+  main:
+   image: busybox
+    depends_on:
+    - "pre"
+````
