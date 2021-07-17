@@ -17,6 +17,8 @@ docker-compose up
 docker-compose up -d
 docker-compose ps
 docker-compose down
+docker-compose -f docker-compose-example.yml build publisher  # build only publisher container but not start any 
+docker-compose -f docker-compose.yml -f docker-compose-simple.yml up # using inheritence. Settings from docker-compose-simple.yml overwrite docker-compose.yml
 
 ````
 ##  docker-compose.yaml
@@ -175,3 +177,10 @@ services:
 volumes:
   static:
 ````
+
+***
+### Inheritance using multiple configuration files
+````
+docker-compose -f docker-compose.yml -f docker-compose-simply.yml up -d
+````
+We can use three or more configuration files as well. Each additional file specified on the command line further extends the containers and options specified within.
