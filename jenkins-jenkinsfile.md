@@ -6,6 +6,7 @@ https://www.jenkins.io/doc/book/pipeline/jenkinsfile/
 
 You can either directly enter these scripts into a Jenkins job definition or store them in version control. If you put a file called Jenkinsfile in the root of a version control repository, Jenkins can discover those files if it gets configured to talk to a version control system such as GitHub.
 
+0. Instal plugins: Docker plugin and Docker Pipeline
 1. create a new job of type Pipeline
 2. Call it Hello Docker
 3. In the Pipeline section, enter this script
