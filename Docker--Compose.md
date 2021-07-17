@@ -1,3 +1,4 @@
+## Install
 On Mac and Windows systems, docker-compose is already a part of Docker Desktop. On Linux systems, you need to install the docker-compose CLI tool after installing Docker Engine.
 1. Download the binary to /usr/local/bin with the following command in your Terminal:
 > sudo curl -L "https://github.com/docker/compose/releases/download/1.25.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
@@ -9,6 +10,7 @@ On Mac and Windows systems, docker-compose is already a part of Docker Desktop. 
 > docker-compose version
 
 ***
+## Command
 ````
 docker-compose --help
 docker-compose up
@@ -17,7 +19,7 @@ docker-compose ps
 docker-compose down
 
 ````
-
+##  docker-compose.yaml
 ***
 Docker Compose works with the docker-compose.yaml and docker-compose.yml file extensions by default.
 
@@ -81,3 +83,46 @@ volumes:
   data:
 ````
 docker-compose will create a volume named **data** using the default volume plugin in Docker Engine. This volume will be mounted to the **/database** path of the database container and the **/backup** path of the backup container.
+
+***
+## Enviroment Variables
+The method of configuring services in Docker Compose is to set environment variables for the containers.
+
+There are three methods of defining environment variables in Docker Compose, with the following priority:
+
+1. Using the Compose file
+2. Using shell environment variables
+3. Using the environment file
+
+If the environment variables do not change very often but are required by the containers, it is better to store them in docker-compose.yaml files. If there are sensitive environment variables, such as passwords, it is recommended to pass them via shell environment variables before calling the docker-compose CLI. However, if the number of the variables is high and varies between the testing, staging, or production systems, it is easier to collect them in .env files and pass them into docker-compose.yaml files.
+
+Set variable in docker-compose.yaml
+````
+server:
+  environment:
+    - LOG_LEVEL=DEBUG
+    - METRICS_PORT=8444
+````
+Get variable from shell enviroment
+````
+server:
+  environment:
+    - HOSTNAME
+````
+
+From env file
+````
+database.env:
+DATABASE_ADDRESS=mysql://mysql:3535
+DATABASE_NAME=db
+
+
+server:
+ env_file:
+    - database.env
+
+
+````
+
+***
+## Service Dependency
