@@ -38,6 +38,8 @@ variable "instance_type" {
   type        = string
 }
 
+variable "var1" {}
+
 terraform.tfvars:
 ami           = "ami-a1b2c5d6" 
 instance_type = "t1.micro"
