@@ -45,4 +45,42 @@ Purpose state:
 
 * Syncing: 
 >By default, Terraform stores the state file in the current working directory where you have kept your configuration file. If you have multiple team members working together on the same Terraform configuration code? Then, in that scenario, you just have to keep your Terraform state file in a remote state. Terraform uses remote locking so that only one person is able to run Terraform at a time. If at the same time other users try to run the Terraform code, then Terraform will throw an error saying that the state file is in a locked state. This feature of Terraform ensures that every time Terraform code is run, it should refer to the latest state file.
-*
+
+### Terraform Backend
+
+* Local Backend
+> The terraform.tfstate file holds the state of the configuration.
+> you can change the location of the local state file by using the -state=statefile command-line flag for terraform plan and terraform apply:
+
+````
+terraform apply -state=statefile
+````
+
+
+````
+terraform workspace new development
+terraform workspace list
+terraform apply
+tree
+````
+After creating a new workspace and running terraform plan and terraform apply, we can see that Terraform creates a terraform.tfstate.d directory and a subdirectory for each workspace. In each workspace directory, a new terraform.tfstate file got created.
+
+
+* Remote backend
+
+HashiCorp defines two classes of backend:
+1. Standard: Includes state management and possibly locking
+2. Enhanced: Includes remote operations on top of standard features
+
+
+````
+terraform {
+  backend "azurerm" {
+    storage_account_name = "terraform-stg"
+    container_name       = "tfstate"
+    key                  = "terraform.tfstate"
+    access_key           = "tyutyutyutryuvsd68564568..."
+ }
+}
+````
+
