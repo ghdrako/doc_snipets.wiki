@@ -3,7 +3,7 @@ Four ways of having Terraform variable values
 > $ export TF_VAR_rgname=example-rg
 2. Store variable values in either a default supported file named **terraform.tfvars** or **terraform.tfvars.json** or in a file name ending with **.auto.tfvars** or **.auto.tfvars.json**.
 ````
-terraform.tfvars file:
+terraform.tfvars:
 rgname                  = "Terraform-rg"
 rglocation              = "West Europe"
 idle_timeout_in_minutes = 10
@@ -15,7 +15,7 @@ allocation_method = "Dynamic"
 public_ip_name    = "azure-example-pip"
 ````
 ````
-variables.tf file for it:
+variables.tf:
 # variables for Resource Group
 variable "ami" {
   description = "Name of the AMI"
@@ -26,8 +26,8 @@ variable "instance_type" {
   type        = string
 }
 
+terraform.tfvars:
 ami           = "ami-a1b2c5d6" 
-
 instance_type = "t1.micro"
 ````
 To define input variable values in any other file you will be required to explicitly mention the filename:
