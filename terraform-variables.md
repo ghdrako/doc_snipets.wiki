@@ -14,6 +14,22 @@ tags = {
 allocation_method = "Dynamic"
 public_ip_name    = "azure-example-pip"
 ````
+````
+variables.tf file for it:
+# variables for Resource Group
+variable "ami" {
+  description = "Name of the AMI"
+  type        = string
+}
+variable "instance_type" {
+  description = "Name of the instance type"
+  type        = string
+}
+
+ami           = "ami-a1b2c5d6" 
+
+instance_type = "t1.micro"
+````
 To define input variable values in any other file you will be required to explicitly mention the filename:
 ````
 terraform apply -var-file="testing.tfvars"
