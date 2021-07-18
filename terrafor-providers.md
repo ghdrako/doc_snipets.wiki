@@ -20,12 +20,12 @@ provider "azurerm" {
 ````
 
 Options you have when passing version values in the provider code block:
-* >= 2.54.0: Greater than or equal to the version.
-* = 2.54.0: Equal to the version.
-* != 2.54.0: Not equal to the version.
-* <= 2.54.0: Less than or equal to the version.
-* ~> 2.54.0: This one is funky. It means any version in the 2.54.X range. It will always look for the rightmost version increment.
-* >= 2.46, <= 2.54: Any version between 2.46 and 2.54, inclusive.
+* ``>= 2.54.0:`` Greater than or equal to the version.
+* ``= 2.54.0:`` Equal to the version.
+* `` != 2.54.0:`` Not equal to the version.
+* ``<= 2.54.0:`` Less than or equal to the version.
+* ``~> 2.54.0:`` This one is funky. It means any version in the 2.54.X range. It will always look for the rightmost version increment.
+* ``>= 2.46, <= 2.54:`` Any version between 2.46 and 2.54, inclusive.
 
 
 Fature block - control some resource
