@@ -1,4 +1,16 @@
-Four ways of having Terraform variable values
+### Using variables
+In Terraform 0.12, you use this syntax: var.ip_range.
+Old syntax: ${var.ip_range}
+````
+resource "google_project" "my_project" {
+  name       = var.myproject_name
+  project_id = var.project_id
+  org_id     = var.org_id
+}
+````
+
+
+### Four ways of having Terraform variable values
 1. Defining variable values in the Terraform environment variables. Terraform will look for the values in the environment variable, starting with **TF_VAR_**, followed by the name of the declared variable
 > $ export TF_VAR_rgname=example-rg
 2. Store variable values in either a default supported file named **terraform.tfvars** or **terraform.tfvars.json** or in a file name ending with **.auto.tfvars** or **.auto.tfvars.json**.
