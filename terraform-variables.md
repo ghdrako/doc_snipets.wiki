@@ -1,0 +1,38 @@
+Four ways of having Terraform variable values
+1. Defining variable values in the Terraform environment variables. Terraform will look for the values in the environment variable, starting with **TF_VAR_**, followed by the name of the declared variable
+> $ export TF_VAR_rgname=example-rg
+2. Store variable values in either a default supported file named **terraform.tfvars** or **terraform.tfvars.json** or in a file name ending with **.auto.tfvars** or **.auto.tfvars.json**.
+````
+terraform.tfvars file:
+rgname                  = "Terraform-rg"
+rglocation              = "West Europe"
+idle_timeout_in_minutes = 10
+tags = {
+  environment = "Preprod"
+  Owner       = "Azure-Terraform"
+}
+allocation_method = "Dynamic"
+public_ip_name    = "azure-example-pip"
+````
+To define input variable values in any other file you will be required to explicitly mention the filename:
+````
+terraform apply -var-file="testing.tfvars"
+````
+3. Having Terraform variable values is during runtime. If you defined the variable in main.tf or variables.tf and its input values are missing, then it will prompt you to provide respective variable values during the runtime itself
+````
+$ terraform plan
+
+var.rglocation
+  Resource Group location like West Europe etc.
+  Enter a value:
+````
+4. define a variable value directly as a default value while declaring the variables
+````
+variable "rgname" {
+  description = "(Required)Name of the Resource Group"
+  type        = string
+  default     = "example-rg"
+}
+````
+
+Precedende sequence: Environment variable values | values during runtime | terraform.tfvars | default values
