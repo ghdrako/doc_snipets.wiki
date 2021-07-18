@@ -25,3 +25,24 @@ List of the Terraform community providers at https://www.terraform.io/docs/provi
 ````
 terraform fmt -recursive  # perform linting to all the Terraform configuration files present in the directory
 ````
+
+
+***
+### Terraform State
+Terraform state files are just JSON files. state files are used to hold a one-to-one binding of the configured resources with remote objects. Terraform creates each object and records its identity in the state file. 
+
+It's not recomended to chaneg state file. you created a resource manually and want to use that resource in Terraform – then you would be required to create a configuration matching the resource and then import that resource in the state file using the **terraform import** cmdlet. In the same way, if you want Terraform to forget one of the objects, then you can use the **terraform state rm** cmdlet, which would remove that object from the state file.
+
+Purpose state:
+* Mapping to the real world
+* Metadata
+* Performance
+> It also stores a cache of all the attributes in the state file, which is one of the optional features of Terraform and is used only for performance improvements. 
+
+> For small infrastructures, Terraform can easily get the latest attributes from all your resources, which is the default behavior of Terraform, to sync all resources in the state before performing any operations such as plan and apply.
+
+> For large enterprise infrastructures, Terraform can take many hours to query all the attributes of the resources, totally depending on the size of the infrastructure, and it may surprise you in terms of the total time it takes. Many cloud providers don't provide an API that can support querying multiples resources at once. So, in this scenario, many users set -refresh=false as well as the -target flag, and because of this, the cached state is treated as the record of truth, which helps Terraform to cut down the plan phase time by almost half.
+
+* Syncing: 
+>By default, Terraform stores the state file in the current working directory where you have kept your configuration file. If you have multiple team members working together on the same Terraform configuration code? Then, in that scenario, you just have to keep your Terraform state file in a remote state. Terraform uses remote locking so that only one person is able to run Terraform at a time. If at the same time other users try to run the Terraform code, then Terraform will throw an error saying that the state file is in a locked state. This feature of Terraform ensures that every time Terraform code is run, it should refer to the latest state file.
+*
