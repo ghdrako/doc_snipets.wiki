@@ -1,4 +1,7 @@
-terraform console
+https://www.terraform.io/docs/configuration/functions.html.
+
+
+**terraform console**
 
 by using the Terraform console, you can test all the Terraform functions.
 
