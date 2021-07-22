@@ -1,7 +1,7 @@
 There is a main root module that has the main configuration file you would be working with, which can consume multiple other modules. We can define the hierarchical structure of modules like this: the root module can ingest a child module, and that child module can invoke multiple other child modules. We can reference or read submodules in this way:
-
+```
 module.<rootmodulename>.module.<childmodulename>
-
+```
 However, it is recommended to keep a module tree flat and have only one level of child module.
 ```
 # referenced one module in another module
@@ -21,16 +21,80 @@ We can define a module as a container with multiple resources that can be consum
 
 ```
 module "name" {}
-
+```
+Terraform modules support some key arguments such as source, version, and input variable, and loops such as for_each and count. 
+```
 module "terraform-module" {
   source  = "terraform-aws-modules/vpc/aws"
   version = "2.55.0"
 }
 ```
+***
+### source 
+mandatory, referring to either the local path where the module configuration file is located or the remote reference Uniform Resource Locator (URL) from where it should be downloaded. The same source path can be defined in multiple modules or in the same file and can be called multiple times, making modules more efficient for reuse.
 
+### local referencing
+We have two options for referencing a local path: ./ and ../. We have used ../, which takes the terraform-module directory (that is, the parent directory).
 ```
 # For local referencing, you can define a module in the following way:
 module "terraform-module" {
     source = "../terraform-module"
+}
+```
+
+### remote ways of referencing 
+https://www.terraform.io/docs/language/modules/sources.html
+few ways in which you can reference remotely:
+* Terraform Registry
+* GitHub
+* Bitbucket
+* Generic Git; Mercurial repositories
+* HyperText Transfer Protocol (HTTP) URLs
+* Simple Storage Service (S3) buckets
+* Google Cloud Storage (GCS) buckets
+
+***
+### Terraform Registry
+
+It can be referenced using the specified syntax <NAMESPACE>/<NAME>/<PROVIDER>
+
+to use modules that are hosted in a private registry similar to Terraform Cloud, then you can reference them in code by providing a source path with the syntax <HOSTNAME>/<NAMESPACE>/<NAME>/<PROVIDER>.
+
+### GitHub
+```
+module "terraform-module" {
+  source = "github.com/hashicorp/terraform-module"
+}
+```
+To clone over Secure Shell (SSH), you can use the following code:
+```
+module "terraform-module" {
+ source = "git@github.com:hashicorp/terraform-module.git"
+
+}
+```
+GitHub supports a ref argument that helps select a specific version of a module. You would be required to pass credentials to get authenticated to a private repository.
+
+### Generic Git repository
+You can define any valid Git repository by prefixing the address with git::. Both SSH and HTTPS can be defined in the following ways:
+```
+module "terraform-module" {
+  source = "git::https://example.com/terraform-module.git"
+}
+
+module "terraform-module" {
+  source = "git::ssh://username@example.com/terraform-module.git"
+}
+```
+
+Terraform downloads modules from the Git repository by executing git clone.
+
+### Git lab
+Where gitlab.com can be replaced with the hostname of your self-managed GitLab instance.
+
+You can then reference your Terraform Module from a downstream Terraform project:
+```
+module "<module>" {
+  source = "gitlab.com/<namespace>/<module_name>/<module_system>"
 }
 ```
