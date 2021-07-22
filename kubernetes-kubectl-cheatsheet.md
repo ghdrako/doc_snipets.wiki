@@ -175,6 +175,7 @@ kubectl api-resources --api-group=extensions # All resources in the "extensions"
 To output details to your terminal window in a specific format, add the -o (or --output) flag to a supported kubectl command.
 
 Output format 	              | Description
+--- | --- 
 -o=json 	              | Output a JSON formatted API object
 -o=jsonpath-file=<filename>   |	Print the fields defined by the jsonpath expression in the <filename> file
 -o=name 	              | Print only the resource name and nothing else
