@@ -66,6 +66,7 @@ kubectl get pods -o wide                      # List all pods in the current nam
 kubectl get deployment my-dep                 # List a particular deployment
 kubectl get pods                              # List all pods in the namespace
 kubectl get pod my-pod -o yaml                # Get a pod's YAML
+kubectl get sa my-sa -o yaml                  # Get Service Account YAML
 
 # Describe commands with verbose output
 kubectl describe nodes my-node
