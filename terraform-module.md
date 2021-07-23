@@ -65,6 +65,9 @@ module "terraform-module" {
 }
 ```
 ***
+### Using modules
+When using a new module for the first time, you must run either terraform init or terraform get to install the module  in the .terraform/modules directory within your configuration's working directory. For local modules, Terraform will create a symlink to the module's directory.
+***
 ### Output values
 Modules also have output values, which are defined within the module with the output keyword. You can access them by referring to module.
 ```
