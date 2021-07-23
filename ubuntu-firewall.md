@@ -11,7 +11,7 @@ sudo ufw status | grep -i deny
 ```
 
 ### Delete rule
-'''
+```
 ufw status numbered
 ufw delete 2
 
