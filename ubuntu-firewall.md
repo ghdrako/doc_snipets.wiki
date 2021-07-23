@@ -1,3 +1,12 @@
+
+### Enable/Disable ufw
+```
+sudo ufw allow 22/tcp # before enable set rule
+sudo ufw enable
+sudo ufw status
+sudo ufw disable
+
+```
 ### Status
 
 ```
