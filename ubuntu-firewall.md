@@ -29,5 +29,18 @@ ufw allow from 192.168.1.10 to any proto tcp           #  allow all network traf
 ufw allow from 192.168.1.10 to any proto tcp port 80   # Open Port 80 (HTTP Traffic) to the IP Address 192.168.1.10 from Ubuntu Firewall
 ufw allow from 192.168.1.0/24 to any proto tcp port 21 # Allow FTP Traffic on 192.168.1.0/24 Netwok.
 ```
+### block port protocol
+The default behavior of the Ubuntu Firewall is to block all incoming traffic, So you do not want to block ports explicitly unless you set the default firewall policy to allow all incoming traffic.
+```
+ufw deny port/protocol
+ufw deny 53                # block the port 53 on Ubuntu for both TCP and UDP
+ufw deny 21/tcp            # block the TCP port 21
+ufw deny from 192.168.1.50 to any port 22 proto tcp # block the ssh port 22 to from IP ADDRESS 192.168.1.50.
+```
 
+```
+ufw deny from <Remote-IP> to <Local-IP> proto <Protocol> port <Port Number>
+ufw deny from 192.168.1.10 to any                   # block all network traffic from the IP Address 192.168.1.10.
+ufw deny from 192.168.1.10 to any proto tcp port 80 # block IP Address 192.168.1.10 on TCP port 80
+ufw deny from 192.168.1.50 to any proto udp port 53 # Block UDP port 53 from IP Address 192.168.1.50
 ```
