@@ -5,6 +5,9 @@ Loops supported by Terraform:
 
 ***
 ### count expression
+count indexes start with zero. If count=3 then count.index will be 0,1,2 .
+If we want start to 1 then chanege ${count.index} on ${count.index+1}
+
 ````
 # To Create 3  Resource Groups
 resource "azurerm_resource_group" "example" {
@@ -28,6 +31,14 @@ resource "azurerm_resource_group" "example" {
   location = "West Europe"
 }
 ````
+
+** feature flag ** by count
+```
+resource "azurerm_application_insights" "appinsight-app" {
+  count = use_appinsight == true ? 1 : 0
+  ....
+}
+```
 
 **length function** that returns the number of items in the given list.
 
