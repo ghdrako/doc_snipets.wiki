@@ -1,6 +1,7 @@
 Loops supported by Terraform:
 * count: Looping over resources
-* for_each: Looping over resources and inline blocks within a resource
+* for_each: Looping over resources and 
+* dynamic block: for each  inline blocks within a resource
 * for: Looping over defined lists and maps
 
 ***
