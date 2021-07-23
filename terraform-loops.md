@@ -218,7 +218,7 @@ dynamic "origin_group" {
     }
   }
 ```
-** presence of a block conditionally using dynamic block**
+**presence of a block conditionally using dynamic block**
 ```
 resource "azurerm_linux_virtual_machine" "virtual_machine" {
 ...
