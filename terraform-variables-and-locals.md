@@ -71,10 +71,17 @@ Precedende sequence: Environment variable values | values during runtime | terra
 ***
 ### Locals
 ```
+resource "random_string" "password" {
+  length      = 16
+  special     = true
+  min_upper   = 2
+  min_lower   = 2
+  min_numeric = 2
+  min_special = 2
+}
+
 locals {
-
   vmpassword = random_string.password.result
-
 }
 ```
 locals is just a local variable, having a map data type that contains a key and a value. It is used within the code by referencing local.key. In our example, we are storing a value of "random_string" "password" in vmpassword. So, wherever we want to reference or use this local variable in the Terraform configuration code, we can define local.vmpassword and it will automatically take the content of it. 
@@ -84,5 +91,14 @@ resource "azurerm_key_vault_secret" "key_vault_secret" {
   value        = local.vmpassword
   key_vault_id = azurerm_key_vault.key_vault.id
   tags         = var.custom_tags
+}
+```
+
+```
+locals {
+  subnets = {
+    for x in var.subnets :
+    "${x.subnet_region}/${x.subnet_name}" => x
+  }
 }
 ```
