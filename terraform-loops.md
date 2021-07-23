@@ -135,6 +135,73 @@ variable "address_space" {
 }
 ````
 ***
+### Dynamic block
+```
+resource "aws_elastic_beanstalk_environment" "tfenvtest" {
+  name = "tf-test-name" # can use expressions here
+
+  setting {
+    # but the "setting" block is always a literal block
+  }
+}
+```
+
+
+You can dynamically construct repeatable nested blocks like setting using a special dynamic block type, which is supported inside resource, data, provider, and provisioner blocks:
+```
+resource "aws_elastic_beanstalk_environment" "tfenvtest" {
+  name                = "tf-test-name"
+  application         = "${aws_elastic_beanstalk_application.tftest.name}"
+  solution_stack_name = "64bit Amazon Linux 2018.03 v2.11.4 running Go 1.12.6"
+
+  dynamic "setting" {
+    for_each = var.settings
+    content {
+      namespace = setting.value["namespace"]
+      name = setting.value["name"]
+      value = setting.value["value"]
+    }
+  }
+}
+```
+**Multi-level Nested Block Structures**
+```
+variable "load_balancer_origin_groups" {
+  type = map(object({
+    origins = set(object({
+      hostname = string
+    }))
+  }))
+}
+
+dynamic "origin_group" {
+    for_each = var.load_balancer_origin_groups
+    content {
+      name = origin_group.key
+
+      dynamic "origin" {
+        for_each = origin_group.value.origins
+        content {
+          hostname = origin.value.hostname
+        }
+      }
+    }
+  }
+```
+** presence of a block conditionally using dynamic block
+```
+resource "azurerm_linux_virtual_machine" "virtual_machine" {
+...
+  dynamic "boot_diagnostics" {
+     for_each = local.use_boot_diagnostics == true ? [1] : []
+     content {
+     storage_account_uri = "https://storageboot.blob.core.windows.net/"
+     }
+  }
+}
+```
+in the for_each expression of the dynamic expression, we have a condition that returns a list with one element if the local value, use_boot_diagnostics, is true. Otherwise, this condition returns an empty list that will not make the boot_diagnostics block appear in the azurerm_virtual_machine resource.
+***
 ### for expression
 for expression allows the construction of a list or map by transforming and filtering elements in another list or map.
 
