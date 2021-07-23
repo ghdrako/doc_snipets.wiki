@@ -84,7 +84,10 @@ When the terraform plan command is being run, Terraform performs a refresh in th
 
 ***
 ### Terraform apply
-
+```
+terraform apply -auto-approve
+```
+Automate approve and execute plan.
 ***
 ### Terraform destroy
 
