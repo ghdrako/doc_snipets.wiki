@@ -65,6 +65,21 @@ module "terraform-module" {
 }
 ```
 ***
+### Output values
+Modules also have output values, which are defined within the module with the output keyword. You can access them by referring to module.
+```
+<MODULE NAME>.<OUTPUT NAME>
+```
+Module outputs are usually either passed to other parts of your configuration, or defined as outputs in your root module. 
+output.tf:
+```
+# Output variable definitions
+output "vpc_public_subnets" {  
+  description = "IDs of the VPC's public subnets"  
+  value       = module.vpc.public_subnets
+}
+```
+***
 ### Providers
 A module intended to be called by one or more other modules must not contain any provider blocks. A module containing its own provider configurations is not compatible with the for_each, count, and depends_on arguments that were introduced in Terraform v0.13. 
 
