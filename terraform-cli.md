@@ -22,7 +22,7 @@ $ terraform taint aws_security_group.rdp_allow
 ```
 The resource has been marked as tainted, so this specific resource will get destroyed and recreated when we perform terraform apply.
 
-Beter alternative:
+Better alternative:
 ```
 terraform apply -replace="aws_instance.example[0]"
 ```
