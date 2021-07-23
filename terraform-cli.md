@@ -5,7 +5,10 @@ $ terraform console
 10
 >
 ```
-* **terraform fmt** - rewrite configuration files to a canonical format and style - linting.
+* **terraform fmt** - rewrite configuration files to a canonical format and style - linting.\
+```
+terraform fmt -recursive
+```
 
 * **terraform graph** -  generate a visual representation of the Terraform configuration or execution plan. You can expect output in a DOT format. You can use Graphviz (http://www.graphviz.org/) to generate charts
 ```
