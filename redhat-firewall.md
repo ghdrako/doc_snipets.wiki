@@ -1,0 +1,47 @@
+### Status
+```
+firewall-cmd --state
+firewall-cmd --list-services
+
+```
+
+### Start
+```
+systemctl unmask firewalld
+systemctl start firewalld
+systemctl enable firewalld
+
+```
+
+### stop 
+```
+systemctl stop firewalld
+systemctl disable firewalld  # prevent firewalld from starting automatically at system start,
+systemctl mask firewalld     #  make sure firewalld is not started by accessing the firewalld D-Bus interface and also if other services require firewalld
+```
+
+### control traffic in services
+```
+firewall-cmd --panic-on    # immediately disable networking traffic
+firewall-cmd --panic-off
+firewall-cmd --query-panic
+
+firewall-cmd --list-services # List allowed services
+firewall-cmd --get-services # List all predefined services
+firewall-cmd --add-service=<service-name> # add the service to the allowed services
+firewall-cmd --runtime-to-permanent # Make the new settings persistent
+
+firewall-cmd --new-service=service-name
+firewall-cmd --new-service-from-file=service-name.xml
+```
+
+# controlling ports
+```
+firewall-cmd --list-ports                       # List all allowed ports
+firewall-cmd --add-port=port-number/port-type   # Add a port to the allowed ports to open it for incoming traffic
+firewall-cmd --runtime-to-permanent             # Make the new settings persistent
+
+
+firewall-cmd --remove-port=port-number/port-type
+firewall-cmd --runtime-to-permanent
+```
