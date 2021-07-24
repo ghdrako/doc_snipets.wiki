@@ -224,6 +224,29 @@ resource "azurerm_route_table" "test-routetable" {
         }
       }
 }
+```
+```
+clientnetworks = [
+  # Values must follow CIDR notation, so /32 or /27 or /24 or something
+ {
+   name = "Clientsubnet1" # Name will be the route name, no spaces
+   value = "10.1.1.0/24"
+ }
+ ,
+ {
+   name = "Clientsubnet2"
+   value = "10.1.2.0/24"
+ }
+]
+
+# Using a “splat” expression creating a list containing each “value” from each map in my variable list
+# [10.1.1.0/24,10.1.2.0/24]
+resource "azurerm_network_security_rule" "any_clientnetwork_any_mgmtnsg" {
+...
+var.clientnetworks[*].value
+}
+
+
 
 ***
 ### Locals
