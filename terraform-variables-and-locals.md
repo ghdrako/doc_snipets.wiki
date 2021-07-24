@@ -83,8 +83,83 @@ variable "location" {
   }
 }
 ```
+*** 
+### Collection Types
+A collection type allows multiple values of one other type to be grouped together as a single value. The type of value within a collection is called its element type. 
+
+* **Lists**
+list(...): a sequence of values identified by consecutive whole numbers starting with zero.
 
 
+* **Maps**
+
+Maps can be made with braces ({}) and colons (:) or equals signs (=): 
+```
+{ "foo": "bar", "bar": "baz" }
+``
+ OR 
+```
+{ foo = "bar", bar = "baz" }
+```
+Quotes may be omitted on keys, unless the key starts with a number, in which case quotes are required. Commas are required between key/value pairs for single line maps.
+
+```
+variables.tf:
+variable "tags" {
+  type = map(string)
+  description = "Tags"
+  default = {}
+}
+
+terraform.tfvars:
+variable "app_settings" {
+  type = map(string)
+  description = "App settings of the App Service"
+  default = {}
+}
+
+main.tf:
+resource {
+...
+ tags = var.tags
+ app_settings = var.app_settings
+}
+```
+It is not possible to put a variable inside map.
+
+It's possible to merge maps; that is, to merge two maps, we can use the merge function, which is native to Terraform.
+```
+variable.tf:
+variable "custom_app_settings" {
+ description = "Custom app settings"
+ type = map(string)
+ default = {}
+}
+
+terraform.tfvars:
+custom_app_settings = {
+ CUSTOM_KEY1 = "CUSTOM_VAL1"
+}
+
+main.tf:
+locals {
+  default_app_settings = {
+  "DEFAULT_KEY1" = "DEFAULT_VAL1"
+  }
+}
+resource ....{
+  ...
+  app_settings = merge(local.default_app_settings,var.custom_app_settings)
+}
+```
+
+```
+main.tf
+app_settings = {"KEY1" = "VAL1", "KEY2" = "VAL2"}  # create map on the fly
+```
+
+* **Set**
+set(...): a collection of unique values that do not have any secondary identifiers or ordering.
 
 ***
 ### Locals
