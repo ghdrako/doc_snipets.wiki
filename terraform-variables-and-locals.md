@@ -56,6 +56,11 @@ var.rglocation
   Resource Group location like West Europe etc.
   Enter a value:
 ````
+
+```
+terraform plan -var "nb_webapp=5"   # assign variable value overreade that defined in terraform files  
+
+```
 4. define a variable value directly as a default value while declaring the variables
 ````
 variable "rgname" {
