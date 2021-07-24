@@ -88,8 +88,15 @@ variable "location" {
 A collection type allows multiple values of one other type to be grouped together as a single value. The type of value within a collection is called its element type. 
 
 * **Lists**
-list(...): a sequence of values identified by consecutive whole numbers starting with zero.
+list(...): a sequence of values identified by consecutive whole numbers starting with zero. Every element of the list must be the same type.
+```
+["a", "b", "c"]
 
+["a", 1, "b"] # convert to ["a", "1", "b"]
+
+["a", [], "b"] # wrong [] can not convert to string
+
+```
 
 * **Maps**
 
