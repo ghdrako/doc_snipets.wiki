@@ -96,7 +96,7 @@ list(...): a sequence of values identified by consecutive whole numbers starting
 Maps can be made with braces ({}) and colons (:) or equals signs (=): 
 ```
 { "foo": "bar", "bar": "baz" }
-``
+```
  OR 
 ```
 { foo = "bar", bar = "baz" }
