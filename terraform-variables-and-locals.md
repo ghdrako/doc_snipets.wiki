@@ -187,6 +187,44 @@ app_settings = {"KEY1" = "VAL1", "KEY2" = "VAL2"}  # create map on the fly
 * **Set**
 set(...): a collection of unique values that do not have any secondary identifiers or ordering.
 
+* List of maps
+```
+variable "clientnetworks" {
+  type = list(map(string))
+  default = []
+}
+
+clientnetworks = [
+  # Values must follow CIDR notation, so /32 or /27 or /24 or something
+ {
+   name = "Clientsubnet1" # Name will be the route name, no spaces
+   value = "10.1.1.0/24"
+ }
+ ,
+ {
+   name = "Clientsubnet2"
+   value = "10.1.2.0/24"
+ }
+]
+
+resource "azurerm_route_table" "test-routetable" {
+  name                = "testroutes"
+  location            = var.location
+  resource_group_name = var.resourcegroupname
+  disable_bgp_route_propagation = false
+ 
+  # For each item in the list of this variable map, we create a route
+  dynamic "route" {
+        for_each = var.clientnetworks
+        content {
+          name                    = route.value["name"]
+          address_prefix          = route.value["value"]
+          next_hop_type           = "VirtualAppliance"
+          next_hop_in_ip_address  = local.nva-ge3_ip # a local that populates the ip of my network virtual appliance
+        }
+      }
+}
+
 ***
 ### Locals
 ```
