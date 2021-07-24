@@ -134,7 +134,26 @@ resource {
 ```
 It is not possible to put a variable inside map.
 
-It's possible to merge maps; that is, to merge two maps, we can use the merge function, which is native to Terraform.
+It's possible to merge maps; that is, to merge two maps, we can use the **merge function**, which is native to Terraform.
+```
+> merge({a="b", c="d"}, {e="f", c="z"})
+{
+  "a" = "b"
+  "c" = "z"
+  "e" = "f"
+}
+```
+```
+> merge({a="b"}, {a=[1,2], c="z"}, {d=3})
+{
+  "a" = [
+    1,
+    2,
+  ]
+  "c" = "z"
+  "d" = 3
+}
+```
 ```
 variable.tf:
 variable "custom_app_settings" {
