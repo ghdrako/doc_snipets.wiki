@@ -81,7 +81,9 @@ You can run the terraform validate command explicitly, otherwise validation of t
 ***
 ### Terraform plan
 When the terraform plan command is being run, Terraform performs a refresh in the backend (unless you have explicitly disabled it), and Terraform then determines which actions it needs to perform to meet the desired state you have defined in the configuration files.
-
+```
+terraform plan -var "nb_webapp=5"   # assign variable value overreade that defined in terraform files  
+```
 ***
 ### Terraform apply
 ```
