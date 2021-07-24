@@ -3,7 +3,15 @@
 $ terraform console
 > max(5,10,-5)
 10
->
+>  { for k,v in tomap({"a"="one","b"="two"}): v=>k}
+{
+  "one" = "a"
+  "two" = "b"
+}
+> lookup(tomap({"a"="ala", "e"="ela"}),"a","brak")
+"ala"
+> lookup(tomap({"a"="ala", "e"="ela"}),"c","brak")
+"brak"
 ```
 * **terraform fmt** - rewrite configuration files to a canonical format and style - linting.\
 ```
