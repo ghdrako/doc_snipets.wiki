@@ -263,6 +263,88 @@ default = root
 [boot]
 command = apt update && apt upgrade -y
 ```
+
+### .wslconfig
+The settings are global for all WSL 2 distros, unlike /etc/wsl.conf, which are distinct for each WSL distro. If this file does not exist, then the defaults for WSL 2 are applied.
+
+
+### Kernel
+WSL 2 ships with a kernel that is stored in Windows 10 at %SystemRoot%\system32\lxss\tools\kernel and is updated through Windows Update automatically or manually with
+```
+wsl.exe --update
+```
+It is, however, possible to replace this kernel with your own kernel, using kernel= in .wslconfig. 
+
+WSL 2 kernel is open source, available at https://​github.​com/​microsoft/​WSL2-Linux-Kernel, and can be easily tailored to your needs, if the default, for example, doesn't contain support for a specific file system or other kernel features. Note that adding kernel drivers to the WSL 2 kernel will not necessarily enable support for that hardware in WSL 2, which is still contained in a lightweight virtualization container. 
+```
+[wsl2]
+kernel=C:\\Users\\Hayden\\bzImage
+```
+
+```
+[wsl2]
+kernel=C:\\Users\\Hayden\\bzImage
+kernelCommandLine= vsyscall=emulate # Kernel Command Line
+processors=4                        # limit the number of cores that WSL 2 utilizes chack in /proc/cpuinfo
+memory=12GB
+swap=6GB
+swapfile=C:\\wslswap.vhdx # default to storing your swap file at %USERPROFILE%\AppData\Local\Temp\swap.vhdx
+localhostforwarding=true
+nestedVirtualization=true  # allows you to run virtual machines (VMs) inside of WSL 2, most commonly using KVM
+debugConsole=true #  provides a window in which kernel messages are printed
+```
+After editing .wslconfig, you must shut down the WSL 2 environment for settings to take.
+```
+wsl.exe --shutdown
+```
+
+### WSL 2 Advanced Networking
+The WSL 2 network has its own IP address on a DHCP NAT subnet. So accessing services running in WSL 2 from outside your device requires opening a port in Windows Firewall and then forwarding the port to the WSL 2 environment IP.
+```
+sudo apt -y install apache2
+sudo service apache2 start
+wslview http://localhost #  open the default landing page for Apache running on localhost 
+```
+```
+Get-NetIPAddress # Powershell: get ip windows
+ip a             # bash get ip ditro
+ip addr show eth0 | awk -F'[ /]+' '$2=="inet" {print $3}'
+netsh interface portproxy add v4tov4 listenaddress=192.168.4.122 listenport=80 connectaddress=172.28.202.134 connectport=80 # powershell: creating forwarding port proxy
+netsh advfirewall firewall add rule name="Open Port 80 for WSL2" dir=in action=allow protocol=TCP localport=80 # powershell: open prot in firewall
+# or
+New-NetFirewallRule -DisplayName "WSL" -Direction Inbound  -InterfaceAlias "vEthernet (WSL)"  -Action Allow -EdgeTraversalPolicy Allow # create firewall rule
+ 
+curl http://<distro ip> --connection-timeout 15 -v
+
+```
+```
+# conversion of paths between WSL and their Windows equivalents and vice versa
+wslpath C:\\Users\\Hayden
+/mnt/c/Users/Hayden
+wslpath -w /mnt/c/Users/Hayden
+C:\Users\Hayden
+```
+
+### Mount File Systems in WSL 2
+WSL-to-Windows special path \\wsl$
+```
+sudo mkdir /mnt/z; sudo mount -t drvfs Z: /mnt/z
+```
+To remount when WSL restarts, add the following line into /etc/fstab: 
+```
+Z: /mnt/z drvfs defaults 0 0
+```
+Alternativli using UNC
+```
+sudo mkdir /mnt/file-share; sudo mount -t drvfs '\\server\share-name' /mnt/file-share
+```
+To remount when WSL restarts, add the following line into /etc/fstab: 
+```
+\\server\share-name /mnt/file-share drvfs defaults 0 0
+```
+
+
+
 ### WSL Tooling
 %SystemRoot%\system32\lxss\contains:
 * LxssManager.dll – Services for managing the WSL environment
@@ -319,3 +401,6 @@ wsl --import docker-desktop-data "D:\Docker\wsl\data" "D:\Docker\wsl\data\docker
 wsl --start
 del "D:\Docker\wsl\data" "D:\Docker\wsl\data\docker-desktop-data.tar"
 ```
+### Integration with VSC
+1. Ctrl+P, and type **ext install remote-wsl** and press install button 
+2. Ctrl+Shift+P and type: **remote-wsl**
