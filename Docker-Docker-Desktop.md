@@ -525,4 +525,40 @@ Opening a folder with Remote-WSL
 
 
 ### Integration VSC with Docker Containers
-Remote-Containers extension
+**Remote-Containers** extension  sits as part of the Remote-Development extension pack alongside Remote-WSL and Remote-SSH. This extensions allow you to separate the user interface aspects from the code interactions, such as loading, running, and debugging your code. 
+
+With Remote-Containers, we instruct Visual Studio Code to run these code interactions inside a container that we define in a Dockerfile.
+
+1. Creating a dev container - To add a dev container to a project, we need to create a .devcontainer folder with two files Dockerfile devcontainer.json - Remote-Containers: Add Development Container Configuration Files… - chooes from predefinition
+2 Remote-Containers: Reopen in Container - vsc restart and begin building the container image to run the code server in.
+3 View: Toggle Integrated Terminal - gives us a terminal view in Visual Studio Code with the terminal running inside the dev container.
+
+### Setting up Docker in the dev container
+
+Open .devcontainer/Dockerfile in Visual Studio Code and add the following:
+```
+RUN apt-get update \
+     && export
+DEBIAN_FRONTEND=noninteractive \"
+    # Install docker
+    && apt-get install -y apt-transport-https ca-certificates curl gnupg-agent software-properties-common lsb-release \
+    && curl -fsSL https://download.docker.com/linux/$(lsb_release -is | 
+tr '[:upper:]' '[:lower:]')/gpg | apt-key add - 2>/dev/null \
+    && add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/$(lsb_release -is | tr '[:upper:]' '[:lower:]') $(lsb_release -cs) stable" \
+    && apt-get update \
+    && apt-get install -y docker-ce-cli \
+    # Install docker (END)
+    # Install icu-devtools
+    && apt-get install -y icu-devtools \
+    # Clean up
+    && apt-get autoremove -y \
+    && apt-get clean -y \
+    && rm -rf /var/lib/apt/lists/*
+```
+we will reuse the Docker daemon from the host within the dev container. On Linux, the default communication with Docker is via the /var/run/docker.sock socket. When running containers using the docker CLI, you can mount sockets using the --mounts switch (https://docs.docker.com/storage/bind-mounts/). For the dev container, we can specify this using the mounts property in .devcontainer/devcontainer.json:
+```
+"mounts": [
+    // mount the host docker socket (for Kind and docker builds)
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+```
+Any docker commands that you run will be executed against the Docker Desktop daemon; so, for example, running docker ps to list containers will include the dev container in its output
