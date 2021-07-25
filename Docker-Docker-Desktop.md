@@ -174,7 +174,6 @@ sudo mkdir /windrives
 enabled = true
 root = /windrives/
 ```
-```
 
 ```
 # load it or not /etc/fstab on WSL boot
