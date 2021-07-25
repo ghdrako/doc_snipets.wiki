@@ -8,7 +8,7 @@ $ lshw  # view the virtual file systems and network adapters in WSL 2
 The Linux kernel in WSL 2 is a slightly modified Linux kernel optimized to run in the Hyper-V-based WSL 2 environment.
 
 
-# Enable WSL2
+### Enable WSL2
 ```
 Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux -NoRestart
 Restart-Computer
