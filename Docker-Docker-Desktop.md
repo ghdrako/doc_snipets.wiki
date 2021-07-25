@@ -1,4 +1,4 @@
-### WSL2
+### WSL2 - lightweight VM
 WSL 2 uses the Windows Host Compute Service, an API built on Hyper-V and exposed by enabling the Virtual Machine Platform in Windows 10.
 
 WSL 2 defines a lightweight Linux environment through a series of API calls to the Host Compute Service, including attaching virtual file systems and virtual network adapters.
@@ -34,6 +34,11 @@ Restart-Computer -Force
 ### Update 
 ```
 Install-Package -Name docker -ProviderName DockerMsftProvider -Update 
+
+wsl.exe --update
+wsl.exe --update --status
+wsl.exe --update --rollback  # wycofanie updatu
+ 
 ```
 
 ***
@@ -120,6 +125,144 @@ Remove-AppxPackage -Package "CanonicalGroupLimited.UbuntuonWindows_2004.2020.424
 ```
 ### Uninstall Distros Installed Using wsl.exe --import
 ```
+wsl.exe --unregister Ubuntu
+rmdir C:\WSL\ubuntu-hirsute
+```
+
+### Mounting External Volumes
+```
+wsl.exe --mount \\.\PHYSICALDRIVE<disk number> --bare  # –bare flag, the disk was inserted into WSL but not mounted, instead exposing every partition for further use as we want. 
+wsl.exe --exec lsblk                                   # check visible
+
+wsl.exe --mount \\.\PHYSICALDRIVE3 --bare
+wsl.exe --exec lsblk
+
+wmic diskdrive list brief
+
+wsl.exe --mount \\.\PHYSICALDRIVE0 --partition 2  # mount
+
+```
+
+### Linux Distro Maintenance
+```
+sudo apt update
+sudo apt -y upgrade
+sudo apt install neovim
+sudo apt -y install neovim
+sudo apt remove neovim
+sudo apt autoremove  # remove  unneeded dependencies
+apt search <keyword>
+apt search lynx
+apt search gnome | less
+sudo apt -y install aptitude
+sudo aptitude
+```
+### Configuring WSL Distros
+* Setting Per-Distro Settings
+Per-distro settings are set in **/etc/wsl.conf** in each respective distro. This file is read on “boot” by WSL. Some distro publishers publishing images for WSL include a wsl.conf file with default settings. But if it is not present in your distro, then you may manually create or edit this file if you want to override the default WSL settings.
+
+```
+# /etc/wsl.conf:
+[automount]
+enabled = true
+root = /mnt/
+```
+```
+sudo mkdir /windrives
+# /etc/wsl.conf:
+[automount]
+enabled = true
+root = /windrives/
+```
+```
+
+```
+# load it or not /etc/fstab on WSL boot
+[automount]
+enabled = true
+mountFsTab = true
+```
+
+```
+sudo mount -t drvfs C: /mnt/c -o metadata,uid=1000,gid=1000,umask=22,fmask=11
+```
+
+```
+fsutil.exe file queryCaseSensitiveInfo C:\WSLworkspace\ # check CaseSensitive
+fsutil.exe file setCaseSensitiveInfo C:\WSLworkspace\ disable # disable CaseSensitive
+
+[automount]
+enabled = true
+mountFsTab = true
+options = "metadata,case=off,umask=22,fmask=11"
+```
+
+Cross-distro mounting enables a space, /mnt/wsl, where any folder mounted by any one distro is visible to all other distros.
+```
+[automount]
+crossDistro = true
+```
+Generate Hosts File
+[network]
+generateHosts = true
+
+Generate DNS File
+```
+[network]
+generateHosts = true
+generateResolvConf = true
+```
+
+Set a custom hostname for your WSL instance
+```
+[network]
+generateHosts = true
+generateResolvConf = true
+hostname = Biswa96
+```
+WSL interoperability includes the ability to run Windows programs from Linux, Linux programs from Windows, and shared environment variables. 
+```
+[interop]
+enabled = true
+```
+
+Tt is also possible to enable or disable this feature in a single session, without altering wsl.conf. 
+To temporarily disable Windows programs in Linux, run
+```
+echo 0 > /proc/sys/fs/binfmt_misc/WSLInterop
+```
+To reenable Windows programs in Linux, run
+```
+echo 1 > /proc/sys/fs/binfmt_misc/WSLInterop
+```
+Appending Windows Path
+```
+[interop]
+enabled = true
+appendWindowsPath = true
+```
+
+**WSLENV** is a special meta environment variable that exists in both Windows and WSL. WSLENV defines which environment variables are shared between Windows and WSL. WSLENV contains a list of these other environment variables, separated by a colon in WSL or a semicolon in Windows, with flags for how each of the environment variables should be interpreted.
+```
+export PATHTOPROJECT=~/project
+export WSLENV=PATHTOPROJECT/p # add PATHTOPROJECT to WSLENV
+```
+WSLENV Flags
+* /p – Translates a path between Windows and WSL paths, as demonstrated earlier
+* /l – Indicates a list of paths
+* /u – Shares the variable only from Windows to WSL
+* /w – Shares the variable only from WSL to Windows
+
+```
+export PROJECTLIST=/opt/project1:/opt/project2/
+export WSLENV=PROJECTLIST/l # make this list of path accessible in Windows
+```
+
+```
+[user]
+default = root
+[boot]
+command = apt update && apt upgrade -y
 ```
 ### WSL Tooling
 %SystemRoot%\system32\lxss\contains:
