@@ -81,9 +81,12 @@ wsl.exe -d <distro name> -u akepka
   * initrd.img – The initial RAM disk loaded by the WSL 2 kernel as part of the “boot” process
   * kernel – The WSL 2 Linux kernel
   * license – A copy of the GNU General Public License 2 covering the Linux kernel
-* lib/ – A folder containing several libraries (see in the following)
-* wslclient.dll – A new library in builds 19555+ used to consolidate the functionality of wsl.exe, bash.exe, wslhost.exe, wslconfig.exe, and LxssManager.dll into a single library
-* wslhost.exe – A tool used to maintain Windows interoperability for background tasks on WSL 1
+* lib/ – A folder containing several libraries 
+  * wslclient.dll – A new library in builds 19555+ used to consolidate the functionality of wsl.exe, bash.exe, wslhost.exe, wslconfig.exe, and LxssManager.dll into a single library
+  * wslhost.exe – A tool used to maintain Windows interoperability for background tasks on WSL 1 compute functionalities.
+  * libdxcore.so, libd3d12.so, libd3d12core.so, libdirectml.so, and related libraries provide support for DirectX-powered Direct3D GPU acceleration and DirectML machine learning.
+
+%SystemRoot%\system32\lxss\lib is linked into place inside WSL distros at /usr/lib/wsl/lib/
 
 ### Set up TLS in communication
 ```
