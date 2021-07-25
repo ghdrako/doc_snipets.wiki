@@ -70,6 +70,57 @@ su akepka
 ```
 wsl.exe -d <distro name> -u akepka
 ```
+
+### Managing WSL Distros
+```
+# List distro
+wsl --list --verbose --all
+wsl --list –running
+# Run distro
+wsl                                # lunch default distro
+wsl --distribution Ubuntu-20.04    # lunch specific distro
+wsl.exe --distribution Ubuntu-20.04 --user root
+wsl.exe --distribution Ubuntu-20.04 --user akepka
+# Set default distro
+wsl.exe --set-default Ubuntu-20.04 # set specific distro as default
+# Execute command in distro
+wsl.exe --exec <command to run>   # exec command in distribution
+wsl.exe --exec echo 'hello world'
+wsl.exe --distribution Ubuntu-20.04 --exec cat /etc/os-release
+wsl.exe --distribution Ubuntu-20.04 --user root --exec whoami
+# Shutdown
+wsl.exe --shutdown
+# Terminating
+wsl.exe –terminate <name of distribution>
+wsl.exe --terminate Ubuntu-20.04
+# Convert distro to version
+wsl.exe --set-version <name of distribution> <version number>
+wsl.exe --set-version Ubuntu-20.04 1
+wsl.exe --set-version Ubuntu-20.04 2
+# Export/Buckup
+wsl.exe --export <name of distribution> <filename of exported image>
+wsl.exe --export Ubuntu-20.04 C:\WSL\ubuntu-focal-backup.tar.gz
+# Import
+wsl.exe --import <name of imported distro> <location to store unpacked file system> <filename of exported image> --version <1 or 2>
+wsl.exe --import Ubuntu-Groovy C:\WSL\Ubuntu-Groovy\ C:\Users\Hayden\Downloads\groovy-server-cloudimg-amd64-wsl.rootfs.tar.gz --version 2
+```
+### Duplicate Distros
+```
+# 1 Export
+wsl.exe --export Ubuntu-20.04 C:\WSL\ubuntu-focal-backup.tar.gz
+# 2 Import under a new distro name
+wsl.exe --import Ubuntu-20.04-2 C:\WSL\Ubuntu-20.04-2\ C:\WSL\ubuntu-focal-backup.tar.gz --version 2
+```
+### Remove distro from Store (PowerShell)
+```
+Get-AppxPackage -Name "*<distroname>*" | Select PackageFamilyName
+Get-AppxPackage -Name "*ubuntu*" | Select PackageFullName
+Remove-AppxPackage -Package <PackageFullName>
+Remove-AppxPackage -Package "CanonicalGroupLimited.UbuntuonWindows_2004.2020.424.0_x64__79rhkp1fndgsc"
+```
+### Uninstall Distros Installed Using wsl.exe --import
+```
+```
 ### WSL Tooling
 %SystemRoot%\system32\lxss\contains:
 * LxssManager.dll – Services for managing the WSL environment
