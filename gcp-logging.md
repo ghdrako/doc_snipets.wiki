@@ -28,3 +28,12 @@ logName="projects/<your-project-name>/logs/cloudaudit.googleapis.com%2Fdata_acce
 protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry"
 
 ```
+
+Disabling auditing
+```
+gcloud sql instances patch $INSTANCE_NAME --database-flags \
+  cloudsql.enable_pgaudit=off
+```
+```
+DROP EXTENSION pgaudit;
+```
