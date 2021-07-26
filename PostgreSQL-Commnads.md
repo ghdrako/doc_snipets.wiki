@@ -125,6 +125,8 @@ select add(5,9);
 ### Users - in Postgres called Roles
 --------------------
 ````
+\connect opensim Opensim_Tester localhost;
+
 \password username  - Set/Reset postgres user password
 
 \du                     - Show all users
