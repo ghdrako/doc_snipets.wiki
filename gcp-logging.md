@@ -47,3 +47,8 @@ DROP EXTENSION pgaudit;
 ### Processing log in BigQuery
 
 https://cloud.google.com/bigquery/docs/reference/auditlogs
+
+
+### Log Based Metrics
+https://cloud.google.com/logging/docs/logs-based-metrics/
+https://cloud.google.com/logging/docs/logs-based-metrics/counter-metrics
