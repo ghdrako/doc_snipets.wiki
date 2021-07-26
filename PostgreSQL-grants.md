@@ -3,6 +3,8 @@
 GRANT CONNECT ON DATABASE database_name TO username;
 ````
 2. Grant USAGE on schema:
+if you have rights to SELECT from a table, but not the right to see it in the schema that contains it then you cannot access the table. But an object on PUBLIC schema has a default GRANT of all rights to the role public, which every user/group is a member of, so a object in PUBLIC schema does not need a extra GRANT command, unless users have been revoked from PUBLIC schema access.
+
 ````
 GRANT USAGE ON SCHEMA schema_name TO username;
 ````
