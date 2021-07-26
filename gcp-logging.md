@@ -1,8 +1,9 @@
 ## CloudSQL for Postgres
-
+```
 resource.type="cloudsql_database"
 resource.labels.database_id="<<project-name>>:<<instance-name>>"
 textPayload:"select"
+```
 ***
 ### pgAudit
 Enable the **pgaudit** flags https://cloud.google.com/sql/docs/postgres/pg-audit
