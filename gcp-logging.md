@@ -52,3 +52,18 @@ https://cloud.google.com/bigquery/docs/reference/auditlogs
 ### Log Based Metrics
 https://cloud.google.com/logging/docs/logs-based-metrics/
 https://cloud.google.com/logging/docs/logs-based-metrics/counter-metrics
+
+
+### Logging query language
+To write filters for sinks and logs-based metrics, you use the same syntax and expressions that are used to query your logs data.
+```
+ expression = ["NOT"] comparison { ("AND" | "OR") ["NOT"] comparison }
+```
+A comparison is either a single value or a Boolean expression:
+```
+"The cat in the hat"         # global restrictions - Each field of a log entry is compared to the value by implicitly using the has operator.
+  resource.type = "gae_app"  # comparison that is a Boolean expression of the form [FIELD_NAME] [OP] [VALUE]
+```
+
+list of log entry fields
+```
