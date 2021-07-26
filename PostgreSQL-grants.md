@@ -48,3 +48,23 @@ FOR USER username
 IN SCHEMA schema_name
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO username;
 ````
+
+
+
+
+For a production system, you can use this configuration :
+```
+--ACCESS DB
+REVOKE CONNECT ON DATABASE nova FROM PUBLIC;
+GRANT  CONNECT ON DATABASE nova  TO user;
+
+--ACCESS SCHEMA
+REVOKE ALL     ON SCHEMA public FROM PUBLIC;
+GRANT  USAGE   ON SCHEMA public  TO user;
+
+--ACCESS TABLES
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC ;
+GRANT SELECT                         ON ALL TABLES IN SCHEMA public TO read_only ;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO read_write ;
+GRANT ALL                            ON ALL TABLES IN SCHEMA public TO admin ;
+```
