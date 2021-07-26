@@ -1,3 +1,6 @@
+### Sample Queries
+https://cloud.google.com/logging/docs/view/query-library-preview?hl=it#sql-filters
+
 ## CloudSQL for Postgres
 ```
 resource.type="cloudsql_database"
