@@ -1,3 +1,5 @@
+The access are allocated according to a hierarchical model : **BD --> SCHEMA --> TABLES** 
+
 1. Grant CONNECT to the database:
 ````
 GRANT CONNECT ON DATABASE database_name TO username;
