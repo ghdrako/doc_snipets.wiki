@@ -21,3 +21,10 @@ Then back in gcloud land:
 gcloud sql instances patch $INSTANCE_NAME --database-flags \
   cloudsql.enable_pgaudit=on,pgaudit.log=all
 ```
+
+```
+resource.type="cloudsql_database"
+logName="projects/<your-project-name>/logs/cloudaudit.googleapis.com%2Fdata_access"
+protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry"
+
+```
