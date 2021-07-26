@@ -42,3 +42,8 @@ gcloud sql instances patch $INSTANCE_NAME --database-flags \
 ```
 DROP EXTENSION pgaudit;
 ```
+
+***
+### Processing log in BigQuery
+
+https://cloud.google.com/bigquery/docs/reference/auditlogs
