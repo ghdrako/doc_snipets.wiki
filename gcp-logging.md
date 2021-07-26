@@ -6,6 +6,11 @@ textPayload:"select"
 ```
 ***
 ### pgAudit
+Important: Audit logs are temporarily written to the disk of their instance, taking up disk space. Disk space is affected before logs are sent to Cloud Logging.
+
+Selectively record and track SQL operations performed against a given database instance. The extension provides you with auditing capabilities to monitor and record a select subset of operations.
+
+
 Enable the **pgaudit** flags https://cloud.google.com/sql/docs/postgres/pg-audit
 ```
 INSTANCE_NAME=sql-playground
