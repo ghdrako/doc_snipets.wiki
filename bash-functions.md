@@ -82,10 +82,10 @@ echo func_result
 ```
 ### Passing Arguments to Bash Functions
 
-•The passed parameters are $1, $2, $3 … $n, corresponding to the position of the parameter after the function’s name.
-•The $0 variable is reserved for the function’s name.
-•The $# variable holds the number of positional parameters/arguments passed to the function.
-•The $* or $@ variable holds all positional parameters/arguments passed to the function.
+* The passed parameters are $1, $2, $3 … $n, corresponding to the position of the parameter after the function’s name.
+* The $0 variable is reserved for the function’s name.
+* The $# variable holds the number of positional parameters/arguments passed to the function.
+* The $* or $@ variable holds all positional parameters/arguments passed to the function.
 ```
 #!/bin/bash
 
