@@ -46,8 +46,9 @@ gcloud compute instances create --help
 gcloud --project something-staging-2587 container clusters list
 gcloud container clusters describe [CLUSTER-NAME] \ --zone=[ZONE] | --region=[REGION] \ --format="get(privateClusterConfig.publicEndpoint)" # The correct (better) command to obtain the public endpoint: 
 ```
-
+***
 ### Copy file
+gsutil cp Upload and Download File/Object and 
 ```
 gsutil cp local-location/filename gs://bucketname/
 gsutil cp -r folder-name gs://bucketname/
