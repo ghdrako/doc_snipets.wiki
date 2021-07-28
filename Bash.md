@@ -172,16 +172,6 @@ alias ping='ping -c 5' # Redefine command `ping` as alias to send only 5 packets
 alias -p # Print all aliases
 ```
 
-### CASE Statement
-```
-case "$Variable" in
-    #List patterns for the conditions you want to meet
-    0) echo "There is a zero.";;
-    1) echo "There is a one.";;
-    *) echo "It is not null.";;
-esac
-```
-
 ### FOR loop
 ```
 # `for` loops iterate for as many arguments given:
@@ -261,6 +251,23 @@ The **trap** command allows you to execute a command whenever your script receiv
 trap "rm $TEMP_FILE; exit" SIGHUP SIGINT SIGTERM # execute `rm` if it receives any of the 
 # three listed signals.
 ``` 
+
+### BC
+```
+echo "12+5" | bc
+echo "10^2" | bc
+x=`echo "12+5" | bc`
+echo $x
+#Output:17
+
+pi=`echo "h=10;4*a(1)" | bc -l`
+echo $pi
+
+echo "e(3)" | bc -l #exponential^value as output
+echo "ibase=2;1111" | bc -l # Convert Decimal to Octal
+echo "ibase=2;1111" | bc -l # Convert Binary to Decimal
+echo "ibase=2;obase=8;10" | bc -l # Convert Binary to Octal
+```
 
 ### MAN HELP INFO
 ```
