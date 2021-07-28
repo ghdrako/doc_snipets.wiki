@@ -159,3 +159,39 @@ do
     cat "$Output"
 done
 ```
+### WHILE loop
+```
+while [ true ]
+do
+    echo "loop body here..."
+    break
+done
+```
+### Functions
+```
+# Definition:
+function foo ()
+{
+    echo "Arguments work just like script arguments: $@"
+    echo "And: $1 $2..."
+    echo "This is a function"
+    return 0
+}
+# Call the function `foo` with two arguments, arg1 and arg2:
+foo arg1 arg2
+# => Arguments work just like script arguments: arg1 arg2
+# => And: arg1 arg2...
+# => This is a function
+
+# or simply
+bar ()
+{
+    echo "Another way to declare functions!"
+    return 0
+}
+# Call the function `bar` with no arguments:
+bar # => Another way to declare functions!
+
+# Calling your function
+foo "My name is" $Name
+```
