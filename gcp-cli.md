@@ -22,4 +22,6 @@ gcloud config set account `ACCOUNT`
 
 ```
 gcloud --project something-staging-2587 compute ssh my_vm
+gcloud compute addresses list
+
 ```
