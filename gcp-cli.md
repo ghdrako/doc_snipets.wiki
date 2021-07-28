@@ -74,7 +74,7 @@ SSH to your instance and run the following command.
 sudo gsutil cp path/filename gs://bucket_name
 ```
 
-###Coping between S3 nad GS
+### Coping between S3 nad GS
 ```
 # S3 access credentials in a .boto file in your working directory.
 [Credentials]
