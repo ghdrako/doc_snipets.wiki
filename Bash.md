@@ -27,6 +27,8 @@ cut -d',' -f15 flightdelays.csv |awk '{sss+=$1} END {print sss}' # sum
 ### Parameter expansion ${ }:
 Parameter Expansion gets a value from a variable. It "expands" or prints the value. During the expansion time the value or parameter can be modified.
 ```
+# Parameter expansion ${ }:
+echo ${Variable} # => Some string
 # String substitution in variables
 echo ${Variable/Some/A} # => A string   # This will substitute the first occurrence of "Some" with "A"
 
