@@ -36,6 +36,8 @@ done
 
 ### Text processing
 ```
+Contents=$(cat file.txt)
+
 # prints last 10 lines of file.txt
 tail -n 10 file.txt
 
