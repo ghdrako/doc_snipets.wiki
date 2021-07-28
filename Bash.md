@@ -17,6 +17,47 @@ for i in "${array0[@]}"; do            # Print all elements. Each of them on new
 done
 ```
 
+### Text processing
+```
+# prints last 10 lines of file.txt
+tail -n 10 file.txt
+
+# prints first 10 lines of file.txt
+head -n 10 file.txt
+
+# sort file.txt's lines
+sort file.txt
+
+# report or omit repeated lines, with -d it reports them
+uniq -d file.txt
+
+# prints only the first column before the ',' character
+cut -d ',' -f 1 file.txt
+
+# replaces every occurrence of 'okay' with 'great' in file.txt
+# (regex compatible)
+sed -i 's/okay/great/g' file.txt
+
+# print to stdout all lines of file.txt which match some regex
+# The example prints lines which begin with "foo" and end in "bar"
+grep "^foo.*bar$" file.txt
+
+# pass the option "-c" to instead print the number of lines matching the regex
+grep -c "^foo.*bar$" file.txt
+
+# Other useful options are:
+grep -r "^foo.*bar$" someDir/ # recursively `grep`
+grep -n "^foo.*bar$" file.txt # give line numbers
+grep -rI "^foo.*bar$" someDir/ # recursively `grep`, but ignore binary files
+
+# perform the same initial search, but filter out the lines containing "baz"
+grep "^foo.*bar$" file.txt | grep -v "baz"
+
+# if you literally want to search for the string,
+# and not the regex, use fgrep (or grep -F)
+fgrep "foobar" file.txt
+
+```
 ### AWK
 ```
 awk -F',' '{print $17,$15,$18,$16}' flightdelays.csv # select and change order of column
