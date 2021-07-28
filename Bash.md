@@ -146,12 +146,11 @@ fi
 
 ### Aliases
 ```
-# Redefine command `ping` as alias to send only 5 packets
-alias ping='ping -c 5'
-# Escape the alias and use command with this name instead
-\ping 192.168.1.1
-# Print all aliases
-alias -p
+alias ping='ping -c 5' # Redefine command `ping` as alias to send only 5 packets
+
+\ping 192.168.1.1  # Escape the alias and use command with this name instead
+
+alias -p # Print all aliases
 ```
 
 ### CASE Statement
