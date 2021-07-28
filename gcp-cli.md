@@ -46,3 +46,41 @@ gcloud compute instances create --help
 gcloud --project something-staging-2587 container clusters list
 gcloud container clusters describe [CLUSTER-NAME] \ --zone=[ZONE] | --region=[REGION] \ --format="get(privateClusterConfig.publicEndpoint)" # The correct (better) command to obtain the public endpoint: 
 ```
+
+### Copy file
+```
+gsutil cp local-location/filename gs://bucketname/
+gsutil cp -r folder-name gs://bucketname/
+gsutil -m cp -r folder-name gs://bucketname
+
+gsutil cp gs://bucketname/filename local-location       # download file from GS to local
+gsutil cp -r gs://bucketname/folder-name local-location # download folder from GS
+gsutil -m cp -r gs://bucketname/folder-name local-location # download large number of files which performs a parallel (multi-threaded/multi-processing) copy
+```
+### Copy between two Google Cloud Storage buckets
+```
+gsutil cp -r gs://SourceBucketName/example.txt gs://DestinationBucketName
+gsutil cp folder-name gs://bucket-name   # Create a new folder using gsutil cp
+sudo gsutil cp path/filename gs://bucket_name # 
+```
+Copy file from URL to Google Cloud Storage
+```
+curl -L file-url | gsutil cp - gs://bucket-name/filename # from url to bucket
+```
+### Coping between GS and VM
+SSH to your instance and run the following command.
+```
+sudo gsutil cp path/filename gs://bucket_name
+```
+
+###Coping between S3 nad GS
+```
+# S3 access credentials in a .boto file in your working directory.
+[Credentials]
+aws_access_key_id = ACCESS_KEY_ID
+aws_secret_access_key = SECRET_ACCESS_KEY
+```
+```
+gsutil cp s3://bucket-name/filename gs://bucket-name
+gsutil cp gs://bucket-name/filename s3://bucket-name     # from GCS to S3
+```
