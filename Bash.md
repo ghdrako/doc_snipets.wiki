@@ -193,50 +193,7 @@ alias ping='ping -c 5' # Redefine command `ping` as alias to send only 5 packets
 alias -p # Print all aliases
 ```
 
-### FOR loop
-```
-# `for` loops iterate for as many arguments given:
-# The contents of $Variable is printed three times.
-for Variable in {1..3}
-do
-    echo "$Variable"
-done
-# => 1
-# => 2
-# => 3
 
-
-# Or write it the "traditional for loop" way:
-for ((a=1; a <= 3; a++))
-do
-    echo $a
-done
-# => 1
-# => 2
-# => 3
-
-# They can also be used to act on files..
-# This will run the command `cat` on file1 and file2
-for Variable in file1 file2
-do
-    cat "$Variable"
-done
-
-# ..or the output from a command
-# This will `cat` the output from `ls`.
-for Output in $(ls)
-do
-    cat "$Output"
-done
-```
-### WHILE loop
-```
-while [ true ]
-do
-    echo "loop body here..."
-    break
-done
-```
 ### Functions
 ```
 # Definition:
@@ -272,6 +229,20 @@ The **trap** command allows you to execute a command whenever your script receiv
 trap "rm $TEMP_FILE; exit" SIGHUP SIGINT SIGTERM # execute `rm` if it receives any of the 
 # three listed signals.
 ``` 
+
+## Aritmetics
+
+### EXPR
+Basic arithmetic using expr
+```
+expr 5 + 4
+expr "5 + 4"
+expr 5+4
+expr 5 \* $1
+expr 11 % 2
+a=$( expr 10 - 3 )
+echo $a # 7
+```
 
 ### BC
 ```
