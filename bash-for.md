@@ -6,7 +6,8 @@ for item in [LIST]
 do
   [COMMANDS]
 done
-
+```
+```
 for element in Hydrogen Helium Lithium Beryllium
 do
   echo "Element: $element"
