@@ -112,3 +112,50 @@ alias ping='ping -c 5'
 # Print all aliases
 alias -p
 ```
+
+### CASE Statement
+```
+case "$Variable" in
+    #List patterns for the conditions you want to meet
+    0) echo "There is a zero.";;
+    1) echo "There is a one.";;
+    *) echo "It is not null.";;
+esac
+```
+
+### FOR loop
+```
+# `for` loops iterate for as many arguments given:
+# The contents of $Variable is printed three times.
+for Variable in {1..3}
+do
+    echo "$Variable"
+done
+# => 1
+# => 2
+# => 3
+
+
+# Or write it the "traditional for loop" way:
+for ((a=1; a <= 3; a++))
+do
+    echo $a
+done
+# => 1
+# => 2
+# => 3
+
+# They can also be used to act on files..
+# This will run the command `cat` on file1 and file2
+for Variable in file1 file2
+do
+    cat "$Variable"
+done
+
+# ..or the output from a command
+# This will `cat` the output from `ls`.
+for Output in $(ls)
+do
+    cat "$Output"
+done
+```
