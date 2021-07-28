@@ -11,6 +11,7 @@ function function_name {
   commands
 }
 ```
+```
 function function_name { commands; }
 ```
 
