@@ -44,5 +44,5 @@ gcloud compute instances create --help
 ### GKE
 ```
 gcloud --project something-staging-2587 container clusters list
-gcloud container clusters describe [CLUSTER-NAME] \ --zone=[ZONE] | --region=[REGION] \ --format="get(privateClusterConfig.publicEndpoint) # The correct (better) command to obtain the public endpoint: 
+gcloud container clusters describe [CLUSTER-NAME] \ --zone=[ZONE] | --region=[REGION] \ --format="get(privateClusterConfig.publicEndpoint)" # The correct (better) command to obtain the public endpoint: 
 ```
