@@ -243,3 +243,31 @@ The **trap** command allows you to execute a command whenever your script receiv
 trap "rm $TEMP_FILE; exit" SIGHUP SIGINT SIGTERM # execute `rm` if it receives any of the 
 # three listed signals.
 ``` 
+
+### MAN HELP INFO
+```
+# Read Bash shell built-ins documentation with the bash `help` built-in:
+help
+help help
+help for
+help return
+help source
+help .
+
+# Read Bash manpage documentation with `man`
+apropos bash
+man 1 bash
+man bash
+
+# Read info documentation with `info` (`?` for help)
+apropos info | grep '^info.*('
+man info
+info info
+info 5 info
+
+# Read bash info documentation:
+info bash
+info bash 'Bash Features'
+info bash 6
+info --apropos bash
+```
