@@ -101,5 +101,14 @@ fi
 # Note that =~ only works within double [[ ]] square brackets,
 # which are subtly different from single [ ].
 # See http://www.gnu.org/software/bash/manual/bashref.html#Conditional-Constructs for more on this.
+```
 
+### Aliases
+```
+# Redefine command `ping` as alias to send only 5 packets
+alias ping='ping -c 5'
+# Escape the alias and use command with this name instead
+\ping 192.168.1.1
+# Print all aliases
+alias -p
 ```
