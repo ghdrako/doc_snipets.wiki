@@ -236,3 +236,10 @@ bar # => Another way to declare functions!
 # Calling your function
 foo "My name is" $Name
 ```
+
+### TRAP
+The **trap** command allows you to execute a command whenever your script receives a signal.
+```
+trap "rm $TEMP_FILE; exit" SIGHUP SIGINT SIGTERM # execute `rm` if it receives any of the 
+# three listed signals.
+``` 
