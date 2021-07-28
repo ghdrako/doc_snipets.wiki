@@ -1,3 +1,20 @@
+### Built-in variables:
+```
+echo "Last program's return value: $?"
+echo "Script's PID: $$"
+echo "Number of arguments passed to script: $#"
+echo "All arguments passed to script: $@"
+echo "Script's arguments separated into different variables: $1 $2..."
+echo "I'm in $(pwd)" # execs `pwd` and interpolates output
+echo "I'm in $PWD" # interpolates the variable
+```
+### Reading a value from input:
+```
+echo "What's your name?"
+read Name # Note that we didn't need to declare a new variable
+echo Hello, $Name!
+```
+
 ## Array
 ```
 breeds=(husky setter "border collie" chiwawa)
