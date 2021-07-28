@@ -1,0 +1,151 @@
+## FOR loop
+
+### loop iterates over a list of items 
+```
+for item in [LIST]
+do
+  [COMMANDS]
+done
+
+for element in Hydrogen Helium Lithium Beryllium
+do
+  echo "Element: $element"
+done
+
+OutputElement: Hydrogen
+Element: Helium
+Element: Lithium
+Element: Beryllium
+```
+
+### Loop over a number range
+
+{START..END}
+```
+for i in {0..3}
+do
+  echo "Number: $i"
+done
+
+OutputNumber: 0
+Number: 1
+Number: 2
+Number: 3
+```
+
+{START..END..INCREMENT}
+```
+for i in {0..20..5}
+do
+  echo "Number: $i"
+done
+
+OutputNumber: 0
+Number: 5
+Number: 10
+Number: 15
+Number: 20
+```
+
+### Loop over array elements
+```
+BOOKS=('In Search of Lost Time' 'Don Quixote' 'Ulysses' 'The Great Gatsby')
+
+for book in "${BOOKS[@]}"; do
+  echo "Book: $book"
+done
+
+OutputBook: In Search of Lost Time
+Book: Don Quixote
+Book: Ulysses
+Book: The Great Gatsby
+```
+### The C-style Bash for loop
+```
+for ((INITIALIZATION; TEST; STEP))
+do
+  [COMMANDS]
+done
+```
+```
+for ((i = 0 ; i <= 1000 ; i++)); do
+  echo "Counter: $i"
+done
+
+OutputCounter: 0
+Counter: 1
+Counter: 2
+...
+Counter: 998
+Counter: 999
+Counter: 1000
+```
+```
+for ((a=1; a <= 3; a++))
+do
+    echo $a
+done
+# => 1
+# => 2
+# => 3
+```
+
+### Other 
+
+Renaming files with spaces in the filename
+```
+for file in *\ *; do
+  mv "$file" "${file// /_}"
+done
+```
+Changing file extension
+```
+for file in *.jpeg; do
+    mv -- "$file" "${file%.jpeg}.jpg"
+done
+```
+
+
+```
+# They can also be used to act on files..
+# This will run the command `cat` on file1 and file2
+for Variable in file1 file2
+do
+    cat "$Variable"
+done
+```
+
+
+```
+# ..or the output from a command
+# This will `cat` the output from `ls`.
+for Output in $(ls)
+do
+    cat "$Output"
+done
+```
+
+### Break Statement
+```
+for element in Hydrogen Helium Lithium Beryllium; do
+  if [[ "$element" == 'Lithium' ]]; then
+    break
+  fi
+  echo "Element: $element"
+done
+
+echo 'All Done!'
+```
+
+### Continue Statement
+```
+for i in {1..5}; do
+  if [[ "$i" == '2' ]]; then
+    continue
+  fi
+  echo "Number: $i"
+done
+```
+
+
+
