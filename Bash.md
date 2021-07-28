@@ -54,3 +54,52 @@ echo {1..10} # => 1 2 3 4 5 6 7 8 9 10
 echo {a..z} # => a b c d e f g h i j k l m n o p q r s t u v w x y z
 # This will output the range from the start value to the end value
 ```
+### IF structure
+```
+if [ $Name != $USER ]
+then
+    echo "Your name isn't your username"
+else
+    echo "Your name is your username"
+fi
+# True if the value of $Name is not equal to the current user's login username
+
+# NOTE: if $Name is empty, bash sees the above condition as:
+if [ != $USER ]
+# which is invalid syntax
+# so the "safe" way to use potentially empty variables in bash is:
+if [ "$Name" != $USER ] ...
+# which, when $Name is empty, is seen by bash as:
+if [ "" != $USER ] ...
+# which works as expected
+
+# There is also conditional execution
+echo "Always executed" || echo "Only executed if first command fails"
+# => Always executed
+echo "Always executed" && echo "Only executed if first command does NOT fail"
+# => Always executed
+# => Only executed if first command does NOT fail
+
+
+# To use && and || with if statements, you need multiple pairs of square brackets:
+if [ "$Name" == "Steve" ] && [ "$Age" -eq 15 ]
+then
+    echo "This will run if $Name is Steve AND $Age is 15."
+fi
+
+if [ "$Name" == "Daniya" ] || [ "$Name" == "Zach" ]
+then
+    echo "This will run if $Name is Daniya OR Zach."
+fi
+
+# There is also the `=~` operator, which tests a string against a Regex pattern:
+Email=me@example.com
+if [[ "$Email" =~ [a-z]+@[a-z]{2,}\.(com|net|org) ]]
+then
+    echo "Valid email!"
+fi
+# Note that =~ only works within double [[ ]] square brackets,
+# which are subtly different from single [ ].
+# See http://www.gnu.org/software/bash/manual/bashref.html#Conditional-Constructs for more on this.
+
+```
