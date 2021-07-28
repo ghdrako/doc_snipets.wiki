@@ -192,7 +192,14 @@ alias ping='ping -c 5' # Redefine command `ping` as alias to send only 5 packets
 
 alias -p # Print all aliases
 ```
-
+### WHILE loop
+```
+while [ true ]
+do
+    echo "loop body here..."
+    break
+done
+```
 
 ### Functions
 ```
