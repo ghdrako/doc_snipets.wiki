@@ -2,3 +2,6 @@
 ```
 print(x)
 ```
+
+* chleb
+* maslo
