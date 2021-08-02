@@ -5,8 +5,8 @@ export PATH=$PATH:/usr/local/bin
 ```
 ```
 vault login -method=userpass username=<user>
-vault kv list sectets/<path>
-
+```
+```
 # add secrets from command line
 vault write /secrets/<path> <key1>=<value1> 
                             <key2>=<value2>
@@ -23,10 +23,11 @@ cat data.json
 $ echo $MY_TOKEN | vault write consul/config/access token=-
 ```
 ```
+vault kv list sectets/<path>
 vault read /secrets/<path>
-
 vault kv get <path to secret> 
-
+```
+```
 # need admin rights
 vault read auth/ldap/groups/test_acp_ad
 
