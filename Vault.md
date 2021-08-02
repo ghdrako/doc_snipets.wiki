@@ -24,7 +24,6 @@ vault read /secrets/<path>
 
 vault kv get <path to secret> 
 
-
 # need admin rights
 vault read auth/ldap/groups/test_acp_ad
 
