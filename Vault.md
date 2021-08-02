@@ -17,6 +17,7 @@ vault read auth/ldap/groups/test_acp_ad
 
 vault read auth/token/lookup-self -field=policies
 
-
 ```
-
+```
+https://<ivault ip or url>:8200  logowanie ldap
+```
