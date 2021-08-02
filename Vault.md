@@ -20,9 +20,6 @@ cat data.json
 "key2":"value2"
 }
 
-
-
-
 vault read /secrets/<path>
 
 vault kv get <path to secret> 
