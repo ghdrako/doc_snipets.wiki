@@ -6,8 +6,22 @@ export PATH=$PATH:/usr/local/bin
 ```
 vault login -method=userpass username=<user>
 vault kv list sectets/<path>
+
+# add secrets from command line
 vault write /secrets/<path> <key1>=<value1> 
                             <key2>=<value2>
+
+# add secrets from json file:
+Vault kv put  <path to secret> @plik.json
+
+cat data.json
+{
+"key1":"value1",
+"key2":"value2"
+}
+
+
+
 
 vault read /secrets/<path>
 
