@@ -6,5 +6,7 @@ export PATH=$PATH:/usr/local/bin
 ```
 vault login -method=userpass username=<user>
 vault kv list sectets/<path>
+vault write /secrets/<path> <key1>=<value1> 
+                            <key2>=<value2>
 ```
 
