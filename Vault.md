@@ -8,5 +8,15 @@ vault login -method=userpass username=<user>
 vault kv list sectets/<path>
 vault write /secrets/<path> <key1>=<value1> 
                             <key2>=<value2>
+
+vault read /secrets/<path>
+
+
+# need admin rights
+vault read auth/ldap/groups/test_acp_ad
+
+vault read auth/token/lookup-self -field=policies
+
+
 ```
 
