@@ -20,6 +20,9 @@ cat data.json
 "key2":"value2"
 }
 
+$ echo $MY_TOKEN | vault write consul/config/access token=-
+```
+```
 vault read /secrets/<path>
 
 vault kv get <path to secret> 
