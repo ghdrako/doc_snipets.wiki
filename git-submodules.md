@@ -1,3 +1,4 @@
+https://git-scm.com/book/en/v2/Git-Tools-Submodules
 Submodules allow you to keep a Git repository as a subdirectory of another Git repository. This lets you clone another repository into your project and keep your commits separate.
 
 1. Add existing project as submodule * git submodule add*:
@@ -29,3 +30,12 @@ git push origin master
 ```
 
 ***
+### Cloning a Project with Submodules
+```
+$ git clone https://github.com/chaconinc/MainProject  # powstanie DbConnector ale pusty
+$ git submodule init                                  # pobranie danych submodule
+```
+W jednym kroku
+```
+$ git clone --recurse-submodules https://github.com/chaconinc/MainProject
+```
