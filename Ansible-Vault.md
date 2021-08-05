@@ -11,7 +11,7 @@ secretdata: "Tajne dane"
 3. Zapisanie w edytorze i wyjscie
 
 4. Odwołanie do zmiennej z pliku
-````
+```
 -name: 
  hosts: frontend
  vars_files:
