@@ -20,7 +20,7 @@ secretdata: "Tajne dane"
   - name: Przekazywanie tajnych inf.
     debug:
       msg: " Sekret to {{ secretdata }}"
-
+```
 5. Uruchomienie playbooka z opcja --ask-vault-pass
 ```
 ansible-playbook -i hosts vaultplaybook.yaml  --ask-vault-pass
