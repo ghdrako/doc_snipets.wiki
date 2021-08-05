@@ -26,7 +26,11 @@ secretdata: "Tajne dane"
 ansible-playbook -i hosts vaultplaybook.yaml  --ask-vault-pass
 ```
 
-
+6. Edycja pliku
+```
+ansible-vault edit secretyaml
+```
+***
 ```
 ansible-vault encrypt_string  "tajne dane"  --name secretdata
 ```
