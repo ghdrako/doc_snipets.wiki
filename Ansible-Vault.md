@@ -25,3 +25,17 @@ secretdata: "Tajne dane"
 ```
 ansible-playbook -i hosts vaultplaybook.yaml  --ask-vault-pass
 ```
+
+
+```
+ansible-vault encrypt_string  "tajne dane"  --name secretdata
+```
+
+WYnik tego mozna wkleic do playbooka niezaszyfrowanego zamias sie odwolywac do pliku 
+```
+
+vars:
+ secretdata: !vault |
+       $ANSIBLE_VAULT;1.1;ASE256
+< wklejamy wynik poprzedniego polecenia>
+```
