@@ -1,22 +1,23 @@
 ### Vim
 
--|-
-**w** | - przesuniecie o jeden wyraz do przodu
-b – przesuniecie o jeden wyraz do tyłu
-3w – przesuniecie o 3 wyrazy
-$  - koniec wiersza
-^  - poczatek wiersza
-0  - poczatek wiersza „zero”
-gg – poczatek pliku
-25G – skocz do wiersza 25
-:7  - skocz do wiersza 7
-/<string> - wyszukanie 
-:tabnew - otworz nowa zakładkę
-:buffers – lista buforow VIMa 
-:sp – split
-u – undo
-ctrl+r – redo
-zz –zapisanie wyniku I wyjscie z vima
+Com | Desc
+--- | :----------------
+**w**  | przesuniecie o jeden wyraz do przodu
+**b**  | przesuniecie o jeden wyraz do tyłu
+3w  | przesuniecie o 3 wyrazy
+$  | koniec wiersza
+^ | poczatek wiersza
+0  | poczatek wiersza „zero”
+gg | poczatek pliku
+25G | skocz do wiersza 25
+:7 | skocz do wiersza 7
+/<string> | wyszukanie 
+:tabnew | otworz nowa zakładkę
+:buffers | lista buforow VIMa 
+:sp | split
+u | undo
+ctrl+r | redo
+zz | zapisanie wyniku I wyjscie z vima
 
 
 NERDtree plugin
