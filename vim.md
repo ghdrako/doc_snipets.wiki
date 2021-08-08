@@ -1,5 +1,6 @@
 ### Vim
-**w** - przesuniecie o jeden wyraz do przodu
+
+**w** | - przesuniecie o jeden wyraz do przodu
 b – przesuniecie o jeden wyraz do tyłu
 3w – przesuniecie o 3 wyrazy
 $  - koniec wiersza
