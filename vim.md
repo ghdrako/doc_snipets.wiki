@@ -2,12 +2,12 @@
 
 Com | Desc
 --- | :----------------
-**w**  | przesuniecie o jeden wyraz do przodu
-**b**  | przesuniecie o jeden wyraz do tyłu
-3w  | przesuniecie o 3 wyrazy
-$  | koniec wiersza
+w | przesuniecie o jeden wyraz do przodu
+b | przesuniecie o jeden wyraz do tyłu
+3w | przesuniecie o 3 wyrazy
+$ | koniec wiersza
 ^ | poczatek wiersza
-0  | poczatek wiersza „zero”
+0 | poczatek wiersza „zero”
 gg | poczatek pliku
 25G | skocz do wiersza 25
 :7 | skocz do wiersza 7
@@ -19,15 +19,17 @@ u | undo
 ctrl+r | redo
 zz | zapisanie wyniku I wyjscie z vima
 
+----
+### NERDtree plugin
 
-NERDtree plugin
-:Bookmark <name>  - utworz bookmark
-B - wyswietl/ukryj bookmarki powyzej drzewa katalogow
-:bd – zamkniecie drzewka katalogow 
-:NERDTreeToggle –otworzenie drzewka katalogow w osobnym panelu po lewej
-:NERDTreeToggleClose – wylaczenie plaginu
-<c-w> - przełaczania się miedz panelami
-<c-w> [l|r] – zamiana panelow
-map <F2> :NERDTreeToggle<CR> w .vimrc
-m – NERDTree menu
-ma <nowy_plik> utworz nowy plik w aktualnym katalogu
+Com | Desc
+--- | :----------------
+:Bookmark <name>  | utworz bookmark
+B | wyswietl/ukryj bookmarki powyzej drzewa katalogow
+:bd | zamkniecie drzewka katalogow 
+:NERDTreeToggle | otworzenie drzewka katalogow w osobnym panelu po lewej
+:NERDTreeToggleClose | wylaczenie plaginu
+<c-w> | przełaczania się miedz panelami
+<c-w> [l|r] | zamiana panelow
+m | NERDTree menu  - map <F2> :NERDTreeToggle<CR> w .vimrc
+ma <nowy_plik> | utworz nowy plik w aktualnym katalogu
