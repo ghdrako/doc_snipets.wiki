@@ -29,7 +29,7 @@ B | wyswietl/ukryj bookmarki powyzej drzewa katalogow
 :bd | zamkniecie drzewka katalogow 
 :NERDTreeToggle | otworzenie drzewka katalogow w osobnym panelu po lewej
 :NERDTreeToggleClose | wylaczenie plaginu
-<c-w> | przełaczania się miedz panelami
-<c-w> [l|r] | zamiana panelow
+`<c-w>` | przełaczania się miedz panelami
+`<c-w> [l|r]` | zamiana panelow
 m | NERDTree menu  - map <F2> :NERDTreeToggle<CR> w .vimrc
 ma <nowy_plik> | utworz nowy plik w aktualnym katalogu
