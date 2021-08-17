@@ -44,10 +44,18 @@ gcloud compute disks resize DISK_NAME --size DISK_SIZE
 # connect to vm
 sudo df -Th
 sudo lsblk
+
+# Resize the root partition and file system on the boot disk.
 sudo parted -sm /dev/sda -- resizepart 1 -1  # Resize the root partition
 sudo sgdisk --move-second-header /dev/sda    # Move GPT data structures to the end of the disk to align the GPT table
 sudo partprobe /dev/sda                      # Read the new partition table using partprobe.
 sudo resize2fs /dev/sda1                     # If you are using ext4, use the resize2fs command to extend the file system
+sudo xfs_growfs -d /                         # If you are using xfs, use the xfs_growfs command to extend the file system
+df -h /dev/sdb                               # Verify
+
+# Resize the file system on the non-boot data disk.
+sudo resize2fs /dev/sda1                     # If you are using ext4, use the resize2fs command to extend the file system
 sudo xfs_growfs MOUNT_DIR                    # If you are using xfs, use the xfs_growfs command to extend the file system
 df -h /dev/sdb                               # Verify
+
 ```
