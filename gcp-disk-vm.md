@@ -54,7 +54,7 @@ sudo xfs_growfs -d /                         # If you are using xfs, use the xfs
 df -h /dev/sdb                               # Verify
 
 # Resize the file system on the non-boot data disk.
-sudo resize2fs /dev/sda1                     # If you are using ext4, use the resize2fs command to extend the file system
+sudo resize2fs /dev/DEVICE_NAME              # If you are using ext4, use the resize2fs command to extend the file system
 sudo xfs_growfs MOUNT_DIR                    # If you are using xfs, use the xfs_growfs command to extend the file system
 df -h /dev/sdb                               # Verify
 
