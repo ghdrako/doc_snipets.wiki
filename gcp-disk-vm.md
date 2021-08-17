@@ -16,7 +16,7 @@ gcloud compute disks delete my-disk --zone=us-east1-a
 
 ```
 
-# Create and mout disk
+### Create and mout disk
 ```
 gcloud compute disks create my-disk-1 my-disk-2 --zone=us-east1-a
 
