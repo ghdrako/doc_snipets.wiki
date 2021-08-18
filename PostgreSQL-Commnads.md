@@ -87,6 +87,18 @@ ANALYZE [<table>] - Collects statistics about the contents of tables in pg_stati
 
 SELECT reltuples AS card FROM pg_class WHERE relname = '<table_name>'; - Approximate Table Row count / Table Cardinality
 
+
+SELECT 
+   table_name, 
+   column_name, 
+   data_type 
+FROM 
+   information_schema.columns
+WHERE 
+   table_schema = 'schema_name' 
+   AND
+   table_name = 'city';
+
 ````
 --------------------
 ### Service - instancja
