@@ -41,6 +41,7 @@ https://<ivault ip or url>:8200  logowanie ldap
 ```
 ### Authorisation
 * AppRole
+
 The approle auth method allows machines or apps to authenticate with Vault-defined roles.
 
 An "AppRole" represents a set of Vault policies and login constraints that must be met to receive a token with those policies. The scope can be as narrow or broad as desired. An AppRole can be created for a particular machine, or even a particular user on that machine, or a service spread across machines. The credentials required for successful login depend upon the constraints set on the AppRole associated with the credentials.
