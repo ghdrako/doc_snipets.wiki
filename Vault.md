@@ -39,7 +39,15 @@ vault read auth/token/lookup-self -field=policies
 ```
 https://<ivault ip or url>:8200  logowanie ldap
 ```
-### Authorisation
+### Authorisation auth methods
+```
+vault auth enable userpass
+```
+*  GitHub auth method
+```
+vault login -method=github token=<token>
+```
+
 * AppRole  https://www.vaultproject.io/docs/auth/approle
 
 The approle auth method allows machines or apps to authenticate with Vault-defined roles.
@@ -59,3 +67,9 @@ http://127.0.0.1:8200/v1/auth/approle/login
 ```
 The response will contain the token at auth.client_token.
 
+### Tokens
+Tokens can be used directly or auth methods can be used to dynamically generate tokens based on external identities.
+
+Token Types
+* service tokens and 
+* batch tokens
