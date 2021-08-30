@@ -40,7 +40,7 @@ vault read auth/token/lookup-self -field=policies
 https://<ivault ip or url>:8200  logowanie ldap
 ```
 ### Authorisation
-* AppRole
+* AppRole  https://www.vaultproject.io/docs/auth/approle
 
 The approle auth method allows machines or apps to authenticate with Vault-defined roles.
 
