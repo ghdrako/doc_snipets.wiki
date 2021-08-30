@@ -3,3 +3,5 @@ https://learn.hashicorp.com/tutorials/vault/kubernetes-external-vault?in=vault/k
 https://deepsource.io/blog/setup-vault-kubernetes/
 
 https://github.com/Boostport/kubernetes-vault/blob/main/best-practices.md
+
+https://github.com/hashicorp/vault-k8s
