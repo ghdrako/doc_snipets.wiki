@@ -50,3 +50,12 @@ vault write auth/approle/login \
 role_id=db02de05-fa39-4855-059b-67221c5c2f63 \    
 secret_id=6a174c20-f6de-a53c-74d2-6018fcceff64
 ```
+The default path is /approle. The default endpoint is auth/approle/login.
+
+```
+$ curl \    --request POST \    
+--data '{"role_id":"988a9df-...","secret_id":"37b74931..."}' \    
+http://127.0.0.1:8200/v1/auth/approle/login
+```
+The response will contain the token at auth.client_token.
+
