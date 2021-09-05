@@ -70,8 +70,18 @@ Class character
 echo abc123| grep --color "[ab]"
 echo abc123| grep --color "[a-z]"
 echo abc123| grep --color "[1-3]"
-grep --color  "de[a-z]*" *.md # match developer designer ...
-grep --color  "de[[:alpha]]*" *.md # match developer designer ...
-
+grep --color  "de[a-z]*er" *.md # match developer designer ...
+grep --color  "de[[:alpha]]*er" *.md # match developer designer ...
+grep --color "[sS]pec" *.md 
+```
+Grouping using ()
+```
+grep --color -rE "(grey|gray)\'"  .  # escape single quote to not interprete
+grep --color -rE "(grey|gray)(\'|\")#?[[:digital]]+" .
 ```
 
+Exclude with flag -v
+```
+find examples/angular -name "*.js" | grep -v "node_modules" 
+find examples/angular -name "*.js" | grep -vE "node_modules|Spec" 
+```
