@@ -1,3 +1,5 @@
+http://www.freekb.net/Article?id=2389
+
 both slurp and fetch and both mention they are intended to get the remote file.
 
 The slurp module can be used the read the content of a file on a managed node (e.g. target system).
