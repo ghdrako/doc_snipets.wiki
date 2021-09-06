@@ -30,6 +30,7 @@ Surp module is used to get the content of foo.txt, and the register parameter st
 ```
 
 "content" is "bmV3IGxpbmUK" and encoding is "base64".
+
 ```
 - name: output the content of the 'out' variable
   debug:
@@ -58,7 +59,7 @@ split can be used to split the new lines.
 ```
 - set_fact:
     content: "{{ out['content'] | b64decode }}"
-```
+
 - set_fact:
     lines: "{{ content.split('\n') }}"
 ````
