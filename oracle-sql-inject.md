@@ -1,4 +1,7 @@
-DBMS_ASSERT(10g) package to sanitize the user inputs. 
+### Bind arguments
+
+
+### DBMS_ASSERT(10g) package to sanitize the user inputs. 
 
 The DBMS_ASSERT package is owned by SYS and contains seven subprograms.
 
