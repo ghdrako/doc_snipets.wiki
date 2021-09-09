@@ -11,3 +11,12 @@ QUALIFIED_SQL_NAME function | Veriies that the input string is a qualiied SQL na
 SCHEMA_NAME function | Verifies that the input string is an existing schema name
 SIMPLE_SQL_NAME function | Verifies that the input string is a simple SQL name
 SQL_OBJECT_NAME function | Verifies that the input parameter string is a qualiied SQL identiier of an existing SQL object
+
+
+ Make use of DBMS_ASSERT speciic exceptions to identify the actual exception
+raised by the bad inputs. The exceptions ORA44001 to ORA44004 are the
+DBMS_ASSERT exceptions:
+- ORA44001 stands for sys.dbms_assert.INVALID_SCHEMA_NAME
+- ORA44003 stands for sys.dbms_assert.INVALID_SQL_NAME
+- ORA44002 stands for sys.dbms_assert.INVALID_OBJECT_NAME
+- ORA44004 stands for sys.dbms_assert.QUALIFIED_SQL_NAME
