@@ -12,6 +12,18 @@ SCHEMA_NAME function | Verifies that the input string is an existing schema name
 SIMPLE_SQL_NAME function | Verifies that the input string is a simple SQL name
 SQL_OBJECT_NAME function | Verifies that the input parameter string is a qualiied SQL identiier of an existing SQL object
 
+Example
+```
+SELECT DBMS_ASSERT.ENQUOTE_LITERAL('KING') FROM DUAL;
+'KING'
+SELECT DBMS_ASSERT.ENQUOTE_NAME('KING') FROM DUAL;
+"KING"
+SELECT DBMS_ASSERT.SCHEMA_NAME('PLSQL') from dual;
+ORA-44001: invalid schema ...
+
+
+```
+
 
  Make use of DBMS_ASSERT speciic exceptions to identify the actual exception
 raised by the bad inputs. The exceptions ORA44001 to ORA44004 are the
