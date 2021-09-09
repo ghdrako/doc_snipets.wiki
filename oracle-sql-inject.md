@@ -1,6 +1,32 @@
 ### Bind arguments
+Dynamic SQL using concatenated inputs can substitute the concatenated parameter
+with a placeholder in the dynamic SQL or dynamic PL/SQL. At runtime, the
+placeholder can be replaced with an actual argument through the USING clause in the
+same positional order. Bind variables can successfully substitute the placeholders for
+the value operands in the WHERE clause.
 
+```
+CREATE OR REPLACE PROCEDURE P_SHOW_DEPT
+(P_ENAME VARCHAR2)
+IS
+CUR SYS_REFCURSOR;
+l_ename VARCHAR2(100);
+l_deptno NUMBER;
+BEGIN
+/*Open ref cursor for a dynamic query using a bind variable*/
+OPEN CUR FOR 'SELECT ename, deptno
+FROM employees
+WHERE ename = :bind' USING P_ENAME;
+LOOP
+*Fetch and display the results*/
+FETCH CUR INTO l_ename, l_deptno;
+EXIT WHEN cur%notfound;
+DBMS_OUTPUT.PUT_LINE(l_ename ||'--'|| l_deptno);
+END LOOP;
+END;
+/
 
+```
 ### DBMS_ASSERT(10g) package to sanitize the user inputs. 
 
 The DBMS_ASSERT package is owned by SYS and contains seven subprograms.
