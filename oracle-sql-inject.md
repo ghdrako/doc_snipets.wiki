@@ -10,5 +10,4 @@ NOOP | functions Overloaded function returns the value without any checking; doe
 QUALIFIED_SQL_NAME | function Veriies that the input string is a qualiied SQL name
 SCHEMA_NAME | function Veriies that the input string is an existing schema name
 SIMPLE_SQL_NAME | function Veriies that the input string is a simple SQL name
-SQL_OBJECT_NAME | function Veriies that the input parameter string is a qualiied
-SQL identiier of an existing SQL object| |
+SQL_OBJECT_NAME | function Veriies that the input parameter string is a qualiied SQL identiier of an existing SQL object
