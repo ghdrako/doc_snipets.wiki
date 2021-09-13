@@ -14,7 +14,7 @@ echo 'USERNAME:PASSWORD' | chpasswd
 
 ```
 #! /bin/bash 
-passwd -x -1 USERNAME   # lub chage -M -1 USERNAME
+passwd -x -1 USERNAME   # lub chage -M -1 USERNAME  ustawienie niewygasajacego hasla
 ```
 
 
