@@ -11,6 +11,14 @@ Before check if your firewall is set correctly.
 useradd -G sudo USERNAME 
 echo 'USERNAME:PASSWORD' | chpasswd
 ```
+
+```
+#! /bin/bash 
+passwd -x -1 USERNAME   # lub chage -M -1 USERNAME
+```
+
+
+
 7. - Click Save and then click RESET on the top of the page. You might need to wait for some time for the instance to reboot.
 8. - Click on 'Connect to serial port' in the page. 9 - In the new window, you might need to wait a bit and press on Enter of your keyboard once; then, you should see the login prompt. 10.. Login using the USERNAME and PASSWORD you provided.
 
