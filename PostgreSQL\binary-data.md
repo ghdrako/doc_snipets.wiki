@@ -10,6 +10,39 @@ The bytea type supports two external formats for input and output:
 ### Hex format
 encodes binary data as 2 hexadecimal digits per byte, most significant nibble first. The entire string is preceded by the sequence \x (to distinguish it from the escape format).
 ```
+
+
+SELECT e'string with a \0 byte';
+SELECT '{"a_json_object": "with_a_\u0000_byte"}'::jsonb;
+
+ SELECT convert_from('foo\000bar'::bytea, 'unicode');
+ select 'foo\000bar'::bytea
+ 
+  select position('\0'::bytea in 'foo\000bar'::bytea)
+  
+  select convert_from('\x03FF'::bytea, 'unicode');
+  
+  
+  
+select position('\000om'::bytea in 'Th\000omas'::bytea);
+select position('\00'::bytea in 'Th\000omas'::bytea); 
+ 
+  SELECT convert_from(e'foo0\0bar'::bytea, 'unicode');
+ 
+ 
+ SELECT REPLACE(e'ALA',"A","a");
+ 
+ SELECT
+	REPLACE (e'ABC AA \0', 'A', 'Z');
+	
+	
+select convert_from(metadata, 'UTF8');	
+	
+	
+	SELECT convert_from(E'\\xDEADBEEF'::bytea, 'unicode') as value
+	
+	SELECT E'\\x00000000'::bytea as value
+	
 SELECT E'\\xDEADBEEF';
 ```
 
