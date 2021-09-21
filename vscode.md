@@ -21,3 +21,22 @@ your user or workspace settings.
 
 If you need to run a command-line tool in the context of the folder you have open in VS Code, right-click the folder and
 select Open in Command Prompt (or Open in Terminal on macOS or Linux).
+
+### Zen Mode
+ Ctrl+K Z. To exit Zen mode, press double Esc. The transition
+to full screen can be disabled via zenMode.fullScreen. Zen mode can be
+further modified using the following settings: zenMode.hideStatusBar,
+zenMode.hideTabs, zenMode.fullScreen, zenMode.restore, and zenMode.
+centerLayout.
+
+### Editor Groups
+- Ctrl+PageDown go to the right editor.
+- Ctrl+PageUp go to the left editor.
+- Ctrl+Tab open the previous editor in the editor groupMRU list.
+- Ctrl+1 go to the leftmost editor group.
+- Ctrl+2 go to the center editor group.
+- Ctrl+3 go to the rightmost editor group.
+- Ctrl+F4 close the active editor.
+- Ctrl+K W close all editors in the editor group.
+- Ctrl+K Ctrl+W close all editors
+
