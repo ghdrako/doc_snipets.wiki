@@ -51,4 +51,14 @@ deactivate
 pip install -r requirements.txt
 ```
 ---
+### pipenv
+```
+$ pip install --user pipenv
+$ cd project_folder
+$ pipenv shell # create a virtual environment if one doesn’t already exist. Pipenv creates all your virtual environments in a default location.
+               # PIPENV_VENV_IN_PROJECT — If set, use .venv in your project directory instead of the global virtualenv manager pew.
+$ pipenv install requests
+$ pipenv run python main.py
+
+```
 
