@@ -33,6 +33,22 @@ Interpreter command and run the Terminal: Create New Integrated
 Terminal command (Ctrl+Shift+`)) to open a terminal with that
 environment activated. In the same terminal, run 
 ```
-pip freeze requirements.txt 
+pip freeze > requirements.txt 
 ```
 to create the requirements.txt file in your project folder.
+
+```
+# windows
+.\env\Scripts\activate
+where python
+...\env\Scripts\python.exe
+# linux
+source env/bin/activate
+which python
+deactivate
+```
+```
+pip install -r requirements.txt
+```
+---
+
