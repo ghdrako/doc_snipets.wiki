@@ -8,6 +8,13 @@ python3 -m venv .venv
 # You can also use py -3 -m venv .venv
 python -m venv .venv
 ```
+```
+python -m venv $VENV_PATH
+source $VENV_PATH/bin/activate
+pip install ...
+pip freeze > requirements.txt
+deactivate
+```
 
 - Windows:
 ```
