@@ -59,6 +59,33 @@ pip install -r requirements.txt
 ```
 ---
 ### pipenv
+After installing via package manager (homebrew, apt, dnf, etc.) or pip installing into an existing Python environment (recommended to install as a user-level utility, as with virtualenv), we can create a new pipenv project in our project directory with
+```
+$ pipenv --python $PYTHON_VERSION
+```
+which will initialize the project using the specified Python version
+
+o start with, this creates:
+
+    a Pipfile config file at the project home specifying Python version, sources, and any installed packages
+    a fresh virtual environment housed in the pipenv working directory
+
+To install a package, simply running
+```
+$ pipenv install $PACKAGE_NAME
+```
+will both install the package into the virtual environment, and write the package as a dependency into the Pipfile. This Pipfile is then all we need to rebuild the project elsewhere, rather than the requirements.txt used by other managers - simply running pipenv install on a directory with a Pipfile will recreate the environment. To activate the environment,
+```
+$ pipenv shell
+```
+
+Next, pipenv can do something fairly unique - it fully determines and specifies dependencies for the project.
+pipenv exhaustively builds out the dependency graph, flagging any issues and generating a validated Pipfile.lock for fully specifying every dependency in the project. We can trigger this manually for the requirements in our Pipfile with
+```
+$ pipenv lock
+```
+to pull the specifically requested packages from the Pipfile and generate the dependency graph for Pipfile.lock. While this does produce environments that can be deterministically reproduced, the dependency resolution can be quite complex, so pipenv environments are slower to write than using bare pip.
+will launch a new shell process using the project’s virtual environment.
 ```
 $ pip install --user pipenv
 $ cd project_folder
