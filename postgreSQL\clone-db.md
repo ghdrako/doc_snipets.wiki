@@ -5,6 +5,7 @@ SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity
 WHERE pg_stat_activity.datname = 'SOURCE_DB' AND pid <> pg_backend_pid();
 
 /* CLONE DATABASE TO NEW ONE(TARGET_DB) */
+/* CREATE DATABASE [Database to create] WITH TEMPLATE [Database to copy] OWNER [Your username]; */
 CREATE DATABASE TARGET_DB WITH TEMPLATE SOURCE_DB OWNER USER_DB;
 ```
 # PostgreSQL copy database from a server to another: 
