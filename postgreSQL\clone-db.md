@@ -12,7 +12,9 @@ CREATE DATABASE TARGET_DB WITH TEMPLATE SOURCE_DB OWNER USER_DB;
 
 1. Create a Dump file of the source database.
 ```
-pg_dump -U postgres -d source_database -f source_database.sql
+pg_dump -U postgres -d source_database -f source_database.sql  # in local serwer
+
+pg_dump -h [host address] -Fc -o -U [database user] <database name> > [dump file] # dump from remote server
 ```
 2. Copy the dump file to the remote server. 
 3. Create a new database in the remote server where you want to restore the database dump:
