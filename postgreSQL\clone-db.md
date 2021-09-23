@@ -18,7 +18,7 @@ pg_dump -U postgres -d source_database -f source_database.sql
 ```
 CREATE DATABASE target_database;
 ```
-4 Restore the dump file on the remote server: 
+4. Restore the dump file on the remote server: 
 ```
 psql -U postgres -d target_database -f source_database.sql
 ```
