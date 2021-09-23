@@ -1,11 +1,12 @@
 ### PostgreSQL copy database within the same server
+```
 /* KILL ALL EXISTING CONNECTION FROM ORIGINAL DB (sourcedb)*/
 SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity 
 WHERE pg_stat_activity.datname = 'SOURCE_DB' AND pid <> pg_backend_pid();
 
 /* CLONE DATABASE TO NEW ONE(TARGET_DB) */
 CREATE DATABASE TARGET_DB WITH TEMPLATE SOURCE_DB OWNER USER_DB;
-
+```
 # PostgreSQL copy database from a server to another: 
 
 1  Create a Dump file of the source database.
