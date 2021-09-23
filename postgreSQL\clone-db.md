@@ -9,12 +9,12 @@ CREATE DATABASE TARGET_DB WITH TEMPLATE SOURCE_DB OWNER USER_DB;
 ```
 # PostgreSQL copy database from a server to another: 
 
-1  Create a Dump file of the source database.
+1. Create a Dump file of the source database.
 ```
 pg_dump -U postgres -d source_database -f source_database.sql
 ```
-2 Copy the dump file to the remote server. 
-3 Create a new database in the remote server where you want to restore the database dump:
+2. Copy the dump file to the remote server. 
+3. Create a new database in the remote server where you want to restore the database dump:
 ```
 CREATE DATABASE target_database;
 ```
