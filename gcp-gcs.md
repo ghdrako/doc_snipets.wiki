@@ -13,3 +13,11 @@ Viewing the IAM policy for a bucket
 ```
 gsutil iam get gs://BUCKET_NAME
 ```
+
+```
+gcloud projects get-iam-policy my_project
+```
+
+```
+gcloud projects add-iam-policy-binding xxx --member "serviceAccount:xxx@xxx.iam.gserviceaccount.com" --role "roles/storage.objectViewer"
+```
