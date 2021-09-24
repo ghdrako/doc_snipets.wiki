@@ -9,3 +9,7 @@ List buckets
 ```
 gsutil ls
 ```
+Viewing the IAM policy for a bucket
+```
+gsutil iam get gs://BUCKET_NAME
+```
