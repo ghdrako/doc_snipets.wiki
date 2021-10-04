@@ -26,4 +26,8 @@ Versioning
 ```
 gsutil versioning set (on|off) gs://<bucket_name>...
 gsutil versioning get gs://<bucket_name>...   # Enable or suspend 
+
+# When Bucket versioning is enabled, we can get all versions of a file by typing
+gsutil ls -a gs://path/to/file
+
 ```
