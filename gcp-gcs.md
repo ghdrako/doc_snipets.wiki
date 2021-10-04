@@ -21,3 +21,9 @@ gcloud projects get-iam-policy my_project
 ```
 gcloud projects add-iam-policy-binding xxx --member "serviceAccount:xxx@xxx.iam.gserviceaccount.com" --role "roles/storage.objectViewer"
 ```
+
+Versioning
+```
+gsutil versioning set (on|off) gs://<bucket_name>...
+gsutil versioning get gs://<bucket_name>...   # Enable or suspend 
+```
