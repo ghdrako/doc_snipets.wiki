@@ -70,9 +70,9 @@ openssl dhparam -dsaparam -out dhparam.pem 4096
 ```
 
 ### Debugging Using OpenSSL
-https://www.sslshopper.com/ssl-checker.html verify that an SSL certificate is installed correctly,
-https://www.sslshopper.com/csr-decoder.html verify CSR
-https://www.sslshopper.com/ssl-converter.html converter
+* https://www.sslshopper.com/ssl-checker.html verify that an SSL certificate is installed correctly,
+* https://www.sslshopper.com/csr-decoder.html verify CSR
+* https://www.sslshopper.com/ssl-converter.html converter
 
 
 Check an MD5 hash of the public key to ensure that it matches with what is in a CSR or private key
