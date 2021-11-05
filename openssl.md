@@ -57,6 +57,12 @@ Convert a PEM certificate file and a private key to PKCS#12 (.pfx .p12)
 ```
 openssl pkcs12 -export -out certificate.pfx -inkey privateKey.key -in certificate.crt -certfile CACert.crt
 ```
+Convert a PEM certificate file and a private key to PKCS#12 (.pfx .p12) with alias 
+```
+openssl pkcs12 -export -in mykeycertificate.pem.txt -out mykeystore.pkcs12 -name myAlias -noiter -nomaciter
+```
+The generated KeyStore is mykeystore.pkcs12 with an entry specified by the myAlias alias. This entry contains the private key and the certificate provided by the -in argument. The noiter and nomaciter options must be specified to allow the generated KeyStore to be recognized properly by JSSE.
+
 
 check Diffie-Hellman primes via: 
 ```
