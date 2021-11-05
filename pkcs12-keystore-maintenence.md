@@ -112,3 +112,16 @@ openssl pkcs12 -in example.p12 -nokeys
 ```
 
 Where -in example.p12 is the keystore and -nokeys means only extract the certificates and not the keys.
+
+
+```
+openssl pkcs12 -export -in my-cert.crt -inkey my-priv-key.key -certfile my-ca-bundle -out my-pfx.pfx -name "alias"
+```
+```
+openssl pkcs12 -export -in <signed_cert_filename> -inkey <private_key_filename> -name ‘tomcat’ -out keystore.p12
+```
+```
+cat <signed_cert_filename> <intermediate.cert> [<intermediate2.cert>] > cert-chain.txt
+openssl pkcs12 -export -in cert-chain.txt -inkey <private_key_filename> -name ‘tomcat’ -out keystore.p12
+```
+
