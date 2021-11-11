@@ -22,8 +22,8 @@ wget -q https://registry.hub.docker.com/v1/repositories/debian/tags -O -  | sed 
 ````
 docker build -f Dockerfile1 -t api:v1 .
 docker run -itd -p 9090:8080 api:v1
-docker run -itd --rm -p 9090:8080 api:v1  # remove continer after exit
-docker run -itd --rm --name <container_name> -p 9090:8080 api:v1  # assign name - by defaut random name 
+docker run -itd --rm -p 9090:8080 api:v1  # -rm remove continer after exit
+docker run -itd --rm --name <container_name> -p 9090:8080 api:v1  # -name <container_name> assign name - by defaut random name 
 docker exec -it <container hash/name> sh   # start in container another process
 docker attach <container hash/name> # attach to container pocess
 
