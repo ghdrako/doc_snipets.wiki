@@ -4,6 +4,29 @@ Generate a new private key and Certificate Signing Request
 ```
 openssl req -out CSR.csr -new -newkey rsa:2048 -nodes -keyout privateKey.key
 ```
+Auto Generate a new private key and Certificate Signing Request
+```
+app.cnf:
+
+[ req ]
+default_bits = 2048
+distinguished_name = req_distinguished_name
+req_extensions = req_ext
+[ req_distinguished_name ]
+countryName = Country Name (2 letter code)
+stateOrProvinceName = State or Province Name (full name)
+localityName = Locality Name (eg, city)
+organizationName = Organization Name (eg, company)
+organizationalUnitName = Organization Unit Name (eg, company unit)
+commonName = Common Name (e.g. server FQDN or YOUR name)
+emailAddress = E-mail address
+[ req_ext ]
+subjectAltName = @alt_names
+[alt_names]
+-----------
+ openssl req -new -newkey rsa:2048 -nodes -keyout app.key -out app.csr -config app.cnf
+```
+
 Generate a self-signed certificate (see How to Create and Install an Apache Self Signed Certificate for more info)
 ```
 openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout privateKey.key -out certificate.crt
