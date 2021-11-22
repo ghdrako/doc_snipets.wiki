@@ -1,15 +1,26 @@
 ```
 gcloud init
+gcloud info
+
+Config file:
+C:\Users\username\AppData\Roaming\gcloud\configurations
+~/.config/gcloud/configurations
 ```
 ### Project
 ```
 gcloud projects list
 gcloud config configurations list
+gcloud config configurations create [NAME]
 gcloud config configurations activate [NAME]
+or
+set CLOUDSDK_ACTIVE_CONFIG_NAME=dev
+or
+gcloud compute instances list --configuration=dev
 ```
 
 ```
 gcloud config set project PROJECT
+gcloud config set core/account user2@example.com
 gcloud config set compute/zone europe-west3-c
 gcloud config set compute/region europe-west3
 gcloud config unset project
@@ -23,6 +34,7 @@ gcloud config set account `ACCOUNT`
 ```
 gcloud --project something-staging-2587 compute ssh my_vm
 gcloud compute instances list
+gcloud compute instances list --configuration=dev
 gcloud compute addresses list
 gcloud compute instances describe VM_NAME
 gcloud compute instances start VM_NAME
