@@ -65,6 +65,7 @@ gsutil cp Upload and Download File/Object and
 gsutil cp local-location/filename gs://bucketname/
 gsutil cp -r folder-name gs://bucketname/
 gsutil -m cp -r folder-name gs://bucketname
+gsutil -o GSUtil:parallel_composite_upload_threshold=150M cp ./localbigfile gs://your-bucket
 
 gsutil cp gs://bucketname/filename local-location       # download file from GS to local
 gsutil cp -r gs://bucketname/folder-name local-location # download folder from GS
