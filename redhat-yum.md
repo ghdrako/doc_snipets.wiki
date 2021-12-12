@@ -27,6 +27,7 @@ service yum-cron status
 Searching Packages
 ```
 yum search term…
+yum search vim gvim emacs
 ```
 ### Listing Packages
 ```
@@ -39,4 +40,49 @@ yum list available
 yum list available gstreamer\*plugin\*
 yum grouplist
 yum repolist
+```
+### 
+```
+yum info package_name
+yum info abrt
+yumdb info package_name
+yumdb info yum
+repoquery --list package_name
+```
+### Installing Individual Packages
+```
+yum install package_name
+yum install package_name package_name
+yum install sqlite.i686
+yum install perl-Crypt-\*
+yum install /usr/sbin/named  
+```
+
+### Extra Packages for Enterprise Linux (EPEL)
+
+### Install a repository .rpm
+```
+yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+```
+
+### Set up only a section of a repository
+```
+$ sudo yum -y install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
+$ sudo yum-config-manager --disable remi-php54
+$ sudo yum-config-manager --enable remi-php72
+```
+
+### Manually set up a repository
+create a .repo file within /etc/yum.repo.d
+```
+nano /etc/yum.repo.d/mysql57-community.repo
+[mysql57-community]
+name=MySQL 5.7 Community Server
+baseurl=http://repo.mysql.com/yum/mysql-5.7-community/el/7/$basearch/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql
+
+
+yum-config-manager mysql57-community #  verify that repo is configured properly
 ```
