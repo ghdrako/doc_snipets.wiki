@@ -11,11 +11,38 @@ select pg_database_size('<db_name>');
 \c <db_name> -- connect to db or if not exist create 
 
 CREATE DATABASE my_database WITH OWNER my_user;
+CREATE DATABASE test_db WITH OWNER = test_usr ENCODING = 'UTF8' TABLESPACE = test_tbs LC_COLLATE = 'pl_PL.utf8' LC_CTYPE = 'pl_PL.utf8' CONNECTION LIMIT = -1;
 
 createdb <db_name> -- Note that outside the PostgreSQL console you can also create a database with createdb
 
 ALTER USER my_user CREATEDB; -- give a user the ability to create new databases
+
+ALTER DATABASE name RENAME TO new_name;     # change db name - nie moze byc polaczen do bazy
+ALTER DATABASE moja_baza OWNER TO postgres; # change db owner
+
+
+select pg_size_pretty(pg_database_size('dvdrental'));  # specified db size
+SELECT pg_database_size('dvdrental');
+
 ````
+----------------
+### Tablespace
+```
+----------------
+CREATE TABLESPACE test_tbs OWNER test_usr LOCATION '/pgqdata/cdl/PostgreSQL/9.2/data';
+ALTER DATABASE test_baza SET TABLESPACE test_tbs;
+
+```
+
+------------
+### Schemas
+------------
+```
+CREATE SCHEMA test_schema;
+\dn
+\dn+
+```
+
 ------------------
 ### List objecs in db:
 ------------------
