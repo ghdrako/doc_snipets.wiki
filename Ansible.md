@@ -31,4 +31,5 @@ ansible_user=dev
 ```
 ```
 ansible -m ping -i hosts all
+ansible -m copy -a ‘src=hello.txt dest=/home/dev’ -i hosts all
 ```
