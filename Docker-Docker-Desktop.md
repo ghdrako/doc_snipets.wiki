@@ -94,7 +94,7 @@ wsl -u akepka whoami
 ```
 # List distro
 wsl --list --verbose --all
-wsl --list –running
+wsl --list --running
 # Run distro
 wsl                                # lunch default distro
 wsl --distribution Ubuntu-20.04    # lunch specific distro
