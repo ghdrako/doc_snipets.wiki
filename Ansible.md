@@ -17,7 +17,7 @@ ansible --version
 ### Inventory 
 hosts
 ```
-all:vars]
+[all:vars]
 
 ansible_user=dev
 
