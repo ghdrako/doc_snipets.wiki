@@ -10,8 +10,10 @@ sudo pip3 install ansible
 sudo pip3 install ansible[azure]
 ```
 ### Inventory 
-hosts
+The default location for inventory is a file called /etc/ansible/hosts. You can specify a different inventory file at the command line using the -i <path> option. 
+
 ```
+# hosts
 [frontends]
 testserver ansible_host=192.168.1.13 ansible_port=22 myvar="This is inventory file."
 ```
