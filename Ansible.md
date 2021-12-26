@@ -29,3 +29,6 @@ ansible_user=dev
 
 192.168.0.2
 ```
+```
+ansible -m ping -i hosts all
+```
