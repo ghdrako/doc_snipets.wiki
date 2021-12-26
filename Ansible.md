@@ -1,4 +1,4 @@
-### Install on Ubuntu wsl
+### Install on Ubuntu distro - wsl2
 ```
 sudo apt-add-repository ppa:ansible/ansible
 sudo apt-get update
@@ -9,27 +9,15 @@ sudo pip3 install pyvmomi
 sudo pip3 install ansible
 sudo pip3 install ansible[azure]
 ```
-
-```
-ansible --version
-```
-
 ### Inventory 
 hosts
 ```
-[all:vars]
-
-ansible_user=dev
-
-[server1]
-
-192.168.0.1
-
-[server2]
-
-192.168.0.2
+[frontends]
+testserver ansible_host=192.168.1.13 ansible_port=22 myvar="This is inventory file."
 ```
+### Ansible commandline
 ```
+ansible --version
 ansible -m ping -i hosts all
 ansible -m copy -a 'src=hello.txt dest=/home/dev' -i hosts all
 ansible testserver -i hosts -m ping
@@ -44,5 +32,8 @@ ansible testserver -i hosts -m apt -a name=nginx -b --e ansible_sudo_pass=xxxx
 ansible testserver -i hosts -m apt -a name=nginx state=present -b --e ansible_sudo_pass=xxxx
 ansible testserver -i hosts -m service -a name=nginx state=stop -b --e ansible_sudo_pass=xxxx
 ansible testserver -i hosts -m service -a name=nginx state=stoped -b --e ansible_sudo_pass=xxxx
-
+```
+### Ansible playbook
+```
+ansible-playbook -i hosts vars_playbook.yml -e "myvar='Command line var'"
 ```
