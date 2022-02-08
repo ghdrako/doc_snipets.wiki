@@ -1,0 +1,1 @@
+base64 cert.pem -w 0 > cert.pem.b64
