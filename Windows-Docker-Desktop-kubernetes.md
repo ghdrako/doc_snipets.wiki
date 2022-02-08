@@ -2,7 +2,7 @@
 ```
 kubectl get nodes
 ```
-External IP is none - but is ip host mashine
+External IP is none - but is ip host machine
 
 
 Show kubernetes container  - by default docker container ls not show 
