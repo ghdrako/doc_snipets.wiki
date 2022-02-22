@@ -146,5 +146,18 @@ around x 1st 2nd
 before
 x(): Passed 1st and 2nd
 after
+```
 
+```
+function x() {
+  echo "Hello world"
+}
+
+function around() {
+  echo "before"
+  var=$($1)
+  echo "after $var"
+}
+
+around x
 ```
