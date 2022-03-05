@@ -19,5 +19,8 @@ Command | Action | Comments
 :q, ctrl-c | Exit
 :po⏎       | View a Kubernetes resource using singular/plural or short-name
 shift-f    | port forward
-
-
+ctrl-d     | remove resource
+esc        | Bails out of view/command/filter mode
+/filter⏎   | Filter out a resource view given a filter | Regex2 supported ie fred|blee to filter resources named fred or blee
+/! filter⏎ | Inverse regex filer
+/-l label-selector⏎ | Filter resource view by labels
