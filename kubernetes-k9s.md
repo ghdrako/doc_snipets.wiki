@@ -18,6 +18,6 @@ Command | Action | Comments
 ?          |  Show active keyboard mnemonics and help
 :q, ctrl-c | Exit
 :po⏎       | View a Kubernetes resource using singular/plural or short-name
-shift f    | port forward
+shift-f    | port forward
 
 
