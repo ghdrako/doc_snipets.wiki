@@ -66,3 +66,12 @@ $ git branch
 $ git remote add win32 git://example.com/users/joe/myproject-win32-port
 $ git branch -a
 ```
+
+#### Using Git Switch
+If daves_branch exists on the remote repository, but not on your local branch, you can simply type:
+```
+git switch daves_branch
+```
+Since you do not have the branch locally, this will automatically make switch look on the remote repo. It will then also automatically set up remote branch tracking.
+
+Note that if daves_branch doesn't exist locally you'll need to git fetch first before using switch
