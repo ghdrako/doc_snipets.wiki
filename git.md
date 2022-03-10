@@ -39,11 +39,12 @@ cd ~
 touch .bashrc
 add line: export TERM=cygwin
 ```
-
+```
 gitk   - GUI
 git status
+```
 -------------------------
-
+### Clone all remote branches in Git
 ```
 $ git clone git://example.com/myproject
 $ cd myproject
