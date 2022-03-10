@@ -29,7 +29,7 @@ git init
 git add .   – dodaj wszyskie zmiany w biezacym katalogu do projektu
 git commit –m „Initial commit”
 ```
-List chan ges
+List changes
 ```
 git log
 ```
@@ -42,3 +42,26 @@ add line: export TERM=cygwin
 
 gitk   - GUI
 git status
+-------------------------
+
+```
+$ git clone git://example.com/myproject
+$ cd myproject
+$ git branch
+* master
+$ git branch -a
+* master
+  remotes/origin/HEAD
+  remotes/origin/master
+  remotes/origin/v1.0-stable
+  remotes/origin/experimental
+$ git checkout origin/experimental
+$ git checkout experimental
+$ git branch
+* experimental
+  master
+#You can actually track more than one remote repository using git remote.
+
+$ git remote add win32 git://example.com/users/joe/myproject-win32-port
+$ git branch -a
+```
