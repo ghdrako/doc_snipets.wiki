@@ -149,6 +149,7 @@ kubectl port-forward svc/my-service 5000:my-service-port  # listen on local port
 
 kubectl port-forward deploy/my-deployment 5000:6000       # listen on local port 5000 and forward to port 6000 on a Pod created by <my-deployment>
 kubectl exec deploy/my-deployment -- ls                   # run command in first Pod and first container in Deployment (single- or multi-container cases)
+kubectl get svc my-service -o jsonpath='http://{.status.loadBalancer.ingress[0].*}:8080' # get url from EXTERNAL-IP
 ```
 ### Interacting with Nodes and cluster
 ```
