@@ -80,7 +80,9 @@ kubectl get events --sort-by=.metadata.creationTimestamp
 # Compares the current state of the cluster against the state that the cluster would be in if the manifest was applied.
 kubectl diff -f ./my-manifest.yaml
 
+# Show pod ip adres in 2 ways
 kubectl get pod -l app=numbers-api -o custom-columns=NAME:metadata.name,POD_IP:status.podIP
+kubectl get pod -l app=numbers-api -o jsonpath='{.item[0].status.podIP}'
 
 ```
 
