@@ -109,6 +109,7 @@ kubectl get pods  -n mynamespace --no-headers=true | awk '/pattern1|pattern2/{pr
 
 ### Interacting with running Pods
 ```
+kubectl wait --for=condition=Ready pod -l app=numbers-web # oczekiwanie az pod z labelka app=numbers-web wystartuje
 kubectl logs my-pod                                 # dump pod logs (stdout)
 kubectl logs -l name=myLabel                        # dump pod logs, with label name=myLabel (stdout)
 kubectl logs my-pod --previous                      # dump pod logs (stdout) for a previous instantiation of a container
