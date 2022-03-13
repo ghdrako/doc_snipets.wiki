@@ -21,7 +21,6 @@ Command | Action | Comments
 shift-f    | port forward
 :pf ctrl-d | remove port forward
 ctrl-d     | remove resource
-ctrl-l     | show logs highlited object
 esc        | Bails out of view/command/filter mode
 /filter⏎   | Filter out a resource view given a filter | Regex2 supported ie fred|blee to filter resources named fred or blee
 /! filter⏎ | Inverse regex filer
