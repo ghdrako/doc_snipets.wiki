@@ -16,21 +16,6 @@ locals {
 ```
 
 ```
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-	
 resource "azurerm_virtual_network" "vnet" {
   name                = "vnet-westus2"
   resource_group_name = azurerm_resource_group.rg.name
@@ -46,7 +31,8 @@ resource "azurerm_virtual_network" "vnet" {
     }
   }
 }
-```
+``
+``
 
 
 
