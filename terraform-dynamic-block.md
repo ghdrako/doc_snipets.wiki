@@ -1,4 +1,23 @@
 Terraform dynamic blocks are used to create repeatable nested blocks inside an argument. These dynamic blocks represent separate objects that are related or embedded with the containing object. Dynamic blocks are a lot like the for expression except dynamic blocks iterate over complex values.
+
+
+1. Collection
+2. Iterator
+3. Content
+
+```
+#Syntax
+dynamic "my_dynamic_block" {
+  for_each = list | map | set
+  iterator = iterator_name
+  content {
+    key = iterator_name.value
+  }  
+}
+```
+
+
+
 ```
 locals {
   subnets = [
