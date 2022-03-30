@@ -58,7 +58,7 @@ So when this one is added:
 ````
 data "google_project" "project" {}
 ````
-iproject number should be accessible using:
+project number should be accessible using:
 ````
 data.google_project.project.number
 ````
