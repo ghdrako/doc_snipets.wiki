@@ -62,3 +62,19 @@ project number should be accessible using:
 ````
 data.google_project.project.number
 ````
+
+use google_client_config data-source to access the configuration of the provider.
+
+First, add the following data-source block to main.tf:
+````
+data "google_client_config" "current" {}
+````
+Then, you would be able to access the project_id as below:
+````
+output "project_id" {
+  value = data.google_client_config.current.project
+}
+````
+For more information, please refer to: https://www.terraform.io/docs/providers/google/d/client_config.html
+
+Share
