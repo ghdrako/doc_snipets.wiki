@@ -51,7 +51,7 @@ data "google_compute_instance" "example" {
   zone = "us-central1-a"
 }
 ````
-GCP
+### GCP
 The project number is found in the google_project data-source (https://www.terraform.io/docs/providers/google/d/project.html).
 
 So when this one is added:
