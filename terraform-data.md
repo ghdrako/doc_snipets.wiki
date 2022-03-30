@@ -1,5 +1,6 @@
 https://www.terraform.io/docs/configuration/data-sources.html
 https://registry.terraform.io/providers/hashicorp/google/latest/docs
+https://registry.terraform.io/providers/hashicorp/google/latest/docs/data-sources/project
 
 **Terraform data sources**  allow you to extract output or information from already existing resources that got provisioned by any other Terraform configuration, or manually or by any other means.
 
