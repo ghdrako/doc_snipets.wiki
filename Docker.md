@@ -79,6 +79,8 @@ pid =$(docker inspect -f '{{.State.Pid}} <contener>)
 strace -p $(pgrep -P $pid)
 #aby bylo mozliwe sledzenie wywolan systemowych kontenera z hosta, kontener musi byc urchomiony z opcja --pid=host
 
+docker inspect -f {{.nazwa}} <kontener>  # wyswietlic okreslone pole
+
 ````
 ---------------------
 ### Monitoring
