@@ -25,7 +25,7 @@ docker run -itd -p 9090:8080 api:v1
 docker run -itd --rm -p 9090:8080 api:v1  # -rm remove continer after exit
 docker run -itd --rm --name <container_name> -p 9090:8080 api:v1  # -name <container_name> assign name - by defaut random name 
 docker exec -it <container hash/name> sh   # start in container another process - in examle comman line sh
-docker exec -it <container hash/name> /bin/bash
+docker exec -it <container hash/name> /bin/bash # wystartowanie i uruchomienie powloki w kontenerze -t otwarcie teminala -i interaktywne wprowadzanie polecen
 docker attach <container hash/name> # attach to container pocess
 
 docker run <image> python -c 'print("Hello")'
