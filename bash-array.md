@@ -20,15 +20,15 @@
 Print all elements from a plain array:
 ```
 for i in "${names[@]}"; do
-echo "Hello $i"
+  echo "Hello $i"
 done
 ```
 Print keys and values of all elements from a key/value array:
 ```
 for key in "${!score[@]}"; do
-echo $key
+  echo $key
 done
 for val in "${score[@]}"; do
-echo $val
+  echo $val
 done
 ```
