@@ -216,6 +216,15 @@ fi
 [[ -n STRING ]]        # Not empty string
 [[ STRING =~ STRING ]] # Regular expression match
 ```
+```
+#File Conditions
+[[ -f FILE ]] # Is a file
+[[ -d FILE ]] # Is a directory
+[[ -e FILE ]] # Exists
+[[ -r -w -x FILE ]] # Is readable, Writable, executable
+[[ -h FILE ]] # Is symbolic link
+
+```
 
 
 ### Aliases
