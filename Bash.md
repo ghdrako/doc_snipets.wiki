@@ -215,7 +215,7 @@ fi
 [[ -z STRING ]]        # Empty string
 [[ -n STRING ]]        # Not empty string
 [[ STRING =~ STRING ]] # Regular expression match
-
+```
 
 
 ### Aliases
