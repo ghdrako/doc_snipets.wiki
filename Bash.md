@@ -1,3 +1,8 @@
+### Bash header
+```
+#!/usr/bin/env bash
+```
+
 ### Built-in variables:
 ```
 echo "Last program's return value: $?"
