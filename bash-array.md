@@ -16,3 +16,19 @@
   ${#arr[*]}        # Number of items in the array
   ${#arr[0]}        # Length of item zero
 ```
+
+Print all elements from a plain array:
+```
+for i in "${names[@]}"; do
+echo "Hello $i"
+done
+```
+Print keys and values of all elements from a key/value array:
+```
+for key in "${!score[@]}"; do
+echo $key
+done
+for val in "${score[@]}"; do
+echo $val
+done
+```
