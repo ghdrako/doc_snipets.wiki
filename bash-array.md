@@ -3,6 +3,14 @@
  arr=(Hello World)
 ```
 ```
+names=('Alex' 'Ada' 'Alexandra')
+names+=('Soto') # Appends element
+unset names[3] # Removes element
+echo ${names[0]} # Alex
+echo ${names[@]} # Alex Ada Alexandra
+echo ${#names[@]} # 3 
+```
+```
   arr[0]=Hello
   arr[1]=World
 ```
