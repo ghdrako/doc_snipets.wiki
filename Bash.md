@@ -223,9 +223,13 @@ fi
 [[ -e FILE ]] # Exists
 [[ -r -w -x FILE ]] # Is readable, Writable, executable
 [[ -h FILE ]] # Is symbolic link
-
 ```
-
+```
+# Boolean conditions:
+a|[[ ! EXPR ]] |Not
+a|[[ BOOL && BOOL ]] |And
+a|[[ BOOL || BOOL ]] |OR
+```
 
 ### Aliases
 ```
