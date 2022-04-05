@@ -199,6 +199,24 @@ fi
 # which are subtly different from single [ ].
 # See http://www.gnu.org/software/bash/manual/bashref.html#Conditional-Constructs for more on this.
 ```
+```
+# Numeric Conditions
+[[ NUM -eq NUM ]] Equal
+[[ NUM -ne NUM ]] Not equal
+[[ NUM -lt NUM ]] Less than
+[[ NUM -le NUM ]] Less than or equal to
+[[ NUM -gt NUM ]] [[ NUM -ge NUM ]] Greater than or equal to
+```
+
+```
+# String Conditions
+[[ STRING == STRING ]] # Equal
+[[ STRING != STRING ]] # Not Equal
+[[ -z STRING ]]        # Empty string
+[[ -n STRING ]]        # Not empty string
+[[ STRING =~ STRING ]] # Regular expression match
+
+
 
 ### Aliases
 ```
