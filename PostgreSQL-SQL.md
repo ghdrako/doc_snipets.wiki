@@ -38,4 +38,15 @@ with x as (
 INSERT INTO users_a
     SELECT * FROM x;
 
+-- move yet-to-start todo items from 2020 to 2021
+WITH ah_well AS (
+    DELETE FROM todos_2020
+          WHERE NOT started
+      RETURNING *
+)
+INSERT INTO todos_2021
+            SELECT * FROM ah_well;
+
 ````
+
+https://pgdash.io/blog/postgres-tips-and-tricks.html
