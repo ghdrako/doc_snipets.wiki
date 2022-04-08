@@ -24,9 +24,18 @@ newline
 select $$Maria’s dogs$$ As col; --If a string contains many single quotes or backslashes then Postgres has an alternative called “dollar quoting”.
 ````
 
-### search evry colum in table
+### search every colum in table
 ````
 select * from table where a ~ '...' or b ~ '...' or c ~ '...
 select u from pg_user u limit 1; -- Pg has ROW datatype(s) – basically single value which contains many fields 
 select u.* from pg_user u where u::text ~ '22';
+````
+### move data from table to other table
+````
+with x as (
+    DELETE FROM users_old WHERE username < 'b' returning *
+)
+INSERT INTO users_a
+    SELECT * FROM x;
+
 ````
