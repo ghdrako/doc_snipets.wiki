@@ -1,0 +1,1 @@
+https://www.depesz.com/2017/02/07/waiting-for-postgresql-10-logical-replication/
