@@ -263,7 +263,14 @@ output "map" {
   value = aws_security_group.map
 }
 ```
-
+change iterator name using iterator = <new name>
+```
+dynamic "ingress" {
+    for_each = local.map
+    # normally would be "ingress" here, but we're overriding the name
+    iterator = each
+    content {
+```
 
 **Multi-level Nested Block Structures**
 ```
