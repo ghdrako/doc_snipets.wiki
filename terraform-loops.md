@@ -1,7 +1,7 @@
 Loops supported by Terraform:
 * count: Looping over resources
-* for_each: Looping over resources and 
-* dynamic block: for each  inline blocks within a resource
+* for_each: Looping over resources and argument must be a map or set of string. The magical object is each. This magical object is an iterator wrapper object. To access the direct object, you use .key and .value.
+* dynamic block: for each  inline blocks within a resource. The magical object name corresponds to the original configuration name: dynamic <name> {}
 * for: Looping over defined lists and maps
 
 ***
@@ -165,6 +165,42 @@ resource "aws_elastic_beanstalk_environment" "tfenvtest" {
 }
 ```
 
+Facts:
+* content {} contanin block of code which is iterate
+* Terraform magically provides an <name> object. The object name matches the dynamic argument : dynamic <name> {}.
+* The <name> object is a wrapper iterator object that contains info for each element that was assigned with for_each 
+
+```
+locals {
+  rules = [{
+    description = "description 0",
+    port = 80,
+    cidr_blocks = ["0.0.0.0/0"],
+  },{
+    description = "description 1",
+    port = 81,
+    cidr_blocks = ["10.0.0.0/16"],
+  }]
+}
+resource "aws_security_group" "attrs" {
+  name        = "demo-attrs"
+  description = "demo-attrs"
+
+  dynamic "ingress" {
+    for_each = local.rules
+    content {
+      description = ingress.value.description
+      from_port   = ingress.value.port
+      to_port     = ingress.value.port
+      protocol    = "tcp"
+      cidr_blocks = ingress.value.cidr_blocks
+    }
+  }
+}
+
+```
+Above localy structure data is List of Maps. The ingress object is a wrapper object described in the previous example. The ingress.value unravels the wrapper object and contains each element of the List, which is a Map. The ingress.key was not used because it contains the index number and is not very useful.
+
 ```
 resource "azurerm_virtual_network" "vnet" {
   name                = var.vnet_name
@@ -194,6 +230,41 @@ variable "subnet_names" {
 }
 
 ```
+Above local data structure is map of map
+```
+locals {
+  map = {
+    "description 0" = {
+      port = 80,
+      cidr_blocks = ["0.0.0.0/0"],
+    }
+    "description 1" = {
+      port = 81,
+      cidr_blocks = ["10.0.0.0/16"],
+    }
+  }
+}
+resource "aws_security_group" "map" {
+  name        = "demo-map"
+  description = "demo-map"
+
+  dynamic "ingress" {
+    for_each = local.map
+    content {
+      description = ingress.key # IE: "description 0"
+      from_port   = ingress.value.port
+      to_port     = ingress.value.port
+      protocol    = "tcp"
+      cidr_blocks = ingress.value.cidr_blocks
+    }
+  }
+}
+output "map" {
+  value = aws_security_group.map
+}
+```
+
+
 **Multi-level Nested Block Structures**
 ```
 variable "load_balancer_origin_groups" {
