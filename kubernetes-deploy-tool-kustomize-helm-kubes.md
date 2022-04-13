@@ -1,0 +1,4 @@
+kubectl
+kustomize
+helm
+kubes
