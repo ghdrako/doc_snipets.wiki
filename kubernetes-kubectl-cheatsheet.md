@@ -83,6 +83,8 @@ kubectl diff -f ./my-manifest.yaml
 # Show pod ip adres in 2 ways
 kubectl get pod -l app=numbers-api -o custom-columns=NAME:metadata.name,POD_IP:status.podIP
 kubectl get pod -l app=numbers-api -o jsonpath='{.item[0].status.podIP}'
+# get multiple type resource
+$ kubectl get pod,svc,deploy -n simple
 
 ```
 
