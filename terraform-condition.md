@@ -1,0 +1,45 @@
+### Ternary operator
+```
+output "b1" {
+  value = contains(["a","b","c"], "d") ? "is true" : "is false"
+}
+output "b2" {
+  value = keys({a: 1, b: 2, c: 3}) == ["a","b","c"] ? "is true" : "is false"
+}
+output "b3" {
+  value = contains(keys({a: 1, b: 2, c: 3}), "b") ? "is true" : "is false"
+}
+$ terraform apply -auto-approve
+Outputs:
+
+b1 = is false
+b2 = is true
+b3 = is true
+```
+### Ternary: Multi-line Expression Caveat
+You mast wrapping the multi-line ternary expressions with (...)
+```
+output "c3" {
+  value = (
+            contains(["a","b","c"], "d")
+              ? "is true"
+              : "is false"
+          )
+}
+```
+
+# Count Technique
+```
+variable "create1" {
+  default = true
+}
+resource "random_pet" "pet1" {
+  count = var.create1 ? 1 : 0
+  length = 2
+}
+output "pet1" {
+  value = random_pet.pet1
+}
+```
+Using the Terraform count attribute is that the result of the resource declaration is no longer a single element. It’s an Array. 
+
