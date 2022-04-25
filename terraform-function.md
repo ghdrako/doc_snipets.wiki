@@ -48,5 +48,6 @@ to access element in the list
 list = ["ala","ela","ola"]
 # ${element(var.list, 0)} == ala
 # ${element(var.list, 1)} == ela
-# ${element(var.list, 0)} == ola
+# ${element(var.list, 2)} == ola
+# ${element(var.list, 3)} == ala  - rotuje znowu od zera
 ```
