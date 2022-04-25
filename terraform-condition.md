@@ -46,7 +46,7 @@ Using the Terraform count attribute is that the result of the resource declarati
 ### Another example
 ```
 locals {
-  make_bucket = "${var.create_bucket == "true" ? True : false}"
+  make_bucket = "${var.create_bucket == "true" ? true : false}"
 }
 
 resource "google_storage_bucket" "twinkiebucket" {
