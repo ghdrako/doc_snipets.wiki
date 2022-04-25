@@ -5,4 +5,29 @@
 4) test it 
 
 Actions that are done inside a null_resource are nto managed by Terraform. If you decide to call a command to create resources in your null_resource, Terraform will not know about the resource creation and therefore can't manage its lifecycle and state.
+
+
+### Example
+Trigger argument allowes us to specyfy arbitrary set of values that when change , will cause a resource to be replaced. In this examle when instanses id will change then "remote-exec" provide will be re-run on instances of the cluster required reprovisioning. In bootstrap script run on any instance onf the cluster.
+```
+resource "aws_instance" "prod_cluster" {
+  count = 4
+# ...
+}
+
+resource "null_resource" "prod_cluster" {
+  triggers = {
+    cluster_instance_ids = join("," aws_instance.prod_cluster.*.id)
+  }
+  connection {
+    host = element(aws_instance.prod_cluster.*.public_ip, 0)
+  }
+  provisioner "remote-exec" {
+    inline = [
+      "prd_cluster.sh ${join(" ", aws_instance.prod_cluster.*.provate_ip)}",
+    ]
+  }
+}
+
+```
  
