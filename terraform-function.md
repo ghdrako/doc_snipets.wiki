@@ -27,8 +27,7 @@ locals {
 }
 ```
 
-### matchkeys
-*) https://www.terraform.io/language/functions/matchkeys
+### matchkeys https://www.terraform.io/language/functions/matchkeys
 Filters a list of values with corrosponding keys and returms onyl values that have keys in the search list
 ```
 matchkeys(valueslist, keyslist, searchset)
