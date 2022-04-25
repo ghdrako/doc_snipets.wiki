@@ -43,3 +43,16 @@ output "pet1" {
 ```
 Using the Terraform count attribute is that the result of the resource declaration is no longer a single element. It’s an Array. 
 
+### Another example
+```
+locals {
+  make_bucket = "${var.create_bucket == "true" ? True : false}"
+}
+
+resource "google_storage_bucket" "twinkiebucket" {
+  count   = "${local.make_bucket ? 1 : 0}"
+  name    = "${var.bucket_name}'
+  project = "${var.project_name}" 
+}
+```
+
