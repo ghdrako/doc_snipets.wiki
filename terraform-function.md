@@ -19,3 +19,25 @@ ay
 > lookup({a="ay", b="bee"}, "c", "what?")
 what?
 ```
+
+### format
+```
+locals {
+  hostname = "${format("%s-%s-%s-%s-%04d-%s", var.region, var.env. var.app, var.type, var.cluster_id, var.id)}"
+}
+```
+
+### matchkeys
+Filters a list of values with corrosponding keys and returms onyl values that have keys in the search list
+```
+matchkeys(valueslist, keyslist, searchset)
+```
+```
+instances = [
+  "${matchkeys(
+    google_compute_instance.compute_instance.*.self_link,
+    google_compute_instance.compute_instance.*.zone,
+    data.google_compute_zones.avaliable.name[0])
+    }"
+]
+```
