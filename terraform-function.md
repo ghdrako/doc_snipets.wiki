@@ -21,6 +21,7 @@ what?
 ```
 
 ### format
+help format string
 ```
 locals {
   hostname = "${format("%s-%s-%s-%s-%04d-%s", var.region, var.env. var.app, var.type, var.cluster_id, var.id)}"
