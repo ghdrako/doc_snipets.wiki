@@ -1,0 +1,1 @@
+All terraform state subcommands that modify the state write backup files. The path of these backup file can be controlled with -backup.
