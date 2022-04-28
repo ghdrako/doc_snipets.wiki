@@ -5,3 +5,8 @@ All terraform state subcommands that modify the state write backup files. The pa
 $ terraform state list aws_instance.bar  # Filtering by Resource
 $ terraform state list module.elb        # Filtering by Module
 $ terraform state list -id=sg-1234abcd   # Filtering by ID
+```
+* **terraform state rm** command is use to "forgot"/untrack resource fro terraform state
+```
+terraform state rm 'packet_device.worker'
+```
