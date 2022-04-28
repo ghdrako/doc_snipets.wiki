@@ -6,7 +6,7 @@ Loops supported by Terraform:
 
 Limitation:
 * You cannot reference any resource output in count or for_each
-* You cannot use count and for_each within a module configuration
+* You cannot use count and for_each within a module configuration. In version 0.13 and above this limitation is taken.
 
 
 
