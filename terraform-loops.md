@@ -4,6 +4,13 @@ Loops supported by Terraform:
 * dynamic block: for each  inline blocks within a resource. The magical object name corresponds to the original configuration name: dynamic <name> {}
 * for: Looping over defined lists and maps
 
+Limitation:
+* You cannot reference any resource output in count or for_each
+* You cannot use count and for_each within a module configuration
+
+
+
+
 ***
 ### count expression
 count indexes start with zero. If count=3 then count.index will be 0,1,2 .
