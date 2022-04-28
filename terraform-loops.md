@@ -24,7 +24,16 @@ resource "azurerm_resource_group" "example" {
   location = "West Europe"
 }
 ````
+```
+resource "aws_instance" "robin_2" {
+  count             = length(data.aws.avaliability_zones.all.names)
+  availability_zone = data.aws.avaliability_zones.all.names[cout.index]
+  ami               = "ami-0c55b159cbfafe1"
+  instance_type     = "t3.micro"
+}
 
+data "aws_avaliability_zones" "all" {}
+```
 ````
 # Use customised name for 3 resource groups
 variable "rg_names" {
