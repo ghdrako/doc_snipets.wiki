@@ -22,3 +22,10 @@ docker run -it -v $(pwd):/app  --name flask_test -p 9090:8080 -w /app python:alp
 curl -v $(docker inspect $(docker ps -a -q -f name=flask_test) {{.NettworkSettings.IPAddress}}):8080
 curl -v 127.0.0.1:9090
 ````
+
+A very common approach to data management with Docker is to introduce 
+an additional layer, in the form of data volume containers. A data volume 
+container is a Docker container whose only purpose is to declare a 
+volume. Then, other containers can use it (with the --volumes-from 
+<container> option) instead of declaring the volume directly. Read more 
+at https://docs.docker.com/storage/volumes/
