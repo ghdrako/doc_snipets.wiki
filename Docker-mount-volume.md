@@ -6,6 +6,12 @@ docker volume ls # wyswietlenie wolumenow dostepnych
 For windows convert C: -> //c/
 docker run -it -v //d/projects/docker/flask/app:/app python:alpine sh
 ````
+Instead of specifying a volume with the -v flag, it's possible to specify it as an 
+instruction in the Dockerfile, as in the following example:
+```
+VOLUME /host_directory
+```
+
 -- specify working direcory
 ````
 docker run -it -v //d/projects/docker/flask/app:/app -w  /app python:alpine sh run.sh
