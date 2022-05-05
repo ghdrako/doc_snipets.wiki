@@ -1,3 +1,5 @@
+A Docker volume is the Docker host's directory mounted inside the container. It 
+allows the container to write to the host's filesystem as if it were writing to its own.
 ````
 docker volume ls # wyswietlenie wolumenow dostepnych
 --volume <host directory>:<target directory>
