@@ -19,6 +19,8 @@ docker search --help
 wget -q https://registry.hub.docker.com/v1/repositories/debian/tags -O -  | sed -e 's/[][]//g' -e 's/"//g' -e 's/ //g' | tr '}' '\n'  | awk -F: '{print $3}'
 ````
 ------------------------------------------
+* -p <container_port>: Publishes the container port to the unused host port
+* -p (--publish-all): Publishes all ports exposed by the container to the unused host ports
 ````
 docker build -f Dockerfile1 -t api:v1 .
 docker run -itd -p 9090:8080 api:v1
