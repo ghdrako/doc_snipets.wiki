@@ -23,6 +23,10 @@ wget -q https://registry.hub.docker.com/v1/repositories/debian/tags -O -  | sed 
 * -p (--publish-all): Publishes all ports exposed by the container to the unused host ports
 
 The **EXPOSE** instruction only informs users which ports they should publish (in dockerfile)
+```
+$ docker port <container>  # show port number assigment
+```
+
 ````
 docker build -f Dockerfile1 -t api:v1 .
 docker run -itd -p 9090:8080 api:v1
