@@ -15,6 +15,8 @@ $ docker run -d -p 8080:8080 \
 ```
 3. Check whether Jenkins is running ``` $ docker logs jenkins ```
 
+After performing these steps, you can access your Jenkins instance at http://localhost:8080/
+
 ### Using job
 1. Create a job
 2. Fill in the Enter an item name textbox by providing the name of the project in ex. hit_counter.
