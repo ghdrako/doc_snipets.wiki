@@ -6,7 +6,16 @@ We need to specify the following parameters
 * host_port  -  The port on which Jenkins is visible outside of the container
 * host_volume - This specifies the directory where the Jenkins home is mapped. It needs to be specified as volume  because it contains the configuration, pipeline builds, and log
 
+1. Prepare the volume directory ``` $ mkdir $HOME/jenkins_home ```
+2. Run the Jenkins container:
+```
+$ docker run -d -p 8080:8080 \
+ -v $HOME/jenkins_home:/var/jenkins_home \ 
+ --name jenkins jenkins/jenkins
+```
+3. Check whether Jenkins is running ``` $ docker logs jenkins ```
 
+### Using job
 1. Create a job
 2. Fill in the Enter an item name textbox by providing the name of the project in ex. hit_counter.
 3. Click Freestyle project and then click OK
