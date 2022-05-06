@@ -174,5 +174,12 @@ select * from pg_user;
 psql -U testuser mytest - Login & enter postgres terminal
 
 CREATE ROLE my_user WITH LOGIN PASSWORD 'my_password';
+
+DROP ROLE [ IF EXISTS ] <user>;
+# if some object block drop 
+drop owned by <user> cascade;
+# or
+reassign owned by <user> to <other user>;
+
 	
 ````
