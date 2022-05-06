@@ -1,3 +1,12 @@
+### Installing Jenkins with Docker
+```
+$ docker run -p <host_port>:8080 -v <host_volume>:/var/jenkins_home jenkins/jenkins
+```
+We need to specify the following parameters
+* host_port  -  The port on which Jenkins is visible outside of the container
+* host_volume - This specifies the directory where the Jenkins home is mapped. It needs to be specified as volume  because it contains the configuration, pipeline builds, and log
+
+
 1. Create a job
 2. Fill in the Enter an item name textbox by providing the name of the project in ex. hit_counter.
 3. Click Freestyle project and then click OK
