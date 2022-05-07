@@ -9,12 +9,12 @@ We need to specify the following parameters
 1. Prepare the volume directory ``` $ mkdir $HOME/jenkins_home ```
 2. Run the Jenkins container:
 ```
-$ docker run -d -p 8080:8080 \
+$ docker run -d -p 9090:8080 \
  -v $HOME/jenkins_home:/var/jenkins_home \ 
  --name jenkins jenkins/jenkins
 
 # powershell
-docker run -d -p 8080:8080 `
+docker run -d -p 9090:8080 `
  -v C:\Projects\docker\jenkins\jenkins_home:/var/jenkins_home `
  --name jenkins jenkins/jenkins
 
