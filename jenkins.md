@@ -12,6 +12,13 @@ We need to specify the following parameters
 $ docker run -d -p 8080:8080 \
  -v $HOME/jenkins_home:/var/jenkins_home \ 
  --name jenkins jenkins/jenkins
+
+# powershell
+docker run -d -p 8080:8080 `
+ -v C:\Projects\docker\jenkins\jenkins_home:/var/jenkins_home `
+ --name jenkins jenkins/jenkins
+
+
 ```
 3. Check whether Jenkins is running ``` $ docker logs jenkins ```
 
