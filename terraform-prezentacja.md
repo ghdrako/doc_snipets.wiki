@@ -7,8 +7,9 @@
          szybsza zmiana i wdrażanie środowisk
          
     Język deklaratywny imperatywny
+       Jak zamienić kod w infrastrukturę.
         W bash można napisać skrypt ale sami musimy zarządzać stanem. 
-        W imperatywnym definiujemy stan do którego należny doprowadzić.
+        W imperatywnym definiujemy stan do którego należny doprowadzić. Nie definiujemy co utworzyć co skasować a co zmienić
         Indepotentnosc
 
    The GitOps workflow, which is commonly applied to Kubernetes, consists of using Git as 
@@ -18,7 +19,7 @@ A controller will oversee retrieval of the Git source during a code commit, exec
 tests, and redeploying the application.
 
 
-## Język HCL
+## Język HCL - Hashicorp Configuration Language
     Wstęp – język deklaratywny vs imperatywne
     Bloki
     Typy zmiennych
