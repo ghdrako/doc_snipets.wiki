@@ -1,11 +1,11 @@
-##Język HCL
+## Język HCL
     Wstęp – język deklaratywny vs imperatywne
     Bloki
     Typy zmiennych
     Interpolacja
     Podstawowe komendy
 
-##Rodzaje bloków
+## Rodzaje bloków
     Providers
     Provisioners
     Resources
