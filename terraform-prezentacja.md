@@ -1,13 +1,14 @@
-## Wstep
-    IaC - kod tworzy infrastrukture
-      Zalety w porownaniu z manualna konfiguracja:
+## Wstęp
+    IaC - kod tworzy infrastrukturę
+      Zalety w porównaniu z manualna konfiguracja:
          standaryzacja
          kod wersjonowany w systemie kontroli wersji
-         moze byc zintegrowany w procesie CI/CD
-         szybsza zmiana i wdrazanie srodowisk
+         możne byc zintegrowany w procesie CI/CD
+         szybsza zmiana i wdrażanie środowisk
          
     Język deklaratywny imperatywny
-        W bash mozna napisac skrypt ale sami musimy zarzadzac stanem. W imperatywnym definjujemy stan do ktorego nalezy doprowadzic.
+        W bash można napisać skrypt ale sami musimy zarządzać stanem. 
+        W imperatywnym definiujemy stan do którego należny doprowadzić.
 
 
 ## Język HCL
