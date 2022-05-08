@@ -1,0 +1,42 @@
+##Język HCL
+    Wstęp – język deklaratywny vs imperatywne
+    Bloki
+    Typy zmiennych
+    Interpolacja
+    Podstawowe komendy
+
+##Rodzaje bloków
+    Providers
+    Provisioners
+    Resources
+    Plik .tfstate
+
+
+Ustalanie zależności pomiędzy zasobami (depends)
+Outputs
+
+## Zmienne
+    Lokalne
+    Plik variables.tf
+    Plik .tfvars
+
+​## Wybrane wbudowane funkcje
+    Join, split
+    Element, Length
+    Replace
+    File, pathexpand
+
+## Logika
+    If używając count
+    Pętle – for, for-each
+
+## Zagadnienia zaawansowane
+    Moduły
+    Workspace
+    Ustawianie wersji wtyczek (plugin)
+    Szablony
+    Zdalna synchronizacja pliku tfstate poprzez AWS S3
+
+
+
+​
