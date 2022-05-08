@@ -1,3 +1,8 @@
+## Wstep
+   IaC
+   Język deklaratywny imperatywny
+
+
 ## Język HCL
     Wstęp – język deklaratywny vs imperatywne
     Bloki
