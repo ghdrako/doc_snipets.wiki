@@ -1,5 +1,5 @@
 ## Wstep
-    IaC
+    IaC - kod tworzy infrastrukture
     Język deklaratywny imperatywny
 
 
