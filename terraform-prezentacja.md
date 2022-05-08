@@ -9,6 +9,13 @@
     Język deklaratywny imperatywny
         W bash można napisać skrypt ale sami musimy zarządzać stanem. 
         W imperatywnym definiujemy stan do którego należny doprowadzić.
+        Indepotentnosc
+
+   The GitOps workflow, which is commonly applied to Kubernetes, consists of using Git as 
+the only source of truth; that is, the Git repository contains the code of the infrastructure 
+state, as well as the code of the application to be deployed.
+A controller will oversee retrieval of the Git source during a code commit, executing the 
+tests, and redeploying the application.
 
 
 ## Język HCL
