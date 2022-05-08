@@ -1,7 +1,6 @@
 ## Wstep
-   IaC
-
-   Język deklaratywny imperatywny
+    IaC
+    Język deklaratywny imperatywny
 
 
 ## Język HCL
