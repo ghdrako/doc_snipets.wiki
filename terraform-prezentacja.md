@@ -7,6 +7,7 @@
          szybsza zmiana i wdrazanie srodowisk
          
     Język deklaratywny imperatywny
+        W bash mozna napisac skrypt ale sami musimy zarzadzac stanem. W imperatywnym definjujemy stan do ktorego nalezy doprowadzic.
 
 
 ## Język HCL
