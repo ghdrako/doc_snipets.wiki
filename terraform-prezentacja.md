@@ -25,6 +25,10 @@ tests, and redeploying the application.
     Typy zmiennych
     Interpolacja
     Podstawowe komendy
+Terraform supports two types of plugins.
+• Providers - A provider is responsible for understanding API interactions and exposing resources. Providers generally are an IaaS (e.g. AWS, GCP, Microsoft Azure, OpenStack), PaaS (e.g. Heroku), or SaaS services (e.g. Terraform Cloud, DNSimple, CloudFlare).
+
+• Provisioner - Provisioners are used to execute scripts on a local or remote machine as part of resource creation or destruction. Provisioners can be used to bootstrap a resource, cleanup before destroy, run configuration management, etc.
 
 ## Rodzaje bloków
     Providers
