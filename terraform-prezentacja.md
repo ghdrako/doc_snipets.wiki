@@ -1,5 +1,11 @@
 ## Wstep
     IaC - kod tworzy infrastrukture
+      Zalety:
+         standaryzacja
+         kod wersjonowany w systemie kontroli wersji
+         moze byc zintegrowany w procesie CI/CD
+         szybsza zmiana i wdrazanie srodowisk
+         
     Język deklaratywny imperatywny
 
 
