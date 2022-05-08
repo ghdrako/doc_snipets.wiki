@@ -1,5 +1,5 @@
 ## Wstęp
-    IaC - kod tworzy infrastrukturę
+    IaC - kod tworzy infrastrukturę i odzwierciedla ja
       Zalety w porównaniu z manualna konfiguracja:
          standaryzacja
          kod wersjonowany w systemie kontroli wersji
