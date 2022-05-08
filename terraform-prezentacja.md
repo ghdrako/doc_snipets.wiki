@@ -1,6 +1,6 @@
 ## Wstep
     IaC - kod tworzy infrastrukture
-      Zalety:
+      Zalety w porownaniu z manualna konfiguracja:
          standaryzacja
          kod wersjonowany w systemie kontroli wersji
          moze byc zintegrowany w procesie CI/CD
