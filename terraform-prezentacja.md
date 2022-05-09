@@ -35,16 +35,44 @@
 
 ## Język HCL - Hashicorp Configuration Language
     Bloki
-       resource 
+       resource <typ> <nazwa> {
+          ....
+       }
     Typy zmiennych
        ["a", "b", "c"] # lista
        {"KEY1" = "VAL1", "KEY2" = "VAL2"} # mapa
     
-    Outputs
-    Resources
+    Outputs - wartości zwracane z resourcow, modułów 
+    Resources - opisuja obiekty infrastruktury
     If używając count
-    Pętle – for, for-each
-    Moduły
+        resource "google_compute_instance" "my_vm" {
+           count = var.use_vm == true ? 1 : 0
+           ....
+       }
+    Pętle  
+        for przetwarzanie elementów w liście 
+        for-each 
+             resource "google_compute_instance" "vmki" {
+                   for_each = toset(var.list_nazw_vmek)
+                   name     = each.value
+                   ...
+            }
+
+            resource "google_sql_database_instance" "instance" {
+                 ....
+                 dynamic "database_flags" {
+                    iterator = flag
+                    for_each = var.database-flags
+                    content {
+                       name  = flag.key
+                       value = flag.value
+                    }
+                }
+           }
+    
+       Moduły
+          Tworzenie: https://confluence.pkobp.pl/pages/viewpage.action?pageId=110275708
+          Uzycie: https://confluence.pkobp.pl/pages/viewpage.action?pageId=110275695
 
 ## Struktura repozytoriów teraformow
     https://confluence.pkobp.pl/display/CPB/Struktura+Repozytorium
