@@ -35,6 +35,8 @@
 ## Struktura repozytoriów teraformow
     https://confluence.pkobp.pl/display/CPB/Struktura+Repozytorium
     Moduly: https://code.pkobp.pl/multicloud/iac/pkobp/gcp/modules
+    Wykorzystanie modulu: https://confluence.pkobp.pl/pages/viewpage.action?pageId=113223532
+                          https://confluence.pkobp.pl/pages/viewpage.action?pageId=110275695
     Dla DEV ACP
         ADEX https://code.pkobp.pl/multicloud/iac/pkobp/gcp/adex/dev
         ACP https://code.pkobp.pl/multicloud/iac/pkobp/gcp/projects/dev/dev-biz-acp-gcp-pr
