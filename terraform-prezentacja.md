@@ -18,17 +18,23 @@
 ##  Terraform 
        .tf - pliki konfiguracyjne
        terraform - narzędzie linii komend
-       providers  https://artifactory.pkobp.pl/hashicorp/registry.terraform.io/hashicorp/google/
+       providers  
+            https://www.terraform.io/intro
+            https://artifactory.pkobp.pl/hashicorp/registry.terraform.io/hashicorp/google/
        tfstate
-       https://www.terraform.io/intro
-       https://www.terraform.io/intro/core-workflow
+           plik JSON z powiązaniem konfiguracji zasobów z utworzonymi zasobami np w chmurze. Terraform tworząc zasób tworzy rekord
+           z unikalnym identyfikatorem zasobu.
+       workflow
+           https://www.terraform.io/intro
+           https://www.terraform.io/intro/core-workflow
 
 ## Język HCL - Hashicorp Configuration Language
     Bloki
+       resource 
     Typy zmiennych
-    ```
-    ["a", "b", "c"] # lista
-    ```
+       ["a", "b", "c"] # lista
+       {"KEY1" = "VAL1", "KEY2" = "VAL2"} # mapa
+    
     Outputs
     Resources
     If używając count
