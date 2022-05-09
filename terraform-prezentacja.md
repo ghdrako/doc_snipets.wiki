@@ -21,6 +21,7 @@
        providers  https://artifactory.pkobp.pl/hashicorp/registry.terraform.io/hashicorp/google/
        tfstate
        https://www.terraform.io/intro
+       https://www.terraform.io/intro/core-workflow
 
 ## Język HCL - Hashicorp Configuration Language
     Bloki
