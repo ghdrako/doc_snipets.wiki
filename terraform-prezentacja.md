@@ -26,6 +26,9 @@
 ## Język HCL - Hashicorp Configuration Language
     Bloki
     Typy zmiennych
+    ```
+    ["a", "b", "c"] # lista
+    ```
     Outputs
     Resources
     If używając count
