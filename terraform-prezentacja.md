@@ -18,7 +18,7 @@
 ## Terraform
        .tf - pliki konfiguracyjne
        terraform - narzędzie linii komend
-       [providers](https://mktg-content-api-hashicorp.vercel.app/api/assets?product=terraform&version=refs%2Fheads%2Fstable-website&asset=website%2Fimg%2Fdocs%2Fintro-terraform-apis.png)
+       https://www.terraform.io/intro
 
 
 
