@@ -38,9 +38,14 @@
        resource <typ> <nazwa> {
           ....
        }
-    Typy zmiennych
+    Zmienne
        ["a", "b", "c"] # lista
        {"KEY1" = "VAL1", "KEY2" = "VAL2"} # mapa
+       variable "clientnetworks" {
+          type = list(map(string))
+          default = []
+       }
+       locals { vmpassword = random_string.password.result }
     
     Outputs - wartości zwracane z resourcow, modułów 
     Resources - opisuja obiekty infrastruktury
@@ -51,6 +56,9 @@
        }
     Pętle  
         for przetwarzanie elementów w liście 
+              for key, value in var.topics_configs : key => value
+              if value.create_dead_letter
+
         for-each 
              resource "google_compute_instance" "vmki" {
                    for_each = toset(var.list_nazw_vmek)
@@ -72,11 +80,11 @@
     
        Moduły
           Tworzenie: https://confluence.pkobp.pl/pages/viewpage.action?pageId=110275708
-          Uzycie: https://confluence.pkobp.pl/pages/viewpage.action?pageId=110275695
+          Użycie: https://confluence.pkobp.pl/pages/viewpage.action?pageId=110275695
 
 ## Struktura repozytoriów teraformow
     https://confluence.pkobp.pl/display/CPB/Struktura+Repozytorium
-    Moduly: https://code.pkobp.pl/multicloud/iac/pkobp/gcp/modules
+    Moduły: https://code.pkobp.pl/multicloud/iac/pkobp/gcp/modules
     Wykorzystanie modulu: https://confluence.pkobp.pl/pages/viewpage.action?pageId=113223532
                           https://confluence.pkobp.pl/pages/viewpage.action?pageId=110275695
     Dla DEV ACP
