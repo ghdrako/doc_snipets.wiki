@@ -17,14 +17,19 @@
 
 ##  Terraform 
        .tf - pliki konfiguracyjne
+            main.tf
+            provider.tf
+            variables.tf
        terraform - narzędzie linii komend
-       providers  
+       providers - mapuje konfiguracje terraform na wywołania API konkretnego dostawy  
             https://www.terraform.io/intro
             https://artifactory.pkobp.pl/hashicorp/registry.terraform.io/hashicorp/google/
        tfstate
            plik JSON z powiązaniem konfiguracji zasobów z utworzonymi zasobami np w chmurze. Terraform tworząc zasób tworzy rekord
            z unikalnym identyfikatorem zasobu.
+       backend - jak fizycznie przechowywany jest tfstate
        workflow
+           kod->terraform plan->terraform apply   
            https://www.terraform.io/intro
            https://www.terraform.io/intro/core-workflow
 
