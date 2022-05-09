@@ -41,6 +41,7 @@
 
 ## Proces CI/CD terraformow
     https://confluence.pkobp.pl/pages/viewpage.action?pageId=139927543
+    KMS: https://confluence.pkobp.pl/pages/viewpage.action?pageId=113228532
      
     
 
