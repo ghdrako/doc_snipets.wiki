@@ -31,14 +31,15 @@
     Pętle – for, for-each
     Moduły
 
-# Struktura repozytoriów
+## Struktura repozytoriów teraformow
     https://confluence.pkobp.pl/display/CPB/Struktura+Repozytorium
     Moduly: https://code.pkobp.pl/multicloud/iac/pkobp/gcp/modules
     Dla DEV ACP
         ADEX https://code.pkobp.pl/multicloud/iac/pkobp/gcp/adex/dev
         ACP https://code.pkobp.pl/multicloud/iac/pkobp/gcp/projects/dev/dev-biz-acp-gcp-pr
 
-
+## Proces CI/CD terraformow
+    https://confluence.pkobp.pl/pages/viewpage.action?pageId=139927543
      
     
 
