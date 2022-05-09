@@ -98,7 +98,7 @@
 ## Sieci
     VM:    dev-10-223-90-0--24-eu-north1
     SQL:   dev-10-223-66-0--24--eu-north1
-   Anthos: 
+    Anthos: 
           *  dev-pods-10-87-40-0--21-eu-north1
           *  dev-services-10-87-180-0--22-eu-north1
           *  dev-nods-10-87-240-160--27-eu-north1
