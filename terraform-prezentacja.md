@@ -107,7 +107,8 @@
             FQDN: 10-87-244-80-28.dev.gcp.pkobp.pl
 
 
-
+## Klaster
+     https://confluence.pkobp.pl/pages/viewpage.action?pageId=126561760
 
 
 
