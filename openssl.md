@@ -56,6 +56,7 @@ openssl rsa -in privateKey.key -check
 Check a certificate
 ```
 openssl x509 -in certificate.crt -text -noout
+openssl x509 -in certificate.pem -text
 ```
 Check a PKCS#12 file (.pfx or .p12)
 ```
