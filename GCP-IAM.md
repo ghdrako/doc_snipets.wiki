@@ -39,3 +39,11 @@ opposed to passwords to access resources. You can assign IAM roles to service ac
 like you would with any user account. They are identified with email addresses, as follows:
 * PROJECT_NUMBER-compute@developer.gserviceaccount.com
 * PROJECT_ID@appspot.gserviceaccount.com
+
+
+### Principle of least privilege and the IAM Recommender
+The principle of least privilege states that an identity (be it a user, a system, or a group)
+should only be able to access the resources and perform actions that are strictly necessary
+for the user or system to perform its function.
+
+The least privilege principle is one of the components of the **zero trust** security model
