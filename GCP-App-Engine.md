@@ -46,6 +46,7 @@ use any version of the supported languages (Python, Java, Node.js, Go, Ruby, PHP
 .NET) and custom runtimes. However, the biggest strength of the flexible environment is
 that you can customize the infrastructure with GCE's VMs and specify your own central
 processing unit (CPU) and memory requirements.
+
 There are various other things that you can control in the flexible environment as well, but
 the gist is, if you're looking for a managed option and rapid scaling options, choose the
 standard environment. If not, then the flexible environment gives you more power and
