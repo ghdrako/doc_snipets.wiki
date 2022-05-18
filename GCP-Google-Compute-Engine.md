@@ -20,3 +20,12 @@ deployments or rolling updates.
 
 Other powerful features of MIGs include load balancing, support for stateful workloads,
 and multiple zone coverages (which can be used to reduce latency).
+
+
+### Preemptible VMs
+are short-lived instances that last up to 24 hours and can reduce the costs of
+GCE workloads (especially fault-tolerant workloads) by up to 80%.
+Preemptible VMs are great options for batch jobs (you can start up as many
+preemptible VMs as you want) and they shut down gracefully, giving your app
+time to save its data. Most importantly, preemptible VMs cost significantly less
+than regular VMs and are easy to create and end.
