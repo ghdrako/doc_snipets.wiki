@@ -28,3 +28,14 @@ of the permissions, which can also be a project, folder, or organization node. S
 permissions are inherited from parent nodes, an access policy that's applied at any
 of the parent levels will affect all the resources down the hierarchy. Custom roles can
 only be applied at project and organization levels (not folders).
+
+
+
+*Service accounts* are used when the "who" is a machine. They control server-to-server
+interactions, such as when a VM needs to access the Cloud Storage service. It is a crucial
+component of IAM as it prevents the usage (and storage) of a real user's credentials for
+this type of authentication. In GCP, service accounts use managed cryptographic keys as
+opposed to passwords to access resources. You can assign IAM roles to service accounts, just
+like you would with any user account. They are identified with email addresses, as follows:
+* PROJECT_NUMBER-compute@developer.gserviceaccount.com
+* PROJECT_ID@appspot.gserviceaccount.com
