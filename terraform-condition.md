@@ -56,3 +56,21 @@ resource "google_storage_bucket" "twinkiebucket" {
 }
 ```
 
+### Condition in dynamic block
+```
+resource "aws_cloudfront_distribution" "cdn" {
+  enabled = true
+  ...
+  dynamic "custom_error_response" {
+    for_each = var.custom_error_response == null ? [] : [var.custom_error_response]
+    iterator = cer
+    content {
+      error_code            = lookup(cer.value, "error_code", null)
+      error_caching_min_ttl = lookup(cer.value, "error_caching_min_ttl", null)
+      response_code         = lookup(cer.value, "response_code", null)
+      response_page_path    = lookup(cer.value, "response_page_path", null)
+    }
+  }
+  ...
+}
+```
