@@ -62,3 +62,23 @@ list = ["ala","ela","ola"]
 for_each = toset(var.remote_access_ports)  # for_each (it accepts only sets and maps types of value) but not list
 
 ```
+
+### one
+function takes a list, set, or tuple value with either zero or one element and returns either null or that one element in the form of string.
+
+It’s useful in cases when a resource created using conditional expression is represented as either a zero- or one-element list, and you need to get a single value which may be either null or string,
+```
+resource "aws_kms_key" "main" {
+  count               = var.ebs_encrypted ? 1 : 0
+
+  enable_key_rotation = true
+  tags                = var.tags
+}
+
+resource "aws_kms_alias" "main" {
+  count         = var.ebs_encrypted ? 1 : 0
+
+  name          = "alias/encrypt-ebs"
+  target_key_id = one(aws_kms_key.main[*]key_id)
+}
+```
