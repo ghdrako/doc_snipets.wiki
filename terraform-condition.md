@@ -56,6 +56,17 @@ resource "google_storage_bucket" "twinkiebucket" {
 }
 ```
 
+### Condition in Parameter
+Terraform allows write the conditional expression that will set the null value for the argument. It means the absence or omission and Terraform would behave the same as if you did not specify the argument at all.
+```
+resource "aws_launch_template" "this" {
+  name     = "my-launch-template"
+  ...
+  key_name = var.use_default_keypair ? var.keypair_name : null
+  ...
+```
+
+
 ### Condition in dynamic block
 ```
 resource "aws_cloudfront_distribution" "cdn" {
