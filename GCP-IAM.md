@@ -31,7 +31,7 @@ only be applied at project and organization levels (not folders).
 
 
 
-*Service accounts* are used when the "who" is a machine. They control server-to-server
+**Service accounts** are used when the "who" is a machine. They control server-to-server
 interactions, such as when a VM needs to access the Cloud Storage service. It is a crucial
 component of IAM as it prevents the usage (and storage) of a real user's credentials for
 this type of authentication. In GCP, service accounts use managed cryptographic keys as
