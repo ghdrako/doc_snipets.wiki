@@ -30,6 +30,8 @@ preemptible VMs as you want) and they shut down gracefully, giving your app
 time to save its data. Most importantly, preemptible VMs cost significantly less
 than regular VMs and are easy to create and end.
 
+
+### When choose
 It's also ideal for bringing existing systems or applications to the cloud (using a migration strategy as
 simple as lift and shift). On a similar note, GCE is also great for applications that require
 specific third-party solutions or a specific (or custom) OS or kernel, as it is most likely to
