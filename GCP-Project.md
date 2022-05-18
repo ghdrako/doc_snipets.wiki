@@ -29,3 +29,11 @@ but it is a recommended best practice that will greatly facilitate management (a
 access management in particular) for your projects. An organization node is also not
 a requirement, and not necessarily something you have to obtain if, for example,
 you have a GCP project for your own personal use and experimentation.
+
+One important thing to note is that an access policy, when applied at a level in the
+hierarchy, cannot take away access that's been granted at a lower level. For example,
+a policy applied at project A granting user John editing access will take effect even
+if, at the organization node (the project's parent level), view-only access is granted. The
+less restrictive (that is, more permissive) access is applied in this case, and user John will
+be able to edit resources under project A (but still not under other projects belonging to
+the same organization)
