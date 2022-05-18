@@ -82,3 +82,19 @@ resource "aws_kms_alias" "main" {
   target_key_id = one(aws_kms_key.main[*]key_id)
 }
 ```
+
+### templatefile
+```
+resource "aws_instance" "web" {
+  ami           = var.my_ami_id
+  instance_type = var.instance_type
+  ...
+  user_data = templatefile("${path.module}/instance-init.tftpl", {
+    system_hostname     = var.system_hostname
+    register_monitoring = var.add_to_monitoring
+  })
+  ...
+}
+```
+
+### jsonencode() or yamlencode()
