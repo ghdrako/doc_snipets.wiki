@@ -17,3 +17,11 @@ Cloud Functions is a safe and reliable bet if you just want to work on the event
 the cloud takes care of the rest. You can achieve a lot with Cloud Functions, including
 relatively simple tasks such as sending emails, analyzing data, uploading pictures or
 Portable Document Format files (PDFs), and even complex enterprise-level applications.
+
+Cloud Functions, this means that you are constrained to an event-driven
+architecture, which means that you must use events. You can also only use specific
+language runtimes. Furthermore, one of the great things about Cloud Functions is that
+your entire application is made up of functions, but as the application grows, managing
+and debugging all of these independent functions can become a bit tricky. Finally, your
+application may not be suitable to be broken down into independent functions in the first
+place or may be event-driven
