@@ -28,7 +28,7 @@ output "c3" {
 }
 ```
 
-# Count Technique
+### Count Technique
 ```
 variable "create1" {
   default = true
@@ -53,6 +53,18 @@ resource "google_storage_bucket" "twinkiebucket" {
   count   = "${local.make_bucket ? 1 : 0}"
   name    = "${var.bucket_name}'
   project = "${var.project_name}" 
+}
+```
+### Condition in for each
+```
+resource "aws_security_group_rule" "allowlist" {
+  for_each           = var.cidr_blocks == [] ? [] : var.cidr_blocks
+  type               = "ingress"
+  from_port          = 22
+  to_port            = 22
+  protocol           = "tcp"
+  cidr_blocks        = [each.value]
+  security_group_id  = aws_security_group.bastion.id
 }
 ```
 
