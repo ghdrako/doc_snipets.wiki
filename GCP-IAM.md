@@ -12,3 +12,19 @@ editor can do, plus manage roles and permissions on the resource. If they're
 the owner at the project level, they can also set up billing for that project. The
 additional primitive role of the Billing administrator exists at the project level for
 access to setting up and managing billing, but not to editing project resources.
+> 2. Predefined: These are predefined roles specific to a GCP service that are aligned
+with the typical job roles of individuals using those services. For example,
+Compute Engine offers a set of predefined roles that define permissions to
+Compute Engine resources exclusively, such as instanceAdmin, along with
+a set of permissions necessary to create, modify, and delete virtual machines
+(VMs); or imageUser, which has a more specific set of permissions for listing
+and reading images. Each service will have its own set of predefined roles.
+> 3. Custom: Roles where you can manually specify the list of permissions associated
+with the role. You must create and manage these types of roles yourself, but
+they're a fundamental component of the least privilege principle, which we will
+discuss in more detail later.
+* on what resources: The specific resources access is assigned for; that is, the scope
+of the permissions, which can also be a project, folder, or organization node. Since
+permissions are inherited from parent nodes, an access policy that's applied at any
+of the parent levels will affect all the resources down the hierarchy. Custom roles can
+only be applied at project and organization levels (not folders).
