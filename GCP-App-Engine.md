@@ -15,6 +15,12 @@ frameworks that can be imported to GAE in the form of Docker containers.
 The pay-per-use pricing and great auto-scaling also make GAE a great option for projects
 that have seasonal demand or spiky loads, such as landing pages or marketing campaigns.
 
+GAE Limitation:
+- usage of HTTP/S requests (GAE is limited by web requests and responses. )
+
+
+
+
 Applications in GAE can run in two environments: standard and flexible.
 
 ### Standard
