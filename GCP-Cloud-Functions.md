@@ -1,3 +1,6 @@
+A serverless compute platform for executing code written in
+Java, Python, Go, or Node.js
+
 Cloud Functions provides a scalable platform where
 developers can write and upload their independent functions, and the fully managed
 infrastructure does the initial provisioning, managing, and scaling (both up and down).
