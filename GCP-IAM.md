@@ -1,4 +1,4 @@
-In GCP, an IAM policy can be summarized as "[who] [can do what] [on what resources]."
+In GCP, an IAM policy can be summarized as **"[who] [can do what] [on what resources]."**
 It has, therefore, three components:
 * who: This can be a Google account, a Google group, a service account, or an entire
 G-suite or Cloud Identity domain.
