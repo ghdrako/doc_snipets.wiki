@@ -55,3 +55,10 @@ list = ["ala","ela","ola"]
 # ${element(var.list, 2)} == ola
 # ${element(var.list, 3)} == ala  - rotuje znowu od zera
 ```
+### Conversion function
+```tobool(), tolist(),tomap(), tonumber(), toset(), and tostring() ```
+
+```
+for_each = toset(var.remote_access_ports)  # for_each (it accepts only sets and maps types of value) but not list
+
+```
