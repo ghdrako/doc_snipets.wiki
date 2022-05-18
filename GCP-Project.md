@@ -3,7 +3,7 @@ For every project in GCP, the following must be defined:
 * Project ID: Can be set by you but needs to be globally unique and cannot be changed.
 * Project Number: Assigned by GCP. It is globally unique and cannot be changed.
 
-# Resource hierarchy
+### Resource hierarchy
 The project level is where you enable and manage GCP capabilities such as specific APIs
 to be used, billing, and other Google services, and is also where you can add or remove
 collaborators. Any resources that are created are connected to a project and belong to
