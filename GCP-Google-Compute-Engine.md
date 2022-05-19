@@ -60,3 +60,24 @@ from the previous snapshot. Therefore, if you perform regular snapshots, the
 cost is less than performing a regular full image of the disk. Each snapshot is
 stored across multiple locations within GCP for redundancy. Snapshots can be
 stored across projects with the correct permissions.
+
+### Confidential VM service
+Enable this option to encrypt data while in use. This will keep data encrypted in memory
+during processing without Google having access to the encryption keys
+
+### Deletion protection
+
+### Reservations
+Reservations can be created for VM instances in specific zones using custom or predefined
+machine types. Use reservations to ensure resources are available for your workloads when
+you need them; however, as soon as you create a reservation, you will immediately begin
+paying for it until the reservation is deleted. 
+
+### Metadata
+Metadata is stored on a metadata server and can be queried from
+the Compute Engine API or from the instance itself. We can pull information such
+as hostname, instance ID, or any custom metadata we apply. We can also provide
+configuration information to applications using metadata, which will negate the need
+to store this data in the application itself.
+We also use metadata to reference the startup script to be executed during our instance
+deployment. 
