@@ -46,3 +46,11 @@ If you do not have an external IP, then a bastion host should be used, also
 referred to as terminal servers. If you need access to resources that have
 internal IP addresses only, then bastion hosts are configured with external IP
 addresses and act as a gateway to your internal resources.
+
+### Snapshots
+It is possible to snapshot a persistent disk and use this as part of a new instance creation,
+even if is still attached to a running instance. Snapshots can be used to create a new
+custom image or instance. Snapshots can be created for a number of reasons, one of which
+is data protection. It is recommended to have a snapshot schedule to reduce data loss.
+Snapshots are also global resources, which means they are accessible by any resource in
+the same project.
