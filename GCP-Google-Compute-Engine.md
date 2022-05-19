@@ -104,8 +104,6 @@ EOF'
 ```
 It is also possible to specify a script that resides on Google Cloud Storage.
 ```
-gcloud compute instances create example–instance ––scopes
-storage–ro \
-––metadata startup–script–url=gs://cloudarchitectbucket/
-startupscript.sh
+gcloud compute instances create example–instance ––scopes storage–ro \
+––metadata startup–script–url=gs://cloudarchitectbucket/startupscript.sh
 ```
