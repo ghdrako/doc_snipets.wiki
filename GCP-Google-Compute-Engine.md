@@ -107,6 +107,7 @@ It is also possible to specify a script that resides on Google Cloud Storage.
 gcloud compute instances create example–instance ––scopes storage–ro \
 ––metadata startup–script–url=gs://cloudarchitectbucket/startupscript.sh
 ```
+We should note that startup scripts will only be executed when a network is available.
 
 ### Exam Tip
 If we want to specify a shutdown script, then we will browse to the metadata
