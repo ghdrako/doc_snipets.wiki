@@ -13,3 +13,26 @@ deployments or rolling updates.
 
 Other powerful features of MIGs include load balancing, support for stateful workloads,
 and multiple zone coverages (which can be used to reduce latency).
+
+
+
+Each of the VM instances deployed into the instance group comes from the same instance
+template, which defines the machine type, boot disk images, labels, and other instance
+properties.
+
+Instance templates are global
+resources, which means they are not tied to a specific zone or region. Zonal resources in
+the template itself will restrict the template to the zone where that resource resides. For
+example, the template may include a disk that is tied to a specific zone.
+
+
+
+There are two types of instance groups:
+* **Managed instance groups**: This type of instance group allows your workloads
+to be scalable and highly available via automated services in the groups, such as
+autoscaling or autohealing. Google recommends using this type of group unless
+it is unavoidable due to pre-existing configurations or a requirement to group
+dissimilar instances.
+* **Unmanaged instance groups**: This type of instance group allows for load balancing
+across a fleet of VMs that are not identical. They are user-managed, therefore
+autoscaling and autohealing are not supported.
