@@ -113,3 +113,15 @@ We should note that startup scripts will only be executed when a network is avai
 If we want to specify a shutdown script, then we will browse to the metadata
 section and add ```shutdown–script``` as the key and add the contents of the
 script as the value.
+
+
+### Preemptibility
+Preemptibility brings the cost of an instance down but will generally only last a maximum
+of 24 hours before it is terminated. Certain actions, such as stopping and starting an
+instance, will reset this counter. 
+
+Batch-processing jobs could run on preemptible instances, and if some of the instances are terminated,
+then the process will slow down but not stop entirely. This allows batch processing to occur
+without any additional workload on existing instances. We should note, however, that due
+to the nature of preemptible instances, there is no GCP Service-Level Agreement (SLA)
+applied, and they can be removed by the provider with only 30 seconds' notification.
