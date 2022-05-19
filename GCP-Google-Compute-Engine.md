@@ -54,3 +54,9 @@ custom image or instance. Snapshots can be created for a number of reasons, one 
 is data protection. It is recommended to have a snapshot schedule to reduce data loss.
 Snapshots are also global resources, which means they are accessible by any resource in
 the same project.
+
+Snapshots are incremental and, therefore, will contain blocks that are different
+from the previous snapshot. Therefore, if you perform regular snapshots, the
+cost is less than performing a regular full image of the disk. Each snapshot is
+stored across multiple locations within GCP for redundancy. Snapshots can be
+stored across projects with the correct permissions.
