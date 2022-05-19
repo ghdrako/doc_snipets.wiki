@@ -81,3 +81,31 @@ configuration information to applications using metadata, which will negate the 
 to store this data in the application itself.
 We also use metadata to reference the startup script to be executed during our instance
 deployment. 
+
+### Startup scripts
+When populating the variables for a GCE deployment, we can also set a startup script if
+we wish. This is a script that will run when your instance boots up or restarts. Common
+examples would be to install specific software or ensure services are started. These scripts
+are specified through the same metadata server we previously mentioned and use the
+startup script metadata keys. 
+```
+gcloud compute instances create cloudarchitect ––tags http–
+server \
+––metadata startup–script='#! /bin/bash
+# Installs apache and a custom homepage
+sudo su –
+apt–get update
+apt–get install –y apache2
+cat <<EOF > /var/www/html/index.html
+<html><body><h1>Hello World</h1>
+<p>This page was created from a simple start up script!</p>
+</body></html>
+EOF'
+```
+It is also possible to specify a script that resides on Google Cloud Storage.
+```
+gcloud compute instances create example–instance ––scopes
+storage–ro \
+––metadata startup–script–url=gs://cloudarchitectbucket/
+startupscript.sh
+```
