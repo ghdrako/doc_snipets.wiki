@@ -56,3 +56,7 @@ curl --cacert cert.pem https://example.com:8443/cli/agentCLI -u username:passwor
 ````
 curl -v url
 ````
+
+```
+curl https://mysite.com --cacert gd_bundle.crt
+```
