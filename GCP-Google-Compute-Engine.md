@@ -125,3 +125,26 @@ then the process will slow down but not stop entirely. This allows batch process
 without any additional workload on existing instances. We should note, however, that due
 to the nature of preemptible instances, there is no GCP Service-Level Agreement (SLA)
 applied, and they can be removed by the provider with only 30 seconds' notification.
+
+### Availiability policy
+
+### Automatic restart
+
+### Shielded VM
+GCP offers
+the ability to harden your VM instance with security controls, which will defend against
+rootkits, bootkits, and kernel-level malware. GCP uses a virtual Trusted Platform Module
+(vTPM) to provide a virtual root of trust to verify the identity of the VM and ensure they
+are part of a specified project or region. The vTPM generates and stores encryption keys
+at the guest OS level. It should be noted that this does not add any extra cost to your
+VM deployment.
+
+### Deletion rules
+This option allows us to either delete or keep the boot disk when the instance is deleted
+
+### Node affinity labels
+Sole tenancy was introduced to GCE in 2018 and is a physical Compute Engine server
+designed for your dedicated use. In other words, the underlying host hardware and
+hypervisor handles only your GCE instances. A use case for this setup could be security
+requirements. Many companies have compliance or regulations that require a physical
+separation of their compute resources.
