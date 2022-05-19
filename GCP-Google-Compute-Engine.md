@@ -38,3 +38,11 @@ specific third-party solutions or a specific (or custom) OS or kernel, as it is 
 be able to accommodate all of your licensing requirements. The powerful VMs are also
 ideal for large databases and other resource-intensive workloads. Finally, as with GKE,
 GCE also supports network protocols other than HTTP/S.
+
+
+
+### Exam Tip
+If you do not have an external IP, then a bastion host should be used, also
+referred to as terminal servers. If you need access to resources that have
+internal IP addresses only, then bastion hosts are configured with external IP
+addresses and act as a gateway to your internal resources.
