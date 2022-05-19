@@ -29,10 +29,16 @@ SMBS
 TELNET
 TFTP
 
-
+### Insecure mode
 ````
+curl -k url
+curl --insecure url
+curl --insecure [options] url
+curl --insecure -I url
+
 curl -k  is giving you insecure https connection to the server. 
 curl -k https://example.com:8443/cli/agentCLI -u username:password
+
 ````
 To download the .pem from the server:
     • that is usually found in /etc/ssl/ if you have access to the server, 
@@ -46,7 +52,7 @@ to your computer, keep only the part between BEGIN CERTIFICATE and END CERTIFICA
 ````
 curl --cacert cert.pem https://example.com:8443/cli/agentCLI -u username:password
 ````
-Verbose mode
+### Verbose mode
 ````
 curl -v url
 ````
