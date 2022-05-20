@@ -5,6 +5,7 @@ Generate a new private key and Certificate Signing Request
 openssl req -out CSR.csr -new -newkey rsa:2048 -nodes -keyout privateKey.key
 ```
 Auto Generate a new private key and Certificate Signing Request
+https://mediatemple.net/community/products/dv/360038646712/generating-a-san-ssl-csr
 ```
 app.cnf:
 
