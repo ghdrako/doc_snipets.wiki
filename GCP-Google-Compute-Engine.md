@@ -173,5 +173,13 @@ Restrictions:
 
 ### Compare Images Snapshot
 image  | snapshot
-------:|:--------
+------ | --------
+Good for reusing compute engine instance states with new instances | Good for backup and disaster recovery
+A little higher cost | Lower cost than images
+Custom image only full and machin image differential  | Differential backups - only the data changed since the last snapshot is recreated
+ Contain boot - instance cloning | Faster to create than images
+Can't be created for running instances(unless you use --force flag) | Can be created for running disks even while they are attached to running instances
+Multiple disk backup in consistency on i/o level - so entire machine | only single disk backap
+ optimized for multiple downloads of the same data over and over | for frequent regular upload, and rare downloads
+| do not have to be used for boot disks
  
