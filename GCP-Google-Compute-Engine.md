@@ -173,5 +173,5 @@ Restrictions:
 
 ### Compare Images Snapshot
 image  | snapshot
-====== | ========
+------:|:--------
  
