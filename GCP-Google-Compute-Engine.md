@@ -135,7 +135,6 @@ requirements. Many companies have compliance or regulations that require a physi
 separation of their compute resources.
 
 ### Images 
-A machine image is a Compute Engine resource that stores all the configuration, metadata, permissions, and data from multiple disks of a virtual machine (VM) instance.
 An image in Compute Engine is a cloud resource that provides a reference to an immutable disk. That disk representation is then encapsulated using a few data formats.
 For an image to be bootable, it must contain the following:
 * A partition table: either a master boot record
@@ -154,6 +153,8 @@ Creating customized images
 * Automated baking - eg. Packer You can also use Packer as part of a Spinnaker pipeline to produce images that are deployed to clusters of instances.
 * Importing existing images 
 
+### Machine Image
+A machine image is a Compute Engine resource that stores all the configuration, metadata, permissions, and data from multiple disks of a virtual machine (VM) instance.
 When to use:
 * Multiple Disk backups -guarantees that the data across disks is captured in a crash-consistent manner at a given time. Compute Engine uses globally consistent timestamps to ensure this guarantee.
 Note: This consistency guarantee only applies at the I/O operation level or crash level. This guarantee isn't applied at the application level. Consistency guarantees at the application level would require OS and application participation.
@@ -161,8 +162,6 @@ Note: This consistency guarantee only applies at the I/O operation level or cras
 * Instance cloning
 
 In contrast to **custom images** that capture the contents of a single disk, **machine images** — which can be created whether the source instance is running or stopped — contain multiple disks as well as other data required to create a new instance. This includes instance properties like machine type, labels, volume mapping, and network tags; the data of all attached disks; instance metadata; and permissions, including the service account used to create the instance.
-
-
 
 ### Snapshots
 Snapshots incrementally back up data from your persistent disks. After you create a snapshot to capture the current state of the disk, you can use it to restore that data to a new disk. Snapshots are incremental and automatically compressed.
