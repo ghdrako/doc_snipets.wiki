@@ -170,10 +170,19 @@ Note: This consistency guarantee only applies at the I/O operation level or cras
 In contrast to **custom images** that capture the contents of a single disk, **machine images** — which can be created whether the source instance is running or stopped — contain multiple disks as well as other data required to create a new instance. This includes instance properties like machine type, labels, volume mapping, and network tags; the data of all attached disks; instance metadata; and permissions, including the service account used to create the instance.
 
 ```
-gcloud compute machine-images describe <MACHINE_IMAGE_NAME>                                    # find the storage size in bytes in field totalStorageBytes
-gcloud compute machine-images create <MACHINE_IMAGE_NAME> --source-instance=<SOURCE_VM_NAME>   # create machine image
-gcloud beta compute instances create VM_NAME --zone=ZONE --source-machine-image=SOURCE_MACHINE_IMAGE_NAME # create vm from machine image 
-gcloud compute machine-images add-iam-policy-binding MACHINE_IMAGE_NAME --project=MACHINE_IMAGE_PROJECT --member='ACCOUNT_EMAI --role='roles/compute.admin'
+gcloud compute machine-images describe <MACHINE_IMAGE_NAME>                # find the storage size in bytes in field totalStorageBytes
+gcloud compute machine-images create <MACHINE_IMAGE_NAME> \
+                                     --source-instance=<SOURCE_VM_NAME>   # create machine image
+gcloud beta compute instances create VM_NAME --zone=ZONE \
+                       --source-machine-image=SOURCE_MACHINE_IMAGE_NAME # create vm from machine image 
+gcloud compute machine-images add-iam-policy-binding MACHINE_IMAGE_NAME \
+                                --project=MACHINE_IMAGE_PROJECT \
+                                --member='ACCOUNT_EMAIL' \
+                                --role='roles/compute.admin'             # grant the permissions on the machine image in different project
+gcloud projects add-iam-policy-binding MACHINE_IMAGE_PROJECT \
+      --member='ACCOUNT_EMAIL' \
+      --role='roles/iam.serviceAccountUser'                              # grant permitionon all machines in different project
+                                                                         
 ```
 ### Snapshots
 Snapshots incrementally back up data from your persistent disks. After you create a snapshot to capture the current state of the disk, you can use it to restore that data to a new disk. Snapshots are incremental and automatically compressed.
