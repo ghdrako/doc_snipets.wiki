@@ -160,6 +160,10 @@ Note: This consistency guarantee only applies at the I/O operation level or cras
 * Differential disk backup
 * Instance cloning
 
+In contrast to **custom images** that capture the contents of a single disk, **machine images** — which can be created whether the source instance is running or stopped — contain multiple disks as well as other data required to create a new instance. This includes instance properties like machine type, labels, volume mapping, and network tags; the data of all attached disks; instance metadata; and permissions, including the service account used to create the instance.
+
+
+
 ### Snapshots
 Snapshots incrementally back up data from your persistent disks. After you create a snapshot to capture the current state of the disk, you can use it to restore that data to a new disk. Snapshots are incremental and automatically compressed.
 You can create snapshots from disks even while they are attached to running virtual machine (VM) instances. The lifecycle of a snapshot created from a disk attached to a running VM instances is independent of the lifecycle of the VM instance.
@@ -177,9 +181,9 @@ image  | snapshot
 Good for reusing compute engine instance states with new instances | Good for backup and disaster recovery
 A little higher cost | Lower cost than images
 Custom image only full and machin image differential  | Differential backups - only the data changed since the last snapshot is recreated
- Contain boot - instance cloning | Faster to create than images
+ Contain boot - instance cloning | Faster to create than images - do not have to be used for boot disks
 Can't be created for running instances(unless you use --force flag) | Can be created for running disks even while they are attached to running instances
 Multiple disk backup in consistency on i/o level - so entire machine | only single disk backap
  optimized for multiple downloads of the same data over and over | for frequent regular upload, and rare downloads
-| do not have to be used for boot disks
+| 
  
