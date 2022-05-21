@@ -133,3 +133,28 @@ designed for your dedicated use. In other words, the underlying host hardware an
 hypervisor handles only your GCE instances. A use case for this setup could be security
 requirements. Many companies have compliance or regulations that require a physical
 separation of their compute resources.
+
+### Images 
+A machine image is a Compute Engine resource that stores all the configuration, metadata, permissions, and data from multiple disks of a virtual machine (VM) instance.
+An image in Compute Engine is a cloud resource that provides a reference to an immutable disk. That disk representation is then encapsulated using a few data formats.
+For an image to be bootable, it must contain the following:
+* A partition table: either a master boot record
+* A bootable partition
+For a disk to be imported as a Compute Engine image, the disk's bytes must be written to a file named disk.raw.
+
+
+Use operating system images to create boot disks for your instances
+* Public Images - (free or payied - premium images) Container-optimized VM images
+* Custom Image - Custom image storage -costs
+Image families - always points to the most recent image in that family so your instance templates and scripts can use that image without having to update references to a specific image version.
+Custom image families
+
+Creating customized images
+* Manual baking - creating a custom image from that instance who is manualy provisioned
+* Automated baking - eg. Packer You can also use Packer as part of a Spinnaker pipeline to produce images that are deployed to clusters of instances.
+* Importing existing images 
+
+When to use:
+* Multiple Disk backups -guarantees that the data across disks is captured in a crash-consistent manner at a given time. Compute Engine uses globally consistent timestamps to ensure this guarantee.
+* Differential disk backup
+* Instance cloning
