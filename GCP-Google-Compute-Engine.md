@@ -156,5 +156,22 @@ Creating customized images
 
 When to use:
 * Multiple Disk backups -guarantees that the data across disks is captured in a crash-consistent manner at a given time. Compute Engine uses globally consistent timestamps to ensure this guarantee.
+Note: This consistency guarantee only applies at the I/O operation level or crash level. This guarantee isn't applied at the application level. Consistency guarantees at the application level would require OS and application participation.
 * Differential disk backup
 * Instance cloning
+
+### Snapshots
+Snapshots incrementally back up data from your persistent disks. After you create a snapshot to capture the current state of the disk, you can use it to restore that data to a new disk. Snapshots are incremental and automatically compressed.
+You can create snapshots from disks even while they are attached to running virtual machine (VM) instances. The lifecycle of a snapshot created from a disk attached to a running VM instances is independent of the lifecycle of the VM instance.
+
+Snapshots are global resources, so any snapshot is accessible by any resource within the same project.
+Restrictions:
+* You cannot change the storage location of an existing snapshot.
+* You can snapshot your disks at most once every 10 minutes.
+* You cannot edit the data stored in a snapshot.
+
+
+### Compare Images Snapshot
+image  | snapshot
+====== | ========
+ 
