@@ -59,10 +59,14 @@ you need them; however, as soon as you create a reservation, you will immediatel
 paying for it until the reservation is deleted. 
 
 ### Metadata
-Metadata is stored on a metadata server and can be queried from
-the Compute Engine API or from the instance itself. We can pull information such
-as hostname, instance ID, or any custom metadata we apply. We can also provide
-configuration information to applications using metadata, which will negate the need
+Metadata for every virtual machine (VM) instance is stored on a metadata server and can be queried from
+the Compute Engine API or from the instance itself. 
+Your VM automatically has access to the metadata server API without any additional authorization. Metadata is stored as key:value pairs.
+We can pull information such
+as hostname, instance ID, or any custom metadata we apply. 
+There is a default set of metadata keys that are available for VMs running on Compute Engine. 
+You can also use your own custom metadata keys on an individual VM or project.
+We can also provide configuration information to applications using metadata, which will negate the need
 to store this data in the application itself.
 We also use metadata to reference the startup script to be executed during our instance
 deployment. 
