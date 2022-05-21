@@ -153,8 +153,14 @@ Creating customized images
 * Automated baking - eg. Packer You can also use Packer as part of a Spinnaker pipeline to produce images that are deployed to clusters of instances.
 * Importing existing images 
 
-### Machine Image
-A machine image is a Compute Engine resource that stores all the configuration, metadata, permissions, and data from multiple disks of a virtual machine (VM) instance.
+### Machine Image 
+* Available globally
+* Stored ```storageLocation``` (Cloud Storage multi-region,dual region,region)
+
+By default, when creating a machine image from an instance, the machine image is stored in either the Cloud Storage multi-region bucket that contains the source instance, or the geographically closest Cloud Storage multi-region bucket to the source instance.
+
+
+A machine image is a Compute Engine resource that stores all the configuration, metadata, permissions, volume mapping  and data from multiple disks of a virtual machine (VM) instance.
 When to use:
 * Multiple Disk backups -guarantees that the data across disks is captured in a crash-consistent manner at a given time. Compute Engine uses globally consistent timestamps to ensure this guarantee.
 Note: This consistency guarantee only applies at the I/O operation level or crash level. This guarantee isn't applied at the application level. Consistency guarantees at the application level would require OS and application participation.
@@ -163,6 +169,12 @@ Note: This consistency guarantee only applies at the I/O operation level or cras
 
 In contrast to **custom images** that capture the contents of a single disk, **machine images** — which can be created whether the source instance is running or stopped — contain multiple disks as well as other data required to create a new instance. This includes instance properties like machine type, labels, volume mapping, and network tags; the data of all attached disks; instance metadata; and permissions, including the service account used to create the instance.
 
+```
+gcloud compute machine-images describe <MACHINE_IMAGE_NAME>                                    # find the storage size in bytes in field totalStorageBytes
+gcloud compute machine-images create <MACHINE_IMAGE_NAME> --source-instance=<SOURCE_VM_NAME>   # create machine image
+gcloud beta compute instances create VM_NAME --zone=ZONE --source-machine-image=SOURCE_MACHINE_IMAGE_NAME # create vm from machine image 
+gcloud compute machine-images add-iam-policy-binding MACHINE_IMAGE_NAME --project=MACHINE_IMAGE_PROJECT --member='ACCOUNT_EMAI --role='roles/compute.admin'
+```
 ### Snapshots
 Snapshots incrementally back up data from your persistent disks. After you create a snapshot to capture the current state of the disk, you can use it to restore that data to a new disk. Snapshots are incremental and automatically compressed.
 You can create snapshots from disks even while they are attached to running virtual machine (VM) instances. The lifecycle of a snapshot created from a disk attached to a running VM instances is independent of the lifecycle of the VM instance.
