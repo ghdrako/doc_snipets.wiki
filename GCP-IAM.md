@@ -21,6 +21,7 @@ a set of permissions necessary to create, modify, and delete virtual machines
 (VMs); or imageUser, which has a more specific set of permissions for listing
 and reading images. Each service will have its own set of predefined roles.
 **Predefined roles are designed to map job functions. [can do what][on resource in project or folder or org]**
+Colection of permission on particular services.
 > 3. **Custom**: Roles where you can manually specify the list of permissions associated
 with the role. You must create and manage these types of roles yourself, but
 they're a fundamental component of the least privilege principle, which we will
