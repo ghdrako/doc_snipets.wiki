@@ -84,6 +84,17 @@ Policy metadata - etag (concurrency and consistency control) version (schema ver
 gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID \
     --member=PRINCIPAL --role=ROLE_ID \
     --condition=CONDITION
+# RESOURCE_TYPE projects, resource-manager folders, or organizations
+```
+```
+#gcloud <resourceType> add-iam-policy-binding <resourceName> --member=<accountToGrantOnTheResource> --role=<roleToGrantOnTheResource>
+# gcloud compute instances add-iam-policy-binding 
+gcloud compute instances add-iam-policy-binding my-instance --zone=ZONE --member='user:test-user@gmail.com' --role='roles/compute.securityAdmin'
+# gcloud spanner instances add-iam-policy-binding
+gcloud spanner instances add-iam-policy-binding my-instance --member='user:test-user@gmail.com' --role='roles/editor'
+# gcloud iam service-accounts add-iam-policy-binding
+# Uwaga !!! Service account can be an identity and a resource.
+
 ```
 
 ### IAM Best Practice
