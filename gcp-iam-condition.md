@@ -92,3 +92,5 @@ Version | Description
 2 | Reserved for internal use.
 3 | Introduces the condition field in the role binding, which  constrains the role binding via context-based and attribute-based rules. For more formation, see the overview of IAM Conditions.
 
+**Important**: If you use IAM Conditions, always specify allow policy version 3, and always include the etag field when you use a client library or the REST API to set an allow policy. If you omit the etag field, then IAM allows you to overwrite a version 3 allow policy with a version 1 allow policy, which deletes all of the conditions from the allow policy.
+
