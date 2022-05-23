@@ -51,7 +51,7 @@ for the user or system to perform its function.
 
 The least privilege principle is one of the components of the **zero trust** security model
 
-### IAM access policys
+### IAM allow policys
 You can grant access to Google Cloud resources by using allow policies which are attached to resources. 
 You can attach only one allow policy to each resource.
 
