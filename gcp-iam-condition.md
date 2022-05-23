@@ -1,0 +1,85 @@
+A **Policy** is a collection of bindings.
+
+A **binding** binds one or more **members**, or **principals**, to a **single role**.
+
+Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite).
+
+A role is a named list of permissions; each role can be an IAM predefined role or a user-created custom role.
+
+For some types of Google Cloud resources, a binding can also specify a condition.
+
+
+### Conditions
+```
+"bindings": [
+  {
+    "role": ...,
+    "members": ...,
+    "condition": ...
+  },
+  ...
+]
+
+```
+
+```
+"condition": {
+    "title": ...,
+    "description": ...,
+    "expression": ...
+}
+
+```
+# pobranie dotychczasowej polisy
+gcloud projects get-iam-policy project-id --format json > file-path
+```
+```
+{
+  "bindings": [
+    {
+      "members": [
+        "user:project-owner@example.com"
+      ],
+      "role": "roles/owner"
+    },
+    {
+      "members": [
+        "user:travis@example.com"
+      ],
+      "role": "roles/iam.securityReviewer"
+    }
+  ],
+  "etag": "BwWKmjvelug=",
+  "version": 1
+}
+```
+Po dodaniu bindingu z warunkiem
+```
+{
+  "bindings": [
+    {
+      "members": [
+        "user:project-owner@example.com"
+      ],
+      "role": "roles/owner"
+    },
+    {
+      "members": [
+        "user:travis@example.com"
+      ],
+      "role": "roles/iam.securityReviewer",
+      "condition": {
+          "title": "Expires_2019",
+          "description": "Expires at noon on 2019-12-31",
+          "expression":
+            "request.time < timestamp('2019-12-31T12:00:00Z')"
+      }
+    }
+  ],
+  "etag": "BwWKmjvelug=",
+  "version": 3
+}
+```
+```
+gcloud projects set-iam-policy project-id file-path
+```
