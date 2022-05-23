@@ -55,6 +55,36 @@ The least privilege principle is one of the components of the **zero trust** sec
 You can grant access to Google Cloud resources by using allow policies which are attached to resources. 
 You can attach only one allow policy to each resource.
 
+An allow policy is a collection of role bindings and metadata. A role binding specifies what access should be granted to a resource. It associates, or binds, one or more principals with a single IAM role and any context-specific conditions that change how and when the role is granted. The metadata includes additional information about the allow policy, such as an etag and version to facilitate policy management.
+
+Policy metadata - etag (concurrency and consistency control) version (schema version for a given allow policy)
+```
+{
+  "bindings": [
+    {
+      "members": [
+        "user:jie@example.com"
+      ],
+      "role": "roles/resourcemanager.organizationAdmin"
+    },
+    {
+      "members": [
+        "user:raha@example.com",
+        "user:jie@example.com"
+      ],
+      "role": "roles/resourcemanager.projectCreator"
+    }
+  ],
+  "etag": "BwUjMhCsNvY=",
+  "version": 1
+}
+
+```
+```
+gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID \
+    --member=PRINCIPAL --role=ROLE_ID \
+    --condition=CONDITION
+```
 
 ### IAM Best Practice
 * Principle of least privilege - minimal access level required to get the job done
