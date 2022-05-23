@@ -81,9 +81,7 @@ Po dodaniu bindingu z warunkiem
   "version": 3
 }
 ```
-```
-gcloud projects set-iam-policy project-id file-path
-```
+```gcloud projects set-iam-policy project-id file-path```
 
 
 ### Allow policies can use the following allow policy versions:
