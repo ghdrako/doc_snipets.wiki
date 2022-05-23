@@ -47,3 +47,14 @@ should only be able to access the resources and perform actions that are strictl
 for the user or system to perform its function.
 
 The least privilege principle is one of the components of the **zero trust** security model
+
+
+### IAM Best Practice
+* Principle of least privilege - minimal access level required to get the job done
+* Use groups when when configuring GCP access
+* Assign roles to the groups instead of invidual users
+* Utilizing predefined roles offers less administrative overhead. Predefined role are managed by Google but Custom role are not
+* Audit logs record project-levelpermitionchanges
+* Audit policy changes
+* Export audit logs to Cloud Storage to store your logs for long periods of time
+* 
