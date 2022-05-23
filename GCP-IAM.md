@@ -4,7 +4,7 @@ It has, therefore, three components:
 G-suite or Cloud Identity domain.
 * can do what: The permissions defined by an IAM role. There are three kinds
 of roles: primitive, predefined, and custom, as follows:
-> 1. **Primitive**: These are the broad roles of **owner**, **editor**, and **viewer**. A viewer can
+> 1. **Primitive(Basic)**: These are the broad roles of **owner**, **editor**, and **viewer**. A viewer can
 examine but not change the state or configuration of a resource (that is, a viewer
 has read-only access); an editor can do everything a viewer can do, plus change
 the state and configuration of a resource; and an owner can do everything the
