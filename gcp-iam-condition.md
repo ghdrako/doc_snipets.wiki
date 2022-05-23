@@ -31,6 +31,7 @@ For some types of Google Cloud resources, a binding can also specify a condition
 
 ```
 # pobranie dotychczasowej polisy
+````
 gcloud projects get-iam-policy project-id --format json > file-path
 ```
 ```
@@ -83,3 +84,13 @@ Po dodaniu bindingu z warunkiem
 ```
 gcloud projects set-iam-policy project-id file-path
 ```
+
+
+### Allow policies can use the following allow policy versions:
+
+Version | Description
+-- | --
+1 | The first version of the IAM syntax schema for       policies. Supports binding one role to one or more principals. Does not       support conditional role bindings.
+2 | Reserved for internal use.
+3 | Introduces the condition field in the role binding, which       constrains the role binding via context-based and attribute-based       rules. For more information, see the       overview of IAM         Conditions.
+
