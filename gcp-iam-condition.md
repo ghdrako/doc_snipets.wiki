@@ -90,7 +90,7 @@ gcloud projects set-iam-policy project-id file-path
 
 Version | Description
 -- | --
-1 | The first version of the IAM syntax schema for       policies. Supports binding one role to one or more principals. Does not       support conditional role bindings.
+1 | The first version of the IAM syntax schema for policies. Supports binding one role to one or more principals. Does not support conditional role bndings
 2 | Reserved for internal use.
-3 | Introduces the condition field in the role binding, which       constrains the role binding via context-based and attribute-based       rules. For more information, see the       overview of IAM         Conditions.
+3 | Introduces the condition field in the role binding, which  constrains the role binding via context-based and attribute-based rules. For more formation, see the overview of IAM Conditions.
 
