@@ -94,6 +94,24 @@ gcloud compute instances add-iam-policy-binding my-instance --zone=ZONE --member
 gcloud spanner instances add-iam-policy-binding my-instance --member='user:test-user@gmail.com' --role='roles/editor'
 # gcloud iam service-accounts add-iam-policy-binding
 # Uwaga !!! Service account can be an identity and a resource.
+gcloud pubsub subscriptions get-iam-policy \
+   projects/${PROJECT}/subscriptions/${SUBSCRIPTION} \
+   --format json
+gcloud pubsub topics get-iam-policy \
+    projects/${PROJECT}/topics/${TOPIC} \
+    --format json
+gcloud pubsub subscriptions set-iam-policy \
+  projects/${PROJECT}/subscriptions/${SUBSCRIPTION} \
+  subscription_policy.json
+gcloud pubsub topics set-iam-policy  \
+   projects/${PROJECT}/topics/${TOPIC}     \
+   topic_policy.json
+gcloud iam list-testable-permissions \
+   https://pubsub.googleapis.com/v1/projects/${PROJECT}/subscriptions/${SUBSCRIPTION} \
+   --format json
+gcloud iam list-testable-permissions \
+   https://pubsub.googleapis.com/v1/projects/${PROJECT}/topics/${TOPIC} \
+   --format json
 
 ```
 
