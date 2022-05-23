@@ -30,10 +30,10 @@ For some types of Google Cloud resources, a binding can also specify a condition
 }
 
 ```
-# pobranie dotychczasowej polisy
-````
-gcloud projects get-iam-policy project-id --format json > file-path
-```
+### pobranie dotychczasowej polisy
+
+```gcloud projects get-iam-policy project-id --format json > file-path```
+
 ```
 {
   "bindings": [
