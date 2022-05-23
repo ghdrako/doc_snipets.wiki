@@ -12,7 +12,7 @@ editor can do, plus manage roles and permissions on the resource. If they're
 the owner at the project level, they can also set up billing for that project. The
 additional primitive role of the Billing administrator exists at the project level for
 access to setting up and managing billing, but not to editing project resources.
-**Primitive roles are applied at the project level. <can do what> <on all resources in project>
+**Primitive roles are applied at the project level. [can do what] [on all resources in project]**
 > 2. **Predefined**: These are predefined roles specific to a GCP service that are aligned
 with the typical job roles of individuals using those services. For example,
 Compute Engine offers a set of predefined roles that define permissions to
