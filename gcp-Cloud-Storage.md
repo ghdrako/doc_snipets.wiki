@@ -16,3 +16,12 @@ Access Control
 
 * Object change Notification - web Hook
 * Pub Sub Object change Notification - better (faster and cost effective)
+
+Strong Global Cosistency
+* Read-after-write
+* Read-after-metadata-update
+* Read-after-update
+* Read-after-delete
+* Bucket listing
+* Object listing
+* Granting access to resource
