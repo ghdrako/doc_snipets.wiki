@@ -21,7 +21,9 @@ a set of permissions necessary to create, modify, and delete virtual machines
 (VMs); or imageUser, which has a more specific set of permissions for listing
 and reading images. Each service will have its own set of predefined roles.
 **Predefined roles are designed to map job functions. [can do what][on resource in project or folder or org]**
-Colection of permission on particular services.
+**Colection of permission on particular services**.
+Example Instance Admin Role (compute.instance.delete,compute.instances.get,compute.instances.list,
+                             compute.instances.setMachineType,compute.instances.start,compute.instances.stop
 > 3. **Custom**: Roles where you can manually specify the list of permissions associated
 with the role. You must create and manage these types of roles yourself, but
 they're a fundamental component of the least privilege principle, which we will
@@ -114,6 +116,37 @@ gcloud iam list-testable-permissions \
    --format json
 
 ```
+Policy contains roles and rolmembers and is asociate with resource. Resource inherit policy from each pareents.
+On top of hierarchy is organisation. Roles grant on this level are inherit by all resources.
+
+**If you change project hierarchy the policy hierarch also changed.**
+
+**Child policies cannot restrict access granted at the parrent level.**
+
+org level - grant editor role and on project level grant view role - but effectivly you have editor on projrct level !!!
+
+
+
+
+### Members
+* google accout
+* service account - represent different logical application components
+* Google group - named collection fo google accounts
+* Cloud Identity or G Suit DOmain
+
+### Google Cloud Directory Sync
+
+### Service Account
+Default Compute Engine service account 
+* Automatically created per project with auto-generated name and email adress   39xxxx0965-compute@developer.gserviceaccount.com
+* Automaticly added as a project Editor
+* By default enabled on all instances created using gcloud or GCP Console 
+
+Service accout authenticate with keys
+* GCP managed : Cannot be downloaded and are automatically rotated
+* User-managed: Create, manage, and rotate yourself serviceAccout.key.create() serviceAccout.key.delete()
+
+ **Service Account User role  allows that person to use a service account** 
 
 ### IAM Best Practice
 * Principle of least privilege - minimal access level required to get the job done
@@ -123,4 +156,3 @@ gcloud iam list-testable-permissions \
 * Audit logs record project-levelpermitionchanges
 * Audit policy changes
 * Export audit logs to Cloud Storage to store your logs for long periods of time
-* 
