@@ -58,6 +58,7 @@ curl --cacert cert.pem https://example.com:8443/cli/agentCLI -u username:passwor
 ### Verbose mode
 ````
 curl -v url
+curl -v http://example.com -o saved
 ````
 
 ```
@@ -107,3 +108,186 @@ Default config file
 4. Windows: ```%USERPROFILE%\\.curlrc```
 5. Windows: ```%APPDATA%\\.curlrc```
 6. Windows: ```%USERPROFILE%\\Application Data\\.curlrc```
+
+Password
+```
+curl -u alice:12345 http://example.com/
+```
+Progress
+```
+-s / --silent
+-S / --show-error
+-# / --progress-bar
+```
+Trace options --trace [filename]
+```
+curl --trace dump http://example.com
+curl -v --trace-time http://example.com
+```
+Write out --write-out or -w
+
+It offers a large range of variables that you can include in the output, variables that have been set with values and information from the transfer.
+```
+curl -w "formatted string" http://example.com/
+curl -w @filename http://example.com/ # read from file
+curl -w @- http://example.com/ # read from stdin
+curl -w "Type: %{content_type}\nCode: %{response_code}\n" http://example.com # variables that are available are accessed by writing %{variable_name} in the                                                  
+string and that variable will then be substituted by the correct value
+
+```
+Storing downloads -o
+```
+curl -o output.html http://example.com/
+curl -o /tmp/index.html http://example.com/
+curl http://example.com -o ../../folder/savethis.htm
+curl -o file.txt ftp://example.com/path/to/file-name.ext
+curl -o file.html http://example.com/file.html
+curl -O http://example.com/file.html # (-O / --remote-name) selects the local file name to use by picking the file name part of the URL
+
+--remote-name-all # makes -O the default operation for all given URLs
+```
+Compression - ask HTTP and HTTPS servers to provide compressed versions of the data and then perform automatic decompression of it on arrival
+```
+curl --compressed http://example.com/
+```
+Multiple downloads
+```
+curl -o one.html http://example.com/1 http://example.com/2
+curl -O -O http://example.com/1 http://example.com/2  # 2 files so two -0 or curl --remote-name-all http://example.com/1 http://example.com/2
+```
+
+Limits
+```
+curl https://example.com/ --limit-rate 200K # Rate limiting
+curl --max-filesize 100000 https://example.com/ # Maximum file size
+```
+Storing metadata in file system
+```
+--xattr
+```
+RAW - disables all internal HTTP decoding of content or transfer encodings and instead makes curl passed on unaltered, raw, data
+```
+--raw 
+```
+Retry
+```
+curl --retry 5 --retry-max-time 120 https://example.com
+curl --retry 12 --retry-all-errors https://example.com
+```
+Upload
+```
+# method POST -d or --data
+# method PUT
+curl -T uploadthis http://example.com/
+# FTP
+curl -T uploadthis ftp://example.com/this/directory/
+curl -T uploadthis ftp://example.com/this/directory/remotename # select a different file name on the remote side than what you have
+# SMTP
+curl -T mail smtp://mail.example.com/ --mail-from user@example.com
+
+```
+Local port number
+
+The local port number is usually randomly assigned to your TCP connection by the network stack and you normally do not have to think about it much further. 
+You can specify which local ports curl should bind the connection to. You can specify a single port number to use, or a range of ports. 
+```
+curl --local-port 4000-4200 https://example.com/
+```
+Keep alive
+```
+curl --no-keepalive https://example.com/
+url --keepalive-time 300 https://example.com/  # in seconds
+```
+
+Enable TLS
+```
+curl --ssl-reqd ftp://ftp.example.com/file.txt
+curl --ssl ftp://ftp.example.com/file.txt
+curl https://www.example.com/
+```
+
+### CA store
+curl needs a "CA store", a collection of CA certificates, to verify the TLS server it talks to.
+
+You can point out a specific CA bundle to use in the TLS handshake with the --cacert command line option. That bundle needs to be in PEM format. You can also set the environment variable CURL_CA_BUNDLE to the full path.
+
+CA store on Windows - search file curl-ca-bundle.crt in application's directory/current working directory/Windows System directory/Windows Directory
+
+### Client certificates
+TLS client certificates are a way for clients to cryptographically prove to servers that they are truly the right peer (also sometimes known as Mutual TLS or mTLS).
+
+curl offers options to let you specify a single file that is both the client certificate and the private key concatenated using --cert, or you can specify the key file independently with --key:
+```
+curl --cert mycert:mypassword https://example.com
+curl --cert mycert:mypassword --key mykey https://example.com
+curl --cert mycert:mypassword --cert-type PEM \
+     --key mykey --key-type PEM https://example.com
+```
+### Conditionals
+```
+# Check by modification date
+curl -z "Jan 10, 2017" https://example.com/file -O  # Download the file only if it is newer than a specific date -z / --time-cond
+curl --time-cond "-Jan 10, 2017" https://example.com/file -O  # file only if it is older than the specific time by prefixing the date with a dash
+curl --time-cond "Sun, 12 Sep 2004 15:05:58 -0700" https://www.example.org/file.html
+curl -z file.html https://example.com/file.html -O # -z option can also extract and use the timestamp from a local file, which is handy to only download a file if it has been updated remotely
+curl -z file.html -o file.html --remote-time https://example.com/file.html # combine the use of -z with the --remote-time flag, which sets the time of the locally created file to the same timestamp as the remote file had
+# Check by modification of content
+curl --etag-save etags.txt https://example.com/file -o output # download a remote file and save its ETag (if it provides any) in a separate "cache" by using the --etag-save
+curl --etag-compare etag.txt https://example.com/file -o output # use that previously saved etag and make sure to only download the file again if it has changed
+curl --etag-compare etag.txt --etag-save etag.txt https://example.com/file -o output # combination both option
+```
+Content-Type
+```
+curl -d '{json}' -H 'Content-Type: application/json' https://example.com
+curl --data-binary @filename http://example.com/
+curl --json '{"tool": "curl"}' https://example.com/ # Send a basic JSON object to a server
+curl --json @json.txt https://example.com/
+echo '{"a":"b"}' | curl --json @- https://example.com/
+curl --json @json.txt --json ", "end": "true"}' https://example.com/
+jo -p name=jo n=17 parser=false | curl --json @- https://example.com/  # jo tool to create json object
+curl --json '{"tool": "curl"}' https://example.com/ | jq  # send json and pretty print response
+jo -p name=jo n=17 | curl --json @- https://example.com/ | jq
+
+```
+
+### Conver to GET
+-G or --get option, which takes all data you have specified with the different -d variants and appends that data to the inputted URL e.g. http://example.com separated with a '?' and then makes curl send a GET instead
+```
+curl -G --data-urlencode "name=daniel stenberg" https://example.com/
+```
+
+### Converting a web form
+```
+curl -F "person=Mr Smith" -F image=@funnycat.gif -F "username=bob123" \
+https://example.com/user/submit.cgi
+```
+
+### -d vs -F - regular POST or multipart post
+
+### HTTP redirects
+It is the server sending back an instruction to the client instead of giving back the contents the client wanted. The server says “go look over here instead for that thing you asked for“.
+All redirects also need to send back a ```Location:``` header with the new URI to ask for, which can be absolute or relative.
+
+curl's tradition of only doing the basics unless you tell it differently, it does not follow HTTP redirects by default. Use the -L, --location option to tell it to do that.
+
+### Modify the HTTP request
+Each HTTP transfer starts with curl sending an HTTP request. That request consists of a request line and a number of request headers
+
+```
+curl http://example.com/file # simple GET request with ```GET /file HTTP/1.1```
+curl http://example.com/file -X DELETE # -X or --request allow change method
+```
+### Customize headers
+```
+curl -H "Host: test.example" http://example.com/
+curl -H "Elevator: floor-9" http://example.com/
+curl -H "User-Agent:" http://example.com/ # switch off User-Agent header
+curl -H "Empty;" http://example.com # add header with no content
+```
+### User-agent
+The User-Agent is a header that each client can set in the request to inform the server which user-agent it is.
+
+The default header value is 'curl/[version]', as in User-Agent: curl/7.54.1 for curl version 7.54.1.
+
+You can set any value you like, using the option ```-A or --user-agent``` plus the string to use or,
+as it's just a header, ```-H "User-Agent: foobar/2000"```
