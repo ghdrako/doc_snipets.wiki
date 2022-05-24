@@ -291,3 +291,14 @@ The default header value is 'curl/[version]', as in User-Agent: curl/7.54.1 for 
 
 You can set any value you like, using the option ```-A or --user-agent``` plus the string to use or,
 as it's just a header, ```-H "User-Agent: foobar/2000"```
+### PUT Method
+```
+curl -T localfile http://example.com/new/resource/file
+curl -d "data to PUT" -X PUT http://example.com/new/resource/file
+```
+
+HTTP/2
+One of the primary features in the HTTP/2 protocol is the ability to multiplex several logical stream over the same physical connection. 
+```
+curl --http2 http://example.com
+```
