@@ -1,5 +1,10 @@
 ## General OpenSSL Commands
 
+Create key-pair:
+```
+ssh-keygen -t ecdsa-b 512 -m PEM
+ssh-keygen  # default rsa 
+```
 Generate a new private key and Certificate Signing Request
 ```
 openssl req -out CSR.csr -new -newkey rsa:2048 -nodes -keyout privateKey.key
