@@ -3,7 +3,7 @@
 Create key-pair:
 ```
 ssh-keygen -t ecdsa-b 512 -m PEM
-ssh-keygen  # default rsa 
+ssh-keygen -t rsa -b 4096 
 ```
 Generate a new private key and Certificate Signing Request
 ```
