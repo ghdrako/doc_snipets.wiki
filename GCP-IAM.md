@@ -137,6 +137,8 @@ org level - grant editor role and on project level grant view role - but effecti
 ### Google Cloud Directory Sync
 
 ### Service Account
+An indentity that an instance or an application can use to run API requests on your behalf. on your behalf - w Twoim imieniu
+
 Default Compute Engine service account 
 * Automatically created per project with auto-generated name and email adress   39xxxx0965-compute@developer.gserviceaccount.com
 * Automaticly added as a project Editor
