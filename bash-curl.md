@@ -1,4 +1,7 @@
-## Curl https://curl.se/docs/manual.html
+## Curl 
+* https://curl.se/docs/manual.html
+* https://everything.curl.dev/
+
 curl has many different supported protocols. However, curl will use HTTP protocol by default if no protocol is provided. 
 ````
 curl example.com
