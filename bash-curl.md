@@ -63,3 +63,47 @@ curl -v url
 ```
 curl https://mysite.com --cacert gd_bundle.crt
 ```
+ftp
+```
+curl ftp://user:password@example.com/
+curl "ftp://example.com/foo;type=A" # ascii
+curl "ftp://example.com/foo;type=I" # binary
+curl "ftp://example.com/foo;type=D" # resource is directory
+```
+ipv6
+```
+curl http://[2a04:4e42::561]/
+curl http://[fdea::1]:8080/
+```
+url globing -O option
+```
+curl -O "http://example.com/[1-100].png"
+curl -O "http://example.com/[001-100].png"
+curl -O "http://example.com/[0-100:2].png"
+curl -O "http://example.com/section[a-z].html"  # alfabetical
+curl -O "http://example.com/{one,two,three,alpha,beta}.html" # list
+curl -O "http://example.com/{Ben,Alice,Frank}-{100x100,1000x1000}.jpg" # combination
+curl -O "http://example.com/{web,mail}-log[0-6].txt"
+curl "http://{one,two}.example.com" -o "file_#1.txt"  # output reference to glob #[num]
+curl "http://{site,host}.host[1-5].example.com" -o "subdir/#1_#2"
+
+```
+Config file -K/--config option
+```
+curl -K cmdline.txt http://example.com
+cmdline.txt:
+
+--location
+# ask to do HEAD request
+--head
+user-agent "Everything-is-an-agent"
+url = "http://example.com"
+
+```
+Default config file
+1. ```$CURL_HOME/.curlrc```
+2. ```$XDG_CONFIG_HOME/.curlrc```
+3. ```$HOME/.curlrc```
+4. Windows: ```%USERPROFILE%\\.curlrc```
+5. Windows: ```%APPDATA%\\.curlrc```
+6. Windows: ```%USERPROFILE%\\Application Data\\.curlrc```
