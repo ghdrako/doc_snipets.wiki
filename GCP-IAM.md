@@ -146,7 +146,8 @@ Service accout authenticate with keys
 * GCP managed : Cannot be downloaded and are automatically rotated
 * User-managed: Create, manage, and rotate yourself serviceAccout.key.create() serviceAccout.key.delete()
 
- **Service Account User role  allows that person to use a service account** 
+ **Service Account User role  allows that person to use a service account. You could perform this activity for a specific user, group, or domain.
+** 
 
 ### IAM Best Practice
 * Principle of least privilege - minimal access level required to get the job done
