@@ -59,6 +59,7 @@ curl --cacert cert.pem https://example.com:8443/cli/agentCLI -u username:passwor
 ````
 curl -v url
 curl -v http://example.com -o saved
+curl -v telnet://<ip>:22
 ````
 
 ```
@@ -123,6 +124,7 @@ Trace options --trace [filename]
 ```
 curl --trace dump http://example.com
 curl -v --trace-time http://example.com
+
 ```
 Write out --write-out or -w
 
