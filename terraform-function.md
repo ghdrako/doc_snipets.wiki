@@ -100,7 +100,7 @@ resource "aws_instance" "web" {
 ### jsonencode() or yamlencode()
 
 ### trim
-* [trim](https://www.terraform.io/language/functions/trim) - trim(string, str_character_set) removes the specified set of characters from the start and end of the given string.
-* [trimprefix](https://www.terraform.io/language/functions/trimprefix) - trimprefix("helloworld", "hello") removes a word from the start of a string.
-* [trimsuffix](https://www.terraform.io/language/functions/trimsuffix) - trimsuffix("helloworld", "world") removes a word from the end of a string.
+* [trim](https://www.terraform.io/language/functions/trim) - ```trim(string, str_character_set)``` removes the specified set of characters from the start and end of the given string.
+* [trimprefix](https://www.terraform.io/language/functions/trimprefix) - ```trimprefix("helloworld", "hello")``` removes a word from the start of a string.
+* [trimsuffix](https://www.terraform.io/language/functions/trimsuffix) - ```trimsuffix("helloworld", "world")``` removes a word from the end of a string.
 * [trimspace](https://www.terraform.io/language/functions/trimspace) removes all types of whitespace from both the start and the end of a string.
