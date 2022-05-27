@@ -1,3 +1,5 @@
+* https://docs.fedoraproject.org/en-US/quick-docs/understanding-and-administering-systemd/
+
 ```/etc/systemd/system/``` directory chock-full of symlinks to files in ```usr/lib/systemd/system/```. ```/usr/lib/systemd/system/``` contains init scripts; to start a service at boot it must be linked to ```/etc/systemd/system/```. The systemctl command does this for you when you enable a new service
 
 * ```/usr/lib/systemd/system/```  Systemd unit files distributed with installed RPM packages.
@@ -23,3 +25,17 @@ Command:
 * systemctl mask name.service           # Prevent a service from starting dynamically or even manually unless unmasked
 * systemctl edit httpd.service
 * **systemctl daemon-reload**           # To make systemd aware of the new service, reload its service files
+
+
+```
+[Unit]
+Description=My custom service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/sleep infinity
+
+[Install]
+WantedBy=multi-user.target
+```
