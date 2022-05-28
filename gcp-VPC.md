@@ -34,5 +34,5 @@ enabling private Google access doesn’t automatically enable any APIs. The APIs
 ### Dynamic routing mode
 The dynamic routing mode of a VPC network—either regional or global— determines which subnet routes the Cloud Routers in that network advertise.
 
-# Shared VPC
+### Shared VPC
 When you use Shared VPC, you designate a project as a **host project** and attach one or more other service projects to it. The VPC networks in the host project are called **Shared VPC networks**. [Eligible resources](https://cloud.google.com/vpc/docs/shared-vpc#resources_that_can_be_attached_to_shared_vpc_networks_from_a_service_project) from service projects can use subnets in the Shared VPC network.
