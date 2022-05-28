@@ -80,7 +80,7 @@ Network administration | Centalized | Decentralized
 
 ### Interconnection to Google Cloud
 
-Layer/Typ     | Dedicated                | Shared
-------------  | ------------------------ | ----------------------
-layer 3 (VPN) | Direct peering (no SLA)  | Carrier peering (no SLA)
-layer 2       | Dedicated Interconnected | Partner interconnected
+Layer/Typ     | Dedicated                       | Shared
+------------  | ------------------------        | ----------------------
+layer 3 (VPN) | Direct peering (no SLA)         | Carrier peering (no SLA)
+layer 2       | Dedicated Interconnected 10gb/s | Partner interconnected
