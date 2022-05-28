@@ -1,4 +1,5 @@
 ### Service Account
+[service account](https://cloud.google.com/iam/docs/service-accounts)
 An indentity that an instance or an application can use to run API requests on your behalf. on your behalf - w Twoim imieniu
 
 Default Compute Engine service account 
@@ -56,6 +57,12 @@ gcloud auth list
 ```
 ### Inpersonate service accout  - use service account when we don't have key
 
+The flag ```--impersonate-service-account``` work on all gcloud command and is the most strightforward example how to use Token Creator Role.
+This role allow to create short-live credentials and generate service-account access token to send request to Google Cloud Rest API as a service account.
+
+```
+gcloud sql instance delete <sql-instance-name> --impersonate-service-account <sa name> # need Service Account Token Creator Role
+```
 
 ### Short-lived service account credentials
 * user with role Service Accoutn token creatorgcloud GROUP create OAuth2 token ...
