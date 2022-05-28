@@ -34,7 +34,7 @@ gcloud iam service-accounts delete <SEVICE_ACCOUNT>
 * Delete Service Account roles/iam.serviceAccountDeleter
 * Service Account User roles/iam.serviceAccoutUser - run operation as service account , attach service accouts to certain resources
 * Service Account Admin roles/iam.serviceAccountAdmin - very pawerfull
-* Service Account Key Admin roles/iam.serviceAccountKeyAdmin - create/upload/delete service account key
+* Service Account Key Admin roles/iam.serviceAccountKeyAdmin - create/upload/delete service account key - but to use generated key to activate sa you don't have any role 
 * Service Account Token Creator  roles/iam.serviceAccountTokenCreator - create OAuth2 tokens,inpersonate service acounts,sign blobs, generate self-signed JWT
 
 ### Managing Service Accout Keys
@@ -49,7 +49,11 @@ curl --request POST --header 'Authorization: Bearer $(glod auth print-access-tok
 gcloud iam service-accounts keys list --iam-account=SERVICE_ACCOUNT # list currently exist with KEY_ID
 gcloud iam service-accounts keys delete KEY_ID --iam-account=SERVICE_ACCOUNT # delete key with KEY_ID
 ```
-
+### Activate service account
+```
+gcloud auth activate-service-account <service-accout-name> --key-file=key.json
+gcloud auth list
+```
 ### Short-lived service account credentials
 * user with role Service Accoutn token creatorgcloud GROUP create OAuth2 token ...
 ```
