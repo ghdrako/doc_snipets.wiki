@@ -36,3 +36,35 @@ The dynamic routing mode of a VPC network—either regional or global— determi
 
 ### Shared VPC
 When you use Shared VPC, you designate a project as a **host project** and attach one or more other service projects to it. The VPC networks in the host project are called **Shared VPC networks**. [Eligible resources](https://cloud.google.com/vpc/docs/shared-vpc#resources_that_can_be_attached_to_shared_vpc_networks_from_a_service_project) from service projects can use subnets in the Shared VPC network.
+This allow the resources to communicate with each other securely and efficiently using internals IPs from that network.
+
+Shared VPC lets [organization administrators](https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy#organizations) delegate administrative responsibilities, such as creating and managing instances, to [Service Project Admins](https://cloud.google.com/vpc/docs/shared-vpc#iam_in_shared_vpc) while maintaining centralized control over network resources like subnets, routes, and firewalls.
+
+Roles in  Shared VPC
+* Organisation Admin - nominates Shared VPC Admin
+* Shared VPC Admin - enable shared VPC for host project, attach service project, delegate access to subnest in shared VPC
+* Service Project Admin - create and control resource in shared VPC , network user
+
+```
+gcloud compute shared-vpc get-host-project <project>  # show host project for <project>
+gcloud compute network subnets list-usable --project <host project> # list of usable subnets shared from me 
+gcloud compute network subnets describe  <subnet name> --regon <region> --project <host project> # return selfLink need to create instance in subnet 
+gcloud compute firewall-rules list --project <host project>  # fw rule in host project
+gcloud compute instance create <instance name> --project <project> --zone <zone> --subnet <subnet selfLink>
+ 
+```
+
+
+### VPC network peering
+ Makes services available privately across different VPC networks within and across organizations. This allows workloads to communicate in private RFC 1918 space.
+
+When networks are peered, they can use internal IPs to communicate and save on those egress costs. ⦁	Regular network pricing still applies to all traffic.
+
+Decentralized approach to multi project networking.
+
+Consideration          | shared VPC | VPC Network Peering
+-------------          | ---------- | -------------------
+Accros organization    | NO         | YES
+Within project         | NO         | YES
+Network administration | Centalized | Decentralized
+
