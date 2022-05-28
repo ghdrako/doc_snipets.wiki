@@ -1,5 +1,17 @@
-Cloud NAT ([network address translation](https://www.wikipedia.org/wiki/Network_address_translation)) lets certain resources without external IP addresses create outbound connections to the internet.
-Cloud NAT is a regional self-scaling service that's fully managed by Google. 
+
+NAT allows us to hide the original IP address of our VM when communicating with external networks. In the case of GCP, it allows
+VMs with internal addresses to access the internet.
+
+### Types
+* NAT gateway
+* Cloud NAT (recommended)
+
+### NAT Gatwey
+Google allows us to provision a VM that will act as a NAT gateway. This way, you are exposing only one VM to the internet. The gateway machine needs to be configured with the ```--can-ip-forward parameter```, which allows traffic forwarding. You will also need to create default routes for the subnets that should be using the gateway.To eliminate problem single point of failer and not scalability you can create multiple gateways and put them in managed
+instance groups. Next, you configure the routing rule to the NAT gateways with the same priority. In this case, GCP uses equal-cost multi-path (ECMP) to distribute the traffic between the NAT gateways.
+
+### Cloud NAT ([network address translation](https://www.wikipedia.org/wiki/Network_address_translation)) lets certain resources without external IP addresses create outbound connections to the internet.
+Cloud NAT is a **regional self-scaling service** that's **fully managed** by Google. 
 
 
 Cloud NAT provides outgoing connectivity for the following resources:
