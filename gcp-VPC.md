@@ -17,9 +17,12 @@ Quota - 5 vpc per project
 * Private Google Access 
 * Shared VPC
 * Interconnection to Google Cloud
+* Routes
 
 ### Flow logs
-VPC Flow Logs records a sample of network flows sent from and received by VM instances, including instances used as GKE nodes. These logs can be used for network monitoring, forensics, real-time security analysis, and expense optimization.
+VPC Flow Logs allow you to record network flows to and from VM instance, including instances used as GKE nodes. The flows
+are recorded in 5-second intervals. Note that only the flows are recorded rather than the full network packet capture. 
+These logs can be used for network monitoring, forensics, real-time security analysis, and expense optimization.
 
 ### Private Google Access
 VM instances that only have internal IP addresses (no external IP addresses) can use Private Google Access. They can reach the external IP addresses of Google APIs and services. The source IP address of the packet can be the primary internal IP address of the network interface or an address in an alias IP range that is assigned to the interface. If you disable Private Google Access, the VM instances can no longer reach Google APIs and services; they can only send traffic within the VPC network.
@@ -36,7 +39,7 @@ enabling private Google access doesn’t automatically enable any APIs. The APIs
 The dynamic routing mode of a VPC network—either regional or global— determines which subnet routes the Cloud Routers in that network advertise.
 
 ### Shared VPC
-When you use Shared VPC, you designate a project as a **host project** and attach one or more other service projects to it. The VPC networks in the host project are called **Shared VPC networks**. [Eligible resources](https://cloud.google.com/vpc/docs/shared-vpc#resources_that_can_be_attached_to_shared_vpc_networks_from_a_service_project) from service projects can use subnets in the Shared VPC network.
+When you use Shared VPC, you designate a project as a **host project** and attach one or more other **service projects** to it. The VPC networks in the host project are called **Shared VPC networks**. [Eligible resources](https://cloud.google.com/vpc/docs/shared-vpc#resources_that_can_be_attached_to_shared_vpc_networks_from_a_service_project) from service projects can use subnets in the Shared VPC network.
 
 This allow the resources to communicate with each other securely and efficiently using internals IPs from that network.
 
@@ -46,7 +49,9 @@ Shared VPC lets [organization administrators](https://cloud.google.com/resource-
 
 Roles in  Shared VPC
 * Organisation Admin - nominates Shared VPC Admin
-* Shared VPC Admin - enable shared VPC for host project, attach service project, delegate access to subnest in shared VPC
+* Shared VPC Admin (roles/compute.xpnAdmin) - enable shared VPC for host project, attach service project, delegate access to subnest in shared VPC
+  * Network admin: Full control over networks, excluding firewall rules and SSL certificates
+  * Security admin: Control over firewall and SSL certificates
 * Service Project Admin - create and control resource in shared VPC , network user
 
 ```
@@ -61,6 +66,8 @@ gcloud compute instance create <instance name> --project <project> --zone <zone>
 
 ### VPC network peering
  Makes services available privately across different VPC networks within and across organizations. This allows workloads to communicate in private RFC 1918 space.
+
+Each site of the peering is set up independently and peering is only established once both sides are configured. The project owner/editor and network admin roles are allowed to perform the configuration. It is important to remember that the CIDR prefixes cannot overlap between peering VPCs' subnets. Once eering has been established, every internal IP becomes accessible across peered networks.
 
 When networks are peered, they can use internal IPs to communicate and save on those egress costs. ⦁	Regular network pricing still applies to all traffic.
 
@@ -86,3 +93,47 @@ layer 3 (VPN) | Direct peering (no SLA)         | Carrier peering (no SLA)
 layer 2       | Dedicated Interconnected 10gb/s | Partner interconnected
 
 Best practice: User interconect but leave VPN as a buckap to flip when hit problem with  interconnect.
+
+### Routes
+* Pre-program routes 
+   
+   * you cannot delete or change
+
+* Default routes
+  * Pre-programmed 0.0.0.0/0 rout to Internet Gateway
+  * can be change
+
+* Cloud router - Dynamic routing
+  * Control plane only device; not data plan traffic traversses cloud ruter process
+  * BGP speaker
+  * Routing table are containing on host
+  * Google-managed process, controlled by you, that runs on Google host
+* Two routing modes
+  * Regional - learn rout on region subnets
+  * Global routing
+     * Configured at VPC level
+     * Allows all subnets to be advertised over BGP independent of region
+     
+### Network Types:
+* Default network - preconfigured Firewall Roles to allow all instances on the network to talk with each other
+* Auto network - Auto mode: Automatically creates one subnet per region with predefined IP ranges with the /20 mask from the 10.128.0.0/9 CIDR block. Each  subnet  is expandable to the /16 mask.
+* Custom network - It does not create subnets automatically and delegates complete control to the user. You decide how many subnets should be created and in which regions, dynamic routing mode (either regional or global) and MTU size. You can also specify if you wish for Flow Logs and private Google access to be enabled.
+
+### Addres range
+* Primary IP address rang - These can be assigned to a VM primary internal IP addresses, VM alias IP addresses, and the IP addresses of internal load balancers. Note that there are always four addressesreserved in this range.
+* Secondary IP address range  can only be used for alias IP addresses. There are no addresses reserved in those ranges.
+
+### Connectivity
+* VMs with the same network can communicate using the internal IP, even if they are in a different region.
+* VMs in a different network can communicate using external IPs, even if they are in the same regions.
+
+### [Cost](https://cloud.google.com/vpc/network-pricing) 
+* Egress between zones within the regions
+* Egress between regions
+* Internet egress (note: VPN traffic is treated as egress)
+
+
+### GCP offers two network service tiers
+* Premium Tier provides high-performance routing. On top of that,it offers global load balancing and a Content Delivery Network (CDN) service.
+  It is aimed at use cases where global presence is required. This tier comes with Service-Level Agreements (SLAs).
+* Standard Tier is a lower performance network with no SLAs attached. The CDN service is not available and load balancers are regional.
