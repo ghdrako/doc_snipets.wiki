@@ -36,7 +36,10 @@ The dynamic routing mode of a VPC network—either regional or global— determi
 
 ### Shared VPC
 When you use Shared VPC, you designate a project as a **host project** and attach one or more other service projects to it. The VPC networks in the host project are called **Shared VPC networks**. [Eligible resources](https://cloud.google.com/vpc/docs/shared-vpc#resources_that_can_be_attached_to_shared_vpc_networks_from_a_service_project) from service projects can use subnets in the Shared VPC network.
+
 This allow the resources to communicate with each other securely and efficiently using internals IPs from that network.
+
+** Shared VPC work only in the same organization accros project **
 
 Shared VPC lets [organization administrators](https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy#organizations) delegate administrative responsibilities, such as creating and managing instances, to [Service Project Admins](https://cloud.google.com/vpc/docs/shared-vpc#iam_in_shared_vpc) while maintaining centralized control over network resources like subnets, routes, and firewalls.
 
@@ -61,6 +64,8 @@ gcloud compute instance create <instance name> --project <project> --zone <zone>
 When networks are peered, they can use internal IPs to communicate and save on those egress costs. ⦁	Regular network pricing still applies to all traffic.
 
 Decentralized approach to multi project networking.
+
+** VPC Network Peering work accros organisation but too in project **
 
 Consideration          | shared VPC | VPC Network Peering
 -------------          | ---------- | -------------------
