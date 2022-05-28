@@ -34,7 +34,7 @@ gcloud iam service-accounts delete <SEVICE_ACCOUNT>
 * Delete Service Account roles/iam.serviceAccountDeleter
 * Service Account User roles/iam.serviceAccoutUser - run operation as service account , attach service accouts to certain resources
 * Service Account Admin roles/iam.serviceAccountAdmin - very pawerfull
-* Service Account Key Admin roles/iam.serviceAccountKeyAdmin - create/upload/delete service accout key
+* Service Account Key Admin roles/iam.serviceAccountKeyAdmin - create/upload/delete service account key
 * Service Account Token Creator  roles/iam.serviceAccountTokenCreator - create OAuth2 tokens,inpersonate service acounts,sign blobs, generate self-signed JWT
 
 ### Managing Service Accout Keys
@@ -42,7 +42,7 @@ gcloud iam service-accounts delete <SEVICE_ACCOUNT>
 
 ```
 gcloud iam service-accounts keys upload PUB_KEY_FILE --iam-account=SERVICE_ACCOUNT # upload public key to sa
-gcloud iam service-accounts keys create OUTPUT_FILE --iam-account=SERVICE_ACCOUNT # google generate key pair and seve private key in fileprivate key. it's ony time when privet key is provided to you
+gcloud iam service-accounts keys create OUTPUT_FILE --iam-account=SERVICE_ACCOUNT # google generate key pair and seve private key in fileprivate key. it's ony time when privet key is provided to you. It's work if you have Service Account Key Admin roles
 
 curl --request POST --header 'Authorization: Bearer $(glod auth print-access-token)"
 'https://iam.googleapis.com/v1/projects/-/serviceAccounts/SERVICE_ACCOUT_EMAIL/keys' # generate key via API
@@ -68,3 +68,15 @@ if a principal has the Service Account User role on a service account, and the s
 * IAM Roles:
   * Cloud SQL Viewer
   * BigQuery Data Editor
+
+### Example
+User
+* Project IAM Policy
+   * Project Viewer
+   * Compute Admin  - create and manage compute instances
+* Service account IAM policy (for sa bucket admin)
+   * Service Account user
+Service accout bucket admin:
+* Project IAM Policy
+
+  * Service Account User   
