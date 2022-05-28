@@ -49,11 +49,14 @@ curl --request POST --header 'Authorization: Bearer $(glod auth print-access-tok
 gcloud iam service-accounts keys list --iam-account=SERVICE_ACCOUNT # list currently exist with KEY_ID
 gcloud iam service-accounts keys delete KEY_ID --iam-account=SERVICE_ACCOUNT # delete key with KEY_ID
 ```
-### Activate service account
+### Activate service account - to use service account when we have key 
 ```
 gcloud auth activate-service-account <service-accout-name> --key-file=key.json
 gcloud auth list
 ```
+### Inpersonate service accout  - use service account when we don't have key
+
+
 ### Short-lived service account credentials
 * user with role Service Accoutn token creatorgcloud GROUP create OAuth2 token ...
 ```
