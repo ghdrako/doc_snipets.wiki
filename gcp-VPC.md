@@ -16,6 +16,7 @@ Quota - 5 vpc per project
 * Flow Logs  - enable logging of the actual flows from your VMs
 * Private Google Access 
 * Shared VPC
+* Interconnection to Google Cloud
 
 ### Flow logs
 VPC Flow Logs records a sample of network flows sent from and received by VM instances, including instances used as GKE nodes. These logs can be used for network monitoring, forensics, real-time security analysis, and expense optimization.
@@ -75,3 +76,11 @@ Accros organization    | NO         | YES
 Within project         | NO         | YES
 Network administration | Centalized | Decentralized
 
+### Peering with shared VPC
+
+### Interconnection to Google Cloud
+
+Layer/Typ     | Dedicated                | Shared
+------------  | ------------------------ | ----------------------
+layer 3 (VPN) | Direct peering (no SLA)  | Carrier peering (no SLA)
+layer 2       | Dedicated Interconnected | Partner interconnected
