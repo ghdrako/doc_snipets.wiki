@@ -39,7 +39,7 @@ When you use Shared VPC, you designate a project as a **host project** and attac
 
 This allow the resources to communicate with each other securely and efficiently using internals IPs from that network.
 
-** Shared VPC work only in the same organization accros project **
+**Shared VPC work only in the same organization accros project**
 
 Shared VPC lets [organization administrators](https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy#organizations) delegate administrative responsibilities, such as creating and managing instances, to [Service Project Admins](https://cloud.google.com/vpc/docs/shared-vpc#iam_in_shared_vpc) while maintaining centralized control over network resources like subnets, routes, and firewalls.
 
@@ -65,7 +65,9 @@ When networks are peered, they can use internal IPs to communicate and save on t
 
 Decentralized approach to multi project networking.
 
-** VPC Network Peering work accros organisation but too in project **
+**VPC Network Peering work accros organisation but too witin project**
+
+### Comparision SHared VPC and VPC Network Peering
 
 Consideration          | shared VPC | VPC Network Peering
 -------------          | ---------- | -------------------
