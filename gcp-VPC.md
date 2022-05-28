@@ -84,3 +84,5 @@ Layer/Typ     | Dedicated                       | Shared
 ------------  | ------------------------        | ----------------------
 layer 3 (VPN) | Direct peering (no SLA)         | Carrier peering (no SLA)
 layer 2       | Dedicated Interconnected 10gb/s | Partner interconnected
+
+Best practice: User interconect but leave VPN as a buckap to flip when hit problem with  interconnect.
