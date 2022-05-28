@@ -42,13 +42,20 @@ gcloud iam service-accounts delete <SEVICE_ACCOUNT>
 ### Managing Service Accout Keys
 - rotating keys
 
+Rotate key
+Best practice: Rotate sa key frequently - replace old key by new one
+1 Generetae new
+2 Replace old with new
+3 Delete old key
+
 ```
-gcloud iam service-accounts keys upload PUB_KEY_FILE --iam-account=SERVICE_ACCOUNT # upload public key to sa
+gcloud iam service-accounts keys upload PUB_KEY_FILE --iam-account=SERVICE_ACCOUNT # upload public key to sa - user your own generate key
 gcloud iam service-accounts keys create OUTPUT_FILE --iam-account=SERVICE_ACCOUNT # google generate key pair and seve private key in fileprivate key. it's ony time when privet key is provided to you. It's work if you have Service Account Key Admin roles
 
+# if you want use key to acces google cloud Rest API generat key i below way:
 curl --request POST --header 'Authorization: Bearer $(glod auth print-access-token)"
 'https://iam.googleapis.com/v1/projects/-/serviceAccounts/SERVICE_ACCOUT_EMAIL/keys' # generate key via API
-gcloud iam service-accounts keys list --iam-account=SERVICE_ACCOUNT # list currently exist with KEY_ID
+gcloud iam service-accounts keys list --iam-account=SERVICE_ACCOUNT # list currently exist with KEY_ID - need to delete key
 gcloud iam service-accounts keys delete KEY_ID --iam-account=SERVICE_ACCOUNT # delete key with KEY_ID
 ```
 ### Activate service account - to use service account when we have key 
@@ -56,12 +63,20 @@ gcloud iam service-accounts keys delete KEY_ID --iam-account=SERVICE_ACCOUNT # d
 gcloud auth activate-service-account <service-accout-name> --key-file=key.json
 gcloud auth list
 ```
+
+
+
+
+
 ### Inpersonate service accout  - use service account when we don't have key
+
+* Service Accout Token Creator role
 
 The flag ```--impersonate-service-account``` work on all gcloud command and is the most strightforward example how to use Token Creator Role.
 This role allow to create short-live credentials and generate service-account access token to send request to Google Cloud Rest API as a service account.
 
 ```
+gcloud <group> <command> --impersonate-service-account <sa name> 
 gcloud sql instance delete <sql-instance-name> --impersonate-service-account <sa name> # need Service Account Token Creator Role
 ```
 
