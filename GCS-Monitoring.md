@@ -1,7 +1,7 @@
 ### Monitoring cloud services and analyzing logs
 The primary components of a monitoring solution on GCP are **Workspaces** and the **Cloud Monitoring** and **Cloud Logging** services.
 
-####Cloud Monitoring
+#### Cloud Monitoring
 **Cloud Monitoring** is a collection of tools that help realize the purposes of monitoring.
 A collection of these measurements is generically defined as a **metric**, of which there are over 1,500 types of in Monitoring (which include metrics for Google Cloud, AWS, and supported third-party software). Cloud Monitoring is also where you can set up notification alerts when measurements deviate from what you define as normal and acceptable. 
 
@@ -11,7 +11,7 @@ Monitoring capabilities can be categorized into four kinds:
 * **Gray-box monitoring**
 * **Logs-based metrics monitoring**
 
-####Cloud Logging
+#### Cloud Logging
 Cloud Logging is the service that allows you to store, search, analyze, and alert on
 logging data and events from both Google Cloud and AWS platforms. Cloud Logging
 also includes access to the partner service BindPlane (https://bluemedora.com/
