@@ -1,37 +1,53 @@
-ML model in BigQuery.  
-https://cloud.google.com/bigquery-ml/docs/bigqueryml-intro
-https://cloud.google.com/bigquery-ml/docs/customer-managed-encryption-key
-https://cloud.google.com/bigquery-ml/docs/kmeans-tutorial
-https://github.com/GoogleCloudPlatform/training-data-analyst/blob/master/courses/data-engineering/demos/predict_taxi_bigqueryml.md
------------------------------------------------------
-Label = alias a column as 'label' or specify column in OPTIONS using imput_label_cols
-Feature = passes through to the model as part of your SQL SELECT statement
-          SELECT * FROM ML.FEATURE_INFO(MODEL `mydataset.mymodel`)
-Model = an object created in BigQuery that resides in your BigQuery dataset
+ML model in BigQuery
 
-Model Types = Linear Regresion,Logistic Regression
+#### Docs:
+* https://cloud.google.com/bigquery-ml/docs/bigqueryml-intro
+* https://cloud.google.com/bigquery-ml/docs/customer-managed-encryption-key
+* https://cloud.google.com/bigquery-ml/docs/kmeans-tutorial
+* https://github.com/GoogleCloudPlatform/training-data-analyst/blob/master/courses/data-engineering/demos/predict_taxi_bigqueryml.md
+
+
+* **Label** = alias a column as 'label' or specify column in OPTIONS using imput_label_cols
+* **Feature** = passes through to the model as part of your SQL SELECT statement
+          SELECT * FROM ML.FEATURE_INFO(MODEL `mydataset.mymodel`)
+* **Model** = an object created in BigQuery that resides in your BigQuery dataset
+
+#### Model Types 
+* Linear 
+* Regresion
+* Logistic Regression
+
+```
    CREATE OR REPLACE MODEL <dataset>.<name>
    OPTIONS(model_type='<type') AS
    <training dataset>
-Training process = SELECT * FROM ML.TRAINING_INFO(MODEL `mydataset.mymodel`)
+```
+#### Process
+1. Training process = ```SELECT * FROM ML.TRAINING_INFO(MODEL `mydataset.mymodel`)```
 
-Inspect Weight = SELECT * FROM ML.WEIGHTS(MODEL `mydataset.mymodel`, (<query>))
+2. Inspect Weight = ```SELECT * FROM ML.WEIGHTS(MODEL `mydataset.mymodel`, (<query>))```
 
-Evaluation = SELECT * FROM ML.EVALUATE(MODEL `mydataset.mymodel`)
+3. Evaluation = ```SELECT * FROM ML.EVALUATE(MODEL `mydataset.mymodel`)```
 
-Prediction = SELECT * FROM ML.PREDICT(MODEL `mydataset.mymodel`, (<query>))
--------------------------------------------------------
-Workin with BigQuery ML
-1) Prepare Dataset
-2) Create/train
+4. Prediction = ```SELECT * FROM ML.PREDICT(MODEL `mydataset.mymodel`, (<query>))```
+
+
+#### Workin with BigQuery ML
+1. Prepare Dataset
+2. Create/train
+```
    CREATE MODEL `mydataset.mymodel`
    OPTIONS(model_type='<type') AS
    SELECT
-3) Evaluate
+```
+3. Evaluate
+```
     SELECT * FROM ML.EVALUATE(MODEL `mydataset.mymodel`)
-4) Predict/classify
+```
+4. Predict/classify
+```
     SELECT * FROM ML.PREDICT(MODEL `mydataset.mymodel`, (<query>))
-
+```
 
 
 BQML supports the two listed above.
