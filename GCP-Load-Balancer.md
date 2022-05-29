@@ -62,3 +62,12 @@ SSL Proxy          | TCP with SSL     |    No              | Global*         | E
 TCP PROXY          | TCP witout SSL   |    No              | Global*         | EXTERNAL  |              | Proxy
 External TCP/UDP   | TCP,UDP,ESP,ICMP |    Yes             | Regional        | EXTERNAL  | Any          | Pass-trough
 Internal TCP/UDP   | TCP,UDP          |    Yes             | Regional        | INTERNAL  | Any          | Pass-trough
+
+### Choosing the right load balancer
+1. choose whether we want the load balancer to be accessible externally or internally. For external exposure, we choose what traffic we want to balance.
+2. For HTTP and HTTPS traffic, we use an HTTP(S) load balancer.
+3. For TCP traffic with an SSL offload, we would go for the SSL proxy. If we don't need the offload SSL but need IPv6 or global scope support, we would choose the TCP proxy.
+4. Then, we need to check whether we need to preserve client IPs. If yes, we go for
+the network load balancer; if not, we stay with the TCP proxy. The network load
+balancer can be also used for UDP traffic that does not need IPv6 or global scope.
+5. For internal load balancing, use an internal TCP/UDP load balancer.
