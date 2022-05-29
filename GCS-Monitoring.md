@@ -32,6 +32,8 @@ Cloud Logging handles the following main types of logs:
 
 
 #### Ops Agent
+Cloud operations monitoring agents - gathers system and application metrics from virtual machine instances and sends them to Monitoring. By default, the Monitoring agent collects disk, CPU, network, and process metrics.
+
 #### Uptime checks
 Validate whether the service is up or down by trying to reach (from at least three different locations) its exposed URL, IP address,
 or DNS name. These checks also measure and display the latency associated with the responses.
