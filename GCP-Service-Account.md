@@ -14,7 +14,7 @@ Service accout authenticate with keys
 * **GCP managed** : Cannot be downloaded and are automatically rotated Managed by Google for many Google Cloud services to run internal Google processes on your behalf Ex. Google APIs Service Agent (<project_number>@cloudservices.gserviceaccount.com IAM Role: Editor) - use wheen you enable APIs or service that need it
 * **User-managed**: Create, manage, and rotate yourself serviceAccout.key.create() serviceAccout.key.delete()
    *  **User service accouts** include **default service accounts**. There are user service accouts create when you use some Google Cloud Service to help you get started. Ex App Engine Default Service Account <PROJECT_ID>@appspot.gserviceaccount.com, Compute Engine Service Account <PROJECT_NUMBER>-compute@cloudservices.gserviceaccount.com Default service account are generally granted the editor role on your project. In production it may be too match so it's recomended to create your own user service accounts to apply more restrictive role to them.
-
+* **Default service account**
 ```
 gcloud iam service-accounts list # List user-managed service accounts
 gcloud projects get-iam-policy PROJECT # See all service accout included  Google-managed onces with project role binding
