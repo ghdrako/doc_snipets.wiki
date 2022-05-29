@@ -70,6 +70,7 @@ Prefix	Description
 #standardSQL	Runs the query using standard SQL
 
 Example:
+```
 #legacySQL
 SELECT
   weight_pounds, state, year, gestation_weeks
@@ -77,18 +78,16 @@ FROM
   [bigquery-public-data:samples.natality]
 ORDER BY weight_pounds DESC
 LIMIT 10;
-
------------------------------------------------------
+```
+```
 bq query \
 --use_legacy_sql=false \
 'SELECT
   word
 FROM
   `bigquery-public-data.samples.shakespeare`'
-
-
-
-----------------------------------------------------
+```
+```
 from google.cloud import bigquery
 
 # Construct a BigQuery client object.
@@ -108,10 +107,10 @@ print("The query data:")
 for row in query_job:
     # Row values can be accessed by field name or index.
     print("name={}, count={}".format(row[0], row["total_people"]))
+```
 
 
 
----------------------------------------------------
 
 
 Previously, BigQuery executed queries using a non-standard SQL dialect known as BigQuery SQL. 
@@ -120,20 +119,22 @@ Standard SQL is the preferred SQL dialect for querying data stored in BigQuery.
 
 Setting standard SQL as the default for the command-line tool
 
-1) .bigqueryrc  (set --use_legacy_sql=false in .bigqueryrc)
+1) ```.bigqueryrc```  (set --use_legacy_sql=false in .bigqueryrc)
 2) Add the following text to the file. This example sets standard SQL as the default syntax for queries and for the mk command (used when you create a view)
-
+```
 [query]
 --use_legacy_sql=false
 
 [mk]
 --use_legacy_sql=false
-
+```
 ----------------------------------------------------
 Create a new partitioned table based on date
 
 1) Create a new dataset ecommerce
-2) #standardSQL
+2)
+```
+ #standardSQL
  CREATE OR REPLACE TABLE ecommerce.partition_by_day
  PARTITION BY date_formatted
  OPTIONS(
@@ -143,7 +144,7 @@ Create a new partitioned table based on date
  PARSE_DATE("%Y%m%d", date) AS date_formatted,
  fullvisitorId
  FROM `data-to-insights.ecommerce.all_sessions_raw`
-
+```
 option - PARTITION BY
 
 The two options available to partition are DATE and TIMESTAMP. 
@@ -155,7 +156,7 @@ Creating an auto-expiring partitioned table
    Search for "GSOD NOAA" then select the dataset.
    Click on View Dataset.
 2)
-
+```
 #standardSQL
  SELECT
    DATE(CAST(year AS INT64), CAST(mo AS INT64), CAST(da AS INT64)) AS date,
@@ -168,11 +169,11 @@ Creating an auto-expiring partitioned table
    AND CAST(_TABLE_SUFFIX AS int64) >= 2018
  ORDER BY date DESC -- Where has it rained/snowed recently
  LIMIT 10
-
+```
 Note that the table wildcard * used in the FROM clause to limit the amount of tables referred to in the TABLE_SUFFIX filter.
 
 Note that although a LIMIT 10 was added, this still does not reduce the total amount of data scanned (about 1.83 GB) since there are no partitions yet.
-
+```
 #standardSQL
  CREATE OR REPLACE TABLE ecommerce.days_with_rain
  PARTITION BY date
@@ -191,23 +192,24 @@ Note that although a LIMIT 10 was added, this still does not reduce the total am
  WHERE prcp < 99.9  -- Filter unknown values
    AND prcp > 0      -- Filter
    AND CAST(_TABLE_SUFFIX AS int64) >= 2018
+```
 
-
---------------------------------------------------------
+```
 SELECT end_station_name FROM `bigquery-public-data.london_bicycles.cycle_hire`;
+```
 
 GCP Project → bigquery-public-data
 Dataset → london_bicycles
 Table → cycle_hire
---------------------------------------------------------
 
+```
 bq show bigquery-public-data:samples.shakespeare
 
 bq to invoke the BigQuery command line tool
 show is the action
 then you're listing the name of the project:public dataset.table in BigQuery that you want to see.
-
------------
+```
+```
 bq query --use_legacy_sql=false \
 'SELECT
    word,
@@ -218,9 +220,9 @@ bq query --use_legacy_sql=false \
    word LIKE "%raisin%"
  GROUP BY
    word'
+```
 
----------------
-
+```
 bq ls                        # list any existing datasets in your project:
 bq ls bigquery-public-data:  # list the datasets in that specific project, followed by a colon (:)
 bq mk babynames              # create a new dataset named babynames in your project -> gcloud config list project
@@ -230,10 +232,10 @@ bq load babynames.names2010 yob2010.txt name:string,gender:string,count:integer
 bq ls babynames
 bq show babynames.names2010
 bq query "SELECT name,count FROM babynames.names2010 WHERE gender = 'F' ORDER BY count DESC LIMIT 5" 
+```
 
----------------
 BigQuery public datasets are not displayed by default in the BigQuery web UI. To open the public datasets project, open https://console.cloud.google.com/bigquery?p=data-to-insights&page=ecommerce in a new browser window.
-
+```
 #standardSQL
 SELECT COUNT(*) as num_duplicate_rows, * FROM
 `data-to-insights.ecommerce.all_sessions_raw`
@@ -260,8 +262,8 @@ FROM unique_product_views_by_person
 GROUP BY ProductName
 ORDER BY unique_view_count DESC
 LIMIT 5
-
----------------------------
+```
+```
 #standardSQL
 
 #standardSQL
@@ -322,13 +324,13 @@ CREATE OR REPLACE TABLE ecommerce.revenue_transactions_20170801
  WHERE date = '20170801'
       AND totalTransactionRevenue IS NOT NULL #XX transactions
 ;
-
+```
 ----------------------
 Tip: It is often difficult to know whether or not you are SELECTing from a Table or a View by just looking at the name. 
 A simple convention is to prefix the view name with vw_ or add a suffix like _vw or _view.
 
 Creating views
-
+```
 #standardSQL
 CREATE OR REPLACE VIEW ecommerce.vw_latest_transactions
 AS
@@ -368,15 +370,15 @@ SELECT DISTINCT
   ORDER BY date DESC # latest transactions
 
   LIMIT 10
-
--------------------------
+```
+```
 #standardSQL
 SELECT
   SESSION_USER() AS viewer_ldap;   # To view your own session login information
+```
 
 
---------------------------
-
+```
 #standardSQL
 CREATE OR REPLACE VIEW ecommerce.vw_large_transactions
 OPTIONS(
@@ -401,38 +403,35 @@ SELECT DISTINCT
   (totalTransactionRevenue / 1000000) > 1000
   AND currencyCode = 'USD'   
   AND REGEXP_EXTRACT(SESSION_USER(), r'@(.+)') IN ('qwiklabs.net')  #  remove all domains from ser name
-
  GROUP BY 1,2,3,4,5,6,7,8
   ORDER BY date DESC # latest transactions
-
   LIMIT 10;
-
+```
 
 https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#table_option_list
 
 
 
--------------------------------
+### STRING_AGG
 
 STRING_AGG - Returns a value (either STRING or BYTES) obtained by concatenating non-null values.
              If a delimiter is specified, concatenated values are separated by that delimiter; otherwise, a comma is used as a delimiter.
-
+```
 STRING_AGG([DISTINCT] expression [, delimiter]  [ORDER BY key [{ASC|DESC}] [, ... ]]  [LIMIT n])
 [OVER (...)]
+```
 
 Example
-
+```
 SELECT STRING_AGG(fruit) AS string_agg
 FROM UNNEST(["apple", NULL, "pear", "banana", "pear"]) AS fruit;
 
-apple,pear,banana,pear
-
+# apple,pear,banana,pear
 
 SELECT STRING_AGG(fruit, " & ") AS string_agg
 FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
 
-apple & pear & banana & pear
-
+# apple & pear & banana & pear
 
 SELECT STRING_AGG(DISTINCT fruit, " & ") AS string_agg
 FROM UNNEST(["apple", "pear", "banana", "pear"]) AS fruit;
@@ -450,13 +449,12 @@ SELECT
   fruit,
   STRING_AGG(fruit, " & ") OVER (ORDER BY LENGTH(fruit)) AS string_agg
 FROM UNNEST(["apple", NULL, "pear", "banana", "pear"]) AS fruit;
+```
 
 
 
-
-
---------------------------------
-
+### STRUCT
+```
  CREATE TABLE IF NOT EXISTS mydataset.newtable (x INT64, y STRUCT<a ARRAY<STRING>, b BOOL>)
  OPTIONS(
    expiration_timestamp=TIMESTAMP "2025-01-01 00:00:00 UTC",
@@ -512,10 +510,10 @@ CREATE TABLE mydataset.newtable
    partition_expiration_days=3,
    description="a table clustered by customer_id"
  )
+```
 
-------------------
-SAFE_DIVIDE
-
+### SAFE_DIVIDE
+```
 #standardSQL
 SELECT
   *,
@@ -529,20 +527,22 @@ orderedQuantity > 0
 AND SAFE_DIVIDE(orderedQuantity,stockLevel) >= .8
 ORDER BY
   restockingLeadTime DESC
----------------------------------
----------------------------------
+```
+
+### Arrays 
 Arrays -  is an ordered list consisting of zero or more values of the same data type. 
 https://cloud.google.com/bigquery/docs/reference/standard-sql/arrays
 
--BigQuery natively supports arrays
--Array values must share a data type
--Arrays are called REPEATED fields in BigQuery
--finding the number of elements with ARRAY_LENGTH(<array>)
--deduplicating elements with ARRAY_AGG(DISTINCT <field>)
--ordering elements with ARRAY_AGG(<field> ORDER BY <field>)
--limiting ARRAY_AGG(<field> LIMIT 5)
+* BigQuery natively supports arrays
+* Array values must share a data type
+* Arrays are called REPEATED fields in BigQuery
+* finding the number of elements with ARRAY_LENGTH(<array>)
+* deduplicating elements with ARRAY_AGG(DISTINCT <field>)
+* ordering elements with ARRAY_AGG(<field> ORDER BY <field>)
+* limiting ARRAY_AGG(<field> LIMIT 5)
 
 1) Generating
+```
 SELECT ["apple", "pear", "orange"] as fruit;
 SELECT ARRAY<FLOAT64>[1, 2, 3] as floats;
 SELECT GENERATE_ARRAY(11, 33, 2) AS odds;       -- [11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33]
@@ -551,9 +551,9 @@ SELECT
   GENERATE_DATE_ARRAY('2017-11-21', '2017-12-31', INTERVAL 1 WEEK)
     AS date_array;
 SELECT ['raspberry', 'blackberry', 'strawberry', 'cherry', 1234567] AS fruit_array -- Error Array elements of types {INT64, STRING} do not have a common supertype
-
+```
 2) Accessing
-
+```
 WITH sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
    UNION ALL SELECT [2, 4, 8, 16, 32] AS some_numbers
@@ -562,9 +562,9 @@ SELECT some_numbers,
        some_numbers[OFFSET(1)] AS offset_1,
        some_numbers[ORDINAL(1)] AS ordinal_1
 FROM sequences;
-
+```
 3) Finding Lengths
-
+```
 WITH sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
    UNION ALL SELECT [2, 4, 8, 16, 32] AS some_numbers
@@ -572,12 +572,12 @@ WITH sequences AS
 SELECT some_numbers,
        ARRAY_LENGTH(some_numbers) AS len
 FROM sequences;
-
+```
 4) Flattening arrays - convert to rows
 
-- You need to UNNEST() arrays to bring the array elements back into rows
-- UNNEST() always follows the table name in your FROM clause (think of it conceptually like a pre-joined table)
-
+- You need to ```UNNEST()``` arrays to bring the array elements back into rows
+- ```UNNEST()``` always follows the table name in your FROM clause (think of it conceptually like a pre-joined table)
+```
 SELECT DISTINCT
   visitId,
   h.page.pageTitle
@@ -604,10 +604,10 @@ WITH sequences AS
 SELECT id, flattened_numbers
 FROM sequences
 CROSS JOIN UNNEST(sequences.some_numbers) AS flattened_numbers;
-
+```
 
 5) Querying Nested Arrays
-
+```
 WITH races AS (
   SELECT "800M" AS race,
     [STRUCT("Rudisha" as name, [23.4, 26.3, 26.4, 26.1] as splits),
@@ -624,9 +624,9 @@ SELECT
   participant
 FROM races r
 CROSS JOIN UNNEST(r.participants) as participant;
-
+```
 6) Creating Arrays From Subqueries
-
+```
 WITH sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
   UNION ALL SELECT [2, 4, 8, 16, 32] AS some_numbers
@@ -635,9 +635,9 @@ SELECT some_numbers,
   ARRAY(SELECT x * 2
         FROM UNNEST(some_numbers) AS x) AS doubled
 FROM sequences;
-
+```
 7) Filtering Arrays
-
+```
 WITH sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
    UNION ALL SELECT [2, 4, 8, 16, 32] AS some_numbers
@@ -653,9 +653,9 @@ WITH sequences AS
 SELECT ARRAY(SELECT DISTINCT x
              FROM UNNEST(some_numbers) AS x) AS unique_numbers
 FROM sequences;
-
+```
 8) Scanning Arrays
-
+```
 SELECT 2 IN UNNEST([0, 1, 1, 2, 3, 5]) AS contains_value;   # returns true if the array contains the number 2
 
 # returns the id value for the rows where the array column contains the value 2.
@@ -667,10 +667,9 @@ SELECT id AS matching_rows
 FROM sequences
 WHERE 2 IN UNNEST(sequences.some_numbers)
 ORDER BY matching_rows;
-
-
+```
 9) Arrays and Aggregation
-
+```
 WITH fruits AS
   (SELECT "apple" AS fruit
    UNION ALL SELECT "pear" AS fruit
@@ -684,22 +683,22 @@ WITH fruits AS
    UNION ALL SELECT "banana" AS fruit)
 SELECT ARRAY_AGG(fruit ORDER BY fruit) AS fruit_basket
 FROM fruits;
-
+```
 10) Converting Arrays to Strings
-
+```
 WITH greetings AS
   (SELECT ["Hello", "World"] AS greeting)
 SELECT ARRAY_TO_STRING(greeting, " ") AS greetings
 FROM greetings;
-
+```
 11) Combining Arrays
-
+```
 SELECT ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) as count_to_six;  # return [1, 2, 3, 4, 5, 6]  
-
+```
 12) Zipping Arrays
 
-ou can zip arrays with UNNEST and WITH OFFSET. In this example, each value pair is stored as a STRUCT in an array.
-
+You can zip arrays with UNNEST and WITH OFFSET. In this example, each value pair is stored as a STRUCT in an array.
+```
 WITH combinations AS (
   SELECT
     ['a', 'b'] AS letters,
@@ -709,11 +708,11 @@ SELECT ARRAY_AGG(
   STRUCT(letter, numbers[OFFSET(letters_offset)] AS number)
 ) AS pairs
 FROM combinations, UNNEST(letters) AS letter WITH OFFSET AS letters_offset;
-
+```
 13) Building Arrays of Arrays
 
 BigQuery does not support building arrays of arrays directly. Instead, you must create an array of structs, with each struct containing a field of type ARRAY. 
-
+```
 WITH points AS
   (SELECT [1, 5] as point
    UNION ALL SELECT [2, 8] as point
@@ -734,28 +733,26 @@ SELECT ARRAY(
 |  {point: [3,7]},  |
 |  {point: [4,1]}]  |
 +--------------------+
-
+```
 14) STRUCT
 STRUCT is to consider it conceptually like a separate table that is already pre-joined into your main table.
 A STRUCT can have:
-- one or many fields in it
-- the same or different data types for each field
-- it's own alias
-- as an alias (like runner above) and can conceptually be thought of as a table inside of your main table.
-- STRUCTs (and ARRAYs) must be unpacked before you can operate over their elements. Wrap an UNNEST() around the name of the struct itself or the struct field that is an array in order to unpack and flatten it.
+* one or many fields in it
+* the same or different data types for each field
+* it's own alias
+* as an alias (like runner above) and can conceptually be thought of as a table inside of your main table.
+* STRUCTs (and ARRAYs) must be unpacked before you can operate over their elements. Wrap an UNNEST() around the name of the struct itself or the struct field that is an array in order to unpack and flatten it.
 
 STRUCT as essentially a collection of other fields, kind of like a table. From a reporting standpoint, you can have many nested STRUCTs within a single table, which is conceptually like having many other tables pre-joined,
 
-
-
+```
 SELECT STRUCT("Rudisha" as name, 23.4 as split) as runner
 SELECT STRUCT("Rudisha" as name, [23.4, 26.3, 26.4, 26.1] as splits) AS runner
-
+```
 In table colum have RECORD type when contain struct. 	
 
-
 gs://data-insights-course/labs/optimizing-for-performance/race_results.json
-
+```
 #standardSQL
 SELECT race, participants.name   -- dostanie sie do elementu w strukturze wymaga CROSS JOIN z ta strktura !!! 
 FROM racing.race_results
@@ -796,12 +793,13 @@ FROM racing.race_results AS r
 , UNNEST(r.participants) AS p
 , UNNEST(p.splits) AS split_time
 WHERE split_time = 23.2;
-
+```
 ----------------------------------------------------------------------------------
-SELECT modifiers
+### SELECT modifiers
 
-- SELECT DISTINCT  - nie zwraca column typu STRUCT,ARRAY
-- SELECT * EXCEPT  - specifies the names of one or more columns to exclude from the result. All matching column names are omitted from the output.
+* ```SELECT DISTINCT```  - nie zwraca column typu STRUCT,ARRAY
+* ```SELECT * EXCEPT```  - specifies the names of one or more columns to exclude from the result. All matching column names are omitted from the output.
+```
 WITH orders AS
   (SELECT 5 as order_id,
   "sprocket" as item_name,
@@ -809,33 +807,32 @@ WITH orders AS
 SELECT * EXCEPT (order_id)
 FROM orders;
 Note: SELECT * EXCEPT does not exclude columns that do not have names
--SELECT * REPLACE
-
+* ```SELECT * REPLACE```
+```
 WITH orders AS
   (SELECT 5 as order_id,
   "sprocket" as item_name,
   200 as quantity)
 SELECT * REPLACE (quantity/2 AS quantity)
 FROM orders;
+```
+* ```SELECT ALL```
 
--SELECT ALL
-
-- SELECT AS STRUCT
-
+* ```SELECT AS STRUCT```
+```
 SELECT
   ARRAY(SELECT AS STRUCT t.f1, t.f2 WHERE t.f3=true)
 FROM
   Table t
-
-- SELECT AS VALUE
-
+```
+* ```SELECT AS VALUE```
+```
 SELECT AS VALUE STRUCT(1 a, 2 b) xyz FROM Table;
+```
 
-
--------------------------------------------------------------------------------
-FROM
+### FROM
 - FOR SYSTEM_TIME AS OF -  references the historical versions of the table definition and rows that were current at timestamp_expression.
-
+```
 SELECT *
 FROM t
   FOR SYSTEM_TIME AS OF TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 HOUR); #  returns a historical version of the table from one hour ago.
@@ -843,9 +840,10 @@ FROM t
 SELECT *
 FROM t
   FOR SYSTEM_TIME AS OF '2017-01-01 10:00:00-07:00';
-------------
-Examle:
+```
 
+Examle:
+```
 DECLARE before_replace_timestamp TIMESTAMP;
 
 -- Create table books.
@@ -863,13 +861,12 @@ SELECT * FROM books;
 
 -- This query returns Hamlet, William Shakespeare as result.
 SELECT * FROM books FOR SYSTEM_TIME AS OF before_replace_timestamp;
------------
+```
 
-JOIN
-
+### JOIN
 
 ON and USING Comparision
-
+```
 FROM A JOIN B ON A.x = B.x
 FROM A JOIN B USING (x)
 
@@ -881,10 +878,10 @@ Table A   Table B   Result ON     Result USING
 | 2 |     | 3 |     | 3 | 3 |     | 3 |
 | 3 |     | 4 |     +-------+     +---+
 +---+     +---+
+```
 
----------------------------------------------
-SQL UDF
-
+### SQL UDF
+```
 CREATE TEMP FUNCTION addFourAndDivide(x INT64, y INT64) AS ((x + 4) / y);
 WITH numbers AS
   (SELECT 1 as val
@@ -908,10 +905,10 @@ FROM (
   SELECT ['Fred', 'McFeely', 'Rogers'] AS names UNION ALL
   SELECT ['Marie', 'Skłodowska', 'Curie']
 );
--------------------------------
-JavaScript UDF 
+```
 
-
+### JavaScript UDF 
+```
 CREATE TEMP FUNCTION multiplyInputs(x FLOAT64, y FLOAT64)
 RETURNS FLOAT64
 LANGUAGE js AS """
@@ -925,11 +922,11 @@ WITH numbers AS
   SELECT 3 as x, 15 as y)
 SELECT x, y, multiplyInputs(x, y) as product
 FROM numbers;
+```
 
---------------------------------
 
 Wildcard tables - musb be quotet by backtick (`) characters.Quotation marks do not work !!!
-
+```
 SELECT
 FROM
   `<project-id>.<dataset-id>.<table-prefix>*`
@@ -968,18 +965,18 @@ WHERE
   AND REGEXP_CONTAINS(_TABLE_SUFFIX, r"0$")
 ORDER BY
   max DESC
+```
 
--------------------------------------------------------------------------------------
 
-ML model in BigQuery.
+### ML model in BigQuery.
 BQML supports the two listed above.
 
 There are the three model types to choose from:
 
-Model           Model Type         Label Data type                                        Example
-
-Forecasting     linear_reg         Numeric value (typically an integer or floating point) Forecast sales figures for next year given historical sales data.
-Classification  logistic_reg       0 or 1 for binary classification                       Classify an email as spam or not spam given the context.
+Model          |     Model Type   |      Label Data type                                    |    Example
+---------      | ---------------- | ------------------------------------------------------- | ----------------------------------
+Forecasting     linear_reg         Numeric value (typically an integer or floating point)   | Forecast sales figures for next year given historical sales data.
+Classification | logistic_reg     |  0 or 1 for binary classification                       | Classify an email as spam or not spam given the context.
 
 
 Forecasting numeric values like next month's sales with Linear Regression (linear_reg).
@@ -987,7 +984,7 @@ Binary or Multiclass Classification like spam or not spam email by using Logisti
 k-Means Clustering for when you want unsupervised learning for exploration (kmeans).
 
 
-
+```
 CREATE OR REPLACE MODEL `ecommerce.classification_model`
 OPTIONS
 (
@@ -1020,12 +1017,12 @@ FROM
   GROUP BY fullvisitorid)
   USING (fullVisitorId)
 ;
-
+```
 
 n BQML, roc_auc is simply a queryable field when evaluating your trained ML model.
 
 Now that training is complete, run this query to evaluate how well the model performs using ML.EVALUATE:
-
+```
 SELECT
   roc_auc,
   CASE
@@ -1061,16 +1058,16 @@ FROM
   USING (fullVisitorId)
 
 ));
-
+```
 You should see the following result:
-
+```
 Row    roc_auc  model_quality
 
 1      0.724588 decent
-
+```
 After evaluating your model you get a roc_auc of 0.72, which shows the model has decent, but not great, predictive power. Since the goal is to get the area under the curve as close to 1.0 as possible, there is room for improvement.
 
-
+```
 CREATE OR REPLACE MODEL `ecommerce.classification_model_2`
 OPTIONS
   (model_type='logistic_reg', labels = ['will_buy_on_return_visit']) AS
@@ -1132,9 +1129,9 @@ SELECT * EXCEPT(unique_session_id) FROM (
   device.deviceCategory,
   country
 );
-
+```
 Evaluate this new model to see if there is better predictive power:
-
+```
 #standardSQL
 SELECT
   roc_auc,
@@ -1205,9 +1202,9 @@ SELECT * EXCEPT(unique_session_id) FROM (
   country
 )
 ));
-
+```
 Predict which new visitors will come back and purchase
-
+```
 SELECT
 *
 FROM
@@ -1273,22 +1270,24 @@ SELECT
 
 ORDER BY
   predicted_will_buy_on_return_visit DESC;
------------------------------------------------------
-Scheduling queries
+```
+
+### Scheduling queries
 
 Scheduled queries must be written in standard SQL which can include Data Definition Language (DDL) and Data Manipulation Language (DML) statements.
 
 Required permissions:
-Either bigquery.jobs.create or bigquery.transfers.update permissions to create the transfer.
-bigquery.datasets.update permissions on the target dataset.
-The bigquery.jobUser predefined IAM role includes bigquery.jobs.create permissions.
+Either ```bigquery.jobs.create``` or ```bigquery.transfers.update``` permissions to create the transfer.
+```bigquery.datasets.update permissions``` on the target dataset.
+The ```bigquery.jobUser``` predefined IAM role includes ```bigquery.jobs.create``` permissions.
 
 
-run_time - represents the intended time of execution. For example, if the scheduled query is set to "every 24 hours",
-run_date - parameter in the following format: %Y%m%d; for example, 20180101. This format is compatible with ingestion-time partitioned tables.
+* run_time - represents the intended time of execution. For example, if the scheduled query is set to "every 24 hours",
+* run_date - parameter in the following format: %Y%m%d; for example, 20180101. This format is compatible with ingestion-time partitioned tables.
 
 
-Templating system
+### Templating system
+```
 {run_date}
 {run_time[+\-offset]|"time_format"}
 
@@ -1306,22 +1305,22 @@ SELECT @run_time AS time,
 FROM `bigquery-public-data.hacker_news.stories`
 LIMIT
   1000
-
+```
 ------------
-bq
+### bq
 
-Option 1: Use the bq query command.
-
+* Option 1: Use the bq query command.
+```
 bq query \
 --display_name=name \
 --destination_table=table \
 --schedule=interval  
 
-Example interval
+# Example interval
 --schedule='every 24 hours'
 --schedule='every 3 hours'
   
-Example:
+# Example:
 bq query \
     --use_legacy_sql=false \
     --destination_table=mydataset.mytable \
@@ -1332,10 +1331,10 @@ bq query \
       1
     FROM
       mydataset.test'
-
-Option 2: Use the bq mk command.
+```
+* Option 2: Use the bq mk command.
 Scheduled queries are a kind of transfer. To schedule a query, you can use the BigQuery Data Transfer Service command-line interface to make a transfer configuration.
-
+```
 bq mk \
 --transfer_config \
 --project_id=project_id \
@@ -1343,9 +1342,9 @@ bq mk \
 --display_name=name \
 --params='parameters' \
 --data_source=data_source
-
+```
 For example, the following command creates a scheduled query transfer configuration named My Scheduled Query using the simple query SELECT 1 from mydataset.test. The destination table mytable is truncated for every write, and the target dataset is mydataset. The scheduled query is created in the default project, and authenticates with a service account:
-
+```
 bq mk \
 --transfer_config \
 --target_dataset=mydataset \
@@ -1353,11 +1352,10 @@ bq mk \
 --params='{"query":"SELECT 1 from mydataset.test","destination_table_name_template":"mytable","write_disposition":"WRITE_TRUNCATE"}' \
 --data_source=scheduled_query \
 --service_account_name=abcdef-test-sa@abcdef-test.iam.gserviceaccount.com
+```
 
------------------------------------
-Viewing the status of a scheduled query
-
-
+### Viewing the status of a scheduled query
+```
 bq ls \
 --transfer_config \
 --transfer_location=us \
@@ -1365,11 +1363,11 @@ bq ls \
 bq show \
 --transfer_config \
 projects/862514376110/locations/us/transferConfigs/5dd12f26-0000-262f-bc38-089e0820fe38 \
+```
 
------------------------------------
-Setting up a manual run on historical dates 
+### Setting up a manual run on historical dates 
 In exampe when scheduled query not proper executed in previous days
-
+```
 bq mk \
 --transfer_run \
 --start_time='start_time' \
@@ -1381,21 +1379,21 @@ resource_name
   --start_time 2017-05-25T00:00:00Z \
   --end_time 2017-05-25T00:00:00Z \
   projects/mypro
-
+```
 -----------------------------------------
-Approximate Aggregate Functions in Standard SQL
+### Approximate Aggregate Functions in Standard SQL
 Approximate aggregate functions are scalable in terms of memory usage and time, but produce approximate results instead of exact results. These functions typically require less memory than exact aggregation functions.
 This makes approximate aggregation appropriate for large data streams for which linear memory usage is impractical, as well as for data that is already approximate.
------------------------
-APPROX_COUNT_DISTINCT
 
+* APPROX_COUNT_DISTINCT
+```
 SELECT APPROX_COUNT_DISTINCT(x) as approx_distinct
 FROM UNNEST([0, 1, 1, 2, 3, 5]) as x;
+```
 
---------------------
-APPROX_QUANTILES
+* APPROX_QUANTILES
 Returns the approximate boundaries for a group of expression values, where number represents the number of quantiles to create. This function returns an array of number + 1 elements, where the first element is the approximate minimum and the last element is the approximate maximum.
-
+```
 APPROX_QUANTILES([DISTINCT] expression, number [{IGNORE|RESPECT} NULLS])
 
 
@@ -1425,16 +1423,12 @@ ORDER BY
   num_trips DESC
 LIMIT
   10
-
-
-
-
------------------------------
-APPROX_TOP_COUNT
-APPROX_TOP_COUNT(expression, number)
+```
+* APPROX_TOP_COUNT
+```APPROX_TOP_COUNT(expression, number)```
 
 Returns the approximate top elements of expression.
-
+```
 SELECT APPROX_TOP_COUNT(x, 2) as approx_top_count
 FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as x;
 
@@ -1443,11 +1437,12 @@ FROM UNNEST(["apple", "apple", "pear", "pear", "pear", "banana"]) as x;
 +-------------------------+
 | [{pear, 3}, {apple, 2}] |
 +-------------------------+
+```
 
 NULL handling
 
 APPROX_TOP_COUNT does not ignore NULLs in the input. For example:
-
+```
 SELECT APPROX_TOP_COUNT(x, 2) as approx_top_count
 FROM UNNEST([NULL, "pear", "pear", "pear", "apple", NULL]) as x;
 
@@ -1456,10 +1451,10 @@ FROM UNNEST([NULL, "pear", "pear", "pear", "apple", NULL]) as x;
 +------------------------+
 | [{pear, 3}, {NULL, 2}] |
 +------------------------+
+```
 
--------------------------------
-APPROX_TOP_SUM
-APPROX_TOP_SUM(expression, weight, number)
+* APPROX_TOP_SUM
+```APPROX_TOP_SUM(expression, weight, number)```
 
 Description
 
@@ -1467,7 +1462,7 @@ Returns the approximate top elements of expression, based on the sum of an assig
 
 If the weight input is negative or NaN, this function returns an error.
 
-
+```
 SELECT APPROX_TOP_SUM(x, weight, 2) AS approx_top_sum FROM
 UNNEST([
   STRUCT("apple" AS x, 3 AS weight),
@@ -1511,3 +1506,4 @@ UNNEST([STRUCT("apple" AS x, 0 AS weight), (NULL, NULL)]);
 +----------------------------+
 | [{apple, 0}, {NULL, NULL}] |
 +----------------------------+
+```
