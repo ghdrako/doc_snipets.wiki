@@ -111,8 +111,8 @@ p.run().waitUntilFinish();
 ```
 -----------------------------------------------
 Google Examples
-https://github.com/apache/beam/tree/master/sdks/python/apache_beam/examples
-https://github.com/apache/beam/tree/master/examples/java/src/main/java/org/apache/beam/examples
+* https://github.com/apache/beam/tree/master/sdks/python/apache_beam/examples
+* https://github.com/apache/beam/tree/master/examples/java/src/main/java/org/apache/beam/examples
 
 
 
