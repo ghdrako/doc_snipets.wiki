@@ -22,12 +22,11 @@ Apache Beam pipelines are written in Java, Python or Go. The SDK provides a host
 Apache Beam creates a model representation of your code, which is portable across many runners. Runners pass off your model to an execution environment, 
 which you could run in many different possible engines. Cloud Dataflow is one of the popular choices for running Apache Beam as an engine.
 
-Cloud Dataflow service optimizes the execution graph of your model to remove inefficiencies. It schedules out work and the distributed fashion to workers and scales as needed.
+**Cloud Dataflow** service optimizes the execution graph of your model to remove inefficiencies. It schedules out work and the distributed fashion to workers and scales as needed.
 It will auto-heal in the event of faults with those workers. It will re-balance automatically to best utilize the underlying workers. 
 And it'll connect to a variety of data syncs to produce a result. BigQuery is just one of the many syncs that you can output data to.
  What you won't see, by design, is all the compute and storage resources that Cloud Dataflow is managing for you elastically to fit the demand of your streaming data pipeline. 
-That's fully managed. And even if you're a seasoned Java or Python developer, it's still a good idea to start from many of the existing Dataflow templates 
-that cover common use cases across Google Cloud platform products.
+That's fully managed. And even if you're a seasoned Java or Python developer, it's still a good idea to start from many of the existing Dataflow templates that cover common use cases across Google Cloud platform products.
 
 ------------------------------
 beam-programming-model
