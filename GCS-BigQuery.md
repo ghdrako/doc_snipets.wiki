@@ -30,24 +30,23 @@ Set up very granular controls over your columns and rows of data in BigQuery usi
 stream records into BigQuery via the API. Note that there are a few coder restrictions that you should be aware of. The max row size for a streaming insert is one megabyte and the maximum throughput is 100,000 records per second per project. If you need higher throughput, say in the order of millions of records per second, for use cases you can consider it like application logging or real-time events tracking. Consider using Cloud Bigtable as a data sync instead. Before you start streaming thousands of records into BigQuery and the API, consider the other options you could have for your streaming solution. If you have data that needs to be transformed or aggregated mid-flight into table and row format, or joined against other data sources as side inputs midstream, or if you want to take just a window or a segment of that data, you should really consider using Cloud Dataflow for your streaming data pipeline
 
 
--------------------------------------
+
 Access Control is through Cloud IAM (organization->Project->Datasets)
 Access |Control is to Datasets not tables or Columns
 A user has to run job on query datasets
--------------------------------------
-Cloud Audit Log
--Admin activity
--System events
--Access data
------------------------------------
-Authentication
-User account
-Services account
--------------------------------------
-BigQuery Datasets can be regional or multi-regional
 
-----------------------
-Load data to BigQuery - Limits directly - use ETL clod storage and piplines
+#### Cloud Audit Log
+* Admin activity
+* System events
+* Access data
+
+#### Authentication
+* User account
+* Services account
+
+**BigQuery Datasets can be regional or multi-regional**
+
+### Load data to BigQuery - Limits directly - use ETL clod storage and piplines
 There is a limit to the size of the data that can be loaded directly into BigQuery. This is because your network might affect that bottleneck. 
 Rather than load the data directly into BigQuery, it can be much more convenient to first stage it and load it into Google Cloud Storage is that data lake, 
 and then load Google Cloud Storage through a pipeline into BigQuery as your data warehouse. This is because Google Cloud Storage supports a multithreaded 
@@ -56,18 +55,18 @@ because of the high throughput it offers. A feature that has recently been relea
 directly query them without having to first load those files into BigQuery zone native storage. This is called a federated query or creating an external data source 
 connection. A super popular use case is if you have your data files in a variety of formats like CSV, Avro, newly supported you can do Parquet or Apache ORC, 
 and then query them directly into BigQuery.
-----------------------
 
+#### Query dialect
 Set the query dialect when you query BigQuery data:
- - standard SQL  (In the Cloud Console and the client libraries, standard SQL is the default.)
- - legacy SQL dialect. (In the classic BigQuery web UI, the bq command-line tool, and the REST API, legacy SQL is the default.)
+* **standard SQL**  (In the Cloud Console and the client libraries, standard SQL is the default.)
+* **legacy SQL dialect** (In the classic BigQuery web UI, the bq command-line tool, and the REST API, legacy SQL is the default.)
 
 
 The following prefixes let you set the SQL dialect:
 
 Prefix	Description
-#legacySQL	Runs the query using legacy SQL
-#standardSQL	Runs the query using standard SQL
+* ```#legacySQL``` Runs the query using legacy SQL
+* ```#standardSQL``` Runs the query using standard SQL
 
 Example:
 ```
@@ -412,7 +411,7 @@ https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-la
 
 
 
-### STRING_AGG
+#### STRING_AGG
 
 STRING_AGG - Returns a value (either STRING or BYTES) obtained by concatenating non-null values.
              If a delimiter is specified, concatenated values are separated by that delimiter; otherwise, a comma is used as a delimiter.
@@ -453,7 +452,7 @@ FROM UNNEST(["apple", NULL, "pear", "banana", "pear"]) AS fruit;
 
 
 
-### STRUCT
+#### STRUCT
 ```
  CREATE TABLE IF NOT EXISTS mydataset.newtable (x INT64, y STRUCT<a ARRAY<STRING>, b BOOL>)
  OPTIONS(
@@ -497,7 +496,7 @@ CREATE TABLE mydataset.newtable
    z STRING
  )
 
-# Create clustered table
+#### Create clustered table
  CREATE TABLE mydataset.myclusteredtable
  (
    timestamp TIMESTAMP,
@@ -512,7 +511,7 @@ CREATE TABLE mydataset.newtable
  )
 ```
 
-### SAFE_DIVIDE
+#### SAFE_DIVIDE
 ```
 #standardSQL
 SELECT
@@ -529,7 +528,7 @@ ORDER BY
   restockingLeadTime DESC
 ```
 
-### Arrays 
+#### Arrays 
 Arrays -  is an ordered list consisting of zero or more values of the same data type. 
 https://cloud.google.com/bigquery/docs/reference/standard-sql/arrays
 
@@ -541,7 +540,7 @@ https://cloud.google.com/bigquery/docs/reference/standard-sql/arrays
 * ordering elements with ARRAY_AGG(<field> ORDER BY <field>)
 * limiting ARRAY_AGG(<field> LIMIT 5)
 
-1) Generating
+1. Generating
 ```
 SELECT ["apple", "pear", "orange"] as fruit;
 SELECT ARRAY<FLOAT64>[1, 2, 3] as floats;
@@ -552,7 +551,7 @@ SELECT
     AS date_array;
 SELECT ['raspberry', 'blackberry', 'strawberry', 'cherry', 1234567] AS fruit_array -- Error Array elements of types {INT64, STRING} do not have a common supertype
 ```
-2) Accessing
+2. Accessing
 ```
 WITH sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
@@ -563,7 +562,7 @@ SELECT some_numbers,
        some_numbers[ORDINAL(1)] AS ordinal_1
 FROM sequences;
 ```
-3) Finding Lengths
+3. Finding Lengths
 ```
 WITH sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
@@ -573,7 +572,7 @@ SELECT some_numbers,
        ARRAY_LENGTH(some_numbers) AS len
 FROM sequences;
 ```
-4) Flattening arrays - convert to rows
+4. Flattening arrays - convert to rows
 
 - You need to ```UNNEST()``` arrays to bring the array elements back into rows
 - ```UNNEST()``` always follows the table name in your FROM clause (think of it conceptually like a pre-joined table)
@@ -606,7 +605,7 @@ FROM sequences
 CROSS JOIN UNNEST(sequences.some_numbers) AS flattened_numbers;
 ```
 
-5) Querying Nested Arrays
+5. Querying Nested Arrays
 ```
 WITH races AS (
   SELECT "800M" AS race,
@@ -625,7 +624,7 @@ SELECT
 FROM races r
 CROSS JOIN UNNEST(r.participants) as participant;
 ```
-6) Creating Arrays From Subqueries
+6. Creating Arrays From Subqueries
 ```
 WITH sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
@@ -636,7 +635,7 @@ SELECT some_numbers,
         FROM UNNEST(some_numbers) AS x) AS doubled
 FROM sequences;
 ```
-7) Filtering Arrays
+7. Filtering Arrays
 ```
 WITH sequences AS
   (SELECT [0, 1, 1, 2, 3, 5] AS some_numbers
@@ -654,7 +653,7 @@ SELECT ARRAY(SELECT DISTINCT x
              FROM UNNEST(some_numbers) AS x) AS unique_numbers
 FROM sequences;
 ```
-8) Scanning Arrays
+8. Scanning Arrays
 ```
 SELECT 2 IN UNNEST([0, 1, 1, 2, 3, 5]) AS contains_value;   # returns true if the array contains the number 2
 
@@ -668,7 +667,7 @@ FROM sequences
 WHERE 2 IN UNNEST(sequences.some_numbers)
 ORDER BY matching_rows;
 ```
-9) Arrays and Aggregation
+9. Arrays and Aggregation
 ```
 WITH fruits AS
   (SELECT "apple" AS fruit
@@ -684,18 +683,18 @@ WITH fruits AS
 SELECT ARRAY_AGG(fruit ORDER BY fruit) AS fruit_basket
 FROM fruits;
 ```
-10) Converting Arrays to Strings
+10. Converting Arrays to Strings
 ```
 WITH greetings AS
   (SELECT ["Hello", "World"] AS greeting)
 SELECT ARRAY_TO_STRING(greeting, " ") AS greetings
 FROM greetings;
 ```
-11) Combining Arrays
+11. Combining Arrays
 ```
 SELECT ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) as count_to_six;  # return [1, 2, 3, 4, 5, 6]  
 ```
-12) Zipping Arrays
+12. Zipping Arrays
 
 You can zip arrays with UNNEST and WITH OFFSET. In this example, each value pair is stored as a STRUCT in an array.
 ```
@@ -709,7 +708,7 @@ SELECT ARRAY_AGG(
 ) AS pairs
 FROM combinations, UNNEST(letters) AS letter WITH OFFSET AS letters_offset;
 ```
-13) Building Arrays of Arrays
+13. Building Arrays of Arrays
 
 BigQuery does not support building arrays of arrays directly. Instead, you must create an array of structs, with each struct containing a field of type ARRAY. 
 ```
@@ -734,7 +733,7 @@ SELECT ARRAY(
 |  {point: [4,1]}]  |
 +--------------------+
 ```
-14) STRUCT
+14. STRUCT
 STRUCT is to consider it conceptually like a separate table that is already pre-joined into your main table.
 A STRUCT can have:
 * one or many fields in it
@@ -794,11 +793,12 @@ FROM racing.race_results AS r
 , UNNEST(p.splits) AS split_time
 WHERE split_time = 23.2;
 ```
-----------------------------------------------------------------------------------
+
 ### SELECT modifiers
 
 * ```SELECT DISTINCT```  - nie zwraca column typu STRUCT,ARRAY
 * ```SELECT * EXCEPT```  - specifies the names of one or more columns to exclude from the result. All matching column names are omitted from the output.
+
 ```
 WITH orders AS
   (SELECT 5 as order_id,
@@ -806,8 +806,11 @@ WITH orders AS
   200 as quantity)
 SELECT * EXCEPT (order_id)
 FROM orders;
-Note: SELECT * EXCEPT does not exclude columns that do not have names
+```
+Note: ```SELECT * EXCEPT``` does not exclude columns that do not have names
+
 * ```SELECT * REPLACE```
+
 ```
 WITH orders AS
   (SELECT 5 as order_id,
@@ -816,22 +819,26 @@ WITH orders AS
 SELECT * REPLACE (quantity/2 AS quantity)
 FROM orders;
 ```
+
 * ```SELECT ALL```
 
 * ```SELECT AS STRUCT```
+
 ```
 SELECT
   ARRAY(SELECT AS STRUCT t.f1, t.f2 WHERE t.f3=true)
 FROM
   Table t
 ```
+
 * ```SELECT AS VALUE```
+
 ```
 SELECT AS VALUE STRUCT(1 a, 2 b) xyz FROM Table;
 ```
 
 ### FROM
-- FOR SYSTEM_TIME AS OF -  references the historical versions of the table definition and rows that were current at timestamp_expression.
+```FOR SYSTEM_TIME AS OF``` -  references the historical versions of the table definition and rows that were current at timestamp_expression.
 ```
 SELECT *
 FROM t
@@ -975,13 +982,12 @@ There are the three model types to choose from:
 
 Model          |     Model Type   |      Label Data type                                    |    Example
 ---------      | ---------------- | ------------------------------------------------------- | ----------------------------------
-Forecasting     linear_reg         Numeric value (typically an integer or floating point)   | Forecast sales figures for next year given historical sales data.
+Forecasting    | linear_reg       |  Numeric value (typically an integer or floating point) | Forecast sales figures for next year given historical sales data.
 Classification | logistic_reg     |  0 or 1 for binary classification                       | Classify an email as spam or not spam given the context.
-
-
-Forecasting numeric values like next month's sales with Linear Regression (linear_reg).
-Binary or Multiclass Classification like spam or not spam email by using Logistic Regression (logistic_reg).
-k-Means Clustering for when you want unsupervised learning for exploration (kmeans).
+k-Means Clustering |              |                                                         |
+* **Forecasting numeric values** like next month's sales with Linear Regression (linear_reg).
+* **Binary or Multiclass Classification** like spam or not spam email by using Logistic Regression (logistic_reg).
+* **k-Means Clustering** for when you want unsupervised learning for exploration (kmeans).
 
 
 ```
