@@ -65,7 +65,8 @@ Apache Beam tracks a watermark, which is the system's notion of when all data in
 
 ### Trigger
 Triggers determine when to emit aggregated results as data arrives. For bounded data, results are emitted after all of the input has been processed. For unbounded data, results are emitted when the watermark passes the end of the window, indicating that the system believes all input data for that window has been processed. Apache Beam provides several predefined triggers and lets you combine them.
----------------------------
+
+
 https://beam.apache.org/documentation/pipelines/create-your-pipeline/
 1) Creating Pipeline Object
 ```
