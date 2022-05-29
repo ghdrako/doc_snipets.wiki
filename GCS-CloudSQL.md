@@ -1,0 +1,18 @@
+```
+gcloud sql connect  qwiklabs-demo --user=root
+CREATE DATABASE bike;
+USE bike;
+CREATE TABLE london1 (start_station_name VARCHAR(255), num INT);
+
+USE bike;
+CREATE TABLE london2 (end_station_name VARCHAR(255), num INT);
+
+---------------------------------
+Upload CSV files to tables
+
+In your Cloud SQL instance page, click IMPORT.
+In the Cloud Storage file field, click Browse, and then click the arrow opposite your bucket name, and then click start_station_data.csv. Click Select.
+Select the bike database and type in "london1" as your table.
+Click Import:
+--------------------------------
+```
