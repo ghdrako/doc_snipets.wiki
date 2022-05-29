@@ -69,6 +69,9 @@ gcloud compute instance create <instance name> --project <project> --zone <zone>
 
 Each site of the peering is set up independently and peering is only established once both sides are configured. The project owner/editor and network admin roles are allowed to perform the configuration. It is important to remember that the CIDR prefixes cannot overlap between peering VPCs' subnets. Once eering has been established, every internal IP becomes accessible across peered networks.
 
+two networks can be peered as long as they **don't have overlapping IP address ranges**. What peering means is that **their route tables will be shared**, and the underlying platform (Google's software-defined network) will be set up so that these two networks can be reached by each another. This effectively means you will have all your subnetworks (layer 2 network domains) across both VPC networks connected via a managed layer 3 router (which you do not need to concern yourself with). 
+
+
 When networks are peered, they can use internal IPs to communicate and save on those egress costs. ⦁	Regular network pricing still applies to all traffic.
 
 Decentralized approach to multi project networking.
