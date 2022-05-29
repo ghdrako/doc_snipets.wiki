@@ -37,6 +37,8 @@ enabling private Google access doesn’t automatically enable any APIs. The APIs
 
 ### Private services access
 
+### [Private Service Connect for Google APIs](https://codelabs.developers.google.com/cloudnet-psc)
+
 ### Serverless VPC Access
 Serverless VPC Access enables you to connect from a serverless environment
 on Google Cloud (Cloud Run, Cloud Functions, or the App Engine standard
