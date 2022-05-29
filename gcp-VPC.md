@@ -18,6 +18,7 @@ Quota - 5 vpc per project
 * Shared VPC
 * Interconnection to Google Cloud
 * Routes
+* Carrier Peering
 
 ### Flow logs
 VPC Flow Logs allow you to record network flows to and from VM instance, including instances used as GKE nodes. The flows
