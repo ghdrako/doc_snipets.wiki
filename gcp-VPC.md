@@ -35,6 +35,16 @@ More specifically, traffic to Google APIs and services is allowed from the prima
 
 enabling private Google access doesn’t automatically enable any APIs. The APIs that you want to use need to be separately enabled through the APIs and services page in the Google cloud console.
 
+### Private services access
+
+### Serverless VPC Access
+Serverless VPC Access enables you to connect from a serverless environment
+on Google Cloud (Cloud Run, Cloud Functions, or the App Engine standard
+environment) directly to your VPC network. This connection makes it possible for
+your serverless environment to access Compute Engine VM instances, Memorystore
+instances, and any other resources with an internal IP address.
+
+
 ### Dynamic routing mode
 The dynamic routing mode of a VPC network—either regional or global— determines which subnet routes the Cloud Routers in that network advertise.
 
@@ -140,3 +150,5 @@ Best practice: User interconect but leave VPN as a buckap to flip when hit probl
 * Premium Tier provides high-performance routing. On top of that,it offers global load balancing and a Content Delivery Network (CDN) service.
   It is aimed at use cases where global presence is required. This tier comes with Service-Level Agreements (SLAs).
 * Standard Tier is a lower performance network with no SLAs attached. The CDN service is not available and load balancers are regional.
+
+
