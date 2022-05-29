@@ -9,10 +9,7 @@ To help demonstrate Dataflow's advantage over Lambda Architectures, let’s cons
 
 Google Cloud Dataflow, the fully-managed service for stream processing of data on Google Cloud Platform (GCP), provides exactly-once processing of every record. 
 
-
 The Apache Beam SDK is an open source programming model for data pipelines. You define these pipelines with an Apache Beam program and can choose a runner, such as Dataflow, to execute your pipeline.
-----------------------------
-
 
 Apache Beam is a portable data processing programming model. It's open source, and it can be ran in a highly distributed fashion. 
 It's unified and that is single model, meaning your pipeline code can work for both batch and streaming data. 
