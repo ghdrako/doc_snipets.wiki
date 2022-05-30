@@ -155,3 +155,7 @@ Best practice: User interconect but leave VPN as a buckap to flip when hit probl
 * Standard Tier is a lower performance network with no SLAs attached. The CDN service is not available and load balancers are regional.
 
 
+### Cloud Router
+is a service that allows you to dynamically exchange routes between VPC and on-premises networks by using Border Gateway Protocol (BGP)
+It eliminates the need for the creation of static routes.
+
