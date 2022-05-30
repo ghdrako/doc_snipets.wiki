@@ -150,6 +150,9 @@ variable "address_space" {
   default = ["10.0.0.0/16"]
 }
 ````
+
+When [for_each is used with a set](https://www.terraform.io/docs/configuration/resources.html#the-each-object), each.key and each.value are the same.
+
 ***
 ### Dynamic block
 ```
