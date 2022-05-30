@@ -56,6 +56,15 @@ directly query them without having to first load those files into BigQuery zone 
 connection. A super popular use case is if you have your data files in a variety of formats like CSV, Avro, newly supported you can do Parquet or Apache ORC, 
 and then query them directly into BigQuery.
 
+#### External data sources
+An external data source is a data source that you can query directly from BigQuery.4
+BigQuery supports the following external data sources:
+  * [Bigtable](https://cloud.google.com/bigquery/external-data-bigtable)
+  * [Cloud Spanner](https://cloud.google.com/bigquery/docs/cloud-spanner-federated-queries)
+  * [Cloud SQL](https://cloud.google.com/bigquery/docs/cloud-sql-federated-queries)
+  * [Cloud Storage](https://cloud.google.com/bigquery/external-data-cloud-storage)
+  * [Drive](https://cloud.google.com/bigquery/external-data-drive)
+
 #### Query dialect
 Set the query dialect when you query BigQuery data:
 * **standard SQL**  (In the Cloud Console and the client libraries, standard SQL is the default.)
