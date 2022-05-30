@@ -31,12 +31,18 @@ Object Livecycle Managament
 * signed URL (and timed) gsutil signurl -d 10m path/to/privatekey.p12 gs://bucket/object operation permmitet in ticket (HTTP GET,PUT DELETE)
 * signed Policy Document
 
+### Object Versioning
+Object Versioning cannot be enabled on a bucket that currently has a [retention policy](https://cloud.google.com/storage/docs/bucket-lock).
+```
+gsutil versioning set STATE gs://BUCKET_NAME
+gsutil versioning get gs://BUCKET_NAME
+```
 ### Retention policies
 
-### Retention periods
-Retention periods are measured in seconds
+#### Retention periods
+  Retention periods are measured in seconds
 
-### Retention policy locks
+#### Retention policy locks
 Set [lock a retention policy](https://cloud.google.com/storage/docs/using-bucket-lock#lock-bucket) on a bucket prevent the policy from ever being removed or the retention period from ever being reduced (although you can still increase the retention period). If you try to remove or reduce the policy duration of a locked bucket, you get a **400 BadRequestException** error. Once a retention policy is locked, you cannot delete the bucket until every object in the bucket has met the retention period.
 
 **Locking a retention policy is irreversible** - delete the entire bucket in order to "remove" the policy after all objects in it that have fulfilled their retention period. 
