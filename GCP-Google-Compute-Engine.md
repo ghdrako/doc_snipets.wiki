@@ -60,19 +60,7 @@ referred to as terminal servers. If you need access to resources that have
 internal IP addresses only, then bastion hosts are configured with external IP
 addresses and act as a gateway to your internal resources.
 
-### Snapshots
-It is possible to snapshot a persistent disk and use this as part of a new instance creation,
-even if is still attached to a running instance. Snapshots can be used to create a new
-custom image or instance. Snapshots can be created for a number of reasons, one of which
-is data protection. It is recommended to have a snapshot schedule to reduce data loss.
-Snapshots are also global resources, which means they are accessible by any resource in
-the same project.
 
-Snapshots are incremental and, therefore, will contain blocks that are different
-from the previous snapshot. Therefore, if you perform regular snapshots, the
-cost is less than performing a regular full image of the disk. Each snapshot is
-stored across multiple locations within GCP for redundancy. Snapshots can be
-stored across projects with the correct permissions.
 
 ### Confidential VM service
 Enable this option to encrypt data while in use. This will keep data encrypted in memory
@@ -244,6 +232,8 @@ gcloud projects add-iam-policy-binding MACHINE_IMAGE_PROJECT \
                                                                          
 ```
 ### Snapshots
+Snapshots are also **global resources**, which means they are accessible by any resource in the same project.
+
 Snapshots incrementally back up data from your persistent disks. After you create a snapshot to capture the current state of the disk, you can use it to restore that data to a new disk. Snapshots are incremental and automatically compressed.
 You can create snapshots from disks even while they are attached to running virtual machine (VM) instances. The lifecycle of a snapshot created from a disk attached to a running VM instances is independent of the lifecycle of the VM instance.
 
@@ -253,7 +243,38 @@ Restrictions:
 * You can snapshot your disks at most once every 10 minutes.
 * You cannot edit the data stored in a snapshot.
 
+It is possible to snapshot a persistent disk and use this as part of a new instance creation,
+even if is still attached to a running instance. Snapshots can be used to create a new
+custom image or instance. Snapshots can be created for a number of reasons, one of which
+is data protection. It is recommended to have a snapshot schedule to reduce data loss.
+Snapshots are also global resources, which means they are accessible by any resource in
+the same project.
 
+Snapshots are incremental and, therefore, will contain blocks that are different
+from the previous snapshot. Therefore, if you perform regular snapshots, the
+cost is less than performing a regular full image of the disk. Each snapshot is
+stored across multiple locations within GCP for redundancy. Snapshots can be
+stored across projects with the correct permissions.
+
+Snapshots are incremental and, therefore, will contain blocks that are different
+from the previous snapshot. Therefore, if you perform regular snapshots, the
+cost is less than performing a regular full image of the disk. Each snapshot is
+stored across multiple locations within GCP for redundancy. Snapshots can be
+stored across projects with the correct permissions.
+```
+gcloud compute snapshots create SNAPSHOT_NAME \
+    --source-disk SOURCE_DISK \
+    --source-disk-zone SOURCE_DISK_ZONE
+gcloud compute snapshots describe SNAPSHOT_NAME
+gcloud compute snapshots list --project PROJECT_ID
+```
+
+```
+# Share snapshot data across projects
+gcloud compute snapshots create SNAPSHOT_NAME \
+    --source-disk https://www.googleapis.com/compute/v1/projects/SOURCE_PROJECT_ID/zones/ZONE/disks/SOURCE_DISK_NAME \
+    --project DESTINATION_PROJECT_ID
+```
 ### Compare Images Snapshot
 image  | snapshot
 ------ | --------
@@ -264,5 +285,11 @@ Custom image only full and machin image differential  | Differential backups - o
 Can't be created for running instances(unless you use --force flag) | Can be created for running disks even while they are attached to running instances
 Multiple disk backup in consistency on i/o level - so entire machine | only single disk backap
  optimized for multiple downloads of the same data over and over | for frequent regular upload, and rare downloads
-| 
- 
+
+### Confidential VM service 
+Enable this option to encrypt data while in use. This will keep data encrypted in memory
+during processing without Google having access to the encryption keys
+
+### Container
+Enable this option to deploy and launch a Docker container using a Container-
+Optimized OS (COS). Note **you can only deploy one container for each VM instance**.
