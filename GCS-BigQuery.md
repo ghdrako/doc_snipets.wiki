@@ -113,6 +113,9 @@ Steps:
 1) Create dataset to create a views 
    Authorized Views required source data (table) sit in separate dataset from the view 
 2) Create view with only needed data
+3) assign access control to the project. In order to query that view ther is need perition to run query - asign BigQuery user role
+4) assign acces control to datasets with the view  - need BigQuery data viewer role for datasets with view
+5) authorize the view to access the source dataset
 
 
 #### Query dialect
