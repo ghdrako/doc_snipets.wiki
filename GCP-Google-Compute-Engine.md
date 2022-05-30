@@ -138,6 +138,31 @@ hypervisor handles only your GCE instances. A use case for this setup could be s
 requirements. Many companies have compliance or regulations that require a physical
 separation of their compute resources.
 
+### OS Login
+OS Login lets you use [Compute Engine Identity and Access Management (IAM) roles](https://cloud.google.com/compute/docs/access/iam) to grant or revoke SSH access to your Linux instances. OS Login is an alternative to managing instance access by [adding and removing SSH keys in metadata](https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys).
+
+OS Login simplifies SSH access management by linking your Linux user account to your Google identity.
+
+Limitations: not suported  public GKE clusters,Fedora CoreOS,Windows Server and SQL Server
+
+1. You can enable or disable OS Login by setting metadata values at the instance or project level. Enabling or disabling OS Login in instance metadata overrides the value that is set in project metadata.
+```
+# enable on project level
+gcloud compute project-info add-metadata \
+    --metadata enable-oslogin=TRUE
+# enable on instance
+gcloud compute instances add-metadata VM_NAME \
+    --metadata enable-oslogin=TRUE
+# enable during create instance
+gcloud compute instances create INSTANCE_NAME  --zone=ZONE \
+ --metadata=enable-oslogin=TRUE
+```
+
+2. Configure OS Login roles on user accounts
+  * [roles/compute.osLogin](https://cloud.google.com/compute/docs/access/iam#compute.osLogin), which doesn't grant administrator permissions
+  * [roles/compute.osAdminLogin](https://cloud.google.com/compute/docs/access/iam#compute.osAdminLogin), which grants administrator permissions
+
+
 ### Images 
 An image in Compute Engine is a cloud resource that provides a reference to an immutable disk. That disk representation is then encapsulated using a few data formats.
 For an image to be bootable, it must contain the following:
