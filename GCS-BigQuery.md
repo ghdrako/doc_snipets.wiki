@@ -78,6 +78,26 @@ You can use federated queries with the following external databases:
    * [Cloud Spanner](https://cloud.google.com/bigquery/docs/cloud-spanner-federated-queries)
    * [Cloud SQL](https://cloud.google.com/bigquery/docs/cloud-sql-federated-queries)
 
+
+#### table's expiration time
+You can set a default table expiration time at the dataset level, or you can set a table's expiration time when the table is created. If you set the expiration when the table is created, the dataset's default table expiration is ignored.
+```
+bq update --default_table_expiration integer project_id:dataset
+bq update --default_table_expiration 7200 mydataset
+bq update --default_table_expiration 7200 myotherproject:mydataset
+ ALTER SCHEMA mydataset
+ SET OPTIONS(
+     default_table_expiration_days=3.75
+ )
+bq update --default_partition_expiration integer project_id:dataset
+bq update --default_partition_expiration 93600 mydataset
+bq update --default_partition_expiration 93600 myotherproject:mydatase
+
+ALTER SCHEMA mydataset
+ SET OPTIONS(
+     default_partition_expiration_days=3.75
+ )
+```
 #### Query dialect
 Set the query dialect when you query BigQuery data:
 * **standard SQL**  (In the Cloud Console and the client libraries, standard SQL is the default.)
