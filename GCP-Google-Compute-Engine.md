@@ -210,6 +210,8 @@ Creating customized images
 * Automated baking - eg. Packer You can also use Packer as part of a Spinnaker pipeline to produce images that are deployed to clusters of instances.
 * Importing existing images 
 
+Custom images are available per project and can be created from source disks, images, snapshots, or images stored in cloud storage.
+
 ### Machine Image 
 * Available globally
 * Stored ```storageLocation``` (Cloud Storage multi-region,dual region,region)
