@@ -8,4 +8,4 @@ Online versus offline transfer
 #### [gsutil](https://cloud.google.com/storage/docs/gsutil)
 Your private data center to Google Cloud < 1TB
 
-### [Transfer Appliance](https://cloud.google.com/transfer-appliance)
+#### [Transfer Appliance](https://cloud.google.com/transfer-appliance)
