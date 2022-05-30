@@ -104,3 +104,40 @@ resource "aws_instance" "web" {
 * [trimprefix](https://www.terraform.io/language/functions/trimprefix) - ```trimprefix("helloworld", "hello")``` removes a word from the start of a string.
 * [trimsuffix](https://www.terraform.io/language/functions/trimsuffix) - ```trimsuffix("helloworld", "world")``` removes a word from the end of a string.
 * [trimspace](https://www.terraform.io/language/functions/trimspace) - ```trimspace("  hello\n\n")``` removes all types of whitespace from both the start and the end of a string.
+
+### join(separator, list)
+```
+join(", ", ["foo", "bar", "baz"]) # foo, bar, baz
+join(", ", ["foo"]) # foo
+
+```
+### split(separator, string)
+```
+split(",", "foo,bar,baz")
+[
+  "foo",
+  "bar",
+  "baz",
+]
+> split(",", "foo")
+[
+  "foo",
+]
+> split(",", "")
+[
+  "",
+]
+
+[»](https://www.terraform.io/language/functions/split#related-functions)Related Fu
+```
+
+### format(spec, values...)
+https://www.terraform.io/language/functions/format
+```
+format("%s/%s",var.string,"string2")
+format("Hello, %s!", "Ander")  # Hello, Ander!
+format("There are %d lights", 4) # There are 4 lights
+format("Hello, %s!", var.name) # Hello, Valentina!
+"Hello, ${var.name}!" # Hello, Valentina!
+
+```
