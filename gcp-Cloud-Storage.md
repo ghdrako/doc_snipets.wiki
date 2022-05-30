@@ -1,5 +1,15 @@
 Cloud Storage
-Storage Classes
+GCS stores a different form of data known as **unstructured data**, as it cannot structure your
+data into rows and tables. It will only store a **sequence of bytes**, exactly the way you store
+it.
+
+**Objects** stored in **bucket**.
+
+**Object Lifecycle Management (OLM)** that allows you to define conditions for your data that, when met,
+will automatically move your data to a lower storage class to help reduce monthly bills.
+
+
+### Storage Classes
 Storage Class  | gsutil Name | min duration | avaliability   | description
 -------------  | ----------- | ------------ | -------------  | ------------
 Standard       | STANDARD    | None         | >99.99%/99.99% |
@@ -10,17 +20,32 @@ Archive        | ARCHIVE     | 365 days     | 99.95%/99.9%   |
 
 Object Livecycle Managament
 
-Availability
+### Availability
 * multi-region
 * dual-region
 * regional
 
-Access Control
+### Access Control
 * Cloud IAM
 * ACL - how can access objects in buckets (max 100 ACL per object) Permition(Owner Writer Reader) Scope(user,group ex AllUsers,ALlAuthenticatedUsers) ACL entry = [scope + permition]
 * signed URL (and timed) gsutil signurl -d 10m path/to/privatekey.p12 gs://bucket/object operation permmitet in ticket (HTTP GET,PUT DELETE)
 * signed Policy Document
 
+### Retention policies
+
+### Retention periods
+Retention periods are measured in seconds
+
+### Retention policy locks
+Set [lock a retention policy](https://cloud.google.com/storage/docs/using-bucket-lock#lock-bucket) on a bucket prevent the policy from ever being removed or the retention period from ever being reduced (although you can still increase the retention period). If you try to remove or reduce the policy duration of a locked bucket, you get a **400 BadRequestException** error. Once a retention policy is locked, you cannot delete the bucket until every object in the bucket has met the retention period.
+
+**Locking a retention policy is irreversible** - delete the entire bucket in order to "remove" the policy after all objects in it that have fulfilled their retention period. 
+```
+gsutil retention set 2678400s gs://BUCKET_NAME  # set retension polices to  2678400s
+gsutil retention clear gs://BUCKET_NAME  # remove retention policy when is not lock
+gsutil retention lock gs://BUCKET_NAME   # permanently lock retention policy
+gsutil retention get gs://BUCKET_NAME    # get retention
+```
 
 * Object change Notification - web Hook
 * Pub Sub Object change Notification - better (faster and cost effective)
@@ -33,3 +58,4 @@ Strong Global Cosistency
 * Bucket listing
 * Object listing
 * Granting access to resource
+
