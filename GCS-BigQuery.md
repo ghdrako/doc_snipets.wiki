@@ -79,7 +79,9 @@ You can use federated queries with the following external databases:
    * [Cloud SQL](https://cloud.google.com/bigquery/docs/cloud-sql-federated-queries)
 
 
-#### table's expiration time
+#### Expiration time
+Best practice: Configure the [default table expiration](https://cloud.google.com/bigquery/docs/updating-datasets#table-expiration) for your datasets, configure the [expiration time](https://cloud.google.com/bigquery/docs/managing-tables#updating_a_tables_expiration_time) for your tables, and configure the [partition expiration](https://cloud.google.com/bigquery/docs/managing-partitioned-tables#partition-expiration) for partitioned tables.
+
 You can set a default table expiration time at the dataset level, or you can set a table's expiration time when the table is created. If you set the expiration when the table is created, the dataset's default table expiration is ignored.
 ```
 bq update --default_table_expiration integer project_id:dataset
@@ -98,6 +100,10 @@ ALTER SCHEMA mydataset
      default_partition_expiration_days=3.75
  )
 ```
+#### Long-term storage
+If you have a table that is not edited for 90 consecutive days, the price of storage for that table automatically drops by 50 percent
+Each partition of a partitioned table is considered separately for long-term storage pricing. If a partition hasn't been modified in the last 90 days, the data in that partition is considered long term storage and is charged at the discounted price.
+
 #### Query dialect
 Set the query dialect when you query BigQuery data:
 * **standard SQL**  (In the Cloud Console and the client libraries, standard SQL is the default.)
