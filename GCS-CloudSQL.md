@@ -1,3 +1,11 @@
+### Replication
+Cloud SQL supports the following types of replicas:
+   * [Read replicas](https://cloud.google.com/sql/docs/mysql/replication#read-replicas)
+   * [Cross-region read replicas](https://cloud.google.com/sql/docs/mysql/replication#cross-region-read-replicas)
+   * [External read replicas](https://cloud.google.com/sql/docs/mysql/replication#external-read-replicas)
+   * Cloud SQL replicas, when replicating from an external server
+
+
 ```
 gcloud sql connect  qwiklabs-demo --user=root
 CREATE DATABASE bike;
