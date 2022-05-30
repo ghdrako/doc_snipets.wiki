@@ -104,6 +104,17 @@ ALTER SCHEMA mydataset
 If you have a table that is not edited for 90 consecutive days, the price of storage for that table automatically drops by 50 percent
 Each partition of a partitioned table is considered separately for long-term storage pricing. If a partition hasn't been modified in the last 90 days, the data in that partition is considered long term storage and is charged at the discounted price.
 
+
+### Authorized Views
+BigQuery organize data into containers called datasets. These datasets function like top-level folders taht organize and control access to underling tables.
+IAM can restrict acces to tables and datasets
+Restrica access to part of the tables - by creating authorized views
+Steps:
+1) Create dataset to create a views 
+   Authorized Views required source data (table) sit in separate dataset from the view 
+2) Create view with only needed data
+
+
 #### Query dialect
 Set the query dialect when you query BigQuery data:
 * **standard SQL**  (In the Cloud Console and the client libraries, standard SQL is the default.)
