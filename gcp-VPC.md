@@ -106,9 +106,44 @@ Network administration | Centalized | Decentralized
 Layer/Typ     | Dedicated                       | Shared
 ------------  | ------------------------        | ----------------------
 layer 3 (VPN) | Direct peering (no SLA)         | Carrier peering (no SLA)
-layer 2       | Dedicated Interconnected 10gb/s | Partner interconnected
+layer 2       | Dedicated Interconnected 10Gbps/s-100Gbps | Partner interconnected 50Mbps-50Gbps
 
 Best practice: User interconect but leave VPN as a buckap to flip when hit problem with  interconnect.
+
+
+### Cloud DNS
+It resolves domain names into corresponding IP addresses. It can be used to publish and
+manage millions of DNS zones and records with ease. Cloud DNS can also host
+private zones accessible only from one or more VPC networks that you specify.
+
+### Cloud Content Delivery Network (CDN)
+Cloud CDN is a service that allows
+the caching of HTTP(S) load balanced content, from various types of backends,
+including Cloud Storage buckets. Caching reduces content delivery time and cost.
+It can also protect you from a Distributed Denial-of-Service (DDoS) attack. Data
+is cached on Google's globally distributed edge points. On the first request, when
+content is not cached, data is retrieved from a backend origin. The subsequent
+requests for the same data will be served directly from the cache until the expiration
+time is reached.
+
+### Cloud NAT
+Cloud NAT is a regional service that allows VMs without external
+IPs to communicate with the internet. It's a distributed, software-defined managed
+service that can be configured to automatically scale the number of NAT IP
+addresses that it uses. It works with both GCE and GKE. It is a better alternative
+for NAT instances that need to be managed by users.
+
+### Firewall 
+GCP Firewall is a service that allows for micro-segmentation. Firewall
+rules are created per VPC and can be based on IPs, IP ranges, tags, and service
+accounts. Several firewall rules are created by default but can be modified.
+
+### Cloud Armor 
+Cloud Armor is a service that allows protection against
+infrastructure DDoS attacks using Google's global infrastructure and security
+systems. It integrates with global HTTP(S) load balancers and blocks traffic based
+on IP addresses or ranges. The preview mode allows users to analyze the attack
+pattern without cutting off regular users.
 
 ### Routes
 * Pre-program routes 
