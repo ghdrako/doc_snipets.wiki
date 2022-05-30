@@ -65,6 +65,19 @@ BigQuery supports the following external data sources:
   * [Cloud Storage](https://cloud.google.com/bigquery/external-data-cloud-storage)
   * [Drive](https://cloud.google.com/bigquery/external-data-drive)
 
+#### External tables
+An external table is a table that acts like a standard BigQuery table. The table metadata, including the table schema, is stored in BigQuery storage, but the data itself resides in the external source.:
+* [Bigtable](https://cloud.google.com/bigquery/external-data-bigtable)
+*[Cloud Storage](https://cloud.google.com/bigquery/external-data-cloud-storage)
+*[Drive](https://cloud.google.com/bigquery/external-data-drive)
+
+#### Federated queries
+A federated query is a way to send a query statement to an external database and get the result back as a temporary table. Federated queries use the BigQuery Connection API to establish a connection with the external database. In your standard SQL query, you use the EXTERNAL_QUERY function to send a query statement to the external database, using that database's SQL dialect. The results are converted to BigQuery standard SQL data types.
+
+You can use federated queries with the following external databases:
+    [Cloud Spanner](https://cloud.google.com/bigquery/docs/cloud-spanner-federated-queries)
+    [Cloud SQL](https://cloud.google.com/bigquery/docs/cloud-sql-federated-queries)
+
 #### Query dialect
 Set the query dialect when you query BigQuery data:
 * **standard SQL**  (In the Cloud Console and the client libraries, standard SQL is the default.)
