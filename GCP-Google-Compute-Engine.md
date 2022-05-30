@@ -5,7 +5,35 @@ storage, and so on).
 If you want to offload even more work to the cloud, you can use an API
 called Managed Instance Groups (MIGs), which lets you manage multiple VMs as one.
 
+### Identity-Aware Proxy (IAP)
+This allows the user's identity to be verified over HTTPS
+and grants access only if permitted. This service is especially useful for remote workers as
+it negates the need for a company VPN to authenticate user requests using on-premises
+networks. Instead, access is via an internet-accessible URL. When remote users need to
+access an application, a request is forwarded to Cloud IAP, and access will be granted (if
+permitted). Additionally, without the overhead of a traditional VPN, manageability is
+simplified for the administrator.
 
+prerequisites:
+configure firewall rules to block access to the VMs that are hosting your application and
+only allow access through IAP.
+
+TCP forwarding
+IAP has a port forwarding feature that allows us to Secure Shell (SSH) or Remote
+Desktop for Windows (RDP) onto our backends from the public internet, which
+prevents these services from being exposed openly to the internet. We are required to pass
+authorization and authentication checks before they get to their intended resources, thus
+reducing the risk of connecting to these services from the internet.
+IAP's forwarding feature allows us to connect to random TCP ports on our Compute
+Engine instances. IAP will then create a listening port on the localhost that forwards all
+traffic to our instance. IAP will then wrap all traffic from the client in HTTPS and allow
+access to the interface and port if we successfully pass authentication. This authentication
+process is based on configured IAM permissions.
+There are some limitations that we should be aware of. Port forwarding is **not intended
+for bulk transfer of data**, so IAP reserves the right to apply rate limits to prevent misuse of
+the service. Additionally, after **1 hour of inactivity, IAP will automatically disconnect our
+session**, so applications using this should have logic to handle re-establishing a tunnel after
+being disconnected.
 
 ### Preemptible VMs
 are short-lived instances that last up to 24 hours and can reduce the costs of
