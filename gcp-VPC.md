@@ -296,5 +296,45 @@ pattern without cutting off regular users.
 is a service that allows you to dynamically exchange routes between VPC and on-premises networks by using Border Gateway Protocol (BGP)
 It eliminates the need for the creation of static routes.
 
+When used in cooperation with an interconnect option, between your on-
+prem network and your VPCs, it uses the BGP protocol to dynamically
+exchange routes between your networks.
+
 Cloud Router announces by default all visible subnets, depending on whether you choose Regional or Global dynamic routing mode.
 In Regional mode, only the subnets within the Cloud Router region will be advertised. In Global mode, all the VPC subnets will be advertised.
+
+With a Cloud Router, you do not have to explicitly refer to the network
+IP ranges that you are using in your networks., In particular, any
+modification to the IP ranges that you are using on-prem as well as in your
+VPC does not require any human intervention to make this update
+knowable at the other side of the BGP peering. BGP, as a dynamic routing
+protocol, is in charge of exchanging any routing information dynamically.
+Therefore, BGP can automatically add new IP ranges and/or remove any
+range that is no longer used or reachable in your network.
+
+
+A Cloud Router must be present in your GCP environment in the following
+cases:
+* Creating a VLAN attachment for Dedicated Interconnect
+* Creating a VLAN attachment for Partner Interconnect
+* Creating a VPN tunnel connected to an HA VPN gateway
+* Creating a cloud network address translation (NAT) gateway
+
+A Cloud Router is not mandatory for classic VPNs (but is still
+recommended if your on-premises VPN gateway supports BGP).
+
+```
+gcloud compute routers \
+create networking-in-google-cloud-router \
+--project=<PROJECT_ID> \
+--region=europe-west2 \
+--network=networking-in-google-cloud-vpc \
+--asn=65470
+
+# Before creating any BGP peering, your Cloud Router needs a static external IP address
+
+gcloud compute addresses create \
+cloud-router-static-ext-ip \
+--project=<PROJECT_ID> \
+--region=europe-west2
+```
