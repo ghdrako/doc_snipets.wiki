@@ -326,6 +326,14 @@ recommended if your on-premises VPN gateway supports BGP).
 Use Gracefull Restart BGP to eliminate data plane disruption from failure. 
 Recomment to run multiple router in enviroment - typical practice is run two.
 
+Advenced routes = static routes
+Common scenario to direct trafic from VPC to 3rd part Firrewall
+Next hop for advenced route:
+* Internet gateway
+* VM instance
+* IP Address
+* VPN Tunnel
+
 ```
 gcloud compute routers \
 create networking-in-google-cloud-router \
