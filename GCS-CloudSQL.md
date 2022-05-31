@@ -1,3 +1,7 @@
+```
+gcloud sql instance delete <sql-instance-name>
+gcloud sql instance delete <sql-instance-name> --impersonate-service-account <sa name> # need Service Account Token Creator Role
+```
 ### Replication
 Cloud SQL supports the following types of replicas:
    * [Read replicas](https://cloud.google.com/sql/docs/mysql/replication#read-replicas)
