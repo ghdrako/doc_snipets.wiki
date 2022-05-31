@@ -158,7 +158,7 @@ network=vpc-02 \
 gcloud compute networks peerings list
 ```
 
-### Comparision SHared VPC and VPC Network Peering
+### Comparision Shared VPC and VPC Network Peering
 
 Consideration          | shared VPC | VPC Network Peering
 -------------          | ---------- | -------------------
@@ -166,6 +166,18 @@ connect two VPC networks in two projects from two different organizations    | N
 connect two VPC networks in the same project | NO         | YES
 connect two VPC networks in two projects from the same organization | YES | YES
 Network administration | Centalized | Decentralized
+
+
+### Compare VPN and VPC Perring
+Both use to talk VPS each other.
+With VPN between VPC A and VPC B you could whant that only subnet A will be advertised across that.
+VPC peering is binary sa allsubnet in VPC A will get advertised to all subnets in VPC B - so peering make smashing both VPCs together to make one VPC. 
+Fundamental difference is security polices. IN VPC peering security policew are done at the VPC level. Even if you smash two VPCs together to make one logical VPC in-term of preconfigured routes you still have two separate security polices. 
+
+* VPN tunel
+* VPN peering ???
+* VPC peering 
+
 
 ### Peering with shared VPC
 
