@@ -138,6 +138,16 @@ GCP Firewall is a service that allows for micro-segmentation. Firewall
 rules are created per VPC and can be based on IPs, IP ranges, tags, and service
 accounts. Several firewall rules are created by default but can be modified.
 
+Example firewall rule allows SSH and ICMP incoming traffic to all GCE instances that are running on
+the networking-in-gcp-vpc VPC network. The firewall rule is valid for all
+traffic coming from any network range.
+```
+gcloud compute firewall-rules create my-first-rule \ --
+network=networking-in-gcp-vpc \
+--allow tcp:22,icmp \
+--source-ranges=0.0.0.0/0
+```
+
 ### Cloud Armor 
 Cloud Armor is a service that allows protection against
 infrastructure DDoS attacks using Google's global infrastructure and security
