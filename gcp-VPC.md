@@ -111,6 +111,11 @@ layer 2       | Dedicated Interconnected 10Gbps/s-100Gbps | Partner interconnect
 Best practice: User interconect but leave VPN as a buckap to flip when hit problem with  interconnect.
 
 
+interconnect your VPC with an on-premises network
+Connection | Provider | Capacity | Requiments | Access Type
+---------- | -------- | -------- | ---------- | ------------
+IP Security (IP Seq) VPN Tunnel | Encrypted tunnel to VPC network through public internet | 1.5-3Gbps per tunnel | On-premis vpn gateway | Internal IP address 
+
 ### Cloud DNS
 It resolves domain names into corresponding IP addresses. It can be used to publish and
 manage millions of DNS zones and records with ease. Cloud DNS can also host
