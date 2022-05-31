@@ -204,7 +204,8 @@ time is reached.
 
 ### Cloud NAT
 Cloud NAT is a regional service that allows VMs without external
-IPs to communicate with the internet. It's a distributed, software-defined managed
+IPs to communicate with the internet (firewall rules
+must allow this communication). It's a distributed, software-defined managed
 service that can be configured to automatically scale the number of NAT IP
 addresses that it uses. It works with both GCE and GKE. It is a better alternative
 for NAT instances that need to be managed by users.
