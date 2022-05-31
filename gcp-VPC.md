@@ -91,6 +91,21 @@ Decentralized approach to multi project networking.
 
 **VPC Network Peering work accros organisation but too witin project**
 
+
+Establish VPC peering
+```
+# creates peering from vpc1 to vpc2
+gcloud compute networks peerings create peering-vpc1-vpc2 \ 
+--network=vpc-01 \
+--peer-network=vpc-02 \
+--peer-project= concise-cinema-312907
+# creates peering from vpc2 to vpc1
+gcloud compute networks peerings create peering-vpc2-vpc1 \ --
+network=vpc-02 \
+--peer-network=vpc-01 \
+--peer-project=my-first-project-320319
+```
+
 ### Comparision SHared VPC and VPC Network Peering
 
 Consideration          | shared VPC | VPC Network Peering
@@ -212,3 +227,5 @@ pattern without cutting off regular users.
 is a service that allows you to dynamically exchange routes between VPC and on-premises networks by using Border Gateway Protocol (BGP)
 It eliminates the need for the creation of static routes.
 
+Cloud Router announces by default all visible subnets, depending on whether you choose Regional or Global dynamic routing mode.
+In Regional mode, only the subnets within the Cloud Router region will be advertised. In Global mode, all the VPC subnets will be advertised.
