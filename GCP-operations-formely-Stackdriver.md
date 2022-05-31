@@ -88,8 +88,63 @@ With the Logs Explorer, you can choose to view the logs in two different scopes:
    * Scope by project – allows you to search and view logs from a single project
    * Scope by storage – allows you to view logs from a bucket that was used as a sink
 
+* #### Exporting logs
+Log entries that are received by logging can be exported (copied) to Cloud Storage
+buckets, BigQuery data sets, and Cloud Pub/Sub topics. You export logs by configuring log
+sinks, which then continue to export log entries as they arrive in logging. A sink includes a
+destination and a filter that selects the log entries to be exported. Remember that only the
+logs that were created after the sink configuration will be exported
 
+* ### Logging agent
+The Logging agent is an application that is based on fluentd, and both Linux and
+Windows machines are supported. It allows the streaming of logs from common third-
+party applications and system software to Cloud Logging. The agent is included in the
+images for App Engine and GKE. For Compute Engine and Amazon EC2, it needs to be
+installed. Installation of the agent on Linux is very simple, and requires the following two
+commands to be executed:
+```
+curl -sSO https://dl.google.com/cloudagents/add-logging-agent-repo.sh
+sudo bash add-logging-agent-repo.sh --also-install
+```
+By default, the agent streams logs for predefined applications. google-fluentd.conf
+can be modified to indicate additional logs that should be streamed.
 
+* #### Ops Agent
+Single agent for both logging and monitoring 
+
+* #### Log-based metrics
+Logs can be used to create log-based metrics. Cloud Logging can accumulate logs that are
+defined by the filter every time a match appears. This data is then exposed to Monitoring
+and can be used further to create dashboards and alert policies.
+As an example, logs containing a particular 404 error message can be counted during
+a period of 1 minute and exposed as a metric.
+The log-based metric can either be system metrics or user-defined:
+  * System metrics: These are predefined by Cloud Logging.
+  * User-defined metrics: These metrics are created by a user on a project-by-project basis, based on the filtering criteria.
+
+* #### Cloud Audit Logs
+The logs are stored per project, folder, or organization, and are of the following types:
+  * Admin Activity (default enable)
+  * System Event (default enable)
+  * Data Access
+  * Policy Denied
+The first two are enabled by default and cannot be deactivated. The third one is disabled
+by default, as it can generate a massive amount of information. Audit logs are generated
+for most of the GCP services. 
+
+* #### Activity
+The audit logs can be also viewed from the ACTIVITY tab in the main GCP console
+screen, which is outside the Google Cloud operations suite console. 
+
+* #### Retention
+Retention defines how long the logs are stored in Cloud Logging. After the stipulated
+period, the logs are removed. Depending on the log types, the retention time differs.
+Refer to the following list of log types and their retention periods:
+  * Admin Activity: 400 days
+  * Data Access: 30 days
+  * System Event: 400 days
+  * Policy Denied: 30 days
+Note that the logs can be exported and archived for longer periods.
 ### VPC Flow Logs
 When you **enable VPC Flow Logs on your VPC subnet **,
 you will be able to collect network traffic samples that are sent or received
