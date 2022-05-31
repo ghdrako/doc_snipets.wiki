@@ -67,6 +67,53 @@ Roles in  Shared VPC
   * Security admin: Control over firewall and SSL certificates
 * Service Project Admin - create and control resource in shared VPC , network user
 
+
+The configuration of a shared VPC requires a few steps, as follows:
+1. Create host and service projects if they do not exist yet.
+```
+gcloud projects create host-project-34341212 \
+–-name="host-project"
+gcloud projects create serviceproject1-247521 \
+–-name="development"
+gcloud projects create serviceproject2-247521 \
+-–name="production"
+```
+2. Create a shared VPC network inside the host project.
+```
+gcloud compute networks create shared-vpc \
+--subnet-mode=custom
+```
+3. Create subnets inside the shared VPC network, assuming that we have
+created a Custom mode VPC network.
+```
+gcloud compute networks subnets create dev-subnet\
+--network=shared-vpc \
+--region=us-central1 \
+--range=10.100.0.0/24
+gcloud compute networks subnets create prod-subnet \
+--network=shared-vpc \
+--region=europe-west1 \
+--range=10.200.0.0/24
+```
+
+4. Create an appropriate firewall rule in the shared VPC network.
+```
+gcloud compute firewall-rules create allow-icmp-inbound \
+--network=shared-vpc \
+–-allow icmp \
+–-source-ranges=0.0.0.0/0
+gcloud compute firewall-rules create allow-ssh-inbound \
+--network=shared-vpc \
+–-allow tcp:22 \
+–source-ranges=0.0.0.0/0
+```
+5. Configure the shared VPC, defining the host project along with its
+subnets, and select the service projects.
+  * To configure Shared VPC by enabling the host project, select the
+subnets (dev-subnet and prod-subnet), select users by role, and provide
+permissions by attaching service projects (development and production).
+
+
 ```
 gcloud compute shared-vpc get-host-project <project>  # show host project for <project>
 gcloud compute network subnets list-usable --project <host project> # list of usable subnets shared from me 
@@ -75,6 +122,8 @@ gcloud compute firewall-rules list --project <host project>  # fw rule in host p
 gcloud compute instance create <instance name> --project <project> --zone <zone> --subnet <subnet selfLink>
  
 ```
+
+
 
 
 ### VPC network peering
