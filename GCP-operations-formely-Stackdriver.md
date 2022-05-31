@@ -34,3 +34,6 @@ generated, which can result in increased costs.
 This is an important operation for
 keeping your infrastructure secure and monitored. In GCP, you can enable
 firewall logging inside each **firewall rule**.
+
+
+### VPC audit logs
