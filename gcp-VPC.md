@@ -104,14 +104,18 @@ gcloud compute networks peerings create peering-vpc2-vpc1 \ --
 network=vpc-02 \
 --peer-network=vpc-01 \
 --peer-project=my-first-project-320319
+
+# check VPC peering
+gcloud compute networks peerings list
 ```
 
 ### Comparision SHared VPC and VPC Network Peering
 
 Consideration          | shared VPC | VPC Network Peering
 -------------          | ---------- | -------------------
-Accros organization    | NO         | YES
-Within project         | NO         | YES
+connect two VPC networks in two projects from two different organizations    | NO         | YES
+connect two VPC networks in the same project | NO         | YES
+connect two VPC networks in two projects from the same organization | YES | YES
 Network administration | Centalized | Decentralized
 
 ### Peering with shared VPC
