@@ -26,4 +26,19 @@ your mesh is proxied by the Envoys that are actually implementing your
 application data plane networking. On the other hand, the control plane of
 your service mesh is implemented by istiod, a daemon running in your
 Kubernetes cluster that is responsible for the service mesh governance.
-istiod is composed of three elements, Pilot, Citadel, and Galley
+istiod is composed of three elements, Pilot, Citadel, and Galley.
+
+More specifically, these functions are implemented by the Pilot,
+Citadel, and Galley respectively components, which have been consolidated
+in istiod in the latest versions.
+
+The data plane is implemented by the Envoy proxies that are running as
+sidecar containers inside the pods where the services live. Envoys handle all
+the traffic coming from outside the mesh, from the service itself or another
+proxy within the service mesh. All traffic within a service mesh is
+encrypted and authenticated using mutual Transport Layer Security
+(mTLS) technology, which guarantees strong security. Istiod provides
+certificates to Envoys as they appear in the service mesh and acts as a
+certification authority for certificate validation. Moreover, istiod injects
+authorization policies to Envoys in order to authorize services to make calls
+to other services, thus securing the service mesh further.
