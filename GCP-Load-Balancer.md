@@ -12,6 +12,17 @@ Keep this in mind when you configure your firewall rules using the source IP.
 It allows you to distribute a workload between your scaling resources. It works with GCE, GAE, and GKE.
 
 #### HTTP(S) load balancing
+
+When your web application requires high availability of responses to web
+requests coming from global users, then you can choose **HTTP(S) Global
+Load Balancing from GCP**. 
+
+When you need to load balance traffic across multiple Compute Engine
+instances in one GCP region, Google Cloud offers two internal load
+balancing services: Internal TCP/UDP Load Balancer and Internal
+HTTP(S) Load Balancer. This service allows you to load balance internal
+traffic to a group of Virtual machines running inside a region.
+
 * **External HTTP(S) load balancers** are **global** and allow external connectivity. It supports both IPv4 and IPv6. It can be only used
 for HTTP and HTTPS traffic but offers a couple of additional features, such as the following:
   * CDN caching
