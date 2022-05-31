@@ -210,6 +210,21 @@ service that can be configured to automatically scale the number of NAT IP
 addresses that it uses. It works with both GCE and GKE. It is a better alternative
 for NAT instances that need to be managed by users.
 
+Google Cloud recommends using
+Cloud NAT when you have many private VMs that need to access public
+services such as public repositories or upgrades.
+
+Whenever a Cloud Router performs a NAT operation that is translating the private IP
+address into a public one and vice versa, the entire process is composed of two different
+stages.
+
+For the outbound traffic, the translation is performed on the source IP address (private to
+public), and we call it SNAT. For the return packets, it is the destination IP address that is
+translated (public to private), and that is what we call DNAT.
+
+Cloud NAT embeds Cloud Router to route outbound traffic out of one GCP
+region. 
+
 ### Firewall 
 GCP Firewall is a service that allows for micro-segmentation. Firewall
 rules are created per VPC and can be based on IPs, IP ranges, tags, and service
