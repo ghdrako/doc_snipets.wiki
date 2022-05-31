@@ -13,3 +13,9 @@ fundamental to implement a **zero-trust** security approach to ensure safe
 communication. Therefore, Istio manages all aspects of security, from
 traffic encryption to mutual microservice authentications via digital
 certificates and auditing
+* **Observability**: Monitoring and logging activities are crucial in modern
+applications, especially those built as microservices. Istio generates
+service metrics such as latency, error, traffic, and saturation (the **golden
+signals**) to monitor application performance. It also generates
+distributed traces to monitor call flows within a service mesh. Istio
+generates access logs as well for auditing purposes.
