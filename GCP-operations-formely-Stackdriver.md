@@ -18,3 +18,14 @@ performance and spot CPU and memory-intense processes inside your
 application.
 * **Cloud Debugger** This is a fully managed service to inspect the state of
 a running application without stopping it.
+
+### VPC Flow Logs
+When you **enable VPC Flow Logs on your VPC **,
+you will be able to collect network traffic samples that are sent or received
+by Compute Engine instances or Google Kubernetes Engine (GKE)
+nodes. These logs are stored in Cloud Logging and can be used for network
+monitoring, network forensics, security analysis, and much more. Flow logs
+are aggregated by connection, and you can export them for further analysis.
+
+VPC Flow Logs does not affect performance. However, a large number of logs may be
+generated, which can result in increased costs.
