@@ -323,7 +323,8 @@ cases:
 A Cloud Router is not mandatory for classic VPNs (but is still
 recommended if your on-premises VPN gateway supports BGP).
 
-Use Gracefull Restart BGP to eliminate data plane disruption from failure
+Use Gracefull Restart BGP to eliminate data plane disruption from failure. 
+Recomment to run multiple router in enviroment - typical practice is run two.
 
 ```
 gcloud compute routers \
