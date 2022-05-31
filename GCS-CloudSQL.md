@@ -39,6 +39,13 @@ Security
 gcloud sql instance delete <sql-instance-name>
 gcloud sql instance delete <sql-instance-name> --impersonate-service-account <sa name> # need Service Account Token Creator Role
 ```
+### [Database Migration Service](https://cloud.google.com/blog/products/databases/tips-for-migrating-across-compatible-database-engines)
+
+easy-to-use, serverless migration tool that provides minimal downtime database migration to [Cloud SQL for MySQL](https://cloud.google.com/sql/docs/mysql) and [Cloud SQL for PostgreSQL](https://cloud.google.com/sql/docs/postgres).
+
+DMS currently focuses on homogeneous migrations—that is, migrations across compatible database engines, which don’t require transformations such as schema conversion from source to destination. In this case, the goal of the migration is for the migrated database to be as close as possible to a copy of the source database, available in the Cloud SQL destination.
+
+
 ### Replication
 Cloud SQL supports the following types of replicas:
    * [Read replicas](https://cloud.google.com/sql/docs/mysql/replication#read-replicas)
