@@ -29,3 +29,8 @@ are aggregated by connection, and you can export them for further analysis.
 
 VPC Flow Logs does not affect performance. However, a large number of logs may be
 generated, which can result in increased costs.
+
+### Firewall Rules Logging
+This is an important operation for
+keeping your infrastructure secure and monitored. In GCP, you can enable
+firewall logging inside each **firewall rule**.
