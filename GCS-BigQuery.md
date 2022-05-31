@@ -190,6 +190,81 @@ Setting standard SQL as the default for the command-line tool
 --use_legacy_sql=false
 ```
 ----------------------------------------------------
+
+### PARTITION TABLE 
+
+https://cloud.google.com/bigquery/docs/partitioned-tables
+
+You can partition BigQuery tables by:
+ * Time-unit column: Tables are partitioned based on a [TIMESTAMP](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#timestamp_type), [DATE](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#date_type), or [DATETIME](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#datetime_type) column in the table.
+```
+CREATE TABLE
+  mydataset.newtable (transaction_id INT64, transaction_date DATE)
+PARTITION BY
+  transaction_date
+OPTIONS(
+  partition_expiration_days=3,
+  require_partition_filter=true
+)
+
+CREATE TABLE
+  mydataset.newtable (transaction_id INT64, transaction_date DATE)
+PARTITION BY
+  DATE_TRUNC(transaction_date, MONTH)
+OPTIONS(
+  partition_expiration_days=3,
+  require_partition_filter=true
+)
+
+SELECT * FROM dataset.table
+WHERE transaction_date >= '2016-01-01'
+
+```
+ * Ingestion time: Tables are partitioned based on the timestamp when BigQuery ingests the data.
+```
+CREATE TABLE
+  mydataset.newtable (transaction_id INT64)
+PARTITION BY
+  _PARTITIONDATE
+OPTIONS(
+  partition_expiration_days=3,
+  require_partition_filter=true
+)
+
+-- The default partitioning type for ingestion-time partitioning is daily partitioning. To specify a different partitioning type, include the DATE_TRUNC function in the PARTITION BY clause.
+CREATE TABLE
+  mydataset.newtable (transaction_id INT64)
+PARTITION BY
+  DATE_TRUNC(_PARTITIONTIME, MONTH)
+OPTIONS(
+  partition_expiration_days=3,
+  require_partition_filter=true
+)
+
+SELECT
+  column
+FROM
+  dataset.table
+WHERE
+  _PARTITIONTIME BETWEEN TIMESTAMP('2016-01-01') AND TIMESTAMP('2016-01-02')
+
+```
+ * Integer range: Tables are partitioned based on an integer column.
+```
+CREATE TABLE mydataset.newtable (customer_id INT64, date1 DATE)
+PARTITION BY
+  RANGE_BUCKET(customer_id, GENERATE_ARRAY(0, 100, 10))
+OPTIONS(
+  require_partition_filter=true
+)
+
+SELECT * FROM dataset.table
+WHERE customer_id BETWEEN 30 AND 50
+
+```
+
+You cannot use legacy SQL to query partitioned tables or to write query results to partitioned tables.
+
 Create a new partitioned table based on date
 
 1) Create a new dataset ecommerce
