@@ -13,5 +13,7 @@ Cloud Functions, or App Engine sharing the same URL
 * **Internet NEGs**: A group of IP addresses running outside GCP
 Cloud storage bucket: GCP object storage that's used to store any type
 of file at scale
+
+
 All these backend types are called origin servers when we consider the
 Cloud CDN architecture.
