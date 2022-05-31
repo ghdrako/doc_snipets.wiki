@@ -293,3 +293,14 @@ during processing without Google having access to the encryption keys
 ### Container
 Enable this option to deploy and launch a Docker container using a Container-
 Optimized OS (COS). Note **you can only deploy one container for each VM instance**.
+
+
+### Snipets
+```
+gcloud compute ssh <vmname> -- 'cat /etc/hosts'
+gcloud compute scp <source dir> <vmname>:<vmdir> --recurse
+
+```
+
+
+**Static address cost you if you not using it in vm**
