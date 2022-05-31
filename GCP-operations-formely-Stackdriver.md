@@ -20,7 +20,7 @@ application.
 a running application without stopping it.
 
 ### VPC Flow Logs
-When you **enable VPC Flow Logs on your VPC **,
+When you **enable VPC Flow Logs on your VPC subnet **,
 you will be able to collect network traffic samples that are sent or received
 by Compute Engine instances or Google Kubernetes Engine (GKE)
 nodes. These logs are stored in Cloud Logging and can be used for network
