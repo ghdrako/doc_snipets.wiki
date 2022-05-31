@@ -115,7 +115,10 @@ interconnect your VPC with an on-premises network
 Connection | Provider | Capacity | Requiments | Access Type
 ---------- | -------- | -------- | ---------- | ------------
 IP Security (IP Seq) VPN Tunnel | Encrypted tunnel to VPC network through public internet | 1.5-3Gbps per tunnel | On-premis vpn gateway | Internal IP address 
-
+Dedicated Interconnect | Dedicated direct connect to VPC network | 10Gbps per link max 100Gbps | Connect in colocation facility | Internal IP address
+Partner interconnected | Dedicated bandwith; connection to VPC net through Service Provider | 50Mbps -10Gbps per connection | SP | Internal IP address
+Direct Peering | Dedicated, direct connection to VPC network | 10 Gbps per  link | Connection  in GCP Point of Presents (PoP) | Public IP Address
+Carrier Peering  | Peering throug SP to Google public network | Varies based on Partner offering | SP | Public IP Address
 ### Cloud DNS
 It resolves domain names into corresponding IP addresses. It can be used to publish and
 manage millions of DNS zones and records with ease. Cloud DNS can also host
