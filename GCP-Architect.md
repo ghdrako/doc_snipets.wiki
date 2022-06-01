@@ -51,6 +51,7 @@ Business requirements
     Google Cloud Hybrid Connectivity options here, specifically around dedicated interconnect   
     When we think of DR with databases, we should be thinking about multi-region, highly available instances. 
     Cloud SQL instances offer high availability through synchronous replication to persistent disks in different zones.
+    Database Migration Services to 
 
 Technical requirements
     Google Kubernetes Engine (GKE) cluster to run container based web applications on cloud and on-prem in consistent manner. The clusters provide dynamic scalability feature to grow in size in case of higher traffic.
@@ -62,6 +63,63 @@ Executive statement
 
 
 GKE offers a simple way to use their existing containerized applications
+
+
+Role wazno znac BigQuery !!!
+Cloud Storage i VM-ki tez role
+
+Rozroniac role viewer - ktore pozwalaja wejrzec do srodka a browser - kproject browser audytor widzi projekty ale nie wejdzie zobaczyc co w srodku
+
+Role skladaja sie z previgiles ale privileges nie da sie przydzielic Role przydzilela sie do grupie. Po to mamy chierarchie resorsow aby przydzielac role. Czesto foldery a nie projekty gdzie przydzielamy role. Jesli mamy team ktory zajmuje sie osobna dzialka czesto dla nich tworzymy foldery. A wewnatrz projekty zyja sa dodawane i usuwane i lepiej dawac role na poziomie folderow i projekty dodane dziedzicza role
+
+GCP Denied IAM - od nie dawna sa Dienied polices - now feature
+
+polices tricky - w GCP polices czy IME polkicys to myslimy o rolach 
+-------
+Jest jeszcze gcp org polices - ograniczenia dodatkowe - np na poziomie calej organizacji aby vm z publicznym ip albo  tworzymy zasobow tylko w regionie  Organisation Policy Constraints
+
+IEM polices sie propaguja w dol i nie da sie zatrzymac
+Organization polices jest inaczej - moze sie propagowac w dol ale jakis folder moze byc wyjatkowy np sa vm z public ip
+
+
+Wszyskie GCP storage services are encrypted at rest
+
+Kazda uslga ma swoje SLA jesli propagujecie usluge rozpraszacie na zony to podnosi SLA
+
+Latency mesure  request in time = Tracer
+
+3 sposby 
+gsutil lub api
+Storyge Transfer service na agentach - softwerowo - kontola ograniczac banderwif,pausowac mozna i wznawiac - optymalne kosztowo cost effective i regular - slowa klucze
+Transper Apliance - nie jest optymalny kosztowo 100T i 400T offlinowo - drogie nie dostepne wszedzie trzeba czekac dlugo kwestia tygodni
+                    60T+ ale nie low cost  
+
+
+strongly consisten transaction - Cloud SQL
+
+Memory stor - Redis klucz wartosc in memory do keszowania
+
+time series data  IoT millin devices - BigTables
+
+
+Relational database - odpada BigQuery
+
+globaly avaliable - spaneer
+
+
+Cloud Storage Dual region - nie dowolne 2 regiony tylko z par dostenych - przy DR
+Nie Muli Region nie mamy kontroli gdzie sa skladowane - tylko per kontynent
+
+Rozrzucanie po regionach ze nie tylko DR ale inteligentne ze serwuje klientom dane z najblizszego im miejsca 
+
+
+
+
+
+
+Najtanszy storage a potem bigquery (jesli sie nie zmieniaja i po 90 dniach do tanszego tieru)
+
+
 to deploy and scale their customer-facing web apps. Using GKE means that the
 infrastructure underneath GKE is not only hosted but managed as well, providing
 the cost savings from the hosting they require.
