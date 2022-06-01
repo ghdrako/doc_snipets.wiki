@@ -146,5 +146,76 @@ ochrona zdrowia complience sequrity ,dane wrazliwe
 
 organisation polices
 szyfrowanie danych - wlasnych kluczy CMEX CMEK KMS
+iME - role customowe
+proxy goglowe - autoryzacja i autentykacja Cloud Identity
+
+DLP - data lost prevention - skanowanie danych czy zawieraja dane wrazliwe 
+      szyfrowanie
+
+logi audytowe - audit logs
+np cloudsql logi kto czyta i pisze a nie tylko standardowe ale mozna wyexcludowac usera aplikacyjnego
+
+Complience - ktos chce zapewnic jaies konkretne zabezpieczenie np trzymac dane w danym regionie komunikacja miedzy publicznymi adresami, albo kontrolowac czy dane wrazliwe
+
+software as service czyli uslugami typu manage
+rosna i rozszerzac biznes i miec model hybrydowy
+multi cloud - o wielu prowiderow 
+
+kubernetes - duzo pytan
+anthos warto go troche poznac gdzie stosowac i jakie ma funkcjonalnsci
+service masz - pytania jakie uslugi i funkconalnosci zapewnic
+
+fire store i data store jako jeno. fie stor nowy - najprostrzy 
+fire base - platforma ale nie tylko baza danych - zbudowanie uslu na oklolo uslug mobilnych
+
+API - wystawiaja do systemow - migrowac stopniowo
+wystawianie api w trybie hybrydowym
+W google 2 uslugi do wystawiania zarzadzania api 
+api dodatkowy kod w zaleznosci co jest buckendem
+Cloud Endpoints - ograniczenie ze buckendem - przekierowanie do uslugi tylko w GCP
+Apiegee - nie ma tego ograniczenia backen moze byc on-prem - serwisy zdeployowane w modelu hybrydowym
+
+Model hybrydowe albo moneteryzowac api - to apigee
+GCDS google cloud directory sync - w jedna stroe
+
+ADFS - na podtawie maila zostanie przekierowany do AD aby sie autentykowac
+
+Cloud monitoring fajne ale trzeba patrzec na nie  aby nie patrzec to alerty alertowanie na podtawie logow SLI i SLO
+notification channels
+
+interconnect roznica vpn
+jak tryb wysokiej dostepnosci oba polaczenia - jak zdeployowac
+w vpn wiele tuneli z wieloma ruterasmi w obrebie jednego gateweya
+
+
+GCP Cloud Interconnect - wysoki poziom - jakie komponenty gdzie laczymy  
+
+GKE autoskalowanie na poziomie nodow i podow
+
+klastry auto pilot - skalowac aplikacje
+
+to samo dla appEngine i Compute Engine (MIGG i ustawic autoskalowanie)
+
+
+W jaki sposob bezpiecznie deployowac aplikacje canary i release
+wycofanie sie 
+jak to zrobic w GKE AppEngine(canary deployment included i release)
+W GKE jak to zrobic
+jak w VM-kach
+
+jak sie skaluje w gore i dul i jak relesowac nowe wersje
+
+provisioned Deployment Manager i Terraform tworzyc deployment i deployowac automatyczny iaC
+
+dynamiczne skalowanie 
+
+
+
+
+
+
+uptimechecking - 
+
+
 
 
