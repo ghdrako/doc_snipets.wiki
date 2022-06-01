@@ -123,3 +123,28 @@ Najtanszy storage a potem bigquery (jesli sie nie zmieniaja i po 90 dniach do ta
 to deploy and scale their customer-facing web apps. Using GKE means that the
 infrastructure underneath GKE is not only hosted but managed as well, providing
 the cost savings from the hosting they require.
+
+GCS Retention policy - co innego niz Life Cycle policy
+
+Retention policy - regulacje ze logi musza byc przechowywane przez 5 lat i nikt ich nie ruszy zmodyfikuje
+jesli lock i nie mozna usunac to nie mozna usunac projektu
+
+
+
+EHR Healcare 
+Case Studies - wymyslone scenariusze korporacji - opis wyzwan i celi
+
+12 pytan odnosi sie do 2 z 4   refering to EHR Healceare case Study
+
+jak hierarchie zasobow bys zaproponowal
+jak uprawnienia przez grupy
+typ lacznosci miedzy GCP a on-prem zaproponujesz
+
+
+multinational - globalne
+ochrona zdrowia complience sequrity ,dane wrazliwe
+
+organisation polices
+szyfrowanie danych - wlasnych kluczy CMEX CMEK KMS
+
+
