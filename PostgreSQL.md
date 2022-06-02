@@ -57,3 +57,21 @@ ORDER BY table_schema,table_name;
 \dt+ test_schema.test_tab  -- rozmiar tabeli
 \q
 ```
+
+### Zmiana locals bazy danych
+```
+pg_dumpall > backup/all.sql
+cp $PGDATA/*.conf backup/
+pg_ctl stop
+rm -rf $PGDATA
+initdb --locale=pl_PL ( pod win32 locale może się nazywać inaczej )
+cp backup/*.conf $PGDATA/
+pg_ctl start
+psql < backup/all.sql
+
+```
+
+```
+initdb --lc-collate=pl_PL.UTF-8 --lc-ctype=pl_PL.UTF-8 --encoding=UTF-8 -D $PGDATA`
+ pg_controldata .
+```
