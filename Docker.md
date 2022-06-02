@@ -100,6 +100,7 @@ docker inspect -f {{.nazwa}} <kontener>  # wyswietlic okreslone pole
 Docker przechowuje strumien standardowego wyjscia i bledow w plikach json /var/lib/docker/<id kontenera>/<id kontenera>_json.log
 ````
 docker log # odczyt tych plikow
+docker logs -f # continue streaming the new output from the container’s 
 
 docker container logs --since 2020-03-28T15:52:00 nginx-test
 docker container top nginx-test
