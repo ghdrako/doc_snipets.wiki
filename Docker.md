@@ -38,8 +38,8 @@ $ docker port <container>  # show port number assigment
 ```
 ### Docker Flow
 
-Repo/Host                   Client
-image --- docker pull --->  image
+Repo/Host |                 |  Client
+image | --- docker pull ---> | image
 
 pull->build->run
 ````
