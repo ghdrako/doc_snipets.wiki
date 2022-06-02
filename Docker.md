@@ -1,24 +1,29 @@
 ## Docker
 
 pull->build->run
-````
+
+#### Info
+```
 docker --version
 docker version  # more info
 docker info     # more more info where is root directory and default registry
+```
+#### Images
+```
 docker images
 docker images -q # quite display only id images
 docker history <image> # lista polecen z Dockerfile ktore utworzyly image
 docker history --format "{{.ID}} {{.CreatedBy}} {{.Size}}" ansible
 docker rmi -f $(docker images -a -q)  # usuniecie wszystkich obrazow
 ````
-------------------------------------------
+#### Images search
 ````
 docker search python
 docker search --filter is-official=true python
 docker search --help
 wget -q https://registry.hub.docker.com/v1/repositories/debian/tags -O -  | sed -e 's/[][]//g' -e 's/"//g' -e 's/ //g' | tr '}' '\n'  | awk -F: '{print $3}'
 ````
-------------------------------------------
+ #### Port
 * -p <container_port>: Publishes the container port to the unused host port
 * -p (--publish-all): Publishes all ports exposed by the container to the unused host ports
 * -p 8080:80 	Map TCP port 80 in the container to port 8080 on the Docker host.
@@ -58,10 +63,10 @@ docker inspect ansible| jq .[0].ResolvConfPath
 ````
 -------------------
 ### Filtering
--q | --quite  show only id container
--l |         last
--f |         filter
--a |         all
+-q | --quite  |show only id container
+-l |          | last
+-f |          | filter
+-a |          | all
 ````
 docker rm $(docker ps -a -l -q -f status=exited) # usun ostatni wylaczony kontener
                                 name=python       # kontenery o nazwie python
@@ -71,7 +76,7 @@ docker rm $(docker ps -a -q --filter before=$(docker ps -a -l --format {{.Name}}
 
 docker ps -a  to to samo co docker container ls -a
 ````
--------------
+#### Force
 ````
 -f  # force
 docker rmi -f $(docker images -q)  # remove all images
@@ -95,16 +100,20 @@ strace -p $(pgrep -P $pid)
 docker inspect -f {{.nazwa}} <kontener>  # wyswietlic okreslone pole
 
 ````
----------------------
-### Monitoring
+
+#### Monitoring
 Docker przechowuje strumien standardowego wyjscia i bledow w plikach json /var/lib/docker/<id kontenera>/<id kontenera>_json.log
 ````
-docker log # odczyt tych plikow
-docker logs -f # continue streaming the new output from the container’s 
-
+docker logs [OPTIONS] CONTAINER
+docker logs 7d6ac83a89a0
+docker logs -f 7d6ac83a89a0 # continue streaming the new output from the container’s 
+docker logs -t 7d6ac83a89a0 # show timestamps
+docker logs -n 10 -n 7d6ac83a89a0 # Number of lines to show from the end of the logs
+# docker logs = docker container logs 
 docker container logs --since 2020-03-28T15:52:00 nginx-test
-docker container top nginx-test
-docker container stats nginx-test
+
+docker top nginx-test
+docker stats nginx-test
 
 Endpoint /containers/<id kontenera>/stats # dostarcza dane statystyczne o działajacym kontenerze
 docker run --name running -d busybox /bin/sh -c 'while true; do echo hello && sleep 1; done'
@@ -147,7 +156,7 @@ Warstwy - AUFS limit 42 warstwy
 cat /home/docker/myimage.tar | docker import - <image name>
 ````
 
-Zaspisywanie zmian w konenerze jako obras
+Zaspisywanie zmian w konenerze jako obraz
 ````
 docker commit <id-contenera> <image-name>
 ````
