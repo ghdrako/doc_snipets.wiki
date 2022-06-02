@@ -1,7 +1,5 @@
 ## Docker
 
-pull->build->run
-
 #### Info
 ```
 docker --version
@@ -35,7 +33,8 @@ The **EXPOSE** instruction only informs users which ports they should publish (i
 ```
 $ docker port <container>  # show port number assigment
 ```
-
+# Lifecycle
+pull->build->run
 ````
 docker build -f Dockerfile1 -t api:v1 .
 docker run -itd -p 9090:8080 api:v1
@@ -44,17 +43,16 @@ docker run -itd --rm --name <container_name> -p 9090:8080 api:v1  # -name <conta
 docker exec -it <container hash/name> sh   # start in container another process - in examle comman line sh
 docker exec -it <container hash/name> /bin/bash # wystartowanie i uruchomienie powloki w kontenerze -t otwarcie teminala -i interaktywne wprowadzanie polecen
 docker attach <container hash/name> # attach to container pocess
+CTRL-p CTRL-q #  detach from container and leave it running
 
 docker run <image> python -c 'print("Hello")'
 docker run --restart=always redis #  restart policy of always so that if the container exits, Docker will restart it.
 
 curl -k http://localhost:9090/encode?input=test
 ````
--------------------------------------------
-````
-CTRL-p CTRL-q #  detach from container and leave it running
 
------------------
+
+````
 docker rename <container id> ansible  # zmiana 
 docker inspect
 docker inspect | jq keys
@@ -156,7 +154,7 @@ Warstwy - AUFS limit 42 warstwy
 cat /home/docker/myimage.tar | docker import - <image name>
 ````
 
-Zaspisywanie zmian w konenerze jako obraz
+Zapisywanie zmian w kontenerze jako obraz
 ````
 docker commit <id-contenera> <image-name>
 ````
