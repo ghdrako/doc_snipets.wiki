@@ -92,7 +92,7 @@ docker run --restart=always redis #  restart policy of always so that if the con
 curl -k http://localhost:9090/encode?input=test
 ````
 #### Crafting image - manual
-````
+```
 docker container run -d -it --name test1 ubuntu /bin/bash
 docker container ls
 docker container attach test1
