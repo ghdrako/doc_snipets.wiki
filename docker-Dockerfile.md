@@ -52,7 +52,7 @@ WORKDIR source
 RUN apt-get update
 ```
 #### VOLUME
-```
+
 VOLUME instruction creates a directory in the image filesystem,
 which can later be used for mounting volumes from the Docker host
 or the other containers.
