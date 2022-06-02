@@ -2,6 +2,9 @@
 ```
 FROM scratch #  create a new image with no parent image
 FROM ubuntu
+FROM <image> [AS <name>]
+FROM <image>[:<tag>] [AS <name>]
+FROM <image>[@<digest>] [AS <name>]
 ```
 
 #### MAINTAINER
