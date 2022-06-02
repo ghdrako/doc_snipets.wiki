@@ -169,9 +169,16 @@ $ docker rm  $(docker ps -a -q -f status=exited)
 docker volume create data
 docker run --name test123 -v data:/data -d busybox  ping google.com
 docker attach --detach_keys="ctrl-a"  test123
+```
+#### inspect
+* --format option
+* --filter option
+```
+docker image ls --filter dangling=true #  filter the dangled images only
+```
 
-
-
+```
+docker image inspect –format='{{.Architecture}} {{.Os}}' <image-id> #  get the architecture and operating system an image
 docker inspect $(docker ps -a -q --filter ancestor=busybox) |jq .[0].NetworkSettings.IPAddress # show container ip
 docker inspect -f '{{.NetworkSettings.IPAddress}}' $(docker ps -a -q --filter ancestor=busybox)
 pid =$(docker inspect -f '{{.State.Pid}} <contener>)
