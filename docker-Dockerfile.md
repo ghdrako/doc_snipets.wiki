@@ -1,0 +1,86 @@
+#### FROM
+```
+FROM scratch #  create a new image with no parent image
+FROM ubuntu
+```
+
+#### MAINTAINER
+```
+MAINTAINER user <user@test.org>
+```
+
+#### COPY
+opy files and directories from your local
+host to inside the container.
+```
+COPY test /newdir/tes
+```
+
+#### ADD
+```
+ ADD http://www.mysite.com/file.tar.gz/code/source
+```
+
+#### Compare ADD COPY
+
+Source | COPY | ADD
+------ | ---- | ----
+URL    | NO   | YES
+extra features like local-only tar extraction | NO | YES 
+regular expression handling | NO |YES
+
+#### ENV
+sets the environment variables in the container, for
+example, setting a log path other than the long one that the Docker
+engine sets by default.
+```
+ ENV log_dir /var/log
+```
+
+#### USER
+By default, the Docker engine will set the container’s user to root,
+which can be harmful.You should set a user ID and username to your container.
+```
+USER 75 engy
+```
+#### WORKDIR
+ WORKDIR to set your active directory. 
+**The paths provided in the WORKDIR instructions will concatenate**
+```
+WORKDIR /var
+WORKDIR source
+RUN apt-get update
+```
+#### VOLUME
+```
+VOLUME instruction creates a directory in the image filesystem,
+which can later be used for mounting volumes from the Docker host
+or the other containers.
+```
+VOLUME vol
+```
+#### EXPOSE
+This instruction is to make the container port accessible from the
+browser, outside the container, so that the world can send requests to
+the container services.
+* You can specify multiple ports in a single line.
+* By default, the Docker engine will assign TCP as your protocol.
+```
+EXPOSE 8081 80/udp # expose port 8081 as a TCP port and 80 as UDP
+```
+#### RUN
+Use to install any packages as a new layer inside the image during the
+build time.
+```
+FROM ubuntu
+RUN apt-get update && apt-get install curl
+```
+
+#### CMD
+
+
+Difference CMD RUN
+CMD | RUN
+--- | ---
+CMD is executed when you run a container from your image | RUN instruction is executed during the build time of the image
+You can have only one CMD instruction in a Dockerfile. If you add more, only the last one takes effect  | you can have as many RUN instructions as you need in the same Dockerfile
