@@ -36,7 +36,11 @@ The **EXPOSE** instruction only informs users which ports they should publish (i
 ```
 $ docker port <container>  # show port number assigment
 ```
-# Docker Flow
+### Docker Flow
+
+Repo/Host                   Client
+image --- docker pull --->  image
+
 pull->build->run
 ````
 docker build -f Dockerfile1 -t api:v1 .
