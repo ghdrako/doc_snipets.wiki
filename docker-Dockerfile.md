@@ -13,17 +13,35 @@ MAINTAINER user <user@test.org>
 ```
 
 #### COPY
-opy files and directories from your local
+COPY <source> <destination>
+copy files and directories from your local
 host to inside the container.
 ```
 COPY test /newdir/tes
 ```
 
 #### ADD
+The ADD instruction is useful when you’re adding files from remote
+URLs or you have compressed files from the local filesystem that need to
+be automatically extracted into the container filesystem.
+
+ADD <source> <destination>
 ```
- ADD http://www.mysite.com/file.tar.gz/code/source
+ADD http://www.mysite.com/file.tar.gz/code/source
+ADD https://github.com/gohugoio/hugo/releases/download/v0.88.0/hugo_0.88.0_Linux-64bit.tar.gz /app/ # download compresed file from internet and place in docer in compresed form
+ADD hugo_0.88.0_Linux-64bit.tar.gz /app/ # local compresed file is placed in docer uncompressed
 ```
 
+#### CHOWN
+```
+ADD --chown=<user>:<group> <source> <destination>
+COPY --chown=<user>:<group> <source> <destination>
+```
+#### Wildcard
+```
+ADD *.py /apps/
+COPY *.py /apps/
+```
 #### Compare ADD COPY
 
 Source | COPY | ADD
@@ -31,6 +49,8 @@ Source | COPY | ADD
 URL    | NO   | YES
 extra features like local-only tar extraction | NO | YES 
 regular expression handling | NO |YES
+
+To local files COPY is recommended
 
 #### ENV
 sets the environment variables in the container, for
@@ -48,12 +68,20 @@ USER 75 engy
 ```
 #### WORKDIR
  WORKDIR to set your active directory. 
-**The paths provided in the WORKDIR instructions will concatenate**
+**The paths provided in multiple WORKDIR instructions will concatenate**
 ```
 WORKDIR /var
-WORKDIR source
+WORKDIR source    # /var/source
 RUN apt-get update
 ```
+```
+FROM ubuntu:latest
+WORKDIR /usr
+WORKDIR src
+WORKDIR app
+CMD pwd
+```
+
 #### VOLUME
 
 VOLUME instruction creates a directory in the image filesystem,
