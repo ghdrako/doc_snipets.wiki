@@ -1,5 +1,10 @@
 * https://docs.fedoraproject.org/en-US/quick-docs/understanding-and-administering-systemd/
 
+
+/etc/systemd/system/ - tu wrzucamy *.service np cloud-sql-proxy.service stunnel.service itd
+
+
+
 ```/etc/systemd/system/``` directory chock-full of symlinks to files in ```usr/lib/systemd/system/```. ```/usr/lib/systemd/system/``` contains init scripts; to start a service at boot it must be linked to ```/etc/systemd/system/```. The systemctl command does this for you when you enable a new service
 
 * ```/usr/lib/systemd/system/```  Systemd unit files distributed with installed RPM packages.
