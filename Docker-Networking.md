@@ -1,3 +1,30 @@
+
+Every container has its own network stack and resources isolated in a sandbox. Sandbox
+means isolating the container from the Internet, networks, and other containers by
+default. The sandbox includes Ethernet interfaces, ports, routing tables, and DNS config.
+
+Every time a container is created, it is assigned a unique IP. You can get this IP by
+inspecting the container using
+```
+docker inspect --format='{{.NetworkSettings.IPAddress}}' <Container Name/ID>
+```
+By default, the container is connected to the bridge network unless specified to be
+connected to a user-defined network. 
+```
+docker network ls  #  list the networks
+```
+The Docker engine will create the preceding three networks for you by default: bridge, host,
+and none.
+* none: The loopback (lo) interface for local communication within a container.
+* host: The container gets attached to the host network stack and shares the host’s IP addresses and ports.
+* bridge: The default network if the network is not configured using the --net option of the docker run subcommand.
+
+Since the containers are isolated by default, they communicate using the endpoints/
+virtual Ethernet interfaces where the packets transfer over the ```docker0``` network. The
+docker0 acts as a switch allowing the frames between the containers and the external
+network
+
+
 ```
 docker network ls  # wyswietlenie dostepnych sieci
 ```
