@@ -77,10 +77,36 @@ RUN apt-get update && apt-get install curl
 ```
 
 #### CMD
+Add a health check to the CMD instruction -  which tells the Docker engine to kill the container with exit
+status 1 if the container health fails
+```
+HEALTHCHECK CMD curl --fail http://localhost/health ||exit 1
+```
+The CMD syntax uses this form ```[“param”, param”, “param”]``` when used
+in conjunction with the ```ENTRYPOINT``` instruction. It should be in
+the following form ```CMD [“executable”, "param1”, “param2”…]``` if used
+by itself.
+```
+CMD "echo" "Hello World!"
+```
 
-
-Difference CMD RUN
+#### Difference CMD RUN
 CMD | RUN
 --- | ---
 CMD is executed when you run a container from your image | RUN instruction is executed during the build time of the image
 You can have only one CMD instruction in a Dockerfile. If you add more, only the last one takes effect  | you can have as many RUN instructions as you need in the same Dockerfile
+
+#### ENTRYPOINT
+To instantly run an executable command when a container is crafted
+from an image, use the ENTRYPOINT instruction.
+
+**ENTRYPOINT overrides the CMD instruction, and CMD’s parameters are used as arguments to ENTRYPOINT.**
+
+```
+CMD "This is my container"
+ENTRYPOINT echo
+```
+When you run a container from this image, the Docker engine will
+execute it as ENTRYPOINT echo "This is my container" and will
+print This is my container
+
