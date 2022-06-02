@@ -57,9 +57,21 @@ sets the environment variables in the container, for
 example, setting a log path other than the long one that the Docker
 engine sets by default.
 ```
- ENV log_dir /var/log
+ENV <key> <value>
+ENV <key>=<value> ...
+ENV log_dir /var/log
 ```
-
+```
+docker inspect sathyabhat/env | jq ".[0].Config.Env"
+```
+The environment variables defined for a container can be changed
+when running a container with the -e flag. In the previous example,
+change the LOGS_DIR value to /logs for a container. This is achieved by
+typing the following command:
+```
+docker run -it -e LOGS_DIR="/logs" sathyabhat/env
+docker run -it -e LOGS_DIR="/logs" -e APPS_DIR="/opt" sathyabhat/env # assign multiple environment variables,
+```
 #### USER
 By default, the Docker engine will set the container’s user to root,
 which can be harmful.You should set a user ID and username to your container.
@@ -97,14 +109,58 @@ the container services.
 * You can specify multiple ports in a single line.
 * By default, the Docker engine will assign TCP as your protocol.
 ```
+EXPOSE <port> [<port>/<protocol>...]
+EXPOSE 53/tcp
+EXPOSE 53/udp
 EXPOSE 8081 80/udp # expose port 8081 as a TCP port and 80 as UDP
 ```
+
+Note an EXPOSE instruction doesn’t publish the port. for the port
+to be published to the host, you need to use the -p flag with docker
+run to publish and map the ports.
+```
+docker run -d -p 8080:80 sathyabhat:web
+```
+
 #### RUN
 Use to install any packages as a new layer inside the image during the
 build time.
+
+RUN instruction will execute any command during the build step of
+the container. This creates a new layer that is available for the next steps in
+the Dockerfile. 
+
+RUN has two forms, the shell form and the exec form
+* shell form - This form makes it possible to use shell variables, subcommands,
+command pipes, and command chains in the RUN instruction itself.
+```
+RUN <command>
+RUN echo `uname -rv` > $HOME/kernel-info
+```
+* exec form
+```
+RUN ["executible", "parameter 1", " parameter 2"]
+
+```
 ```
 FROM ubuntu
 RUN apt-get update && apt-get install curl
+```
+
+To reduce the number of layers, and to prevent
+packages not being able to be installed due to the package cache being out
+of date, it is best to chain the update and installs
+```
+RUN apt-get update && apt-get install -y \
+pkg1 \
+pkg2 \
+pkg3 \
+pkg4
+```
+#### LABEL
+The LABEL instruction adds metadata to an image as a key-value pair.
+```
+LABEL <key>=<value> <key>=<value> <key>=<value> …
 ```
 
 #### CMD
@@ -120,6 +176,12 @@ by itself.
 ```
 CMD "echo" "Hello World!"
 ```
+```
+CMD ["executable","param1","param2"] # exec form
+CMD ["param1","param2"] # as default parameters to ENTRYPOINT
+CMD command param1 param2 # shell form
+
+```
 
 #### Difference CMD RUN
 CMD | RUN
@@ -128,10 +190,19 @@ CMD is executed when you run a container from your image | RUN instruction is ex
 You can have only one CMD instruction in a Dockerfile. If you add more, only the last one takes effect  | you can have as many RUN instructions as you need in the same Dockerfile
 
 #### ENTRYPOINT
+The CMD and ENTRYPOINT instructions define which command is executed
+when running a container.
+
 To instantly run an executable command when a container is crafted
 from an image, use the ENTRYPOINT instruction.
-
+```
+ENTRYPOINT ["executable", "param1", "param2"] # exec form
+ENTRYPOINT command param1 param2 # shell form
+```
 **ENTRYPOINT overrides the CMD instruction, and CMD’s parameters are used as arguments to ENTRYPOINT.**
+
+
+
 
 ```
 CMD "This is my container"
@@ -141,3 +212,7 @@ When you run a container from this image, the Docker engine will
 execute it as ENTRYPOINT echo "This is my container" and will
 print This is my container
 
+
+The ENTRYPOINT instruction is best when you want your container to
+function like an executable, and the CMD instruction provides the defaults
+for an executing container.
