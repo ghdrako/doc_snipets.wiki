@@ -71,8 +71,13 @@ docker container rm xenodochial_stonebraker
 docker container rm -f (docker container ls -aq) # remove all container you have on host
 ```
 pull->build->run
+
+**escape sequence: Ctrl+P and then Ctrl+Q** -  exit the interactive mode but keep the container running in detached mode in
+the background without exiting it
+
 ````
 docker build -f Dockerfile1 -t api:v1 .
+docker container run -d -it --name test1 ubuntu /bin/bash #  -d option - to run the container in a daemon or detached mode
 docker run -itd -p 9090:8080 api:v1
 docker run -itd --rm -p 9090:8080 api:v1  # -rm remove continer after exit
 docker run -itd --rm --name <container_name> -p 9090:8080 api:v1  # -name <container_name> assign name - by defaut random name 
@@ -86,7 +91,49 @@ docker run --restart=always redis #  restart policy of always so that if the con
 
 curl -k http://localhost:9090/encode?input=test
 ````
+#### Crafting image - manual
+````
+docker container run -d -it --name test1 ubuntu /bin/bash
+docker container ls
+docker container attach test1
+$> apt-get update
+$> apt-get install curl
+$> exit
+docker container commit test1 testimage # create image from modified container
+docker image ls
+```
+#### Crafting image by Dockerfile
+* Write the Dockerfile
+```
+Dockerfile:
+FROM ubuntu:latest
+RUN apt-get update && apt-get install curl -y
+```
+* Build the Dockerfile
+```
+docker image build -t testimagedockerfile .
+docker image ls
+docker container run -it testimagedockerfile
+$> which curl
+$> exit
+```
+If you build the image without specifying a tag to it by using ```docker
+image build .```, the image will be an unnamed image, which is called a **dangled
+image**. you can later name it by using ```docker image tag <image ID>
+<image name>```. to remove all the dangled images, use ```docker image prune```.
 
+#### Push Your Images
+**To push your images successfully, they must contain your username at Docker
+Hub**  We need to rename your image using the ```docker image tag
+testimagedockerfile <your username>/testimagedockerfile```
+
+```
+docker image tag testimagedockerfile <DH user>/testimagedockerfile
+docker image ls
+docker login
+docker image push <DH user>/testimagedockerfile
+
+```
 
 ````
 docker rename <container id> ansible  # zmiana 
@@ -159,9 +206,18 @@ docker stats running
 docker container run -d --name nginx-test --cpu-shares 512 --memory 128M -p 8080:80 nginx
 docker container update --cpu-shares 512 --memory 128M nginx-test  # modify to running container
 ````
--------------------------
+
+#### Container Lifecycle
+
 ````
 for i in {1..5}; do docker container run -d --name nginx$(printf "$i") nginx; done
+
+docker container run -it --name test ubuntu /bin/bash  # -it  interactive terminal to interact with the container and run
+commands inside it
+
+docker container ls # list running containers
+docker container ls -a # list all container , exited too
+
 
 docker container pause nginx1
 docker container unpause nginx1
