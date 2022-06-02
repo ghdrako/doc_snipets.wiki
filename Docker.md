@@ -1,8 +1,8 @@
 ## Docker
 
 In Docker, there are two sets of commands: the old and the new. 
-* The old or the legacy set is only two levels. The first level is docker, and the second one is the subcommand, as ```docker pull <image name>```.
-* The new and standard one is three levels. The first level is docker, the second is the object, and the third is the subcommand. Images, containers, networks, nodes, and volumes are examples of Docker objects. In this case, the command to pull an image is ```docker image pull <image name>```
+* The **old** or the legacy set is only two levels. The first level is docker, and the second one is the subcommand, as ```docker pull <image name>```.
+* The **new** and standard one is three levels. The first level is docker, the second is the object, and the third is the subcommand. Images, containers, networks, nodes, and volumes are examples of Docker objects. In this case, the command to pull an image is ```docker image pull <image name>```
 #### Info
 ```
 docker --version
