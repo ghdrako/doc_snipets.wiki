@@ -78,6 +78,7 @@ the background without exiting it
 ````
 docker build -f Dockerfile1 -t api:v1 .
 docker container run -d -it --name test1 ubuntu /bin/bash #  -d option - to run the container in a daemon or detached mode
+docker run -i -t ubuntu:20.04 /bin/bash  # Run a container and connect it to its command line
 docker run -itd -p 9090:8080 api:v1
 docker run -itd --rm -p 9090:8080 api:v1  # -rm remove continer after exit
 docker run -itd --rm --name <container_name> -p 9090:8080 api:v1  # -name <container_name> assign name - by defaut random name 
@@ -244,10 +245,28 @@ docker container diff nginx-test # lista plikow zmienianych(C, dodanych(A)
 
 docker export <id contenera> > /home/docker/myimage.tar   # nie jest zapisywana historia warstw i to odchudza kontener
 docker export <id contenera> | docer import slim_container
-````
-----------------------
-
-Warstwy - AUFS limit 42 warstwy
+```
+#### Enviroment variable
+If an environment variable is defined both in the Dockerfile and as a flag, then
+the flag takes precedence.
+```
+hello.py:
+import os
+print "Hello World from %s !" % os.environ['NAME']
+```
+```
+docker build -t hello_world_python_name .
+```
+```
+docker run -e NAME=Rafal hello_world_python_name
+```
+```
+Dockerfile
+...
+ENV NAME Rafal
+...
+```
+#### Warstwy - AUFS limit 42 warstwy
 
 ````
 cat /home/docker/myimage.tar | docker import - <image name>
