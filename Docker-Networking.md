@@ -8,7 +8,7 @@ inspecting the container using
 ```
 docker inspect --format='{{.NetworkSettings.IPAddress}}' <Container Name/ID>
 ```
-By default, the container is connected to the bridge network unless specified to be
+By default, the container is connected to the **bridge network** unless specified to be
 connected to a user-defined network. 
 ```
 docker network ls  #  list the networks
@@ -30,9 +30,9 @@ docker network ls  # wyswietlenie dostepnych sieci
 ```
 
 
-By default, Docker operates in a bridge network mode. A bridge network creates a single network interface on the host that acts as a bridge to another subnet configured on the host. All incoming (ingress) and outgoing (egress) network traffic travel between the container subnet and the host using the bridge network interface.
+By default, Docker operates in a bridge network mode. **A bridge network** creates a single network interface on the host that acts as a bridge to another subnet configured on the host. All incoming (ingress) and outgoing (egress) network traffic travel between the container subnet and the host using the bridge network interface.
 
-After installing Docker Engine in a Linux environment, if you run the ifconfig command, Docker will create a new virtual bridged network interface called docker0. This interface bridges a Docker private subnet that gets created by default (usually 172.16.0.0/16) to the host machine's networking stack. If a container is running in the default Docker network with an IP address of 172.17.8.1 and you attempt to contact that IP address, the internal route tables will direct that traffic through the docker0 bridge interface and pass the traffic to the IP address of the container on the private subnet. Unless ports are published through Docker, this container's IP address cannot be accessed by the outside world. Throughout this chapter, we will dive deep into various network drivers and configuration options provided by Docker.
+After installing Docker Engine in a Linux environment, if you run the ifconfig command, Docker will create a new virtual bridged network interface called **docker0**. This interface bridges a Docker private subnet that gets created by default (usually 172.16.0.0/16) to the host machine's networking stack. If a container is running in the default Docker network with an IP address of 172.17.8.1 and you attempt to contact that IP address, the internal route tables will direct that traffic through the docker0 bridge interface and pass the traffic to the IP address of the container on the private subnet. Unless ports are published through Docker, this container's IP address cannot be accessed by the outside world. Throughout this chapter, we will dive deep into various network drivers and configuration options provided by Docker.
 ````
 ifconfig
 
@@ -94,3 +94,53 @@ The --name flag is used to give the container a human-readable name within the D
 
 Docker DNS, as opposed to the legacy link method, allows bidirectional communication between containers in the same Docker network.
 Docker DNS is using true DNS as opposed to /etc/hosts file entries inside the container
+
+
+#### User-Defined Bridge Network
+You can group your containers into user-defined private networks. You explicitly choose
+which container can connect to which. 
+```
+docker network create --driver bridge mynet        # create user defined bridge network
+docker run -itd --net mynet --name c1 ubuntu bash  # assign to mynet 
+docker run -itd --net mynet --name c2 ubuntu bash  # assign to mynet
+docker run -itd --net mynet --name c3 ubuntu bash  # assign to mynet
+docker run -itd --name c4 ubuntu bash              # assign to default docker0 bridge network
+docker network connect bridge c3
+docker container ls
+docker network inspect bridge
+```
+
+#### Exposing Container Ports
+By exposing the container ports the services inside the containers can be
+accessed from outside hosts.
+
+There are two ways to expose the container services and make the port mapping:
+* Bind using the –p or --publish option with the run command at the command line.
+For -p option, the complete syntax is <IP>:<Host Port>:<Container Port>
+```
+docker run -d -p 80 nginx #  bind port 80 inside the container to a random free port at the host the IP will be 0.0.0.0, which means that it is publicly
+accessible
+docker run -p 195.23.0.15:80:80
+docker run -p 80:80
+docker run -p 80
+docker run -p 195.23.0.15::80 # generated random free prot on host
+docker container ls -a  # find the port bindings - column PORTS
+docker port <container name/ID>
+$docker inspect --format='{{.NetworkSettings.Ports}}' <container name/ID>
+```
+* Expose the port in the Dockerfile and use the –P option afterward.
+```
+Dockerfile:
+FROM nginx
+EXPOSE 80
+
+docker build -t nginx2 .
+# The -P option tells Docker to bind each exposed container port to a random port on the host's interface. 
+docker run -d --name nginx2 -P nginx2
+docker container ls
+```
+
+#### Difference Windows and Linux Network
+* There are no bridge networks
+* Localhost must be explicitly published. As Windows cannot resolve localhost
+* To access the site on the Windows Docker host, you need to make the request using the container's IP address using the ipconfig command
