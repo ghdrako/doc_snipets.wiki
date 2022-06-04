@@ -3,6 +3,10 @@ On Mac and Windows systems, docker-compose is already a part of Docker Desktop. 
 1. Download the binary to /usr/local/bin with the following command in your Terminal:
 > sudo curl -L "https://github.com/docker/compose/releases/download/1.25.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 
+_If you have Python and pip installed, you can also use pip to install
+docker-compose using the following command:
+pip install docker-compose_
+
 2. Make the downloaded binary executable with the following command:
 > sudo chmod +x /usr/local/bin/docker-compose
 
