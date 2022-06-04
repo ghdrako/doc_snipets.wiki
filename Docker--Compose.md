@@ -20,9 +20,14 @@ docker-compose --help
 docker-compose up
 docker-compose up -d
 docker-compose ps
-docker-compose down
+docker-compose down # top all containers and will also remove the associated containers, networks, and volumes that were created when docker-
+compose up
 docker-compose -f docker-compose-example.yml build publisher  # build only publisher container but not start any 
 docker-compose -f docker-compose.yml -f docker-compose-simple.yml up # using inheritence. Settings from docker-compose-simple.yml overwrite docker-compose.yml
+docker-compose logs
+docker-compose logs --tail=n
+docker-compose stop
+docker-compose start # resume the stopped containers
 
 ````
 ##  docker-compose.yaml
