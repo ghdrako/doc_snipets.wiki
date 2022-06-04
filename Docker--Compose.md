@@ -75,6 +75,13 @@ services:
     ports:
       - "8032:5432"
 ````
+```
+services:
+database:
+image: nginx
+ports:
+- "80"
+```
 docker-compose creates the server and db containers and joins the webapp_default network with the names server and db.
 
 the server container can connect to the database using its container port and hostname as follows: postgres://db:5432. Similarly, the database is reachable from the host machine by host port 8032 as follows: postgres://localhost:8032.
