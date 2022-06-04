@@ -99,6 +99,29 @@ Docker DNS is using true DNS as opposed to /etc/hosts file entries inside the co
 #### User-Defined Bridge Network
 You can group your containers into user-defined private networks. You explicitly choose
 which container can connect to which. 
+
+It is always better if you create a bridge network yourself. 
+
+The reasons are multiple:
+* **Better isolation across containers.** Containers on the same bridge network
+are discoverable and can talk to each other. They
+automatically expose all ports to each other, and
+no ports are exposed to the outside world. Having
+a separate user-defined bridged network for each
+application provides better isolation between
+containers of different applications. 
+* **Easy name resolution across containers.**
+For services joining the same bridged network,
+containers can connect to each other by name. For
+containers on the default bridged network, the only
+way for containers to connect to each other is via IP
+addresses or by using the --link flag, which has been
+deprecated.
+
+* **Easy attachment/detachment of containers on
+user-defined networks**. For containers on the default
+network, the only way to detach them is to stop the
+running container and re-create it on the new network.
 ```
 docker network create --driver bridge mynet        # create user defined bridge network
 docker run -itd --net mynet --name c1 ubuntu bash  # assign to mynet 
@@ -144,3 +167,70 @@ docker container ls
 * There are no bridge networks
 * Localhost must be explicitly published. As Windows cannot resolve localhost
 * To access the site on the Windows Docker host, you need to make the request using the container's IP address using the ipconfig command
+
+
+#### Bridge Networks
+A bridge network is a user-defined network that allows for all containers
+connected on the same network to communicate with each other. The
+benefit is that the containers on the same bridge network can connect,
+discover, and talk to each other while those not on the same bridge
+cannot communicate directly. 
+
+Bridge networks are useful when you have
+containers running on the same host that need to talk to each other—if the
+containers that need to communicate are on different Docker hosts, then
+an overlay network is needed.
+
+#### Host Networks
+As the name suggests, with a host network, a container is attached to the
+Docker host. This means that any traffic coming to the host is routed to the
+container. Since all of container’s ports are directly attached to the host, in
+this mode, the concept of publishing ports doesn’t make sense. Host mode
+is perfect when you have only one container running on the Docker host.
+```
+docker run -d --network host nginx:alpine
+```
+
+#### Overlay Networks
+Overlay networks create a network spanning multiple docker hosts. This
+type of network is called an overlay because it lays on top of the existing
+host network, allowing containers connected to the overlay network to
+communicate across multiple hosts. Overlay networks are an advanced
+topic and are primarily used when a cluster of Docker hosts is set up in
+Swarm mode. Overlay networks also let you encrypt the application data
+traffic across the them.
+
+#### Macvlan Networks
+Macvlan networks leverage the Linux Kernel’s ability to assign multiple
+logical addresses based on MAC to a single physical interface. This
+means that you can assign a MAC address to a container’s virtual network
+interface, making it appear as if the container has a physical network
+interface connected to the network. This brings unique opportunities,
+especially for legacy applications that expect a physical interface to be
+present and connected to the physical network.
+Macvlan networks require an additional dependency on the Network
+Interface Card (NIC) to support what is known as “promiscuous” mode—a
+special mode that allows the NIC to receive all traffic and direct it to a
+controller, instead of receiving only traffic that the NIC expects to receive.
+
+#### None Networking
+As the name suggests, none networking is when the container isn’t
+connected to any network interface and does not receive or send any
+network traffic. In this networking mode, only the loopback interface is
+created, allowing the container to talk to itself, but not to the outside world
+or with other containers.
+A container can be launched with none networking using the
+command shown here:
+```
+docker run -d --name nginx --network=none -p 80:80 nginx
+```
+
+#### Connecting Containers to Named Bridge Networks
+Docker lets you easily connect a container to another network on the fly.
+To do this, type the following command:
+```
+dockr network connect <network name> <container name>
+docker network connect database adminer # to connect the adminer container to the database network
+docker inspect adminer | jq ".[0].NetworkSettings.Networks" # two networks 
+docker network disconnect bridge adminer # disconnect container from default bridge  network
+```
