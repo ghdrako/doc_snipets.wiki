@@ -58,6 +58,10 @@ docker image rm -f $(docker image ls -q) # remove all images you have localy
 ```
 
 #### Crafting a Container
+
+* ```docker run``` - create and run container 
+* ```docker create``` - create only container
+
 Client |   oper          |  Client
 -------- | ---------------- | -------
 image | --- docker run ---> | container
@@ -77,8 +81,9 @@ the background without exiting it
 
 ````
 docker build -f Dockerfile1 -t api:v1 .
-docker container run -d -it --name test1 ubuntu /bin/bash #  -d option - to run the container in a daemon or detached mode
+docker container run -d -it --name test1 ubuntu /bin/bash #  -d option - to run the container in the background as daemon or detached mode
 docker run -i -t ubuntu:20.04 /bin/bash  # Run a container and connect it to its command line
+docker run -d -t ubuntu:20.04  # run container in background but not attach console to it
 docker run -itd -p 9090:8080 api:v1
 docker run -itd --rm -p 9090:8080 api:v1  # -rm remove continer after exit
 docker run -itd --rm --name <container_name> -p 9090:8080 api:v1  # -name <container_name> assign name - by defaut random name 
