@@ -103,6 +103,22 @@ volumes:
 ````
 docker-compose will create a volume named **data** using the default volume plugin in Docker Engine. This volume will be mounted to the **/database** path of the database container and the **/backup** path of the backup container.
 
+
+It is possible to use bind mounts as well. Instead of referring to the
+named volume, all you have to do is provide the path.
+```
+services:
+  database:
+    image: mysql
+    environment:
+       MYSQL_ROOT_PASSWORD: dontusethisinprod
+    volumes:
+      - ./dbdir:/var/lib/mysql
+```
+The volume key has a value of ./dbdir:/var/lib/mysql, which means
+Docker will mount dbdir in the current directory to the /var/lib/mysql
+directory of the container. Relative paths are considered in relation to the
+directory of the Compose file.
 ***
 ## Enviroment Variables
 The method of configuring services in Docker Compose is to set environment variables for the containers.
