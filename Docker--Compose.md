@@ -23,11 +23,13 @@ docker-compose ps
 docker-compose down # top all containers and will also remove the associated containers, networks, and volumes that were created when docker-compose up
 docker-compose -f docker-compose-example.yml build publisher  # build only publisher container but not start any 
 docker-compose -f docker-compose.yml -f docker-compose-simple.yml up # using inheritence. Settings from docker-compose-simple.yml overwrite docker-compose.yml
+docker-compose logs <options> <service>
 docker-compose logs
 docker-compose logs --tail=n
 docker-compose stop
 docker-compose start # resume the stopped containers
-
+docker-compose exec <service> <command> # lets you run ad hoc commands on any of the containers.
+docker-compose config # validate the Compose file - return parsed version
 ````
 ##  docker-compose.yaml
 ***
@@ -131,12 +133,23 @@ server:
  env_file:
     - database.env
 
-
+services:
+  app:
+    image: mysql
+    env_file:
+      - common.env
+      - app.env
+      - secrets.env
 ````
 
 ***
 ## Service Dependency
+
+***Caution*** With the depends_on key, docker will only bring up the
+services in the defined order; it will not wait for each service to be
+ready and then bring up the successive service.
 Docker Compose starts the containers in the order of init, pre, and main
+
 ````
 version: "3"
 services:
@@ -145,11 +158,11 @@ services:
   pre:
     image: busybox
     depends_on:
-    - "init"
+        - "init"
   main:
    image: busybox
     depends_on:
-    - "pre"
+        - "pre"
 ````
 
 ````
