@@ -39,3 +39,12 @@ stateful MIG is as simple as running a gcloud command, as follows:
 $ gcloud compute instance-groups managed update MIG_NAME \
 --stateful-disk device-name=DEVICE_NAME
 ```
+
+
+
+*  | Stateful MIG | Stateless MIG
+-- | -- | --
+Stateful workloads where disks, IP addresses, and/or metadata are       preserved on VM recreate operations. | Highly available and scalable stateless workloads, where disks and IP       addresses are recreated from scratch on horizontal scaling, autohealing,       auto-updating, and VM recreation.
+Autohealing       Automated rolling updates       Multi-zone deployments | Autohealing       Automated rolling updates       Multi-zone deployments       Autoscaling
+Instance names       Persistent disks, including support for disks that are not defined in         the instance template       Instance-specific metadata       IP addresses (Preview) | Instance names
+
