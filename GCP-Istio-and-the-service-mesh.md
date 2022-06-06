@@ -1,3 +1,12 @@
+
+A service mesh is an infrastructure layer in a microservices architecture that controls the
+communication between services. It is possible to create a mesh of services within a
+microservices architecture that not only runs in a Kubernetes cluster, but it is also possible to
+create a single service mesh that spans multiple clusters, or even non-microservice services
+running on virtual machines.
+A service mesh manages all the ingress, or inbound traffic, and egress, or outbound
+traffic for each microservice. 
+
 One of the most well-known and adopted solutions for microservice networking is Istio. Istio lets you easily
 interconnect microservices within a Kubernetes cluster in a sort of overlay network called a service mesh.
 
