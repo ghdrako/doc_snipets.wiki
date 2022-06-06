@@ -184,7 +184,7 @@ pipeline{
     }
 }
 
-<!--StartFragment-->
+
 
 Condition | Description
 -- | --
@@ -197,7 +197,6 @@ failure | Run the steps in the post section only if your current Pipeline or
 success | Run the steps in the post section only if your current Pipeline or stage is successful.
 unstable | Run the steps in the post section only if the current Pipeline or stage run is unstable, usually caused by test failures, code
 
-<!--EndFragment-->
 
 ```
 #### stages
