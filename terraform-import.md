@@ -1,0 +1,23 @@
+Terraform is able to import existing infrastructure. This allows you take resources you've created by some other means and bring it under Terraform management.
+
+```
+terraform import [options] ADDRESS ID
+terraform import -var project=${PROJECT_ID} google_storage_bucket.media ${PROJECT_ID}-media
+terraform import -var project=${PROJECT_ID} google_storage_bucket.source ${PROJECT_ID}-source
+```
+ID is dependent on the resource type being imported
+
+The current implementation of Terraform import can only import resources into the [state](https://www.terraform.io/language/state). It does not generate configuration. A future version of Terraform will also generate configuration.
+Because of this, prior to running terraform import it is necessary to write manually a resource configuration block for the resource, to which the imported object will be mapped.
+
+1. To import a resource, first write a resource block for it in your configuration, establishing the name by which it will be known to Terraform
+```
+resource "aws_instance" "example" {
+  # ...instance configuration...
+}
+```
+2. terraform import can be run to attach an existing instance to this resource configuration
+```
+terraform import aws_instance.example i-abcd1234
+```
+This command locates the AWS EC2 instance with ID i-abcd1234. Then it attaches the existing settings of the instance, as described by the EC2 API, to the name aws_instance.example of a module. In this example the module path implies that the root module is used. Finally, the mapping is saved in the Terraform state.
