@@ -84,6 +84,7 @@ agent {
         args  '-v /tmp:/home/dev'
     }
 }
+```
 * ```dockerfile```
 Run your Pipeline, or stage, inside a container built from a dockerfile . To use this option, the Jenkinsfile and the dockerfile should be present inside the root of your source code.
 ```
