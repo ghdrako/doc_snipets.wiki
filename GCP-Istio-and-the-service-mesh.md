@@ -88,13 +88,11 @@ Feature | Description
 ----   | -----
 Ingress |Controls the ingress traffic for the service mesh, to expose a service outside the
 service mesh over TLS or mTLS using the Istio gateway. In the chapter, Hybrid
-Applications in Anthos: The Edge and Beyond, we will deep dive into Ingress for
-Anthos.
+Applications in Anthos: The Edge and Beyond, we will deep dive into Ingress for Anthos.
 Egress | Controls the egress traffic from the service mesh, route traffic to an external
-system, perform TLS for outbound traffic, configure the outbound gateway to use
-an HTTPS proxy.
+system, perform TLS for outbound traffic, configure the outbound gateway to use an HTTPS proxy.
 Request routing and
 traffic splitting: | Dynamically route the traffic to multiple versions of the microservice or migrate
 traffic from one version to another version gradually and in a controlled way.
 Fault Injection | Provides configurable HTTP delays and fault injection, allowing developers to
-discover problems before they would occur in production..
+discover problems before they would occur in production.
