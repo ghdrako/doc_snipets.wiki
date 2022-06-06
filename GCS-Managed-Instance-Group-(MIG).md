@@ -51,10 +51,10 @@ Preservable items | Instance names; Persistent disks, including support for disk
 
 ### When to use stateful MIGs
 Stateful MIGs are intended for applications with stateful data or configuration, such as:
-* Databases: Cassandra, ElasticSearch, mongoDB, and ZooKeeper
-* Data processing applications: Kafka and Flink.
-* Other stateful applications: TeamCity, Jenkins, Bamboo, DNS servers with stateful IP address, and custom stateful workloads.
-* Legacy monolith applications: These applications store application state on a boot disk or additional persistent disks, or they rely on stateful configuration, such as specific VM instance names, IP addresses, or metadata key values.
-* Batch workloads with checkpointing. With this configuration, you can preserve checkpointed results of long-running computation in anticipation of workload or VM failure or instance preemption. Stateful MIGs can recreate a failed machine, while preserving its data disk, so that your computation can continue from the last checkpoint.
+* **Databases**: Cassandra, ElasticSearch, mongoDB, and ZooKeeper
+* **Data processing applications**: Kafka and Flink.
+* **Other stateful applications**: TeamCity, Jenkins, Bamboo, DNS servers with stateful IP address, and custom stateful workloads.
+* **Legacy monolith applications**: These applications store application state on a boot disk or additional persistent disks, or they rely on stateful configuration, such as specific VM instance names, IP addresses, or metadata key values.
+* **Batch workloads with checkpointing**. With this configuration, you can preserve checkpointed results of long-running computation in anticipation of workload or VM failure or instance preemption. Stateful MIGs can recreate a failed machine, while preserving its data disk, so that your computation can continue from the last checkpoint.
 
 
