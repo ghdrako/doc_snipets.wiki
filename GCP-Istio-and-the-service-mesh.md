@@ -90,3 +90,12 @@ Ingress |Controls the ingress traffic for the service mesh, to expose a service 
 Egress | Controls the egress traffic from the service mesh, route traffic to an external system, perform TLS for outbound traffic, configure the outbound gateway to use an HTTPS proxy.
 Request routing and traffic splitting: | Dynamically route the traffic to multiple versions of the microservice or migrate traffic from one version to another version gradually and in a controlled way.
 Fault Injection | Provides configurable HTTP delays and fault injection, allowing developers to discover problems before they would occur in production.
+
+### Istio Security
+The first component that Istio provides to increase your application security is the
+handling of certificate management, including an Istio's certificate authority (CA) with an
+existing root certificate. In cryptography, a certificate authority9 or certification authority is an entity that issues digital certificates. A digital certificate certifies the ownership of a
+public key by the named subject of the certificate. This allows others to rely upon signatures
+or on assertions made about the private key that corresponds to the certified public key -
+proving the identity of the certificate owner. A CA acts as a trusted third party—trusted both
+by the owner of the certificate and by the party relying upon the certificate.
