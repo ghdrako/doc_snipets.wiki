@@ -105,6 +105,23 @@ The listing defines a Test stage with instructions to run unit tests and generat
 
 You can either directly enter these scripts into a Jenkins job definition or store them in version control. If you put a file called Jenkinsfile in the root of a version control repository, Jenkins can discover those files if it gets configured to talk to a version control system such as GitHub.
 
+### Test Jenkinsfile
+* developing the code within the Jenkins server as a pipeline project first. Then, you can convert it to a Jenkinsfile afterward.
+* use Blue Ocean mode as a playground
+* declarative pipeline linter application that you can run against Jenkinsfiles, outside Jenkins, to detect problems early.
+you can use the Jenkins RESTful API to validate the Jenkinsfile syntax by issuing an HTTP/HTTPS
+POST reques
+```
+curl -X POST -L --user USERNAME:TOKEN JENKINS_URL/pipeline-model-converter/validate -F "jenkinsfile=<Jenkinsfile"
+```
+```
+ssh -p $JENKINS_SSHD_PORT $JENKINS_HOSTNAME declarative-linter < Jenkinsfile
+```
+Replace ```JENKINS_HOSTNAME``` and ```JENKINS_SSHD_PORT``` variables based on the URL and port where you are running Jenkins.
+
+
+* Jenkins Replay button - similar to the Rebuild button but allows you to edit the Jenkinsfile content just before running the job.The Replay button feature allows for quick modifications and execution of an existing pipeline without changing the pipeline configuration or creating a new commit. It’s ideal for rapid iteration and prototyping of a pipeline
+
 ***
 ### Simple pipline
 0. Instal plugins: Docker plugin and Docker Pipeline
