@@ -124,3 +124,78 @@ you can add a branch name, a tag, or a commit hash
 ```
 @Library('jenkins-shared-libraries@master') _
 ```
+
+### Creating Shared Libraries
+```
+/vars/log.groovy:
+def info(message) {
+    echo "INFO: ${message}"
+}
+def warning(message) {
+    echo "WARNING: ${message}"
+}
+
+# Jenkinsfile:
+@Library('jenkins-shared-libraries') _
+pipeline {
+    agent none
+    stage ('Example') {
+        steps {
+             script {
+                 log.info 'Starting.'
+                 log.warning 'Nothing to do!'
+              }
+        }
+    }
+}
+```
+
+```
+/vars/email.groovy:
+import hudson.model.Result
+import org.jenkinsci.plugins.workflow.support.steps.build.RunWrapper
+def call(RunWrapper currentBuild, List<String> emailList) {
+    if (!emailList) {
+        return
+    }
+    def currentResult = currentBuild.currentResult
+    def previousResult = currentBuild.getPreviousBuild()?.getResult()
+    def buildIsFixed =
+        currentResult == Result.SUCCESS.toString() &&
+        currentResult != previousResult &&
+        previousResult != null
+     def badResult =
+        currentResult in [Result.UNSTABLE.toString(), Result.FAILURE.toString()]
+    if (buildIsFixed || badResult) {
+        emailext (
+            recipientProviders: [[$class: "RequesterRecipientProvider"]],
+            to: emailList.join(", "),
+            subject: "\$DEFAULT_SUBJECT",
+            body: "\$DEFAULT_CONTENT"
+        )
+    }
+}
+
+Jenkinsfile:
+pipeline {
+    agent { label "master" }
+    libraries {
+        lib('jenkins-shared-libraries')
+    }
+    stages {
+        stage("echo") {
+            steps {
+               echo "You are using Shared Libraries."
+            }
+  }
+    }
+    post {
+        always {
+            script {
+                email(currentBuild, ['user@organization.com'])
+            }
+        }
+    }
+}"""
+
+```
