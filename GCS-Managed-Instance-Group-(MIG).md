@@ -45,6 +45,6 @@ $ gcloud compute instance-groups managed update MIG_NAME \
 *  | Stateful MIG | Stateless MIG
 -- | -- | --
 Workloads | Stateful workloads where disks, IP addresses, and/or metadata are preserved on VM recreate operations. | Highly available and scalable stateless workloads, where disks and IP addresses are recreated from scratch on horizontal scaling, autohealing, auto-updating, and VM recreation.
-MIG features | Autohealing       Automated rolling updates       Multi-zone deployments | Autohealing       Automated rolling updates       Multi-zone deployments       Autoscaling
-Preservable items | Instance names       Persistent disks, including support for disks that are not defined in         the instance template       Instance-specific metadata       IP addresses (Preview) | Instance names
+MIG features | Autohealing; Automated rolling updates; Multi-zone deployments | Autohealing; Automated rolling updates; Multi-zone deployments;       Autoscaling
+Preservable items | Instance names; Persistent disks, including support for disks that are not defined in the instance template Instance-specific metadata ; IP addresses (Preview) | Instance names
 
