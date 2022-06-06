@@ -17,8 +17,8 @@ Each pipeline must use these predefined block attributes or sections:
 The agent section defines where the whole Pipeline, or a specific stage, runs. It is positioned right at the beginning of the pipeline {} block and is compulsory. Additionally, you can also use it inside the stage directive, but that’s optional.
 
 The agent section allows specific parameters to suit various use-cases.
-* Any - run on any agent available in Jenkins
-* None - inside your pipeline {} block to stop any global agent from running your pipeline. In such a case, each stage directive inside your pipeline must have its agent section.
+* ```Any``` - run on any agent available in Jenkins
+* ```None``` - inside your pipeline {} block to stop any global agent from running your pipeline. In such a case, each stage directive inside your pipeline must have its agent section.
 ```
 pipeline {
     agent none
@@ -47,13 +47,13 @@ pipeline {
 }
 
 ```
-* Label - Run your complete pipeline, or stage, on an agent available in Jenkins with a specific label
+* ```Label``` - Run your complete pipeline, or stage, on an agent available in Jenkins with a specific label
 ```
 agent {
     label 'windows2008_Chrome'
 }
 ```
-* Node
+* ```Node```
 Run your complete pipeline, or stage, on an agent available in Jenkins with a specific label. The behavior is similar to the Label parameter. However, the Node parameter allows you to specify additional options such as custom Workspace. Workspace, or Jenkins Pipeline workspace, is a reserved directory on your Jenkins agent, where all your source code is downloaded and where your builds are performed.
 ```
 pipeline {
@@ -73,7 +73,7 @@ pipeline {
 }
 
 ```
-* Docker
+* ```docker```
 Run your complete Pipeline, or stage, inside a docker container. The container will be dynamically spawned on a pre-configured docker host.
 The docker option also takes an args parameter that allows you to pass arguments directly to the docker run command.
 ```
@@ -84,7 +84,7 @@ agent {
         args  '-v /tmp:/home/dev'
     }
 }
-* Dockerfile
+* ```dockerfile```
 Run your Pipeline, or stage, inside a container built from a dockerfile . To use this option, the Jenkinsfile and the dockerfile should be present inside the root of your source code.
 ```
 agent {
