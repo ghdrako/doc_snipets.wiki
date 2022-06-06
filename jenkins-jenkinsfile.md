@@ -4,6 +4,8 @@ Because these scripts are written using the Groovy language (see https://groovy-
 
 https://www.jenkins.io/doc/book/pipeline/jenkinsfile/
 
+All avaliabble blocks: www.jenkins.io/doc/book/pipe line/syntax/#stages
+
 Each pipeline must use these predefined block attributes or sections:
 * agent
 * environment
@@ -77,6 +79,29 @@ pipeline{
         }
     }
 }
+```
+#### stages
+The stages section is the core of the pipeline. This section
+defines what is to be done at a high level. It contains a
+sequence of more stage directives for each discrete part of
+the CI/CD workflow.
+Finally, the steps section contains a series of more steps to
+be executed in a given stage directive.
+```
+pipeline{
+    agent any
+    stages {
+        stage('Test'){
+            steps {
+                sh 'npm run test'
+                sh 'npm run coverage'
+            }
+        }
+    }
+}
+
+```
+The listing defines a Test stage with instructions to run unit tests and generate code coverage reports.
 
 You can either directly enter these scripts into a Jenkins job definition or store them in version control. If you put a file called Jenkinsfile in the root of a version control repository, Jenkins can discover those files if it gets configured to talk to a version control system such as GitHub.
 
