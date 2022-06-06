@@ -4,6 +4,80 @@ Because these scripts are written using the Groovy language (see https://groovy-
 
 https://www.jenkins.io/doc/book/pipeline/jenkinsfile/
 
+Each pipeline must use these predefined block attributes or sections:
+* agent
+* environment
+* post
+* stages
+* steps
+
+#### agent
+The agent section defines the worker or machine where the
+pipeline will be executed. This section must be defined at the
+top level inside the pipeline block or overridden at the stage
+level. The agent can be any of the following:
+* Jenkins worker or node
+* Docker container based on a Docker image or a custom Dockerfile 
+* Pod deployed on a Kubernetes cluster
+
+#### environment
+The environment section contains a set of environment
+variables needed to run the pipeline steps. The variables can
+be defined as sequences of key-value pairs. These will be
+available for all steps if the environment block is defined at
+the pipeline top level; otherwise, the variables can be stage-
+specific. You can also reference credential variables by using
+a helper method ```credentials()```
+```
+pipeline{
+    environment {
+        REGISTRY_CREDENTIALS= credentials('DOCKER_REGISTRY')
+        REGISTRY_URL = 'https://registry.domain.com'
+    }
+    stages {
+        stage('Push'){
+            steps{
+                sh 'docker login $REGISTRY_URL --username
+                $REGISTRY_CREDENTIALS_USR --password $REGISTRY_CREDENTIALS_PSW'
+            }
+        }
+    }
+}
+
+```
+The Docker registry username and password are accessible
+automatically by referencing the REGISTRY_CREDENTIALS_USR and
+REGISTRY_CREDENTIALS_PSW environment variables. Those
+credentials are then passed to the docker login command to
+authenticate with the Docker Registry before pushing a
+Docker image.
+
+#### post
+The post section contains commands or scripts that will be
+run upon the completion of a pipeline or stage run,
+depending on the location of this section within the pipeline.
+
+The pipeline build status
+can be fetched by using either the currentBuild.result
+variable or the post-condition blocks always, success, unstable,
+failure, and so forth.
+
+```
+pipeline{
+    post {
+        always {
+            echo 'Cleaning up workspace'
+        }
+        success {
+            slackSend (color: 'GREEN', message: \
+                   "${env.JOB_NAME} Successful build")
+        }
+        failure {
+            slackSend (color: 'RED', message: "${env.JOB_NAME} Failed build")
+        }
+    }
+}
+
 You can either directly enter these scripts into a Jenkins job definition or store them in version control. If you put a file called Jenkinsfile in the root of a version control repository, Jenkins can discover those files if it gets configured to talk to a version control system such as GitHub.
 
 ***
