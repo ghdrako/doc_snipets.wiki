@@ -183,7 +183,7 @@ pipeline{
         }
     }
 }
-
+```
 
 
 Condition | Description
@@ -198,7 +198,7 @@ success | Run the steps in the post section only if your current Pipeline or
 unstable | Run the steps in the post section only if the current Pipeline or stage run is unstable, usually caused by test failures, code
 
 
-```
+
 #### stages
 The stages section is the core of the pipeline. This section
 defines what is to be done at a high level. It contains a
