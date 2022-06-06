@@ -16,8 +16,21 @@ telemetry directly to the control plane by using gRPC, a remote procedure call (
 system developed by Google.
 * **Proxy inside a VM**: an L7 proxy runs inside VMs as a process or an agent which can be
 added to the service mesh as if it were a sidecar proxy.
+***
+ASM - Anthos Service Mesh
+To monitor in real time the telemetry of all inbound and outbound communications
+between the microservices of the various service mesh networks, ASM uses two approaches:
+* Anthos Service Mesh can use the sidecar proxy approach, using Envoy3 proxies, an
+open source service proxy attached on each pod to get the real time telemetry;
+* Anthos Service Mesh can use a proxyless approach using Google Cloud Traffic
+Director4 that is able to use gRPC, with xDS API5, the same technology used by Envoy
+to communicate with the control plane.
 
-
+A single service mesh can have services that both use the standard Istio sidecar and the
+proxyless approach. This allows you to use the correct approach for different applications,
+including gRPC using a proxyless approach, sidecars for services that do not use gRPC and
+sidecars for services that use gRPC.
+***
 
 One of the most well-known and adopted solutions for microservice networking is Istio. Istio lets you easily
 interconnect microservices within a Kubernetes cluster in a sort of overlay network called a service mesh.
@@ -63,3 +76,25 @@ certificates to Envoys as they appear in the service mesh and acts as a
 certification authority for certificate validation. Moreover, istiod injects
 authorization policies to Envoys in order to authorize services to make calls
 to other services, thus securing the service mesh further.
+
+
+
+### Istio Traffic Management
+Istio provides powerful traffic management that allows users to control ingress and egress
+traffic. This control is not limited to simply routing traffic to a specific service, it also
+provides the ability to split traffic between different versions and simulate failures and
+timeouts in applications.
+Feature | Description
+----   | -----
+Ingress |Controls the ingress traffic for the service mesh, to expose a service outside the
+service mesh over TLS or mTLS using the Istio gateway. In the chapter, Hybrid
+Applications in Anthos: The Edge and Beyond, we will deep dive into Ingress for
+Anthos.
+Egress | Controls the egress traffic from the service mesh, route traffic to an external
+system, perform TLS for outbound traffic, configure the outbound gateway to use
+an HTTPS proxy.
+Request routing and
+traffic splitting: | Dynamically route the traffic to multiple versions of the microservice or migrate
+traffic from one version to another version gradually and in a controlled way.
+Fault Injection | Provides configurable HTTP delays and fault injection, allowing developers to
+discover problems before they would occur in production..
