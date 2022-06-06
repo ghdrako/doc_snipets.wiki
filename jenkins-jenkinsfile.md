@@ -14,6 +14,109 @@ Each pipeline must use these predefined block attributes or sections:
 * steps
 
 #### agent
+The agent section defines where the whole Pipeline, or a specific stage, runs. It is positioned right at the beginning of the pipeline {} block and is compulsory. Additionally, you can also use it inside the stage directive, but that’s optional.
+
+The agent section allows specific parameters to suit various use-cases.
+* Any - run on any agent available in Jenkins
+* None - inside your pipeline {} block to stop any global agent from running your pipeline. In such a case, each stage directive inside your pipeline must have its agent section.
+```
+pipeline {
+    agent none
+    stages {
+        stage('Parallel Testing') {
+            parallel {
+                stage('Test with Firefox') {
+                    agent {
+                        label 'Windows2008_Firefox'
+                    }
+                    steps {
+                        echo "Testing with Firefox."
+                    }
+                }
+                stage('Test with Chrome') {
+                    agent {
+                        label 'Windows2008_Chrome'
+                    }
+                    steps {
+                        echo "Testing with Chrome."
+                    }
+                }
+            }
+        }
+    }
+}
+
+```
+* Label - Run your complete pipeline, or stage, on an agent available in Jenkins with a specific label
+```
+agent {
+    label 'windows2008_Chrome'
+}
+```
+* Node
+Run your complete pipeline, or stage, on an agent available in Jenkins with a specific label. The behavior is similar to the Label parameter. However, the Node parameter allows you to specify additional options such as custom Workspace. Workspace, or Jenkins Pipeline workspace, is a reserved directory on your Jenkins agent, where all your source code is downloaded and where your builds are performed.
+```
+pipeline {
+    agent {
+        node {
+            label 'ubuntu_maven'
+            customWorkspace '/some/path'
+        }
+    }
+    stages {
+        stage('Build') {
+             steps {
+                sh 'mvn -B clean verify'
+             }
+        }
+    }
+}
+
+```
+* Docker
+Run your complete Pipeline, or stage, inside a docker container. The container will be dynamically spawned on a pre-configured docker host.
+The docker option also takes an args parameter that allows you to pass arguments directly to the docker run command.
+```
+agent {
+    docker {
+        image 'ubuntu:trusty'
+        label 'ubuntu_maven'
+        args  '-v /tmp:/home/dev'
+    }
+}
+* Dockerfile
+Run your Pipeline, or stage, inside a container built from a dockerfile . To use this option, the Jenkinsfile and the dockerfile should be present inside the root of your source code.
+```
+agent {
+    dockerfile true
+}
+```
+```
+agent {
+    dockerfile {
+        dir 'someSubDir'
+    }
+}
+```
+```
+agent {
+    dockerfile {
+        filename 'Dockerfile.maven'
+        dir 'someSubDir'
+    }
+```
+```
+agent {
+    // Equivalent to "docker build -f Dockerfile.maven --build-arg version=0.0.7 ./someSubDir/
+    dockerfile {
+        filename 'Dockerfile.maven'
+        dir 'someSubDir'
+        additionalBuildArgs  '--build-arg version=0.0.7'
+    }
+}
+```
+
+***
 The agent section defines the worker or machine where the
 pipeline will be executed. This section must be defined at the
 top level inside the pipeline block or overridden at the stage
