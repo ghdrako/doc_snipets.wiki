@@ -10,3 +10,117 @@ A Git repository containing a shared library has three folders: vars, src, and r
 * **vars directory** - containing the functions that the Jenkinsfiles can call. The common utility functions such as helper functions for Slack are stored in the vars directory.The files in the vars directory become available to Jenkinsfiles as variables.For example, if we have vars/slack.groovy that has a function named send(), we can call the function slack.send(), referencing the slack.groovy filename as a variable.
 * **src directory** - the Groovy classes with the complex business logic are stored. The src directory uses the Java source structure. 
 * **resources directory** contains the static files that can be referenced from the code in the shared library. For example, if there are several functions that need a reference to the list of hosts in our environment, the list can be saved in a file in this directory.
+
+### Create Shared Libraries workflow
+1. Initiate a new empty Git Repository.
+```
+mkdir reusable-pipeline-library
+cd reusable-pipeline-library
+git init
+```
+2. Create the necessary directory structure for your Shared Library
+```
+mkdir vars
+```
+3. create a new Groovy file named pipeline.groovy
+```
+def call() {
+pipeline {
+  agent none
+  stages {
+    stage('Build & Test') {
+      agent {
+        node {
+          label 'docker'
+        }
+      }
+      steps {
+        sh 'mvn -Dmaven.test.failure.ignore clean package'
+        stash(name: 'build-test-artifacts', \
+        includes: '**/target/surefire-reports/TEST-*.xml,target/*.jar')
+      }
+    }
+    stage('Report & Publish') {
+      parallel {
+        stage('Report & Publish') {
+          agent {
+            node {
+              label 'docker'
+            }
+          }
+          steps {
+            unstash 'build-test-artifacts'
+            junit '**/target/surefire-reports/TEST-*.xml'
+            archiveArtifacts(onlyIfSuccessful: true, artifacts: 'target/*.jar')
+          }
+        }
+        stage('Publish to Artifactory') {
+          agent {
+            node {
+              label 'docker'
+            }
+          }
+          steps {
+            script {
+              unstash 'build-test-artifacts'
+              def server = Artifactory.server 'Artifactory'
+              def uploadSpec = """{
+                "files": [
+                  {
+                    "pattern": "target/*.jar",
+                    "target": "example-repo-local/ \
+                    ${JOB_NAME}/${BRANCH_NAME}/${BUILD_NUMBER}/"
+                  }
+                ]
+              }"""
+              server.upload(uploadSpec)
+            }
+          }
+        }
+      }
+    }
+  }
+}
+}
+```
+4. Add to repo
+```
+git add .
+git commit -m "Added initial files to the Shared Library."
+git remote add origin <Remote Git Repository URL>
+git push -u origin master
+```
+5. Make the necessary configurations inside Jenkins to retrieve your new Shared Library.
+#### Retrieving Shared Libraries Using Pre-Configured Settings in Jenkins
+**Load implicitly** - if  checked, scripts inevitably have access to your Shared Library without needing to request it via @Library.
+**Allow default version to be overridden** - if checked, it allows you to select a custom version of your Shared Library by using @someversion in the @Library annotation. By default, you’re restricted to use the version that you specify using the Default version field.
+**Include @Library changes in job recent changes** - allows you to include changes on the Shared Library, if any, in the changesets of your build. You can also override this setting during the Pipeline runtime by specifying the following inside your Jenkinsfile: ``@Library(value="name@version", changelog=true|false)```.
+
+#### Retrieving Shared Libraries Directly During the Pipeline Runtime
+Retrivinf library in dynamic wey during the Pipeline runtime
+```
+library identifier: '<custom name for the Shared Library>@<version>', retriever: modernSCM(
+  [$class: 'GitSCMSource',
+   remote: '<Git repository URL>',
+   credentialsId: '<Credential ID for the above remote repository>'])
+```
+```
+library identifier: 'jenkins-shared-libraries@master', retriever: modernSCM(
+  [$class: 'GitSCMSource',
+   remote: 'https://git.com/jenkins-shared-libraries.git',
+   credentialsId: 'none'])
+```
+
+6. Use lib in jenkinsfile
+```
+@Library('my-shared-library') _
+call()
+
+``` 
+```
+@Library('<Shared Library Name>@<version>') _
+```
+you can add a branch name, a tag, or a commit hash
+```
+@Library('jenkins-shared-libraries@master') _
+```
