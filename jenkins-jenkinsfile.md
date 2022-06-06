@@ -188,3 +188,46 @@ ssh -i "$keyfile" -o StrictHostKeyChecking=no $prod $cmd
 ### Using Git and GitHub to store your Jenkinsfile
 1. Sign in to GitHub, and go to https://github.com/settings/tokens and generate a token that has both the repo and admin:repo_hook scopes. Copy the generated token to the clipboard.
 2. navigate through credentials to the Jenkins global credentials and create a Global credentials (unrestricted) credential of the type Username with password and put in your GitHub username, paste the security token from the clipboard, and give it an ID of github.repo.username and a description of GitHub repo credentials (username), but replace username with your actual GitHub username. 
+
+
+
+
+```
+pipeline {
+    agent {
+        node {
+            label 'master'
+        }
+    }
+    stages {
+        stage('Build') {
+            steps {
+                sh 'mvn clean verify -DskipITs=true'
+            }
+        }
+        stage('Static Code Analysis') {
+            steps {
+                sh 'mvn clean verify sonar:sonar'
+            }
+        }
+        stage ('Publish to Artifactory') {
+            steps {
+                script {
+                    def server = Artifactory.server 'Default Artifactory'
+                    def uploadSpec = """{
+                        "files": [
+                            {
+                                "pattern": "target/*.war",
+                                "target": "helloworld/${BUILD_NUMBER}/",
+                                "props": "Unit-Tested=Yes"
+                            }
+                        ]
+                    }"""
+                    server.upload(uploadSpec)
+                }
+            }
+        }
+    }
+}
+
+```
