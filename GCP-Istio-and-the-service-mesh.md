@@ -7,6 +7,18 @@ running on virtual machines.
 A service mesh manages all the ingress, or inbound traffic, and egress, or outbound
 traffic for each microservice. 
 
+There are three approaches to create a service mesh:
+* **Sidecar Proxy**: in a microservices architecture where a proxy is connected to each
+microservice, with the same life cycle as the microservice itself, but executes as a
+separate process.
+* **Proxyless**: in a microservices architecture where the microservice can send the
+telemetry directly to the control plane by using gRPC, a remote procedure call (RPC)
+system developed by Google.
+* **Proxy inside a VM**: an L7 proxy runs inside VMs as a process or an agent which can be
+added to the service mesh as if it were a sidecar proxy.
+
+
+
 One of the most well-known and adopted solutions for microservice networking is Istio. Istio lets you easily
 interconnect microservices within a Kubernetes cluster in a sort of overlay network called a service mesh.
 
