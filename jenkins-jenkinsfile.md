@@ -183,6 +183,22 @@ pipeline{
         }
     }
 }
+
+<!--StartFragment-->
+
+Condition | Description
+-- | --
+always | Run the steps in the post section in every case.
+changed | Run the steps in the post section only if the completion status of your current Pipeline or stage run is different from its previous run.
+fixed | Run the steps in the post section only if your current Pipeline or stage run is successful and the previous run failed or was unstable.
+regression | Run the steps in the post section only if your current Pipeline or stage status is a failure, unstable, or aborted, and the previous run was successful.
+aborted | Run the steps in the post section only if your current Pipeline or stage has an “aborted” status.
+failure | Run the steps in the post section only if your current Pipeline or stage has failed.
+success | Run the steps in the post section only if your current Pipeline or stage is successful.
+unstable | Run the steps in the post section only if the current Pipeline or stage run is unstable, usually caused by test failures, code
+
+<!--EndFragment-->
+
 ```
 #### stages
 The stages section is the core of the pipeline. This section
