@@ -224,12 +224,313 @@ The listing defines a Test stage with instructions to run unit tests and generat
 
 You can either directly enter these scripts into a Jenkins job definition or store them in version control. If you put a file called Jenkinsfile in the root of a version control repository, Jenkins can discover those files if it gets configured to talk to a version control system such as GitHub.
 
+#### Steps
+The steps section contains one or more steps that should run inside a stage directive. The steps section is used to segregate a single or a collection of steps from the rest of the code inside a stage directive.
+
+#### Directives
+Directives are supporting actors that give direction, set conditions, and provide assistance to the steps of your pipeline in order to achieve the required purpose.
+
+#### Enviroment 
+Enviroment directives describe earlier
+
+#### Options
+The options directive allows you to define pipeline-specific options from within the Pipeline.
+Jenkins comes with a few core options. Additionally, new options are available through plugins.
+* buildDiscarder 
+Allows you to keep a certain number of recent builds runs.
+```
+// Will keep the last 10 Pipeline logs and artifacts in Jenkins.
+options {
+    buildDiscarder(logRotator(numToKeepStr: '10'))
+}
+```
+* disableConcurrentBuilds
+Disallows concurrent executions of the Pipeline.
+```
+options {
+    disableConcurrentBuilds ()
+}
+```
+* newContainerPerStage
+When specified, each stage runs in a new container on the same docker host, as opposed to all stages utilizing the same container.
+This option only works with an agent section defined at the top-level of your Pipeline {} block.
+
+* preserveStashes
+In Jenkins, you can pass artifacts between stages. You do it using stash. The preserveStashes option allows you to preserve stashes of the completed Pipelines. It’s useful if you have to re-run a stage from a completed Pipeline.
+```
+// Preserve stashes from the most recent completed Pipeline.
+options {
+    preserveStashes()
+}
+```
+```
+//  Preserve stashes from the ten most recent completed Pipelines.
+options {
+    preserveStashes(10)
+}
+```
+* Retry
+The retry option allows you to retry a Pipeline, or a stage, on failure.
+```
+# Retry an Entire Pipeline Three Times, On Failure:
+pipeline {
+    agent any
+    options {
+        retry(3)
+    }
+    stages {
+        stage ('say hello') {
+            steps {
+                echo 'Hello everyone'
+            }
+        }
+    }
+}
+```
+```
+# retry a stage 3 times, on failure 
+pipeline {
+  agent any
+  stages {
+        stage ('say hello') {
+            options {
+                retry(3)
+            }
+            steps {
+                echo 'Hello everyone'
+            }
+        }
+    }
+}
+```
+* skipDefaultCheckout
+In Jenkins Declarative Pipeline, the source code by default gets checked out in every stage directive of a Pipeline.
+Use this option to skip checking out source code in a given stage directive.
+```
+pipeline {
+    agent any
+    stages {
+        stage ('say hello') {
+            options {
+                skipDefaultCheckout()
+            }
+            steps {
+                echo 'Hello everyone'
+            }
+        }
+        stage ('say hi') {
+            steps {
+                echo 'Hi everyone'
+            }
+        }
+    }
+}
+```
+* Timeout
+The timeout option allows you to set a timeout period for your Pipeline run. If the pipeline run times out the duration defined using a timeout, Jenkins aborts the Pipeline.
+It is possible to use the timeout option at the Pipeline or stage level.
+
+
+```
+pipeline {
+    agent any
+    option {
+        timeout(time: 2, unit 'HOURS')
+    }
+    stages {
+        stage ('Build') {
+            steps {
+                bat 'MSBuild.exe MyProject.proj /t:build'
+            }
+        }
+    }
+}
+```
+* Timestamps
+The timestamps option prepend all lines of the console log with a timestamp. The following option is useful in debugging issues where you would need the time of execution of a specific command as evidence.
+
+It is possible to use the timestamps option at the Pipeline or stage level.
+
+```
+pipeline {
+    agent any
+    option {
+        timestamps()
+    }
+    stages {
+        stage ('Build') {
+            steps {
+                bat 'MSBuild.exe MyProject.proj /t:build'
+            }
+        }
+    }
+}
+```
+
+#### Parameters
+The parameters directive allows a user to provide a list of specific parameters when triggering a Pipeline.
+* String
+```
+pipeline {
+    agent any
+    parameters {
+        string(name: 'perf_test_dur', defaultValue: '9000', description: 'Performance testing duration')
+    }
+    stages {
+        stage ('Performance Testing') {
+            steps {
+                // The string parameter is available as an environment variable
+                echo "${params.perf_test_dur}"
+                // Execute some performance testing
+            }
+        }
+    }
+}
+
+```
+
+* Text
+* booleanParam
+* Choice
+* File
+
+#### Triggers
+* Cron
+The cron trigger accepts a cron-style string to define a regular interval at which the Pipeline should be re-triggered
+```
+pipeline {
+    agent any
+    triggers {
+       cron('H */4 * * 1-5')
+    }
+    stages {
+        stage('Long running test') {
+            steps {
+                // Do something
+            }
+        }
+    }
+}
+
+```
+* Upstream
+The upstream trigger allows you to define a comma-separated list of jobs and a threshold. When any of the jobs from the list finishes with the defined threshold, your Pipeline gets triggered. This feature is useful if your CI and CD Pipelines are two separate Jenkins Pipelines.
+```
+pipeline {
+    agent any
+    triggers {
+        upstream(upstreamProjects: 'jobA', threshold: hudson.model.Result.SUCCESS) }
+    }
+    stages {
+        stage('Say Hello') {
+            steps {
+                echo 'Hello.'
+            }
+        }
+   }
+}
+
+```
+####  Stage
+A Pipeline stage contains one or more steps to achieve a task, for example: Build, Unit-Test, Static Code Analysis, etc. The stage directive contains one or more steps sections, an agent section (optional), and other stage-related directives.
+
+
+
+#### Tools
+A tools directive allows you to install a tool on your agent automatically. It can be defined inside a pipeline {} or a stage {} block.
+```
+pipeline {
+    agent any
+    tools {
+        maven 'apache-maven-3.0.1'
+    }
+    stages {
+        stage('Build') {
+            steps {
+                sh 'mvn clean verify'
+            }
+        }
+    }
+}
+```
+
+For the tools directive to work, the respective tool must be pre-configured in Jenkins under Manage Jenkins ➤ Global Tool Configuration. However, the tools directive gets ignored if you put an agent none section in the pipeline {} block.
+As of today, only **maven,jdk,gradle** work in Declarative Pipeline.
+#### Input
+The input directive allows the Pipeline to prompt for input. The input directive works with the stage directive. When used, the stage directive pauses and wait for your input, and when you provide the input, the stage then continues to run.
+
+Options | Description | Required
+-- | -- | --
+message | A message to describe the input. | Yes
+id | An identifier to identify the input. Its default value is the stage name. | No
+ok | Alternative text for the “ok” button. Its default value is “ok.” | No
+submitter | A comma-separated list of users or external group names that are allowed to submit the input. Not using the submitter option allows any user to answer the input. | No
+submitterParameter | A name of an environment variable to set with the submitter name, if present. | No
+parameters | A list of parameters to prompt for, along with the input. See the parameters section for more details. | No
+
+```
+pipeline {
+    agent any
+stages {
+        stage('Smoke Testing') {
+            steps {
+                // Perform smoke testing that's quick
+                echo 'Performing smoke testing.'
+            }
+        }
+        stage('Full Integration Testing') {
+            input {
+                message "Should we go ahead with full integration testing?"
+                ok "Yes"
+                submitter "Luke,Yoda"
+                parameters {
+                    string(name: 'simulators', defaultValue: '4', description: 'Test farm size')
+                }
+            }
+            steps {
+                echo "Running full integration testing using ${simulators} simulators."
+            }
+        }
+    }
+}
+```
+#### When
+The when directive allows your Pipeline to decide whether a stage directive should be run based on some conditions.
+
+The when directive must contain at least one condition. If the when directive contains more than one condition, all the child conditions must return true for the stage to execute.
+
+#### Branch
+Run a stage directive only if the branch that’s being built matches the branch pattern provided.
+
+A Pipeline {} Block Containing When Directive with Branch Condition:
+```
+pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Performinging a Build.'
+            }
+        }
+        stage('Performance Testing') {
+            when {
+                branch "release-*"
+            }
+            steps {
+                echo 'Performing performance testing.'
+            }
+        }
+    }
+}
+```
+
+
+***
 ### Test Jenkinsfile
 * developing the code within the Jenkins server as a pipeline project first. Then, you can convert it to a Jenkinsfile afterward.
 * use Blue Ocean mode as a playground
 * declarative pipeline linter application that you can run against Jenkinsfiles, outside Jenkins, to detect problems early.
-you can use the Jenkins RESTful API to validate the Jenkinsfile syntax by issuing an HTTP/HTTPS
-POST reques
+you can use the Jenkins RESTful API to validate the Jenkinsfile syntax by issuing an HTTP/HTTPS POST reques
 ```
 curl -X POST -L --user USERNAME:TOKEN JENKINS_URL/pipeline-model-converter/validate -F "jenkinsfile=<Jenkinsfile"
 ```
