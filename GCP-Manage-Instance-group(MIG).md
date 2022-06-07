@@ -4,6 +4,8 @@ to be scalable and highly available via automated services in the groups, such a
 autoscaling or autohealing. Google recommends using this type of group unless
 it is unavoidable due to pre-existing configurations or a requirement to group
 dissimilar instances. Machine instance are identicale create from template.
+  * Stateful MIG
+  * Stateless MIG
 * **Unmanaged instance groups**: This type of instance group allows for load balancing
 across a fleet of VMs that are not identical. They are user-managed, therefore
 autoscaling and autohealing are not supported.
@@ -31,6 +33,24 @@ and multiple zone coverages (which can be used to reduce latency).
 Each of the VM instances deployed into the instance group comes from the same instance
 template, which defines the machine type, boot disk images, labels, and other instance
 properties.
+
+Google Cloud Resouce using to manage MIG:
+* Instance Group Manager - its represents Instance Group itself 
+  * VM localtion
+  * VM distribution zonal/regional, 
+  * Group Size
+* Instance template
+* Health check
+  * for Autohealing
+  * HTTP,HTTPS,HTTP2,SSL or TCP
+  * Custom interval and timeouts  
+* Autoscaling Policy  
+  * resize metrics
+  * min/max group size
+  * scale-in control
+
+
+
 
 Instance templates are global
 resources, which means they are not tied to a specific zone or region. Zonal resources in
