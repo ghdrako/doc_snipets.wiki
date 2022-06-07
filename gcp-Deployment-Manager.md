@@ -1,5 +1,6 @@
 
 https://github.com/GoogleCloudPlatform/deploymentmanager-samples
+https://cloud.google.com/deployment-manager/docs
 
 #### Feature
 * Parallel Deployment
