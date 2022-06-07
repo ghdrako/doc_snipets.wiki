@@ -25,6 +25,11 @@ create a default separation of duties for secret management:
 * **Secret Manager viewer**: Allows the viewing of metadata of all Secret Manager resources
 * **Secret Manager admin**: Allows access to perform all administrative activities on all Secret Manager resources
 
+it makes sense to have different repositories for different environments and/
+or folders representing different departments/teams. That way, you can more granularly
+define access control and the separation of responsibilities.
+
+
 Feature:
 * Global Names and replication - its global but optionally data can be stored regional
 * Varsioning - no limit of number of version
