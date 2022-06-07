@@ -1,7 +1,7 @@
-
-https://github.com/GoogleCloudPlatform/deploymentmanager-samples
-https://github.com/dryice-devops/GCPAutomation
-https://cloud.google.com/deployment-manager/docs
+Resource:
+* https://github.com/GoogleCloudPlatform/deploymentmanager-samples
+* https://github.com/dryice-devops/GCPAutomation
+* https://cloud.google.com/deployment-manager/docs
 
 
 Deployment Manager works on the concept where a set of GCP
