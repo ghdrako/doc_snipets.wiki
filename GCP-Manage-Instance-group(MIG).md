@@ -14,8 +14,8 @@ A MIG is a cluster of individual VMs that are managed as a single VM. The main p
 of using MIGs is automating things such as scalability, deployments, and updates.
 By shifting applications (instances) on multiple VMs quickly, the cloud can do
 the following:
-* Scale up and down.
-* Minimize downtime in case one of the VMs crashes or shuts down.
+* **Autoscaling** Scale up and down.
+* **Autohealing** Minimize downtime in case one of the VMs crashes or shuts down.
 * Monitor application health and verify each application is working as expected on
 every VM. If an application does not respond, the cloud auto-heals by creating a
 new instance of the app.
