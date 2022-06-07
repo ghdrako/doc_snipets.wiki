@@ -1,3 +1,63 @@
+
+https://github.com/GoogleCloudPlatform/deploymentmanager-samples
+
+#### Feature
+* Parallel Deployment
+* Templates, schema files
+* Updates
+* Input and Output parameters
+* Type Providers
+* References - dependencies between models,templates,configurations
+* Preview Mode - review what change
+* Console UI
+
+#### Fundamentals
+* Configuration
+* Resource 
+  * Name
+  * Type
+  * Properties
+* Types
+* Templates
+  * Jinja2 - easier
+  * Python - more flexible and efficient 
+* Manifest
+* Deployment
+
+#### Jinja templates
+* Env variable 
+```
+{{ env["project"] }}
+```
+* Loop
+```
+{% for n in range(nodes) %}
+...
+{% endfor %}
+```
+* Conditions
+```
+{% if conditionTest %}
+  ...True action
+{% else %}
+ ...False action
+{% endif %}
+```
+
+#### CI/CD
+
+
+####
+```
+gcloud deployment-manager deployments create DEPLOYMENT_NAME --config=CONFIG --preview
+gcloud deployment-manager deployments update DEPLOYMENT_NAME --config=CONFIG --preview
+gcloud deployment-manager deployments cancel-preview DEPLOYMENT_NAME
+gcloud deployment-manager deployments describe DEPLOYMENT_NAME
+gcloud deployment-manager deployments delete DEPLOYMENT_NAME
+```
+
+
+
 #### Configuration
 resources: 
 * name
