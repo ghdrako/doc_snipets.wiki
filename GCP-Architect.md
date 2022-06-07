@@ -213,6 +213,7 @@ uptimechecking -
 
 ### Helicopter Racing League
 * https://www.techgeeknext.com/google-cloud-architect/helicopter-racing-league-case-study
+* https://reviewnprep.com/blog/helicopter-racing-league-gcp-case-study-latest-2022/
 
 The first thing you should notice in the requirements is that this is a case study where
 Machine Learning (ML) is really important. Their drive is to provide in-game predictions
