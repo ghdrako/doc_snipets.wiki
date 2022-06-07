@@ -28,7 +28,7 @@
     * automatyzacja
 
 ## Scenarios
-#### EHL Healtcare
+### EHL Healtcare
 https://reviewnprep.com/blog/how-to-work-on-gcp-case-study-ehr-healthcare/
 https://reviewnprep.com/blog/six-steps-to-google-professional-cloud-architect-certification/
 
@@ -209,13 +209,8 @@ provisioned Deployment Manager i Terraform tworzyc deployment i deployowac autom
 
 dynamiczne skalowanie 
 
-
-
-
-
-
 uptimechecking - 
 
-
-
+### Helicopter Racing League
+* https://www.techgeeknext.com/google-cloud-architect/helicopter-racing-league-case-study
 
