@@ -13,5 +13,4 @@ APIs. It's a service proxy that uses Google's general-purpose Extensible Service
 which is based on Envoy (https://www.envoyproxy.io/docs/envoy/latest/). With ESPv2, you can use Cloud
 Endpoints with any GCP compute service. When run with Kubernetes Engine, it gets
 deployed as a side-car container in front of the API service application container. To
-understand more about the Cloud Endpoints architecture, refer to https://cloud.
-google.com/endpoints/docs/openapi/architecture-overview.
+understand more about the Cloud Endpoints architecture, refer to https://cloud.google.com/endpoints/docs/openapi/architecture-overview.
