@@ -2,6 +2,80 @@
 https://github.com/GoogleCloudPlatform/deploymentmanager-samples
 https://cloud.google.com/deployment-manager/docs
 
+
+Deployment Manager works on the concept where a set of GCP
+resources forms a logical unit called a deployment, which are deployed
+together. The deployment unit could be any GCP resource like a GKE
+cluster, VM, databases, networks, IPs, and so on. Deployment Manager
+manages the cloud infrastructure by deploying, updating, and deleting the
+cloud resources with the help of templates that are set using declarative
+statements. Deployment Manager performs the implementation activity of
+deployment with the help of the following components:
+* Configuration Files
+
+#### Configuration Files
+Configuration files are collections of GCP resources that are created
+and managed together. Configuration files are written as YAML
+templates containing the definition of resources to be deployed. A single
+configuration file is used by Deployment Manager to manage several
+resources. 
+```
+# imported templates, if applicable
+imports:
+# path relative to the configuration file
+-path: path/to/template.jinja
+name: my -template
+-path: path/to/another/template.py
+name: another-template
+resources:
+-name: NAME_OF_RESOURCE
+type: TYPE_OF_RESOURCE
+properties:
+property-a: value
+property-b: value
+...
+property-z: value
+-name: NAME_OF_RESOURCE
+type: TYPE_OF_RESOURCE
+properties:
+property-a: value
+property-b: value
+...
+property-z: value
+```
+
+Section in Configuration file:
+* **Type**: Represents the type of GCP resources to be provisioned as a VM, an IP address, and so on
+* **Name**: A name field used to identify the resources being set up using Deployment Manager. This will act as a key for any future modification or delete ctions on the set of GCP resources.
+* **Properties**: Defines the parameters and attributes of GCP resources that will be created, such as machine type, network interface, boot disk, and so n. These values are the same ones required at the time of creating services manually from GCP console or Cloud Shell.
+* **Import**: Contains a list of all the template files required for a job by the configuration, which is eventually expanded by the Deployment Manager.
+* **Output**: Used when data is required from one template and configuration as an output to another template for use by the end user.
+* **Metadata**: Used to set up explicit dependencies between resources.
+```
+resources:
+-name: first-vm
+type: compute.v1.instance
+  properties:
+    zone: us-central1-f
+    machineType:
+https://www.googleapis.com/compute/v1/projects/[MY_PROJECT]/zones/us
+-central1-f/machineTypes/f1-micro
+  disks:
+  -deviceName: boot
+   type: PERSISTENT
+   boot: true
+   autoDelete: true
+   initializeParams:
+   sourceImage: https://www.googleapis.com/compute/v1/projects/debian-
+cloud/global/images/family/debian-9
+  networkInterfaces:
+  -network:
+https://www.googleapis.com/compute/v1/projects/[MY_PROJECT]/global/ne
+tworks/default
+  accessConfigs:
+  -name: External NAT
+    type: ONE_TO_ONE_NAT
+```
 #### Feature
 * Parallel Deployment
 * Templates, schema files
