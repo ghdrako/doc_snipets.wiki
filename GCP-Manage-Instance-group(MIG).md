@@ -1,3 +1,6 @@
+Resource:
+* https://cloud.google.com/compute/docs/instance-groups?utm_source=youtube&utm_medium=unpaidsoc&utm_campaign=CDR_ret_gcp_xtiykyzj3c0_ComputeEngineBasics_100721&utm_content=description
+
 There are two types of instance groups:
 * **Managed instance groups**: This type of instance group allows your workloads
 to be scalable and highly available via automated services in the groups, such as
