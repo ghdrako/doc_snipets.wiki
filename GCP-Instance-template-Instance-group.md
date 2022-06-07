@@ -9,28 +9,6 @@ across a fleet of VMs that are not identical. They are user-managed, therefore
 autoscaling and autohealing are not supported.
 
 
-### Instance Template
-An instance template is a [resource](https://cloud.google.com/compute/docs/reference/latest/instanceTemplates) that you can use to create virtual machine (VM) instances and managed instance groups (MIGs).
-
-Instance templates define the machine type, boot disk image or container image, labels, startup script, and other instance properties. You can then use an instance template to [create a MIG](https://cloud.google.com/compute/docs/instance-groups/creating-groups-of-managed-instances) or to [create individual VMs](https://cloud.google.com/compute/docs/instances/create-vm-from-instance-template). Instance templates are a convenient way to save a VM instance's configuration so you can use it later to create VMs or groups of VMs.
-
-An instance template is a **global resource** that is not bound to a zone or a region.
-```
-gcloud compute instance-templates create example-template-custom \
-    --machine-type=e2-standard-4 \
-    --image-family=debian-10 \
-    --image-project=debian-cloud \
-    --boot-disk-size=250GB
-
-
-gcloud compute instance-templates describe example-template
-```
-```
-gcloud compute instance-templates create INSTANCE_TEMPLATE_NAME \
-    --source-instance=SOURCE_INSTANCE \
-    --source-instance-zone=SOURCE_INSTANCE_ZONE \
-```
-
 ### Managed Instance Groups (MIGs)
 A MIG is a cluster of individual VMs that are managed as a single VM. The main purpose
 of using MIGs is automating things such as scalability, deployments, and updates.
@@ -57,6 +35,30 @@ Instance templates are global
 resources, which means they are not tied to a specific zone or region. Zonal resources in
 the template itself will restrict the template to the zone where that resource resides. For
 example, the template may include a disk that is tied to a specific zone.
+
+### Instance Template
+An instance template is a [resource](https://cloud.google.com/compute/docs/reference/latest/instanceTemplates) that you can use to create virtual machine (VM) instances and managed instance groups (MIGs).
+
+Instance templates define the machine type, boot disk image or container image, labels, startup script, and other instance properties. You can then use an instance template to [create a MIG](https://cloud.google.com/compute/docs/instance-groups/creating-groups-of-managed-instances) or to [create individual VMs](https://cloud.google.com/compute/docs/instances/create-vm-from-instance-template). Instance templates are a convenient way to save a VM instance's configuration so you can use it later to create VMs or groups of VMs.
+
+An instance template is a **global resource** that is not bound to a zone or a region.
+```
+gcloud compute instance-templates create example-template-custom \
+    --machine-type=e2-standard-4 \
+    --image-family=debian-10 \
+    --image-project=debian-cloud \
+    --boot-disk-size=250GB
+
+
+gcloud compute instance-templates describe example-template
+```
+```
+gcloud compute instance-templates create INSTANCE_TEMPLATE_NAME \
+    --source-instance=SOURCE_INSTANCE \
+    --source-instance-zone=SOURCE_INSTANCE_ZONE \
+```
+
+
 
 
 
