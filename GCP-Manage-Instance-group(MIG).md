@@ -4,8 +4,8 @@ to be scalable and highly available via automated services in the groups, such a
 autoscaling or autohealing. Google recommends using this type of group unless
 it is unavoidable due to pre-existing configurations or a requirement to group
 dissimilar instances. Machine instance are identicale create from template.
-  * Stateful MIG
-  * Stateless MIG
+  * **Stateful MIG**
+  * **Stateless MIG**
 * **Unmanaged instance groups**: This type of instance group allows for load balancing
 across a fleet of VMs that are not identical. They are user-managed, therefore
 autoscaling and autohealing are not supported.
