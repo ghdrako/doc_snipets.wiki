@@ -21,6 +21,7 @@ every VM. If an application does not respond, the cloud auto-heals by creating a
 new instance of the app.
 * Automatically deploy new versions using different rollout scenarios, such as canary
 deployments or rolling updates.
+* Multi-Region deployment for HA
 
 Other powerful features of MIGs include load balancing, support for stateful workloads,
 and multiple zone coverages (which can be used to reduce latency).
