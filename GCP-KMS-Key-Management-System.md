@@ -1,4 +1,4 @@
-KMS
+
 In Google Cloud, data at rest is encrypted by default in all platform products. A data
 is "at rest" when it's not being transferred over the network but simply stored on a GCP
 service for eventual retrieval. This includes VM disks, disk snapshots, and data stored in
@@ -11,6 +11,6 @@ encryption keys (KEKs)** using Cloud **Key Management Service (KMS)** on GCP. KE
 are further encrypted (wrapped) by an internal master key exclusively stored and used
 within Google's central KMS, which is redundant and globally distributed. The Master
 Key is distributed in memory for faster retrieval and backed up on hardware devices. Each
-Cloud KMS server fetches a copy of the Master Key during startup as a hard dependency,
-and a new copy is retrieved every day. The Master Key is refreshed by Google on
+Cloud KMS server fetches a copy of the **Master Key** during startup as a hard dependency,
+and a new copy is retrieved every day. The **Master Key** is refreshed by Google on
 a monthly basis. 
