@@ -214,3 +214,21 @@ uptimechecking -
 ### Helicopter Racing League
 * https://www.techgeeknext.com/google-cloud-architect/helicopter-racing-league-case-study
 
+The first thing you should notice in the requirements is that this is a case study where
+Machine Learning (ML) is really important. Their drive is to provide in-game predictions
+for their race cars. An ML model can be deployed to production to service these
+predictions – offering either offline or online predictions. Of course, here, it is clear we
+require online predictions.
+Again, to meet these requirements, we must think about how we ingest the data and how
+it is transformed and enriched. As soon as we see ML as a requirement, we should think
+of TensorFlow, which will implement and train the ML model. We also need something
+such as Pub/Sub to ingest the events and Dataflow to process the data. Cloud Machine
+Learning Engine can be used for feedback predation analysis. We can also think about
+the Vertex AI platform, which is a serverless platform that can train, tune, and serve
+TensorFlow models at scale. This can assist us with our online predictions.
+Latency is also a concern here and the company wants to reduce this for their viewers as
+much as possible. For real-time predictions, it becomes really important as the viewer will
+expect this immediately. To optimize our models for serving, we should think about using
+smaller models by reducing the number of input features and ensuring all the irrelevant
+parts of the model are removed. Additionally, we should think about storing the events in
+a low-latency database such as Bigtable.
