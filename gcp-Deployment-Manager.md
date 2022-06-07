@@ -1,5 +1,6 @@
 
 https://github.com/GoogleCloudPlatform/deploymentmanager-samples
+https://github.com/dryice-devops/GCPAutomation
 https://cloud.google.com/deployment-manager/docs
 
 
@@ -122,6 +123,77 @@ type: [PROJECT]/composite:[TYPE_NAME]
 resources:
 -name: my-base-type
 type: [PROJECT_ID]/[TYPE_PROVIDER_NAME]:[TYPE_NAME]
+```
+
+#### Imported Template
+```
+imports:
+-path: path/to/template/my_vm_template.jinja
+ name: my-template.jinja
+resources:
+-name: my-first-virtual-machine
+ type: my-template.jinja
+```
+
+### Templates
+Templates are part of the configuration file. These are individual files that
+contain the details for a set of resources. With complex deployments, we can
+create different templates containing information about sets of resources
+that provide uniformity across the different deployments. Deployment
+Manager scans and interprets each template in an inline fashion.
+```
+-name: vm-{{ env["deployment"] }}
+ type: compute.v1.instance
+ properties:
+  zone: us-central1-a
+  machineType: zones/{{ properties["zone"] }}/machineTypes/n1-standard-1
+  disks:
+  -deviceName: boot
+   type: PERSISTENT
+   boot: true
+   autoDelete: true
+   initializeParams:
+    sourceImage: projects/debian-cloud/global/images/family/debian-9
+  networkInterfaces:
+  -network: global/networks/default
+```
+Deployment Manager also creates predefined environment variables
+containing information about the deployment.
+
+ For example, ```project_number``` is an environment variable that holds the project number of a
+deployment. When it’s used in the template, it is replaced with the actual
+project_number value of that deployment. 
+```
+{{ env["project_number"] }}
+```
+```
+-type: compute.v1.instance
+ name: vm-{{ env["deployment"] }}
+ properties:
+  machineType: zones/us-central1-a/machineTypes/f1-micro
+  serviceAccounts:
+  -email: {{ env['project_number'] }}-compute@developer.gserviceaccount.com
+   scopes:
+   -...
+```
+### Manifest
+Each deployment has a corresponding manifest. A manifest is a read-
+only property that describes all the resources in your deployment and is
+automatically created with each new deployment. Manifests cannot be
+modified after they have been created. A manifest is not the same as a
+configuration file, but is created based on the configuration file. You can
+identify a manifest by its unique ID, which has the manifest-TIMESTAMP
+format. 
+
+### Deployment
+A deployment is a collection of GCP resources deployed and managed
+together as a single unit. We can create a deployment using a configuration
+file and the create command of the GCP Cloud Shell.
+```
+gcloud deployment-manager deployments create gcp-first-deployment \
+--config gcp-vm.yaml
+
+gcloud deployment-manager deployments describe gcp-first-deployment
 ```
 
 #### Feature
