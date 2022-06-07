@@ -27,13 +27,53 @@ kubectl get deployment
 kubectl get pods
 kubectl delete deployment nginx
 kubectl apply –f deployment.yaml
+kubectl get deployment nginx -o yaml > deployment.yaml
 kubectl expose deployment nginx --port=80 --target-port=80
 kubectl get service
 kubectl describe service nginx
 kubectl apply –f service.yaml
+kubectl get service nginx -o yaml
+kubectl get service nginx -o yaml > service.yaml
+# Scaling up an application
+kubectl scale deployment nginx –replicas=2
+
+# Deploying a new application version
+kubectl set image deployment nginx nginx=nginx:1.19.0 --record
+kubectl rollout status deployment 
+kubectl rollout history deployment nginx
+kubectl rollout undo deployment nginx –to-revision=1
+
+
+
+
+
 ```
 ```
-service.yaml
+deployment.yaml:
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - image: nginx:1.18.0
+        imagePullPolicy: IfNotPresent
+        name: nginx
+```
+
+```
+service.yaml:
 apiVersion: v1
 kind: Service
 metadata:
