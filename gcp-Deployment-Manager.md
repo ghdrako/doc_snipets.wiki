@@ -66,12 +66,9 @@ https://www.googleapis.com/compute/v1/projects/[MY_PROJECT]/zones/us
    boot: true
    autoDelete: true
    initializeParams:
-   sourceImage: https://www.googleapis.com/compute/v1/projects/debian-
-cloud/global/images/family/debian-9
+   sourceImage: https://www.googleapis.com/compute/v1/projects/debian-cloud/global/images/family/debian-9
   networkInterfaces:
-  -network:
-https://www.googleapis.com/compute/v1/projects/[MY_PROJECT]/global/ne
-tworks/default
+  -network: https://www.googleapis.com/compute/v1/projects/[MY_PROJECT]/global/networks/default
   accessConfigs:
   -name: External NAT
     type: ONE_TO_ONE_NAT
