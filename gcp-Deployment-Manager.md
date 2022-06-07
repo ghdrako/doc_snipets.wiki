@@ -12,6 +12,11 @@ cloud resources with the help of templates that are set using declarative
 statements. Deployment Manager performs the implementation activity of
 deployment with the help of the following components:
 * Configuration Files
+* Resources
+* Types
+* Templates
+* Manifests
+* Deployments
 
 #### Configuration Files
 Configuration files are collections of GCP resources that are created
@@ -73,6 +78,52 @@ https://www.googleapis.com/compute/v1/projects/[MY_PROJECT]/zones/us
   -name: External NAT
     type: ONE_TO_ONE_NAT
 ```
+
+### Resource Section
+A Resource section in the configuration file describes a single API resource.
+When we write a configuration file, we can choose to use API resources
+provided by Google-managed base types or an API resource provided by
+a third-party type provider. A Compute Engine instance and a Cloud SQL
+instance are examples of a Google Cloud Service resource.
+#### Types
+* Base Type
+When you must create a single primitive Google Cloud Resource, you can
+choose base type. Base types use RESTful APIs that perform CRUD (Create,
+Read, Update, and Delete) operations on the resource. Commonly used
+Google owned base types include compute.v1.instance and storage.
+v1.bucket. They can be accessed using the compute.v1.instance API and
+the storage.v1.bucket API, respectively.
+```
+gcloud deployment-manager types list # show full list of supported resource types
+```
+* Composite Type
+When you must create a set of primitive Google Cloud resources, you need
+more than one template to work together as a unit, which can be done
+using Python or Jinja. A composite type is normally used to define a piece
+of the template and can be reused easily.
+* Google Managed Types - These types are the related to Google’s own managed base cloud resource
+types, like Cloud storage bucket or compute instance.
+```
+type: <api>.<api-version>.<resource-type>
+
+type: compute.v1.instance
+type: storage.v1.bucket
+```
+
+* Composite or Type Provider
+  * Composite
+```
+resources:
+-name: my-composite-type
+type: [PROJECT]/composite:[TYPE_NAME]
+```
+  * Type Provider
+```
+resources:
+-name: my-base-type
+type: [PROJECT_ID]/[TYPE_PROVIDER_NAME]:[TYPE_NAME]
+```
+
 #### Feature
 * Parallel Deployment
 * Templates, schema files
