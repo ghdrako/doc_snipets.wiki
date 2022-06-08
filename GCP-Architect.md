@@ -318,6 +318,16 @@ Scenarius podchodzenia do ML
 BigQuery ML - worzenie modeli na podstawie danych z BigQuery i z jego wykorzystaniem - dane w BigQuery, ludzie znaja tylko sql
 
 
+trasfer service - migracja danych z innych providerow do bucketow
+
+gcp transfer apliance - dlugo trwa tygodne, drozsze a poza tym dane sa w cloudzie to gdzie wyslemy walizke z dyskami
+
+mig - video transcoding/decoding - skalowalnosc - preomtible vm spotes podpac GPU do vm-ek, skonteneryzowac kubernetes
+
+kubernetes - wazny temat !!!!!!
+
+transcoding API - moga skorzystac z  - do transkodowania videoAPI
+
 
 
 
