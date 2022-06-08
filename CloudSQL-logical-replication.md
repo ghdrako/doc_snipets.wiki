@@ -19,6 +19,9 @@ Optional JSON output | yes | no
 tables witout PK | no | yes
 Table schema and DDL  | yes | no
 Suport partition tables | yes | yes >=13
+
+###  Setup pglogical
+
 1. Allow connections
 If the primary instance is a Cloud SQL instance, you can allow access from the replica's outgoing IP address by [adding it as an authorized network](https://cloud.google.com/sql/docs/postgres/authorize-networks#authorized-networks).
 ```
@@ -84,4 +87,36 @@ SELECT pglogical.create_subscription(
 
 SELECT * FROM pglogical.show_subscription_status('test_sub');
 ```
+### Set up native PostgreSQL logical replication
+0. Create a replication user on replicate side
+```
+CREATE USER replication_user WITH REPLICATION
+IN ROLE cloudsqlsuperuser LOGIN PASSWORD 'secret';
 
+# for existing user
+ALTER USER existing_user WITH REPLICATION;
+```
+1. logical decoding must be enabled on the primary instance
+```
+cloudsql.logical_decoding=on
+```
+2. Create a table with data to replicate
+```
+CREATE TABLE native_test (id SERIAL PRIMARY KEY, data text);
+INSERT INTO native_test (data) VALUES ('apple'), ('banana'), ('cherry');
+```
+The table must also be created on the replica instance
+
+3. Create a publication on the primary instance
+```
+CREATE PUBLICATION pub FOR TABLE native_test;
+
+```
+4. Create a subscription on the replica instance
+```
+CREATE SUBSCRIPTION sub
+    CONNECTION 'host=<primary-ip> port=5432 dbname=postgres user=replication_user password=replicapassword'
+    PUBLICATION pub;
+
+```
+Creating the subscription on the replica instance requires the cloudsqlsuperuser role. 
