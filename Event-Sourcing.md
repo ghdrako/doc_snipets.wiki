@@ -11,3 +11,5 @@ W zdecydowanej większości przypadków, przy odpytywaniu aplikacji interesuje n
 Treść pochodzi ze strony: [www.empressia.pl](https://www.empressia.pl/). Nasze treści monitorujemy na bieżąco, dlatego nie kopiuj ich bez naszej zgody, ponieważ to prawnie zabronione.
 
 https://www.eventstore.com/eventstoredb
+
+The fundamental idea of Event Sourcing is that of ensuring every change to the state of an application is captured in an event object, and that these event objects are themselves stored in the sequence they were applied for the same lifetime as the application state itself.
