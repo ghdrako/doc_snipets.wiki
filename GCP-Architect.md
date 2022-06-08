@@ -65,16 +65,16 @@ Executive statement
 GKE offers a simple way to use their existing containerized applications
 
 
-Role wazno znac BigQuery !!!
+Role wazno znac w BigQuery !!!
 Cloud Storage i VM-ki tez role
 
-Rozroniac role viewer - ktore pozwalaja wejrzec do srodka a browser - kproject browser audytor widzi projekty ale nie wejdzie zobaczyc co w srodku
+Rozrozniac role viewer - ktore pozwalaja wejzec do srodka a browser - kproject browser audytor widzi projekty ale nie wejdzie zobaczyc co w srodku
 
 Role skladaja sie z previgiles ale privileges nie da sie przydzielic Role przydzilela sie do grupie. Po to mamy chierarchie resorsow aby przydzielac role. Czesto foldery a nie projekty gdzie przydzielamy role. Jesli mamy team ktory zajmuje sie osobna dzialka czesto dla nich tworzymy foldery. A wewnatrz projekty zyja sa dodawane i usuwane i lepiej dawac role na poziomie folderow i projekty dodane dziedzicza role
 
 GCP Denied IAM - od nie dawna sa Dienied polices - now feature
 
-polices tricky - w GCP polices czy IME polkicys to myslimy o rolach 
+polices tricky - w GCP polices czy IAM policys to myslimy o rolach 
 -------
 Jest jeszcze gcp org polices - ograniczenia dodatkowe - np na poziomie calej organizacji aby vm z publicznym ip albo  tworzymy zasobow tylko w regionie  Organisation Policy Constraints
 
@@ -146,7 +146,7 @@ ochrona zdrowia complience sequrity ,dane wrazliwe
 
 organisation polices
 szyfrowanie danych - wlasnych kluczy CMEX CMEK KMS
-iME - role customowe
+IAM - role customowe
 proxy goglowe - autoryzacja i autentykacja Cloud Identity
 
 DLP - data lost prevention - skanowanie danych czy zawieraja dane wrazliwe 
@@ -176,7 +176,7 @@ Cloud Endpoints - ograniczenie ze buckendem - przekierowanie do uslugi tylko w G
 Apiegee - nie ma tego ograniczenia backen moze byc on-prem - serwisy zdeployowane w modelu hybrydowym
 
 Model hybrydowe albo moneteryzowac api - to apigee
-GCDS google cloud directory sync - w jedna stroe
+GCDS google cloud directory sync - w jedna strony
 
 ADFS - na podtawie maila zostanie przekierowany do AD aby sie autentykowac
 
@@ -185,7 +185,7 @@ notification channels
 
 interconnect roznica vpn
 jak tryb wysokiej dostepnosci oba polaczenia - jak zdeployowac
-w vpn wiele tuneli z wieloma ruterasmi w obrebie jednego gateweya
+w vpn wiele tuneli z wieloma ruterami w obrebie jednego gateweya
 
 
 GCP Cloud Interconnect - wysoki poziom - jakie komponenty gdzie laczymy  
@@ -203,7 +203,7 @@ jak to zrobic w GKE AppEngine(canary deployment included i release)
 W GKE jak to zrobic
 jak w VM-kach
 
-jak sie skaluje w gore i dul i jak relesowac nowe wersje
+jak sie skaluje w gore i dól i jak relesowac nowe wersje
 
 provisioned Deployment Manager i Terraform tworzyc deployment i deployowac automatyczny iaC
 
@@ -233,3 +233,93 @@ expect this immediately. To optimize our models for serving, we should think abo
 smaller models by reducing the number of input features and ensuring all the irrelevant
 parts of the model are removed. Additionally, we should think about storing the events in
 a low-latency database such as Bigtable.
+
+------
+Dataproc - lif&shift heev pig sparc - migrcje z on-premis
+Jesli robione cos na nowo to dataflow - preferowane rozwiazania
+
+
+websockets - load balancer globlny httpsowy ktory wspiera websockets
+
+z lpokalnym IP - IAP, VPN, bastion host
+
+cloud shell gdy wylaczony ssh na VM
+
+RFC1918 - adresy internalowe
+
+
+relational petabytes skale global = spaner
+
+kilkadziesiat tb - cloud sql
+
+
+Coul down period - mig
+
+latency = trace 
+jak dlugo zajmuje obsluga requestow = cloud trace
+
+decouple services - change from synch to asynch communication pub-sub jeden jest przegrzany, piki
+
+Database Migration Services - sposob migracji - automatyzacja poprzez replikacje mysql-mysql, postg-postg bedzie z Oracled postgresa
+
+
+data flows = streaming , near real time, czujniki wysylaja informacje
+
+migration kafka to pub/sub w jaki sposob skomunikowac te serwisy [08:28] Maciej Zachariasz
+https://cloud.google.com/architecture/migrating-from-kafka-to-pubsub
+Migration from Kafka to Pub/Sub  |  Cloud Architecture Center  |  Google Cloud
+
+wydajnosc sieci w VM wplywa ilosc CPU - do 16 CPU max i zwiekszanie juz nie wplywa 
+To samo jest do wydajnosci dyskow bo to zasoby sieciowe
+
+spikes = pub/sub zbuforuje decoupling
+
+healt check - instance groupa na tej podstawie stwierdza czy przeslac request do danego bacendu
+
+Filestore = zarzadzany nfs
+Firebase = platforma bazuje na firestore do wspierania aplikacji mobilnych
+Firestore = dokumentowa
+
+Cloud VPN <> privat bo przez internet wiec interconnect
+
+partner interconect od 50mbits
+dedigated od 10gbit
+
+global lod balancing - zdrowy najblizszy backend
+
+
+VPC - reguly firewallowe dzialaja zawsze - nawet w obrebie tej samej podsieci - dzialaja zawsze !!!! jak ruch wchodzi i wychodzi reguly sa sprawdzane nawet w tej samej podsieci
+
+VPC Beering , Cloud VPN - polaczyc sieci
+in different organisation <> vpc sharing
+
+Carrier Peering, Dedicated Peering ?????
+
+
+Jesli polaczymy sieci niedzy dwoma sieciami to tylko daje widocznosc po adresach internalowych to jeszcze sa potrzebne reguly firewalowe aby se polaczyc - reguly i przychodzace i wychodzace
+
+up time check -
+Livenes Redines Probes = kubernetes
+up
+
+half cheki load balancer instance group
+uptime checks - element monitoringu - badanie aplikacji - mamy wystawione zasoby  chcemy aby google sprawdzal czy zyja np uderzamy requestem i chcemy miec 200 i jesli cos innego to alertuj. Okreslamy skad maja byc te checki - google ma serwerki w regionach do uptime chackow
+
+Firma zawody helikopterow w roznych regionach - widzowie po calym swiecie striming online,prediction
+Video streaming = cloud storage  - multiregional/dual regional
+
+Croud sentiment 
+Mesure Fan angadment
+ML 
+Scenarius podchodzenia do ML
+- czy wymaganie stanardowe - rozpoznawanie obrazu,tekstu, sentyment - sa dostepne modele - w postaci API np 
+- use case w miare do ogarniecia z gotowymi modelami ale jest w nim cos specjalnego - swoje konkretne produkty - api nie istnieje - dodatkowe douczenie AutoML gdzie korzystamy z gotowych modeli googla ale douczamy naszymi przypadkami np 10 000 ukladow scalonych ktore ok ktore nie ok
+- wynik wyarzen np wyscigow helikopterow - specyficzny problem - wlasdne modele - Vertex AI tworzenie modelu,deploy, wystawianie API modeli
+BigQuery ML - worzenie modeli na podstawie danych z BigQuery i z jego wykorzystaniem - dane w BigQuery, ludzie znaja tylko sql
+
+
+
+
+
+
+
