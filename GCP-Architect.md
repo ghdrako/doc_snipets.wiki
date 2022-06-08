@@ -235,25 +235,25 @@ parts of the model are removed. Additionally, we should think about storing the 
 a low-latency database such as Bigtable.
 
 ------
-Dataproc - lif&shift heev pig sparc - migrcje z on-premis
-Jesli robione cos na nowo to dataflow - preferowane rozwiazania
+Dataproc - lif&shift heev pig spark, hadoop - migrcje z on-premis z zachowaniem istniejacych pipelines
+Jesli robione cos na nowo to dataflow - preferowane rozwiazanie w google
 
 
 websockets - load balancer globlny httpsowy ktory wspiera websockets
 
-z lpokalnym IP - IAP, VPN, bastion host
+[RFC 1918 - Address Allocation for Private Internets](https://tools.ietf.org/html/rfc1918) (local ip)  z lokalnym IP - IAP, VPN, bastion host
 
-cloud shell gdy wylaczony ssh na VM
+cloud shell gdy wylaczony ssh na VM mozna zarzadzac vm-kami
 
 RFC1918 - adresy internalowe
 
 
 relational petabytes skale global = spaner
 
-kilkadziesiat tb - cloud sql
+kilkadziesiat tb 60TB  max - cloud sql
 
 
-Coul down period - mig
+Cool down period - mig
 
 latency = trace 
 jak dlugo zajmuje obsluga requestow = cloud trace
