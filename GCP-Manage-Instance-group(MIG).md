@@ -54,15 +54,43 @@ Google Cloud Resouce using to manage MIG:
   * min/max group size
   * scale-in control
 
+### [Autoscaling groups of instances](https://cloud.google.com/compute/docs/autoscaler)
+Autoscaling works by adding more VMs to your MIG when there is more load (scaling out, sometimes referred to as scaling up), and deleting VMs when the need for VMs is lowered (scaling in or down).
+
+For regional MIG aditional requirements:
+* You must set the group's target distribution shape to EVEN.
+* To scale in and out, you must enable proactive instance redistribution. 
+
+You cannot use autoscaling if your MIG has [stateful configuration](https://cloud.google.com/compute/docs/instance-groups/stateful-migs#stateful_configuration).
+
+For Google Kubernetes Engine groups, use [cluster autoscaling](https://cloud.google.com/kubernetes-engine/docs/cluster-autoscaler) instead.
+
+#### Autoscaling policy
+When you define an autoscaling policy for your group, you specify one or more signals that the autoscaler uses to scale the group. When you set multiple signals in a policy, the autoscaler calculates the recommended number of VMs for each signal and sets your group's recommended size to the largest number.
+
+Signals can  based on target utilization metrics or based on schedules.
+
+Target utilization metrics:
+* average CPU utilization
+* HTTP load balancing serving capacity, which can be based on either utilization or requests per second.
+* Cloud Monitoring metrics.
+
+Schedules
+* Capacity: minimum required VM instances
+* Schedule: start time, duration, and recurrence (for example, once, daily, weekly, or monthly)
+
+Cool down period
+cool down period to indicate how long it takes applications on your instance to initialize. By default, the cool down period is 60 seconds.
 
 
+### Instance Template
 
 Instance templates are global
 resources, which means they are not tied to a specific zone or region. Zonal resources in
 the template itself will restrict the template to the zone where that resource resides. For
 example, the template may include a disk that is tied to a specific zone.
 
-### Instance Template
+
 An instance template is a [resource](https://cloud.google.com/compute/docs/reference/latest/instanceTemplates) that you can use to create virtual machine (VM) instances and managed instance groups (MIGs).
 
 Instance templates define the machine type, boot disk image or container image, labels, startup script, and other instance properties. You can then use an instance template to [create a MIG](https://cloud.google.com/compute/docs/instance-groups/creating-groups-of-managed-instances) or to [create individual VMs](https://cloud.google.com/compute/docs/instances/create-vm-from-instance-template). Instance templates are a convenient way to save a VM instance's configuration so you can use it later to create VMs or groups of VMs.
