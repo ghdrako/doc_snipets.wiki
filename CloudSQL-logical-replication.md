@@ -1,0 +1,86 @@
+Resource
+* https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication
+
+* Native logical replication
+* The pglogical extension
+
+Feature | pglogical | logical replication
+--------- | ------- | ------------------------
+Row filtering on provider | yes | noSupport for TRUNCATE
+Column filtering | yes | no
+Conflict detection and resolution | yes | no
+Version support | yes | no
+Sequence replication | yes | no
+Delayed replication | yes | no
+Postgres-XL as a subscriber | yes | no
+Support for TRUNCATE | yes | no
+Optional JSON output | yes | no
+tables witout PK | no | yes
+Table schema and DDL  | yes | no
+
+1. Allow connections
+If the primary instance is a Cloud SQL instance, you can allow access from the replica's outgoing IP address by [adding it as an authorized network](https://cloud.google.com/sql/docs/postgres/authorize-networks#authorized-networks).
+```
+# Get outgoing IP address of a replica instance
+gcloud sql instances describe [REPLICA_NAME] --format="default(ipAddresses)"
+
+```
+
+2. Create a replication user
+on both side
+```
+CREATE USER replication_user WITH REPLICATION
+IN ROLE cloudsqlsuperuser LOGIN PASSWORD 'secret';
+
+# for existing user
+ALTER USER existing_user WITH REPLICATION;
+```
+3. Set up logical replication with pglogical
+  * Primary instance
+```
+cloudsql.logical_decoding=on 
+cloudsql.enable_pglogical=on
+```
+  * Logical replica
+```
+cloudsql.enable_pglogical=on
+```
+
+4. Install the pglogical extension
+On both side using replication_user
+```
+CREATE EXTENSION pglogical;
+```
+5. https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication#create-a-pglogical-node-on-each-instance
+```
+source-instance$ SELECT pglogical.create_node(
+    node_name := 'primary',
+    dsn := 'host=<primary-ip> port=5432 dbname=postgres user=replication_user password=secret'
+);
+
+dest-instance$ SELECT pglogical.create_node(
+    node_name := 'replica',
+    dsn := 'host=<replica-ip> port=5432 dbname=postgres user=replication_user password=secret'
+);
+```
+6. Create a table with data to replicate 
+```
+CREATE TABLE replica_test (id SERIAL PRIMARY KEY, data text);
+INSERT INTO replica_test (data) VALUES ('apple'), ('banana'), ('cherry');
+```
+The table must also be created on the replica instance.
+
+7. Add the table to a replication set
+```
+SELECT pglogical.replication_set_add_table('default', 'replica_test', true);
+```
+8. Create the pglogical subscription
+```
+SELECT pglogical.create_subscription(
+    subscription_name := 'test_sub',
+    provider_dsn := 'host=<primary-ip> port=5432 dbname=postgres user=replication_user password=replicapassword'
+);
+
+SELECT * FROM pglogical.show_subscription_status('test_sub');
+```
+
