@@ -17,7 +17,7 @@ Support for TRUNCATE | yes | no
 Optional JSON output | yes | no
 tables witout PK | no | yes
 Table schema and DDL  | yes | no
-
+Suport partition tables | yes | yes >=13
 1. Allow connections
 If the primary instance is a Cloud SQL instance, you can allow access from the replica's outgoing IP address by [adding it as an authorized network](https://cloud.google.com/sql/docs/postgres/authorize-networks#authorized-networks).
 ```
