@@ -6,7 +6,8 @@ Resource
 
 Feature | pglogical | logical replication
 --------- | ------- | ------------------------
-Row filtering on provider | yes | noSupport for TRUNCATE
+Row filtering on provider | yes | no
+Support for TRUNCATE | yes | no
 Column filtering | yes | no
 Conflict detection and resolution | yes | no
 Version support | yes | no
