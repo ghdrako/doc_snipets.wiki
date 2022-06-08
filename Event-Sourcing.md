@@ -9,3 +9,5 @@ Treść pochodzi ze strony: [www.empressia.pl](https://www.empressia.pl/). Nasze
 W zdecydowanej większości przypadków, przy odpytywaniu aplikacji interesuje nas jedynie bieżący stan obiektu. Z pomocą przychodzą projekcje. Dzięki nim możemy stworzyć Read Model opisujący najnowszy stan obiektu. Przykładowo możemy stworzyć ciągły proces, który czeka na wpłynięcie nowego wydarzenia - kiedy to nastąpi, aktualizuje rekord w bazie danych zawierające informacje o bieżącym stanie obiektu. Wtedy, zamiast odtwarzać wszystkie zdarzenia, wystarczy odwołać się do bazy danych.
 
 Treść pochodzi ze strony: [www.empressia.pl](https://www.empressia.pl/). Nasze treści monitorujemy na bieżąco, dlatego nie kopiuj ich bez naszej zgody, ponieważ to prawnie zabronione.
+
+https://www.eventstore.com/eventstoredb
