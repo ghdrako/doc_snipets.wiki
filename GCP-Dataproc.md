@@ -48,3 +48,11 @@ IAM
 * **Dataproc Viewer**: This has rights to get and list Dataproc machine types, regions, zones, and projects.
 * **Dataproc Worker**: This is for service accounts only and provides the minimum permissions necessary to operate with Dataproc.
 * **Dataproc Admin**: This role has the same permissions as Editor but can Get and Set Dataproc IAM permissions.
+
+
+#### Migrating HDFS Data from On-Premises to Google Cloud
+ https://cloud.google.com/solutions/migration/hadoop/hadoop-gcp-migration-data
+
+Two different migration models you should consider for transferring HDFS data to the cloud:
+* push
+* pull
