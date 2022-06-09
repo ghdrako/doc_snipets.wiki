@@ -79,7 +79,7 @@ Schedules
 * Capacity: minimum required VM instances
 * Schedule: start time, duration, and recurrence (for example, once, daily, weekly, or monthly)
 
-Cool down period
+#### Cool down period
 cool down period to indicate how long it takes applications on your instance to initialize. By default, the cool down period is 60 seconds.
 
 
