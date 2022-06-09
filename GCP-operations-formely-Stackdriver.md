@@ -18,7 +18,7 @@ performance and spot CPU and memory-intense processes inside your
 application.
 * **Cloud Debugger** This is a fully managed service to inspect the state of
 a running application without stopping it.
-* **Cloud Error**
+* **Error Reporting**
 
 
 ### Costs
