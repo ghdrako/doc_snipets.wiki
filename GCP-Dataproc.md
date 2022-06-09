@@ -26,10 +26,10 @@ When we create a new cluster, we can select different cluster modes:
 * **Standard**: This includes one master node and N worker nodes. In the event
 of a Compute Engine failure, in-flight jobs will fail and the filesystem will be
 inaccessible until the master nodes reboot.
-• **High availability**: This includes three master nodes and N worker nodes. This
+* **High availability**: This includes three master nodes and N worker nodes. This
 is designed to allow uninterrupted operations, despite a Compute Engine failure
 or reboots.
-• **Single node**: This combines both master and worker nodes. This is not suitable
+* **Single node**: This combines both master and worker nodes. This is not suitable
 for large data processing and should be used for PoC or small-scale non-critical
 data processing.
 
