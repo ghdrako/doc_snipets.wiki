@@ -147,7 +147,23 @@ echo ${Foo:-"DefaultValueIfFooIsMissingOrEmpty"}  # => DefaultValueIfFooIsMissin
 ```
 filename=$(basename -- "$fullfile")
 extension="${filename##*.}"
-filename="${filename%.*}"
+filename="${filename%.*}"\
+
+% FILE="example.tar.gz"
+
+~% echo "${FILE%%.*}"
+example
+
+~% echo "${FILE%.*}"
+example.tar
+
+~% echo "${FILE#*.}"
+tar.gz
+
+~% echo "${FILE##*.}"
+gz
+
+
 ```
 ### # Brace Expansion { }
 Used to generate arbitrary strings
