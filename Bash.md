@@ -144,6 +144,11 @@ echo ${#Variable} # => 11
 echo ${Foo:-"DefaultValueIfFooIsMissingOrEmpty"}  # => DefaultValueIfFooIsMissingOrEmpty # This works for null (Foo=) and empty string (Foo=""); zero (Foo=0) returns 0.
 # Note that it only returns default value and doesn't change variable value.
 ```
+```
+filename=$(basename -- "$fullfile")
+extension="${filename##*.}"
+filename="${filename%.*}"
+```
 ### # Brace Expansion { }
 Used to generate arbitrary strings
 ```
