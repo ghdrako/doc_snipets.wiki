@@ -80,7 +80,13 @@ Schedules
 * Schedule: start time, duration, and recurrence (for example, once, daily, weekly, or monthly)
 
 #### Cool down period
+The cool down period is also known as the application initialization period. While an application is initializing on an instance, the instance's usage data might not reflect normal circumstances.
 cool down period to indicate how long it takes applications on your instance to initialize. By default, the cool down period is 60 seconds.
+
+#### Stabilization period
+For the purposes of scaling in, the autoscaler calculates the group's recommended target size based on peak load over the last 10 minutes. These last 10 minutes are referred to as the [stabilization period](https://cloud.google.com/compute/docs/autoscaler/understanding-autoscaler-decisions#delays_in_scaling_in).
+
+Using the stabilization period, the autoscaler ensures that the recommended size for your managed instance group is always sufficient to serve the peak load observed during the previous 10 minutes.
 
 
 ### Instance Template
