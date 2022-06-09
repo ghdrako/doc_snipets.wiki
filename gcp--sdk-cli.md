@@ -75,10 +75,17 @@ gcloud compute instances create --help
 gcloud --project something-staging-2587 container clusters list
 gcloud container clusters describe [CLUSTER-NAME] \ --zone=[ZONE] | --region=[REGION] \ --format="get(privateClusterConfig.publicEndpoint)" # The correct (better) command to obtain the public endpoint: 
 ```
-### Google Storage
+### Google Storage gsutil
+``` gsutil <action> gs://<bucket name>/<resource name>```
+
+* Create bucket 
+```
+gsutil mb -l <zone name> gs://<bucket name
+```
 *  Copy file
 gsutil cp Upload and Download File/Object and 
 ```
+gsutil cp <file to copy> gs://<bucket name>
 gsutil cp local-location/filename gs://bucketname/
 gsutil cp -r folder-name gs://bucketname/
 gsutil -m cp -r folder-name gs://bucketname
@@ -116,3 +123,62 @@ gsutil cp s3://bucket-name/filename gs://bucket-name
 gsutil cp gs://bucket-name/filename s3://bucket-name     # from GCS to S3
 ```
 
+* List bucket 
+```
+gsutil ls gs://<bucket name>
+```
+* Remove bucket
+```
+gsutil rm gs://<bucket name>/<object name>
+```
+
+### BigQuery bq
+* create dataset
+```
+bq --location=<location> mk --dataset <dataset name>
+bq --location=US mk --dataset newdataset
+```
+It is good practice to configure the default table's
+expiration for the default tables of your datasets, the expiration time for your
+tables, and the partition expiration for your partitioned tables.
+* create a new empty table
+```
+bq mk -t <dataset name>.<table name> <schema>
+bq mk -t newdataset.newdataset \
+examname:STRING,result:STRING
+```
+*  run queries
+```
+bq query '<SQL query>'
+
+bq query "#standardSql SELECT word, corpus, COUNT(word) FROM
+\'bigquery-public-data.samples.shakespeare\'
+WHERE word LIKE '%beloved%' GROUP BY word, corpus"
+```
+ If we want to connect to a project that isn't set as our default we must specify
+```
+<projects>.<dataset>.<table>
+```
+
+### Bigtable cbt
+we must install this component using Cloud Shell and the gcloud command.
+* Install
+```
+gcloud components install cbt
+```
+or 
+```
+sudo apt-get install google-cloud-sdk-cbt
+```
+*  creating a new instance in Bigtable called myfirstinstance
+```
+cbt createinstance <instance id> <display name> <cluster id>
+<zone> <number of nodes> <storage type>
+
+cbt createinstance instance001 myfirstinstance cluster001
+europe-west2-a 3 SSD
+```
+You can also use gcloud commands to create Bigtable instances. gcloud
+lets us create production or development environments, where developments
+have limited performance and no SLA. If you need to create a development
+Bigtable instance, then use gcloud
