@@ -22,6 +22,21 @@ Suport partition tables | yes | yes >=13
 
 ###  Setup pglogical
 
+Terminology:
+* Nodes - PostgreSQL database instances
+* Providers and Subscribers - roles taken by Nodes
+* Replication Set - a collection of tables
+
+Architectural details:
+* pglogical works on a per-database level, not whole server level like physical streaming replication
+* One Provider may feed multiple Subscribers without incurring additional disk write overhead
+* One Subscriber can merge changes from several origins and detect conflict between changes with automatic and configurable conflict resolution (some, but not all aspects required for multi-master).
+* Cascading replication is implemented in the form of changeset forwarding.
+
+
+
+
+
 1. Allow connections
 If the primary instance is a Cloud SQL instance, you can allow access from the replica's outgoing IP address by [adding it as an authorized network](https://cloud.google.com/sql/docs/postgres/authorize-networks#authorized-networks).
 ```
