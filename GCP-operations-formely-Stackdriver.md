@@ -205,7 +205,14 @@ applications in a single place. The collected errors can be grouped and displaye
 centralized interface. This way, you can see how many crashes have occurred over a
 specific time period.
 
-
+The service works in a very similar way to Cloud Logging, but it allows you to filter only
+the most important errors and pinpoint the root cause of the crash. Error Reporting works
+with Cloud Functions, App Engine, GCE, GKE, and AWS EC2. It is, by default, enabled for
+the App Engine standard environment. Multiple languages, such as Go, Java, .NET, Node.
+js, PHP, Python, and Ruby are supported. There are two ways to leverage error reporting:
+* You can use the Cloud Logging API and send properly formatted error messages.
+* You can call the dedicated Error Reporting API.
+Information in Error Reporting is retained for 30 days.
 
 
 ### VPC Flow Logs
