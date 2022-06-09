@@ -49,7 +49,7 @@ Another important difference between this and pub/sub is that the consumer of a 
 
 Publisher P1 sends messages to a queue. Consumers C1-C3 receive separate messages from the queue and none of them receive the same message (unless there is a failure or a retry where the message will be requeued).
 
-####Example use case:
+#### Example use case:
 Users upload images to a photo sharing site and those images need to be processed into various sizes and formats.
 * The image processing would have multiple machines running “worker” processes to process images as fast as possible.
 * Any machine can take the message (aka: the “job”) and process it, but only one of them processes any particular image.
