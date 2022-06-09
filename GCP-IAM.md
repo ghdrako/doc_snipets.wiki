@@ -53,6 +53,25 @@ for the user or system to perform its function.
 
 The least privilege principle is one of the components of the **zero trust** security model
 
+
+### Segregation of duties - best practice in IAM
+No one should have all rights, and highly privileged
+rights are spread among multiple people. Its intention can be divided into two key
+objectives:
+* **Conflict of interest**: This relates to abusing administrative power, and the possibility
+of wrongful acts being performed by individuals who would be responsible for
+reporting them themselves and whose acts are unrestricted.
+* **Detection of security control failures**: This includes security breaches or theft of
+information and intellectual property. An individual with influence over the design
+and implementation of security controls can potentially circumvent them and
+prevent, for example, reports of fraudulent activities from surfacing.
+
+To reduce business risks and improve the organization's security posture, organizations
+must strive to apply segregation of duties to highly privileged operations and highly
+sensitive areas. Responsibilities and rights must be assigned to individuals so that no
+one single individual could compromise the system, and especially not be able to do so
+without any trace.
+
 ### IAM allow policys
 You can grant access to Google Cloud resources by using allow policies which are attached to resources. 
 You can attach only one allow policy to each resource.
