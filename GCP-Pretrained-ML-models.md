@@ -42,3 +42,23 @@ you can use the Translation API to convert the text into a supported language.
 The API can be accessed both through the REST API and
 the gcloud ml language command, and the text can be provided as a parameter or
 uploaded from Cloud Storage. 
+
+#### The Cloud Vision API
+The Cloud Vision API provides vision detection features, including the following:
+* Image labeling
+* Face and landmark detection
+* Optical Character Recognition (OCR)
+* Tagging explicit content
+
+#### The Cloud Video Intelligence API
+Google Cloud Video Intelligence allows you to analyze video that's been uploaded to
+Cloud Storage.
+Currently, the following features are available:
+* Labels: These detect and label entities, such as animals, plants, and people.
+* Shots: These detect scene changes within the video and label them.
+* Explicit content: These are explicit content annotations for pornography.
+
+Video metadata can be created with labels that
+describe its content to allow improved searching in media libraries. In addition, videos
+with inappropriate content can be identified and removed from general access.
+
