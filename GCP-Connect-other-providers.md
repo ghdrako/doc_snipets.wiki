@@ -27,6 +27,8 @@ using the ```-m``` option to enable a multi-threaded copy. If you plan to upload
 #### BigQuery Data Transfer Service
 The BigQuery Data Transfer Service automates data movement into [BigQuery](https://cloud.google.com/bigquery/docs/introduction) on a scheduled, managed basis. Your analytics team can lay the foundation for a BigQuery data warehouse without writing a single line of code.
 
+it cannot be used for transferring data out of BigQuery
+
 You can access the BigQuery Data Transfer Service using the:
 * [Cloud console](https://cloud.google.com/bigquery/docs/bigquery-web-ui)
 * [bq command-line tool](https://cloud.google.com/bigquery/docs/bq-command-line-tool)
