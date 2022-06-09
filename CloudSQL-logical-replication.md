@@ -20,7 +20,7 @@ tables witout PK | no | yes
 Table schema and DDL  | yes | no
 Suport partition tables | yes | yes >=13
 
-###  Setup pglogical
+###  Setup pglogical https://github.com/2ndQuadrant/pglogical
 
 Terminology:
 * Nodes - PostgreSQL database instances
@@ -101,8 +101,9 @@ SELECT pglogical.create_subscription(
 );
 
 SELECT * FROM pglogical.show_subscription_status('test_sub');
+-- SELECT pglogical.wait_for_subscription_sync_complete('subscription1');
 ```
-### Set up native PostgreSQL logical replication
+### Set up native PostgreSQL logical replication https://www.postgresql.org/docs/current/logical-replication.html
 0. Create a replication user on replicate side
 ```
 CREATE USER replication_user WITH REPLICATION
