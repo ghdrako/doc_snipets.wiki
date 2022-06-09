@@ -174,7 +174,7 @@ to be hosted on GCP but can run in any cloud or even on-premises, as long as con
 is available. 
 
 #### Trace
-Cloud Trace allows you to track latencies in your microservices application. It shows you
+Cloud Trace allows you to **track latencies in your microservices application**. It shows you
 the overall time of the application responses but can also show detailed delays for each of
 the microservices. This allows you to pinpoint the root cause of the latency.
 The traces are displayed in the GCP console, and analysis reports can be generated. By
