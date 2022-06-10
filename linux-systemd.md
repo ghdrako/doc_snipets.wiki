@@ -8,11 +8,11 @@ The advantages of systemd:
 * security
 
 
-/etc/systemd/system.conf - sets the configuration for the systemd init process. Information '''man systemd-system.conf''' '''apropos systemd''' or ```man -k systemd''' -find all pages that match the systemd string
+```/etc/systemd/system.conf``` - sets the configuration for the systemd init process. Information ```man systemd-system.conf```, ```apropos systemd``` or ```man -k systemd``` -find all pages that match the systemd string
 
 
 
-/etc/systemd/system/ - tu wrzucamy *.service np cloud-sql-proxy.service stunnel.service itd
+```/etc/systemd/system/``` - tu wrzucamy *.service np ```cloud-sql-proxy.service``` ```stunnel.service``` itd
 
 
 
@@ -27,6 +27,7 @@ The advantages of systemd:
 The systemctl utility is for controlling systemd
 
 Command:
+```
 * systemctl start name.service
 * systemctl stop name.service
 * systemctl restart name.service
@@ -45,7 +46,7 @@ Command:
 * systemctl mask name.service           # Prevent a service from starting dynamically or even manually unless unmasked
 * systemctl edit httpd.service
 * **systemctl daemon-reload**           # To make systemd aware of the new service, reload its service files
-
+```
 
 ```
 [Unit]
