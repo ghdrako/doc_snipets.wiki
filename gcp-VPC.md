@@ -236,6 +236,17 @@ VPC Network Peering gives you several advantages over using external IP addresse
 
 
 Establish VPC peering
+
+0. Create VPC network
+```
+gcloud compute create network vpcnetwork1 --subnet-mode=custom
+gcloud compute create network vpcnetwork2 --subnet-mode=custom
+gcloud compute network subnets create vpcnetwork1-ew1 --network=vpcnetwork1 --region=europe-west1 --range=10.128.0.0/20
+gcloud compute network subnets create vpcnetwork2-ew1 --network=vpcnetwork2 --region=europe-west1 --range=172.16.0.0/20
+gcloud compute firewall-rule create vpcnetwork1-allow-icmp --direction=INGRESS --priority=65534 --network=vpcnetwork1 --action=ALLOW --rules=icmp --source-ranges=0.0.0.0/0
+gcloud compute firewall-rule create vpcnetwork2-allow-icmp --direction=INGRESS --priority=65534 --network=vpcnetwork2 --action=ALLOW --rules=icmp --source-ranges=0.0.0.0/0
+gcloud compute firewall-rule create vpcnetwork1-allow-ssh --direction=INGRESS --priority=65534 --network=vpcnetwork1 --action=ALLOW --rules=tcp:22 --source-ranges=0.0.0.0/0
+```
 ```
 # creates peering from vpc1 to vpc2
 gcloud compute networks peerings create peering-vpc1-vpc2 \ 
