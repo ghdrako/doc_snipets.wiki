@@ -96,8 +96,16 @@ docker run -d -t ubuntu:20.04  # run container in background but not attach cons
 docker run -itd -p 9090:8080 api:v1
 docker run -itd --rm -p 9090:8080 api:v1  # -rm remove continer after exit
 docker run -itd --rm --name <container_name> -p 9090:8080 api:v1  # -name <container_name> assign name - by defaut random name 
+docker run -d --name container-name alpine watch "date >> /var/log/date.log" #
 docker exec -it <container hash/name> sh   # start in container another process - in examle comman line sh
 docker exec -it <container hash/name> /bin/bash # wystartowanie i uruchomienie powloki w kontenerze -t otwarcie teminala -i interaktywne wprowadzanie polecen
+docker exec container-name tail /var/log/date.log  # running no interactive command on container
+docker exec --workdir /tmp container-name pwd # Running Commands in an Alternate Directory in a Docker Container
+docker exec --user guest container-name whoami # Running Commands as a Different User in a Docker Container
+docker exec -e TEST=sammy container-name env # Passing Environment Variables into a Docker Container
+docker exec -e TEST=sammy -e ENVIRONMENT=prod container-name env
+docker exec --env-file .env container-name env
+
 docker attach <container hash/name> # attach to container pocess
 CTRL-p CTRL-q #  detach from container and leave it running
 
