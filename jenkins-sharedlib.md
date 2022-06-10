@@ -199,3 +199,62 @@ pipeline {
 }"""
 
 ```
+### Providing shared libraries
+* Folder-level shared libraries
+A shared library can be made available to the pipelines in a specific folder by configuring it in the folder's configuration page. When a specific project's pipelines have repeated code, the helper functions that modularize the project's repeated code should be stored in a folder-level shared library, not a global shared library.
+* Global shared libraries
+A global shared library is configured in the System Configuration under Global Pipeline Libraries.
+Everything in the global shared libraries run outside of the sandbox, which means that the code inside a global shared library has full access to Jenkins without any security oversight. This includes activities such as deleting a pipeline, decrypting secrets, or shutting down Jenkins.
+
+It is very important that the source Git repository for a global shared library is secured at the same level as administrator access to Jenkins.
+
+### Using shared libraries
+* Static loading
+
+
+There are two syntax options to statically load a shared library in a Jenkinsfile. 
+Let's start with the form for loading the classes in the src directory.
+
+1. Annotating an import statement
+```
+Jenkinsfile:
+@Library('my-global-shared-lib')
+import ca.lvin.books.jenkins.RandomWord
+pipeline {
+    agent any
+    stages {
+        stage('src test 1') {
+            steps { 
+                script {
+                    RandomWord rw = new RandomWord(this)
+                    echo rw.get()
+                }
+            } 
+        }
+    }
+}
+```
+2. Annotating nothing but still using the side effect
+```
+@Library('my-global-shared-lib') _
+pipeline {
+    agent any
+    stages {
+        stage('src test 2') {
+            steps { 
+                script {
+                    RandomWord rw = new RandomWord(this)
+                    echo rw.get()
+                }
+            } 
+        }
+        stage('vars test 2') {
+            steps { 
+                script {
+                    randomWordFromVars.echo()
+                } 
+            }
+        }
+    }
+}
+```
