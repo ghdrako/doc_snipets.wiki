@@ -123,22 +123,116 @@ gcloud compute instance create <instance name> --project <project> --zone <zone>
  
 ```
 
+### HA VPN gateway between Google Cloud networks
+https://cloud.google.com/network-connectivity/docs/vpn/how-to/creating-ha-vpn2#gcloud_1
 
+You can connect two existing VPC networks together as long as the primary and secondary subnet IP address ranges in each network don't overlap.
+Requirements:
+* Place one HA VPN gateway in each [VPC network](https://cloud.google.com/vpc/docs/vpc).
+* Place both HA VPN gateways in the same [Google Cloud region](https://cloud.google.com/compute/docs/regions-zones).
+* Configure a tunnel on each interface of each gateway.
+* Match gateway interfaces
 
+Example
+* NETWORK_1 contains the following subnets:
+  * A subnet named SUBNET_NAME_1 in REGION_1 that uses the IP range RANGE_1.
+  * A subnet named SUBNET_NAME_2 in REGION_2 that uses the IP range RANGE_2.
+
+* NETWORK_2 contains the following subnets:
+  * A subnet named SUBNET_NAME_3 in REGION_1 that uses the IP range RANGE_3.
+  * A subnet named SUBNET_NAME_4 in REGION_3 that uses the IP range RANGE_4.
+1. Create the HA VPN gateways
+```
+gcloud compute vpn-gateways create GW_NAME_1 \
+   --network=NETWORK_1 \
+   --region=REGION_1 \
+   --stack-type=IP_STACK
+gcloud compute vpn-gateways create GW_NAME_2 \
+   --network=NETWORK_2 \
+   --region=REGION_1 \
+   --stack-type=IP_STACK
+```
+2. Specify the peer VPN gateway resource
+3. Create Cloud Routers
+```
+gcloud compute routers create ROUTER_NAME_1 \
+   --region=REGION_1 \
+   --network=NETWORK_1 \
+   --asn=PEER_ASN_1
+gcloud compute routers create ROUTER_NAME_2 \
+   --region=REGION_1 \
+   --network=NETWORK_2 \
+   --asn=PEER_ASN_2
+```
+4. Create VPN tunnels
+```
+gcloud compute vpn-tunnels create TUNNEL_NAME_GW1_IF0 \
+    --peer-gcp-gateway=GW_NAME_2 \
+    --region=REGION_1 \
+    --ike-version=IKE_VERS \
+    --shared-secret=SHARED_SECRET \
+    --router=ROUTER_NAME_1 \
+    --vpn-gateway=GW_NAME_1 \
+    --interface=INT_NUM_0
+
+gcloud compute vpn-tunnels create TUNNEL_NAME_GW1_IF1 \
+    --peer-gcp-gateway=GW_NAME_2 \
+    --region=REGION_1 \
+    --ike-version=IKE_VERS \
+    --shared-secret=SHARED_SECRET \
+    --router=ROUTER_NAME_1 \
+    --vpn-gateway=GW_NAME_1 \
+    --interface=INT_NUM_1
+
+gcloud compute vpn-tunnels create TUNNEL_NAME_GW2_IF0 \
+    --peer-gcp-gateway=GW_NAME_1 \
+    --region=REGION_1 \
+    --ike-version=IKE_VERS \
+    --shared-secret=SHARED_SECRET \
+    --router=ROUTER_NAME_2 \
+    --vpn-gateway=GW_NAME_2 \
+    --interface=INT_NUM_0
+
+gcloud compute vpn-tunnels create TUNNEL_NAME_GW2_IF1 \
+    --peer-gcp-gateway=GW_NAME_1 \
+    --region=REGION_1 \
+    --ike-version=IKE_VERS \
+    --shared-secret=SHARED_SECRET \
+    --router=ROUTER_NAME_2 \
+    --vpn-gateway=GW_NAME_2 \
+    --interface=INT_NUM_1
+```
 
 ### VPC network peering
- Makes services available privately across different VPC networks within and across organizations. This allows workloads to communicate in private RFC 1918 space.
+ Makes services available privately across different VPC networks within and across organizations. This allows workloads to communicate in private **RFC 1918** space.
 
-Each site of the peering is set up independently and peering is only established once both sides are configured. The project owner/editor and network admin roles are allowed to perform the configuration. It is important to remember that the CIDR prefixes cannot overlap between peering VPCs' subnets. Once eering has been established, every internal IP becomes accessible across peered networks.
+Each site of the peering is set up independently and peering is only established once both sides are configured. The **project owner/editor** and **network admin** roles are allowed to perform the configuration. It is important to remember that the **CIDR prefixes cannot overlap between peering VPCs' subnets**. Once peering has been established, every **internal IP** becomes accessible across peered networks.
 
 two networks can be peered as long as they **don't have overlapping IP address ranges**. What peering means is that **their route tables will be shared**, and the underlying platform (Google's software-defined network) will be set up so that these two networks can be reached by each another. This effectively means you will have all your subnetworks (layer 2 network domains) across both VPC networks connected via a managed layer 3 router (which you do not need to concern yourself with). 
 
-
-When networks are peered, they can use internal IPs to communicate and save on those egress costs. ⦁	Regular network pricing still applies to all traffic.
+When networks are peered, they can use internal IPs to communicate and save on those egress costs. 
+* Regular network pricing still applies to all traffic.
 
 Decentralized approach to multi project networking.
 
 **VPC Network Peering work accros organisation but too witin project**
+
+VPC peering limitations:
+* No subnet IP range overlap across peered VPC networks
+* Legacy networks are not supported in VPC Network Peering
+* No Compute Engine DNS across projects
+
+VPC Network Peering limits:
+* Maximum number of connections to a single VPC network **25** - The maximum number of networks that can connect to a given VPC network using VPC Network Peering.
+* Maximum number of VM instances in a peering group  **15,500**
+* Subnets and alias ranges
+* ILBs forwarding rules
+* Static and dynamic routes
+
+VPC Network Peering gives you several advantages over using external IP addresses or VPNs to connect networks, including:
+* Network Latency: Public IP networking suffers higher latency than private networking. All peering traffic stays within Google’s network.
+* Network Security: Service owners do not need to have their services exposed to the public Internet and deal with its associated risks.
+* Network Cost: GCP charges [egress bandwidth pricing](https://cloud.google.com/compute/pricing#internet_egress) for networks using external IPs to communicate even if the traffic is within the same zone. If however, the networks are peered they can use internal IPs to communicate and save on those egress costs. [Regular network pricing](https://cloud.google.com/compute/pricing#network) still applies to all traffic.
 
 
 Establish VPC peering
