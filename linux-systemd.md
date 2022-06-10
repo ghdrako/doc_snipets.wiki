@@ -22,6 +22,10 @@ The advantages of systemd:
 * ```/run/systemd/system/```      Systemd unit files created at run time. This directory takes precedence over the directory with installed service unit files.
 * ```/etc/systemd/system/```      Systemd unit files created by systemctl enable as well as unit files added for extending a service. This directory takes precedence over the directory with runtime unit files.
 
+### systemctl
+
+The systemctl utility is for controlling systemd
+
 Command:
 * systemctl start name.service
 * systemctl stop name.service
@@ -75,3 +79,4 @@ man systemd.unit
 * ```path```: Path units are for services that can be started via path-based activation.
 * ```swap```: Swap units contain information about your swap partitions.
 
+Most of the systemd executables are found instead in the ```/lib/systemd/``` directory. Rest in ```/bin``` and ```/sbin```
