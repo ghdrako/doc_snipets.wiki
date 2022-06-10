@@ -68,7 +68,7 @@ man systemd.unit
 ### Types of unit files
 * ```service```: These are the configuration files for services.
 * ```socket```: Sockets can either enable communication between different system services or they can automatically wake up a sleeping service when it receives a connection request.
-* ```slice````: Slice units are used when configuring cgroups.
+* ```slice```: Slice units are used when configuring cgroups.
 * ```mount``` and ```automount```: These contain mount point information for filesystems that are controlled by systemd. Normally, they get created automatically, so you shouldn't have to do too much with them.
 * ```target```: Target units are used during system startup, for grouping units and for providing well-known synchronization points.
 * ```timer```: Timer units are for scheduling jobs that run on a schedule. They replace the old cron system.
