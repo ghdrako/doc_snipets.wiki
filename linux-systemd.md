@@ -69,5 +69,9 @@ man systemd.unit
 * ```service```: These are the configuration files for services.
 * ```socket```: Sockets can either enable communication between different system services or they can automatically wake up a sleeping service when it receives a connection request.
 * ```slice````: Slice units are used when configuring cgroups.
-* 
-![obraz](https://user-images.githubusercontent.com/5157184/173114926-046579f8-a18a-4870-910c-0b7cfac37a4b.png)
+* ```mount``` and ```automount```: These contain mount point information for filesystems that are controlled by systemd. Normally, they get created automatically, so you shouldn't have to do too much with them.
+* ```target```: Target units are used during system startup, for grouping units and for providing well-known synchronization points.
+* ```timer```: Timer units are for scheduling jobs that run on a schedule. They replace the old cron system.
+* ```path```: Path units are for services that can be started via path-based activation.
+* ```swap```: Swap units contain information about your swap partitions.
+
