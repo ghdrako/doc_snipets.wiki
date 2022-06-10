@@ -1,6 +1,17 @@
 * https://docs.fedoraproject.org/en-US/quick-docs/understanding-and-administering-systemd/
 
 
+The advantages of systemd:
+* simplicity - simpler script,  we have a much cleaner way of killing processes - all processes that are associated with that service will also get terminated.
+* consistency - same commands on all Linux distros. 
+* performance - can start services in parallel,
+* security
+
+
+/etc/systemd/system.conf - sets the configuration for the systemd init process. Information '''man systemd-system.conf''' '''apropos systemd''' or ```man -k systemd''' -find all pages that match the systemd string
+
+
+
 /etc/systemd/system/ - tu wrzucamy *.service np cloud-sql-proxy.service stunnel.service itd
 
 
@@ -44,3 +55,19 @@ ExecStart=/usr/bin/sleep infinity
 [Install]
 WantedBy=multi-user.target
 ```
+
+The systemd init system controls system and service operations with various types of unit files. Each unit file has a filename with a filename extension that describes which type of unit it is.
+
+The ```/lib/systemd/system/``` directory is the default location for unit files that either come with the operating system or come with any packages that you might install.
+
+When you'll either need to modify some of these unit files or even create your own ou'll do that in the ```/etc/systemd/system/``` directory. Any unit files in this directory that have the same name as unit files in ```/lib/systemd/system/``` take precedence.
+```
+man systemd.unit
+```
+
+### Types of unit files
+* ```service```: These are the configuration files for services.
+* ```socket```: Sockets can either enable communication between different system services or they can automatically wake up a sleeping service when it receives a connection request.
+* ```slice````: Slice units are used when configuring cgroups.
+* 
+![obraz](https://user-images.githubusercontent.com/5157184/173114926-046579f8-a18a-4870-910c-0b7cfac37a4b.png)
