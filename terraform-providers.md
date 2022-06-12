@@ -93,3 +93,18 @@ resource "azurerm_resource_group" "examples" {
   location = "West Europe"
 }
 ````
+````
+provider "docker" {} 
+resources "docker image" "terraform_centos" {
+  name = "centos:7"
+  keep_localy = true
+} 
+resources "docker container" "centos" {
+  image = docker_image.terraform_centos.latest
+  name = "terraform_centos" 
+  start = true
+  command = ["/bin/sleep", "500"] 
+} 
+
+
+````
