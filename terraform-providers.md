@@ -106,5 +106,5 @@ resources "docker container" "centos" {
   command = ["/bin/sleep", "500"] 
 } 
 
-
+docker ps
 ````
