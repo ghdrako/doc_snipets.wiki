@@ -107,6 +107,7 @@ resources "docker_container" "centos" {
   start = true
   command = ["/bin/sleep", "500"] 
 } 
+
 terraform apply
 terraform state list
 terraform state show docker_container.centos
