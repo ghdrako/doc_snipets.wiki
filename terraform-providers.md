@@ -1,4 +1,5 @@
 ````
+main. tf:
 terraform {
   required_version = ">= 1.0"
   required_providers {
@@ -94,6 +95,7 @@ resource "azurerm_resource_group" "examples" {
 }
 ````
 ````
+main.tf:
 provider "docker" {} 
 resources "docker image" "terraform_centos" {
   name = "centos:7"
@@ -105,6 +107,7 @@ resources "docker container" "centos" {
   start = true
   command = ["/bin/sleep", "500"] 
 } 
+terraform apply
 
 docker ps
 ````
