@@ -97,17 +97,21 @@ resource "azurerm_resource_group" "examples" {
 ````
 main.tf:
 provider "docker" {} 
-resources "docker image" "terraform_centos" {
+resources "docker_image" "terraform_centos" {
   name = "centos:7"
   keep_localy = true
 } 
-resources "docker container" "centos" {
+resources "docker_container" "centos" {
   image = docker_image.terraform_centos.latest
   name = "terraform_centos" 
   start = true
   command = ["/bin/sleep", "500"] 
 } 
 terraform apply
-
+terraform state list
+terraform state show docker_container.centos
+docker ps
+terraform state rm docker_container.centos
+terraform destroy
 docker ps
 ````
