@@ -112,6 +112,6 @@ terraform state list
 terraform state show docker_container.centos
 docker ps
 terraform state rm docker_container.centos
-terraform destroy
+terraform destroy #not remove centos because are unregister
 docker ps
 ````
