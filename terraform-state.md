@@ -10,7 +10,7 @@ $ terraform state show docker_container.centos # show info about resource
 
 
 ```
-* **terraform state rm** command is use to "forgot"/untrack resource from terraform state
+* **terraform state rm** command is use to "forgot"/untrack/unmanage resource from terraform state
 ```
 terraform state rm 'packet_device.worker'
 ```
