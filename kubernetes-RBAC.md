@@ -91,6 +91,54 @@ kubectl describe role read-only # show role details
 #### Referring to subjects
 #### Aggregated ClusterRoles
 
+```
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: list-pods
+  namespace: rbac-example
+  labels:
+    rbac-pod-list: "true"
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - list
+```
+```
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: delete-services
+  namespace: rbac-example
+  labels:
+    rbac-service-delete: "true"
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - services
+  verbs:
+  - delete
+```
+
+```
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: pods-services-aggregation-rules
+  namespace: rbac-example
+aggregationRule:
+  clusterRoleSelectors:
+  - matchLabels:
+    rbac-pod-list: "true"
+  - matchLabels:
+    rbac-service-delete: "true"
+rules: []
+```
+
 #### Creating Role
 ```
 $ kubectl create role read-only --verb=list,get,watch \
