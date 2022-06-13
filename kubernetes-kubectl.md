@@ -54,6 +54,9 @@ kubectl apply -f ./dir                         # create resource(s) in all manif
 kubectl apply -f https://git.io/vPieo          # create resource(s) from url
 kubectl create deployment nginx --image=nginx  # start a single instance of nginx
 
+# Run Pod
+kubectl run nginx --image=nginx --restart=Never
+
 # create a Job which prints "Hello World"
 kubectl create job hello --image=busybox:1.28 -- echo "Hello World"
 
