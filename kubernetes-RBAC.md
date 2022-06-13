@@ -84,6 +84,37 @@ rules:
 #### Referring to subjects
 #### Aggregated ClusterRoles
 
+#### Creating Role
+```
+$ kubectl create role read-only --verb=list,get,watch \
+--resource=pods,deployments,services
+```
+or 
+```
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+name: read-only
+rules:
+- apiGroups:
+- ""
+resources:
+- pods
+- services
+verbs:
+- list
+- get
+- watch
+- apiGroups:
+- apps
+resources:
+- deployments
+verbs:
+- list
+- get
+- watch
+```
+
 #### Default User-Facing Roles
 
 Default ClusterRole | Description
