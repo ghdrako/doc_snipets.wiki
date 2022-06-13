@@ -90,6 +90,8 @@ kubectl describe role read-only # show role details
 
 #### Referring to subjects
 #### Aggregated ClusterRoles
+Existing ClusterRoles can be aggregated to avoid having to redefine a new,
+composed set of rules that likely leads to duplication of instructions.
 
 ```
 apiVersion: rbac.authorization.k8s.io/v1
