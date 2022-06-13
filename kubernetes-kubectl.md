@@ -59,7 +59,7 @@ kubectl run nginx --image=nginx --restart=Never
 kubectl get pods
 kubectl logs <pod name>
 kubectl logs <pod name> -c <container name> # if more then one contener in pod
-kubctl exec -t <pod name> bash 
+kubctl exec -it <pod name> bash  # exec bash console on running pod container
 
 # create a Job which prints "Hello World"
 kubectl create job hello --image=busybox:1.28 -- echo "Hello World"
