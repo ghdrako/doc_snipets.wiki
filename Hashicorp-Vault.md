@@ -129,6 +129,7 @@ $ vault write -f auth/approle/role/my-role/secret-id # Get a SecretID of the App
 ```
 
 ```
+# licznik uzyc secret_id - moze byc np 1 i nie da sie uzyc kolejny raz
 $role_id=$(vault read auth/approle/role/<approle name>/role-id)
 $secret_id=$(vault write -force auth/approle/role/<approle name>/secret-id)
 vault write auth/approle/login role_id="$role_id" secret_id="$secret_id"
