@@ -45,6 +45,26 @@ easy-to-use, serverless migration tool that provides minimal downtime database m
 
 DMS currently focuses on homogeneous migrations—that is, migrations across compatible database engines, which don’t require transformations such as schema conversion from source to destination. In this case, the goal of the migration is for the migrated database to be as close as possible to a copy of the source database, available in the Cloud SQL destination.
 
+### Certyficate
+#### Server certificates
+```
+gcloud beta sql ssl server-ca-certs list --instance=INSTANCE_NAME    #  information about the service certificate: 
+gcloud beta sql ssl server-ca-certs create --instance=INSTANCE_NAME  #  Create a server certificate
+gcloud beta sql ssl server-ca-certs list --format="value(cert)" \
+--instance=INSTANCE_NAME > FILE_PATH/FILE_NAME.pem                   # Download the certificate information to a local PEM file
+```
+#### Client certyficate
+```
+gcloud sql ssl client-certs create CERT_NAME client-key.pem \    
+--instance=INSTANCE_NAME                                             # Create a client certificate
+
+gcloud sql ssl client-certs describe CERT_NAME \
+--instance=INSTANCE_NAME \
+--format="value(cert)" > client-cert.pem                             # Retrieve the public key for the certificate you just created and copy it into the client-cert.pem
+
+gcloud sql instances describe INSTANCE_NAME \                      
+--format="value(serverCaCert.cert)" > server-ca.pem                   # Copy the server certificate into the server-ca.pem
+```
 
 ### Replication
 Cloud SQL supports the following types of replicas:
@@ -63,11 +83,10 @@ CREATE TABLE london1 (start_station_name VARCHAR(255), num INT);
 USE bike;
 CREATE TABLE london2 (end_station_name VARCHAR(255), num INT);
 ```
----------------------------------
+
 Upload CSV files to tables
 
 In your Cloud SQL instance page, click IMPORT.
 In the Cloud Storage file field, click Browse, and then click the arrow opposite your bucket name, and then click start_station_data.csv. Click Select.
 Select the bike database and type in "london1" as your table.
 Click Import:
---------------------------------
