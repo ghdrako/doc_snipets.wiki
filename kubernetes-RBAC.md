@@ -23,7 +23,7 @@ kubectl create serviceaccount build-bot # create sa
 kubectl describe serviceaccount build-bot
 kubectl get secrets
 ```
-```
+
 # Assigning a Service Account to a Pod
 ```
 kubectl run build-observer --image=alpine --restart=Never \
@@ -37,7 +37,7 @@ metadata:
 name: build-observer
 spec:
 serviceAccountName: build-bot
-
+...
 ```
 ### RBAC API Primitives
 * Role: The Role API primitive declares the API resources and their operations this rule should operate on.
