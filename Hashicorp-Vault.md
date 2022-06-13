@@ -79,6 +79,9 @@ Register an approle auth backend using a self-chosen name (e.g. Jenkins). This a
 * How long should the secret_id live (can be indefinite)
 * how often can one use a token that is obtained via this backend
 * which IP addresses can obtain a token using role-id and secret-id?
+
+#### Take token to authenticate in Vault
+
 ```
 $ vault write auth/approle/login \
     role_id=db02de05-fa39-4855-059b-67221c5c2f63 \
@@ -107,4 +110,20 @@ curl \
     "client_token": "98a4c7ab-b1fe-361b-ba0b-e307aacfd587"
   }
 }
+```
+
+#### Using  AppRole
+https://www.vaultproject.io/docs/auth/approle
+```
+$ vault auth enable approle
+$ vault write auth/approle/role/my-role \
+    secret_id_ttl=10m \
+    token_num_uses=10 \
+    token_ttl=20m \
+    token_max_ttl=30m \
+    secret_id_num_uses=40
+
+$ vault read auth/approle/role/my-role/role-id       # Get a RoleID of the AppRole
+$ vault write -f auth/approle/role/my-role/secret-id # Get a SecretID of the AppRole
+
 ```
