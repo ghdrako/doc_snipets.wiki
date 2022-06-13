@@ -134,7 +134,3 @@ $role_id=$(vault read auth/approle/role/<approle name>/role-id)
 $secret_id=$(vault write -force auth/approle/role/<approle name>/secret-id)
 vault write auth/approle/login role_id="$role_id" secret_id="$secret_id"
 ```
-```
-vault write -force auth/approle/role/<approle-name>/secret-id
-
-```
