@@ -37,7 +37,7 @@ metadata:
 name: build-observer
 spec:
 serviceAccountName: build-bot
-...
+
 ```
 ### RBAC API Primitives
 * Role: The Role API primitive declares the API resources and their operations this rule should operate on.
