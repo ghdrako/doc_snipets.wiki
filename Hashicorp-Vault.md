@@ -73,3 +73,38 @@ Tokens can be used directly or auth methods can be used to dynamically generate 
 Token Types
 * service tokens and 
 * batch tokens
+
+### App Role
+Register an approle auth backend using a self-chosen name (e.g. Jenkins). This approle is identified by a **role-id** and secured with a **secret_id**. If you have both of those values you can ask Vault for a token that can be used to access vault. When registering the approle backend you can set a couple of different parameters:
+* How long should the secret_id live (can be indefinite)
+* how often can one use a token that is obtained via this backend
+* which IP addresses can obtain a token using role-id and secret-id?
+```
+$ vault write auth/approle/login \
+    role_id=db02de05-fa39-4855-059b-67221c5c2f63 \
+    secret_id=6a174c20-f6de-a53c-74d2-6018fcceff64
+
+Key                Value
+---                -----
+token              65b74ffd-842c-fd43-1386-f7d7006e520a
+token_accessor     3c29bc22-5c72-11a6-f778-2bc8f48cea0e
+token_duration     20m0s
+token_renewable    true
+token_policies     [default]
+```
+```
+curl \
+    --request POST \
+    --data '{"role_id":"988a9df-...","secret_id":"37b74931..."}' \
+    http://127.0.0.1:8200/v1/auth/approle/login
+{
+  "auth": {
+    "renewable": true,
+    "lease_duration": 2764800,
+    "metadata": {},
+    "policies": ["default", "dev-policy", "test-policy"],
+    "accessor": "5d7fb475-07cb-4060-c2de-1ca3fcbf0c56",
+    "client_token": "98a4c7ab-b1fe-361b-ba0b-e307aacfd587"
+  }
+}
+```
