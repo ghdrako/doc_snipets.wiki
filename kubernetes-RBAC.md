@@ -77,6 +77,13 @@ rules:
   verbs: ["get", "watch", "list"]
 ```
 
+
+```
+kubectl get roles # list roles
+kubectl describe role read-only # show role details
+```
+
+
 ### RoleBinding and ClusterRoleBinding
 
 #### Referring to resources
