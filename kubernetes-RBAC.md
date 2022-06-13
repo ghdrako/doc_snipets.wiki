@@ -97,22 +97,22 @@ metadata:
 name: read-only
 rules:
 - apiGroups:
-- ""
-resources:
-- pods
-- services
-verbs:
-- list
-- get
-- watch
+  - ""
+  resources:
+  - pods
+  - services
+  verbs:
+  - list
+  - get
+  - watch
 - apiGroups:
-- apps
-resources:
-- deployments
-verbs:
-- list
-- get
-- watch
+  - apps
+  resources:
+  - deployments
+  verbs:
+  - list
+  - get
+  - watch
 ```
 
 #### Default User-Facing Roles
