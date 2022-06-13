@@ -67,3 +67,8 @@ Strong Global Cosistency
 * Object listing
 * Granting access to resource
 
+
+```
+gcloud config set project PROJECT
+gsutil cp gs://[BUCKET_NAME]/[OBJECT_NAME] [SAVE_TO_LOCAL_LOCATION] # download the object to local location
+```
