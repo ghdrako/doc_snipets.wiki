@@ -3,6 +3,8 @@ GCS stores a different form of data known as **unstructured data**, as it cannot
 data into rows and tables. It will only store a **sequence of bytes**, exactly the way you store
 it.
 
+Object-based storage is accessible programmatically versus block storage which can only be accessed via an operating system. Object-based storage is also flat in nature; it does not have the hierarchical structure of file systems.
+
 **Objects** stored in **bucket**.
 
 **Object Lifecycle Management (OLM)** that allows you to define conditions for your data that, when met,
