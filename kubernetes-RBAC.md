@@ -1,5 +1,49 @@
 Role-based access control (RBAC) is a method of regulating access to computer or network resources based on the roles of individual users within your organization.
 
+RBAC consists of three key building blocks: **Subject, API Resource, Operations(Verbs)***.Together, they connect API primitives and their allowed operations to the so-called subject which is a user, a group, or a ServiceAccount.
+
+* Subject: The user or process that wants to access a resource.
+* Resource: The Kubernetes API resource type e.g. a Deployment or node.
+* Verb: The operation that can be executed on the resource e.g. creating a Pod, or deleting a Service.
+
+#### Creating a Subject
+user account, service account, or a group can use as subject.
+
+User Accoutns
+Authentication strategy | Description
+----------------------- | -----------
+X.509 client certificate | Uses an OpenSSL client certificate to authenticate.
+Basic authentication | Uses username and password to authenticate.
+Bearer tokens | Uses OpenID (a flavor of OAuth2) or webhooks as a way to authenticate.
+
+
+Service Account
+```
+kubectl create serviceaccount build-bot # create sa
+kubectl describe serviceaccount build-bot
+kubectl get secrets
+```
+```
+# Assigning a Service Account to a Pod
+```
+kubectl run build-observer --image=alpine --restart=Never \
+--serviceaccount=build-bot
+```
+or
+```
+apiVersion: v1
+kind: Pod
+metadata:
+name: build-observer
+spec:
+serviceAccountName: build-bot
+...
+```
+### RBAC API Primitives
+* Role: The Role API primitive declares the API resources and their operations this rule should operate on.
+* RoleBinding: The RoleBinding API primitive binds the Role to the subject(s). It is the glue for making the rules active.
+
+ 
 ### Role and ClusterRole
 A **Role** always sets permissions within a particular [namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces); when you create a Role, you have to specify the **namespace** it belongs in.
 
@@ -39,3 +83,12 @@ rules:
 
 #### Referring to subjects
 #### Aggregated ClusterRoles
+
+#### Default User-Facing Roles
+
+Default ClusterRole | Description
+------------------- | ------------
+cluster-admin | Allows read- and write-access to resources across all namespaces.
+admin | Allows read- and write-access to resources in namespace including Roles and RoleBindings.
+edit | Allows read- and write-access to resources in namespace except Roles, and RoleBindings. Provides access to Secrets.
+view | Allows read-only access to resources in namespace except Roles, RoleBindings, and Secrets.
