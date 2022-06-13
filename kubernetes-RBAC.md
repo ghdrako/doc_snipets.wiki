@@ -122,6 +122,33 @@ rules:
   - watch
 ```
 
+#### RoleBuinding
+```
+# Create
+kubectl create rolebinding read-only-binding --role=read-only -
+-user=johndoe
+```
+or 
+```
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-only-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: read-only
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: User
+  name: johndoe
+```
+```
+kubectl get rolebindings # list role buinding
+kubectl describe rolebinding read-only-binding # show detail rolebinding
+```
+
+
 #### Default User-Facing Roles
 
 Default ClusterRole | Description
