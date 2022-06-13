@@ -62,7 +62,7 @@ CREATE TABLE london1 (start_station_name VARCHAR(255), num INT);
 
 USE bike;
 CREATE TABLE london2 (end_station_name VARCHAR(255), num INT);
-
+```
 ---------------------------------
 Upload CSV files to tables
 
@@ -71,4 +71,3 @@ In the Cloud Storage file field, click Browse, and then click the arrow opposite
 Select the bike database and type in "london1" as your table.
 Click Import:
 --------------------------------
-```
