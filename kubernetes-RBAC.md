@@ -94,7 +94,7 @@ or
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-name: read-only
+  name: read-only
 rules:
 - apiGroups:
   - ""
