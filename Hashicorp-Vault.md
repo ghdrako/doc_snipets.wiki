@@ -48,8 +48,9 @@ vault auth enable userpass
 vault login -method=github token=<token>
 ```
 
-* AppRole  https://www.vaultproject.io/docs/auth/approle
-
+* AppRole  
+  * https://www.vaultproject.io/docs/auth/approle
+  * https://www.hashicorp.com/blog/authenticating-applications-with-vault-approle
 The approle auth method allows machines or apps to authenticate with Vault-defined roles.
 
 An "AppRole" represents a set of Vault policies and login constraints that must be met to receive a token with those policies. The scope can be as narrow or broad as desired. An AppRole can be created for a particular machine, or even a particular user on that machine, or a service spread across machines. The credentials required for successful login depend upon the constraints set on the AppRole associated with the credentials.
