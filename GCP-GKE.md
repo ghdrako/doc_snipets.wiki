@@ -12,3 +12,6 @@ kubectl - tool to administer inside cluster. But is not for create cluster, chan
 gcloud container clusters resize #  increase the number of nodes in the
 cluster
 ```
+
+### Node pool
+Node pools is subset of node clusters that share configuration ex ammout of memory,cpu generation 
