@@ -24,8 +24,8 @@ kubectl config view
 
 
 
-
-kubernetes kubectl https://kubernetes.io/docs/reference/kubectl/cheatsheet/
+* https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands
+* kubernetes kubectl https://kubernetes.io/docs/reference/kubectl/cheatsheet/
 
 ```
 kubectl --help
@@ -73,6 +73,11 @@ kubectl set image deployment nginx nginx=nginx:1.19.0 --record
 kubectl rollout status deployment 
 kubectl rollout history deployment nginx
 kubectl rollout undo deployment nginx –to-revision=1
+kubectl rollout restart deployment/abc  # restart deployment without change configuration
+kubectl rollout restart deployment --selector=app=nginx # Restart deployments with the app=nginx label
+kubectl rollout history deployment/abc # View the rollout history of a deployment
+kubectl rollout history daemonset/abc --revision=3 # View the details of daemonset revision 3
+
 ```
 ```
 kubectl apply -f ./my-manifest.yaml            # create resource(s)
