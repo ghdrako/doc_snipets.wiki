@@ -71,7 +71,7 @@ spec:
   - containerPort: 80
 ```
 
-#### DNS
+#### [DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
 In general a Pod has the following DNS resolution:
 ```
 pod-ip-address.my-namespace.pod.cluster-domain.example.
