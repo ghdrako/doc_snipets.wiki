@@ -1,3 +1,16 @@
+kubectl - tool to administer inside cluster. But is not for create cluster, change cluster shape
+
+```
+kubectl [command] [type] [name] [flags]
+
+[command] - What do you want to do ? get/describe/logs/exec/...
+[type] - on what type of object pods/deployments/nodes/...
+[name] - what is the object name
+
+kubectl get pods -o=yaml
+kubectl get pod my-test-app -o=wide
+
+```
 ### Configuration
 $HOME/.kube/config
 
