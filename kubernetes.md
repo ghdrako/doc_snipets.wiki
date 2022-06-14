@@ -71,6 +71,31 @@ spec:
   - containerPort: 80
 ```
 
+#### DNS
+In general a Pod has the following DNS resolution:
+```
+pod-ip-address.my-namespace.pod.cluster-domain.example.
+```
+For example, if a Pod in the default namespace has the IP address 172.17.0.3, and the domain name for your cluster is cluster.local, then the Pod has a DNS name:
+```
+172-17-0-3.default.pod.cluster.local.
+```
+Any Pods exposed by a Service have the following DNS resolution available:
+```
+pod-ip-address.service-name.my-namespace.svc.cluster-domain.example.
+```
+Kazdy pod ma skonfigurowanego DNS-a w oparciu o resolv.conf
+```
+/etc/resolve.conf
+```
+
+Pody maja przypisany adres DNS - adres IP oddzielony myslnikami
+```
+curl http://<ip oddzielone ->.<namespace>.<usluga np pod svg>.<nazwa klastra>
+curl http://10-1-1-19.default.pod.cluster.local:8888
+
+```
+
 ### Controler objects types
 * Deployment
 * StatefulSet
