@@ -39,6 +39,17 @@ kubectl get pods --selector=app=nginx
 ```
 ### Pod
 Pods are ephemeral
+
+Pod phases:
+* **Pending** - when images are being pulled from the repository, the pod will be in the pending phase.
+* **Running** - container are creating
+* **Succeeded** - terminate sucesfull and not be restarted
+* **Failed** - container terminated with fail
+* **Unknown** - pod canno't be retrive - example comunication error between master and kubelet
+* **CrashLoopBackOff** - means that one of the containers in the pod exited unexpectedly, even after it was restarted at least once. Usually, CrashLoopBackOff means that the pod isn't configured correctly. 
+* 
+
+
 ```
 apiVersion: apps/v1
 kind: Pod
