@@ -107,3 +107,16 @@ There are three initial namespaces in a cluster.
 * kube-public - for objects that are publicly readable to all users.
 
 
+### Service
+Service is a static IP address that represent service or function in your infrastructure.
+Natwork abstraction of set of pods to deliver 
+Service is a set of Pods and policy to acces that pods. Pods are selected using label selector.
+Whenewer service is created kubernetes create edpoints to selected pods by created enpoint resources.
+By default, the master assigns a virtual IP address, also known as a cluster IP. To the service from internal IP tables.
+With GKE, this is a sign from the clusters VPC network.
+
+Overall, a service provides durable endpoints for Pods. These end points can be accessed by exposing the service internally,
+within a cluster Or externally to the outside world.
+
+### Volume
+
