@@ -1,3 +1,17 @@
+### Configuration
+$HOME/.kube/config
+
+Config file contains:
+* Target cluster name
+* Credentials for the cluster
+
+```
+kubectl config view
+```
+
+
+
+
 kubernetes kubectl https://kubernetes.io/docs/reference/kubectl/cheatsheet/
 
 ```
