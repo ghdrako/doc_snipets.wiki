@@ -80,6 +80,16 @@ kubectl rollout history daemonset/abc --revision=3 # View the details of daemons
 
 ```
 ```
+kubectl scale [--resource-version=version] [--current-replicas=count] --replicas=COUNT (-f FILENAME | TYPE NAME)
+kubectl scale --replicas=3 -f foo.yaml
+kubectl scale --replicas=3 deployment my-deployment
+kubectl scale <CONTROLLER> my-app --replicas 4
+kubectl get <CONTROLLER>  my-app
+kubectl autoscale deployment my-app --max 6 --min 4 --cpu-percent 50 # kubectl autoscale command create HorizontalPodAutoscaler
+kubectl get hpa # get info about HorizontalPodAutoscaler
+kubectl get hpa <HPA_NAME>  -o yaml
+```
+```
 kubectl apply -f ./my-manifest.yaml            # create resource(s)
 kubectl apply -f ./my1.yaml -f ./my2.yaml      # create from multiple files
 kubectl apply -f ./dir                         # create resource(s) in all manifest files in dir
