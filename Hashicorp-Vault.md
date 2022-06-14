@@ -152,6 +152,7 @@ path "secrets/prod/app/newapp2/" {  
 capabilities = ["list"]
 }
 --
+```
 Powyższa polityka daje również prawa do tworzenia podścieżek w 
 ścieżce secrets/prod/app/newapp/ . Jak widać należy wyspecyfikować 
 każdą ścieżkę z osobna.
@@ -165,4 +166,5 @@ update | POST/PUT
 delete | DELETE
 list | LIST
 
+Szczegółowe omówienie każdego z praw znajduje się [policies](https://www.vaultproject.io/docs/concepts/policies.html#capabilities), a szczegółowe omówienie składni polityk [policy-syntax](https://www.vaultproject.io/docs/concepts/policies.html#policy-syntax).
 
