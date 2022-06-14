@@ -139,3 +139,30 @@ Lita przypisanych polityk do usera/approli
 ```
 vault read auth/token/lookup-self -field=policies
 ```
+
+### HCL
+W przypadku Vaulta język HCL wykorzystywany jest do opisu polityk ACL (ACL policies). Przy pomocy tych polityk opisywane są ścieżki oraz 
+prawa do tych ścieżek.Przedstawiona przykładowa polityka definiuje prawa (capabilities) do tworzenia, odczytywania, aktualizacji,
+ kasowania i listowania sekretów w ścieżce secrets/prod/app/newapp/* oraz listowania zawartości ścieżki secrets/prod/app/newapp2:
+```
+path "secrets/prod/app/newapp/*" {  
+capabilities = ["create", "read", "update", "delete", "list"]
+}
+path "secrets/prod/app/newapp2/" {  
+capabilities = ["list"]
+}
+--
+Powyższa polityka daje również prawa do tworzenia podścieżek w 
+ścieżce secrets/prod/app/newapp/ . Jak widać należy wyspecyfikować 
+każdą ścieżkę z osobna.
+W tabeli zestawiono mapowanie praw do odpowiadających im wywołań http.
+
+Capability | Associated HTTP verbs
+-- | --
+create | POST/PUT
+read | GET
+update | POST/PUT
+delete | DELETE
+list | LIST
+
+
