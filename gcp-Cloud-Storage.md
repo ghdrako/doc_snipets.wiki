@@ -72,3 +72,13 @@ Strong Global Cosistency
 gcloud config set project PROJECT
 gsutil cp gs://[BUCKET_NAME]/[OBJECT_NAME] [SAVE_TO_LOCAL_LOCATION] # download the object to local location
 ```
+
+#### Object holds
+Cloud Storage offers the following types of holds:
+* Event-based holds
+* Temporary holds
+Use event-based holds in conjunction with [retention policies](https://cloud.google.com/storage/docs/bucket-lock#overview) to control retention based on the occurrence of some event, such as holding loan documents for a certain period after loan was paid. Temporary holds can be used for regulatory or legal purposes, such as holding trading documents for legal investigation.
+```
+gsutil retention event-default STATE gs://BUCKET_NAME # STATE set to use default event-based holds or release to not use default event-based holds.
+gsutil retention HOLD_TYPE STATE gs://BUCKET_NAME/OBJECT_NAME # HOLD_TYPE event/temp
+```
