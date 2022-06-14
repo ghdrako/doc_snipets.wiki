@@ -70,6 +70,16 @@ spec:
   ports:
   - containerPort: 80
 ```
+#### Assigning Pods to Nodes
+Use any of the following methods to choose where Kubernetes schedules specific Pods:
+* [nodeSelector](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector) field matching against 
+* [node labels](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#built-in-node-labels)
+* [Affinity and anti-affinity](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity)
+* [nodeName](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename) field
+
+
+#### Pod disruption budgets
+As an application owner, you can create a PodDisruptionBudget (PDB) for each application. A PDB limits the number of Pods of a replicated application that are down simultaneously from voluntary disruptions. For example, a quorum-based application would like to ensure that the number of replicas running is never brought below the number needed for a quorum. A web front end might want to ensure that the number of replicas serving load never falls below a certain percentage of the total.
 
 #### [DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
 In general a Pod has the following DNS resolution:
