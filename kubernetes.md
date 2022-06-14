@@ -1,5 +1,5 @@
 Master node:
-* **API server**: Exposes the Kubernetes API. It is the frontend of the control plane.
+* **API server**: Exposes the Kubernetes API. It is the frontend of the control plane. In example kubectl transform commands to API request to kube apiserver and convert respons to kubectl response
 * **Controller manager**: Multiple controllers are responsible for the overall health of the cluster.
 * **etcd**: A database that hosts the cluster state information.
 * **Scheduler**: Responsible for placing the Pods across the nodes to balance resource consumption
