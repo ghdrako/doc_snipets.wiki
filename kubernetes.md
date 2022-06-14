@@ -22,9 +22,31 @@ Types of services
 * LoadBalancer
 * ExternalName
 
-
-
-Deployment 
+### Pod
+```
+apiVersion: apps/v1
+kind: Pod
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+  ports:
+  - containerPort: 80
+```
+### Deployment
+* Roll out updates to the Pods  - in old replica set close pods and in new open newer
+* Roll back Pods to the previous revision
+* Scale or autoscale Pods
+* well-suited for stateless application 
+* States
+  * progressing states
+  * complete state
+  * failed state
+ 
 ```
 apiVersion: apps/v1
 kind: Deployment
