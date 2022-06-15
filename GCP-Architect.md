@@ -332,5 +332,115 @@ Scaling:
 * **Scaling out** = adding more components in parallel to spread out a load. 
 * **Scaling up** = making a component bigger or faster so that it can handle more load.
 
+### 2022-06-15
+Artifactory registry nowszy Cloud Registry
+
+jak cannary na mmig na kubernetes
+na mig zwykly roling update zaaplikwac tylko na czesc istancji
+jak zdeplojowac , jak to zrobic bezpiecznie i jakcsie wycofac
+
+rollnack w mig znowu manualny - zatrzymujemy rollaut nowej wersji i uruchomiacie rollout starej wersji 
+
+W gcp nie musicie powiadamac ze robicie testy penetracyjne co nie jest standardem. Skanery na zewnatrz z Internetu.
+
+blu-green - szybkie przelaczenie - nie dobry dla dlugo dzialJACYCH TRANZAKCJI
+ROLLING DEPLOYMENT MODEL = ROLLING UPDATE ZAMIANA JENDEGO NA DRUGI -tworymy nowy i usuwamy stary, moze byc to grupa aby przyspieszyc
 
 
+rolling update to mig
+praktywnie
+oportunistycznie
+jak to robic po kilka
+https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups
+
+
+jesli 100VMs - cattle bydlo a nie pets
+pet to trobleshuting, backupy, long running
+cattle - wyrzucmy jedna dodajemy druga 
+
+zwiekszenie pmieci w cloudsql - restart bazy
+
+SLA - cos co z klientem podpisuje i zlamanie to kary
+SLO - bardziej agresywnie niz SLA i pod to roimy monitoring. Bo jesli nastopi degradacja to zlamiemy SLA - monitoring nas powiadomi
+
+infrastruktua - pule,nody - ala tworzenia vm-ek - interakcja z gcp
+
+
+gcp sri ebooks
+
+binary authorization - specyficzne rozwiazanie dla kubernetesa. Jesli tworzymy klastery to mowimmy aby byl stworzony w trybie binary authorization - wymagamy pewnyc rzeczy od image ktore moga byc zdeployowane na klastrze. Tworzymy polityke np pozwalam na deploy image ktore spelniaja moje wymagania typu wersji runtime . Image idzie przez sciezke to zbiera atestacje .Jesli spelnia to dostaje podpisy. I jak przychodzi to mechanizm binary authorization bo dopusci
+
+CSEK customer suplied encryption key
+CMEk customer  managment encryption key
+
+Zarzadzac kluczami ale trzymac w chmurze to CMEK - tworzymw w KMS tworzymykeyrin - katalog na nasze klucze
+jak sa chronione hadwarowo hms czy softwarowo, jak rotowac
+
+CSEK - mamy swoj mechaniz zarzadzane klucami i tylko w momecie szyfrowania sa wysylane do googla - tylko dla kilku uslug vm,buckety,biqquery
+
+Partner Interconnect SLA jest rozbity na Googla i Parn\tnera
+Dedicate to SLA czysto googlowe
+
+phisica conectivity, private = interconnect
+
+BigQuery - dry run ilosc danych i sprawdzic w kalkulatorze
+Jak zoptymalizowac zapytania
+Zasady
+W GQ limit clouse - ograniczyc ilosc danych ktorych wypluje limit 100 ale aby dostac te 100 nic nie zmieni ilosc danych przeprocesowanych bedzie taka sama
+Unikanie select *
+Mozliwosc partycjonowania - time based - po dacie sie expirowal , odpalac zapytaniaco miesiac - partycjonowanie bedzie rozwiazanie
+--------------
+Case Study
+
+Mountskirt Games
+sac w GCP mobile games
+
+
+ingres - servic dla serwisow
+
+Spner - > 60 TB wyrosniecie, baza relacujna,global
+
+jak deployuje, scaluje
+w kubernetesi i infrastruktura i workload
+jak ustawic jak z
+
+komendy jak zmienic ilosc nodow
+jak wlaczyc autoskalowanie
+
+montkirt games - szczegole nrodzjae nodow premptible, nodow z GPu - to node pool
+node poll- to template - okrela rodaj vm-ek wewnatrz nodepooli - wszystkie beda identyczne
+jak dodac kolejna node poole
+
+wybor nodepoll przez microservice
+pod affinity, node affinity,tainty
+sklejac rozne workloady lub rozszczepiac np webserwer i cache - sklejanie albo w ramach jednego poda a jesli sa osobnymi podami to reguly affinity
+antiaffinity - rozrzuanie microserwisow - np microserwisy w innych zonach wymuszenie
+
+tainty - zrobic na nodach - oznaczamy jako trendowate - nie scheduluj tm nic kubernetesie. Dopiero w definicji deploymentu okreslam ktore sa odporne na tainty. Np drogie node poole tylko wybrane workloady
+
+relesy nowych wersji w kubernetesie
+cunary relesse, zwykly rollout, blue-grine - inaczej robimy inne komendy inaczej ogarniamy service
+bo serwis zbiera pody z labelami
+np doklejac pody do istniejacego serwisu, wprowadzic nowa wersje serwisu i sie przelaczyc w blue-green
+nowe wersje -CI/CD - csr - repo codu git zaradzany -> budujemy-> cloud build -> container registry (artifact registry -szersz wieciej artefaktow mozna wrzucac bo w container registry tylko obrazy)-> deploy-> srodowisko testowe-> skanowanie artefaktow np pod katem zagrozen -> dodawac atestacje dla binary autorization -(CD) -> usluga cloud Deploy - nowa usluga ge
+cloud build -triggery - reagowac cos ie dzieje w csr repository np commit wypchniecie nowej wersji codu to cos ma sie zadziac - wybudza i buduje artefact
+
+
+GPU,preemtible z GPU,preemptible - node pool
+
+
+Migrate workload to gke - vm-ka jest konwertowana do kontenera  Migrate for gke - usluga do skonteneryzowania vm-ki
+https://cloud.google.com/kubernetes-engine/docs/concepts/migration
+
+telemetry - cloud monitorin
+logi w kubernetesie - pody wysylane do noda i d cloud logingu
+
+spaner regional/multi-region  instancja multitenant - gdiz tworzymy gazy
+
+
+
+advance analitics - zbieranie telemetry i logi z gier i wyciagac wnioski
+
+zrodlo---> pub sub ----> data flow ---->bigquery   (standrd etl-owy)
+
+laby skill badge
