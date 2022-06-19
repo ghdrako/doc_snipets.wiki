@@ -1,2 +1,3 @@
-disruption - przerwanie, zakłócenie
-sustainability - zrownowazony rozwoj
+* disruption - przerwanie, zakłócenie
+* sustainability - zrownowazony rozwoj
+* crap - bzdury
