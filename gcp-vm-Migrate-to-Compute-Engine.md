@@ -1,8 +1,8 @@
 ### Resource
-* https://www.youtube.com/watch?v=9yaYbaP1RfM&list=RDCMUCJS9pqu9BzkAMNTmzNMNhvg&index=30
-* https://cloud.google.com/migrate/compute-engine?utm_source=youtube&utm_medium=unpaidsoc&utm_campaign=CDR_ret_databases_9yaybap1rfm_ComputeEngineBasics_102821&utm_content=description
-* https://cloud.google.com/migrate/compute-engine/docs/5.0/how-to/migrate-connector?utm_source=youtube&utm_medium=unpaidsoc&utm_campaign=CDR_ret_databases_9yaybap1rfm_ComputeEngineBasics_102821&utm_content=description
-* https://cloud.google.com/migrate/compute-engine?utm_source=youtube&utm_medium=unpaidsoc&utm_campaign=CDR_ret_databases_9yaybap1rfm_ComputeEngineBasics_102821&utm_content=description
+* [Migrate for Compute Engine Video](https://www.youtube.com/watch?v=9yaYbaP1RfM&list=RDCMUCJS9pqu9BzkAMNTmzNMNhvg&index=30)
+* [Migrate for Compute Engine](https://cloud.google.com/migrate/compute-engine?utm_source=youtube&utm_medium=unpaidsoc&utm_campaign=CDR_ret_databases_9yaybap1rfm_ComputeEngineBasics_102821&utm_content=description)
+* [Installing the Migrate Connector](https://cloud.google.com/migrate/compute-engine/docs/5.0/how-to/migrate-connector?utm_source=youtube&utm_medium=unpaidsoc&utm_campaign=CDR_ret_databases_9yaybap1rfm_ComputeEngineBasics_102821&utm_content=description)
+* [VM Migration Lifecycle](https://cloud.google.com/migrate/compute-engine?utm_source=youtube&utm_medium=unpaidsoc&utm_campaign=CDR_ret_databases_9yaybap1rfm_ComputeEngineBasics_102821&utm_content=description)
 ### Migrate to Compute Engine
 * Managed Service
 * Accessiblr from Cloud Console
