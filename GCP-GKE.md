@@ -25,3 +25,19 @@ gcloud container clusters create example-cluster \
   --node-locations us-central1-a,us-central1-b,us-central1-f \
   --enable-autoscaling --min-nodes 1 --max-nodes 4
 ```
+
+### Binary Authorization
+Binary Authorization is a Google Cloud managed service that works closely with GKE to enforce deploy-time security controls to ensure that only trusted container images are deployed. With Binary Authorization you can allowlist container registries, require images to be signed by trusted authorities, and centrally enforce those policies. By enforcing this policy, you can gain tighter control over your container environment by ensuring only approved and/or verified images are integrated into the build-and-release process.
+
+1. # To access the Binary Authorization Policy configuration via gcloud
+```
+gcloud beta container binauthz policy export > policy.yaml 
+```
+2. Make the necessary edits to policy.yaml
+3. Run
+```
+gcloud beta container binauthz policy import policy.yaml
+```
+
+The policy you are editing is the “default” policy, and it applies to all GKE clusters in the Google Cloud project unless a cluster-specific policy is in place. The recommendation is to create policies specific to each cluster and achieve successful operation (allowlisting registries as needed), and then set the default project-level policy to “Deny All Images”. Any new cluster in this project will then need its own cluster-specific policy.
+
