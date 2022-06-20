@@ -32,6 +32,13 @@ During an interactive shell login, if .bash_profile is not present in the home d
 
 
 
+
+
+
+Generally, **environment variables** are put into ```.bash_profile```. Since the interactive login shell is the first shell, all the default settings required for the environment setup are put in ```.bash_profile```
+
+**Aliases** and **functions** are put into ```.bashrc``` to ensure that these are loaded every time a shell is launched from within the existing environment.
+
 **To avoid login and non-login interactive shell setup difference, .bash_profile calls .bashrc.**
 ```
 .bash_profile:
