@@ -36,12 +36,26 @@ docker-compose config # validate the Compose file - return parsed version
 Docker Compose works with the docker-compose.yaml and docker-compose.yml file extensions by default.
 
 ### Section
+
+
 * version latest syntax version is 3
-* services
-* networks
-* volumes
+* services - This section describes the Docker containers that will be built if needed and will be started by docker-compose.
+* networks - This section describes the networks that will be used by the services.
+* volumes - This section describes the data volumes that will be mounted to the containers in services
 
 ### Services
+For the services section, there are two essential options to create containers. 
+* The first option is to build the container,
+```
+$ tree
+|
+--- docker-compose.yml
+|
+--- server
+    |
+    ---- Dockerfile-server
+
+```
 Use Dockerfile
 ````
 version: "3"
@@ -52,7 +66,7 @@ services:
       dockerfile: Dockerfile-server
 ````
 
-Use an image from the Docker registry
+* Use an image from the Docker registry
 ````
 version: "3"
 services:
