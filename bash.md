@@ -18,8 +18,23 @@ echo "I'm in $PWD" # interpolates the variable
 echo "What's your name?"
 read Name # Note that we didn't need to declare a new variable
 echo Hello, $Name!
-```
+```date | tee file1 file2
+uptime | tee -a file2
 
+### Redirection
+```
+exec > filename # redirects stdout to the designated file
+command &> filename # redirects both the stdout and the stderr of command to filename
+command > file 2>&1 # sa above
+
+ls > dirlist 2>&1   # direct both standard output and standard error to the file dirlist 
+ls 2>&1 > dirlist  # will only direct standard output to dirlist (useful option for programmers )
+date | tee file1 file2
+uptime | tee -a file2
+exec &> >(tee -a "$log_file")
+exec &> >(tee -a "$log_file")
+
+```
 ## Array
 ```
 breeds=(husky setter "border collie" chiwawa)
