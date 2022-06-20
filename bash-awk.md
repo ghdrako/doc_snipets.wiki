@@ -1,9 +1,11 @@
 ```
 awk '{action}' your_file_name.txt
 awk '/regex pattern/{action}' your_file_name.txt
-
+```
+```
 awk '{print $0}' information.txt  # equivalent cat command - show file
 awk '{print NR,$0}' information.txt  # add line-number to each line
+
 # awk determines where each column starts and ends is with a space, by default.
 awk '{print $1}' information.txt # print first column
 awk '{print $2}' information.txt # print second column
