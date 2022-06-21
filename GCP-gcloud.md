@@ -69,4 +69,13 @@ gcloud logging read "resource.type=gce_instance AND labels.instance_name='gcelab
 #### Container
 ```
 gcloud container clusters create [CLUSTER-NAME]
+gcloud container clusters get-credentials [CLUSTER-NAME]
+kubectl create deployment hello-server --image=gcr.io/google-samples/hello-app:1.0
+kubectl expose deployment hello-server --type=LoadBalancer --port 8080 # expose your application to external traffic
+kubectl get service
+kubectl get deployment
+kubectl scale --replicas=3 deployment/hello-server  # scale deployment
+kubectl get replicaset
+kubectl scale --replicas=3 rs/hello-server-34fds    # scale replcaset
+gcloud container clusters delete [CLUSTER-NAME]
 ```
