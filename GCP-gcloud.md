@@ -15,13 +15,58 @@ C:\Users\username\AppData\Roaming\gcloud\active_config # active configuration is
 
 copy config_default config_dev
 gcloud compute instances list --configuration=dev
+gcloud compute instances list
+gcloud compute instances list --filter="name=('gcelab2')" # List the gcelab2 virtual machine
+gcloud compute firewall-rules list
+gcloud compute firewall-rules list --filter="network='default'"
+gcloud compute firewall-rules list --filter="NETWORK:'default' AND ALLOW:'icmp'"
+
+gcloud compute ssh gcelab2 --zone $ZONE  # login to vm ssh
+
+gcloud compute instances add-tags gcelab2 --tags http-server,https-server  # add tag
+
+gcloud compute firewall-rules create default-allow-http --direction=INGRESS --priority=1000 --network=default --action=ALLOW --rules=tcp:80 --source-ranges=0.0.0.0/0 --target-tags=http-server   # update firewall rule
+
+gcloud compute firewall-rules list --filter=ALLOW:'80'
+
+curl http://$(gcloud compute instances list --filter=name:gcelab2 --format='value(EXTERNAL_IP)') # verify connection to nginx sudo apt install -y nginx
 
 set CLOUDSDK_ACTIVE_CONFIG_NAME=dev
 gcloud auth list                             # list the Google accounts that have been authorized
 gcloud config set project development-123456 # set the project for the current configuration
 gcloud config get-value project
+gcloud compute project-info describe --project $(gcloud config get-value project) 
 gcloud config set compute/region us-east4    # set the region for the current configuration
 gcloud config get-value compute/region
 gcloud config set compute/zone us-east4-c    # set the zone for the current configuration
 gcloud config get-value compute/zone
+
+gcloud config list  # View the list of configurations in your environment
+gcloud config list --all # all properties and their settings
+gcloud components list  # List your components typu kubectl ,sql proxy gcloud
+gcloud components install COMPONENT_ID
+gcloud components remove COMPONENT_ID
+gcloud components update
+```
+```
+# Setting environment variables
+export PROJECT_ID=$(gcloud config get-value project)
+export ZONE=$(gcloud config get-value compute/zone)
+echo -e "PROJECT ID: $PROJECT_ID\nZONE: $ZONE"
+gcloud compute instances create gcelab2 --machine-type n1-standard-2 --zone $ZONE
+gcloud compute instances create --help
+```
+
+### System logs
+```
+gcloud logging logs list 
+gcloud logging logs list --filter="compute" 
+gcloud logging read "resource.type=gce_instance" --limit 5
+gcloud logging read "resource.type=gce_instance AND labels.instance_name='gcelab2'" --limit 5
+```
+
+
+#### Container
+```
+gcloud container clusters create [CLUSTER-NAME]
 ```
