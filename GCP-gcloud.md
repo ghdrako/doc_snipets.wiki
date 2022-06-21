@@ -19,6 +19,7 @@ gcloud compute instances list --configuration=dev
 set CLOUDSDK_ACTIVE_CONFIG_NAME=dev
 gcloud auth list                             # list the Google accounts that have been authorized
 gcloud config set project development-123456 # set the project for the current configuration
+gcloud config get-value project
 gcloud config set compute/region us-east4    # set the region for the current configuration
 gcloud config get-value compute/region
 gcloud config set compute/zone us-east4-c    # set the zone for the current configuration
