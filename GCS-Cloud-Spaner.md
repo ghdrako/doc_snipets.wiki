@@ -3,6 +3,9 @@ requirements for **high queries per second** or to **deliver over multiple regio
 most databases, Cloud Spanner is **globally distributed** and provides a **strongly consistent**
 database service with high performance.
 
+
+### ACID transactions
+
 ### Instance configurations
 * Multi-regional
 * Regional
