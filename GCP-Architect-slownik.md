@@ -1,5 +1,6 @@
 * disruption - przerwanie, zakłócenie
-* sustainability - zrownowazony rozwoj
+* sustainability - zrównoważony rozwój
 * crap - bzdury
-* reliable - solidny
+* reliable - niezawodny, solidny
+* reliability - niezawodność
 * resilient - odporny
