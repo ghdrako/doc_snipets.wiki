@@ -10,6 +10,7 @@ There are three options available for server-side encryption:
 * **Customer-Supplied Encryption Keys (CSEKs)**: This is where the customer creates and manages their encryption keys.
 * **Customer-Managed Encryption Keys (CMEKs)**: This is where the customer generates and manages their encryption keys using GCP's Key Management
 Service (KMS).
+
 There is also the **client-side encryption option**, where encryption occurs before data is sent to Cloud Storage and additional encryption takes place at the server side.
 
 The **data encryption keys (DEKs)** are stored near the data and are themselves encrypted
