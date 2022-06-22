@@ -13,11 +13,10 @@ It allows you to distribute a workload between your scaling resources. It works 
 
 #### HTTP(S) load balancing
 
-When your web application requires high availability of responses to web
-requests coming from global users, then you can choose **HTTP(S) Global
+When your web application requires high availability of responses to web requests coming from global users, then you can choose **HTTP(S) Global
 Load Balancing from GCP**. 
 
-HTTP(S) Load Balancing is implemented on Google Front End (GFE). GFEs are distributed globally and operate together using Google's global network and control plane. You can configure URL rules to route some URLs to one set of instances and route other URLs to other instances. Requests are always routed to the instance group that is closest to the user, if that group has enough capacity and is appropriate for the request. If the closest group does not have enough capacity, the request is sent to the closest group that does have capacity.
+HTTP(S) Load Balancing is implemented on **Google Front End (GFE)**. GFEs are distributed globally and operate together using Google's global network and control plane. You can configure URL rules to route some URLs to one set of instances and route other URLs to other instances. Requests are always routed to the **instance group** that is closest to the user, if that group has enough capacity and is appropriate for the request. If the closest group does not have enough capacity, the request is sent to the closest group that does have capacity.
 
 To set up a load balancer with a Compute Engine backend, your VMs need to be in an instance group. The managed instance group provides VMs running the backend servers of an external HTTP load balancer.
 
