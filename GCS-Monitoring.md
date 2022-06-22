@@ -59,6 +59,7 @@ To succeed, these conditions must be met:
 #### Alerting
 #### Metrics Explorer
 [MQL](https://cloud.google.com/monitoring/mql)
+[PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/)
 
 
 #### Open Census
