@@ -1,9 +1,17 @@
 ### Load balancer types
-* HTTP(S) load balancing (external(Global) and internal(Regional))
+* Regional External HTTP(S) Load Balancer
+* Global External HTTP(S) Load Balancer
 * SSL proxy load balancing(Global)
 * TCP proxy load balancing(Global)
-* Network load balancing (Regional)
+* External TCP/UDP Network load balancing(Regional) pass-through - preserve client ip
 * Internal TCP/UDP load balancing (Regional)
+* Internal HTTP(S) load balancing (Regional)
+
+
+
+
+* Network load balancing (Regional)
+
 
 In the case of a proxy, the source IP is swapped to the proxy's IP as the connection is terminated at the proxy. 
 In the case of a load balancer,the source IP is preserved. 
