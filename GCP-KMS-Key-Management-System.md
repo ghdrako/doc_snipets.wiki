@@ -14,3 +14,5 @@ Key is distributed in memory for faster retrieval and backed up on hardware devi
 Cloud KMS server fetches a copy of the **Master Key** during startup as a hard dependency,
 and a new copy is retrieved every day. The **Master Key** is refreshed by Google on
 a monthly basis. 
+
+[Cloud External Key Manager](https://cloud.google.com/kms/docs/ekm)
