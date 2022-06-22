@@ -15,4 +15,5 @@ Cloud KMS server fetches a copy of the **Master Key** during startup as a hard d
 and a new copy is retrieved every day. The **Master Key** is refreshed by Google on
 a monthly basis. 
 
-[Cloud External Key Manager](https://cloud.google.com/kms/docs/ekm)
+* [Cloud External Key Manager EKM](https://cloud.google.com/kms/docs/ekm)
+* [Customer-managed encryption keys CMEK](https://cloud.google.com/kms/docs/cmek)
