@@ -113,6 +113,18 @@ gcloud compute instances create example–instance ––scopes storage–ro \
 ––metadata startup–script–url=gs://cloudarchitectbucket/startupscript.sh
 ```
 We should note that startup scripts will only be executed when a network is available.
+```
+gcloud compute instances create www1 \
+  --image-family debian-9 \
+  --image-project debian-cloud \
+  --zone us-central1-a \
+  --tags network-lb-tag \
+  --metadata startup-script="#! /bin/bash
+    sudo apt-get update
+    sudo apt-get install apache2 -y
+    sudo service apache2 restart
+    echo '<!doctype html><html><body><h1>www1</h1></body></html>' | tee /var/www/html/index.html"
+```
 
 ### Exam Tip
 If we want to specify a shutdown script, then we will browse to the metadata
