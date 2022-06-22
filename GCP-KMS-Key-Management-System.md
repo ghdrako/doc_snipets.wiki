@@ -5,6 +5,13 @@ service for eventual retrieval. This includes VM disks, disk snapshots, and data
 Cloud Storage or any other GCP service. Data at rest is encrypted at the storage level using
 AES256.
 
+There are three options available for server-side encryption:
+* **Google-Managed Encryption Keys**: This is where Cloud Storage will manage encryption keys on behalf of the customer, with no need for further setup.
+* **Customer-Supplied Encryption Keys (CSEKs)**: This is where the customer creates and manages their encryption keys.
+* **Customer-Managed Encryption Keys (CMEKs)**: This is where the customer generates and manages their encryption keys using GCP's Key Management
+Service (KMS).
+There is also the **client-side encryption option**, where encryption occurs before data is sent to Cloud Storage and additional encryption takes place at the server side.
+
 The **data encryption keys (DEKs)** are stored near the data and are themselves encrypted
 with keys, a processed referred to as key wrapping. You can manage the wrapping **key
 encryption keys (KEKs)** using Cloud **Key Management Service (KMS)** on GCP. KEKs
