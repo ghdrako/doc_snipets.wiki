@@ -26,7 +26,8 @@ constructed within the function. Cloud Functions handles HTTP requests using com
 * **background functions** -  are invoked by events such as changes in the Cloud Storage bucket, messages in the Cloud Pub/Sup topic, or one of the supported Firebase events
 
 ### Events
-
+Events can be defined as things happening in or outside the GCP environment. When
+they occur, you might want certain actions to be triggered.
 
 
 Use Case | Description
