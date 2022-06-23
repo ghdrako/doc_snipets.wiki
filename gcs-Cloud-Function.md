@@ -20,6 +20,7 @@ When deploying an update to an existing function, the function keeps the existin
 
 
 ```
+index.js:
 /**
 * Background Cloud Function to be triggered by Pub/Sub.
 * This function is exported by index.js, and executed when
