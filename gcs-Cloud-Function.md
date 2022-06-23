@@ -221,3 +221,15 @@ Three types of quotas:
 Free tier:
 2 million invocations,
 1 million seconds of compute time, and 5 GB of egress network traffic. 
+
+
+### Resource
+* [Cloud Functions behind the scenes](https://cloud.google.com/functions/docs/concepts/exec)
+* [Cloud Functions and VPC](https://cloud.google.com/functions/docs/connecting-vpc)
+* [Local Emulator](https://cloud.google.com/functions/docs/emulator)
+262 Running Serverless Functions with Google Cloud Functions
+* [Cold Starts](https://cloud.google.com/functions/docs/bestpractices/tips)
+* [Quotas](https://cloud.google.com/functions/quotas)
+* [Pricing](https://cloud.google.com/functions/pricing-summary/)
+* [The gcloud command](https://cloud.google.com/sdk/gcloud/reference/functions/deploy)
+* [Cloud Run](https://cloud.google.com/run/)
