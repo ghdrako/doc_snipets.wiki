@@ -1,3 +1,7 @@
+Create a cloud storage bucket
+```
+gsutil mb -p [PROJECT_ID] gs://[BUCKET_NAME]
+```
 Recursively copy all your objects from the source bucket to the destination bucket
 ```
 gsutil cp -r gs://SOURCE_BUCKET/* gs://DESTINATION_BUCKET
@@ -30,4 +34,18 @@ gsutil versioning get gs://<bucket_name>...   # Enable or suspend
 # When Bucket versioning is enabled, we can get all versions of a file by typing
 gsutil ls -a gs://path/to/file
 
+```
+
+Make your object publicly accessible
+```
+gsutil acl ch -u AllUsers:R gs://YOUR-BUCKET-NAME/ada.jpg
+```
+
+Remove public access
+```
+gsutil acl ch -d AllUsers gs://YOUR-BUCKET-NAME/ada.jpg
+```
+Delete objects
+```
+gsutil rm gs://YOUR-BUCKET-NAME/ada.jpg
 ```
