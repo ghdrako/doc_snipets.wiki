@@ -141,7 +141,8 @@ format("Hello, %s!", var.name) # Hello, Valentina!
 "Hello, ${var.name}!" # Hello, Valentina!
 
 ```
-### chomp removes newline characters at the end of a string
+### chomp 
+removes newline characters at the end of a string
 ```
 > chomp("hello\n")
 hello
@@ -175,3 +176,25 @@ location_4_1 = [
 ```
 Note that the string changed into a list with two items. These items
 correspond to the search pattern groups that we defined.
+
+### replace
+```
+variable "sensitive_location" {
+type = string
+description = "(unsanitized) Location of Device"
+default = "Rack 3, Position 12"
+}
+output "sensitive_location" {
+description = "(sanitized) Location of Device"
+value = replace(var.sensitive_location, "Rack ", "")
+}
+# or
+output "combined_location" {
+description = "(sanitized) Location of Device"
+value = replace(var.sensitive_location, "/Rack | Position
+/", "")
+
+```
+```
+
+```
