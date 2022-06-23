@@ -31,6 +31,7 @@ Node pools might be useful if your workloads have special resource requirements.
 can use the concept of **node taints** and **Pod tolerances** to allow your workload to be
 scheduled on a particular node.
 
+Node pools are managed with the ```gcloud container node-pools``` command.
 
 ### [Cluster autoscaler](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler)
 GKE's cluster autoscaler automatically resizes the number of nodes in a given node pool, based on the demands of your workloads.
