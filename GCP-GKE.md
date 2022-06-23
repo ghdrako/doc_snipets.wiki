@@ -27,6 +27,11 @@ about the capacity required to host your Pods as this is taken care of for you b
 ### Node pool
 Node pools is subset of node clusters that share configuration ex ammout of memory,cpu generation 
 
+Node pools might be useful if your workloads have special resource requirements. You
+can use the concept of **node taints** and **Pod tolerances** to allow your workload to be
+scheduled on a particular node.
+
+
 ### [Cluster autoscaler](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler)
 GKE's cluster autoscaler automatically resizes the number of nodes in a given node pool, based on the demands of your workloads.
 
