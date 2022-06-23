@@ -59,3 +59,13 @@ gcloud beta container binauthz policy import policy.yaml
 
 The policy you are editing is the “default” policy, and it applies to all GKE clusters in the Google Cloud project unless a cluster-specific policy is in place. The recommendation is to create policies specific to each cluster and achieve successful operation (allowlisting registries as needed), and then set the default project-level policy to “Deny All Images”. Any new cluster in this project will then need its own cluster-specific policy.
 
+
+###  Release channel
+* **Rapid channel**: Used by early adopters. Allows you to use the newest features in
+a couple of weeks from the General Availability (GA) release of the Kubernetes
+minor version. Note that Google does not provide any SLA for this option.
+* **Regular channel**: Provides a compromise between the reliability and available
+features. Available after 2-3 months after the rapid channel's release.
+* **Stable channel**: This is the most stable and well tested. Available after 2-3 months
+after the regular channel's release. Use this version when reliability is a priority
+for you.
