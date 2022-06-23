@@ -1,3 +1,33 @@
+Cloud Functions uses containers to set an isolated environment for your function. These are called Cloud Functions instances. If multiple functions are
+executed in parallel, multiple instances are created.
+
+Cloud Functions characteristics
+* Serverless - underlying infrastructure is abstracted from the end user.
+* Event-driven
+* Stateless - do not store state nor data
+* Autoscaling
+
+Runtime environments
+* Node.js 10, 12, and 14
+* Python 3.7, 3.8, and 3.9
+* Go 1.11 and 1.13
+* Java 11
+* .NET Core 3.1
+* Ruby 2.6 and 2.7
+* PHP 7.4
+
+Each function is single-threaded and is run in an isolated environment with the intended context.
+
+When you define a function, you can also define the requirements or dependencies file in which you state which modules or libraries your function is dependent on. Libraries will be loaded when your function is executed. This causes delays in terms of execution. 
+
+### There are two types of Cloud Functions: 
+* **HTTP functions** - invoked by HTTP(S) requests. The ```POST, PUT, GET, DELETE,``` and ```OPTIONS``` HTTP methods are accepted. Arguments can be provided to the function using the request body. The invocation can be defined as synchronous as it can return a response that's been
+constructed within the function. Cloud Functions handles HTTP requests using common frameworks. For Node.js, this is Express 4.16.3, for Python, this is Flask 1.0.2, and for Go, this is the standard http.HadlerFunc interface.
+* **background functions** -  are invoked by events such as changes in the Cloud Storage bucket, messages in the Cloud Pub/Sup topic, or one of the supported Firebase events
+
+### Events
+
+
 
 Use Case | Description
 -- | --
