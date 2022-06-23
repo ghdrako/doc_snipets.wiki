@@ -150,3 +150,28 @@ hello
 > chomp("hello\n\n")
 hello
 ```
+
+### regex
+```
+variable "location_4" {
+  type = string
+  description = "Location of Device"
+  default = "Rack 3, Position 12"
+}
+locals {
+  location_4 = regex("(Rack [0-9]+), (Position [0-9]+)",var.location_4)
+}
+output "location_4_1" {
+  description = "(sanitized) Location of Device"
+  value = local.location_4
+}
+```
+The output of the above function will look like this:
+```
+location_4_1 = [
+"Rack 3",
+"Position 12",
+]
+```
+Note that the string changed into a list with two items. These items
+correspond to the search pattern groups that we defined.
