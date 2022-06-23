@@ -85,12 +85,7 @@ IoT | Imagine tens or hundreds of thousands of devices streaming data into  Clou
 
 
 
-When deploying a new function, you must specify 
-* ```--trigger-topic```, 
-* ```--trigger-bucket```, 
-* ```--trigger-http```. 
 
-When deploying an update to an existing function, the function keeps the existing trigger unless otherwise specified
 
 
 ```
@@ -156,3 +151,73 @@ gcloud deploy cloud functions $FUNCTION_NAME \
 
 
 ### Triggers
+
+When deploying a new function, you must specify 
+* ```--trigger-topic```, 
+* ```--trigger-bucket```, 
+* ```--trigger-http```. 
+
+When deploying an update to an existing function, the function keeps the existing trigger unless otherwise specified
+
+To define an HTTP trigger, use the following command:
+```
+--trigger-http
+```
+An endpoint will be assigned to the function.
+
+To trigger a function on changes to a Cloud Storage bucket, use the following command:
+```
+--trigger-bucket=$TRIGGER_BUCKET
+```
+```$TRIGGER_BUCKET```: The Google Cloud Storage bucket name. Every change that's
+made to the files in this bucket will trigger function execution.
+
+To trigger a function on messages that are arriving in a Pub/Sub queue, use the following
+command:
+```
+--trigger-topic=$TRIGGER_TOPIC
+```
+```$TRIGGER_TOPIC```: The name of the Pub/Sub topic. Messages arriving in the queue
+will trigger this function. The message's content will be passed to the function.
+
+For other sources, such as Firebase, use the following command:
+```
+--trigger-event=$EVENT_TYPE
+--trigger-resource=$RESOURCE
+```
+Here, we have the following options:
+• ```$EVENT_TYPE```: The action that should trigger the function
+• ```$RESOURCE```: A resource from which the event occurs
+
+example of configuring a trigger from Pub/Sub:
+```
+gcloud functions deploy hello_pubsub --runtime python37
+--trigger-topic mytopic
+```
+
+Some more advanced triggers, such as using
+Firebase authentication. Check out https://cloud.google.com/
+functions/docs/calling/ for examples for every possible trigger.
+
+### IAM
+* **Cloud Function Admin**: Has the right to create, update, and delete functions. Can
+set IAM policies and view source code.
+* **Cloud Functions Developer**: Has the right to create, update, and delete functions,
+as well as view source code. Cannot set IAM policies.
+• **Cloud Functions Viewer**: Has the right to view functions. Cannot get IAM policies,
+nor view the source code.
+• **Cloud Function Invoker**: Has the right to invoke an HTTP function using its
+public URL.
+
+Note that for the Cloud Functions Developer role to work, you must also assign the user
+the IAM Service Account User role on the Cloud Functions runtime service account.
+
+### Limits
+Three types of quotas:
+* **Resource limits**: Defines the total amount of resources your functions can consume
+* **Time limits**: Defines how long things can run for
+* **Rate limits**: Defines the rate at which you can call the Cloud Functions API
+
+Free tier:
+2 million invocations,
+1 million seconds of compute time, and 5 GB of egress network traffic. 
