@@ -141,3 +141,12 @@ format("Hello, %s!", var.name) # Hello, Valentina!
 "Hello, ${var.name}!" # Hello, Valentina!
 
 ```
+### chomp removes newline characters at the end of a string
+```
+> chomp("hello\n")
+hello
+> chomp("hello\r\n")
+hello
+> chomp("hello\n\n")
+hello
+```
