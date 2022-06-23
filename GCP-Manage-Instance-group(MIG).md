@@ -117,7 +117,12 @@ gcloud compute instance-templates create INSTANCE_TEMPLATE_NAME \
     --source-instance=SOURCE_INSTANCE \
     --source-instance-zone=SOURCE_INSTANCE_ZONE \
 ```
-
+```
+gcloud compute instances create backend \
+    --machine-type=n1-standard-1 \
+    --tags=backend \
+   --metadata=startup-script-url=https://storage.googleapis.com/fancy-store-$DEVSHELL_PROJECT_ID/startup-script.sh
+```
 
 
 
