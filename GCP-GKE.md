@@ -13,11 +13,23 @@ gcloud container clusters resize #  increase the number of nodes in the
 cluster
 ```
 
+### GKE Autopilot
+GKE Autopilot is a new mode of operation for GKE clusters next to the standard one. 
+. In the case of GKE Autopilot, it is GKE itself that provisions
+and manages the cluster, nodes, and node pools, providing you with an optimized cluster
+and a fully managed experience. You no longer need to worry about the health of your
+nodes or Pods. Those are monitored and managed by Google. The SLA covers both the
+control plane as well as the Pods. Another important aspect is you don't need to worry
+about the capacity required to host your Pods as this is taken care of for you by the service.
+
+: https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview
+
 ### Node pool
 Node pools is subset of node clusters that share configuration ex ammout of memory,cpu generation 
 
 ### [Cluster autoscaler](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler)
 GKE's cluster autoscaler automatically resizes the number of nodes in a given node pool, based on the demands of your workloads.
+
 ```
 gcloud container clusters create example-cluster \
   --num-nodes 2 \
@@ -29,7 +41,7 @@ gcloud container clusters create example-cluster \
 ### Binary Authorization
 Binary Authorization is a Google Cloud managed service that works closely with GKE to enforce deploy-time security controls to ensure that only trusted container images are deployed. With Binary Authorization you can allowlist container registries, require images to be signed by trusted authorities, and centrally enforce those policies. By enforcing this policy, you can gain tighter control over your container environment by ensuring only approved and/or verified images are integrated into the build-and-release process.
 
-1. # To access the Binary Authorization Policy configuration via gcloud
+1. To access the Binary Authorization Policy configuration via gcloud
 ```
 gcloud beta container binauthz policy export > policy.yaml 
 ```
