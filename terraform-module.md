@@ -210,3 +210,10 @@ cidrsubnet(var.cidr, 8, 6)
 ]
 }
 ```
+```
+$ terraform init
+Initializing modules...
+Downloading terraform-aws-modules/vpc/aws 3.7.0 for vpc...
+- vpc in .terraform/modules/vpc
+...
+````
