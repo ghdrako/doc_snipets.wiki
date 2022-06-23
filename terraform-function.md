@@ -195,7 +195,8 @@ value = replace(var.sensitive_location, "/Rack | Position
 /", "")
 
 ```
-### cidrsubnet
+### cidrsubnet cidrsubnets
+generate subnets with a single base CIDR block
 ```
 variable "cidr" {
 type = string
