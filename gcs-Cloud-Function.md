@@ -1,13 +1,57 @@
+Cloud function - regional
+
 Cloud Functions uses containers to set an isolated environment for your function. These are called Cloud Functions instances. If multiple functions are
 executed in parallel, multiple instances are created.
 
-Cloud Functions characteristics
+These events can come from one of the following providers:
+*• HTTP
+* Cloud Storage
+* Cloud Pub/Sub
+* Cloud Logging via Pub/Sub sink
+* Cloud Firestore
+* Firebase Realtime Database, Storage, and Authentication
+
+If you create a sink to forward the logs to Pub/Sub, then you can trigger Cloud Functions
+
+### Cloud Functions characteristics
 * Serverless - underlying infrastructure is abstracted from the end user.
 * Event-driven
 * Stateless - do not store state nor data
 * Autoscaling
 
-Runtime environments
+### Stateless
+#### Cloud SQL connectivity
+Cloud Functions is stateless and the state needs to be saved
+on external storage or in a database. This can be done with external storage such as Cloud
+Storage or a database such as Cloud SQL. In general, any external storage can be used.
+With Cloud Functions, you can connect to Cloud SQL using a local socket interface that's provided in the Cloud
+Functions execution environment. It eliminates the need to expose your database to a
+public network.
+
+#### Connecting to internal resources in a VPC network
+If your function needs to access services within a VPC, you can connect to it directly by
+passing a public network. To do this, you need to create a serverless VPC access connector
+from the network menu and refer to the connector when you deploy the function. Note
+that this does not work with Shared VPC and legacy networks.
+
+### Environmental variables
+Cloud Functions allows you to set environment variables that are available during the
+runtime of the function. These variables are stored in the function's backend and follow
+the same life cycle as the function itself. These variables are set using the --set-env-
+vars flag; for example:
+```
+gcloud functions deploy env_vars --runtime python37 --set-env-
+vars FOO=bar --trigger-http
+```
+### Cold start
+new instances are created in the following cases:
+* When the function is deployed
+* Scaling up is required to handle the load
+* When replacing an existing instance is triggered
+
+Cold starts can impact the performance of your application. 
+
+### Runtime environments
 * Node.js 10, 12, and 14
 * Python 3.7, 3.8, and 3.9
 * Go 1.11 and 1.13
@@ -26,8 +70,7 @@ constructed within the function. Cloud Functions handles HTTP requests using com
 * **background functions** -  are invoked by events such as changes in the Cloud Storage bucket, messages in the Cloud Pub/Sup topic, or one of the supported Firebase events
 
 ### Events
-Events can be defined as things happening in or outside the GCP environment. When
-they occur, you might want certain actions to be triggered.
+Events can be defined as things happening in or outside the GCP environment. When they occur, you might want certain actions to be triggered.
 
 
 Use Case | Description
@@ -88,3 +131,28 @@ View logs or go Logging > Logs Explorer
 ```
 gcloud functions logs read helloWorld
 ```
+### Deploying function
+```
+gcloud deploy cloud functions $FUNCTION_NAME \
+--region=$REGION \
+--entry-point=$ENTRY_POINT \
+--memory=$MEMORY \
+--runtime=$RUNTIME \
+--service-account=$SERVICE_ACCOUNT\
+--source=$SOURCE \
+--stage-bucket=$STAGE_BUCKET \
+--timeout=$TIMEOUT \
+--retry
+```
+
+* ```$REGION```: The region of the function.
+* ```$ENTRY_POINT```: The name of the function (as defined in the source code).
+* ```$MEMORY```: The limit on the amount of memory that can be used. The allowed value are 128 MB, 256 MB, 512 MB, 1,024 MB, and 2,048 MB.
+* ```$SERVICE_ACCOUNT```: The IAM service account associated with the function.
+* ```$SOURCE```: The source code's location. Can be either Cloud Storage, a source repository, or the local filesystem.
+* ```$STAGE_BUCKET```: If a function is deployed from a local directory, it defines the name of the Cloud Storage bucket that the source code will be stored in.
+* ```$TIMEOUT```: The function's execution timeout.
+* ```--retry```: Applies only to background functions. If present, it defines that the function should retry running if it's not executed successfully.
+
+
+### Triggers
