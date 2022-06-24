@@ -31,3 +31,46 @@ Google Cloud offers the following services for key management:
 * Google Managed Keys
 * Customer Managed Keys with Cloud Key Management Service
 * Customer Managed keys with a third-party key management system
+
+
+
+Create a keyring named pigeonkeyring, and a key named pigeonkey.
+```
+gcloud kms keyrings create "pigeonkeyring" \
+    --location "global"
+gcloud kms keys create "pigeonkey" \
+    --location "global" \
+    --keyring "pigeonkeyring" \
+    --purpose "encryption"
+```
+You can use the list option to view the name and metadata for the key that you just created.
+```
+gcloud kms keys list \
+    --location "global" \
+    --keyring "pigeonkeyring"
+```
+
+Let’s store some text to be encrypted in a file called “pigeonsecret.txt”.
+```
+echo -n "My super-secret message is encrypted" > pigeonsecret.txt
+```
+
+Now, let us encrypt the data with created key information, specify the name of the plaintext file to encrypt, and specify the name of the file that will contain the encrypted content:
+```
+gcloud kms encrypt \
+    --location "global" \
+    --keyring "pigeonkeyring" \
+    --key "pigeonkey" \
+    --plaintext-file ./pigeonsecret.txt \
+    --ciphertext-file ./pigeonsecret.txt.encrypted
+```
+
+To decrypt the data with gcloud kms decrypt, provide your key information, specify the name of the encrypted file to decrypt, and specify the name of the file that will contain the decrypted content:
+```
+gcloud kms decrypt \
+    --location "global" \
+    --keyring "pigeonkeyring" \
+    --key "pigeonkey" \
+    --ciphertext-file ./pigeonsecret.txt.encrypted \
+    --plaintext-file ./pigeonsecret.txt.decrypted
+```
