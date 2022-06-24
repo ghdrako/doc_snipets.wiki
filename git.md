@@ -79,3 +79,37 @@ git switch daves_branch
 Since you do not have the branch locally, this will automatically make switch look on the remote repo. It will then also automatically set up remote branch tracking.
 
 Note that if daves_branch doesn't exist locally you'll need to git fetch first before using switch
+
+
+### git cherry-pick
+skopiować commita (bądź kilka commitów) z jednego brancha na drugi.
+git cherry-pick [commit_id]..[commit_id]
+
+Przyklad
+Chcemy skopiowac z brancha feature 3  commity 4ce909f do 508775f 
+```
+git checkout feature
+git log
+4ce909f ...
+3b8775b ...
+508775f ...
+208775b ...
+# przelaczamy sie na branch do ktorego chemy przeniesc
+git checkout master
+git cherry-pick 4ce909f..208775b
+```
+
+```
+git cherry-pick b2864db
+# gdy conflikt
+git cherry-pick --continue  # po rozwiazaniu
+git cherry-pick --abort
+```
+```
+git cherry-pick -x 119a04c  # dodana informacja z jakiego commita został stworzony ten commit
+```
+
+
+```
+git push --set-upstream origin 
+```
