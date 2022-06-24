@@ -1,3 +1,36 @@
+### Pub/Sub Concepts
+* Publishers
+* Message attributes
+Optional pieces of information that the publisher may send along
+with the actual message to the topic and subscribers. A message attribute is a key-value
+pair. Developers can also use custom attributes when publishing messages.
+
+Important note
+If a message itself has no data then it must contain a message attribute (either a
+message attribute or non-empty data is required for a message to be published).
+
+* Topics
+* Subscriptions
+
+There are two ways in which a subscriber can receive messages from the subscription.
+First, the service can **push** the message to the subscriber, known as the **push method**.
+Second, the subscriber application can **pull** the message from Cloud Pub/Sub (that is,
+from the subscription itself). Finally, a pull subscription acknowledgment is in the form
+of receiving a HTTP 200 status, unlike with a pull model, where subscribers need to
+acknowledge them explicitly.
+
+### Pub/Sub model – fan-in and fan-out
+* fan-in design - When multiple message sources or publishers send messages to a single consumer or subscriber
+* fan-out desig -  single publisher sends messages to multiple subscribers
+
+Client library  eight available options (Python, C++, C#, Go, Java, Node.js, PHP, and Ruby).
+
+Cloud Pub/Sub has a maximum message size of 10 megabytes (MB) with no upper limit on maximum delivery rate
+
+```
+gcloud services enable pubsub.googleapis.com
+```
+
 ```
 gcloud pubsub topics create myTopic
 gcloud pubsub topics list
@@ -29,6 +62,11 @@ gcloud pubsub subscriptions pull mySubscription --auto-ack --limit=3
 * ```--auto-ack``` part of the pull command is a flag that has been formatting your messages into the neat boxes that you see your pulled messages in.
 
 * ```limit``` is another flag that sets an upper limit on the number of messages to pull.
+
+```
+gcloud pubsub topics add-iam-policy-binding iot-topic \
+--member=serviceAccount:cloud-iot@system.gserviceaccount.com --role='roles/pubsub.publisher'
+```
 
 
 ### Schemas
