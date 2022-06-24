@@ -196,8 +196,7 @@ gcloud functions deploy hello_pubsub --runtime python37
 ```
 
 Some more advanced triggers, such as using
-Firebase authentication. Check out https://cloud.google.com/
-functions/docs/calling/ for examples for every possible trigger.
+Firebase authentication. Check out https://cloud.google.com/functions/docs/calling/ for examples for every possible trigger.
 
 ### IAM
 * **Cloud Function Admin**: Has the right to create, update, and delete functions. Can
