@@ -172,6 +172,14 @@ To trigger a function on changes to a Cloud Storage bucket, use the following co
 ```$TRIGGER_BUCKET```: The Google Cloud Storage bucket name. Every change that's
 made to the files in this bucket will trigger function execution.
 
+
+For Cloud Storage, Cloud Functions supports the following trigger types:
+* google.storage.object.finalize
+* google.storage.object.delete
+* google.storage.object.archive
+* google.storage.object.metadataUpdate
+
+
 To trigger a function on messages that are arriving in a Pub/Sub queue, use the following
 command:
 ```
