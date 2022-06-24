@@ -251,7 +251,7 @@ gcloud projects add-iam-policy-binding MACHINE_IMAGE_PROJECT \
 Snapshots are also **global resources**, which means they are accessible by any resource in the same project.
 
 Snapshots incrementally back up data from your persistent disks. After you create a snapshot to capture the current state of the disk, you can use it to restore that data to a new disk. Snapshots are incremental and automatically compressed.
-You can create snapshots from disks even while they are attached to running virtual machine (VM) instances. The lifecycle of a snapshot created from a disk attached to a running VM instances is independent of the lifecycle of the VM instance.
+You can create snapshots from disks **even while they are attached to running virtual machine (VM) instances**. The lifecycle of a snapshot created from a disk attached to a running VM instances is independent of the lifecycle of the VM instance.
 
 Snapshots are global resources, so any snapshot is accessible by any resource within the same project.
 Restrictions:
