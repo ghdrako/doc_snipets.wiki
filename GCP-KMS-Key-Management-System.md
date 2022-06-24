@@ -25,3 +25,9 @@ a monthly basis.
 
 * [Cloud External Key Manager EKM](https://cloud.google.com/kms/docs/ekm)
 * [Customer-managed encryption keys CMEK](https://cloud.google.com/kms/docs/cmek)
+
+
+Google Cloud offers the following services for key management:
+* Google Managed Keys
+* Customer Managed Keys with Cloud Key Management Service
+* Customer Managed keys with a third-party key management system
