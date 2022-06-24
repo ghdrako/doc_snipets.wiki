@@ -1,3 +1,9 @@
+```
+gsutil mb -p PROJECT_ID gs://BUCKET_NAME
+gsutil mb -p PROJECT_ID -c STORAGE_CLASS -l BUCKET_LOCATION -b on gs://BUCKET_NAME
+```
+
+
 Cloud Storage
 GCS stores a different form of data known as **unstructured data**, as it cannot structure your
 data into rows and tables. It will only store a **sequence of bytes**, exactly the way you store
