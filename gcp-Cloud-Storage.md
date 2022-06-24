@@ -2,6 +2,7 @@
 gsutil mb -p PROJECT_ID gs://BUCKET_NAME
 gsutil mb -p PROJECT_ID -c STORAGE_CLASS -l BUCKET_LOCATION -b on gs://BUCKET_NAME
 gsutil cp -p PROJECT_ID gs://[BUCKET_NAME]/[OBJECT_NAME] [SAVE_TO_LOCAL_LOCATION]
+gsutil stat -p PROJECT_ID gs://BUCKET_NAME
 ```
 
 
