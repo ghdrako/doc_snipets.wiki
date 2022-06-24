@@ -1,3 +1,36 @@
+```
+gcloud pubsub topics create myTopic
+gcloud pubsub topics list
+gcloud pubsub topics delete Test1
+```
+
+```
+gcloud  pubsub subscriptions create --topic myTopic mySubscription
+gcloud pubsub topics list-subscriptions myTopic
+gcloud pubsub subscriptions delete Test1
+```
+
+```
+gcloud pubsub topics publish myTopic --message "Hello"
+gcloud pubsub subscriptions pull mySubscription --auto-ack
+
+
+```
+Using the pull command without any flags will output only one message, even if you are subscribed to a topic that has more held in it.
+    Once an individual message has been outputted from a particular subscription-based pull command, you cannot access that message again with the pull command.
+
+```
+gcloud pubsub topics publish myTopic --message "Publisher is starting to get the hang of Pub/Sub"
+gcloud pubsub topics publish myTopic --message "Publisher wonders if all messages will be pulled"
+gcloud pubsub topics publish myTopic --message "Publisher will have to test to find out"
+
+gcloud pubsub subscriptions pull mySubscription --auto-ack --limit=3
+```
+* ```--auto-ack``` part of the pull command is a flag that has been formatting your messages into the neat boxes that you see your pulled messages in.
+
+* ```limit``` is another flag that sets an upper limit on the number of messages to pull.
+
+
 ### Schemas
 A schema is a format that the message [data](https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#google.pubsub.v1.PubsubMessage.FIELDS.bytes.google.pubsub.v1.PubsubMessage.data) field must follow, creating a contract between publisher and subscriber that Pub/Sub will enforce. They also facilitate inter-team consumption of data streams in your organization by creating a central authority for message types and permissions.
 
