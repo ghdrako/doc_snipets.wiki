@@ -14,6 +14,12 @@ gsutil cp -p PROJECT_ID gs://[BUCKET_NAME]/[OBJECT_NAME] [SAVE_TO_LOCAL_LOCATION
 gsutil cp [LOCAL_OBJECT_LOCATION] gs://[DESTINATION_BUCKET_NAME]/
 gsutil stat -p PROJECT_ID gs://BUCKET_NAME
 ```
+gsutil Flags:
+* -p: Set the project id for your new bucket
+* -c: Set the default storage class of your bucket
+* -l: Set the location of your bucket. For example, US-EAST1.
+* -b: Enable uniform bucket-level access for your bucket.
+
 
 
 Cloud Storage
