@@ -1,3 +1,12 @@
+Google Cloud provides the following storage options:
+* Zonal standard persistent disk and zonal SSD persistent disk
+* Regional standard persistent disk and regional SSD persistent disk
+* Local SSD for high-performance local block storage
+* Cloud Storage buckets: Object storage.
+* Filestore: High-performance file storage
+
+
+
 ```
 gsutil mb -p PROJECT_ID gs://BUCKET_NAME
 gsutil mb -p PROJECT_ID -c STORAGE_CLASS -l BUCKET_LOCATION -b on gs://BUCKET_NAME
