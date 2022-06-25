@@ -22,3 +22,8 @@ Similar to Cloud Run, GKE is based around containers, and if your application is
 containerized, using GKE is out of the question. Also, GKE isn't the most cost-effective
 compute option available, although it is quite economical if your application has high
 utilization—that is, it can use all of the resources provisioned to your VMs
+
+
+```
+gcloud container clusters create bootcamp --num-nodes 5 --scopes "https://www.googleapis.com/auth/projecthosting,storage-rw"
+```
