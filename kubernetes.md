@@ -148,6 +148,41 @@ ports:
 - containerPort: 80
 ```
 
+#### Rolling update
+Deployments support updating images to a new version through a **rolling update** mechanism. When a Deployment is updated with a new version, it **creates a new ReplicaSet** and slowly increases the number of replicas in the new ReplicaSet as it decreases the replicas in the old ReplicaSet.
+```
+kubectl edit deployment hello # change image version to trigger rolling update
+kubectl get replicaset
+kubectl rollout history deployment/hello
+kubectl rollout pause deployment/hello # Pause a rolling update
+kubectl rollout status deployment/hello # current state of the rollout
+kubectl rollout resume deployment/hello # resume rolling updates
+kubectl rollout status deployment/hello
+kubectl rollout undo deployment/hello # roll back to the previous version
+kubectl rollout history deployment/hello # Verify the roll back in the history
+kubectl get pods -o jsonpath --template='{range .items[*]}{.metadata.name}{"\t"}{"\t"}{.spec.containers[0].image}{"\n"}{end}' # verify that all the Pods have rolled back to their previous versions
+```
+
+#### Canary deployment
+When you want to test a new deployment in production with a subset of your users, use a canary deployment. Canary deployments allow you to release a change to a small subset of your users to mitigate risk associated with new releases.
+
+Create a canary deployment
+
+A canary deployment consists of a separate deployment with your new version and a service that targets both your normal, stable deployment as well as your canary deployment.
+```
+kubectl create -f deployments/hello-canary.yaml # create canary deployment with new version of image
+kubectl get deployments
+```
+On the hello service, the selector uses the app:hello selector which will match pods in both the prod deployment and canary deployment. However, **because the canary deployment has a fewer number of pods, it will be visible to fewer users**.
+
+#### Blue-green deployments
+modify the load balancers to point to that new version only after it has been fully deployed.
+
+Kubernetes achieves this by creating two separate deployments; one for the old "blue" version and one for the new "green" version. Use your existing hello deployment for the "blue" version. The deployments will be accessed via a Service which will act as the router. Once the new "green" version is up and running, you'll switch over to using that version by updating the Service.
+
+A major downside of blue-green deployments is that you will need to have at least 2x the resources in your cluster necessary to host your application.
+
+
 ### Namespace
 Namespaces provides scope for naming resources such as pods,deployments, and controllers.
 Namespaces also let you implement resource quotas across the cluster. These quotas define limits for
