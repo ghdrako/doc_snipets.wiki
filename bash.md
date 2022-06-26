@@ -351,3 +351,7 @@ info bash 'Bash Features'
 info bash 6
 info --apropos bash
 ```
+Create directory structure 
+```
+mkdir -p modules/gcs-static-website-bucket
+```
