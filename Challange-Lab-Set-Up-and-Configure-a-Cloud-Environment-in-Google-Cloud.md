@@ -104,9 +104,6 @@ gcloud beta container --project "qwiklabs-gcp-00-602078b8065d" clusters create "
 --addons HorizontalPodAutoscaling,HttpLoadBalancing,GcePersistentDiskCsiDriver \
 --enable-autoupgrade --enable-autorepair --max-surge-upgrade 1 --max-unavailable-upgrade 0 \
 --enable-shielded-nodes --node-locations "us-east1-b"
-
-
-
 ```
 ### Task 6. Prepare the Kubernetes cluster
 1. Use Cloud Shell and copy all files from gs://cloud-training/gsp321/wp-k8s.
