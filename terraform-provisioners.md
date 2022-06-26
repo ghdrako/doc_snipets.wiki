@@ -50,3 +50,18 @@ Terraform treats provisioners differently from other arguments. Provisioners onl
 ```
 terraform taint google_compute_instance.vm_instance
 ```
+
+#### Failed Provisioners and Tainted Resources
+
+If a resource is successfully created but fails a provisioning step, Terraform will error and mark the resource as tainted. A resource that is tainted still exists, but shouldn't be considered safe to use, since provisioning failed.
+
+When you generate your next execution plan, Terraform will remove any tainted resources and create new resources, attempting to provision them again after creation.
+
+
+#### Destroy Provisioners
+
+Provisioners can also be defined that run only during a destroy operation. These are useful for performing system cleanup, extracting data, etc.
+
+For many resources, using built-in cleanup mechanisms is recommended if possible (such as init scripts), but provisioners can be used if necessary.
+
+This lab won't show any destroy provisioner examples. If you need to use destroy provisioners, please see the [provisioner documentation](https://www.terraform.io/docs/provisioners/).
