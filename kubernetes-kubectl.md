@@ -11,6 +11,14 @@ kubectl get pods -o=yaml
 kubectl get pod my-test-app -o=wide
 
 ```
+
+### Help
+```
+kubectl explain deployment
+kubectl explain deployment --recursive
+kubectl explain deployment.spec.replicas
+kubectl explain deployment.metadata.name # understand the structure of a Deployment object and understand what the individual fields do
+```
 ### Configuration
 $HOME/.kube/config
 
