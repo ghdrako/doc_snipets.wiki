@@ -89,3 +89,14 @@ https://www.terraform.io/docs/language/settings/backends/consul.html
 
 ### Terraform Plan
 The **prefix -/+ means that Terraform will destroy and recreate the resource**, rather than updating it in-place. While some attributes can be **updated in-place (which are shown with the ~ prefix)**, changing the boot disk image for an instance requires recreating it. Terraform and the Google Cloud provider handle these details for you, and the execution plan makes it clear what Terraform will do.
+
+### Implicit and Explicit Dependencies
+By studying the resource attributes used in interpolation expressions, Terraform can automatically infer when one resource depends on another. In the example above, the reference to google_compute_address.vm_static_ip.address creates an ***implicit dependency*** on the google_compute_address named vm_static_ip.
+
+Terraform uses this dependency information to determine the correct order in which to create and update different resources. In the example above, Terraform knows that the vm_static_ip must be created before the vm_instance is updated to use it.
+
+Implicit dependencies via interpolation expressions are the primary way to inform Terraform about these relationships, and should be used whenever possible.
+
+Sometimes there are dependencies between resources that are not visible to Terraform. The depends_on argument can be added to any resource and accepts a list of resources to create ***explicit dependencies*** for.
+
+For example, perhaps an application you will run on your instance expects to use a specific Cloud Storage bucket, but that dependency is configured inside the application code and thus not visible to Terraform. In that case, you can use ``depends_on`` to explicitly declare the dependency.
