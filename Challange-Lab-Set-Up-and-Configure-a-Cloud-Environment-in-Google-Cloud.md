@@ -60,11 +60,16 @@ gcloud deployment-manager deployments create griffin-prod --config prod-network.
 ```
 manual by web console
 
+gcloud compute instances create bastion \
+  --network-interface=network=griffin-dev-vpc,subnet=griffin-dev-mgmt  \
+  --network-interface=network=griffin-prod-vpc,subnet=griffin-prod-mgmt \
+  --tags=ssh 
+  --zone=us-east1-b
 
 
-gcloud compute --project=qwiklabs-gcp-00-602078b8065d firewall-rules create allow-bastion-dev-ssh --direction=INGRESS --priority=1000 --network=griffin-dev-vpc --action=ALLOW --rules=tcp:22 --source-ranges=192.168.32.0/20 --target-tags=bastion
+gcloud compute --project=qwiklabs-gcp-00-602078b8065d firewall-rules create allow-bastion-dev-ssh --direction=INGRESS --priority=1000 --network=griffin-dev-vpc --action=ALLOW --rules=tcp:22 --source-ranges=192.168.32.0/20 --target-tags=ssh
 
-gcloud compute --project=qwiklabs-gcp-00-602078b8065d firewall-rules create allow-bastion-prod-ssh --direction=INGRESS --priority=1000 --network=griffin-prod-vpc --action=ALLOW --rules=tcp:22 --source-ranges=192.168.32.0/20 --target-tags=bastion
+gcloud compute --project=qwiklabs-gcp-00-602078b8065d firewall-rules create allow-bastion-prod-ssh --direction=INGRESS --priority=1000 --network=griffin-prod-vpc --action=ALLOW --rules=tcp:22 --source-ranges=192.168.32.0/20 --target-tags=ssh
 ```
 
 ### Task 4. Create and configure Cloud SQL Instance
