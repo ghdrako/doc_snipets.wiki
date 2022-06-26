@@ -43,3 +43,10 @@ resource "google_compute_instance" "vm_instance" {
   # ...
 }
 ```
+
+Terraform treats provisioners differently from other arguments. Provisioners only run when a resource is created, but adding a provisioner does not force that resource to be destroyed and recreated.
+
+    Use terraform taint to tell Terraform to recreate the instance:
+```
+terraform taint google_compute_instance.vm_instance
+```
