@@ -320,3 +320,9 @@ gcloud compute scp <source dir> <vmname>:<vmdir> --recurse
 
 
 **Static address cost you if you not using it in vm**
+
+
+```
+# verify comunication with machine
+curl http://$(gcloud compute instances list --filter=name:gcelab2 --format='value(EXTERNAL_IP)')
+```
