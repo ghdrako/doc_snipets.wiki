@@ -42,10 +42,17 @@ gcloud compute networks subnets create griffin-dev-mgmt --network=griffin-dev-vp
 
 ```
 gcloud compute networks create griffin-prod-vpc --subnet-mode=custom
-
 gcloud compute networks subnets create griffin-prod-wp --network=griffin-prod-vpc --region=us-east1 --range=192.168.48.0/20
-
 gcloud compute networks subnets create griffin-prod-mgmt --network=griffin-prod-vpc --region=us-east1 --range=192.168.64.0/20
+```
+
+or
+
+```
+gsutil cp -r gs://cloud-training/gsp321/dm ~/
+cd dm
+edit prod-netork.yaml
+gcloud deployment-manager deployments create griffin-prod --config prod-network.yaml
 ```
 
 ### Task 3. Create bastion host
@@ -70,6 +77,7 @@ These SQL statements create the worpdress database and create a user with access
 manual by web consle
 
 gcloud sql connect   griffin-dev-db --user="wp_user"@"%"
+gcloud sql connect griffin-dev-db --user="wp_user"@"%" --quiet
 ```
 
 ### Task 5. Create Kubernetes cluster
@@ -83,16 +91,27 @@ gcloud container clusters create griffin-dev --num-nodes 2 --scopes "https://www
 1. Use Cloud Shell and copy all files from gs://cloud-training/gsp321/wp-k8s.
 ```
 gsutil -m cp -r gs://cloud-training/gsp321/wp-k8s .
+gsutil cp -r gs://cloud-training/gsp321/wp-k8s ~/
 cd orchestrate-with-kubernetes/kubernetes
 ```
+
 
 The WordPress server needs to access the MySQL database using the username and password you created in task 4. 
 
 2. You do this by setting the values as secrets. WordPress also needs to store its working files outside the container, so you need to create a volume.
+```
+cd ~/wp-k8s
+edit wp-env.yaml # Replace username_goes_here and password_goes_here to wp_user and stormwind_rules.
+```
 
 3.   Add the following secrets and volume to the cluster using ```wp-env.yaml```.
 ```
 kubectl create secret generic tls-certs --from-file tls/
+
+
+
+gcloud container clusters get-credentials griffin-dev --zone=us-east1
+kubectl apply -f wp-env.yaml
 ```
 4. Make sure you configure the username to wp_user and password to stormwind_rules before creating the configuration.
 
@@ -114,11 +133,24 @@ Now you have provisioned the MySQL database, and set up the secrets and volume, 
 
     Replace ```YOUR_SQL_INSTANCE``` with ```griffin-dev-db's``` Instance connection name.
 
+```
+cd ~/wp-k8s
+edit wp-deployment.yaml
+```
+
+```
+kubectl create -f wp-deployment.yaml
+kubectl create -f wp-service.yaml
+```
+
     Get the Instance connection name from your Cloud SQL instance.
 
     After you create your WordPress deployment, create the service with ```wp-service.yaml```.
 
     Once the Load Balancer is created, you can visit the site and ensure you see the WordPress site installer. At this point the dev team will take over and complete the install and you move on to the next task.
+
+
+
 
 ### Task 8. Enable monitoring
 
