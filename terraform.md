@@ -85,3 +85,7 @@ terraform {
 ````
 
 https://www.terraform.io/docs/language/settings/backends/consul.html
+
+
+### Terraform Plan
+The **prefix -/+ means that Terraform will destroy and recreate the resource**, rather than updating it in-place. While some attributes can be **updated in-place (which are shown with the ~ prefix)**, changing the boot disk image for an instance requires recreating it. Terraform and the Google Cloud provider handle these details for you, and the execution plan makes it clear what Terraform will do.
