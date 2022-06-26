@@ -59,6 +59,10 @@ gcloud deployment-manager deployments create griffin-prod --config prod-network.
 * Create a bastion host with two network interfaces, one connected to griffin-dev-mgmt and the other connected to griffin-prod-mgmt. Make sure you can SSH to the host.
 ```
 manual by web console
+
+
+
+gcloud compute --project=qwiklabs-gcp-00-602078b8065d firewall-rules create allow-bastion-dev-ssh --direction=INGRESS --priority=1000 --network=griffin-dev-vpc --action=ALLOW --rules=tcp:22 --source-ranges=192.168.32.0/20 --target-tags=bastion
 ```
 
 ### Task 4. Create and configure Cloud SQL Instance
