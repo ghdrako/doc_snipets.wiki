@@ -25,9 +25,7 @@ standards you should follow:
 
 ```
 gcloud compute networks create griffin-dev-vpc --subnet-mode=custom
-
 gcloud compute networks subnets create griffin-dev-wp --network=griffin-dev-vpc --region=us-east1 --range=192.168.16.0/20
-
 gcloud compute networks subnets create griffin-dev-mgmt --network=griffin-dev-vpc --region=us-east1 --range=192.168.32.0/20
 ```
 
@@ -51,7 +49,7 @@ or
 ```
 gsutil cp -r gs://cloud-training/gsp321/dm ~/
 cd dm
-edit prod-netork.yaml
+sed -i s/SET_REGION/us-east1/g prod-network.yaml
 gcloud deployment-manager deployments create griffin-prod --config prod-network.yaml
 ```
 
@@ -87,6 +85,14 @@ These SQL statements create the worpdress database and create a user with access
 ```
 manual by web consle
 
+gcloud sql instances create griffin-dev-db --root-password mysql --region=us-east1
+gcloud sql connect griffin-dev-db
+CREATE DATABASE wordpress;
+CREATE USER "wp_user"@"%" IDENTIFIED BY "stormwind_rules";
+GRANT ALL PRIVILEGES ON wordpress.* TO "wp_user"@"%";
+FLUSH PRIVILEGES;
+exit;
+
 gcloud sql connect   griffin-dev-db --user="wp_user"@"%" --database wordpress
 gcloud sql connect griffin-dev-db --user="wp_user"@"%" --quiet
 ```
@@ -96,6 +102,16 @@ gcloud sql connect griffin-dev-db --user="wp_user"@"%" --quiet
 * Create a 2 node cluster (n1-standard-4) called griffin-dev, in the griffin-dev-wp subnet, and in zone us-east1-b.
 ```
 gcloud config set compute/zone us-east1-b
+
+
+gcloud container clusters create griffin-dev \
+  --network griffin-dev-vpc \
+  --subnetwork griffin-dev-wp \
+  --machine-type n1-standard-4 \
+  --num-nodes 2  \
+  --zone us-east1-b
+
+gcloud container clusters get-credentials griffin-dev --zone us-east1-b
 
 gcloud beta container --project "qwiklabs-gcp-00-602078b8065d" clusters create "griffin-dev" \
 --zone "us-east1-b" --no-enable-basic-auth --cluster-version "1.22.8-gke.202" --release-channel "regular" \
@@ -129,11 +145,12 @@ edit wp-env.yaml # Replace username_goes_here and password_goes_here to wp_user 
 
 3.   Add the following secrets and volume to the cluster using ```wp-env.yaml```.
 ```
-kubectl create secret generic tls-certs --from-file tls/
+--kubectl create secret generic tls-certs --from-file tls/
 
 
 
-gcloud container clusters get-credentials griffin-dev --zone=us-east1
+gcloud container clusters get-credentials griffin-dev --zone=us-east1-b
+kubectl create -f wp-env.yaml
 kubectl apply -f wp-env.yaml
 ```
 4. Make sure you configure the username to wp_user and password to stormwind_rules before creating the configuration.
