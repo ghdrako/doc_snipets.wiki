@@ -1,3 +1,11 @@
+```
+gcloud logging logs list # View the available logs on the system
+gcloud logging logs list --filter="compute"  # View the logs that relate to compute resources
+gcloud logging read "resource.type=gce_instance" --limit 5 # Read the logs related to the resource type of gce_instance
+gcloud logging read "resource.type=gce_instance AND labels.instance_name='gcelab2'" --limit 5 # Read the logs for a specific virtual machine:
+```
+
+
 ### Sample Queries
 https://cloud.google.com/logging/docs/view/query-library-preview?hl=it#sql-filters
 
