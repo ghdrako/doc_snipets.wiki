@@ -110,7 +110,7 @@ terraform {
 ### source 
 mandatory, referring to either the local path where the module configuration file is located or the remote reference Uniform Resource Locator (URL) from where it should be downloaded. The same source path can be defined in multiple modules or in the same file and can be called multiple times, making modules more efficient for reuse.
 
-### local referencing
+#### local referencing
 We have two options for referencing a local path: ./ and ../. We have used ../, which takes the terraform-module directory (that is, the parent directory).
 ```
 # For local referencing, you can define a module in the following way:
@@ -119,9 +119,11 @@ module "terraform-module" {
 }
 ```
 
-### remote ways of referencing 
+#### remote ways of referencing 
 https://www.terraform.io/docs/language/modules/sources.html
 few ways in which you can reference remotely:
+* Terraform Cloud
+* Terraform Enterprise private module registries
 * Terraform Registry
 * GitHub
 * Bitbucket
