@@ -141,6 +141,12 @@ gsutil ls -a gs://path/to/file
 
 ```
 
+
+### Public access
+```
+gsutil acl ch -u AllUsers:R gs://my-bucket-akepka-9/index.html
+```
+
 ```
 cd ~
 curl https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/modules/aws-s3-static-website-bucket/www/index.html > index.html
