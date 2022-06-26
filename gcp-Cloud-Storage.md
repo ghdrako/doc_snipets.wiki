@@ -140,3 +140,12 @@ gsutil versioning get gs://<bucket_name>...   # Enable or suspend
 gsutil ls -a gs://path/to/file
 
 ```
+
+```
+cd ~
+curl https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/master/modules/aws-s3-static-website-bucket/www/index.html > index.html
+curl https://raw.githubusercontent.com/hashicorp/learn-terraform-modules/blob/master/modules/aws-s3-static-website-bucket/www/error.html > error.html
+gsutil cp *.html gs://YOUR-BUCKET-NAME
+https://storage.cloud.google.com/YOUR-BUCKET-NAME/index.html
+
+```
