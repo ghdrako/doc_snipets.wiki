@@ -82,7 +82,7 @@ These SQL statements create the worpdress database and create a user with access
 ```
 manual by web consle
 
-gcloud sql connect   griffin-dev-db --user="wp_user"@"%"
+gcloud sql connect   griffin-dev-db --user="wp_user"@"%" --database wordpress
 gcloud sql connect griffin-dev-db --user="wp_user"@"%" --quiet
 ```
 
