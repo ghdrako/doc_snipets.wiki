@@ -14,6 +14,8 @@ $ tree minimal-module/
 ├── main.tf
 ├── variables.tf
 ├── outputs.tf
+├── LICENCE
+
 ```
 
 Be aware of these files and ensure that you don't distribute them as part of your module:
