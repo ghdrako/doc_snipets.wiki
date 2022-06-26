@@ -61,7 +61,7 @@ manual by web console
 gcloud compute instances create bastion \
   --network-interface=network=griffin-dev-vpc,subnet=griffin-dev-mgmt  \
   --network-interface=network=griffin-prod-vpc,subnet=griffin-prod-mgmt \
-  --tags=ssh 
+  --tags=ssh \
   --zone=us-east1-b
 
 
