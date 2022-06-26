@@ -221,3 +221,16 @@ Downloading terraform-aws-modules/vpc/aws 3.7.0 for vpc...
 - vpc in .terraform/modules/vpc
 ...
 ````
+
+### Module best practices
+Just like almost any non-trivial computer program, real-world Terraform configurations should almost always use modules.
+
+
+* Start writing your configuration with a plan for modules. Even for slightly complex Terraform configurations managed by a single person, the benefits of using modules outweigh the time it takes to use them properly.
+
+* Use local modules to organize and encapsulate your code. Even if you aren't using or publishing remote modules, organizing your configuration in terms of modules from the beginning will significantly reduce the burden of maintaining and updating your configuration as your infrastructure grows in complexity.
+
+* Use the public [Terraform Registry](https://registry.terraform.io/) to find useful modules. This way you can quickly and confidently implement your configuration by relying on the work of others.
+
+* Publish and share modules with your team. Most infrastructure is managed by a team of people, and modules are an important tool that teams can use to create and maintain infrastructure. As mentioned earlier, you can publish modules either publicly or privately. You will see how to do this in a later lab in this series.
+
