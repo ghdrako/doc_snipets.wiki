@@ -16,6 +16,15 @@ $ tree minimal-module/
 ├── outputs.tf
 ```
 
+Be aware of these files and ensure that you don't distribute them as part of your module:
+* ``terraform.tfstate`` and ``terraform.tfstate.backup`` files contain your Terraform state and are how Terraform keeps track of the relationship between your configuration and the infrastructure provisioned by it.
+* The ```.terraform`` directory contains the modules and plugins used to provision your infrastructure. These files are specific to an individual instance of Terraform when provisioning infrastructure, not the configuration of the infrastructure defined in .tf files.
+* ```.tfvarsfiles``` don't need to be distributed with your module unless you are also using it as a standalone Terraform configuration because module input variables are set via arguments to the module block in your configuration.
+
+If you are tracking changes to your module in a version control system such as Git, you will want to configure your version control system to ignore these files. For an example, see this [.gitignore file](https://github.com/github/gitignore/blob/master/Terraform.gitignore) from GitHub.
+
+
+
 
 ```
 $ tree complete-module/
@@ -110,6 +119,11 @@ terraform {
 ### source 
 mandatory, referring to either the local path where the module configuration file is located or the remote reference Uniform Resource Locator (URL) from where it should be downloaded. The same source path can be defined in multiple modules or in the same file and can be called multiple times, making modules more efficient for reuse.
 
+
+
+When using a new module for the first time, you must run either ```terraform init``` or ```terraform get``` to install the module. When either of these commands is run, Terraform will install any new modules in the ```.terraform/modules``` directory within your configuration's working directory. For local modules, Terraform will create a symlink to the module's directory. Because of this, any changes to local modules will be effective immediately, without your having to re-run terraform get.
+
+
 #### local referencing
 We have two options for referencing a local path: ./ and ../. We have used ../, which takes the terraform-module directory (that is, the parent directory).
 ```
@@ -118,6 +132,9 @@ module "terraform-module" {
     source = "../terraform-module"
 }
 ```
+
+
+
 
 #### remote ways of referencing 
 https://www.terraform.io/docs/language/modules/sources.html
