@@ -134,8 +134,6 @@ resource "google_compute_instance" "tf-instance-2" {
 
 * Once you have written the resource configurations within the module, use the terraform import command to import them into your instances module.
 ```
-terraform import 
-```
 terraform import module.instances.google_compute_instance.tf-instance-1 <Instance ID - 1>
 terraform import module.instances.google_compute_instance.tf-instance-2 <Instance ID - 2>
 ```
@@ -160,10 +158,48 @@ Note: You can optionally add output values inside of the outputs.tf file.
 ```
 modules/storage/storage.tf:
 
-resource "google_storage_bucket" "test-bucket-for-state" {
-  name        = "# REPLACE WITH YOUR PROJECT ID"
-  location    = "US"
+resource "google_storage_bucket" "storage-bucket" {
+  name          = var.project_id
+  location      = "US"
+  force_destroy = true
   uniform_bucket_level_access = true
 }
 
 ```
+
+2. Add a local backend to your main.tf file:
+```
+main.tf:
+
+terraform {
+  backend "local" {
+    path = "terraform/state/terraform.tfstate"
+  }
+}
+```
+3. Configure this storage bucket as the [remote backend](https://www.terraform.io/docs/language/settings/backends/gcs.html) inside the main.tf file. Be sure to use the prefix terraform/state so it can be graded successfully.
+```
+main.tf:
+
+terraform {
+  backend "gcs" {
+    bucket  = "<FILL IN PROJECT ID>"
+ prefix  = "terraform/state"
+  }
+
+```
+
+4. If you've written the configuration correctly, upon init, Terraform will ask whether you want to copy the existing state data to the new backend. Type yes at the prompt.
+```
+terraform init
+```
+
+### Task 4. Modify and update infrastructure
+* Navigate to the instances module and modify the ``tf-instance-1`` resource to use an ``n1-standard-2`` machine type.
+* Modify the ``tf-instance-2`` resource to use an ``n1-standard-2`` machine type.
+* Add a third instance resource and name it . For this third resource, use an ``n1-standard-2`` machine type.
+* Initialize Terraform and apply your changes.
+
+
+
+
