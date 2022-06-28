@@ -60,7 +60,9 @@ Here are some of the benefits of backends:
 
 **Backends are completely optional**: You can successfully use Terraform without ever having to learn or use backends. However, they do solve pain points that afflict teams at a certain scale. If you're working as an individual, you can probably succeed without ever using backends.
 
+When configuring a backend for the first time (moving from no defined backend to explicitly configuring one), Terraform will give you the option to **migrate your state to the new backend**. This lets you adopt backends without losing any existing state.
 
+To be extra careful, we always recommend that you also manually back up your state. You can do this by simply copying your terraform.tfstate file to another location. The initialization process should also create a backup, but it never hurts to be safe!
 
 
 All terraform state subcommands that modify the state write backup files. The path of these backup file can be controlled with -backup.
