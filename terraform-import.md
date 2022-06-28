@@ -5,6 +5,10 @@ terraform import [options] ADDRESS ID
 terraform import -var project=${PROJECT_ID} google_storage_bucket.media ${PROJECT_ID}-media
 terraform import -var project=${PROJECT_ID} google_storage_bucket.source ${PROJECT_ID}-source
 ```
+Import will find the existing resource from ``ID`` and import it into your Terraform state at the given ``ADDRESS``.
+
+``ADDRESS`` must be a valid [resource address](https://www.terraform.io/cli/state/resource-addressing). Because any resource address is valid, the import command can import resources into modules as well as directly into the root of your state.
+
 ``ID`` is dependent on the resource type being imported
 
 The current implementation of Terraform import can only import resources into the [state](https://www.terraform.io/language/state). It does not generate configuration. A future version of Terraform will also generate configuration.
