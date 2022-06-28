@@ -46,3 +46,30 @@ variable "zone" {
   default = "us-central1-a"
 }
 ```
+3. Add the Terraform block and the [Google Provider](https://registry.terraform.io/providers/hashicorp/google/latest/docs) to the main.tf file. Verify the zone argument is added along with the project and region arguments in the Google Provider block.
+```
+main.tf:
+
+provider "google" {
+  project     = var.project_id
+  region      = var.region
+  zone        = var.zone 
+}
+```
+4 Initialize Terraform.
+```
+terraform init
+```
+
+### Task 2. Import infrastructure
+1. In the Google Cloud Console, on the Navigation menu, click Compute Engine > VM Instances. Two instances named tf-instance-1 and tf-instance-2 have already been created for you.
+
+2. [Import](https://www.terraform.io/docs/cli/commands/import.html#example-import-into-module) the existing instances into the instances module. To do this, you will need to follow these steps:
+  * First, add the module reference into the main.tf file then re-initialize Terraform.
+```
+
+```
+  * Next, write the [resource configurations](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance) in the instances.tf file to match the pre-existing instances.
+```
+
+```
