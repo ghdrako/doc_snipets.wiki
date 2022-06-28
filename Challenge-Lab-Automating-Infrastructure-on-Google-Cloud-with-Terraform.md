@@ -50,6 +50,15 @@ variable "zone" {
 ```
 main.tf:
 
+terraform {
+  required_providers {
+    google = {
+      source = "hashicorp/google"
+      version = "3.55.0"
+    }
+  }
+}
+
 provider "google" {
   project     = var.project_id
   region      = var.region
@@ -67,9 +76,40 @@ terraform init
 2. [Import](https://www.terraform.io/docs/cli/commands/import.html#example-import-into-module) the existing instances into the instances module. To do this, you will need to follow these steps:
   * First, add the module reference into the main.tf file then re-initialize Terraform.
 ```
-
+main.tf:
+module "instances" {
+  source     = "./modules/instances"
+}
 ```
   * Next, write the [resource configurations](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance) in the instances.tf file to match the pre-existing instances.
 ```
+instances.tf:
 
+resource "google_compute_instance" "tf-instance-1" {
+  name         = "tf-instance-1"
+  machine_type = "n1-standard-1"
+  zone         = var.zone
+  boot_disk {
+    initialize_params {
+      image = "debian-cloud/debian-10"
+    }
+  }
+  network_interface {
+     network = "default"
+  }
+}
+
+resource "google_compute_instance" "tf-instance-2" {
+  name         = "tf-instance-2"
+  machine_type = "n1-standard-1"
+  zone         = var.zone
+  boot_disk {
+    initialize_params {
+      image = "debian-cloud/debian-10"
+    }
+  }
+  network_interface {
+    network = "default"
+  }
+}
 ```
