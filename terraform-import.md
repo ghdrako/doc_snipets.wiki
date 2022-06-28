@@ -28,3 +28,20 @@ resource "aws_instance" "example" {
 terraform import aws_instance.example i-abcd1234
 ```
 This command locates the AWS EC2 instance with ID i-abcd1234. Then it attaches the existing settings of the instance, as described by the EC2 API, to the name aws_instance.example of a module. In this example the module path implies that the root module is used. Finally, the mapping is saved in the Terraform state.
+
+
+Import into Module -  import an AWS instance into the ``aws_instance`` resource named ``bar`` into a module named ``foo``
+```
+terraform import module.foo.aws_instance.bar i-abcd1234
+```
+
+Import into Resource configured with count
+```
+terraform import 'aws_instance.baz[0]' i-abcd1234
+```
+
+Import into Resource configured with for_each
+```
+terraform import 'aws_instance.baz["example"]' i-abcd1234 # linux
+terraform import 'aws_instance.baz[\"example\"]' i-abcd1234 # powershell
+```
