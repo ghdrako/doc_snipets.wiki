@@ -5,7 +5,7 @@ terraform import [options] ADDRESS ID
 terraform import -var project=${PROJECT_ID} google_storage_bucket.media ${PROJECT_ID}-media
 terraform import -var project=${PROJECT_ID} google_storage_bucket.source ${PROJECT_ID}-source
 ```
-ID is dependent on the resource type being imported
+``ID`` is dependent on the resource type being imported
 
 The current implementation of Terraform import can only import resources into the [state](https://www.terraform.io/language/state). It does not generate configuration. A future version of Terraform will also generate configuration.
 Because of this, prior to running terraform import it is necessary to write manually a resource configuration block for the resource, to which the imported object will be mapped.
