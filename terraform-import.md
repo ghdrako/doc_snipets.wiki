@@ -1,3 +1,6 @@
+Resource:
+* https://www.terraform.io/cli/commands/import#example-import-into-module
+
 Terraform is able to import existing infrastructure. This allows you take resources you've created by some other means and bring it under Terraform management.
 
 ```
