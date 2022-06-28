@@ -192,10 +192,12 @@ terraform {
 main.tf:
 
 terraform {
-  backend "gcs" {
+ ... 
+ backend "gcs" {
     bucket  = "<FILL IN PROJECT ID>"
  prefix  = "terraform/state"
   }
+}
 
 ```
 
