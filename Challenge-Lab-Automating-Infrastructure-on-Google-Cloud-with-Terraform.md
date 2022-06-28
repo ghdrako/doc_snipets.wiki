@@ -168,7 +168,7 @@ resource "google_storage_bucket" "storage-bucket" {
 
 ```
 ```
-module "instances" {
+module "storage" {
   source     = "./modules/storage"
 }
 ```
