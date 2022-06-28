@@ -82,6 +82,18 @@ module "instances" {
 }
 ```
   * Next, write the [resource configurations](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance) in the instances.tf file to match the pre-existing instances.
+
+    Name your instances tf-instance-1 and tf-instance-2.
+    For the purposes of this lab, the resource configuration should be as minimal as possible. To accomplish this, you will only need to include the following additional arguments in your configuration: ```machine_type, boot_disk, network_interface, metadata_startup_script, and allow_stopping_for_update```. For the last two arguments, use the following configuration as this will ensure you won't need to recreate it:
+```
+metadata_startup_script = <<-EOT
+        #!/bin/bash
+    EOT
+allow_stopping_for_update = true
+```
+
+
+
 ```
 instances.tf:
 
@@ -97,6 +109,10 @@ resource "google_compute_instance" "tf-instance-1" {
   network_interface {
      network = "default"
   }
+  metadata_startup_script = <<-EOT
+        #!/bin/bash
+    EOT
+  allow_stopping_for_update = true
 }
 
 resource "google_compute_instance" "tf-instance-2" {
@@ -111,5 +127,9 @@ resource "google_compute_instance" "tf-instance-2" {
   network_interface {
     network = "default"
   }
+  metadata_startup_script = <<-EOT
+        #!/bin/bash
+    EOT
+  allow_stopping_for_update = true
 }
 ```
