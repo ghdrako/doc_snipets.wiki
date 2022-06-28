@@ -3,6 +3,17 @@ Resource:
 
 Terraform is able to import existing infrastructure. This allows you take resources you've created by some other means and bring it under Terraform management.
 
+Bringing existing infrastructure under Terraform’s control involves five main steps:
+* Identify the existing infrastructure to be imported.
+* Import the infrastructure into your Terraform state.
+* Write a Terraform configuration that matches that infrastructure.
+* Review the Terraform plan to ensure that the configuration matches the expected state and infrastructure.
+* Apply the configuration to update your Terraform state.
+
+
+
+
+
 ```
 terraform import [options] ADDRESS ID
 terraform import -var project=${PROJECT_ID} google_storage_bucket.media ${PROJECT_ID}-media
