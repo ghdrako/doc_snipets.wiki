@@ -28,6 +28,7 @@ GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA schema_name TO username;
 6. Grant all privileges on the database:
 ````
 GRANT ALL PRIVILEGES ON DATABASE database_name TO username;
+GRANT all on SCHEMA ebk TO ebkadm;
 ````
 7. Grant permission to create database:
 ````
