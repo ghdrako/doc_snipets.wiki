@@ -92,10 +92,8 @@ metadata_startup_script = <<-EOT
 allow_stopping_for_update = true
 ```
 
-
-
 ```
-instances.tf:
+modules/instances/instances.tf:
 
 resource "google_compute_instance" "tf-instance-1" {
   name         = "tf-instance-1"
@@ -132,4 +130,40 @@ resource "google_compute_instance" "tf-instance-2" {
     EOT
   allow_stopping_for_update = true
 }
+```
+
+* Once you have written the resource configurations within the module, use the terraform import command to import them into your instances module.
+```
+terraform import 
+```
+terraform import module.instances.google_compute_instance.tf-instance-1 <Instance ID - 1>
+terraform import module.instances.google_compute_instance.tf-instance-2 <Instance ID - 2>
+```
+
+3. Apply your changes. Note that since you did not fill out all of the arguments in the entire configuration, the apply will update the instances in-place. This is fine for lab purposes, but in a production environment, you should make sure to fill out all of the arguments correctly before importing.
+
+```
+terraform plan
+terraform apply
+```
+
+
+### Task 3. Configure a remote backend
+1. Create a [Cloud Storage bucket resource](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket) inside the storage module. For the bucket name, use . For the rest of the arguments, you can simply use:
+```
+    location = "US"
+    force_destroy = true
+    uniform_bucket_level_access = true
+```
+Note: You can optionally add output values inside of the outputs.tf file. 
+
+```
+modules/storage/storage.tf:
+
+resource "google_storage_bucket" "test-bucket-for-state" {
+  name        = "# REPLACE WITH YOUR PROJECT ID"
+  location    = "US"
+  uniform_bucket_level_access = true
+}
+
 ```
