@@ -26,3 +26,23 @@ touch modules/storage/outputs.tf
 touch modules/storage/variables.tf
 ```
 
+2. Fill out the variables.tf files in the root directory and within the modules. Add three variables to each file: region, zone, and project_id. For their default values, use us-central1, us-central1-a, and your Google Cloud Project ID.
+
+```
+variables.tf:
+
+variable "region" {
+  type    = string
+  default = "us-central1"
+}
+
+variable "project_id" {
+  type    = string
+  default = "????"
+}
+
+variable "zone" {
+  type    = string
+  default = "us-central1-a"
+}
+```
