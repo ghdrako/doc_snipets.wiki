@@ -198,8 +198,151 @@ terraform init
 * Navigate to the instances module and modify the ``tf-instance-1`` resource to use an ``n1-standard-2`` machine type.
 * Modify the ``tf-instance-2`` resource to use an ``n1-standard-2`` machine type.
 * Add a third instance resource and name it . For this third resource, use an ``n1-standard-2`` machine type.
+```
+modules/instances/instances.tf:
+
+
+resource "google_compute_instance" "tf-instance-3" {
+  name         = "tf-instance-3"
+  machine_type = "n1-standard-2"
+  zone         = var.zone
+  allow_stopping_for_update = true
+
+  boot_disk {
+    initialize_params {
+      image = "debian-cloud/debian-10"
+    }
+  }
+
+  network_interface {
+ network = "default"
+  }
+}
+
+```
 * Initialize Terraform and apply your changes.
+```
+terraform init
+terraform apply
+```
+
+### Task 5. Taint and destroy resources
+1. [Taint](https://www.terraform.io/docs/cli/commands/taint.html) the third instance , and then plan and apply your changes to to recreate it.
+```
+terraform taint module.instances.google_compute_instance.tf-instance-3
+terraform init
+terraform apply
+```
+
+2. Destroy the third instance by removing the resource from the configuration file. After removing it, initialize terraform and apply the changes.
+```
+# remove from modules/instances/instances.tf
+terraform apply
+```
+
+### Task 6. Use a module from the Registry
+1. In the Terraform Registry, browse to the [Network Module](https://registry.terraform.io/modules/terraform-google-modules/network/google/3.4.0).
+2. Add this module to your main.tf file. Use the following configurations:
+  * Use version 3.4.0 (different versions might cause compatibility errors).
+  * Name the VPC , and use a global routing mode.
+  * Specify 2 subnets in the us-central1 region, and name them subnet-01 and subnet-02. For the subnets arguments, you just need the Name, IP, and Region.
+  * Use the IP 10.10.10.0/24 for subnet-01, and 10.10.20.0/24 for subnet-02.
+  * You do not need any secondary ranges or routes associated with this VPC, so you can omit them from the configuration.
+```
+main.tf:
+module "vpc" {
+    source  = "terraform-google-modules/network/google"
+    version = "~> 2.5.0"
+
+    project_id   = var.project_id
+    network_name = "terraform-vpc"
+    routing_mode = "GLOBAL"
+
+    subnets = [
+        {
+            subnet_name           = "subnet-01"
+            subnet_ip             = "10.10.10.0/24"
+            subnet_region         = "us-central1"
+        },
+        {
+            subnet_name           = "subnet-02"
+            subnet_ip             = "10.10.20.0/24"
+            subnet_region         = "us-central1"
+            subnet_private_access = "true"
+            subnet_flow_logs      = "true"
+            description           = "This subnet has a description"
+        }
+    ]
+}
+
+```
+3. Once you've written the module configuration, initialize Terraform and run an apply to create the networks.
+```
+terraform init
+terraform apply
+```
+4. Next, navigate to the instances.tf file and update the configuration resources to connect tf-instance-1 to subnet-01 and tf-instance-2 to subnet-02.
+```
+modules/instances/instances.tf:
+resource "google_compute_instance" "tf-instance-1" {
+  name         = "tf-instance-1"
+  machine_type = "n1-standard-2"
+  zone         = var.zone
+  allow_stopping_for_update = true
+
+  boot_disk {
+    initialize_params {
+      image = "debian-cloud/debian-10"
+    }
+  }
+
+  network_interface {
+ network = "terraform-vpc"
+    subnetwork = "subnet-01"
+  }
+}
+
+resource "google_compute_instance" "tf-instance-2" {
+  name         = "tf-instance-2"
+  machine_type = "n1-standard-2"
+  zone         = var.zone
+  allow_stopping_for_update = true
+
+  boot_disk {
+    initialize_params {
+      image = "debian-cloud/debian-10"
+    }
+  }
+
+  network_interface {
+ network = "terraform-vpc"
+    subnetwork = "subnet-02"
+  }
+}
+```
+```
+terraform init
+terraform apply
+```
+
+### Task 7. Configure a firewall
+* Create a [firewall rule](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_firewall) resource in the main.tf file, and name it tf-firewall.
+        This firewall rule should permit the network to allow ingress connections on all IP ranges (0.0.0.0/0) on TCP port 80.
+        Make sure you add the source_ranges argument with the correct IP range (0.0.0.0/0).
+        Initialize Terraform and apply your changes.
+
+```
 
 
-
+resource "google_compute_firewall" "tf-firewall" {
+  name    = "tf-firewall"
+  network = "projects/<PROJECT_ID>/global/networks/terraform-vpc"
+  allow {
+    protocol = "tcp"
+    ports    = ["80"]
+  }
+  source_tags = ["web"]
+  source_ranges = ["0.0.0.0/0"]
+}
+```
 
