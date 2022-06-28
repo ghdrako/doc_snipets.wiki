@@ -134,6 +134,7 @@ resource "google_compute_instance" "tf-instance-2" {
 
 * Once you have written the resource configurations within the module, use the terraform import command to import them into your instances module.
 ```
+terraform init # install instance module !!!
 terraform import module.instances.google_compute_instance.tf-instance-1 <Instance ID - 1>
 terraform import module.instances.google_compute_instance.tf-instance-2 <Instance ID - 2>
 ```
