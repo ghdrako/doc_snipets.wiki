@@ -167,6 +167,15 @@ resource "google_storage_bucket" "storage-bucket" {
 }
 
 ```
+```
+module "instances" {
+  source     = "./modules/storage"
+}
+```
+```
+terraform init # import storage module
+terraform apply
+```
 
 2. Add a local backend to your main.tf file:
 ```
