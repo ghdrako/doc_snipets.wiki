@@ -561,3 +561,5 @@ walczer do grudnia katarzyna balewicz
 https://webassessor.com/wa.do?page=publicHome&branding=GOOGLECLOUD
 
 6.30 am rano
+
+Walewicz Katarzyna - organizator
