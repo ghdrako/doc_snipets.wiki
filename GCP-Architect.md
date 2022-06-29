@@ -444,3 +444,39 @@ advance analitics - zbieranie telemetry i logi z gier i wyciagac wnioski
 zrodlo---> pub sub ----> data flow ---->bigquery   (standrd etl-owy)
 
 laby skill badge
+
+
+### Spotkanie 2022-06-29
+Katarzyna Balewicz
+PII personal identyfication information
+
+jak nie autopilot ale najpierw sklowanie infra a potem skalowanie app
+
+vm-ka pojedynczy kontener - mozna zdeployowac
+vm-ka nie jest manage a kubernetes jest
+nfs - single plce of failer - wiec tryb enterprise bo bedzie regional min 1TB danych .Jak zdeployuiemy bedziemy miec 1 adres
+
+czesc uslug zrealizowana jest przez vpc peering - to jest triki - bo jest notransitivity
+tylko bezposrednia siec ma dostep do cloud sql-a czy file store
+
+bigtable - jaks ie dobierac do danych - 2 narzedia cbt preferowane i drugie jest 
+
+
+instance template mozna stworzyc tylko z image 
+vm-ki mozna stworzyc ze snapshotu
+
+
+google suportuje image sa swierze i spaczowane ale jak image uzyjemy to nie bedzie w tej vm-ki nie patchuje - my jestesmy za to odpowiedzialni
+
+wvm-kach patchowanie musimy dbac
+
+w kubernecie - dopisujemy sie do release channel albo static i bedziami za upgrade sami odpowiedziali. Rekomendacja jest release chanel - to upgraduje Control Plain (schowany i zarzada google ) Jesli patchuje to vm-ka z control playn znika i tracimy kontak z control playm. Wszysko smiga ale nie mozemy wydawac nowych wersji. Jesli nie chcemy przestojow to wybieramy regional bo sa wtedy 3 control plainy i zawsze jakis bedzie dostepny - rolling deployment
+Z nodami jest tak samo - tez upgrade - kontrolery dbaja o przeniesienie jak nod sie wylaczy
+
+wszystkie logi kubernetesa londuja na vm-ce i za pomoca agenta sa sciagane dl cloud loggingu
+
+ha w cloud sql jest wewnatrz regionu miedzy zonami bo male opoznienie
+
+Konto serwisowe - to projekt nie jest ograniczeniem - mozna nadawac uprawnienia sa w innych projektch
+
+
