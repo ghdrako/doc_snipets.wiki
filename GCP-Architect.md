@@ -480,3 +480,84 @@ ha w cloud sql jest wewnatrz regionu miedzy zonami bo male opoznienie
 Konto serwisowe - to projekt nie jest ograniczeniem - mozna nadawac uprawnienia sa w innych projektch
 
 
+Case study
+
+TearmEartch
+
+firma produkuje pojazdy do przemyslowych pojazdow sprzedaja przez dilerow i serwisuja
+
+bazuj na IoT - czyli urzadzenia ktore sa jakos polaczone i zbieraja dane. W trybie rzeczywistym wysyla dane albo zbiera dane i jak zjedzie do bazy i wtedy uploaduje dane
+
+Typowy scenariusz IoT:
+IoT Core ---> pu/Sub--> dataflow
+IoT core zarzadzanie ewidencjonwanie urzadzen i szyfrowac dane
+
+ida z pubsub w trybie streaming prez pubsub alo w trybie offline przez cloud storage
+
+za tym bedzie bigtable albo bigquery
+
+bigtable uzywamy gdy danych bardzo duzo
+
+bigtable 100000 rows/s a teraz milion w niektorych regionach  A W INNYCH 500 000
+CZYLI NIE JEST OGRANICZENIEM
+
+Wiec jesli analize danych nie w czasie rzeczywistym to bardziej big query
+
+bigtable - bardzo male opoznienia latency pojedyncze milisecond - bo chcemy sterowac urzadzeniem - i do bigtable podpieta logika ktora przetworzy dane i wyslac sterowanie do urzadzenia w czasie rzeczywistym
+
+jesli przetwarzanie, analityka, uczenie maszynowe - data lab, data studio, looker
+
+inerconnect - bo duzo ilosci danych - pytania na ten temat dedicated w trybie HA -jak zapewnic wysokodostepnosc do inerconnecta
+
+metropolian area
+
+https://cloud.google.com/network-connectivity/docs/interconnect/tutorials/dedicated-creating-9999-availability
+
+AI - kiedy przewidywac kiedy cos sie zepsuje kiedy cos wymienic to swoje modele vertex AI
+
+CI/CD - standardowe - jak sieserwisy lacza
+
+Brak info o srodowiska compute - nie wiemy gdie sie zepoloyowac - ale
+pytania do api API gee bardziej pasuje bo partnerzy delerzy - bo sposo na monetyzacje - nalicanie prowizji 
+Cloud Endpoints
+
+Jakie srodowisko compute - eksperymenty developerom np stworzmy oddzrielne projekty i zepnijmy pipline ci/cd i testy ktore przejda przez srodowiska
+np w gcp binary authorization 
+
+secrets and keys
+
+klucze do szyfrowania danych
+
+google zarzadza CINEK,CISEK, KMSA,HSM-a
+
+w KMS stworzcie keyring i klient symetryczny moremy rotowac a asymetryczny nie mzemy
+
+
+sekrey - hasla
+przechowywac to secret manager
+
+zewnetrzny to hashiorp vault
+jak zarzadzac uprawnieniami do secretow - mozna nadac do poszczegolnych secretow
+
+osobny projekt z secret mang. do sys prod a osobny do nie prod
+
+Dev nie miec dostepu do secret manag a tylko kont serwisowe w ramach ktorych dzialaja uslugi 
+
+pytania zamiana kapex na opex
+
+Odnosnie API fokusuja na API ale Cloud endpointow - czyli wszysko w chmurze - wtedy nie monetyzujemy i nie ograniczamy
+
+Cloud Ruoter
+BGP - dynamicznie wymienia topologie
+
+
+12 pytan o casestudy a 6 sa standardowe nawet bez znajomosci a w 6 trzeba znac case study
+
+https://cloudlx.sjc1.qualtrics.com/jfe/form/SV_e2wogp4l1a2ByZL?modality=Cert-Journey&region=EMEA&sessiondate=2022_06_29&facilitatorID=Maciej_Zachariasz&host=Cloudteam&classcode=PKOBP_PCA03_2022_05_18
+
+
+walczer do grudnia katarzyna balewicz
+
+https://webassessor.com/wa.do?page=publicHome&branding=GOOGLECLOUD
+
+6.30 am rano
