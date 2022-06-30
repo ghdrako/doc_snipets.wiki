@@ -75,12 +75,12 @@ test=# REVOKE ALL ON SCHEMA public FROM public;
 From now on, nobody can put things into your public schema without the correct permissions.
 
 By default, it will try to put the table into one of the following schemas:
+```
 test=> SHOW search_path ; 
  search_path 
 -----------------  
  "$user", public 
-
-
+```
 
 ### Schema level security
 ```
