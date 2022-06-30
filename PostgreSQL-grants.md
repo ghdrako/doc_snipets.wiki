@@ -69,19 +69,20 @@ GRANT SELECT                         ON ALL TABLES IN SCHEMA public TO read_only
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO read_write ;
 GRANT ALL                            ON ALL TABLES IN SCHEMA public TO admin ;
 ```
-Change owner table/sequence
+### Change owner table/sequence
 ```
 ALTER TABLE/SEQUENCE objectname OWNER TO somerole;
 
-SELECT 'ALTER TABLE '|| schemaname || '."' || tablename ||'" OWNER TO my_new_owner;'
+SELECT 'ALTER TABLE \"'|| schemaname || '.' || tablename ||'\" OWNER TO my_new_owner;'
 FROM pg_tables WHERE NOT schemaname IN ('pg_catalog', 'information_schema')
 ORDER BY schemaname, tablename;
 
-SELECT 'ALTER SEQUENCE '|| sequence_schema || '."' || sequence_name ||'" OWNER TO my_new_owner;'
+
+SELECT 'ALTER SEQUENCE \"'|| sequence_schema || '.' || sequence_name ||'\" OWNER TO my_new_owner;'
 FROM information_schema.sequences WHERE NOT sequence_schema IN ('pg_catalog', 'information_schema')
 ORDER BY sequence_schema, sequence_name;
 
-SELECT 'ALTER VIEW '|| table_schema || '."' || table_name ||'" OWNER TO my_new_owner;'
+SELECT 'ALTER VIEW \"'|| table_schema || '.' || table_name ||'\" OWNER TO my_new_owner;'
 FROM information_schema.views WHERE NOT table_schema IN ('pg_catalog', 'information_schema')
 ORDER BY table_schema, table_name;
 
@@ -116,6 +117,11 @@ ALTER SCHEMA $OLD_OWNER TO $NEW_OWNER;
 ````
 
 ```
+--If current owner is not postgres you can use this:
+REASSIGN OWNED BY old_role [, ...] TO new_role
+-- But if the current owner is postgres you definitely get error
+
+
     su - postgres
     psql
     REASSIGN OWNED BY [old_user] TO [new_user];
@@ -132,9 +138,9 @@ BEGIN
     FOR r IN 
         select 'ALTER TABLE "' || table_schema || '"."' || table_name || '" OWNER TO ' || v_new_owner || ';' as a from information_schema.tables where table_schema = v_schema
         union all
-        select 'ALTER TABLE "' || sequence_schema || '"."' || sequence_name || '" OWNER TO ' || v_new_owner || ';' as a from information_schema.sequences where sequence_schema = v_schema
+        select 'ALTER SEQUENCE "' || sequence_schema || '"."' || sequence_name || '" OWNER TO ' || v_new_owner || ';' as a from information_schema.sequences where sequence_schema = v_schema
         union all
-        select 'ALTER TABLE "' || table_schema || '"."' || table_name || '" OWNER TO ' || v_new_owner || ';' as a from information_schema.views where table_schema = v_schema
+        select 'ALTER VIEW "' || table_schema || '"."' || table_name || '" OWNER TO ' || v_new_owner || ';' as a from information_schema.views where table_schema = v_schema
         union all
         select 'ALTER FUNCTION "'||nsp.nspname||'"."'||p.proname||'"('||pg_get_function_identity_arguments(p.oid)||') OWNER TO ' || v_new_owner || ';' as a from pg_proc p join pg_namespace nsp ON p.pronamespace = nsp.oid where nsp.nspname = v_schema
         union all
