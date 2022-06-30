@@ -122,7 +122,15 @@ Architektura 3 drzew
 * staging  (commit) czasami nazywany index-em
 * working copy (add)
 
+
+#### git init
+* ``--template=<template_directory>`` - użyj wzorca (kopiuje pliki z katalogu template)
+* ``--separate-git-dir=<git dir>`` - pozwala trzymać .git w innym miejscu. Przydatne, ponieważ .git potrafi silnie rosnąć.
+* ``--shared`` – ustawienie uprawnień
+
 #### Repozytorium zdalne
+``bare`` – tworzy centralne repozytorium z którym synchronizują się klony
+
 ```
 mkdir remot1
 cd remote1
