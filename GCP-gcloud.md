@@ -26,6 +26,7 @@ gcloud config list --all # all properties and their settings
 ### Setting environment variables
 ```
 # Setting environment variables
+gcloud compute zones list  # list all the zones available to use
 export PROJECT_ID=$(gcloud config get-value project)
 export ZONE=$(gcloud config get-value compute/zone)
 echo -e "PROJECT ID: $PROJECT_ID\nZONE: $ZONE"
