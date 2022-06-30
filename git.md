@@ -116,3 +116,299 @@ git push --set-upstream origin
 
 
 
+
+Architektura 3 drzew
+* repository        (checkout)
+* staging  (commit) czasami nazywany index-em
+* working copy (add)
+
+#### Repozytorium zdalne
+```
+mkdir remot1
+cd remote1
+git init --bare # utworzenie repo zdalnego
+cd ..
+git clone remote1 local1
+git status -v      #verbose pokarz co sie zmieniło
+git log
+```
+
+#### Cofniecie konkretnego commita localnie
+```
+git push origin master          # origin to nazwa serwera zdalnego tego remote1 - mozna zmienic nazwe
+git commit -am "test change"    # wypchniecie do repo
+git reset --soft HEAD           # cofniecie commit do stagingu
+git reset --mixed  HEAD         # powrot zmian do working copy
+git reset --hard  HEAD          # wyrzucenie zmian
+```
+
+#### Cofniecie konkretnego commita z repo
+```
+git log               # wyswietla identyfikatory commitow - suma controlna zawartosci plikow i naglowek(jest tam data)
+git log --abbrev-commit
+git revert 2e5efe7    # cofamy commita ktory poszedł na serwer w odrozneiniu od git reset cofasl localne zmainy
+                      # revert tworzy nowy commit ktory tworzy komot odwrotny cofa nasze zmiany
+```
+
+#### Tagi wszystkie system cvs maja to
+* lighwaigth odradza sie z tego uzywac - jak ustawimy to nie mozna zmienic
+```
+ git tag -I "v1.4"
+```
+* annotaded - mozna zmieniac po ustawieniu
+```
+git tag -a v1.4 -m "my version 1.4"
+```
+Tagi wymagaja osobnego pusha
+```
+git push origin --tags
+```
+```
+git tag #lista tagow
+```
+dodac dodatkowo informacje o commitie np w tym commicie jest juz wersja 1.0
+
+
+
+```
+git init --bare reponame
+git fetch origin master # only downloads new data from a remote repository - but it doesn't integrate any of this new data into your working files. Fetch is great for getting a fresh view on all the things that happened in a remote repository.
+
+git pull origin master #in contrast, is used with a different goal in mind: to update your current HEAD branch with the latest changes from the remote server. This means that pull not only downloads new data; it also directly integrates it into your current working copy files.    
+```
+
+#### Konfiguracja
+```
+git config
+git config -l # lista configuracji
+git config --local -l
+```
+* konfiguracja lokalna i globalna
+* hierarchia local>user>global
+  * gitconfig
+  * .gitconfig             
+
+Od 2.13 conditionaly includes - jesli jest w katalogu work to uzwaj takiej konfigracji a jak w home to innej
+
+diff tool - rozwiazywanie konfliktow
+
+
+#### Aliasy komend
+```
+git config --local alias.skrot komenda
+ git config --local alias.lg1 "log --graph --oneline"   
+```
+ 
+#### .gitignore
+```
+logs/
+*.notes
+pattern*/
+```
+```
+git config --global core.excludesfile [file]
+```
+
+sa narzedzia ktore generuja .gitignore dla poularnych narzedzi/frameworkow i sa referencyjne .gitignore
+
+#### Stash
+```
+git stash - pozwala na boku zapisac tymczasowe zmiany
+
+git stash lista
+git stash pop
+git stash drop
+```
+zmiany odłozone na bok - mozna nazwa stasha. Np. sa zmiany ktore chcecie zachwac ale nie sa gotowe na commita
+
+#### Blame
+```
+git blame - kto jest odpowiedialny za zmiane
+
+git blame -L 10,20 plik.txt - kto zmienial linie od 10-20 w pliku plik.txt zamiast przechodzic przez historie pliku
+```
+
+```
+git bisect - identyfikacja wersji ktora wprowadzila blad
+```
+wyszykiwanie binarne - porownuje ze srodkiem bierze jedna polowe i znowu ze srodkiem.
+```
+git bisect bad
+git bisect good
+```
+
+
+#### Dobre praktyki 
+* jak najwiecej jak najmniejszych commitów ale zeby to były spojne calosc. Łatwiej wtedy wycofywac zmiany
+
+#### Branching
+* w git nazwany wskaźnik do commita
+* master - branch domyślny
+
+
+czyli jak mamy innego branchach i robimy commita to wskaźnik tego brancha wskazuje na nowego commita a wskaznik master wskazuje na starego commita
+czyli commity sa liniowo
+
+``HEAD`` wskaźnik na brancha na ktorym obecnie pracujemy  a branch wskaźnik na commita 
+```
+git branch
+git branch -v #ostatni commit do brancha
+git branch <name>
+git branch -d <name> usuniecie bez zmian
+
+
+git checkout branch1 #przełacz wskaznik HEAD na branch1
+           -D <name> usuniecie ze zmianami
+           
+git log --graph
+```           
+       
+
+#### Branching
+* local    branch np master
+* remote  remote/branch np origin/master   - dowzorowanie u nas galezi zdalnej
+```
+git fetch - sciaga zmiany do origin/master ale nie do master
+```
+
+#### GitLab
+* jako Saas mozna robic prywatne repozytoria
+* lokalna instalacja
+
+gitWeb - narzedzie do ogladania repozytorium w Web
+
+
+```
+git remote add - dodanie repozytorum zdalnego
+
+git remote
+git remote -v
+git ls-remote  # wszystkie odniesienia do remotow
+git remote show origin # pokaze konfiguracje remota 
+git branch -r # lista zdalnych branchy
+git branch -l # lista lokalnych branchy
+git branch -a # lista wszystkich branchy
+```
+Mozna lokalny branch  przelac na remota pod inna nazwa
+```
+git push origin branch1:branch2 # wyslanie brancha1 na remote pod nazwa branch2
+git push origin branch1 # wyslanie brancha na remote
+git push origin :branch1 # skasowanie brancha na remote
+```
+
+#### Merge
+* polaczenia historii rozgałezionej historii zmiany
+
+```
+git merge branchfrom branchto
+```
+* 3way merge - porownanie zmiana janiny, zmiana stefan, wersja przed zmianami
+* 2way merge - porownanie zmiana janiny, zmiana stefan
+
+Git uzywa 3 way merge
+
+
+**Fast forward merge** - gdy w rodzicu nie było zmian to doklejamy zmiany do mastera - przewijanie
+```
+git merge -no-ff # wymusza no fast forward czyli zachowuje w historii istnienie brancha 
+                 # a nie splaszcza drzewo np chcemy zachowac info ze pracowalismy nad takim branchem                
+```
+```                 
+git svn - narzedzie pozwalajace pracowalc lokalnie gitem majac zdalne repozytorium svn
+```
+
+#### Rebase
+* kolejny poza margem sposb na integracje
+* merge tworzy nowego comita a rebase aktywnie zmienia historie moich commitów
+*nmarge jest bezpieczny i przy malej skali jest ok. Duzo developerów to duzo commitów margowych zaciemnajacych historie.
+
+**Nie robimy rebase commitów pchniętych na publiczne repository rebase kasuje commity i tworzy nowe !!!**
+
+odtwarza commity robione na branchu robi je na nowo na masterze przewija je maja wiec inne identyfikatory
+
+```
+git log --all --graph 
+```
+
+#### Workflow (model pracy)
+na poczatku był chaos i tak pozostało
+
+agile - scrum standardem
+
+
+Modele
+* Feature Branch Workflow  -
+  * master oficjalny stan projektu
+  * wszystkie zmaniy jako kolejne tymczasowe branche
+  * zalety - latwo mozna testowac nowe funkcjonalnosci niezaleznie
+  * jesli w feature branch pracuje wiecej osob to pcha sie go na serwer
+* Centralized
+  * wspoldzielone repozytorium do synchronizacji kodu 
+-Dictator and Lieutenants
+  * model na ktorym dziala jadro linuxa
+  * wielu menagerow integracji (polkownik)
+  * repozytorium dyktatora jest centralnym punktem dla wszyskich
+* Integration Manager (aka Forking Workflow)
+  * developerzy maja swoie publiczne klony centralnego repozytorium
+  * model wykorzystywany w projektach open source
+  * developerzy moga czytac czyjes klony (w GitHab nazywa sie to forki)
+  * menager integracji moze wciagnac zmiany z klona do głownej linii oficjalnego repozytorium projektu (fork & pull request na GitHub), czuwa nad poprawnoscia zmiany musza przejsc przez review
+* GitFlow Workflow
+  
+  
+W svn marge jet na serwerze w git marge musi byc zrobiony lokalnie  
+
+```
+git fetch   # pobranie zmian do glezi origin/master ze zdalnego repo
+ git log --no-merges origin origin/master # porownanie repo lokalnego ze zdalnym
+git branch -r  # list branchy zdalnych
+```
+
+#### GitFlow
+* feature branchs
+* release branchs
+* hotfix branchs
+  
+```
+git flow init
+git flow feature start super-feature
+git rebase develop
+git flow feature finish super-feature
+git flow release start v1.0
+```
+
+branch release jest glownie dla uzpelnienia metadanch np wersje pom.xml i changelog-abbrev-commit
+
+branche bugfix i support doszły pozniej nie było w orginalnym modelu git-flow
+  
+#### Demo  gitflow-a
+```  
+$ git init gftest
+$ cd gftest/
+$ git flow init
+$ git flow feature super-feature
+$ git flow feature start super-feature
+$ touch file1.txt
+$ vim file1.txt
+$ git add file1.txt
+$ git commit -m "my super feature"
+$ git rebase develop
+$ git flow feature finish super-feature
+$ git flow release start v1.0
+$ echo v1.0 >> version.txt
+$ git add version.txt
+$ git commit -m "added version.txt set init l 1.0"
+$ git flow release finish -m "v1.0" v1.0
+$ git flow hotfix start v1.0.11)
+$ echo fix >> file1.txt
+$ echo v1.0.1 > version.txt
+$ git add *
+$ git status
+$ git commit -m "Fixed error Updated version file to v1.0.1"
+$ git flow hotfix finish -m "v1.0.1" v1.0.1
+```
+
+#### Amend
+```
+git commit --amend   - dodanie czegos do ostatniego commita np poprawa literowek
+```
