@@ -45,6 +45,7 @@ gcloud components update
 ### Authorize
 ```
 gcloud auth login                                      # creates the default configuration if it does not exist
+gcloud auth login --no-launch-browser
 gcloud auth list                             # list the Google accounts that have been authorized
 ```
 
