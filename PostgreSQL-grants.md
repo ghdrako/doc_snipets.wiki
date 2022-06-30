@@ -69,3 +69,7 @@ GRANT SELECT                         ON ALL TABLES IN SCHEMA public TO read_only
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO read_write ;
 GRANT ALL                            ON ALL TABLES IN SCHEMA public TO admin ;
 ```
+Change owner table/sequence
+```
+ALTER TABLE/SEQUENCE objectname OWNER TO somerole;
+```
