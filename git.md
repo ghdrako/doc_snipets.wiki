@@ -259,15 +259,15 @@ czyli commity sa liniowo
 
 ``HEAD`` wskaźnik na brancha na ktorym obecnie pracujemy  a branch wskaźnik na commita 
 ```
-git branch
-git branch -v #ostatni commit do brancha
-git branch <name>
-git branch -d <name> usuniecie bez zmian
+git branch    # list of all the branches in repository
+git branch -v # ostatni commit do brancha
+git branch <name> # create a new branch
+git branch -d <name> # branch-a usuniecie bez zmian
+git branch -D <name > # force delete the branch, despite it having unmerged changes. You can use this command if you wish to permanently do away with all the commits affiliated with a specific type of development.
+git branch -m <branch> # Will rename the current branch to <branch>. 
+git branch -a # Will list out all the remote branches of the project file.
 
-
-git checkout branch1 #przełacz wskaznik HEAD na branch1
-           -D <name> usuniecie ze zmianami
-           
+git checkout branch1 #przełacz wskaznik HEAD na branch1           
 git log --graph
 ```           
        
