@@ -68,6 +68,68 @@ CREATE TABLE t_broken (id int);  # allowed for joe
 ```
 Normal users will potentially spam  public schema with all kinds of tables, and the entire setup might suffer. You should also keep in mind that if somebody is allowed to create an object, that person is also its owner. Ownership means that all permissions are automatically available to the creator, including the destruction of the object.
 
+To take those permissions away from public, run the following line as a superuser:
+```
+test=# REVOKE ALL ON SCHEMA public FROM public;  
+```
+From now on, nobody can put things into your public schema without the correct permissions.
+
+By default, it will try to put the table into one of the following schemas:
+test=> SHOW search_path ; 
+ search_path 
+-----------------  
+ "$user", public 
+
+
+
+### Schema level security
+```
+GRANT  { { CREATE | USAGE  } [, ...]  | ALL [ PRIVILEGES ] }  
+  ON SCHEMA schema_name [, ...] 
+TO role_specification [, ...]  [ WITH  GRANT  OPTION ] 
+```
+* ``CREATE`` means that somebody can put objects into a schema. 
+* ``USAGE`` means that somebody is allowed to enter the schema. Note that entering the schema does not mean that something inside the schema can actually be used; those permissions have not been defined yet. This just means that the user can see the system catalog for this schema.
+
+To allow the joe role to access the table it has created previously, the following line will be necessary (executed as a superuser):
+```
+test=# GRANT USAGE ON SCHEMA public TO bookkeeper;  
+```
+The joe role is now able to read its table as expected:
+```
+SELECT count(*) FROM t_broken; 
+```
+The joe role is also able to add and modify rows, because it happens to be the owner of the table. 
+```
+test=> ALTER TABLE t_broken RENAME TO t_useful;  
+ERROR:  permission denied for schema public 
+```
+Run the following line as a superuser:
+```
+GRANT CREATE ON SCHEMA public TO bookkeeper;  
+```
+CREATE permissions on the public schema are assigned to bookkeeper.
+
+The joe role can now change the name of its table.
+
+### Working with tables security
+```
+GRANT { { SELECT | INSERT | UPDATE | DELETE | TRUNCATE 
+              | REFERENCES | TRIGGER } 
+    [, ...] | ALL [ PRIVILEGES ] } 
+    ON { [ TABLE ] table_name [, ...] 
+         | ALL TABLES IN SCHEMA schema_name [, ...] } 
+    TO role_specification [, ...] [ WITH GRANT OPTION ] 
+```
+
+* ```SELECT```: This allows you to read a table.
+* ```INSERT```: This allows you to add rows to the table (this also includes copy and so on; it is not only about the INSERT clause). Note that if you are allowed to insert, you are not automatically allowed to read. The ``SELECT`` and ``INSERT`` clauses are required in order to be able to read the data that you have inserted.
+* ``UPDATE``: This modifies the content of a table.
+* ``DELETE``: This is used to remove rows from a table.
+* ``TRUNCATE``: This allows you to use the TRUNCATE clause. Note that the ``DELETE`` and ``TRUNCATE`` clauses are two separate permissions because the 8 * ``TRUNCATE`` clause will lock the table, which is not done by the ``DELETE`` clause (not even if there is no ``WHERE`` condition).
+* ``REFERENCES```: This allows the creation of foreign keys. It is necessary to have this privilege on both the referencing and referenced columns, otherwise, the creation of the key won't work.
+* ``TRIGGER``: This allows for the creation of triggers.
+
 
 
 The access are allocated according to a hierarchical model : **BD --> SCHEMA --> TABLES** 
