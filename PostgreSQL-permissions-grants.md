@@ -58,7 +58,15 @@ So, to ensure that not everybody can connect to any database at any time, ``CONN
 ```
 REVOKE ALL ON DATABASE test FROM public;  
 ```
+There are two choices here:
+* We can allow the joe role directly so that only the joe role will be able to connect.
+* Alternatively, we can grant permissions to the bookkeeper role. It is not risky if we grant permissions to the bookkeeper role, because the role is not allowed to log in to the instance in the first place, so it purely serves as a source of permissions.
 
+### Adjusting schema-level permissions
+```
+CREATE TABLE t_broken (id int);  # allowed for joe
+```
+Normal users will potentially spam  public schema with all kinds of tables, and the entire setup might suffer. You should also keep in mind that if somebody is allowed to create an object, that person is also its owner. Ownership means that all permissions are automatically available to the creator, including the destruction of the object.
 
 
 
