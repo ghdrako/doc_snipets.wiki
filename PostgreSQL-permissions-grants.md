@@ -130,6 +130,100 @@ GRANT { { SELECT | INSERT | UPDATE | DELETE | TRUNCATE
 * ``REFERENCES```: This allows the creation of foreign keys. It is necessary to have this privilege on both the referencing and referenced columns, otherwise, the creation of the key won't work.
 * ``TRIGGER``: This allows for the creation of triggers.
 
+The nice thing about the GRANT clause is that we can set permissions on all tables in a schema at the same time.
+This greatly simplifies the process of adjusting permissions.
+
+Use the ``WITH GRANT OPTION`` clause to ensure that normal users can pass on permissions to others, which has the advantage of being able to reduce the workload of the administrators quite significantly.
+
+### Handling column-level security
+```
+GRANT  SELECT (id)  ON t_useful TO paul;  
+```
+If we are using column-level permissions, there is an important thing to keep in mind. We should stop using SELECT * as it will no longer work:
+```
+test=> SELECT * FROM t_useful; 
+ERROR:  permission denied for relation t_useful
+```
+
+### Configuring default privileges
+``ALTER DEFAULT PRIVILEGES`` clause to give users an option to make PostgreSQL automatically set the desired permissions as soon as an object comes into existence. It is now impossible to simply forget to set those rights.
+```
+postgres=# \h ALTER DEFAULT PRIVILEGES
+Command: ALTER DEFAULT PRIVILEGES
+Description: define default access privileges
+Syntax:
+ALTER DEFAULT PRIVILEGES
+    [ FOR { ROLE | USER } target_role [, ...] ]
+    [ IN SCHEMA schema_name [, ...] ]
+    abbreviated_grant_or_revoke
+
+where abbreviated_grant_or_revoke is one of:
+
+GRANT { { SELECT | INSERT | UPDATE | DELETE | TRUNCATE | REFERENCES | TRIGGER }
+    [, ...] | ALL [ PRIVILEGES ] }
+    ON TABLES
+    TO { [ GROUP ] role_name | PUBLIC } [, ...] [ WITH GRANT OPTION ]
+... 
+```
+
+Example usage - if the joe role creates a table, the paul role will automatically be able to use it.
+```
+ALTER DEFAULT PRIVILEGES FOR ROLE joe 
+      IN SCHEMA public GRANT ALL ON TABLES TO paul;  
+```
+
+### RLS
+ensure that everybody is only allowed to see their own transactions. Person A should not be allowed to see person B's data. In addition to that, it might also make sense that the boss of a division is allowed to see all the data in their part of the company.
+```
+postgres=# \h CREATE POLICY
+Command: CREATE POLICY
+Description: define a new row level security policy for a table
+Syntax:
+CREATE POLICY name ON table_name
+    [ AS { PERMISSIVE | RESTRICTIVE } ]
+    [ FOR { ALL | SELECT | INSERT | UPDATE | DELETE } ]
+    [ TO { role_name | PUBLIC | CURRENT_USER | SESSION_USER } [, ...] ]
+    [ USING ( using_expression ) ]
+    [ WITH CHECK ( check_expression ) ]
+
+URL: https://www.postgresql.org/docs/13/sql-createpolicy.html
+```
+
+
+### Inspecting permissions
+```
+\x
+\z table 
+```
+
+### Reassigning objects and dropping users
+user can only be removed if everything has been taken away from them.
+```
+test=# \h REASSIGN 
+Command: REASSIGN OWNED
+Description: change the ownership of database objects owned by a database role
+Syntax:
+REASSIGN OWNED BY { old_role | CURRENT_USER | SESSION_USER } [, ...]
+               TO { new_role | CURRENT_USER | SESSION_USER }
+```
+```
+REASSIGN OWNED  BY joe TO postgres;  
+DROP ROLE joe;
+```
+
+The only way to make this more efficient is to make sure that as few permissions as possible are assigned to real people. Try to abstract as much as you can into roles, which, in turn, can be used by many people. If individual permissions are not assigned to real people, things tend to be easier in general. 
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 The access are allocated according to a hierarchical model : **BD --> SCHEMA --> TABLES** 
