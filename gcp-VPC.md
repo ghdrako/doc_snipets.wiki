@@ -1,5 +1,12 @@
 VPC - Virtual Private Cloud
 
+```
+gcloud compute networks create my-vpc-network \
+--subnet-mode=custom \
+--bgp-routing-mode=global \
+--description="This is my vpc network"
+```
+
 VPS is global resource and vpc subnet is regional resource
 vpc subnets in different region to connect not reqiure vpn gatway. Is not need vpn to traffic between regions.
 
