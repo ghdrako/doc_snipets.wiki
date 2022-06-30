@@ -113,3 +113,6 @@ git cherry-pick -x 119a04c  # dodana informacja z jakiego commita został stworz
 ```
 git push --set-upstream origin 
 ```
+
+
+
