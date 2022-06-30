@@ -1,3 +1,67 @@
+### Handling instance-level security
+* Users in PostgreSQL exist at the instance level.If we create a user, it is not just visible inside one database; it can be seen by all the databases. A user might have permission to access just a single database, but users are essentially created at the instance level.
+
+* Users and roles are the same things. The ``CREATE ROLE`` and ``CREATE USER`` clauses have different default values (the only difference being that roles do not get the ``LOGIN`` attribute by default), but, at the end of the day, users and roles are the same. Therefore, the ``CREATE ROLE`` and ``CREATE USER`` clauses support the very same syntax.
+
+* Note that when somebody creates a database, this user will automatically be the owner of the database.
+The rule is this: the creator is always automatically the owner of an object (unless specified otherwise, as can be done with the ``CREATE DATABASE`` clause).
+
+* The ``CREATEROLE`` or ``NOCREATEROLE`` clause defines whether somebody is allowed to create new users/roles.
+
+* The ``INHERIT`` or ``NOINHERIT`` - if the INHERIT clause is set (which is the default value), a user can inherit permissions from some other user. Using inherited permissions allows us to use roles, which is a good way to abstract permissions. 
+
+* The ``LOGIN``, or ``NOLOGIN``, clause defines whether a role is allowed to log in to the instance.Note that the LOGIN clause is not enough to actually connect to a database. 
+
+bookkeeper might be marked as NOLOGIN. People as the LOGIN clause, but can inherit all the permissions from the bookkeeper role.
+```
+CREATE ROLE  bookkeeper NOLOGIN;  
+CREATE ROLE  joe LOGIN;  # or CREATE USER joe  
+GRANT  bookkeeper TO joe;  # bookkeeper role is assigned to the joe role, so that they can do everything bookkeeper is actually allowed to do
+ALTER  ROLE  joe PASSWORD 'abc';  
+```
+Be aware of the fact that ``ALTER ROLE`` changes the attributes of a role. ``PASSWORD`` will actually make the password show up in the log file if **Data Definition Language (DDL) logging** has been configured. This is not too desirable. It is better to change the password using a visual tool. 
+
+* PostgreSQL provides a feature called **Row Level Security (RLS)**. The idea is that we can exclude rows from the scope of a user. If a user is explicitly supposed to bypass RLS, set this value to ``BYPASSRLS``. The default value is ``NOBYPASSRLS``.
+
+* ``CONNECTION LIMIT`` - restrict the number of connections allowed for a user. Note that, overall, there can never be more connections than defined in the postgresql.conf file (max_connections). However we can always restrict certain users to a lower value.
+
+* Chane user settings
+```
+ALTER ROLE { role_specification | ALL } 
+     [ IN DATABASE database_name ] 
+              SET configuration_parameter { TO | = } { value | DEFAULT } 
+ALTER ROLE { role_specification | ALL } 
+     [ IN DATABASE database_name ] 
+              SET configuration_parameter FROM CURRENT 
+ALTER ROLE { role_specification | ALL } 
+     [ IN DATABASE database_name ] RESET configuration_parameter 
+ALTER ROLE { role_specification | ALL } 
+     [ IN DATABASE database_name ] RESET ALL
+```
+```
+ALTER  ROLE  joe SET TimeZone = 'UTC-4';  # As soon as joe reconnects, the time zone will already be set for him.
+```
+
+### Defining database-level security
+```
+GRANT { { CREATE | CONNECT | TEMPORARY | TEMP } [, ...] 
+     | ALL [ PRIVILEGES ] } 
+    ON DATABASE database_name [, ...] 
+    TO role_specification [, ...] [ WITH GRANT OPTION ]  
+```
+* ``CREATE``: This allows somebody to create a schema inside the database. Note that a CREATE clause does not allow for the creation of tables;
+* ``CONNECT``: This allows somebody to connect to a database.
+
+The main thing is that ``public`` is not a role in the sense that it can be dropped and renamed. We can simply see it as the equivalent of everybody on the system.
+
+So, to ensure that not everybody can connect to any database at any time, ``CONNECT`` may have to be revoked from the general ``public``. To do so, we can connect as a superuser and fix the problem:
+```
+REVOKE ALL ON DATABASE test FROM public;  
+```
+
+
+
+
 The access are allocated according to a hierarchical model : **BD --> SCHEMA --> TABLES** 
 
 1. Grant CONNECT to the database:
