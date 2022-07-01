@@ -21,6 +21,10 @@ gcloud projects add-iam-policy-binding $PROJECTID2 --member user:$USERID2 --role
 gcloud config configurations activate user2
 gcloud compute instances create lab-2
 ```
+#### Create the service account
+```
+gcloud iam service-accounts create devops --display-name devops
+```
 
 
 
