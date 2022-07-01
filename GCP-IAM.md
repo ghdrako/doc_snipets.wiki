@@ -1,3 +1,11 @@
+[list permisions](https://cloud.google.com/iam/docs/permissions-reference)
+```
+gcloud iam roles list | grep "name:"  # list roles
+gcloud iam roles describe roles/compute.instanceAdmin #  see the permissions assigned to the role
+```
+
+
+
 In GCP, an IAM policy can be summarized as **"[who] [can do what] [on what resources]."**
 It has, therefore, three components:
 * who: This can be a Google account, a Google group, a service account, or an entire
