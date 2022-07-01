@@ -218,10 +218,17 @@ The only way to make this more efficient is to make sure that as few permissions
 
 
 
+```
+# as superuser
+grant replication_user to ebkadm  # ownerem tabeli byl replication user a chcemy zmienic na ebkadm
+ALTER TABLE cas.params OWNER TO ebkadm;
 
+# as ebkadm
+grant all privileges on all tables in schema cas to replication_user;
+grant all privileges on all sequences in schema cas to replication_user;
+```
 
-
-
+-----------------------------------------------
 
 
 
