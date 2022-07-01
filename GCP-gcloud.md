@@ -54,6 +54,7 @@ gcloud auth list                             # list the Google accounts that hav
 
 ### Config file
 ```
+The default configuration is stored in ~/.config/gcloud/configurations/config_default.
 ~/.config/gcloud/configurations # linux
 C:\Users\username\AppData\Roaming\gcloud\configurations # Windows
 C:\Users\username\AppData\Roaming\gcloud\active_config # active configuration is stored in this file
