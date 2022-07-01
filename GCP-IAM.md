@@ -3,7 +3,12 @@
 gcloud iam roles list | grep "name:"  # list roles
 gcloud iam roles describe roles/compute.instanceAdmin #  see the permissions assigned to the role
 ```
-
+```
+gcloud projects add-iam-policy-binding $PROJECTID2 --member user:$USERID2 --role=roles/viewer
+```
+```
+gcloud iam roles create devops --project $PROJECTID2 --permissions "compute.instances.create,compute.instances.delete,compute.instances.start,compute.instances.stop,compute.instances.update,compute.disks.create,compute.subnetworks.use,compute.subnetworks.useExternalIp,compute.instances.setMetadata,compute.instances.setServiceAccount"
+```
 
 
 In GCP, an IAM policy can be summarized as **"[who] [can do what] [on what resources]."**
