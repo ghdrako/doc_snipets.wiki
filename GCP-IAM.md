@@ -25,9 +25,29 @@ gcloud compute instances create lab-2
 ```
 gcloud iam service-accounts create devops --display-name devops
 ```
+#### Get the service account email address
+```
+gcloud iam service-accounts list  --filter "displayName=devops"
+```
+#### Give the service account the role of iam.serviceAccountUser and compute.instanceAdmin
+```
+SA=$(gcloud iam service-accounts list --format="value(email)" --filter "displayName=devops")
+gcloud projects add-iam-policy-binding $PROJECTID2 --member serviceAccount:$SA --role=roles/iam.serviceAccountUser
+gcloud projects add-iam-policy-binding $PROJECTID2 --member serviceAccount:$SA --role=roles/compute.instanceAdmin
+```
+#### Create an instance with the devops service account attached. You also have to specify an access scope that defines the API calls that the instance can make
+```
+gcloud compute instances create lab-3 --service-account $SA --scopes "https://www.googleapis.com/auth/compute"
+```
+Access scopes are the legacy method of specifying permissions for your instance. Access scopes are not a security mechanism. Instead, they define the default OAuth scopes used in requests from the gcloud tool or the client libraries. They have no effect when making requests not authenticated through OAuth, such as gRPC or the SignBlob APIs.
 
+You must set up access scopes when you configure an instance to run as a service account.
 
+A best practice is to set the full cloud-platform access scope on the instance, then securely limit the service account's API access with IAM roles.
 
+Access scopes apply on a per-instance basis. You set access scopes when creating an instance and the access scopes persist only for the life of the instance.
+
+Access scopes have no effect if you have not enabled the related API on the project that the service account belongs to. For example, granting an access scope for Cloud Storage on a virtual machine instance allows the instance to call the Cloud Storage API only if you have enabled the Cloud Storage API on the project.
 
 
 
