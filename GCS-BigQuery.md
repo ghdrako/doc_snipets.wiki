@@ -46,6 +46,8 @@ A user has to run job on query datasets
 
 **BigQuery Datasets can be regional or multi-regional**
 
+[Data types](bigquery/docs/reference/standard-sql/data-types)
+
 ### Load data to BigQuery - Limits directly - use ETL clod storage and piplines
 There is a limit to the size of the data that can be loaded directly into BigQuery. This is because your network might affect that bottleneck. 
 Rather than load the data directly into BigQuery, it can be much more convenient to first stage it and load it into Google Cloud Storage is that data lake, 
