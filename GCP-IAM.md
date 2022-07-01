@@ -16,6 +16,13 @@ The full name of the role is listed, note the role is in the project so the path
 ```
 gcloud projects add-iam-policy-binding $PROJECTID2 --member user:$USERID2 --role=roles/iam.serviceAccountUser
 ```
+#### Test the newly assigned permissions.
+```
+gcloud config configurations activate user2
+gcloud compute instances create lab-2
+```
+
+
 
 
 
