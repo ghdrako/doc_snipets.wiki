@@ -4,6 +4,7 @@ gcloud init
 gcloud config configurations list
 gcloud config configurations create dev
 gcloud config configurations activate dev
+gcloud config configurations activate user2
 gcloud config configurations activate default
 
 copy config_default config_dev
