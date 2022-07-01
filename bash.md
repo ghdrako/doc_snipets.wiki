@@ -18,9 +18,9 @@ echo "I'm in $PWD" # interpolates the variable
 echo "What's your name?"
 read Name # Note that we didn't need to declare a new variable
 echo Hello, $Name!
-```date | tee file1 file2
+date | tee file1 file2
 uptime | tee -a file2
-
+```
 ### Redirection
 ```
 exec > filename # redirects stdout to the designated file
