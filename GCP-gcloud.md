@@ -41,6 +41,7 @@ gcloud components list  # List your components typu kubectl ,sql proxy gcloud
 gcloud components install COMPONENT_ID
 gcloud components remove COMPONENT_ID
 gcloud components update
+gcloud components install beta # install the component that allows you to access beta commands
 ```
 
 ### Authorize
