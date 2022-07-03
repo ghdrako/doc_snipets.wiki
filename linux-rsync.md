@@ -62,3 +62,21 @@ rsync -avzhe ssh --max-size='100k' /var/log root@192.168.0.100:/home/josh/logs #
 ```
 rsync -avzu root@192.168.50.107:/uploads/ /backup/website1 # Nie synchronizuj/kopiuj zmodyfikowanych plików z miejsca docelowego -u
 ```
+If a file or directory does not exist at the source, but already exists at the destination, you might want to delete that existing file/directory at the target while syncing.
+```
+rsync -avz --delete root@192.168.0.151:/var/lib/rpm/ /root/rpm/  #
+```
+
+```
+rsync --dry-run --remove-source-files -zvh backup.tar.gz root@192.168.0.151:/tmp/backups/
+
+```
+
+```
+rsync --remove-source-files -zvh backup.tar.gz root@192.168.0.151:/tmp/backups/  # Automatically Delete source Files After Successful Transfer
+```
+
+
+```
+rsync --bwlimit=100 -avzhe ssh  /var/lib/rpm/  root@192.168.0.151:/root/tmprpm/
+```
