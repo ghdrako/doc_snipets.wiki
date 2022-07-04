@@ -1,4 +1,9 @@
 ### psql
-
+```
 psql -d mydb -U myuser              - connect to postgresql on local host
 psql -h myhost -d mydb -U myuser    - connect to postgresql on remote host
+psql "sslmode=verify-ca sslrootcert=server-ca.pem \
+      sslcert=client-cert.pem sslkey=client-key.pem \
+      hostaddr=01.23.45.67 \
+      user=postgres dbname=postgres"
+```
