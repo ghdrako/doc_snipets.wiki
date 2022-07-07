@@ -25,12 +25,12 @@ docker search --help
 wget -q https://registry.hub.docker.com/v1/repositories/debian/tags -O -  | sed -e 's/[][]//g' -e 's/"//g' -e 's/ //g' | tr '}' '\n'  | awk -F: '{print $3}'
 ````
  #### Port
-* -p <container_port>: Publishes the container port to the unused host port
-* -p (--publish-all): Publishes all ports exposed by the container to the unused host ports
-* -p 8080:80 	Map TCP port 80 in the container to port 8080 on the Docker host.
-* -p 192.168.1.100:8080:80 	Map TCP port 80 in the container to port 8080 on the Docker host for connections to host IP 192.168.1.100.
-* -p 8080:80/udp 	Map UDP port 80 in the container to port 8080 on the Docker host.
-* -p 8080:80/tcp -p 8080:80/udp 	Map TCP port 80 in the container to TCP port 8080 on the Docker host, and map UDP port 80 in the container to UDP port 8080 on the Docker host.
+* ``-p <container_port>``: Publishes the container port to the unused host port
+* ``-p (--publish-all)``: Publishes all ports exposed by the container to the unused host ports
+* ``-p 8080:80`` 	Map TCP port 80 in the container to port 8080 on the Docker host.
+* ``-p 192.168.1.100:8080:80`` 	Map TCP port 80 in the container to port 8080 on the Docker host for connections to host IP 192.168.1.100.
+* ``-p 8080:80/udp`` 	Map UDP port 80 in the container to port 8080 on the Docker host.
+* ``-p 8080:80/tcp -p 8080:80/udp`` 	Map TCP port 80 in the container to TCP port 8080 on the Docker host, and map UDP port 80 in the container to UDP port 8080 on the Docker host.
 
 The **EXPOSE** instruction only informs users which ports they should publish (in dockerfile)
 ```
