@@ -1,3 +1,8 @@
+#### Enable API Compute Engine
+```
+gcloud services enable compute.googleapis.com
+```
+
 It has storage, compute, memory, and network capabilities as well as different operating systems
 (OSes) already built in, which can be customized to your needs (more CPU, memory,
 storage, and so on).
