@@ -36,7 +36,7 @@ docker-compose start # resume the stopped containers
 docker-compose exec <service> <command> # lets you run ad hoc commands on any of the containers.
 docker-compose config # validate the Compose file - return parsed version
 ````
-##  docker-compose.yaml
+##  [docker-compose.yaml](https://docs.docker.com/compose/compose-file/)
 ***
 Docker Compose works with the docker-compose.yaml and docker-compose.yml file extensions by default.
 
