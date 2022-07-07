@@ -63,9 +63,10 @@ docker image rm -f $(docker image ls -q) # remove all images you have localy
 * ```docker create``` - create only container
 
 Options:
-* -i starts an interactive session
-* -t emulates a tty
-* -d detach and run in the background/demonize
+* ``-i`` starts an interactive session
+* ``-t`` emulates a tty
+* ``-d`` detach and run in the background/demonize
+* ``--rm`` remove continer after exit
 
 Combination implication:
 * When the ENTRYPOINT is bash or sh ```docker run -d ubuntu:14.04``` will immediately stop, cause bash can't find any pseudo terminal to be allocated. You have to specify -it ```docker run -dit ubuntu:14.04``` so that bash or sh can be allocated to a pseudo terminal.
