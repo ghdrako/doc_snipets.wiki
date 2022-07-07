@@ -417,3 +417,51 @@ SELECT rolname FROM pg_roles;
 ### Public schema and public role
 
 When a new database is created, PostgreSQL by default creates a schema named ``public`` and grants access on this schema to a backend role named ``public``. All new users and roles are by default granted this ``public`` role, and therefore can create objects in the ``public`` schema.
+
+
+#### Managin users and privileges
+
+* Revoke privileges from 'public' role
+```
+--the permissions inherited via the public role allow the user to create objects in the public schema
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;  -- revoke the default create permission on the public schema from the public role
+REVOKE ALL ON DATABASE mydatabase FROM PUBLIC; --  revokes the public role’s ability to connect to the database
+--!!! Revoking permissions from the public role impacts all existing users and roles. !!!
+```
+
+* Read-only role
+```
+CREATE ROLE readonly;
+GRANT CONNECT ON DATABASE mydatabase TO readonly;
+GRANT USAGE ON SCHEMA myschema TO readonly;   -- grants SELECT access to the readonly role on all the existing tables and views in the schema myschema but not to new created
+ALTER DEFAULT PRIVILEGES IN SCHEMA myschema GRANT SELECT ON TABLES TO readonly; -- to ensure that new tables and views are also accessible
+```
+* Read/write role
+```
+CREATE ROLE readwrite;
+GRANT CONNECT ON DATABASE mydatabase TO readwrite;
+GRANT USAGE, CREATE ON SCHEMA myschema TO readwrite;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA myschema TO readwrite;
+ALTER DEFAULT PRIVILEGES IN SCHEMA myschema GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO readwrite;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA myschema TO readwrite;
+ALTER DEFAULT PRIVILEGES IN SCHEMA myschema GRANT USAGE ON SEQUENCES TO readwrite;
+```
+* Creating database users
+```
+CREATE USER myuser1 WITH PASSWORD 'secret_passwd';
+GRANT readonly TO myuser1; -- GRANT readwrite TO db_user;
+```
+* Checking the granted roles
+```
+SELECT 
+      r.rolname, 
+      ARRAY(SELECT b.rolname
+            FROM pg_catalog.pg_auth_members m
+            JOIN pg_catalog.pg_roles b ON (m.roleid = b.oid)
+            WHERE m.member = r.oid) as memberof
+FROM pg_catalog.pg_roles r
+WHERE r.rolname NOT IN ('pg_signal_backend','rds_iam',
+                        'rds_replication','rds_superuser',
+                        'rdsadmin','rdsrepladmin')
+ORDER BY 1;
+```
