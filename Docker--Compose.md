@@ -14,6 +14,10 @@ pip install docker-compose_
 > docker-compose version
 
 ***
+### Alias
+```
+alias dc='docker-compose'
+```
 ## Command
 ````
 docker-compose --help
