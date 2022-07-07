@@ -90,3 +90,49 @@ In your Cloud SQL instance page, click IMPORT.
 In the Cloud Storage file field, click Browse, and then click the arrow opposite your bucket name, and then click start_station_data.csv. Click Select.
 Select the bike database and type in "london1" as your table.
 Click Import:
+
+
+### IAM Authentication
+* Instance flag
+```
+cloudsql.iam_authentication=on
+```
+* Grant “Cloud SQL Instance user” role to the users. This is to allow users to log in to the instance.
+* Add the users to the Cloud SQL.
+
+Navigate to ‘Console → SQL → Select Instance → Users → Add user account→ Cloud IAM → Enter email address → Add’
+
+* ```$ gcloud auth login ```
+
+*  create the proxy connection
+`` $ ./cloud_sql_proxy -enable_iam_login -instances=PROJECT:REGION:CLOUDSQL_INSTANCE_NAME=tcp:port``
+
+* login to database
+``$ psql "host=127.0.0.1 port=$CLOUDSQLPROXYPORT dbname=$DBNAME [user=firstname.lastname@zeotap.com](mailto:user=firstname.lastname@zeotap.com) sslmode=disable"``
+
+or
+```
+$ PGPASSWORD=$(gcloud auth print-access-token) 
+psql --host=localhost --[username=firstname.lastname@zeotap.com](mailto:username=firstname.lastname@zeotap.com) --dbname=$DBNAME --port=$CLOUDSQLPROXYPORT --sslmode=disable
+```
+
+* DBviver
+```
+export INSTANCE="..."
+export PGPASSWORD=$(gcloud auth print-access-token) 
+export DBNAME=postgres
+export IAMUSER=mydbuser
+/Applications/DBeaver.app/Contents/MacOS/dbeaver -con \
+"driver=PostgreSQL|prop.ssl=true|prop.sslmode=verify-full|prop.sslfactory=org.postgresql.ssl.jdbc4.LibPQFactory|prop.sslrootcert=/custom-dir/us-east-1-bundle.pem|host=$INSTANCE|port=5432|database=$DBNAME|user=$IAMUSER|password=$PGPASSWORD"
+```
+
+* SQL Workbench/J
+```
+export INSTANCE="..."
+export PGPASSWORD=$(gcloud auth print-access-token) 
+export DBNAME=postgres
+export IAMUSER=mydbuser
+
+java -jar ~/workbench/sqlworkbench.jar \
+    -url=jdbc:postgresql://$INSTANCE:5432/$DBNAME \
+```
