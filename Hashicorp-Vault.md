@@ -176,3 +176,10 @@ vault read auth/approle/role/<nazwa_roli>/role-id # wyswietlenie role-id
 vault write -force auth/approle/role/<nazwa_roli>/secret-id # generuje token secret id
 vault write auth/approle/login role_id="" secret_id=""  # logujemy sie role-id i secret-id z poprzednich uprawnien
 ```
+
+```
+VAULT_SKIP_VERIFY=TRUE
+-tls-skip-verify
+```
+
+https://github.com/hashicorp/vault/issues/14316
