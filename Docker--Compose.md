@@ -16,7 +16,8 @@ pip install docker-compose_
 ***
 ### Alias
 ```
-alias dc='docker-compose'
+$ alias dc='docker-compose'
+PS C:\> New-Alias dc docker-compose.exe
 ```
 ## Command
 ````
