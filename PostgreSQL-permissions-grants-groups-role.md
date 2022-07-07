@@ -387,3 +387,33 @@ BEGIN
     END LOOP;
 END$$;
 ```
+
+### Groups
+```
+CREATE GROUP marketing WITH USER jonathan, david;
+CREATE GROUP name;
+ALTER GROUP name ADD USER uname1, ... ;
+ALTER GROUP name DROP USER uname1, ... ;
+DROP GROUP name;
+SELECT groname FROM pg_group;
+
+\dg # listing the existing groups
+```
+
+### Roles
+* Database roles are conceptually completely separate from operating system users. 
+* Database roles are global across a database cluster installation (and not per individual database). 
+* Instance always contains one predefined role  “superuser” - by default have the same name as the operating system user that initialized the database cluster
+* Users, groups, and roles are the same thing in PostgreSQL, with the only difference being that users have permission to log in by default. The CREATE USER and CREATE GROUP statements are actually aliases for the CREATE ROLE statement.
+```
+CREATE ROLE name;
+DROP ROLE name;
+SELECT rolname FROM pg_roles;
+
+\du  #  listing the existing roles
+
+```
+
+### Public schema and public role
+
+When a new database is created, PostgreSQL by default creates a schema named ``public`` and grants access on this schema to a backend role named ``public``. All new users and roles are by default granted this ``public`` role, and therefore can create objects in the ``public`` schema.
