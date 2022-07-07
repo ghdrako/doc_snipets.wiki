@@ -67,7 +67,7 @@ Options:
 * ``-t`` emulates a tty
 * ``-d`` detach and run in the background/demonize
 * ``--rm`` remove continer after exit
-
+* ``--name <name>`` container name 
 Combination implication:
 * When the ENTRYPOINT is bash or sh ```docker run -d ubuntu:14.04``` will immediately stop, cause bash can't find any pseudo terminal to be allocated. You have to specify -it ```docker run -dit ubuntu:14.04``` so that bash or sh can be allocated to a pseudo terminal.
 * If you want to use nano or vim with any container in the future, you have to specify -it when the image starts. Otherwise you'll get error. 
