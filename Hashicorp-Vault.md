@@ -169,3 +169,10 @@ list | LIST
 
 Szczegółowe omówienie każdego z praw znajduje się [policies](https://www.vaultproject.io/docs/concepts/policies.html#capabilities), a szczegółowe omówienie składni polityk [policy-syntax](https://www.vaultproject.io/docs/concepts/policies.html#policy-syntax).
 
+
+```
+vault read auth/approle_path/role/approle_name/role-id
+vault read auth/approle/role/<nazwa_roli>/role-id # wyswietlenie role-id
+vault write -force auth/approle/role/<nazwa_roli>/secret-id # generuje token secret id
+vault write auth/approle/login role_id="" secret_id=""  # logujemy sie role-id i secret-id z poprzednich uprawnien
+```
