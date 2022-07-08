@@ -302,6 +302,21 @@ services:
      - "../../../registry/htpasswd:/htpasswd"
      - "../../../registry/data:/var/lib/registry"
      - "../../../registry/certs:/certs"
+  jenkins:
+    container_name: class_jenkins_4
+    build:                                                # build section
+      context: ../../jenkins/docker                       # in context we point directory with Dockerfile to build container
+    # If you can't build, use this image: `spkane/dc-201-jenkins:latest`
+    #image: spkane/dc-201-jenkins:latest
+    restart: unless-stopped
+    networks:
+      - my-net
+    ports:
+      - "10091:8080"
+      - "50000:50000"
+    volumes:
+     - "../../jenkins/data:/var/jenkins_home"
+     - "/var/run/docker.sock:/var/run/docker.sock"        # file to conect with docker server      
 networks:
   my-net:
     driver: bridge               # create custom network separate from outside
