@@ -285,6 +285,23 @@ services:
       - "10090:3000"
     volumes:
      - "../../../gogs/logs:/app/gogs/log"
+  registry:
+    container_name: class_registry_4
+    image: registry:2.6.2
+    restart: unless-stopped
+    networks:
+      - my-net
+    ports:
+      - "5000:5000"
+    environment:
+      REGISTRY_HTTP_TLS_CERTIFICATE: "/certs/domain.crt"
+      REGISTRY_HTTP_TLS_KEY: "/certs/domain.key"
+      REGISTRY_HTTP_SECRET: "iuehfio73bt8dobq"
+    volumes:
+     - "../../../registry/config.yaml:/etc/docker/registry/config.yaml"
+     - "../../../registry/htpasswd:/htpasswd"
+     - "../../../registry/data:/var/lib/registry"
+     - "../../../registry/certs:/certs"
 networks:
   my-net:
     driver: bridge               # create custom network separate from outside
