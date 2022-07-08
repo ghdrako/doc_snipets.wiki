@@ -276,10 +276,10 @@ services:
     restart: unless-stopped
     networks:
       - my-net
-    depends_on:
+    depends_on:                                                    
       # https://docs.docker.com/compose/compose-file/compose-file-v2/#depends_on
       # https://docs.docker.com/compose/compose-file/compose-file-v2/#healthcheck
-      - postgres
+      - postgres                                                 # gogs depends on postgres - this is why we add health check to postgres - to gogs be sure that postgres is running. Without health checks googs container will start immediately after postgres  
     ports:
       - "10022:22"
       - "10090:3000"
