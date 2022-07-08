@@ -248,3 +248,31 @@ docker-compose -f docker-compose.yml -f docker-compose-simply.yml up -d
 docker-compose -f docker-compose.yml -f docker-compose-simple.yml -f dockercompose-simple-dev.yml up -d
 ````
 We can use three or more configuration files as well. Each additional file specified on the command line further extends the containers and options specified within.
+
+#### Example
+```
+version: "3"
+services:
+  postgres:
+    container_name: class_postgres_4          # user readable container name
+    image: postgres:11.1
+    restart: unless-stopped                   # default "no"otervoption "always" restart policy to apply when container exit - what to do when container exit
+    networks:                                 # "unless-stoped" - restart containers  except when we use command docker container stop
+      - my-net                                # to which network we attach container
+    ports:
+      - "15432:5432"                          # <host port>:<container port>
+    environment:                              # section define enviromet variables set in container
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "${MY_PG_PASS}"
+      POSTGRES_DB: "gogs"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "gogs"]  # pg_isready is build in command
+      interval: 10s                                                # how frequently we execute above command
+      timeout: 5s                                                  # how long we wait for response
+      retries: 5                                                   # how many times we try when fail
+networks:
+  my-net:
+    driver: bridge               # create custom network separate from outside
+
+
+```
