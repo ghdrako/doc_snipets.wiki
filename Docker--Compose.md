@@ -321,5 +321,9 @@ networks:
   my-net:
     driver: bridge               # create custom network separate from outside
 
+```
+```
+echo "MY_PG_PASS=passw0rd" > ./.env  #linux
+Add-Content ./.env "MY_PG_PASS=passw0rd"
 
 ```
