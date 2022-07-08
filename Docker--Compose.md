@@ -270,6 +270,21 @@ services:
       interval: 10s                                                # how frequently we execute above command
       timeout: 5s                                                  # how long we wait for response
       retries: 5                                                   # how many times we try when fail
+  gogs:
+    container_name: class_gogs_4
+    image: gogs/gogs:0.11.66
+    restart: unless-stopped
+    networks:
+      - my-net
+    depends_on:
+      # https://docs.docker.com/compose/compose-file/compose-file-v2/#depends_on
+      # https://docs.docker.com/compose/compose-file/compose-file-v2/#healthcheck
+      - postgres
+    ports:
+      - "10022:22"
+      - "10090:3000"
+    volumes:
+     - "../../../gogs/logs:/app/gogs/log"
 networks:
   my-net:
     driver: bridge               # create custom network separate from outside
