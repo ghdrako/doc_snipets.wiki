@@ -10,16 +10,13 @@ openssl genrsa -out KEY2.pem -aes128 4096 # Generate 4096 bit RSA Private Key, e
 * Omit -out <FILE> argument to output to StdOut
 * Other encryption algorithms are also supported:
 -aes128, -aes192, -aes256, -des3, -des
-
 #### Generating DSA Keys:
-
 ```
 openssl dsaparam -out DSA-PARAM.pem 1024  # Generate DSA Parameters File
 openssl gendsa -out DSA-KEY.pem DSA-PARAM.pem # Generate DSA Keys file with Parameters file
 openssl dsaparam -genkey -out DSA-PARAM-KEY.pem 2048 # Generate DSA Parameters and Keys in one File
 ```
 See Inspecting section to view file contents.
-
 #### Generating Elliptic Curve Keys:
 ```
 ssh-keygen -t ecdsa-b 512 -m PEM
@@ -29,8 +26,6 @@ openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out EC-KEY.pem #
 openssl ecparam -list_curves # View supported Elliptic Curves
 ```
 Recommended Curves: prime256v1, secp384r1, secp521r1
-
-
 ### Inspecting RSA, DSA, and Elliptic Curve Keys
 #### Inspecting RSA Key Files
 ```
@@ -69,7 +64,6 @@ openssl req -in EC-CSR.pem -noout -pubkey
 openssl x509 -in EC-CERT.pem -noout -pubkey
 openssl ec -in EC-KEY.pem -pubout
 ```
-
 ### Generating Certificate Signing Requests (CSRs) and Self-Signed Certificates
 #### Generating CSRs:
 ```
@@ -181,16 +175,41 @@ Check a PKCS#12 file (.pfx or .p12)
 ```
 openssl pkcs12 -info -in keyStore.p12
 ```
-## Converting Using OpenSSL
+## File Formats and Converting between formats (PEM, DER, PFX)
+### Check if file is PEM, DER, or PFX
+```
+openssl x509 -in FILE # To check if file is PEM format
+openssl x509 -in FILE -inform DER # To check if file is DER format
+openssl pkcs12 -in FILE -nodes # To check if file is PFX format
+```
+To check, or convert, PEM or DER Key Files use openssl ``pkey``
+instead of openssl x509 and same command arguments.
 
-Convert a DER file (.crt .cer .der) to PEM
+#### PEM <==> DER
 ```
-openssl x509 -inform der -in certificate.cer -out certificate.pem
+openssl x509 -in CERT.pem -outform DER -out CERT.der # Convert PEM Certificate file to DER
+openssl x509 -in CERT.der -inform der -out CERT.pem # Convert DER Certificate file (.crt .cer .der) to PEM 
 ```
-Convert a PEM file to DER
+#### PEM --> PFX
 ```
-openssl x509 -outform der -in certificate.pem -out certificate.der
+openssl pkcs12 -in CERTS.pem -nokeys -export -out CERTS.pfx # Convert PEM Certificate(s) to PFX
 ```
+To include a key in PFX file use -inkey KEY.pem instead of -nokeys
+
+#### PFX --> PEM
+```
+openssl pkcs12 -in FILE.pfx -out EVERYTHING.pem -nodes   # To extract everything within a PFX file as a PEM file:
+openssl pkcs12 -in FILE.pfx -out KEY.pem -nodes -nocerts # To extract only the Private Key from a PFX file as PEM:
+```
+PFX files can contain Certificate(s), or Certificate(s) + one matching Key
+* ``-clcerts`` - extract only end-entity certificate (client certificate)
+* ``-cacerts`` - extract all but end-entity certificate
+* ``-nokeys``  - extract only certficiates
+
+
+
+
+
 Convert a PKCS#12 file (.pfx .p12) containing a private key and certificates to PEM
 ```
 openssl pkcs12 -in keyStore.pfx -out keyStore.pem -nodes
