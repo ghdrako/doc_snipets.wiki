@@ -3,14 +3,8 @@
 #### Generating RSA 
 ```
 ssh-keygen -t rsa -b 4096 
-```
-KeysGenerate 2048 bit RSA Private Key saved as KEY1.pem
-```
-openssl genrsa -out KEY1.pem 2048
-```
-Generate 4096 bit RSA Private Key, encrypted with AES128
-```
-openssl genrsa -out KEY2.pem -aes128 4096
+openssl genrsa -out KEY1.pem 2048 # KeysGenerate 2048 bit RSA Private Key saved as KEY1.pem
+openssl genrsa -out KEY2.pem -aes128 4096 # Generate 4096 bit RSA Private Key, encrypted with AES128
 ```
 * Key size must be last argument of command
 * Omit -out <FILE> argument to output to StdOut
@@ -18,17 +12,11 @@ openssl genrsa -out KEY2.pem -aes128 4096
 -aes128, -aes192, -aes256, -des3, -des
 
 #### Generating DSA Keys:
-Generate DSA Parameters File
+
 ```
-openssl dsaparam -out DSA-PARAM.pem 1024
-```
-Generate DSA Keys file with Parameters file
-```
-openssl gendsa -out DSA-KEY.pem DSA-PARAM.pem
-```
-Generate DSA Parameters and Keys in one File
-```
-openssl dsaparam -genkey -out DSA-PARAM-KEY.pem 2048
+openssl dsaparam -out DSA-PARAM.pem 1024  # Generate DSA Parameters File
+openssl gendsa -out DSA-KEY.pem DSA-PARAM.pem # Generate DSA Keys file with Parameters file
+openssl dsaparam -genkey -out DSA-PARAM-KEY.pem 2048 # Generate DSA Parameters and Keys in one File
 ```
 See Inspecting section to view file contents.
 
