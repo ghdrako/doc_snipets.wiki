@@ -271,7 +271,7 @@ services:
       - "15432:5432"                          # <host port>:<container port>
     environment:                              # section define enviromet variables set in container
       POSTGRES_USER: "postgres"
-      POSTGRES_PASSWORD: "${MY_PG_PASS}"
+      POSTGRES_PASSWORD: "${MY_PG_PASS}"      # value of enviroment variable MY_PG_PASS is look in default .env file  - defined below
       POSTGRES_DB: "gogs"
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "postgres", "-d", "gogs"]  # pg_isready is build in command
