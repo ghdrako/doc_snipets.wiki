@@ -1,10 +1,64 @@
 ## General OpenSSL Commands
-
-Create key-pair:
+### Generating Public and Private Keys
+#### Generating RSA 
 ```
-ssh-keygen -t ecdsa-b 512 -m PEM
 ssh-keygen -t rsa -b 4096 
 ```
+KeysGenerate 2048 bit RSA Private Key saved as KEY1.pem
+```
+openssl genrsa -out KEY1.pem 2048
+```
+Generate 4096 bit RSA Private Key, encrypted with AES128
+```
+openssl genrsa -out KEY2.pem -aes128 4096
+```
+* Key size must be last argument of command
+* Omit -out <FILE> argument to output to StdOut
+* Other encryption algorithms are also supported:
+-aes128, -aes192, -aes256, -des3, -des
+
+#### Generating DSA Keys:
+Generate DSA Parameters File
+```
+openssl dsaparam -out DSA-PARAM.pem 1024
+```
+Generate DSA Keys file with Parameters file
+```
+openssl gendsa -out DSA-KEY.pem DSA-PARAM.pem
+```
+Generate DSA Parameters and Keys in one File
+```
+openssl dsaparam -genkey -out DSA-PARAM-KEY.pem 2048
+```
+See Inspecting section to view file contents.
+
+#### Generating Elliptic Curve Keys:
+```
+ssh-keygen -t ecdsa-b 512 -m PEM
+```
+Generate EC Parameters file
+```
+openssl genpkey -genparam -algorithm EC -pkeyopt ec_paramgen_curve:secp384r1 -out EC-PARAM.pem
+```
+Generate EC Keys from Parameters file
+```
+openssl genpkey -paramfile EC-PARAM.pem -out EC-KEY.pem
+```
+Generate EC Keys directly
+```
+openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out EC-KEY.pem
+```
+View supported Elliptic Curves
+```
+openssl ecparam -list_curves
+```
+Recommended Curves: prime256v1, secp384r1, secp521r1
+
+
+
+
+
+
 Generate a new private key and Certificate Signing Request
 ```
 openssl req -out CSR.csr -new -newkey rsa:2048 -nodes -keyout privateKey.key
