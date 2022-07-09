@@ -26,8 +26,9 @@ PS C:\> New-Alias dc docker-compose.exe
 ## Command
 ````
 docker-compose --help
+docker-compose ls      # List running compose projects
 docker-compose up
-docker-compose up -d
+docker-compose up -d   # up in detach/demonize mode
 docker-compose ps
 docker-compose down # top all containers and will also remove the associated containers, networks, and volumes that were created when docker-compose up
 docker-compose -f docker-compose-example.yml build publisher  # build only publisher container but not start any 
@@ -35,6 +36,8 @@ docker-compose -f docker-compose.yml -f docker-compose-simple.yml up # using inh
 docker-compose logs <options> <service>
 docker-compose logs
 docker-compose logs --tail=n
+docker-compose logs -f      # continue print log - follow mode
+docker-compose logs -f service-name   # continue print log specific service
 docker-compose stop
 docker-compose start # resume the stopped containers
 docker-compose exec <service> <command> # lets you run ad hoc commands on any of the containers.
@@ -42,6 +45,12 @@ docker-compose config # validate the Compose file - return parsed version
 docker compose rm     # Removes stopped service containers.
 docker compose rm -s  # --stop  Stop container before removing if needed
 docker compose rm -v  # --volume Remove any anonymous volumes attached to containers 
+docker compose down   # by default remove 1 Containers for services defined in the Compose file; 
+                      #                   2 Networks defined in the networks section of the Compose file
+                      #                   3 The default network, if one is used
+docker compose down -rmi # Remove images used by services.
+docker compose down -v   # Remove named volumes declared in the volumes section of the Compose file and anonymous volumes attached to containers.
+
 ````
 ##  [docker-compose.yaml](https://docs.docker.com/compose/compose-file/)
 ***
