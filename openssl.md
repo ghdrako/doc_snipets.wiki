@@ -154,10 +154,7 @@ openssl req -out sslcert.csr -newkey rsa:2048 -nodes -keyout domain.key -config 
 openssl req -noout -text -in sslcert.csr | grep DNS
 openssl x509 -signkey domain.key -in sslcert.csr -req -days 3650 -out domain.crt
 ```
-
-
 ### Checking Using OpenSSL
-```
 #### Viewing contents of Certs and CSRs
 ```
 openssl x509 -in CERT.pem -noout -text # Viewing x509 Certificate as human readable Text
