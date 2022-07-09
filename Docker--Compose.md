@@ -150,21 +150,21 @@ There are three methods of defining environment variables in Docker Compose, wit
 
 If the environment variables do not change very often but are required by the containers, it is better to store them in docker-compose.yaml files. If there are sensitive environment variables, such as passwords, it is recommended to pass them via shell environment variables before calling the docker-compose CLI. However, if the number of the variables is high and varies between the testing, staging, or production systems, it is easier to collect them in .env files and pass them into docker-compose.yaml files.
 
-Set variable in docker-compose.yaml
+#### Set variable in docker-compose.yaml
 ````
 server:
   environment:
     - LOG_LEVEL=DEBUG
     - METRICS_PORT=8444
 ````
-Get variable from shell enviroment
+#### Get variable from shell enviroment
 ````
 server:
   environment:
     - HOSTNAME
 ````
 
-From env file
+#### From env file
 ````
 database.env:
 DATABASE_ADDRESS=mysql://mysql:3535
@@ -183,6 +183,14 @@ services:
       - app.env
       - secrets.env
 ````
+
+#### From default env file
+You can set default values for environment variables using a [.env file](https://docs.docker.com/compose/env-file/), which Compose automatically looks for in project directory (parent folder of your Compose file). Values set in the shell environment override those set in the ```.env``` file.
+
+Note when using docker stack deploy
+    The .env file feature only works when you use the ```docker-compose up``` command and does not work with ```docker stack deploy```.
+
+
 
 ***
 ## Service Dependency
