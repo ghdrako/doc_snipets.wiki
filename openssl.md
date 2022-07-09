@@ -55,6 +55,43 @@ openssl ecparam -list_curves
 Recommended Curves: prime256v1, secp384r1, secp521r1
 
 
+### Inspecting RSA, DSA, and Elliptic Curve Keys
+#### Inspecting RSA Key Files
+Converting an RSA Private Key into text
+```
+openssl rsa -in KEY.pem -noout -text
+```
+Removing encryption from an RSA key file
+```
+openssl rsa -in ENCRYPTED-KEY.pem -out KEY.pem
+```
+Encrypting an RSA Key File
+```
+openssl rsa -in KEY.pem -aes128 -out ENCRYPTED-KEY.pem
+```
+#### Inspecting DSA Parameters and Keys
+Inspecting DSA Parameters file
+```
+openssl dsaparam -in DSA-PARAM.pem -text -noout
+```
+Inspecting DSA Private Key file
+```
+openssl dsa -in DSA-KEY.pem -text -noout
+```
+
+#### Inspecting EC Parameters and Keys
+Inspecting Elliptic Curve (EC) Parameters file
+```
+openssl ecparam -in EC-PARAM.pem -text -noout
+```
+Inspecting Elliptic Curve (EC) Private Key file
+```
+openssl ec -in EC-KEY.pem -text -noout
+```
+
+
+
+
 
 
 
