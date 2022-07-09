@@ -97,11 +97,9 @@ emailAddress = E-mail address
 subjectAltName = @alt_names
 [alt_names]
 ```
-
 ```
  openssl req -new -newkey rsa:2048 -nodes -keyout app.key -out app.csr -config app.cnf
 ```
-
 Generate a self-signed certificate (see How to Create and Install an Apache Self Signed Certificate for more info)
 ```
 openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout privateKey.key -out certificate.crt
@@ -182,12 +180,10 @@ Extract all Extensions from a certificate
 ```
 openssl x509 -in CERT.pem -noout -text | sed '/X509v3 extensions/,/Signature Algorithm:/!d'
 ```
-
 Check a PKCS#12 file (.pfx or .p12)
 ```
 openssl pkcs12 -info -in keyStore.p12
 ```
-
 ## File Formats and Converting between formats (PEM, DER, PFX)
 ### Check if file is PEM, DER, or PFX
 ```
