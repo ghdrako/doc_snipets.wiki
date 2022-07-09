@@ -184,7 +184,6 @@ openssl pkcs12 -in FILE -nodes # To check if file is PFX format
 ```
 To check, or convert, PEM or DER Key Files use openssl ``pkey``
 instead of openssl x509 and same command arguments.
-
 #### PEM <==> DER
 ```
 openssl x509 -in CERT.pem -outform DER -out CERT.der # Convert PEM Certificate file to DER
@@ -195,13 +194,14 @@ openssl x509 -in CERT.der -inform der -out CERT.pem # Convert DER Certificate fi
 openssl pkcs12 -in CERTS.pem -nokeys -export -out CERTS.pfx # Convert PEM Certificate(s) to PFX
 ```
 To include a key in PFX file use -inkey KEY.pem instead of -nokeys
-
 #### PFX --> PEM
 ```
-openssl pkcs12 -in FILE.pfx -out EVERYTHING.pem -nodes   # To extract everything within a PFX file as a PEM file:
-openssl pkcs12 -in FILE.pfx -out KEY.pem -nodes -nocerts # To extract only the Private Key from a PFX file as PEM:
+openssl pkcs12 -in FILE.pfx -out EVERYTHING.pem -nodes   # To extract everything within a PFX file as a PEM file
+openssl pkcs12 -in FILE.pfx -out KEY.pem -nodes -nocerts # To extract only the Private Key from a PFX file as PEM
+openssl pkcs12 -in keyStore.pfx -out keyStore.pem -nodes # Convert a PKCS#12 file (.pfx .p12) containing a private key and certificates to PEM
+openssl pkcs12 -export -out certificate.pfx -inkey privateKey.key -in certificate.crt -certfile CACert.crt # You can add -nocerts to only output the private key or add -nokeys to only output the certificates. Convert a PEM certificate file and a private key to PKCS#12 (.pfx .p12)
 ```
-PFX files can contain Certificate(s), or Certificate(s) + one matching Key
+**PFX** files can contain Certificate(s), or Certificate(s) + one matching Key
 * ``-clcerts`` - extract only end-entity certificate (client certificate)
 * ``-cacerts`` - extract all but end-entity certificate
 * ``-nokeys``  - extract only certficiates
@@ -210,14 +210,13 @@ PFX files can contain Certificate(s), or Certificate(s) + one matching Key
 
 
 
-Convert a PKCS#12 file (.pfx .p12) containing a private key and certificates to PEM
+
 ```
-openssl pkcs12 -in keyStore.pfx -out keyStore.pem -nodes
+
 ```
-You can add -nocerts to only output the private key or add -nokeys to only output the certificates.
-Convert a PEM certificate file and a private key to PKCS#12 (.pfx .p12)
+
 ```
-openssl pkcs12 -export -out certificate.pfx -inkey privateKey.key -in certificate.crt -certfile CACert.crt
+
 ```
 Convert a PEM certificate file and a private key to PKCS#12 (.pfx .p12) with alias 
 ```
