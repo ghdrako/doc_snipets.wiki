@@ -48,19 +48,11 @@ openssl dsa -in DSA-KEY.pem -text -noout # Inspecting DSA Private Key file
 openssl ecparam -in EC-PARAM.pem -text -noout # Inspecting Elliptic Curve (EC) Parameters file
 openssl ec -in EC-KEY.pem -text -noout      # Inspecting Elliptic Curve (EC) Private Key file
 ```
-
 #### Inspecting any Key file using pkey utility
-Converting any Private Key file into text (RSA, DSA, or EC)
 ```
-openssl pkey -in KEY.pem -noout -text
-```
-Extracting only Public Key as text from any Key file
-```
-openssl pkey -in KEY.pem -noout -text_pub
-```
-Extracting only Public Key in PEM format
-```
-openssl pkey -in KEY.pem -pubout
+openssl pkey -in KEY.pem -noout -text   # Converting any Private Key file into text (RSA, DSA, or EC)
+openssl pkey -in KEY.pem -noout -text_pub # Extracting only Public Key as text from any Key file
+openssl pkey -in KEY.pem -pubout    # Extracting only Public Key in PEM format
 ```
 ``pkey`` expects a Private Key file. Public Key file can be read with ``-pubin``
 #### Check if RSA Key matches a CSR or Cert
@@ -78,31 +70,17 @@ openssl x509 -in EC-CERT.pem -noout -pubkey
 openssl ec -in EC-KEY.pem -pubout
 ```
 
-
 ### Generating Certificate Signing Requests (CSRs) and Self-Signed Certificates
-
 #### Generating CSRs:
-Generate CSR with existing Private Key file
 ```
-openssl req -new -key KEY.pem -out CSR.pem
+openssl req -new -key KEY.pem -out CSR.pem  # Generate CSR with existing Private Key file
+openssl req -new -newkey <alg:opt> -nodes -out CSR.pem # Generate CSR and new Private Key file
 ```
-Generate CSR and new Private Key file
-```
-openssl req -new -newkey <alg:opt> -nodes -out CSR.pem
-```
-
 #### Generating Self-Signed Certificates
-Generate Certificate with existing Private Key file
 ```
-openssl req -x509 -key KEY.pem -out CERT.pem
-```
-Generate Certificate and new Private Key file
-```
-openssl req -x509 -newkey <alg:opt> -nodes -out CERT.pem
-```
-Generate a new private key and Certificate Signing Request
-```
-openssl req -out CSR.csr -new -newkey rsa:2048 -nodes -keyout privateKey.key
+openssl req -x509 -key KEY.pem -out CERT.pem # Generate Certificate with existing Private Key file
+openssl req -x509 -newkey <alg:opt> -nodes -out CERT.pem # Generate Certificate and new Private Key file
+openssl req -out CSR.csr -new -newkey rsa:2048 -nodes -keyout privateKey.key # Generate a new private key and Certificate Signing Request
 ```
 #### Auto Generate a new private key and Certificate Signing Request
 https://mediatemple.net/community/products/dv/360038646712/generating-a-san-ssl-csr
