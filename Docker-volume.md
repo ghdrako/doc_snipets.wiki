@@ -4,10 +4,15 @@ Docker offers various strategies to persist the data.
 * Volumes
 
 ### tmpfs Mounts
+Docker supports two types of mounts that are specific to the operating system used by the host system: 
+* tmpfs (or “temporary filesystem”) - are available when running Docker on Linux
+* Named pipes are available on Docker for Windows, but they are typically not used in K8s
+
 tmpfs creates a mount in a tmpfs, which is a
 temporary file storage facility. The directories mounted in tmpfs appear as
 a mounted filesystem but are stored in memory, not to persistent storage
 such as a disk drive.
+
 tmpfs mounts are limited to Docker containers on Linux. A tmpfs
 mount is temporary and the data is stored in Docker’s hosts memory. Once
 the container is stopped, the tmpfs mount is removed and the files written
@@ -15,10 +20,14 @@ to the tmpfs mount are lost.
 ```
 docker run -it --name docker-tmpfs-test --tmpfs /tmpfs-mount ubuntu bash
 docker inspect docker-tmpfs-test | jq ".[0].HostConfig.Tmpfs"
+
+docker run -it --rm -d --name web -tmpfs /var/log/nginx nginx
 ```
 tmpfs mounts are best for containers that generate data that doesn’t
 need to be persisted and doesn’t have to be written to the container’s
 writable layer.
+
+Tmpfs mounts are useful for applications that are written to persist a relatively small amount of data, especially sensitive data that you don’t want written to the host filesystem. Because the data is stored in memory, there is a side benefit of faster access.
 
 ### Bind Mounts
 In bind mounts, the file/directory on the host machine is mounted into
@@ -44,12 +53,17 @@ If the local path directory does not already exist, the Docker runtime will crea
 docker run -it --name read-only-bind-mount -v $HOME:/host-home:ro ubuntu bash # create a bind mount with a read-only option so that the directory
 is mounted read-only
 ```
+Using bind mounts is not suitable for a production environment since this leads to a container being dependent on a file being present in a specific host.
+This might be fine for a single machine deployment, but production deployments tend to be spread across multiple hosts. Another concern is the potential security hole that is presented by opening up access from the container to the host filesystem.
+
 
 ### Docker Volumes
-Recommended method of persisting data stored in containers. Volumes are completely managed by Docker.
+Recommended method of persisting data stored in containers.Docker volumes are created and completly managed by Docker under a specific directory on the host filesystem. 
 * Volumes are easier to back up or transfer than bind mounts.
 * Volumes work on both Linux and Windows containers.
 * Volumes can be shared among multiple containers without problems.
+
+The advantage of using Docker volumes is that Docker manages the filesystem access for containers, which makes it much simpler to enforce capacity and security restrictions on containers.
 
 Docker exposes the Volume API as a series of subcommands. The
 commands are as follows:
@@ -63,7 +77,9 @@ commands are as follows:
 ```
 docker volume create --name=<name of the volume> --label=<any extra metadata>
 docker volume create --name=nginx-volume
+docker volume create site-content  # If no name is specified, Docker assigns a random name
 ```
+After creation, the resulting volume is available to mount in a container using the form ``-v VOLUME-NAME:CONTAINER-PATH``.
 #### Volume Inspect
 ```
 docker volume inspect <volume-name>
@@ -96,12 +112,15 @@ docker volume rm <name>
 docker volume rm nginx-volume
 ```
 #### Using Volumes When Starting a Container
+Docker volume can be mounted in more than one container at once.
+Docker also supports a ``--mount`` syntax which allows you to specify the source and target folders more explicitly.
 ```
 docker run --name container-with-volume -v data:/data ubuntu
 docker inspect container-with-volume | jq ".[0].Mounts"
 docker volume create info
 docker volume inspect info
 docker run -it --name info-container -v info:/container-info ubuntu bash
+docker run -it --rm -d --name web -v site-content:/usr/share/nginx/html:ro nginx   # ro - read-only access
 ```
 
 #### The VOLUME Instruction in Dockerfiles
