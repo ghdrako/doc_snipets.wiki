@@ -420,3 +420,23 @@ $ git flow hotfix finish -m "v1.0.1" v1.0.1
 ```
 git commit --amend   - dodanie czegos do ostatniego commita np poprawa literowek
 ```
+
+#### Diff
+modify main.go 
+```
+vi main.go
+git diff
+diff --git a/main.go b/main.go
+index f8fcd99..18a5347 100644
+--- a/main.go
++++ b/main.go
+@@ -25,6 +25,7 @@ import (
+        "html/template"
+        "log"
+        "net/http"
++       "net/url"
+        "os"
+        "sync"
+        "time"
+
+```
