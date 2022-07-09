@@ -4,7 +4,8 @@
 ```
 ssh-keygen -t rsa -b 4096 
 openssl genrsa -out KEY1.pem 2048 # KeysGenerate 2048 bit RSA Private Key saved as KEY1.pem
-openssl genrsa -out KEY2.pem -aes128 4096 # Generate 4096 bit RSA Private Key, encrypted with AES128 - safer to transfer between devices
+openssl genrsa -out KEY2.pem -aes128 4096 # Generate 4096 bit RSA Private Key, encrypted with AES128 
+                                          # safer to transfer between devices
 ```
 * Key size must be last argument of command
 * Omit -out <FILE> argument to output to StdOut
