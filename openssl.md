@@ -119,6 +119,30 @@ openssl ec -in EC-KEY.pem -pubout
 ```
 
 
+### Generating Certificate Signing Requests (CSRs) and Self-Signed Certificates
+
+#### Generating CSRs:
+Generate CSR with existing Private Key file
+```
+openssl req -new -key KEY.pem -out CSR.pem
+```
+Generate CSR and new Private Key file
+```
+openssl req -new -newkey <alg:opt> -nodes -out CSR.pem
+```
+
+#### Generating Self-Signed Certificates
+Generate Certificate with existing Private Key file
+```
+openssl req -x509 -key KEY.pem -out CERT.pem
+```
+Generate Certificate and new Private Key file
+```
+openssl req -x509 -newkey <alg:opt> -nodes -out CERT.pem
+```
+
+
+
 
 
 
