@@ -156,7 +156,7 @@ openssl x509 -signkey domain.key -in sslcert.csr -req -days 3650 -out domain.crt
 ```
 
 
-# Checking Using OpenSSL
+## Checking Using OpenSSL
 
 Check a Certificate Signing Request (CSR)
 ```
@@ -166,15 +166,34 @@ Check a private key
 ```
 openssl rsa -in privateKey.key -check
 ```
-Check a certificate
+#### Extracting Specific Info from Certificates
+Extract specific pieces of information from x509 Certificates
 ```
 openssl x509 -in certificate.crt -text -noout
 openssl x509 -in certificate.pem -text
+openssl x509 -in CERT.pem -noout -dates  
+openssl x509 -in CERT.pem -noout -issuer –subject
 ```
+Other items you can extract: -modulus -pubkey -ocsp_uri -ocspid -serial -startdate -enddate
+
+#### Extracting x509 Certificate Extensions
+Extract specific Extension(s) from a certificate
+```
+openssl x509 -in CERT.pem -noout -ext subjectAltName
+openssl x509 -in CERT.pem -noout -ext authorityInfoAccess,crlDistributionPoints
+```
+Other extensions you can extract: basicConstraints nameConstraints certificatePolicies keyUsage extendedKeyUsage subjectKeyIdentifier authorityKeyIdentifier
+Extract all Extensions from a certificate
+```
+openssl x509 -in CERT.pem -noout -text | sed '/X509v3 extensions/,/Signature Algorithm:/!d'
+```
+
+
 Check a PKCS#12 file (.pfx or .p12)
 ```
 openssl pkcs12 -info -in keyStore.p12
 ```
+
 ## File Formats and Converting between formats (PEM, DER, PFX)
 ### Check if file is PEM, DER, or PFX
 ```
