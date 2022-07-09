@@ -23,58 +23,30 @@ See Inspecting section to view file contents.
 #### Generating Elliptic Curve Keys:
 ```
 ssh-keygen -t ecdsa-b 512 -m PEM
-```
-Generate EC Parameters file
-```
-openssl genpkey -genparam -algorithm EC -pkeyopt ec_paramgen_curve:secp384r1 -out EC-PARAM.pem
-```
-Generate EC Keys from Parameters file
-```
-openssl genpkey -paramfile EC-PARAM.pem -out EC-KEY.pem
-```
-Generate EC Keys directly
-```
-openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out EC-KEY.pem
-```
-View supported Elliptic Curves
-```
-openssl ecparam -list_curves
+openssl genpkey -genparam -algorithm EC -pkeyopt ec_paramgen_curve:secp384r1 -out EC-PARAM.pem # Generate EC Parameters file
+openssl genpkey -paramfile EC-PARAM.pem -out EC-KEY.pem # Generate EC Keys from Parameters file
+openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out EC-KEY.pem # Generate EC Keys directly
+openssl ecparam -list_curves # View supported Elliptic Curves
 ```
 Recommended Curves: prime256v1, secp384r1, secp521r1
 
 
 ### Inspecting RSA, DSA, and Elliptic Curve Keys
 #### Inspecting RSA Key Files
-Converting an RSA Private Key into text
 ```
-openssl rsa -in KEY.pem -noout -text
-```
-Removing encryption from an RSA key file
-```
-openssl rsa -in ENCRYPTED-KEY.pem -out KEY.pem
-```
-Encrypting an RSA Key File
-```
-openssl rsa -in KEY.pem -aes128 -out ENCRYPTED-KEY.pem
+openssl rsa -in KEY.pem -noout -text                   # Converting an RSA Private Key into text
+openssl rsa -in ENCRYPTED-KEY.pem -out KEY.pem         # Removing encryption from an RSA key file
+openssl rsa -in KEY.pem -aes128 -out ENCRYPTED-KEY.pem # Encrypting an RSA Key File
 ```
 #### Inspecting DSA Parameters and Keys
-Inspecting DSA Parameters file
 ```
-openssl dsaparam -in DSA-PARAM.pem -text -noout
+openssl dsaparam -in DSA-PARAM.pem -text -noout # Inspecting DSA Parameters file
+openssl dsa -in DSA-KEY.pem -text -noout # Inspecting DSA Private Key file
 ```
-Inspecting DSA Private Key file
-```
-openssl dsa -in DSA-KEY.pem -text -noout
-```
-
 #### Inspecting EC Parameters and Keys
-Inspecting Elliptic Curve (EC) Parameters file
 ```
-openssl ecparam -in EC-PARAM.pem -text -noout
-```
-Inspecting Elliptic Curve (EC) Private Key file
-```
-openssl ec -in EC-KEY.pem -text -noout
+openssl ecparam -in EC-PARAM.pem -text -noout # Inspecting Elliptic Curve (EC) Parameters file
+openssl ec -in EC-KEY.pem -text -noout      # Inspecting Elliptic Curve (EC) Private Key file
 ```
 
 #### Inspecting any Key file using pkey utility
@@ -128,17 +100,11 @@ Generate Certificate and new Private Key file
 ```
 openssl req -x509 -newkey <alg:opt> -nodes -out CERT.pem
 ```
-
-
-
-
-
-
 Generate a new private key and Certificate Signing Request
 ```
 openssl req -out CSR.csr -new -newkey rsa:2048 -nodes -keyout privateKey.key
 ```
-Auto Generate a new private key and Certificate Signing Request
+#### Auto Generate a new private key and Certificate Signing Request
 https://mediatemple.net/community/products/dv/360038646712/generating-a-san-ssl-csr
 ```
 app.cnf:
