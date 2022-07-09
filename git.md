@@ -422,9 +422,33 @@ git commit --amend   - dodanie czegos do ostatniego commita np poprawa literowek
 ```
 
 #### Diff
-modify main.go 
+
 ```
-vi main.go
+git diff                           # By default git diff will show you any uncommitted changes since the last commit in all repo
+git diff ./path/to/file            # the same as above but in specific file
+git diff HEAD ./path/to/file       # By default git diff will execute the comparison against HEAD so we can ommit - the sam as above
+git diff --cached ./path/to/file   # compare the staged changes with the local repository. The --cached option is synonymous with --staged.
+```
+
+Comparing files between two different commits 
+```
+git log --prety=oneline
+957fbc92b123030c389bf8b4b874522bdf2db72c add feature
+ce489262a1ee34340440e55a0b99ea6918e19e7a rename some classes
+6b539f280d8b0ec4874671bae9c6bed80b788006 refactor some code for feature
+646e7863348a427e1ed9163a9a96fa759112f102 add some copy to body
+git diff 957fbc92b123030c389bf8b4b874522bdf2db72c ce489262a1ee34340440e55a0b99ea6918e19e7a
+```
+Comparing branches
+```
+git diff branch1 other-feature-branch  # difference between two branches
+git diff branch1..other-feature-branch  # difference between two branches
+git diff branch1...other-feature-branch  # three dot
+git diff main new_branch ./diff_test.txt # compare file between two branches
+```
+Example
+```
+vi main.go  # modify main.go
 git diff
 diff --git a/main.go b/main.go
 index f8fcd99..18a5347 100644
