@@ -31,7 +31,7 @@ subjectAltName = @alt_names
 [alt_names]
 ```
 
-````
+```
  openssl req -new -newkey rsa:2048 -nodes -keyout app.key -out app.csr -config app.cnf
 ```
 
