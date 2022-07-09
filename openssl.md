@@ -89,8 +89,34 @@ Inspecting Elliptic Curve (EC) Private Key file
 openssl ec -in EC-KEY.pem -text -noout
 ```
 
-
-
+#### Inspecting any Key file using pkey utility
+Converting any Private Key file into text (RSA, DSA, or EC)
+```
+openssl pkey -in KEY.pem -noout -text
+```
+Extracting only Public Key as text from any Key file
+```
+openssl pkey -in KEY.pem -noout -text_pub
+```
+Extracting only Public Key in PEM format
+```
+openssl pkey -in KEY.pem -pubout
+```
+``pkey`` expects a Private Key file. Public Key file can be read with ``-pubin``
+#### Check if RSA Key matches a CSR or Cert
+Compare Modulus values to see if files match each other
+```
+openssl req -in CSR.pem -noout -modulus
+openssl x509 -in CERT.pem -noout -modulus
+openssl rsa -in KEY.pem -noout -modulus
+```
+#### Check if EC Key matches a CSR or Cert
+Compare Public Key values to see if files match each other
+```
+openssl req -in EC-CSR.pem -noout -pubkey
+openssl x509 -in EC-CERT.pem -noout -pubkey
+openssl ec -in EC-KEY.pem -pubout
+```
 
 
 
