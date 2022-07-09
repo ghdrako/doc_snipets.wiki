@@ -11,6 +11,10 @@ openssl genrsa -out KEY2.pem -aes128 4096 # Generate 4096 bit RSA Private Key, e
 * Omit -out <FILE> argument to output to StdOut
 * Other encryption algorithms are also supported:
 -aes128, -aes192, -aes256, -des3, -des
+```
+openssl list -cipher-algorithms # list supported algorithms
+```
+
 #### Generating DSA Keys:
 ```
 openssl dsaparam -out DSA-PARAM.pem 1024  # Generate DSA Parameters File
