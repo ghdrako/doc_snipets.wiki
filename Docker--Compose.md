@@ -39,6 +39,9 @@ docker-compose stop
 docker-compose start # resume the stopped containers
 docker-compose exec <service> <command> # lets you run ad hoc commands on any of the containers.
 docker-compose config # validate the Compose file - return parsed version
+docker compose rm     # Removes stopped service containers.
+docker compose rm -s  # --stop  Stop container before removing if needed
+docker compose rm -v  # --volume Remove any anonymous volumes attached to containers 
 ````
 ##  [docker-compose.yaml](https://docs.docker.com/compose/compose-file/)
 ***
@@ -258,6 +261,28 @@ docker-compose -f docker-compose.yml -f docker-compose-simply.yml up -d
 docker-compose -f docker-compose.yml -f docker-compose-simple.yml -f dockercompose-simple-dev.yml up -d
 ````
 We can use three or more configuration files as well. Each additional file specified on the command line further extends the containers and options specified within.
+
+### Do a Clean Restart docker
+
+Procedure:
+* Stop the container(s) using the following command:
+```
+docker-compose down
+```
+* Delete all containers using the following command:
+```
+docker rm -f $(docker ps -a -q)
+```
+* Delete all volumes using the following command:
+```
+docker volume rm $(docker volume ls -q)
+```
+* Restart the containers using the following command:
+```
+docker-compose up -d
+```
+
+
 
 #### Example
 ```
