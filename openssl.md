@@ -12,7 +12,7 @@ openssl genrsa -out KEY2.pem -aes128 4096 # Generate 4096 bit RSA Private Key, e
 * Other encryption algorithms are also supported:
 ``-aes128, -aes192, -aes256, -des3, -des``
 
-``des`` is unsecure not use !!! ``des3`` is use most of the time
+``-des`` is unsecure not use !!! ``-des3`` is use most of the time
 ```
 openssl list -cipher-algorithms # list supported algorithms
 ```
