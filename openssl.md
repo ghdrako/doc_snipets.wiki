@@ -50,7 +50,7 @@ openssl x509 -x509toreq -in certificate.crt -out CSR.csr -signkey privateKey.key
 Remove a passphrase from a private key
 ```
 openssl rsa -in privateKey.pem -out newPrivateKey.pem
-
+```
 #### Example
 san.cf:
 ```
