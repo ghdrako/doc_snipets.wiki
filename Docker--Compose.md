@@ -70,7 +70,7 @@ services:
   server:
     build:
       context: ./server
-      dockerfile: Dockerfile-server
+      dockerfile: Dockerfile-server     # only nessesery if using custom dockerfile name "Dockerfile-server" in this example but  by default it looking "Dockerfile"
 ````
 
 * Use an image from the Docker registry
@@ -122,7 +122,7 @@ services:
 volumes:
   data:
 ````
-docker-compose will create a volume named **data** using the default volume plugin in Docker Engine. This volume will be mounted to the **/database** path of the database container and the **/backup** path of the backup container.
+``docker-compose`` will create a volume named **data** using the default volume plugin in Docker Engine. This volume will be mounted to the **/database** path of the database container and the **/backup** path of the backup container.
 
 
 It is possible to use bind mounts as well. Instead of referring to the
@@ -197,7 +197,7 @@ Note when using docker stack deploy
 ***
 ## Service Dependency
 
-***Caution*** With the depends_on key, docker will only bring up the
+***Caution*** With the ``depends_on`` key, docker will only bring up the
 services in the defined order; it will not wait for each service to be
 ready and then bring up the successive service.
 Docker Compose starts the containers in the order of init, pre, and main
@@ -263,7 +263,7 @@ We can use three or more configuration files as well. Each additional file speci
 ```
 version: "3"
 services:
-  postgres:
+  postgres:                                   # name using by container to talk each other insteed  ephemeral ip addres so in other container connection string will be postgresql://postgres:5432
     container_name: class_postgres_4          # user readable container name
     image: postgres:11.1
     restart: unless-stopped                   # default "no"otervoption "always" restart policy to apply when container exit - what to do when container exit
