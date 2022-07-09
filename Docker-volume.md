@@ -25,9 +25,12 @@ In bind mounts, the file/directory on the host machine is mounted into
 the container. In contrast, when using a Docker volume, a new directory
 is created within Docker’s storage directory on the Docker host and the
 contents of the directory are managed by Docker.
+We specify a bind mount with the ``--volume`` or ``-v`` option and the local filesystem path and container path to use
 ```
 docker run -it --name bind-mount-container -v $HOME:/host-home ubuntu bash
 docker inspect bind-mount-container | jq ".[0].Mounts"
+
+docker run -it --rm -d --name web -v ~/site-content:/usr/share/nginx/html nginx 
 ```
 Bind mounts are of immense help and are most often used during
 the development phase of an application. By having bind mounts, you
@@ -36,6 +39,7 @@ as production while mounting the source directory as a bind mount. This
 allows developers to have rapid code-test-iterate cycles without requiring
 the need to rebuild the Docker image.
 
+If the local path directory does not already exist, the Docker runtime will create it. Docker allows you to create bind mounts with **read-only or read-write permissions**. Because the volume is represented as a directory, the application running in the container can put anything that can be represented as a file into the volume - even a database.
 ```
 docker run -it --name read-only-bind-mount -v $HOME:/host-home:ro ubuntu bash # create a bind mount with a read-only option so that the directory
 is mounted read-only
