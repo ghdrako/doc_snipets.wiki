@@ -38,3 +38,6 @@ https://docs.microsoft.com/en-gb/windows/win32/intl/code-page-identifiers
 
 
 ### iconv - biblioteka i progam do konwersji pod linux
+
+### MultiByteToWideChar - funkcja do konwesji pod windowsem
+### WideCharToMultiByte - w druga strone
