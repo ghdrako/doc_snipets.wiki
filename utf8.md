@@ -34,3 +34,7 @@ https://docs.microsoft.com/en-gb/windows/win32/intl/code-page-identifiers
         kazdy znak ma 4 bajty
 
 **UCS-2** - uzywane bylo w windowsie - w wiekszosci porzypadkow nie rozni sie od UTF16LE ale jest ograniczony do 1 16bit word - uproszona wersja gdy myslano ze wystarczy 65tys znakow. W Xp jeszcze byl UCS-2 a od Vista UTF16LE
+
+
+
+### iconv - biblioteka i progam do konwersji pod linux
