@@ -8,6 +8,11 @@ Tablica Unocode Code Point jest na 16 milionow znakow
 Jak zakodowac te Cdoe points. Sa dwa sposoby UTF i UCF
 
 UTF8 - rozbija wartosci na gajkty. Kazdy znak w UF* moze miec od 1-4 bajtow 
-UTF19 - koduje maparmi bajtow czyli 16 bitow - kazdy nak moze byc kodowany jedna taka para albo dwoma parami
+UTF16 - koduje maparmi bajtow czyli 16 bitow - kazdy nak moze byc kodowany jedna taka para albo dwoma parami
+np U+0104 
+UTF16LE: 04 01
+UTF16BE: 01 04
+
+
 UTF32 - zadko uzywane do kodowania plikow - czesciej do przchowywania wewnetrznie w programach - przchowywanie w 32bit int przechowuje code point - czli 
         kazdy znak ma 4 bajty
