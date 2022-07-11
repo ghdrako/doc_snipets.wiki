@@ -16,3 +16,5 @@ UTF16BE: 01 04
 
 UTF32 - zadko uzywane do kodowania plikow - czesciej do przchowywania wewnetrznie w programach - przchowywanie w 32bit int przechowuje code point - czli 
         kazdy znak ma 4 bajty
+
+USC-2 - uzywane bylo w windowsie - w wiekszosci porzypadkow nie roizni sie od UTF16LE
