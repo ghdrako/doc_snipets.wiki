@@ -16,3 +16,9 @@ spec:
  maxReplicas: 10
  targetCPUUtilizationPercentage: 50
 ```
+
+Each HPA exists in the cluster as a HorizontalPodAutoscaler object. To interact with these objects, you can use commands like “kubectl get hpa” or “kubectl describe hpa HPA_NAME”.
+
+The Metrics Server must be installed on the Kubernetes cluster for HPA to work.
+
+Due to its inherent limitations, HPA works best when combined with Cluster Autoscaler. When the existing nodes on the cluster are exhausted, HPA cannot scale resources up, so it needs Cluster Autoscaler to help add nodes in the Kubernetes cluster.
