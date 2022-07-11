@@ -1,0 +1,33 @@
+[Envoy](https://envoyproxy.io/) is a programmable L3/L4 and L7 proxy that powers today’s service mesh solutions including [Istio](https://istio.io/), [AWS App Mesh](https://aws.amazon.com/app-mesh/), [Consul Connect](https://www.consul.io/docs/connect/index.html), etc. At Envoy’s core lie several filters that provide a rich set of features for observing, securing, and routing network traffic to microservices.
+
+Envoy exposes a set of APIs that let users and control planes statically and dynamically configure the proxy. By configuring a [Listener](https://www.envoyproxy.io/docs/envoy/latest/configuration/listeners/listeners), users can enable the flow of traffic through the proxy, and then enhance the data flow using several [Filters](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/arch_overview). Using a combination of these filters, Envoy can measure, transform, and perform higher order access control operations.
+
+                     |                                 |
+LISTENER <---data--->| |filter|-->|filter|-->|filter|  |<--data--> SERVICE
+                     |    filter chain                 |
+
+Listener allows Envoy to listen to network traffic at a [configured address](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/lds.proto#envoy-api-field-listener-address). Each Listener then defines a [set of filters](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/listener/listener.proto#envoy-api-msg-listener-filterchain) that sit in the data path, collectively forming a filter chain. By composing and arranging a set of filters, users can configure Envoy to translate protocol messages, generate statistics, perform RBAC, etc. Envoy provides numerous built-in filters, and it also provides APIs to let you create your own!
+
+
+Types of Filters
+
+Envoy currently provides 3 types of filters that form a hierarchical filter chain.
+* Listener Filters
+* Network Filters
+* HTTP Filters
+
+#### Listener Filters
+[Listener Filters](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/listener_filters) access raw data and manipulate metadata of L4 connections during the initial (pre)connection phase. For example, the [TLS Inspector Filter](https://www.envoyproxy.io/docs/envoy/latest/configuration/listener_filters/tls_inspector) identifies if a connection is TLS encrypted and parses the TLS metadata associated with the connection.
+#### Network Filters
+[Network Filters](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/network_filters) access and manipulate raw data on L4 connections i.e. TCP packets. For example, the [TCP Proxy Filter](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/tcp_proxy) routes client connection data to upstream hosts, and it also generates [connection statistics](https://www.envoyproxy.io/docs/envoy/latest/configuration/network_filters/tcp_proxy_filter#statistics).
+#### HTTP Filters
+[HTTP Filters](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/http_filters) operate at L7 and are optionally created by a final Network filter i.e. the [HTTP Connection Manager](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/http_connection_management). These filters access and manipulate HTTP requests and responses. For example, the [gRPC-JSON Transcoder Filter](https://www.envoyproxy.io/docs/envoy/latest/configuration/http_filters/grpc_json_transcoder_filter) exposes a REST API for a [gRPC](https://grpc.io/) backend and translates requests and responses into corresponding formats.
+
+#### Benefits of Envoy Filters
+
+As outlined earlier, Envoy filters provide several benefits to users.
+* Firstly, one can create an intermediate layer to handle clients gracefully when communicating with an incompatible server.
+* Next, you can measure the usage of APIs and services in a transparent and consistent manner.
+* Third, the proxy can perform protocol translation, allowing different protocols to interoperate.
+* Yet another benefit is that the proxy can make intelligent routing decisions (e.g. rate limiting) via a filter.
+* Finally, these filters can share data among each other via a mechanism called [Filter State](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/data_sharing_between_filters). By sharing state, a filter like the [MySQL Filter](https://www.envoyproxy.io/docs/envoy/latest/configuration/network_filters/mysql_proxy_filter) can share information about the resources accessed and the operations performed with another filter like the [RBAC Filter](https://www.envoyproxy.io/docs/envoy/latest/configuration/network_filters/rbac_filter) to provide a [higher-order RBAC solution](https://www.envoyproxy.io/docs/envoy/latest/configuration/network_filters/mysql_proxy_filter#rbac-enforcement-on-table-accesses). Note that the current version of the MySQL filter relies on [Dynamic Metadata](https://www.envoyproxy.io/docs/envoy/latest/configuration/well_known_dynamic_metadata) to share state, which now stands deprecated in favor of Filter State.
