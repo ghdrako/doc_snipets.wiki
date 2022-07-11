@@ -1,11 +1,11 @@
 [Envoy](https://envoyproxy.io/) is a programmable L3/L4 and L7 proxy that powers today’s service mesh solutions including [Istio](https://istio.io/), [AWS App Mesh](https://aws.amazon.com/app-mesh/), [Consul Connect](https://www.consul.io/docs/connect/index.html), etc. At Envoy’s core lie several filters that provide a rich set of features for observing, securing, and routing network traffic to microservices.
 
 Envoy exposes a set of APIs that let users and control planes statically and dynamically configure the proxy. By configuring a [Listener](https://www.envoyproxy.io/docs/envoy/latest/configuration/listeners/listeners), users can enable the flow of traffic through the proxy, and then enhance the data flow using several [Filters](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/arch_overview). Using a combination of these filters, Envoy can measure, transform, and perform higher order access control operations.
-
+```
                      |                                 |
 LISTENER <---data--->| |filter|-->|filter|-->|filter|  |<--data--> SERVICE
                      |    filter chain                 |
-
+```
 Listener allows Envoy to listen to network traffic at a [configured address](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/lds.proto#envoy-api-field-listener-address). Each Listener then defines a [set of filters](https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/listener/listener.proto#envoy-api-msg-listener-filterchain) that sit in the data path, collectively forming a filter chain. By composing and arranging a set of filters, users can configure Envoy to translate protocol messages, generate statistics, perform RBAC, etc. Envoy provides numerous built-in filters, and it also provides APIs to let you create your own!
 
 
