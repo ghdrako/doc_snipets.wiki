@@ -18,11 +18,40 @@ VPC Service Controls secures your Google Cloud services by defining the followin
 **VPC-SC Bridges** can be created to let communication between different perimeters as needed.
 
 
+### dry-run mode
+
 A VPC-SC perimeter can be created in [“dry-run” mode](https://cloud.google.com/vpc-service-controls/docs/dry-run-mode) before being enforced. This feature will log the violations for the perimeter in Cloud Logging, but it will not effectively block those API request.
 The logs can be extracted into a BigQuery table to be better queried and analyzed. The [article I mentioned before](https://medium.com/google-cloud/create-a-data-studio-dashboard-to-monitor-vpc-sc-violations-on-your-google-cloud-organization-bf8f3bead691) describes how to do that.
 
 
 Be careful to review the list of [products supported by VPC-SC and their limitations](https://cloud.google.com/vpc-service-controls/docs/supported-products).
+
+Checking logs across projects can be challenging. My suggestion would be to create a [log export sync](https://cloud.google.com/logging/docs/export) to [Bigquery](https://cloud.google.com/logging/docs/export/bigquery) at folder or organization level. You can create one with the following gcloud command:
+```
+gcloud beta logging sinks create SINK_NAME\
+bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_NAME \
+ - folder=FOLDER_ID \
+ - include-children \
+ - log-filter='protoPayload.metadata.[@type](http://twitter.com/type):"type.googleapis.com/google.cloud.audit.VpcServiceControlAuditMetadata"' \
+ - use-partitioned-tables
+```
+You can create a Data Studio dataset with the following query:
+```
+SELECT
+   *,
+    CASE
+      WHEN REGEXP_CONTAINS(protopayload_auditlog.status.message,'(Dry Run Mode)*') THEN 'Dry Run'
+      ELSE 'Enforced'
+    END enforced_type,
+    CASE
+      WHEN REGEXP_CONTAINS(protopayload_auditlog.requestMetadata.callerIp, r"(^127\.)|(^10\.)|(^172\.1[6-9]\.)|(^172\.2[0-9]\.)|(^172\.3[0-1]\.)|(^192\.168\.)") OR protopayload_auditlog.requestMetadata.callerIp = 'private' THEN 1
+      ELSE 0
+    END internal_ip,
+    REGEXP_EXTRACT(protopayload_auditlog.metadataJson, r'servicePerimeterName":"[a-zA-Z]+\/[\d]+\/[a-zA-Z]+\/([a-zA-Z]+)') as perimeter,
+    REGEXP_EXTRACT(protopayload_auditlog.metadataJson, r'violationReason":"([a-zA-Z_]+)') as violation_reason,    
+FROM 
+  `PROJECT_ID.DATASET_NAME.cloudaudit_googleapis_com_policy`
+```
 
 Some Google Cloud services are not supported while others might have limitations when used in a VPC-SC context.
 
