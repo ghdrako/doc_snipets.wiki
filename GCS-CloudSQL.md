@@ -28,6 +28,7 @@ Private ip access pattern:
 
 You never be able to ping CloudSQL instance. You only be able to initiate connections through aplication to respective daytabase client  or the Cloud SQL Proxy
 
+
 Security
 * Public IP - you can use Authorized Network to determine list of whitelist of IP address that can acces to your instance
 * No ingres firewall rules to control ingress to CloudSQL
@@ -39,6 +40,25 @@ Security
 gcloud sql instance delete <sql-instance-name>
 gcloud sql instance delete <sql-instance-name> --impersonate-service-account <sa name> # need Service Account Token Creator Role
 ```
+
+
+#### SQL Proxy
+* opens a secure and end-to-end encrypted tunnel. In summary, even if your database don’t have SSL certificate, the data are encrypted in transit.
+* Before opening the tunnel, the binary checks against the IAM service API if the current credential is authorized to access the Cloud SQL instance. This is an additional layer of security, in addition to the standard database authentication by user/password.
+* The tunnel can be open on a local port (TCP connection mode) or to a Unix socket (not possible on Windows environment)
+* add additional latency and potential point of failure. It’s matter of tradeoffs.
+
+### Serverless services connectivity with Cloud SQL Private IP
+[Cloud Run](https://cloud.google.com/run), [Cloud Functions](https://cloud.google.com/functions) and [App Engine](https://cloud.google.com/appengine)
+
+Solution:
+* Create a [serverless VPC connector](https://cloud.google.com/vpc/docs/configure-serverless-vpc-access), in the same region as your serverless service. And, of course, connected to the same VPC as your Cloud SQL instance.
+* Deploy your serverless service with this VPC connector, supported by [Cloud Run](https://cloud.google.com/run/docs/configuring/connecting-vpc), [Cloud Functions](https://cloud.google.com/functions/docs/networking/connecting-vpc) and [App Engine](https://cloud.google.com/appengine/docs/standard/go/connecting-vpc)
+* In your app, use the Cloud SQL private IP (instead of the Unix socket connection)
+
+https://medium.com/google-cloud/cloud-sql-with-private-ip-only-the-good-the-bad-and-the-ugly-de4ac23ce98a
+
+
 ### [Database Migration Service](https://cloud.google.com/blog/products/databases/tips-for-migrating-across-compatible-database-engines)
 
 easy-to-use, serverless migration tool that provides minimal downtime database migration to [Cloud SQL for MySQL](https://cloud.google.com/sql/docs/mysql) and [Cloud SQL for PostgreSQL](https://cloud.google.com/sql/docs/postgres).
