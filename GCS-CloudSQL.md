@@ -136,7 +136,7 @@ psql "host=127.0.0.1 port=$CLOUDSQLPROXYPORT dbname=$DBNAME user=firstname.lastn
 or
 ```
 $ PGPASSWORD=$(gcloud auth print-access-token) 
-psql --host=localhost --[username=firstname.lastname@zeotap.com](mailto:username=firstname.lastname@zeotap.com) --dbname=$DBNAME --port=$CLOUDSQLPROXYPORT --sslmode=disable
+psql --host=localhost --username="firstname.lastname@zeotap.com" --dbname=$DBNAME --port=$CLOUDSQLPROXYPORT --sslmode=disable
 ```
 
 * DBviver
