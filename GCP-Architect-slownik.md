@@ -4,3 +4,4 @@
 * reliable - niezawodny, solidny
 * reliability - niezawodność
 * resilient - odporny
+* PIM/PAM (Privilage Identity Management/Privilage Access Management)
