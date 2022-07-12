@@ -128,7 +128,10 @@ Navigate to ‘Console → SQL → Select Instance → Users → Add user accoun
 `` $ ./cloud_sql_proxy -enable_iam_login -instances=PROJECT:REGION:CLOUDSQL_INSTANCE_NAME=tcp:port``
 
 * login to database
-``$ psql "host=127.0.0.1 port=$CLOUDSQLPROXYPORT dbname=$DBNAME [user=firstname.lastname@zeotap.com](mailto:user=firstname.lastname@zeotap.com) sslmode=disable"``
+```
+psql "host=127.0.0.1 dbname=[DB_NAME] user=[IAM email account] sslmode=disable"
+psql "host=127.0.0.1 port=$CLOUDSQLPROXYPORT dbname=$DBNAME user=firstname.lastname@zeotap.com sslmode=disable"
+```
 
 or
 ```
