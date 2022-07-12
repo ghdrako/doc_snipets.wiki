@@ -139,6 +139,15 @@ $ PGPASSWORD=$(gcloud auth print-access-token)
 psql --host=localhost --username="firstname.lastname@zeotap.com" --dbname=$DBNAME --port=$CLOUDSQLPROXYPORT --sslmode=disable
 ```
 
+
+https://cloud.google.com/sql/docs/postgres/add-manage-iam-users#console
+```
+curl -H "Content-Type: application/x-www-form-urlencoded" \
+-d "access_token=$(gcloud auth application-default print-access-token)" \
+https://www.googleapis.com/oauth2/v1/tokeninfo
+```
+verify the IAM user or service account is granted the cloudsql.instances.login permission using the predefined Cloud SQL Instance User role or custom role in the IAM policy of the instance's project. 
+
 * DBviver
 ```
 export INSTANCE="..."
