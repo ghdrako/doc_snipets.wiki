@@ -35,6 +35,25 @@ gcloud config set account `ACCOUNT`
 gcloud auth activate-service-account SERVICE_ACCOUNT@DOMAIN.COM --key-file=/path/key.json --project=PROJECT_ID
 ```
 
+### Multiple accounts
+The syntax to switch the active account takes the following format.
+```
+gcloud config set account <accountemailaddress>
+```
+Named configurations
+```
+$ gcloud config configurations create my-project1-config
+$ gcloud config configurations activate my-project1-config
+$ gcloud auth login  # or activate-service-account
+$ gcloud config set project project1  # and any other configuration you need to do
+$ 
+$ gcloud config configurations create my-project2-config
+$ gcloud config configurations activate my-project2-config
+$ gcloud auth login  # or activate-service-account
+$ gcloud config set project project2  # and any other configuration you need to do
+$
+$ CLOUDSDK_ACTIVE_CONFIG_NAME=my-project1-config gcloud ...
+```
 
 ### VM
 * create a VM
