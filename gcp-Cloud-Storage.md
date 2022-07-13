@@ -174,3 +174,15 @@ gsutil notification stopchannel <channel_id> <resource_id>
 * ```OBJECT_METADATA_UPDATE``` - The metadata of an object has changed.
 * ```OBJECT_DELETE``` - An object has been permanently deleted.
 * ```OBJECT_ARCHIVE``` - A live version of an object has become a noncurrent version.
+
+Example
+```
+gsutil mb gs://BUCKET_NAME
+gcloud pubsub topics create TOPIC_NAME
+gcloud pubsub subscriptions create SUBSCRIPTION_NAME
+gsutil notification create -f json -t <TOPIC_NAME> gs://<BUCKET_NAME>
+gsutil cp FILE_NAME gs://BUCKET_NAME
+gcloud pubsub subscriptions pull SUBSCRIPTION_NAME --auto-ack
+gsutil rm gs://BUCKET_NAME/FILE_NAME
+gcloud pubsub subscriptions pull SUBSCRIPTION_NAME --auto-ack
+```
