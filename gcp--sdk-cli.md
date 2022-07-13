@@ -29,6 +29,12 @@ gcloud config unset project
 gcloud auth list
 gcloud config set account `ACCOUNT`
 ```
+### Service account
+``gcloud auth activate-service-account serves`` the same function as [gcloud auth login](https://cloud.google.com/sdk/gcloud/reference/auth/login) but uses a service account rather than Google user credentials.
+```
+gcloud auth activate-service-account SERVICE_ACCOUNT@DOMAIN.COM --key-file=/path/key.json --project=PROJECT_ID
+```
+
 
 ### VM
 * create a VM
