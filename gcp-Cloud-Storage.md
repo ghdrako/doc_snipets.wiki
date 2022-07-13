@@ -155,3 +155,22 @@ gsutil cp *.html gs://YOUR-BUCKET-NAME
 https://storage.cloud.google.com/YOUR-BUCKET-NAME/index.html
 
 ```
+
+
+
+#### Storage notification
+
+```
+gsutil notification create -f (json|none) [-p <prefix>] [-t <topic>] \
+    [-m <key>:<value>]... [-e <eventType>]... gs://<bucket_name>
+gsutil notification delete (<notificationConfigName>|gs://<bucket_name>)...
+gsutil notification list gs://<bucket_name>...
+
+gsutil notification watchbucket [-i <id>] [-t <token>] <app_url> gs://<bucket_name>
+gsutil notification stopchannel <channel_id> <resource_id>
+```
+
+* ```OBJECT_FINALIZE``` - An object has been created.
+* ```OBJECT_METADATA_UPDATE``` - The metadata of an object has changed.
+* ```OBJECT_DELETE``` - An object has been permanently deleted.
+* ```OBJECT_ARCHIVE``` - A live version of an object has become a noncurrent version.
