@@ -138,7 +138,9 @@ or
 $ PGPASSWORD=$(gcloud auth print-access-token) 
 psql --host=localhost --username="firstname.lastname@zeotap.com" --dbname=$DBNAME --port=$CLOUDSQLPROXYPORT --sslmode=disable
 ```
-
+```
+PGPASSWORD=$(gcloud sql generate-login-token) psql --host=HOSTNAME --username=USERNAME --dbname=DATABASE_NAME
+```
 
 https://cloud.google.com/sql/docs/postgres/add-manage-iam-users#console
 ```
