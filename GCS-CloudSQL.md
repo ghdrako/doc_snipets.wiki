@@ -141,7 +141,9 @@ psql --host=localhost --username="firstname.lastname@zeotap.com" --dbname=$DBNAM
 ```
 PGPASSWORD=$(gcloud sql generate-login-token) psql --host=HOSTNAME --username=USERNAME --dbname=DATABASE_NAME
 ```
-
+```
+unset PGPASSWORD
+```
 https://cloud.google.com/sql/docs/postgres/add-manage-iam-users#console
 ```
 curl -H "Content-Type: application/x-www-form-urlencoded" \
