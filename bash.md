@@ -171,6 +171,13 @@ echo ${Foo:-"DefaultValueIfFooIsMissingOrEmpty"}  # => DefaultValueIfFooIsMissin
 # Note that it only returns default value and doesn't change variable value.
 ```
 ```
+# Remove $postfix from $name
+name="${name%$postfix}"
+#Remove suffix
+string=${string%$suffix}; 
+```
+
+```
 filename=$(basename -- "$fullfile")
 extension="${filename##*.}"
 filename="${filename%.*}"\
