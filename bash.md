@@ -292,6 +292,10 @@ a|[[ BOOL && BOOL ]] |And
 a|[[ BOOL || BOOL ]] |OR
 ```
 
+the double bracket syntax supports an additional comparison operator, =~, which allows the use of regular expressions.
+```
+if [[ $FN =~ .*xyzz*.*jpg ]]; then ...
+```
 ### Aliases
 ```
 alias ping='ping -c 5' # Redefine command `ping` as alias to send only 5 packets
