@@ -198,7 +198,7 @@ gz
 
 
 ```
-### # Brace Expansion { }
+###  Brace Expansion { }
 Used to generate arbitrary strings
 ```
 echo {1..10} # => 1 2 3 4 5 6 7 8 9 10
@@ -323,6 +323,18 @@ trap "rm $TEMP_FILE; exit" SIGHUP SIGINT SIGTERM # execute `rm` if it receives a
 ``` 
 
 ## Aritmetics
+```
+declare -i MYVAR #declare variable as integer
+declare -i SEE
+X=9
+Y=3
+SEE=X+Y            # only this one will be arithmetic
+SAW=X+Y            # this is just a literal string
+SUM=$X+$Y          # this is string concatenation
+echo "SEE = $SEE"
+echo "SAW = $SAW"
+echo "SUM = $SUM"
+```
 ```
 step=$(( step + 1 )) # $((step++)) will return a numeric value — Which the shell will then take as the name of a command to be executed. If step++ evaluated to 3 then the shell would look for a command named 3.
 median_loc=$(( len / 2 ))
