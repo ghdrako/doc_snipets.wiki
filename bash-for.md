@@ -91,6 +91,33 @@ Book: Ulysses
 Book: The Great Gatsby
 ```
 The construct: ${namelist[@]} is bash syntax for listing all the values of a bash array. 
+
+### Loop over associative arrays - hash
+The construct: ${hash[@]} works fine for the values of the key/value pairs. To loop over the keys (i.e., indices) of the hash, add an exclamation point. The construct ${!hash[@]} can be used, as shown in this code snippet:
+```
+# we want a hash (i.e., key/value pairs)
+declare -A hash
+# read in our data
+while read key value; do
+    hash[$key]="$value"
+done
+# show us what we've got, though they won't
+# likely be in the same order as read
+for key in "${!hash[@]}"; do
+    echo "key $key ==> value ${hash[$key]}"
+donealternate example:
+# we want a hash (i.e., key/value pairs)
+declare -A hash
+# read in our data: word and # of occurrences
+while read word count; do
+    let hash[$word]+="$count"
+done
+# show us what we've got, though the order
+# is based on the hash, i.e. we don't control it
+for key in "${!hash[@]}";do
+    echo "word $key count = ${hash[$key]}"
+done
+```
 ### The C-style Bash for loop
 ```
 for ((INITIALIZATION; TEST; STEP))
