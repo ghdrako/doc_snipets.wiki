@@ -1,8 +1,8 @@
 # Declare
 ```
-declare - a arr
-local - a arr
-readonly - a arr
+declare -a arr
+local -a arr
+readonly -a arr
 arr=(Hello World)
 mylist=() 
 mylist[0]=foo
