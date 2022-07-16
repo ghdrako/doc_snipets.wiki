@@ -20,6 +20,14 @@ echo ${#names[@]} # 3
   arr[0]=Hello
   arr[1]=World
 ```
+### Delete
+```
+unset -v array # Erase an array
+unset -v array[@] # Completely erases the array, array .
+unset -v array[*]
+unset -v array[i]  # Erases the i th array value from array .
+```
+
 # Refer to array item
 ```
  echo ${arr[0]} ${arr[1]}  # The braces are required to avoid conflicts with pathname expansion
