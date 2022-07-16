@@ -1,6 +1,9 @@
 # Declare
 ```
- arr=(Hello World)
+declare - a arr
+local - a arr
+readonly - a arr
+arr=(Hello World)
 ```
 ```
 names=('Alex' 'Ada' 'Alexandra')
