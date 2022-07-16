@@ -29,7 +29,9 @@ done
 ```
 
 ### Loop over a number range
-
+```
+for i in $(seq 1 10)
+```
 {START..END}
 ```
 for i in {0..3}
@@ -55,6 +57,14 @@ Number: 5
 Number: 10
 Number: 15
 Number: 20
+```
+When either of the first two terms start with a zero in a {start..end..inc} brace expansion it will force each output value to be the same width - using zeros to pad them on the left side in bash v4.0 or newer. So {098..100} will result in: 098 099 100 whereas {98..0100} will pad to four characters, resulting in: 0098 0099 0100.
+```
+# generate 5 filenames like log01.txt through log05.txt you could write:
+for FN in log{01..5}.txt ; do
+    # do something with the filenames here
+    echo $FN
+done
 ```
 
 ### Loop over array elements
@@ -143,7 +153,11 @@ for file in *.jpeg; do
     mv -- "$file" "${file%.jpeg}.jpg"
 done
 ```
-
+```
+for arg in $(cat /some/file)
+for pic in $(find . -name '*.jpg')
+for val in $(find . -type d | LC_ALL=C sort)
+```
 
 ```
 # They can also be used to act on files..
