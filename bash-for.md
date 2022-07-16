@@ -90,7 +90,28 @@ done
 # => 2
 # => 3
 ```
+```
+# for loop will iterate over the parameters to the script. That is, it will use $1 then $2, then $3, and so on, as the values for value.
+for ((;;)); do
+    printf 'forever'
+done
+# for loop will iterate over the parameters passed to the function.
+# Inside a function definition the parameters $1, $2, etc. are
+function listem {
+    for arg; do
+        echo "arg to func: '$arg'"
+    done
+    echo "Inside func: \$0 is still: '$0'"
 
+```
+### Loop over script parameters or function parameters
+```
+echo "$value"
+    # do more stuff with $value...
+done
+
+
+```
 ### Other 
 
 Renaming files with spaces in the filename
