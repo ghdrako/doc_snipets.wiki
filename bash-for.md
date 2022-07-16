@@ -90,6 +90,7 @@ Book: Don Quixote
 Book: Ulysses
 Book: The Great Gatsby
 ```
+The construct: ${namelist[@]} is bash syntax for listing all the values of a bash array. 
 ### The C-style Bash for loop
 ```
 for ((INITIALIZATION; TEST; STEP))
