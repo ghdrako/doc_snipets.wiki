@@ -323,7 +323,12 @@ trap "rm $TEMP_FILE; exit" SIGHUP SIGINT SIGTERM # execute `rm` if it receives a
 ``` 
 
 ## Aritmetics
-
+```
+step=$(( step + 1 )) # $((step++)) will return a numeric value — Which the shell will then take as the name of a command to be executed. If step++ evaluated to 3 then the shell would look for a command named 3.
+median_loc=$(( len / 2 ))
+dist=$(( dist * 4 ))
+if (( OTHERVAL * 10 <= VAL / 5 )) ; then ...
+```
 ### EXPR
 Basic arithmetic using expr
 ```
