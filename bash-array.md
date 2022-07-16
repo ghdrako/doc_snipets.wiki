@@ -6,6 +6,7 @@ readonly - a arr
 arr=(Hello World)
 mylist=() 
 mylist[0]=foo
+mylist\+=(bar) # push to list element
 ```
 ```
 names=('Alex' 'Ada' 'Alexandra')
