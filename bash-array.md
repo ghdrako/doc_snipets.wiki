@@ -4,6 +4,8 @@ declare - a arr
 local - a arr
 readonly - a arr
 arr=(Hello World)
+mylist=() 
+mylist[0]=foo
 ```
 ```
 names=('Alex' 'Ada' 'Alexandra')
