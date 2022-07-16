@@ -31,6 +31,16 @@ done
 ### Loop over a number range
 ```
 for i in $(seq 1 10)
+
+# generating a sequence of floating-point style numbers
+for VAL in $(seq 2.1 0.3 3.2); do
+     echo $VAL
+done
+Output:
+2.1
+2.4
+2.7
+3.0
 ```
 {START..END}
 ```
