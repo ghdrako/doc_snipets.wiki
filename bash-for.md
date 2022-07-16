@@ -106,11 +106,12 @@ function listem {
 ```
 ### Loop over script parameters or function parameters
 ```
-#
+#for loop will iterate over the parameters to the script. That is, it will use $1 then $2, then $3,
 echo "$value"
     # do more stuff with $value...
 done
-#
+#Inside a function definition the parameters $1, $2, etc. are the parameters to the function
+#for loop will iterate over the parameters
 function listem {
     for arg; do
         echo "arg to func: '$arg'"
