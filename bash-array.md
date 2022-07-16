@@ -76,5 +76,14 @@ Start from element 3 and show a slice of 2 elements:
 one|two|
 
 Shift FIRST element [0] (dumped before and after):
-declare -a mylist=([0]="foo" [1]="bar" [2]="baz" [3]="one" [4]="two"
+declare -a mylist=([0]="foo" [1]="bar" [2]="baz" [3]="one" [4]="two" [5]="three four")
+declare -a mylist=([0]="bar" [1]="baz" [2]="one" [3]="two" [4]="three four")
+
+Pop LAST element (dumped before and after):
+declare -a mylist=([0]="bar" [1]="baz" [2]="one" [3]="two" [4]="three four")
+declare -a mylist=([0]="bar" [1]="baz" [2]="one" [3]="two")
+
+Delete element 2 using unset (dumped before and after):
+declare -a mylist=([0]="bar" [1]="baz" [2]="one" [3]="two")
+declare -a mylist=([0]="bar" [1]="baz" [3]="two
 ```
