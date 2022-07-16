@@ -106,10 +106,17 @@ function listem {
 ```
 ### Loop over script parameters or function parameters
 ```
+#
 echo "$value"
     # do more stuff with $value...
 done
-
+#
+function listem {
+    for arg; do
+        echo "arg to func: '$arg'"
+    done
+    echo "Inside func: \$0 is still: '$0'"
+}
 
 ```
 ### Other 
