@@ -184,7 +184,8 @@ VAULT_SKIP_VERIFY=TRUE
 
 https://github.com/hashicorp/vault/issues/14316
 
-
+### Install and start Vault
+* https://registry.hub.docker.com/_/vault/
 ### Integration with db (postgres)
 * https://learn.hashicorp.com/tutorials/vault/database-secrets?in=vault/db-credentials
 * https://learn.hashicorp.com/tutorials/vault/application-integration
