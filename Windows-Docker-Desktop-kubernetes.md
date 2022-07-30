@@ -9,3 +9,5 @@ Show kubernetes container  - by default docker container ls not show
 ```
 docker info
 ```
+
+In linux within winows we can manage k8 from Docker Desctop
