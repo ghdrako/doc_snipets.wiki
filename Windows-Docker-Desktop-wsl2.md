@@ -388,11 +388,21 @@ curl http://<distro ip> --connection-timeout 15 -v
 ***
 ### Filesystem Accessing
 
-Accessing Windows files from Linux
+#### Accessing Windows files from Linux
 
-By default, WSL automatically mounts your Windows drives inside WSL distributions (distros). These mounts are created in /mnt; for example, your C: drive is mounted as /mnt/c. 
+By default, WSL automatically mounts your Windows drives inside WSL distributions (distros). These mounts are created in **/mnt**; **for example, your C: drive is mounted as /mnt/c**. 
+
+#### #### Accessing Linux files from Windows
 
 Under Windows, file systems are generally case-insensitive.  From linux write to wsl.txt and then to WSL.txt cause overwrite the conntent of the first.
+```
+# from explorer 
+\\wsl$
+# from powershell: 
+cd \\wsl$\<DistributionName> 
+C:\Users\<username>\AppData\Local\Packages\
+C:\Users\%USERNAME%\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\LocalState\rootfs\
+```
 
 ```
 # conversion of paths between WSL and their Windows equivalents and vice versa
