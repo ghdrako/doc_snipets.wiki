@@ -1,3 +1,17 @@
+### SHow user politics
+```
+vault read auth/token/lookup-self -field=policies
+```
+
+### Namespace 
+Mozna podac ```-ns=<namespace>``` przy kazdym poleceniu lubzmienia srodowiskowa ```VAULT_NAMESPACE=<namespace>``` i dla calej sesji bedzie
+```
+vault login -method=ldap -ns=<namespace> username=<uname>  # logujac sie ldapem generuje sie token waazny 30 dni - mozna go uzyc do logowania
+vault login token=<token>
+vault kv put -ns <namespace> <path to secret> @plik.json
+
+```
+
 ### Create path
 
 ```
