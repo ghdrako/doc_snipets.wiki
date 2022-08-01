@@ -33,6 +33,13 @@ openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out EC-KEY.pem #
 openssl ecparam -list_curves # View supported Elliptic Curves
 ```
 Recommended Curves: prime256v1, secp384r1, secp521r1
+
+### Inspecting cert in PEM and DER format
+```
+openssl x509 -in acs.cdroutertest.com.pem -text
+openssl x509 -in MYCERT.der -inform der -text
+```
+
 ### Inspecting RSA, DSA, and Elliptic Curve Keys
 #### Inspecting RSA Key Files
 ```
