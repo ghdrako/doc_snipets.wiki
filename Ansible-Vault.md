@@ -43,3 +43,59 @@ vars:
        $ANSIBLE_VAULT;1.1;ASE256
 < wklejamy wynik poprzedniego polecenia>
 ```
+
+
+```
+$> vault list auth/ldap/groups
+Keys
+----
+card-pre-hcv-rw
+vault-prod
+
+$> vault list auth/ldap/users
+Keys
+----
+jenkinsci_tu
+card-pre-sa-hcv
+
+
+vault read auth/ldap/users/card-pre-sa-hcv
+Key         Value
+---         -----
+groups      n/a
+policies    [approle_card-pre-sa-hc]
+
+
+vault policy read approle_card-pre-sa-hcv
+path "auth/approle/role/acp-jenkins-dmz/role-id" {
+        capabilities = ["read"]
+}
+path "auth/approle/role/acp-jenkins-dmz/secret-id" {
+        capabilities = [ "create", "update" ]
+}
+
+vault policy read card-pre-hcv-rw
+path "secrets/multicloud/apps/<company>/<cloud provider ex gcp>/projects/<env>/<project>/*" {
+        capabilities = ["create", "read", "update", "delete", "list"]
+}
+
+# cluster namespace = role in vault
+vault read auth/c1-pre-biz-acp-gcp-pr/role/acp
+Key                                 Value
+---                                 -----
+alias_name_source                   serviceaccount_uid
+bound_service_account_names         [default app-scdf]
+bound_service_account_namespaces    [acp]
+policies                            [vault-pre-biz-app-gcp-pr]
+token_bound_cidrs                   []
+token_explicit_max_ttl              0s
+token_max_ttl                       0s
+token_no_default_policy             false
+token_num_uses                      0
+token_period                        0s
+token_policies                      [vault-pre-biz-app-gcp-pr]
+token_ttl                           15m
+token_type                          default
+ttl                                 15m
+
+```
