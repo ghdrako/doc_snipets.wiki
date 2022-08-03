@@ -99,3 +99,12 @@ token_type                          default
 ttl                                 15m
 
 ```
+
+```
+
+curl -kv https://127.0.0.1:8200/v1/sys/seal-status  # z poda pokaze vaulta z jaki jest w sprzegu
+curl -X GET -I -v  https://vault.vault-controller.svc.cluster.local:8200/
+curl -k -v --request POST --data @/opt/vault/payload.json https://vault.vault-controller.svc.cluster.local:8200/v1/auth/nawaza_/login
+```
+
+```
