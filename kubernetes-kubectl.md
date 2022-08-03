@@ -29,6 +29,7 @@ Config file contains:
 ```
 kubectl config view
 kubectl config --kubeconfig=config-demo view
+$ KUBECONFIG=~/.kube/my.config kubectl get namespaces
 ```
 * https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands
 * kubernetes kubectl https://kubernetes.io/docs/reference/kubectl/cheatsheet/
