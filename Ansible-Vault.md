@@ -79,6 +79,17 @@ path "secrets/multicloud/apps/<company>/<cloud provider ex gcp>/projects/<env>/<
         capabilities = ["create", "read", "update", "delete", "list"]
 }
 
+vault policy read vault-pre-biz-app-gcp-pr
+path "secrets/*" {
+        capabilities = ["list"]
+}
+
+path "/secrets/multicloud/apps/<company>/<cloud provider ex gcp>/projects/<env>/<project>/*" {
+        capabilities = ["read"]
+}
+
+heart 1
+
 # cluster namespace = role in vault
 vault read auth/c1-pre-biz-acp-gcp-pr/role/acp
 Key                                 Value
