@@ -25,13 +25,11 @@ $HOME/.kube/config
 Config file contains:
 * Target cluster name
 * Credentials for the cluster
-
+* ```--kubeconfig=""```: use a particular kubeconfig file
 ```
 kubectl config view
+kubectl config --kubeconfig=config-demo view
 ```
-
-
-
 * https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands
 * kubernetes kubectl https://kubernetes.io/docs/reference/kubectl/cheatsheet/
 
@@ -43,6 +41,19 @@ kubectl config current-context                       # display the current-conte
 kubectl config use-context my-cluster-name           # set the default context to my-cluster-name
 ```
 
+#### Configuring cluster
+```
+kubectl config --kubeconfig=config-demo set-cluster development --server=https://1.2.3.4 --certificate-authority=fake-ca-file
+kubectl config --kubeconfig=config-demo set-cluster scratch --server=https://5.6.7.8 --insecure-skip-tls-verify
+### add user
+kubectl config --kubeconfig=config-demo set-credentials developer --client-certificate=fake-cert-file --client-key=fake-key-seefile
+kubectl config --kubeconfig=config-demo set-credentials experimenter --username=exp --password=some-password
+# remove
+kubectl --kubeconfig=config-demo config unset users.<name>  # user
+kubectl --kubeconfig=config-demo config unset clusters.<name> # cluster
+kubectl --kubeconfig=config-demo config unset contexts.<name> # context
+
+```
 #### Getting Information about a Cluster
 ```
 kubectl cluster-info
