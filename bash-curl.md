@@ -32,6 +32,11 @@ SMBS
 TELNET
 TFTP
 
+
+### Wymuszenie tlsv1.3
+```
+curl -TLSv1.3 url
+```
 ### Insecure mode
 ````
 curl -k url
@@ -61,6 +66,7 @@ curl -v url
 curl -v http://example.com -o saved
 curl -v telnet://<ip>:22
 ````
+
 
 ```
 curl https://mysite.com --cacert gd_bundle.crt
