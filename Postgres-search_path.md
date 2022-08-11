@@ -32,8 +32,9 @@ or, if you prefer the URI style,
 ```
 psql 'postgresql://myUser@myHost:myPort/myDb?options=--search_path%3dmyschema'
 ```
-
-
+```
+PGOPTIONS=--search_path=myschema psql -h myHost -U myUser -dmyDb -p myPort
+```
 6. Set a specific search_path for the scope of a function (to be safe from malicious users with sufficient privileges). Read about [Writing SECURITY DEFINER Functions Safely](https://www.postgresql.org/docs/current/sql-createfunction.html#SQL-CREATEFUNCTION-SECURITY) in the manual.
 ```
 CREATE FUNCTION foo() RETURNS void AS
