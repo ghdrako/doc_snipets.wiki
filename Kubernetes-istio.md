@@ -53,3 +53,8 @@ spec:
         host: httpbin
 EOF
 ```
+```
+$ curl -s -I -HHost:httpbin.example.com "http://$INGRESS_HOST:$INGRESS_PORT/status/200"
+```
+
+Wo work in browser change ``` - "httpbin.example.com" ''' to ```  - "*" ```
