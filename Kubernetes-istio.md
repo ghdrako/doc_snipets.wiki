@@ -1,4 +1,11 @@
 ### Istio Gateway
+Istio uses a single Envoy proxy as the ingress gateway.
+```
+kubectl -n istio-system exec \
+deploy/istio-ingressgateway -- ps
+```
+Two Istio resources: Gateway and VirtualService are fundamental for getting traffic to flow in Istio.
+
 ```
 kubectl get svc istio-ingressgateway -n istio-system
 $ export INGRESS_HOST=$(kubectl -n istio-system get service istio-ingressgateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
@@ -9,37 +16,58 @@ $ export TCP_INGRESS_PORT=$(kubectl -n istio-system get service istio-ingressgat
 
 ### Configuring ingress using an Istio gateway
 1. Create an Istio Gateway
+To configure an ingress gateway in Istio, we use the Gateway resource and specify which ports we wish to open and what virtual hosts to allow for those ports.
+
 ```
 $ kubectl apply -f - <<EOF
 apiVersion: networking.istio.io/v1alpha3
 kind: Gateway
 metadata:
-  name: httpbin-gateway
+  name: httpbin-gateway     # Name of the gateway
 spec:
   selector:
     istio: ingressgateway # use Istio default gateway implementation
   servers:
   - port:
-      number: 80
+      number: 80   # Ports to expose
       name: http
       protocol: HTTP
     hosts:
-    - "httpbin.example.com"
+    - "httpbin.example.com"  # Host(s) for this port
 EOF
 ```
+We exposes an HTTP port on port 80 that accepts traffic destined for virtual host httpbin.example.com
+
+Our Gateway resource configures Envoy to listen on port 80 and expect HTTP traffic.
+
+```
+istioctl -n istio-system proxy-config \
+listener deploy/istio-ingressgateway
+
+
+istioctl proxy-config route deploy/istio-ingressgateway \
+-o json --name http.8080  -n istio-system
+```
+
+The Pod running the gateway, whether that’s the default istio-ingressgateway or your own custom gateway, must be able to listen on a port or IP that is exposed outside the cluster. If you’re deploying on a cloud service like Google Container Engine (GKE), make sure you use a service of type LoadBalancer, which gets an externally routable IP address. 
+
 
 2. Configure routes for traffic entering via the Gateway:
+So far, all we’ve done is configure an Istio gateway to expose a specific port, expect a specific protocol on that port, and define specific hosts to serve from the port/protocol pair. When traffic comes into the gateway, we need a way to get it to a specific service within the service mesh; and to do that, we’ll use the VirtualService resource. In Istio, a VirtualService resource defines how a client talks to a specific service through its fully qualified domain name, which versions of a service are available, and other routing properties (like retries and request timeouts).
+
+
+
 ```
 $ kubectl apply -f - <<EOF
 apiVersion: networking.istio.io/v1alpha3
 kind: VirtualService
 metadata:
-  name: httpbin
+  name: httpbin    # Name of the virtual service 
 spec:
   hosts:
-  - "httpbin.example.com"
+  - "httpbin.example.com"   # Virtual host name(s) to match
   gateways:
-  - httpbin-gateway
+  - httpbin-gateway         # Gateways to which this applies
   http:
   - match:
     - uri:
@@ -47,7 +75,7 @@ spec:
     - uri:
         prefix: /delay
     route:
-    - destination:
+    - destination:         # Destination service for this traffic
         port:
           number: 8000
         host: httpbin
@@ -58,3 +86,10 @@ $ curl -s -I -HHost:httpbin.example.com "http://$INGRESS_HOST:$INGRESS_PORT/stat
 ```
 
 Wo work in browser change ``` - "httpbin.example.com" ``` to ```  - "*" ```
+
+```
+istioctl proxy-config route deploy/istio-ingressgateway \
+-o json --name http.8080  -n istio-system
+```
+
+The Gateway resource defines ports, protocols, and virtual hosts that we wish to listen for at the edge of our service-mesh cluster. VirtualService resources define where traffic should go once it’s allowed in at the edge.
