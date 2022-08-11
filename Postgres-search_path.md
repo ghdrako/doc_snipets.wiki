@@ -8,7 +8,7 @@ WHERE  r.rolname = 'myrole' OR d.datname = 'mydb';
 ```
 The next lower instance determines the default state of the search_path, which is postgresql.conf in this case or command-line options at server start
 
-To unset any settings of a role or database - the search_path in this particular example:
+To **unset** any settings of a role or database - the search_path in this particular example:
 ```
 ALTER ROLE myrole RESET search_path;
 ```
