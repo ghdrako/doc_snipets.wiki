@@ -1,3 +1,50 @@
+There are various ways to set the runtime variable [search_path](https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-PATH).
+1. Set a cluster-wide default for all roles in all databases in [postgresql.conf](https://www.postgresql.org/docs/current/runtime-config-client.html) (and reload). Careful with that!
+```
+search_path = 'blarg,public'
+```
+The [shipped default for this setting](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-SEARCH-PATH) is:
+```
+search_path = "$user",public
+```
+
+2. Set it as default for one database:
+```
+ALTER DATABASE test SET search_path = blarg,public;
+```
+3. Set it as default for the role you connect with (effective cluster-wide):
+```
+ALTER ROLE foo SET search_path = blarg,public;
+```
+4. or even (often best!) as default for a role in a database:
+```
+ALTER ROLE foo IN DATABASE test SET search_path = blarg,public;
+```
+5. Write the command at the top of your script. Or execute it in your DB session:
+```
+SET search_path = blarg,public;
+```
+6. Set a specific search_path for the scope of a function (to be safe from malicious users with sufficient privileges). Read about [Writing SECURITY DEFINER Functions Safely](https://www.postgresql.org/docs/current/sql-createfunction.html#SQL-CREATEFUNCTION-SECURITY) in the manual.
+```
+CREATE FUNCTION foo() RETURNS void AS
+$func$
+BEGIN
+   -- do stuff
+END
+$func$ LANGUAGE plpgsql SECURITY DEFINER
+       SET search_path=blarg,public,pg_temp;
+```
+Higher number in list trumps lower number.
+
+To see the current setting:
+```
+SHOW search_path;
+```
+To [reset](https://www.postgresql.org/docs/current/sql-reset.html) it:
+```
+RESET search_path;
+```
+
 You can find configuration settings for roles and databases in the catalog table [pg_db_role_setting](https://www.postgresql.org/docs/current/catalog-pg-db-role-setting.html).
 ```
 SELECT r.rolname, d.datname, rs.setconfig
