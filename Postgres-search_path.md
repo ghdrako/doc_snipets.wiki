@@ -20,3 +20,5 @@ Or:
 ```
 ALTER ROLE myrole in DATABASE mydb RESET search_path;
 ```
+
+Essentially, the RESET command deletes a row from ``pg_db_role_setting``
