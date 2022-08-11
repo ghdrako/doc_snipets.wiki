@@ -24,6 +24,16 @@ ALTER ROLE foo IN DATABASE test SET search_path = blarg,public;
 ```
 SET search_path = blarg,public;
 ```
+
+```
+psql 'host=myHost user=myUser dbname=myDb port=myPort options=--search_path=myschema'
+```
+or, if you prefer the URI style,
+```
+psql 'postgresql://myUser@myHost:myPort/myDb?options=--search_path%3dmyschema'
+```
+
+
 6. Set a specific search_path for the scope of a function (to be safe from malicious users with sufficient privileges). Read about [Writing SECURITY DEFINER Functions Safely](https://www.postgresql.org/docs/current/sql-createfunction.html#SQL-CREATEFUNCTION-SECURITY) in the manual.
 ```
 CREATE FUNCTION foo() RETURNS void AS
