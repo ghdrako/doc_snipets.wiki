@@ -1,5 +1,8 @@
 ### Istio Gateway
 
+_Ingress_ refers to traffic that originates outside the network
+and is intended for an endpoint within the network. The traffic is first routed to an
+_ingress point_ that acts as a gatekeeper for traffic coming into the network.
 Hosting multiple different services at a single entry point is known as _virtual hosting_
 
 
