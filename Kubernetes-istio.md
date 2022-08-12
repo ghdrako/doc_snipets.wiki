@@ -5,6 +5,12 @@ and is intended for an endpoint within the network. The traffic is first routed 
 _ingress point_ that acts as a gatekeeper for traffic coming into the network.
 Hosting multiple different services at a single entry point is known as _virtual hosting_
 
+_virtual IP address_ that represents our service and forwards traffic to our actual service instances,
+provides us with higher-availability and flexibility. The virtual IP is bound to a
+type of _ingress point_ known as a _reverse proxy_. The reverse proxy is an intermediary component 
+that’s responsible for distributing requests to backend services and does not correspond to any specific service. 
+The reverse proxy can also provide capabilities like load balancing so requests don’t overwhelm any one backend.
+
 
 Istio uses a single Envoy proxy as the ingress gateway.
 ```
