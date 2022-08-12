@@ -1,4 +1,8 @@
 ### Istio Gateway
+
+Hosting multiple different services at a single entry point is known as _virtual hosting_
+
+
 Istio uses a single Envoy proxy as the ingress gateway.
 ```
 kubectl -n istio-system exec \
