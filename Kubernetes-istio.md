@@ -17,6 +17,13 @@ The Gateway resource defines ports, protocols, and _virtual hosts_
 that we wish to listen for at the edge of our service-mesh cluster. VirtualService
 resources define where traffic should go once it’s allowed in at the edge.
 Istio Gateway handles the L4 and L5 concerns, while VirtualService handles the L7 concerns. 
+
+
+For production, you should run the ingress gateway component in its own
+namespace, separate from istio-system. In (Istio 1.13.0), the secret used for TLS in the gateway can only be retrieved if it’s in
+the same namespace as the Istio ingress gateway. 
+
+
 ```
 kubectl -n istio-system exec \
 deploy/istio-ingressgateway -- ps
