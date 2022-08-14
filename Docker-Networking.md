@@ -75,8 +75,8 @@ Format ``--link``
 Docker exposes connectivity information for the source container to the recipient container in two ways:
 - Environment variables, 
   - all environment variables originating from Docker within a container are made available to any container that links to it 
-  - docker sets an <alias>_NAME environment variable for each target container listed in the --link parameter.
-- Updating the /etc/hosts file.
+  - docker sets an ``<alias>_NAME`` environment variable for each target container listed in the ``--link`` parameter.
+- Updating the ``/etc/hosts`` file.
 
 
 
