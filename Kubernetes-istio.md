@@ -13,6 +13,10 @@ The reverse proxy can also provide capabilities like load balancing so requests 
 
 
 Istio uses a single Envoy proxy as the ingress gateway.
+The Gateway resource defines ports, protocols, and virtual hosts
+that we wish to listen for at the edge of our service-mesh cluster. VirtualService
+resources define where traffic should go once it’s allowed in at the edge.
+Istio Gateway handles the L4 and L5 concerns, while VirtualService handles the L7 concerns. 
 ```
 kubectl -n istio-system exec \
 deploy/istio-ingressgateway -- ps
