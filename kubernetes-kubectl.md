@@ -76,7 +76,7 @@ kubectl delete node gke-kubectl-lab-default-pool-b3c7050d-8jhj
 kubectl create deployment
 kubectl get deployment
 kubectl get deployment --all-namespaces
-[kubectl get all --all-namespaces](https://stackoverflow.com/questions/49590297/kubectl-get-all-all-namespaces-has-different-output-against-the-same-cluster)
+kubectl get all --all-namespaces
 kubectl get pods
 kubectl delete deployment nginx
 kubectl apply –f deployment.yaml
