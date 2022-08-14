@@ -59,7 +59,26 @@ We are no longer defining the HOSTIP environment variable because the Docker loc
   mongoUrl = 'mongodb://${mongo_host}:${mongo_port}'
 ````
 
+### Communication across links
+Links allow containers to discover each other and securely transfer information about one container to another container. When you set up a link, you create a conduit between a source container and a recipient container. 
+
 In older legacy versions of Docker, simple DNS resolution was possible by establishing links between containers using the --link flag in the docker run command. Using linking, Docker would create an entry in the linked container's hosts file, which would enable simple name resolution.
+
+Docker creates a secure tunnel between the containers that doesn’t need to expose any ports externally on the container; when we started the db container we did not use either the -P or -p flags. That’s a big benefit of linking: we don’t need to expose the source container.
+
+Format ``--link``
+```
+--link <name or id>:alias
+--link <name or id>
+```
+
+Docker exposes connectivity information for the source container to the recipient container in two ways:
+- Environment variables, 
+  - all environment variables originating from Docker within a container are made available to any container that links to it 
+  - docker sets an <alias>_NAME environment variable for each target container listed in the --link parameter.
+- Updating the /etc/hosts file.
+
+
 
 ````
 docker run -itd --name containerlink1 alpine:latest
