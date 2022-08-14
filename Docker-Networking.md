@@ -76,6 +76,16 @@ Docker exposes connectivity information for the source container to the recipien
 - Environment variables, 
   - all environment variables originating from Docker within a container are made available to any container that links to it 
   - docker sets an ``<alias>_NAME`` environment variable for each target container listed in the ``--link`` parameter.
+```
+docker run --rm --name web2 --link db:db training/webapp env
+DB_NAME=/web2/db
+DB_PORT=...
+DB_PORT_5432_TCP_PROTO=...
+DB_PORT_5432_TCP_PORT=...
+DB_PORT_5432_TCP_ADR=...
+```
+You can see that Docker has created a series of environment variables with useful information about the source db container. Each variable is prefixed with DB_
+
 - Updating the ``/etc/hosts`` file.
 
 
