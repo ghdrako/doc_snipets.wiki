@@ -91,6 +91,7 @@ You can see that Docker has created a series of environment variables with usefu
 
 
 ````
+docker run -it --rm --link proxy curlimages/curl curl -v http://proxy:15001/status/500
 docker run -itd --name containerlink1 alpine:latest
 docker run -itd --name containerlink2 --link containerlink1 alpine:latest
 docker exec -it containerlink2 /bin/sh
