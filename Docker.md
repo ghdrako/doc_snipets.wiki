@@ -188,6 +188,8 @@ docker rmi -f $(docker images -q)  # remove all images
 
 $ docker rm  $(docker ps -a -q -f status=exited)
 
+$ docker rm -f <container_name> # remove a container even if it run
+
 
 
 docker volume create data
