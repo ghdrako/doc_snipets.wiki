@@ -7,3 +7,5 @@
 * PIM/PAM (Privilage Identity Management/Privilage Access Management)
 * fleet - fota
 * eavesdropping - podsłuchiwanie
+* outages - przestoje
+* confidence - zaufanie
