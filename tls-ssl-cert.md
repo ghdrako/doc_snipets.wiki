@@ -39,3 +39,5 @@ There are two types of [certificate authorities (CAs)](https://support.dnsimple.
 * root CAs and 
 * intermediate CAs. 
 For an SSL certificate to be trusted, that certificate must have been issued by a CA that’s included in the trusted store of the device that’s connecting.
+
+The list of SSL certificates, from the [root certificate](https://support.dnsimple.com/articles/what-is-ssl-root-certificate) to the end-user certificate, represents the **SSL certificate chain**.
