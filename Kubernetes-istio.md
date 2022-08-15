@@ -29,9 +29,9 @@ can use the gateway for various use cases such as ingress (covered here), egress
 shared-gateway functionality, multi-cluster proxying, and so on.
 
 TLS mode is configurable per host with one of the following modes:
-* Encrypt and prevent man-in-the-middle attacks with the ``SIMPLE`` TLS mode.
-* Mutually authenticate both server and client with the ``MUTUAL`` TLS mode.
-* Admit and reverse proxy encrypted traffic using the SNI header with the ``PASSTHROUGH`` TLS mode.
+* **Encrypt** and prevent man-in-the-middle attacks with the ``SIMPLE`` TLS mode.
+* **Mutually** authenticate both server and client with the ``MUTUAL`` TLS mode.
+* Admit and reverse proxy encrypted traffic using the **SNI** header with the ``PASSTHROUGH`` TLS mode.
 
 
 ```
