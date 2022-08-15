@@ -2,7 +2,7 @@
 
 * **SAN** - **subjectAltName field** [Subject Alternative Name](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwig15Dipsj5AhWNw4sKHTUXARYQFnoECAUQAQ&url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FSubject_Alternative_Name&usg=AOvVaw1PqB6y9KsF6ocFhfyd6TUT) - allows various values to be associated with a security certificate using a subjectAltName field.[[1]](https://en.wikipedia.org/wiki/Subject_Alternative_Name#cite_note-1) These values are called Subject Alternative Names (SANs).
 
-* **CN** **commonName field** **Common Name** - represents the server name protected by the SSL certificate. The certificate is valid only if the request hostname matches the certificate common name.
+* **CN** **commonName field** **Common Name** - represents the server name protected by the SSL certificate. The certificate is valid only if the request hostname matches the certificate common name. The common name can only contain up to one entry: either a wildcard or non-wildcard name. SAN was introduced to solve this limitation.
 ```
 [req]
 req_extensions = v3_req
