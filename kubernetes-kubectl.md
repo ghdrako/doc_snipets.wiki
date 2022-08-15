@@ -40,7 +40,9 @@ kubectl config view
 kubectl config get-contexts                          # display list of contexts
 kubectl config current-context                       # display the current-context
 kubectl config use-context my-cluster-name           # set the default context to my-cluster-name
-kubectl config set-context $(kubectl config current-context) --namespace=istioinaction
+kubectl config set-context $(kubectl config current-context) --namespace=istioinaction # switch to the istioinaction namespace
+kubectl delete deployment,svc,gateway,\
+virtualservice,destinationrule --all -n istioinaction  # clean up any resource in namespace
 ```
 
 #### Configuring cluster
