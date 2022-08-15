@@ -21,3 +21,13 @@ DNS.4 = www.sub.example.com
 DNS.5 = mx.example.com
 DNS.6 = support.example.com
 ```
+
+There are several types of SSL Certificates:
+* SSL Certificates by Validation Level
+  * Domain Validated SSL Certificates - validates the domain is registered and someone with admin rights is aware of and approves the certificate request.
+  * Organization Validated SSL Certificates (OV certificate) - validates the domain ownership, plus organization information included in the certificate such as name, city, state and country.
+  * Extended Validation SSL Certificates (EV certificate) - validates domain ownership and organization information, plus the legal existence of the organization. It also validates that the organization is aware of the SSL certificate request and approves it.
+* SSL Certificates by Secured Domains
+  * Single-name SSL Certificates - protects a single subdomain (hostname)
+  * Wildcard SSL Certificates - protect an unlimited number of subdomains for a single domain ex *.example.com
+  * Multi-Domain SSL Certificates(SAN certificate) - protect different domains with a single certificate, using the [SAN extension](https://support.dnsimple.com/articles/what-is-ssl-san)
