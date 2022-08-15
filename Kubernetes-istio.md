@@ -24,6 +24,11 @@ namespace, separate from istio-system. In (Istio 1.13.0), the secret used for TL
 the same namespace as the Istio ingress gateway. 
 
 
+Istio’s gateway is really just a simple Envoy proxy that’s not deployed as a sidecar. This means you
+can use the gateway for various use cases such as ingress (covered here), egress,
+shared-gateway functionality, multi-cluster proxying, and so on.
+
+
 ```
 kubectl -n istio-system exec \
 deploy/istio-ingressgateway -- ps
