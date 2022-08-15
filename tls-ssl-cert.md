@@ -33,3 +33,9 @@ There are several types of SSL Certificates:
   * Single-name SSL Certificates - protects a single subdomain (hostname)
   * Wildcard SSL Certificates - protect an unlimited number of subdomains for a single domain ex *.example.com
   * Multi-Domain SSL Certificates(SAN certificate) - protect different domains with a single certificate, using the [SAN extension](https://support.dnsimple.com/articles/what-is-ssl-san)
+
+
+There are two types of [certificate authorities (CAs)](https://support.dnsimple.com/articles/what-is-certificate-authority): 
+* root CAs and 
+* intermediate CAs. 
+For an SSL certificate to be trusted, that certificate must have been issued by a CA that’s included in the trusted store of the device that’s connecting.
