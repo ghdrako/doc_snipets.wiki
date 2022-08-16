@@ -47,6 +47,12 @@ wsl.exe --update --rollback  # wycofanie updatu
 ```
 
 ### Resource setting
+creating a .wslconfig file in your user profile folder, [as described in the docs](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#configure-global-options-with-wslconfig).
+```
+New-Item "$env:USERPROFILE\.wslconfig" -ItemType File -Value "[wsl2]
+memory=8GB # Limits VM memory in WSL 2 to 8 GB"
+```
+
 ```
 # turn off all wsl instances such as docker-desktop
 wsl --shutdown
