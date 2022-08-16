@@ -46,6 +46,20 @@ wsl.exe --update --rollback  # wycofanie updatu
  
 ```
 
+### Resource setting
+```
+# turn off all wsl instances such as docker-desktop
+wsl --shutdown
+notepad "$env:USERPROFILE/.wslconfig"
+
+# Edit .wslconfig file with notepad and write down these settings:
+[wsl2]
+memory=3GB   # Limits VM memory in WSL 2 up to 3GB
+processors=4 # Makes the WSL 2 VM use two virtual processors
+```
+Save the file and restart the docker-desktop service.WSL-2 setting isn’t just limited to CPU and Memory; there are more other settings you can apply. Read more about it [here](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#wsl-2-settings).
+
+
 ***
 
 ```
