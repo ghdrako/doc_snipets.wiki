@@ -131,6 +131,7 @@ kubectl delete validatingwebhookconfiguration istiod-default-validator
 #### Upgrade istio
 ```
 istioctl upgrade --set profile=default
+istioctl x upgrade -f <your-istiocontrolplane-config-changes>
 
 
 istioctl1.7 install --set revision=1-7-5
