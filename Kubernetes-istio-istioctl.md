@@ -107,3 +107,37 @@ kubectl get pods -n istio-system
 kubectl get validatingwebhookconfiguration
 kubectl delete validatingwebhookconfiguration istiod-default-validator 
 ```
+
+#### Upgrade istio
+```
+istioctl upgrade --set profile=default
+
+
+istioctl1.7 install --set revision=1-7-5
+```
+
+#### Debuging istio
+```
+istioctl proxy-status
+```
+* ``SYNCED`` means that Envoy has acknowledged the last configuration Istiod has sent to it.
+* ``NOT SENT`` means that Istiod hasn’t sent anything to Envoy. This usually is because Istiod has nothing to send.
+* ``STALE`` means that Istiod has sent an update to Envoy but has not received an acknowledgement. This usually indicates a networking issue between Envoy and Istiod or a bug with Istio itself.
+
+```
+istioctl proxy-config cluster -n istio-system istio-ingressgateway-7d6874b48f-qxhn5
+```
+
+```
+istioctl proxy-config listeners productpage-v1-6c886ff494-7vxhs
+istioctl proxy-config listeners productpage-v1-6c886ff494-7vxhs --port 15001 -o json
+```
+Inspecting bootstrap configuration
+```
+istioctl proxy-config bootstrap -n istio-system istio-ingressgateway-7d6874b48f-qxhn5
+```
+
+#### Uninstall istio
+```
+istioctl manifest generate --set profile=default | kubectl delete -f -
+```
