@@ -163,7 +163,7 @@ istioctl proxy-config bootstrap -n istio-system istio-ingressgateway-7d6874b48f-
 ```
 $ istioctl profile dump --config-path components.ingressGateways
 $ istioctl profile dump --config-path values.gateways.istio-ingressgateway
-
+```
 #### Uninstall istio
 ```
 istioctl manifest generate --set profile=default | kubectl delete -f -
