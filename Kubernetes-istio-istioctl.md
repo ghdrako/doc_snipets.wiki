@@ -1,12 +1,14 @@
+#### Installing Istio
 ```
 curl -L https://istio.io/downloadIstio | sh -
 ```
-#### Configuration Profiles
 
+#### Configuration Profiles
 ```
 istioctl install --set profile=demo
 istioctl install --set profile=default
 ```
+
 #### Customizing configs
 ```
 istioctl profile dump default  # show settings
@@ -32,7 +34,6 @@ For services, which do not require sidecar, we need to add the following annotat
 podAnnotations: 
 	sidecar.istio.io/inject: "false"
 ```
-
+```
 $ istioctl proxy-status  # overview of your mesh
-
 ```
