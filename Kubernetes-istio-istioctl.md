@@ -101,3 +101,9 @@ istioctl dashboard grafana
 istioctl dashboard kiali
 istioctl dashboard jaeger
 ```
+
+```
+kubectl get pods -n istio-system
+kubectl get validatingwebhookconfiguration
+kubectl delete validatingwebhookconfiguration istiod-default-validator 
+```
