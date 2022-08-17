@@ -291,6 +291,7 @@ curl -H "Host: test.example" http://example.com/
 curl -H "Elevator: floor-9" http://example.com/
 curl -H "User-Agent:" http://example.com/ # switch off User-Agent header
 curl -H "Empty;" http://example.com # add header with no content
+curl -v -H "Host: webapp.istioinaction.io" https://localhost/api/catalog
 ```
 ### User-agent
 The User-Agent is a header that each client can set in the request to inform the server which user-agent it is.
