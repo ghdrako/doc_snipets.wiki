@@ -116,7 +116,7 @@ istioctl upgrade --set profile=default
 istioctl1.7 install --set revision=1-7-5
 ```
 
-#### Debuging istio
+#### [Debuging istio](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/)
 ```
 istioctl proxy-status
 ```
