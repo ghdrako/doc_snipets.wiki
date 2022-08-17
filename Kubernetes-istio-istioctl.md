@@ -1,12 +1,22 @@
-#### Installing Istio
+#### Get Istio
 ```
 curl -L https://istio.io/downloadIstio | sh -
+
+curl -L https://istio.io/downloadIstio | ISTIO_VERSION=1.13.0 sh -
+cd istio-1.13.0
+./bin/istioctl version
+# add to path istioctl
+istioctl x precheck
 ```
 
-#### Configuration Profiles
+#### Installing & Configuration Profiles
 ```
 istioctl install --set profile=demo
 istioctl install --set profile=default
+istioctl install --set profile=demo -y
+
+kubectl get pod -n istio-system
+istioctl verify-install
 ```
 
 #### Customizing configs
@@ -37,3 +47,46 @@ podAnnotations:
 ```
 $ istioctl proxy-status  # overview of your mesh
 ```
+
+### Install the control-plane supporting components
+```
+kubectl apply -f ./samples/addons
+kubectl get pod -n istio-system
+```
+#### inject the Istio service proxy so that this service can participate in the service mesh
+```
+istioctl kube-inject -f services/catalog/kubernetes/catalog.yaml
+
+```
+The ``istioctl kube-inject`` command takes a Kubernetes resource file and enriches
+it with the sidecar deployment of the Istio service proxy and a few additional components
+The YAML now includes a few extra containers as part of the deployment.
+```
+- args:
+- proxy
+- sidecar
+- --domain
+- $(POD_NAMESPACE).svc.cluster.local
+- --serviceCluster
+- catalog.$(POD_NAMESPACE)
+- --proxyLogLevel=warning
+- --proxyComponentLogLevel=misc:error
+- --trust-domain=cluster.local
+- --concurrency
+- "2"
+env:
+- name: JWT_POLICY
+value: first-party-jwt
+- name: PILOT_CERT_PROVIDER
+value: istiod
+- name: CA_ADDR
+value: istiod.istio-system.svc:15012
+- name: POD_NAME
+valueFrom:
+fieldRef:
+fieldPath: metadata.name
+...
+image: docker.io/istio/proxyv2:{1.13.0}
+imagePullPolicy: Always
+name: istio-proxy
+``` 
