@@ -16,21 +16,13 @@ Configuration profiles:
 * ``minimal``: A minimalistic deployment of Istio sufficient to utilize its traffic management capabilities.
 
 ```
+istioctl install # install the default Istio configuration profile
 istioctl install --set profile=demo
 istioctl install --set profile=default
 istioctl install --set profile=demo -y
+istioctl install --set addonComponents.grafana.enabled=true
+istioctl install --charts=manifests/  #  use external charts rather than the compiled-inuses compiled-in charts to generate the install manifest
 
-istioctl manifest apply --set profile=demo \
-    --set values.tracing.enabled=true \
-    --set values.tracing.provider=zipkin
-
-kubectl get pod -n istio-system
-istioctl verify-install
-```
-
-#### Customizing configs
-```
-istioctl profile dump default  # show settings
 
 istioctl install --set addonComponents.kiali.enabled=true \ 
 --set components.telemetry.enabled=true \ 
@@ -39,8 +31,27 @@ istioctl install --set addonComponents.kiali.enabled=true \
 --set addonComponents.tracing.enabled=true \ 
 --set values.pilot.traceSampling=100.0 \ 
 --set values.global.proxy.tracer=datadog
+
+istioctl manifest apply --set profile=demo \
+    --set values.tracing.enabled=true \
+    --set values.tracing.provider=zipkin
+
+kubectl get pod -n istio-system
+istioctl verify-install
 ```
-While changing any config, make sure to pass all the previous flags with the new ones.  Failing to add any previously enabled variable will revert the config to its default values. One way to store the dump in a file and do istioctl apply or use helm charts for Istio.
+Note: While changing any config, make sure to pass all the previous flags with the new ones.  Failing to add any previously enabled variable will revert the config to its default values. One way to store the dump in a file and do istioctl apply or use helm charts for Istio.
+
+Note: ``istioctl install`` and ``istioctl manifest apply`` are exactly the same command. In Istio 1.6, the simpler install command replaces manifest apply
+
+```
+istioctl profile dump default  # display the configuration of a profile
+istioctl profile dump --config-path components.pilot demo #  view a subset of the entire configuration
+istioctl profile diff default demo  # show differences between profiles
+```
+```
+istioctl manifest generate > $HOME/generated-manifest.yaml # generate a manifest before installation to inspect what exactly is installed as well as to track changes to the manifest over time
+```
+Note The output from manifest generate can also be used to install Istio using kubectl apply or equivalent but it is not recomended 
 
 #### Install the control-plane supporting components
 ```
@@ -146,7 +157,16 @@ Inspecting bootstrap configuration
 istioctl proxy-config bootstrap -n istio-system istio-ingressgateway-7d6874b48f-qxhn5
 ```
 
+
+#### Configure gateways
+```
+$ istioctl profile dump --config-path components.ingressGateways
+$ istioctl profile dump --config-path values.gateways.istio-ingressgateway
+
 #### Uninstall istio
 ```
 istioctl manifest generate --set profile=default | kubectl delete -f -
+ istioctl manifest generate <your original installation options> | kubectl delete -f -
+
+kubectl delete namespace istio-system
 ```
