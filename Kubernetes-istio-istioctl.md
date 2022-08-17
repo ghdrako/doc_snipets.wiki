@@ -33,27 +33,12 @@ istioctl install --set addonComponents.kiali.enabled=true \
 ```
 While changing any config, make sure to pass all the previous flags with the new ones.  Failing to add any previously enabled variable will revert the config to its default values. One way to store the dump in a file and do istioctl apply or use helm charts for Istio.
 
-#### Sidecar injection
-To enable sidecar, we have to add labels at the namespace level.
-```
-kubectl label namespace dsl-test istio-injection=enabled
-```
-For services, which do not require sidecar, we need to add the following annotation in the deployment template:
-```
-# Pod Annotations 
-podAnnotations: 
-	sidecar.istio.io/inject: "false"
-```
-```
-$ istioctl proxy-status  # overview of your mesh
-```
-
-### Install the control-plane supporting components
+#### Install the control-plane supporting components
 ```
 kubectl apply -f ./samples/addons
 kubectl get pod -n istio-system
 ```
-#### inject the Istio service proxy so that this service can participate in the service mesh
+#### Manual inject the Istio service proxy so that service can participate in the service mesh
 ```
 istioctl kube-inject -f services/catalog/kubernetes/catalog.yaml
 
@@ -90,3 +75,19 @@ image: docker.io/istio/proxyv2:{1.13.0}
 imagePullPolicy: Always
 name: istio-proxy
 ``` 
+
+#### Sidecar injection - Automatic
+To enable sidecar, we have to add labels at the namespace level.
+```
+kubectl label namespace dsl-test istio-injection=enabled
+kubectl label namespace istioinaction istio-injection=enabled
+```
+For services, which do not require sidecar, we need to add the following annotation in the deployment template:
+```
+# Pod Annotations 
+podAnnotations: 
+	sidecar.istio.io/inject: "false"
+```
+```
+$ istioctl proxy-status  # overview of your mesh
+```
