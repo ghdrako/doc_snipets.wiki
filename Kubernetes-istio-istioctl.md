@@ -95,3 +95,9 @@ $ istioctl proxy-status  # overview of your mesh
 ```
 istioctl proxy-config routes
 ```
+
+```
+istioctl dashboard grafana
+istioctl dashboard kiali
+istioctl dashboard jaeger
+```
