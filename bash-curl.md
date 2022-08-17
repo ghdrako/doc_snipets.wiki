@@ -230,6 +230,13 @@ curl --cert mycert:mypassword https://example.com
 curl --cert mycert:mypassword --key mykey https://example.com
 curl --cert mycert:mypassword --cert-type PEM \
      --key mykey --key-type PEM https://example.com
+
+curl -H "Host: webapp.istioinaction.io" \
+     --cacert ch4/certs/2_intermediate/certs/ca-chain.cert.pem \
+     --resolve webapp.istioinaction.io:443:127.0.0.1 \
+     --cert ch4/certs/4_client/certs/webapp.istioinaction.io.cert.pem \
+     --key ch4/certs/4_client/private/webapp.istioinaction.io.key.pem \
+     https://webapp.istioinaction.io:443/api/catalog \
 ```
 ### Conditionals
 ```
