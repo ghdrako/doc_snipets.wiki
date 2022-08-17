@@ -10,10 +10,19 @@ istioctl x precheck
 ```
 
 #### Installing & Configuration Profiles
+Configuration profiles:
+* ``default``: The recommended profile for production deployments. Features minimal add-ons and uses production-grade defaults.
+* ``demo``: Used to showcase the breadth of Istio's functionality. Features the complete set of add-ons and configuration optimized for minimal resource usage. It also contains an elevated amount of tracing and access logging, so it is generally not recommended for performance-sensitive deployments.
+* ``minimal``: A minimalistic deployment of Istio sufficient to utilize its traffic management capabilities.
+
 ```
 istioctl install --set profile=demo
 istioctl install --set profile=default
 istioctl install --set profile=demo -y
+
+istioctl manifest apply --set profile=demo \
+    --set values.tracing.enabled=true \
+    --set values.tracing.provider=zipkin
 
 kubectl get pod -n istio-system
 istioctl verify-install
