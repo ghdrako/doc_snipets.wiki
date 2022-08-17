@@ -91,3 +91,7 @@ podAnnotations:
 ```
 $ istioctl proxy-status  # overview of your mesh
 ```
+
+```
+istioctl proxy-config routes
+```
