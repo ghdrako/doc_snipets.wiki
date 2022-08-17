@@ -320,3 +320,9 @@ One of the primary features in the HTTP/2 protocol is the ability to multiplex s
 ```
 curl --http2 http://example.com
 ```
+
+### Mesure time request
+```
+time curl -s -o /dev/null -H \
+"Host: simple-web.istioinaction.io" localhost
+```
