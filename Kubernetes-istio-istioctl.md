@@ -32,6 +32,10 @@ istioctl install --set addonComponents.kiali.enabled=true \
 --set values.pilot.traceSampling=100.0 \ 
 --set values.global.proxy.tracer=datadog
 
+istioctl install --set profile=demo \
+--set meshConfig.defaultHttpRetryPolicy.attempts=0
+
+
 istioctl manifest apply --set profile=demo \
     --set values.tracing.enabled=true \
     --set values.tracing.provider=zipkin
