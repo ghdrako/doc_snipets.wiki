@@ -168,6 +168,15 @@ istioctl proxy-config bootstrap -n istio-system istio-ingressgateway-7d6874b48f-
 $ istioctl profile dump --config-path components.ingressGateways
 $ istioctl profile dump --config-path values.gateways.istio-ingressgateway
 ```
+
+#### Get stats from proxy
+```
+kubectl exec -it deploy/webapp -c istio-proxy \
+-- pilot-agent request GET stats
+# list Envoy admin endpoints
+kubectl exec -it deploy/webapp -c istio-proxy \
+-- pilot-agent request GET help
+
 #### Uninstall istio
 ```
 istioctl manifest generate --set profile=default | kubectl delete -f -
