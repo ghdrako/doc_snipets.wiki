@@ -10,3 +10,4 @@
 * outages - przestoje
 * confidence - zaufanie
 * susceptible - podatny
+* FQDN - fully qualified domain name
