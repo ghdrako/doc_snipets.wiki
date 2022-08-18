@@ -9,3 +9,4 @@
 * eavesdropping - podsłuchiwanie
 * outages - przestoje
 * confidence - zaufanie
+* susceptible - podatny
