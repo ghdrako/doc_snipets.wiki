@@ -34,8 +34,50 @@ tcpdump -i eth0 port 53
 tcpdump -i eth0 dst port 443
 tcpdump 'tcp portrange 3000-5000'
 ```
+#### Isolate TCP Flags / Filter Packets with Tcp Flags
+cpflags are some combination of S (SYN), F (FIN), P (PUSH), R (RST), U (URG), W (ECN CWR), E (ECN-Echo) or `.’ (ACK), or `none’ if no flags are set.
+```
+URG ACK PSH RST SYN FIN
+32  16  8   4   2   1
+tcpdump -i utun1 tcp[tcpflags] == ‘tcp-syn’
+
+tcpdump -i utun1 tcp[13] == 2
+```
+The following TCP flag field values are also available: tcp-fin, tcp-syn, tcp-rst, tcp-push, tcp-act, tcp-urg.
+
+```
+# Isolate TCP RST flags
+tcpdump 'tcp[13] & 4!=0'
+tcpdump 'tcp[tcpflags] == tcp-rst'
+# Isolate TCP SYN flags
+tcpdump 'tcp[13] & 2!=0'
+tcpdump 'tcp[tcpflags] == tcp-syn'
+# Both SYN and RST Set
+tcpdump 'tcp[13] = 6'
+
+# Find HTTP User Agents
+tcpdump -vvAls0 | grep 'User-Agent:'
+# Cleartext GET Requests
+tcpdump -vvAls0 | grep 'GET'
+# Find HTTP Host Headers
+tcpdump -vvAls0 | grep 'Host:'
+# Find HTTP Cookies
+tcpdump -vvAls0 | grep 'Set-Cookie|Host:|Cookie:'
+# Find SSH Connections
+tcpdump 'tcp[(tcp[12]>>2):4] = 0x5353482D'
+# Find DNS Traffic
+tcpdump -vvAs0 port 53
+# Find FTP Traffic
+tcpdump -vvAs0 port ftp or ftp-data
+# Find Cleartext Passwords
+tcpdump port http or port ftp or port smtp or port imap or port pop3 or port telnet -lA | egrep -i -B5 'pass=|pwd=|log=|login=|user=|username=|pw=|passw=|passwd= |password=|pass:|user:|username:|password:|login:|pass |user '
+```
 #### Łączenie wielu operatorów w jednym filtrze
 ```
+and or &&
+or or ||
+not or !
+
 tcpdump -i eth0 host 192.168.1.1 and host 192.168.1.10 # oba warunki spelnione jednoczesnie - komunikacja miedzy dwoma adresami ip
 tcpdump -i eth0 host 192.168.1.10 and port 443         # filtrowanie przez ip i usluge(port)
 tcpdump -i eth0 port 80 or port 443                    # operator or
@@ -50,7 +92,12 @@ tcpdump -c [number of packets]
 tcpdump -i eth0 -c 5  # tylko 5 pakietow
 tcpdump -i eth0 greater 1024 # Przechwytywanie pakietów o określonej wielkości
 tcpdump -i eth0 less 128
+tcpdump less 32
+tcpdump greater 64
+tcpdump <= 128
 ```
+
+
 #### Wyświetlanie danych
 ```
 tcpdump -i eth0 -n      # -n (disable name resolution) wymusza wyswietlanie adresu ip zamiast nazwy dns -nn disable port resolution
