@@ -258,4 +258,13 @@ openssl req -noout -modulus -in CSR.csr | openssl md5
 #### Check an SSL connection. All the certificates (including Intermediates) should be displayed
 ```
 openssl s_client -connect www.paypal.com:443
+openssl s_client -showcerts \
+-connect catalog.istioinaction.svc.cluster.local:80 \
+-CAfile /var/run/secrets/istio/root-cert.pem | \
+openssl x509 -in /dev/stdin -text -noout
+
+
+openssl verify -CAfile /var/run/secrets/istio/root-cert.pem \
+<(openssl s_client -connect \
+catalog.istioinaction.svc.cluster.local:80 -showcerts 2>/dev/null)
 ```
