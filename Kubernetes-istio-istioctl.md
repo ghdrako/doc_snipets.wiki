@@ -176,6 +176,11 @@ kubectl exec -it deploy/webapp -c istio-proxy \
 # list Envoy admin endpoints
 kubectl exec -it deploy/webapp -c istio-proxy \
 -- pilot-agent request GET help
+```
+### Get stats from control plane
+```
+kubectl exec -it -n istio-system deploy/istiod -- curl localhost:15014/metrics
+```
 
 #### Uninstall istio
 ```
