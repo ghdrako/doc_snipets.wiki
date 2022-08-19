@@ -28,8 +28,8 @@ There are multiple solutions to set up an authentication server:
 3. It can be implemented as an Identity-as-a-Service solution, such as Auth0 (auth0.com), Okta (okta.com), and so on.
 
 
-
+Step to using JWT:
 1. The client gets the JWT by authenticating to the authentication server.
 2. The client using JWT in HTTP Request to Server
-3. The server gets the JSON Web Key Set (JWKS) to validate the token sent by the client.
+3. The server gets the JSON Web Key Set (JWKS) to validate the token sent by the client. The JWKS contains the public key that is used to decrypt the signature which is then compared to the hash of the token data. If those match, the token claims can be trusted.
 
