@@ -16,3 +16,5 @@ Token claims
 "sub": "9b792b56-7dfa-4e4b-a83f-e20679115d79" # Subject or principal of the token
 }
 ```
+The claims enable the service to determine the identity and authorization of a client.
+
