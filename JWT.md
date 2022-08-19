@@ -18,3 +18,6 @@ Token claims
 ```
 The claims enable the service to determine the identity and authorization of a client.
 
+The JWT is issued by an authentication server that contains a private key for signing
+the token and a public key for validating it. The public key is known as a **JSON Web
+Key Set (JWKS)** and is exposed at a well-known **HTTP endpoint**. 
