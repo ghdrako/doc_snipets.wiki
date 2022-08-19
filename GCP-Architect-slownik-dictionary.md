@@ -14,3 +14,4 @@
 * Authentication - proves its identity using something it knows (a password), something it has (a device, a certificate), or something it is (a unique trait such as a fingerprint)
 * Authorization - is the process of allowing or denying an already authenticated user to perform an operation such as creating, reading, updating, or deleting a resource.
 * elevated - podniesiony
+* legitimately - legalnie
