@@ -3,3 +3,16 @@ JWTs consist of the following three parts:
 * ``Payload—Contains`` the user claims
 * ``Signature—Used`` to verify the authenticity of the JWT
 
+Those three parts—the header, payload, and signature—are separated by dots (.) and Base64 URL encoded, which makes a JWT perfect for use in HTTP requests.
+
+```
+Token claims
+------------
+{
+"exp": 4743986578,  # Expiration time
+"group": "user",    # "group" claim
+"iat": 1590386578,  # Issue time
+"iss": "testing@secure.istio.io", # Token issuer
+"sub": "9b792b56-7dfa-4e4b-a83f-e20679115d79" # Subject or principal of the token
+}
+```
