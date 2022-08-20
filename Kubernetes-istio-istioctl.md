@@ -194,12 +194,12 @@ These APIs have the following effects on the proxy:
 * Envoy routes are sets of rules that match the virtual hosts to clusters. Routes are processed in the listed order. The first to match is used to route traffic to clusters of workloads. Routes can be configured statically, but in Istio, RDS is used to dynamically configure them.
 * In Envoy clusters, each cluster has a group of endpoints to similar workloads.Subsets are used to further divide workloads within a cluster, which enables fine-grained traffic management.
 * Envoy endpoints represent the IP addresses of the workloads that serve the requests.
-
+##### Quering listener
 ```
-stioctl proxy-config listeners \
+istioctl proxy-config listeners \
 deploy/istio-ingressgateway -n istio-system
 ADDRESS PORT MATCH DESTINATION
-0.0.0.0 8080  ALL  Route: http.8080
+0.0.0.0 8080  ALL  Route: http.8080             # routing for this listener is done by route http.808
 0.0.0.0 15021 ALL Inline Route: /healthz/ready*
 0.0.0.0 15090 ALL Inline Route: /stats/prometheus*
 ```
@@ -209,9 +209,23 @@ traffic from port 80 to 8080 is forwarded by the Kubernetes service named istio-
 ```
 kubectl -n istio-system get svc istio-ingressgateway -o yaml \
 | grep "ports:" -A 10
+...
+- name: http2
+nodePort: 32589
+port: 80
+protocol: TCP
+targetPort: 8080
+...
 ```
-
-
+##### Quering route
+```
+istioctl pc routes deploy/istio-ingressgateway \
+-n istio-system --name http.8080
+```
+```
+istioctl pc routes deploy/istio-ingressgateway -n istio-system \
+--name http.8080 -o json
+```
 
 #### Configure gateways
 ```
