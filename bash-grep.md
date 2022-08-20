@@ -85,3 +85,17 @@ Exclude with flag -v
 find examples/angular -name "*.js" | grep -v "node_modules" 
 find examples/angular -name "*.js" | grep -vE "node_modules|Spec" 
 ```
+
+### Recursive - search in folders
+```
+# recurisve grep on current folder
+grep -R "createEmployee" .
+# recursieve grep on .java files
+grep -R "createemployee" *.java
+
+# recursive grep on src/ directory
+grep -R "createemployee" src/
+
+# recursive grep on directories starts with 'sr'
+grep -R "createEmployee" sr*
+```
