@@ -202,7 +202,7 @@ ADDRESS PORT MATCH DESTINATION
 0.0.0.0 8080  ALL  Route: http.8080
 0.0.0.0 15021 ALL Inline Route: /healthz/ready*
 0.0.0.0 15090 ALL Inline Route: /stats/prometheus*
-
+```
 * A listener is configured on port 8080.
 * The traffic is routed according to the route named http.8080 for that listener.
 traffic from port 80 to 8080 is forwarded by the Kubernetes service named istio-ingressgateway
