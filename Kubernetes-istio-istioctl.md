@@ -142,6 +142,7 @@ istioctl1.7 install --set revision=1-7-5
 ```
 
 #### [Debuging istio](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/)
+
 ```
 istioctl proxy-status
 ```
@@ -178,6 +179,37 @@ prints a summary. This summary answers questions about the workload such as
 istioctl x describe pod catalog-68666d4988-vqhmb
 ```
 
+The ``istioctl proxy-config`` command enables us to retrieve and filter the proxy
+configuration of a workload based on the Envoy xDS APIs, where each subcommand
+is appropriately named:
+* cluster—Retrieves the cluster configuration
+* endpoint—Retrieves the endpoint configuration
+* listener—Retrieves the listener configuration
+* route—Retrieves the route configuration
+* secret—Retrieves the secret configuration
+
+These APIs have the following effects on the proxy:
+* Envoy listeners define a networking configuration such as an IP address and port that allows downstream traffic into the proxy.
+* An HTTP filter chain is created for the admitted connections. The most important filter in the chain is the router filter, which performs the advanced routing tasks.
+* Envoy routes are sets of rules that match the virtual hosts to clusters. Routes are processed in the listed order. The first to match is used to route traffic to clusters of workloads. Routes can be configured statically, but in Istio, RDS is used to dynamically configure them.
+* In Envoy clusters, each cluster has a group of endpoints to similar workloads.Subsets are used to further divide workloads within a cluster, which enables fine-grained traffic management.
+* Envoy endpoints represent the IP addresses of the workloads that serve the requests.
+
+```
+stioctl proxy-config listeners \
+deploy/istio-ingressgateway -n istio-system
+ADDRESS PORT MATCH DESTINATION
+0.0.0.0 8080  ALL  Route: http.8080
+0.0.0.0 15021 ALL Inline Route: /healthz/ready*
+0.0.0.0 15090 ALL Inline Route: /stats/prometheus*
+
+* A listener is configured on port 8080.
+* The traffic is routed according to the route named http.8080 for that listener.
+traffic from port 80 to 8080 is forwarded by the Kubernetes service named istio-ingressgateway
+```
+kubectl -n istio-system get svc istio-ingressgateway -o yaml \
+| grep "ports:" -A 10
+```
 
 
 
