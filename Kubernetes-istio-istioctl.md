@@ -162,6 +162,24 @@ Inspecting bootstrap configuration
 istioctl proxy-config bootstrap -n istio-system istio-ingressgateway-7d6874b48f-qxhn5
 ```
 
+The analyze command runs a set of analyzers, each of which is specialized to detect a certain set of issues.
+```
+istioctl analyze -n <namespace>
+```
+
+
+Describe analyzes the Istio configuration that affects one workload directly or indirectly and
+prints a summary. This summary answers questions about the workload such as
+* Is it part of the service mesh?
+* What virtual services and destination rules apply to it?
+* Does it require mutually authenticated traffic?
+
+```
+istioctl x describe pod catalog-68666d4988-vqhmb
+```
+
+
+
 
 #### Configure gateways
 ```
