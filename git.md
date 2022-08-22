@@ -464,3 +464,12 @@ index f8fcd99..18a5347 100644
         "time"
 
 ```
+
+#### Git Shallow Clone
+```
+git clone --depth <depth> -b <branch> <repo_url>
+```
+Where:
+* ``depth`` is the amount of commits you want to include. i.e. if you just want the latest commit use git clone --depth 1
+* ``branch`` is the name of the remote branch that you want to clone from. i.e. if you want the last 3 commits from master branch use git clone --depth 3 -b master
+* ``repo_url`` is the url of your repository
