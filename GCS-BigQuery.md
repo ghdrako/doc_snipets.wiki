@@ -174,7 +174,7 @@ for row in query_job:
 
 
 
-
+### standard SQL vs legacy SQL
 
 Previously, BigQuery executed queries using a non-standard SQL dialect known as BigQuery SQL. 
 With the launch of BigQuery 2.0, BigQuery released support for standard SQL, and renamed BigQuery SQL to legacy SQL. 
@@ -194,6 +194,7 @@ Setting standard SQL as the default for the command-line tool
 ----------------------------------------------------
 
 ### PARTITION TABLE 
+
 
 https://cloud.google.com/bigquery/docs/partitioned-tables
 
@@ -267,7 +268,7 @@ WHERE customer_id BETWEEN 30 AND 50
 
 You cannot use legacy SQL to query partitioned tables or to write query results to partitioned tables.
 
-Create a new partitioned table based on date
+#### Create a new partitioned table based on date
 
 1) Create a new dataset ecommerce
 2)
@@ -289,7 +290,7 @@ The two options available to partition are DATE and TIMESTAMP.
 The PARSE_DATE function is used on the date field (stored as a string) to get it into the proper DATE type for partitioning.
 
 -----------------------------------------------------
-Creating an auto-expiring partitioned table
+#### Creating an auto-expiring partitioned table
 1) In the left menu, in Resources, click on Add Data and select Explore public datasets.
    Search for "GSOD NOAA" then select the dataset.
    Click on View Dataset.
@@ -360,6 +361,31 @@ bq query --use_legacy_sql=false \
    word'
 ```
 
+#### [Require a partition filter in queries](https://cloud.google.com/bigquery/docs/querying-partitioned-tables#require_a_partition_filter_in_queries)
+When you create a partitioned table, you can require the use of predicate filters by enabling the Require partition filter option. When this option is applied, attempts to query the partitioned table without specifying a WHERE clause produce the following error:
+```
+Cannot query over table 'project_id.dataset.table' without a filter that can be used for partition elimination.
+```
+For ingestion-time partitioned tables, use either the _PARTITIONTIME or _PARTITIONDATE pseudo-column.
+
+```
+CREATE TABLE
+  mydataset.newtable (transaction_id INT64)
+PARTITION BY
+  _PARTITIONDATE
+  OPTIONS (
+    partition_expiration_days = 3,
+    require_partition_filter = TRUE);
+
+
+-- update partition table to add require_partition_filter
+ALTER TABLE mydataset.mypartitionedtable
+  SET OPTIONS (
+    require_partition_filter = true);
+```
+
+
+### Example 
 ```
 bq ls                        # list any existing datasets in your project:
 bq ls bigquery-public-data:  # list the datasets in that specific project, followed by a colon (:)
@@ -467,7 +493,9 @@ CREATE OR REPLACE TABLE ecommerce.revenue_transactions_20170801
 Tip: It is often difficult to know whether or not you are SELECTing from a Table or a View by just looking at the name. 
 A simple convention is to prefix the view name with vw_ or add a suffix like _vw or _view.
 
-Creating views
+### Views
+
+#### Creating views
 ```
 #standardSQL
 CREATE OR REPLACE VIEW ecommerce.vw_latest_transactions
@@ -514,8 +542,6 @@ SELECT DISTINCT
 SELECT
   SESSION_USER() AS viewer_ldap;   # To view your own session login information
 ```
-
-
 ```
 #standardSQL
 CREATE OR REPLACE VIEW ecommerce.vw_large_transactions
