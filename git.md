@@ -419,6 +419,7 @@ $ git flow hotfix finish -m "v1.0.1" v1.0.1
 #### Amend
 ```
 git commit --amend   - dodanie czegos do ostatniego commita np poprawa literowek
+git commit --amend -m "description"
 ```
 
 #### Diff
@@ -477,7 +478,3 @@ Where:
 * ``repo_url`` is the url of your repository
 
 
-#### Add something to previous commit
-```
-git commit --amend -m "description"
-```
