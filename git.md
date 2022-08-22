@@ -232,7 +232,7 @@ zmiany odłozone na bok - mozna nazwa stasha. Np. sa zmiany ktore chcecie zachwa
 #### Blame
 ```
 git blame - kto jest odpowiedialny za zmiane
-
+git blame plik.txt # show all lines with information who modified every line
 git blame -L 10,20 plik.txt - kto zmienial linie od 10-20 w pliku plik.txt zamiast przechodzic przez historie pliku
 ```
 
