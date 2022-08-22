@@ -36,6 +36,11 @@ git commit –m „Initial commit”
 List changes
 ```
 git log
+git log --oneline  # show more concise history
+git log --oneline  --after="yesterday"
+git log --oneline  --after="last week"
+git log --oneline  --after="six months ago"
+git log --oneline  --grep="[Aa]nimation" # use grep like in linux
 ```
 * Bug terminal is not fully functional
 ```
@@ -235,9 +240,25 @@ git blame - kto jest odpowiedialny za zmiane
 git blame plik.txt # show all lines with information who modified every line
 git blame -L 10,20 plik.txt - kto zmienial linie od 10-20 w pliku plik.txt zamiast przechodzic przez historie pliku
 ```
-
+#### Bisect
+Narzedzie do przechodzenia sekwencyjnego pomiedzy commitami zaczynajac od tego dla ktorego bylo ok aby zidentyfikowac miejsce gdzie jest zle 
 ```
 git bisect - identyfikacja wersji ktora wprowadzila blad
+
+
+git bisect start
+git bisect bad
+git log # identify commite without bug
+git checkout <commit-id>
+git checkout main
+git bisect good <commit-id>
+git bisect bad
+git bisect good # show commit number with the problem
+git show <problem-commit-id> 
+git bisect reset # show file with changes to fix
+git add .
+git commit -m "Fix issue"
+
 ```
 wyszykiwanie binarne - porownuje ze srodkiem bierze jedna polowe i znowu ze srodkiem.
 ```
@@ -477,4 +498,34 @@ Where:
 * ``branch`` is the name of the remote branch that you want to clone from. i.e. if you want the last 3 commits from master branch use git clone --depth 3 -b master
 * ``repo_url`` is the url of your repository
 
+#### Git Remote
+```
+git remote add origin URL
+git remote add working URL
+git push working
+git remote get-url origin  # show current oringin url
+git push -u origin main
+```
 
+#### Git Worktree - working with multiple branches
+```
+[parallax]git worktree add ../04_01b
+[parallax]git worktree list 
+../paralax  [main]
+../04_01b   [04_01b]
+[parallax]cd ../04_01b
+[04_01b]cd ../parallax
+[paralax]git worktree remove 04_01b
+[paralax]git worktree list 
+../paralax  [main]
+
+```
+
+#### Git Archive - create zip file from repo (even remote repo)
+```
+git archive -o "<arch file.zip>  <branch_name>  -- <folder_name>
+[parallax]git archive -o "../parallax.zip" # zip entire project
+[parallax]git archive -o "../parallax.zip"
+[parallax]git archive -o "../parallax.zip" 02_02b 
+[parallax]git archive -o "../parallax.zip" 02_02b -- build 
+```
