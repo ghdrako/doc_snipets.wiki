@@ -1,0 +1,18 @@
+**Commit** is a bag of contents (files and directories) that the user wants to store into the local repository. For each commit Git generates and ssigns a unique Id using the contents of the commit, user message, etc. This Id is unique and immutable. So, when a content inside a commit or its message label is changed, Git automatically regenerates a new commit and throws away the old one. Generally, commits are immutable, which means that commits are not allowed to be modified after they are created. When a change happens to a commit, a new one is created from scratch.
+
+Internally, commits are chained together such that each commit is succeeded by the commit that is submitted after it. This chain is called a **branch**. Each commit on a branch can have multiple parents and/or children.
+
+Git uses pointers to manage the organization of the branches and commits. We can use these pointers to access a specific point in the history
+of commits. There are two types of pointers: 
+* The first type are automatic pointers. These pointers are constructed automatically by Git and used for managing branches. The most useful pointers in this category are 
+  * branch pointers and 
+  * HEAD pointers.
+
+**Branch pointers** always point to the last commit on a branch, so when a new commit is inserted into a branch, the branch pointer is automatically updated to point to the new commit. 
+
+Git uses a HEAD pointer to mark the current active branch. In contrast to the branch pointers, which are fixed on the last commit, we can reposition HEAD to any commit on any branch. 
+
+* The second type of pointers are **labels**. We can create labels for commits of interest such that instead of using their Ids, we
+can use labels to access them. 
+
+
