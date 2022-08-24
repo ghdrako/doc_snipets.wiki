@@ -461,6 +461,10 @@ git diff                           # By default git diff will show you any uncom
 git diff ./path/to/file            # the same as above but in specific file
 git diff HEAD ./path/to/file       # By default git diff will execute the comparison against HEAD so we can ommit - the sam as above
 git diff --cached ./path/to/file   # compare the staged changes with the local repository. The --cached option is synonymous with --staged.
+git diff --staged -- File1.txt
+git diff MASTER -- File1.txt       # compare the content of a commit in the local repository with workspace content
+git diff f3db6ad..7451e37 --stat   # compare commits
+git diff HEAD~2..HEAD --name-only 
 ```
 
 Comparing files between two different commits 
