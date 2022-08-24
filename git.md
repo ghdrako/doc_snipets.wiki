@@ -590,3 +590,6 @@ removes it from the local repository.
 #### Revert
 The ``reset`` command manipulates the history line, and it is totally fine for
 local repositories.
+```
+git revert HEAD~1
+```
