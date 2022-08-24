@@ -122,6 +122,7 @@ kubectl apply -f https://git.io/vPieo          # create resource(s) from url
 kubectl create deployment nginx --image=nginx  # start a single instance of nginx
 
 # Run Pod
+kubectl run demo --image=<your docker id>/<image name> --port=9090 --label app=demo
 kubectl run nginx --image=nginx --restart=Never
 kubectl get pods
 kubectl logs <pod name>
