@@ -130,8 +130,32 @@ git cherry-pick -x 119a04c  # dodana informacja z jakiego commita został stworz
 ```
 git push --set-upstream origin 
 ```
+Example
+```
+# history
+* 08ac685 (HEAD -> master) File1.txt updated
+| * acf235c (Feat/a) File2.txt created
+| * 5fcc065 File1.txt updated
+|/
+* 4658417 File1.txt updated
+* 6ba9629 File1.txt created
 
+# We need to move the last commit from feat/a to the master branch
+$ git cherry-pick -e acf235c
+```
+The command creates a new commit out of the 185a6b7 commit. The
+-e parameter edits the new commit’s message before recreation
 
+```
+* 5c3ce5b (HEAD -> master) File2.txt created is picked
+from FEAT/A
+* 08ac685 File1.txt updated
+| * acf235c (Feat/a) File2.txt created
+| * 5fcc065 File1.txt updated
+|/
+* 4658417 File1.txt updated
+* 6ba9629 File1.txt created
+```
 
 
 Architektura 3 drzew
