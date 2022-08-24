@@ -27,6 +27,7 @@ the right side is the number of commits before the target point:
 ```
 MASTER~1: One commit before MASTER
 MASTER~3: Three commits before MASTER
+6ca0867~2 means two commits before the commit with Id 6ca0867
 ```
 And generally
 ```
