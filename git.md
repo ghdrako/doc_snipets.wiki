@@ -544,3 +544,49 @@ git archive -o "<arch file.zip>  <branch_name>  -- <folder_name>
 [parallax]git archive -o "../parallax.zip" 02_02b 
 [parallax]git archive -o "../parallax.zip" 02_02b -- build 
 ```
+
+#### Restore
+The add command inserts new contents into the stage area.
+The restore command reverts the files in two levels. With
+the ``stage`` parameter, the files inside the stage area are restored to their
+previous state, and without the stage parameter, files in both stage
+and workspace areas are returned to their previous state
+```
+git restore --stage File1.txt
+git restore File1.txt
+```
+For the files that are newly added into the stage area, the restore
+command with the stage parameter removes them from the stage
+area; however, it does not erase them from the workspace. So they are
+categorized as untracked files.
+The restore command is not restricted to the latest commit. Using the
+source parameter, one can determine which specific commit they should
+restore from:
+```
+$ git restore --source {commit id} {files name}
+$ git restore --source bf13566 File1.txt # for example, let’s restore File1.txt from commit bf13566
+$ git restore . # Let’s restore all contents of the workspace:
+```
+#### Reset
+The reset command cancels the changes inside a commit. It works in three
+different levels: inside the local repository only, inside the local repository
+and stage area, or in all levels (local repository, stage area, and workspace).
+Respectively, there are three resetting options:
+* Soft
+* Mixed
+* Hard
+The soft reset relocates the branch pointer to a selected commit, but the
+stage area and working directory contents do not change. The mixed reset
+relocates the branch pointer and reloads the stage area with the contents
+of the selected commit. Finally, the hard reset reloads the stage area and
+workspace with the contents of the target commit.
+```
+git reset --soft MASTER~1 # returns the active branch pointer one commit back
+```
+The relocation of the pointer makes the last commit inaccessible, and
+the branch keeps growing from the new head.  After a period Git will notice this commit has no access, so it
+removes it from the local repository.
+
+#### Revert
+The ``reset`` command manipulates the history line, and it is totally fine for
+local repositories.
