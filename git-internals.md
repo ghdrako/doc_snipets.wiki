@@ -10,9 +10,25 @@ of commits. There are two types of pointers:
 
 **Branch pointers** always point to the last commit on a branch, so when a new commit is inserted into a branch, the branch pointer is automatically updated to point to the new commit. 
 
-Git uses a HEAD pointer to mark the current active branch. In contrast to the branch pointers, which are fixed on the last commit, we can reposition HEAD to any commit on any branch. 
+Git uses a **HEAD pointer** to mark the current active branch. In contrast to the branch pointers, which are fixed on the last commit, we can reposition HEAD to any commit on any branch. 
 
 * The second type of pointers are **labels**. We can create labels for commits of interest such that instead of using their Ids, we
 can use labels to access them. 
 
+To access a commit, we can use:
+* absolute addressing - we can switch on a commit using its Id.
+* relative addressing - the commit position relative to an already known pointer is used.
 
+Example
+
+The tilde operator “~” indicates a commit relative to the specific point
+on the same branch. The left side of the operator is the target pointer, and
+the right side is the number of commits before the target point:
+```
+MASTER~1: One commit before MASTER
+MASTER~3: Three commits before MASTER
+```
+And generally
+```
+Pointer~n: n commit before Pointer
+```
