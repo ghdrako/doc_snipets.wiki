@@ -57,3 +57,13 @@ between the selected range.
 ```
 MASTER~4..MASTER~1: Selects commits in between four commits ahead of MASTER (not including the fourth one) and the one before MASTER
 ```
+
+
+All commits, files and directories inside the commits, and all files inside
+the stage area have their unique identifiers.
+```
+git log --oneline # show commits id
+git ls-tree 4e9d822  #  ls-tree command shows the contents of a commit. Files with unique ids
+git show 8d29b8d0    # open file using unique id from previous command
+git ls-tree d7a6244
+```
