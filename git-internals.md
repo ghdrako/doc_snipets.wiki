@@ -65,5 +65,7 @@ the stage area have their unique identifiers.
 git log --oneline # show commits id
 git ls-tree 4e9d822  #  ls-tree command shows the contents of a commit. Files with unique ids
 git show 8d29b8d0    # open file using unique id from previous command
-git ls-tree d7a6244
+git ls-tree d7a6244  # if id is directory command show it content
+
+git ls-file --stage  #  show ids files in staging area
 ```
