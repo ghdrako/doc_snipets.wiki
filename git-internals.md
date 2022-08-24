@@ -1,7 +1,9 @@
+#### Commits
 **Commit** is a bag of contents (files and directories) that the user wants to store into the local repository. For each commit Git generates and ssigns a unique Id using the contents of the commit, user message, etc. This Id is unique and immutable. So, when a content inside a commit or its message label is changed, Git automatically regenerates a new commit and throws away the old one. Generally, commits are immutable, which means that commits are not allowed to be modified after they are created. When a change happens to a commit, a new one is created from scratch.
 
 Internally, commits are chained together such that each commit is succeeded by the commit that is submitted after it. This chain is called a **branch**. Each commit on a branch can have multiple parents and/or children.
 
+#### Pointers
 Git uses pointers to manage the organization of the branches and commits. We can use these pointers to access a specific point in the history
 of commits. There are two types of pointers: 
 * The first type are automatic pointers. These pointers are constructed automatically by Git and used for managing branches. The most useful pointers in this category are 
@@ -68,4 +70,15 @@ git show 8d29b8d0    # open file using unique id from previous command
 git ls-tree d7a6244  # if id is directory command show it content
 
 git ls-file --stage  #  show ids files in staging area
+```
+
+#### Comparing
+Git supports four comparing algorithms – Myers, Patience, Minimal, and
+Histogram – to calculate differences between files. These algorithms
+support comparing files, commits, and branches.
+
+```
+git diff File1.txt # differences between the stage area and workspace
+git diff --staged -- File1.txt # compares the last commit in the local repository and the stage area copy
+git diff MASTER -- File1.txt # compare local repository with the workspace
 ```
