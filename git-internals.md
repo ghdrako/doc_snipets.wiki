@@ -19,6 +19,12 @@ To access a commit, we can use:
 * absolute addressing - we can switch on a commit using its Id.
 * relative addressing - the commit position relative to an already known pointer is used.
 
+
+Git supports three types of relative access: 
+* the depth operator “~”, 
+* the horizontal parent operator “^”, and
+* the range operator “..”. We can access the same note with different addressing patterns: MASTER~2 is the same as MASTER ^1~2
+
 Example
 
 The tilde operator “~” indicates a commit relative to the specific point
@@ -32,4 +38,22 @@ MASTER~3: Three commits before MASTER
 And generally
 ```
 Pointer~n: n commit before Pointer
+```
+
+Commits could have multiple parents. This happens when two or more
+branches are merged. We can specify the parent we need by using the caret
+operator “^”.
+```
+MASTER^1: First parent of the commit that MASTER points
+MASTER^2: Second parent of the commit that MASTER points
+```
+And in general
+```
+Pointer^n: nth parent of Pointer
+```
+
+The double dot “..” is a range operator. It returns the commits in
+between the selected range.
+```
+MASTER~4..MASTER~1: Selects commits in between four commits ahead of MASTER (not including the fourth one) and the one before MASTER
 ```
