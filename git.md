@@ -33,14 +33,25 @@ git init
 git add .   – dodaj wszyskie zmiany w biezacym katalogu do projektu
 git commit –m „Initial commit”
 ```
+
+### Log history
 List changes
 ```
 git log
 git log --oneline  # show more concise history
+git log --oneline -n 3 # select the latest 3 commits
+git log --oneline --before="05-28-2021"
 git log --oneline  --after="yesterday"
 git log --oneline  --after="last week"
 git log --oneline  --after="six months ago"
-git log --oneline  --grep="[Aa]nimation" # use grep like in linux
+git log --oneline --until="one month ago"
+git log --oneline MASTER~3..MASTER~1
+git log --oneline --author="Altay"
+git log --oneline  --grep="[Aa]nimation" # grep parameter searches for commits that have the specified string in their message. Syntax like linux grep
+git log --patch -S"Line1"  # -S"" search inside commits - in combination with the patch parameter, shows the places where the enquired string is changed
+git log --oneline --reverse # change order
+git log --oneline --stat # reports a summary of changes that happened to files
+git log --oneline --graph # graph parameter helps to visualize interconection between branches
 ```
 * Bug terminal is not fully functional
 ```
