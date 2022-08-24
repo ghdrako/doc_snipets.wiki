@@ -646,6 +646,7 @@ git reset --hard HEAD~1
 git revert -m 1 HEAD
 ```
 The revert command creates a new commit, which cancels the merge commit.
+
 #### Tag
 Tags are marks inserted on commits, and they are useful to quickly access
 those commits. They are especially useful for marking release commits
@@ -660,5 +661,59 @@ git tag -am "Release version 1.0" V1.0 HEAD # add an annotated tag, we can use t
 git tag -n # list of all annotated and unannotated tags
 
 ```
+
+#### Remote repository
+A remote repository is cloned into a local machine using the clone command.
 ```
+git clone https://github.com/GitForEng/sample1.git demo01  # clone remote repo into demo01 dir
+```
+Cloning a repository automatically replicates all remote branches
+on a local machine. Large-scale projects have a considerable number of
+commits and data branches, which include only bulks of backup data.
+Cloning the complete project would take a lot of time and disk space.
+```
+git clone --branch feat/a --single-branch https://github.com/GitForEng/sample1.git demo02
+```
+The remote repository’s address is https://github.com/GitForEng/sample1.git; however, when the repository is cloned, Git assigns an
+alias name “origin” to it.
+
+origin/feat/a semantically represents feat/a on origin
+and always tracks the remote branch. Additionally, Git automatically
+creates a local branch in the local repository named feat/a, which follows
+the origin/feat/a branch:
+```
+$ git branch --all
+* feat/a
+remotes/origin/feat/a
+```
+In this example “feat/a” is a local branch that tracks the remotes/
+origin/feat/a branch. The “remotes” specifically indicates that the
+branch origin/feat/a follows a remote repository.
+
+The command calculates the changes that are required to be
+transferred from the local repository into the remote repository named
+origin. Git noticed that there was no branch in the local repository that
+follows the remote master branch. For this reason, it created a new branch
+and named it origin/master.
+```
+$ git log --oneline --all
+004f6a9 (HEAD -> master) file1.txt updated
+9e509ac (origin/master) file1.txt created
+$ git push origin
+$ git log --oneline --all
+004f6a9 (HEAD -> master, origin/master) file1.txt updated
+9e509ac file1.txt created
+```
+The default branch that is pushed is the current active branch (the
+branch that HEAD is pointed at). However, we can specify the branch name
+that we are interested in. For example, let’s push feat/a to origin:
+```
+$ git push origin feat/a
+To https://github.com/GitForEng/sample2.git
+* [new branch] feat/a -> feat/a
+```
+The feat/a branch is pushed to the remote repository, and origin/feat/a
+is created to follow the remote branch.
+```
+git push --all origin
 ```
