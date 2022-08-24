@@ -82,3 +82,17 @@ git diff File1.txt # differences between the stage area and workspace
 git diff --staged -- File1.txt # compares the last commit in the local repository and the stage area copy
 git diff MASTER -- File1.txt # compare local repository with the workspace
 ```
+
+#### Branches
+Git branches are pointers. When a new branch is created, nothing is
+recreated or copied into a new location. All commits remain in their place,
+and a new pointer is added on the commit chain.
+
+Each time only one branch could be active. Git uses pointer named HEAD to mark the current active branch.
+When we switch between branches, HEAD is automatically switched in the background.
+
+Normally HEAD points to the last commit on the
+current active branch; however, it is not mandated to be on the last commit
+all the time. We can move the HEAD position to any commit on the current
+active branch. This is useful when we need to return the contents of the
+workspace back to a specific point in time.
