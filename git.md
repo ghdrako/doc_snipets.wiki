@@ -37,6 +37,7 @@ git commit –m „Initial commit”
 ### Log history
 List changes
 ```
+git log {--oneline} {--graph} {--stat} {-n} {--before =""} {--until=""} {--author =""}
 git log
 git log --oneline  # show more concise history
 git log --oneline -n 3 # select the latest 3 commits
@@ -457,6 +458,7 @@ git commit --amend -m "description"
 #### Diff
 
 ```
+git diff {--stage} {-- {File name}}
 git diff                           # By default git diff will show you any uncommitted changes since the last commit in all repo
 git diff ./path/to/file            # the same as above but in specific file
 git diff HEAD ./path/to/file       # By default git diff will execute the comparison against HEAD so we can ommit - the sam as above
@@ -552,6 +554,7 @@ the ``stage`` parameter, the files inside the stage area are restored to their
 previous state, and without the stage parameter, files in both stage
 and workspace areas are returned to their previous state
 ```
+git restore {--stage} {File name}
 git restore --stage File1.txt
 git restore File1.txt
 ```
@@ -581,6 +584,7 @@ relocates the branch pointer and reloads the stage area with the contents
 of the selected commit. Finally, the hard reset reloads the stage area and
 workspace with the contents of the target commit.
 ```
+git reset {--soft/--mixed/--hard} {commit address}
 git reset --soft MASTER~1 # returns the active branch pointer one commit back
 ```
 The relocation of the pointer makes the last commit inaccessible, and
@@ -591,5 +595,22 @@ removes it from the local repository.
 The ``reset`` command manipulates the history line, and it is totally fine for
 local repositories.
 ```
+git revert {commit address}
 git revert HEAD~1
+```
+
+#### Checkout
+Using the checkout command, we can extract a set of files from a commit
+and restore the stage area and workspace contents.
+
+```
+git checkout {commit address} -- {File name}
+git checkout HEAD~3 -- File1.txt #  check out File1.txt from three commits before the last one (fee2b4c) and update the workspace and stage area using the
+extracted commit
+```
+
+#### Clean Untracked Files
+```
+git clean -i
+git clean -fd {directory name}
 ```
