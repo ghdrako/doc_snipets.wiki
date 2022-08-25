@@ -807,7 +807,7 @@ git checkout --track origin/feat/a
 git branch -vv
 ```
 
-#### Problem with pull to empty repo
+#### Problem with pull to empty local repo
 
 The ``pull`` command has two phases: first, fetching the remote
 repository and then merging the current active branch with the remote
@@ -835,3 +835,34 @@ $ git push origin # fatal: The current branch master has no upstream branch.
 $ git push --set-upstream origin master
 # The set-upstream parameter informs Git to construct a master branch (if it is not already existing) in the origin repository.
 ```
+
+#### Merge Independent Repositories
+
+```
+git pull origin
+git log --all --graph --pretty=format:"%h %an %s" # “%h” - hash code, “%an”  author name, and “%s”  subject of the commit
+```
+pull command did not complain about irrelevant history lines. Indeed, Git downloads the remote repository contents beside the
+local contents.
+```
+$ git merge origin/master # The merge command refuses to merge unrelated histories.
+$ git merge --allow-unrelated-histories origin/master
+# after resolving conflicts
+git merge --continue
+```
+
+#### Fork
+Maintainers let contributors make a copy of the project for themselves (in their own accounts), which is called fork. Then ontributors start to work on their fork. When they are finished with their tasks, they send a push request to the maintainers to evaluate their fork. The request is evaluated, and if it is approved, the contributions are integrated into the original project repository.
+1. Inside the repository in github is a Fork option. By clicking the Fork button, we will have our own local copy in your github account.
+2. We clone the forked repository on our local machine
+```
+git clone --branch master --single-branch https://github.com/ghuser/syncbox.git syncbox
+```
+3. Make changes
+4. push the local repository to our forked repository:
+```
+$ git push origin
+```
+5. Within our GitHub account, we switch to Pull requests. By clicking the “New pull request” button, a new pull request sequence
+is initiated.Then we click “Create pull request” to send the request
+6. The maintainers would see the notification. After evaluation the maintainer can merge the new received request into the original data repository or reject it. 
