@@ -575,6 +575,8 @@ git push -u origin main
 ```
 
 #### Git Worktree - working with multiple branches
+ it is possible to have more than one work area using worktrees. 
+
 ```
 [parallax]git worktree add ../04_01b
 [parallax]git worktree list 
