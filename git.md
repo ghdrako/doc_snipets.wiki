@@ -19,7 +19,7 @@ git config –global
 git config –global color.ui true
 git config --global core.editor emacs      # without setting git take default editor in system
 git config --global init.defaultBranch main # without setting git will create a default branch called “master” 
-
+```
 * Project
 ```
 git config
