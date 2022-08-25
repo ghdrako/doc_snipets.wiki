@@ -3,25 +3,38 @@
 > As with a stream of water, if you are ‘downstream’ you receive whatever floats along the water, and you have to ‘push’ changes ‘upstream’. 
 
 ### Configuration
+Three places stored configuration:
+1. **[path]/etc/gitconfig file**: This file contains all the values for every user on the system as well as all the repositories. Since this is a system configuration file, you must have administrative privileges if you want to make changes to it.
+2. **/.gitconfig file**: It contains values specific to you, i.e. the user. The “global” option can make Git specifically read or write to this file, which consequently can affect all the repositories you use on your system.
+3. **Config file in the Git directory**: This file is specific to a particular repository that you are currently using. The default “local” will make Git write to and read from this file. 
+
 * System
 ```
 git config –system
 ```
+
 * User
 ```
 git config –global
-git config user.name “Artur Kepka”
-git config user.email “akepka@o2.pl”
-git config core.editor “notepad.exe”
 git config –global color.ui true
-```
+git config --global core.editor emacs      # without setting git take default editor in system
+git config --global init.defaultBranch main # without setting git will create a default branch called “master” 
+
 * Project
 ```
 git config
-git config –list
+git config user.name “Artur Kepka”
+git config user.email “akepka@o2.pl”
+git config core.editor “notepad.exe”
 cd ~
 cat .gitconfig
 ```
+
+```
+git config –list   # list settings from all three sources - some keys more than once because read from 3 sources
+git config <key>   # show value finally using by git
+```
+
 ### Git initialize project
 * create directory to project first_git_project
 ```
@@ -33,6 +46,13 @@ git init
 git add .   – dodaj wszyskie zmiany w biezacym katalogu do projektu
 git commit –m „Initial commit”
 ```
+
+#### Counting commits
+```
+$ git rev-list - -count
+```
+
+
 
 ### Log history
 List changes
@@ -328,7 +348,9 @@ git checkout branch1 #przełacz wskaznik HEAD na branch1
 git log --graph
 ```           
        
-
+```
+$ git show main:xyz # show contents of the file xyz on the main branch
+```
 #### Branching
 * local    branch np master
 * remote  remote/branch np origin/master   - dowzorowanie u nas galezi zdalnej
