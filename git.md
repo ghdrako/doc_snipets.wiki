@@ -866,3 +866,62 @@ $ git push origin
 5. Within our GitHub account, we switch to Pull requests. By clicking the “New pull request” button, a new pull request sequence
 is initiated.Then we click “Create pull request” to send the request
 6. The maintainers would see the notification. After evaluation the maintainer can merge the new received request into the original data repository or reject it. 
+
+### Commit Reforming
+Git envisioned a list of actions to update
+history:
+* Squash small commits.
+* Split large commits.
+* Reword commit messages.
+* Drop unwanted commits.
+* Modify commits.
+**Published commits should never be rewritten or changed because it could damage the other contributors’ history line So above technique apply on local commits that have not been shared with the other team members.**
+
+#### Reflog
+``log`` command does not consider orphaned commits or pruned branches. Deleted branches and commits are not erased from disk immediately. They exist on disk for a while, but they are not accessible.
+
+To access deleted items, we can use ``reflog``.
+```
+ git reflog
+```
+
+#### Garbage Collection
+Git has a garbage collector tool that is responsible for cleaning the orphaned or unreachable commits. It is automatically called after special commands such as pull, merge, and rebase. Nevertheless, the housekeeping does not get into action immediately. It tarts after a timer is triggered. This is because Git wants to give the user the chance to recover the mistakes.
+
+The ``reflogExpireUnreachable`` parameter of gc defines how often a non-accessible reflog entry output should be deleted:
+```
+$ git config gc.reflogExpireUnreachable now
+```
+This command adjusts the garbage collector (gc) to immediately remove inaccessible reflog entries after the cleanup process.
+With this format, the update is applied on the current repository only; however, to make the change for all repositories, we should add the ``--global`` parameter. 
+```
+$ git reflog
+d7d808b (HEAD -> master) HEAD@{0}: commit: file1.txt updated
+54b8010 HEAD@{1}: commit: file1.txt updated
+11dd8a9 HEAD@{2}: commit: file1.txt updated
+de49853 HEAD@{3}: commit (initial): file1.txt created
+```
+To make an unreachable commit, we reset the repository to HEAD~1, so the last commit is no longer accessible:
+```
+$ git reset --hard HEAD~1
+```
+We force the garbage collector to start the cleaning operation:
+```
+$ git gc
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (9/9), done.
+Total 9 (delta 0), reused 0 (delta 0), pack-reused 0
+```
+Now we check reflog:
+```
+$ git reflog
+54b8010 (HEAD -> master) HEAD@{0}: commit: file1.txt updated
+11dd8a9 HEAD@{1}: commit: file1.txt updated
+de49853 HEAD@{2}: commit (initial): file1.txt created
+```
+After the cleanup process, the inaccessible commit, d7d808b, is deleted
+from the reflog history.
+
