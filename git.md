@@ -41,6 +41,10 @@ git config <key>   # show value finally using by git
 cd first_git_project
 git init
 ```
+if you prefer to create a new repository which implements custom git-hooks, you may point to a template which is already preconfigured with custom directory structure and git-hook files to begin with. 
+```
+git init --template=<template_directory>  
+```
 * Add changes
 ```
 git add .   – dodaj wszyskie zmiany w biezacym katalogu do projektu
