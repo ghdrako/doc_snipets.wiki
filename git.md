@@ -925,3 +925,40 @@ de49853 HEAD@{2}: commit (initial): file1.txt created
 After the cleanup process, the inaccessible commit, d7d808b, is deleted
 from the reflog history.
 
+#### Amend the Last Commit
+```
+git commit --amend -m "file1.txt updated"
+```
+Id of the amended commit is changed. Git created a new commit with a new Id and assigned the new message to it.
+
+#### Amend a Middle Commit
+The last commit on a branch is a special one. We can change it without causing any problem for the rest of the commits on the branch. 
+```
+git rebase -i 0d29dab  # i - interactive
+
+```
+Command | Description
+------- | -----------
+pick | Try to use the commit as is.
+reword | only update the commit message.
+edit | amend the commit.
+squash | Join the commit with the previous one.
+drop | Delete the commit.
+
+```
+git rebase --edit-todo  # return to edit mode
+git rebase --abort      # cancel rebasing operation
+git rebase --continue   # continue with the rebasing of the next commit
+```
+
+#### Rewording a Commit Message
+we can update commit messages using the rebase command  we edit the To-Do list and add the ``reword`` command to the target commit
+
+#### Change the Commit Order
+We can change the order of commits on a branch. To do this, we need to change the commit order in the To-Do list of the rebase command.
+
+If there were conflicts, then Git would stop the rebasing process and ask for resolving them. In this situation we can use mergetool to handle the conflicts.
+
+#### Combine Commits
+Using the rebase command, we can combine multiple commits in one. The command for the last commit is changed to ``squash`` 
+to  combines the last commit into the previous one.
