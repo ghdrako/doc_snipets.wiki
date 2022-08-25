@@ -662,7 +662,9 @@ git tag -n # list of all annotated and unannotated tags
 
 ```
 
-#### Remote repository
+### Remote repository
+
+#### Clone
 A remote repository is cloned into a local machine using the clone command.
 ```
 git clone https://github.com/GitForEng/sample1.git demo01  # clone remote repo into demo01 dir
@@ -690,7 +692,9 @@ In this example “feat/a” is a local branch that tracks the remotes/
 origin/feat/a branch. The “remotes” specifically indicates that the
 branch origin/feat/a follows a remote repository.
 
-The command calculates the changes that are required to be
+#### Push, Fetch, Pull
+
+The command ``push`` calculates the changes that are required to be
 transferred from the local repository into the remote repository named
 origin. Git noticed that there was no branch in the local repository that
 follows the remote master branch. For this reason, it created a new branch
@@ -714,6 +718,120 @@ To https://github.com/GitForEng/sample2.git
 ```
 The feat/a branch is pushed to the remote repository, and origin/feat/a
 is created to follow the remote branch.
+
+
 ```
-git push --all origin
+git push --all origin  #  push all branches at once
+git branch --all  # list local and remote branch
+git push --delete origin feat/a  # delete remote branch 
+```
+#### Fetch
+**Note**   fetch command
+1. fetch will not update local branches. We need to update our local branches manually.
+2. fetch will not create local branches.
+```
+git fetch origin # actualize origin/master but not local master
+git merge origin/master # to add change into the local branch, we need to merge the local master branch with the origin/master branch
+git log --oneline --all
+```
+After this point both the local master and origin/master point to the
+same commit. 
+
+
+#### Pull
+``pull`` command is a shortcut that engulfs both fetching and merging operations in a single command
+```
+git pull origin
+```
+
+#### Resolve conflict
+```
+git pull origin
+CONFLICT (content): Merge conflict in file1.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+After resolving all conflicts, we need to create a new commit and assign
+a new commit message. The extra merge commit is not the only option to integrate remote and
+local branches. 
+
+Another alternative is rebasing the local master branch on
+origin/master 
+```
+git log --oneline --all
+git pull --rebase origin
+git log --oneline --all --graph
+```
+the rebase parameter assigns new Ids to the rebased commits. If these
+commits already exist in the remote repository, changing the commits’ Ids
+would cause confusion and even break the log integrity. For this reason,
+the rebased pull should only be used on the commits that are not uploaded
+into a remote repository.
+
+
+```
+git push --delete origin bugfix/b1 # remove the origin/bugfix/b1 branch from our local repository; also, it informs the remote repository to drop out bugfix/
+b1.
+```
+
+#### Remote Connections
+```
+git remote --verbose
+origin https://github.com/ghuser/Sample5.git (fetch)
+origin https://github.com/ghuser/Sample5.git (push)
+git remote -vv
+
+git remote set-url origin https://github.com/ghuser/Sample6-B.git # change both  fetch and push channels of origin
+# or
+code .git/config
+
+git remote set-url --push origin https://github.com/ghuser/Sample7.git # change only the push channel
+```
+We can associate several remote repositories to a local repository.
+```
+git remote add origin2 https://github.com/ghuser/Sample6-B.git # add new remote
+ git remote remove origin2 # remove remote
+```
+
+
+```
+git init demo
+git remote add origin https://github.com/ghuser/Sample6-B.git
+git fetch --all   # create remote tracking branches from Sample6-B.git repo but not local branches
+git log --all --oneline --graph
+# To get local branches to bring the files received from the remote repository into the workspace
+# This is achievable by merging the local branches with their remote tracking counterpart
+git merge origin/master #  command automatically creates the master branch and binds it to origin/master
+# alternatively
+git checkout --track origin/bugfix/a
+git checkout --track origin/feat/a
+git branch -vv
+```
+
+#### Problem with pull to empty repo
+
+The ``pull`` command has two phases: first, fetching the remote
+repository and then merging the current active branch with the remote
+branches.
+```
+git branch --set-upstream-to=origin/<branch> master
+```
+the local master automatically tracks origin/master.
+This is achieved by the --set-upstream-to parameter in the branch
+command:
+```
+git init demo
+git remote add origin https://github.com/ghuser/sample1.git
+git pull --all # error because it did not know which branch the local master should merge with.
+git branch --set-upstream-to=origin/master
+git pull --all # ok
+```
+
+#### Problem with push to empty github repo
+```
+$ git init demo09
+$ git remote add origin https://github.com/ghuser/Sample7.git
+$ git push origin # fatal: The current branch master has no upstream branch.
+# To make a new branch in an empty GitHub using the push command, we can use the --set-upstream parameter like
+$ git push --set-upstream origin master
+# The set-upstream parameter informs Git to construct a master branch (if it is not already existing) in the origin repository.
 ```
