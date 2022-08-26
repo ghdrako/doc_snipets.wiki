@@ -861,10 +861,15 @@ $git branch --all
 remotes/origin/HEAD -> origin/master
 remotes/origin/clickbait
 remotes/origin/master
-$git checkout --track origin/clickbait  # get remote branch origin/clickbait to down to your machine -  tell Git to start tracking it, and switch to this branch
+$git checkout --track origin/clickbait  # get remote branch origin/clickbait to down to your machine -  tell Git to start tracking it, and witch to this branch.
+$git checkout clickbait # do the same thing as above. 
 Branch 'clickbait' set up to track remote branch 'clickbait'
 from 'origin'.
 Switched to a new branch 'clickbait'
+```
+When you specify a branch name to git checkout, Git checks to see if there is a local branch that matches that name to switch to. If not, then it looks to the origin remote, and if it finds a branch on the remote matching that name, it assumes that is the branch you want, checks it out for you, and switches you to that branch. But when remote is name diffrent then origin (in example origin2) you must use
+```
+git checkout --track origin2/clickbait
 ```
 #### Problem with pull to empty local repo
 
