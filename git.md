@@ -848,7 +848,17 @@ git checkout --track origin/bugfix/a
 git checkout --track origin/feat/a
 git branch -vv
 ```
-
+```
+$git branch --all
+* master
+remotes/origin/HEAD -> origin/master
+remotes/origin/clickbait
+remotes/origin/master
+$git checkout --track origin/clickbait  # get remote branch origin/clickbait to down to your machine -  tell Git to start tracking it, and switch to this branch
+Branch 'clickbait' set up to track remote branch 'clickbait'
+from 'origin'.
+Switched to a new branch 'clickbait'
+```
 #### Problem with pull to empty local repo
 
 The ``pull`` command has two phases: first, fetching the remote
