@@ -519,6 +519,7 @@ git diff --staged -- File1.txt
 git diff MASTER -- File1.txt       # compare the content of a commit in the local repository with workspace content
 git diff f3db6ad..7451e37 --stat   # compare commits
 git diff HEAD~2..HEAD --name-only 
+git diff --name-status desc..doc # compare branchs - list files with diffs
 ```
 
 Comparing files between two different commits 
@@ -954,6 +955,21 @@ To access deleted items, we can use ``reflog``.
 #### Garbage Collection
 Git has a garbage collector tool that is responsible for cleaning the orphaned or unreachable commits. It is automatically called after special commands such as pull, merge, and rebase. Nevertheless, the housekeeping does not get into action immediately. It tarts after a timer is triggered. This is because Git wants to give the user the chance to recover the mistakes.
 
+Domyślna wartość :
+* gc.pruneexpire 2 tygodnie
+* gc.reflogexpireunreachable 30 dni
+Poleceniami:
+```
+git config gc.pruneexpire now
+git config gc.reflogexpireunreachable now
+```
+możemy skrócić okres przechowywania zgubionych rewizji do 0.
+Jeśli teraz wydamy polecenie:
+```
+git prune
+```
+Polecenie ``git prune`` trwale usuwa z repozytorium wszystkie obiekty, które nie są dostępne przy użyciu nazw symbolicznych. Polecenie to jest wykonywane jako jeden z etapów pracy polecenia ``git gc``, które optymalizuje strukturę repozytorium. Polecenie ``git gc`` jest automatycznie uruchamiane przez niektóre komendy Git. **Nigdy nie pracuj w stanie detached HEAD.**
+
 The ``reflogExpireUnreachable`` parameter of gc defines how often a non-accessible reflog entry output should be deleted:
 ```
 $ git config gc.reflogExpireUnreachable now
@@ -1099,3 +1115,7 @@ They are commonly used to enforce line endings or how to handle binary files, bu
 also be used to convert to specific coding styles on check-in. As this is something that
 happens client-side, if we truly want to enforce anything, we need to implement it server-
 side or in automation engines.
+
+#### .keep
+The solution to making Git recognize a directory is clearly to put a file inside of it. The usual convention is to create a hidden,
+zero-byte ``.keep`` file inside the directory you want Git to “see.”
