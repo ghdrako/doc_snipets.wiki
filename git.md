@@ -1109,6 +1109,17 @@ update, or git submodule update --init. The latter is preferred unless you need
 to customize submodule locations. Init restores configuration to .git/config, while
 update checks out the content to the path.
 
+
+add rock as a submodule of slingshot. In the slingshot repository:
+```
+git submodule add https://github.com/<user>/rock rock
+```
+
+Newer versions of Git will do this automatically, but older versions will require you to explicitly tell Git to download the contents of rock:
+```
+git submodule update --init --recursive
+```
+
 #### Attributes
 It is one of the places where we can fundamentally change the way Git writes objects in its internal database.
 They are commonly used to enforce line endings or how to handle binary files, but can
