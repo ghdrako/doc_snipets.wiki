@@ -753,6 +753,12 @@ git push --all origin  #  push all branches at once
 git branch --all  # list local and remote branch
 git push --delete origin feat/a  # delete remote branch 
 ```
+
+
+```
+git push origin master # Git to take the changes from the master branch and synchronize the remote repository (origin) with your changes
+git push origin        # as above but with current branch
+```
 #### Fetch
 **Note**   fetch command
 1. fetch will not update local branches. We need to update our local branches manually.
@@ -767,6 +773,7 @@ same commit.
 
 
 #### Pull
+``git pull`` is really two commands in one: git fetch, followed by git merge.
 ``pull`` command is a shortcut that engulfs both fetching and merging operations in a single command
 ```
 git pull origin
@@ -817,7 +824,14 @@ git remote set-url --push origin https://github.com/ghuser/Sample7.git # change 
 We can associate several remote repositories to a local repository.
 ```
 git remote add origin2 https://github.com/ghuser/Sample6-B.git # add new remote
- git remote remove origin2 # remove remote
+git remote remove origin2 # remove remote
+git remote add crispy8888 https://github.com/crispy8888/ideas.git
+git remote -v
+git fetch crispy8888
+git checkout clickbait # move to locasl repo clickbait
+git merge crispy8888/clickbait # marge remote clickbait to your local
+git checkout master # move to local master
+git merge clickbait # marge local master with local clickbait
 ```
 
 
