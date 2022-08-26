@@ -652,6 +652,13 @@ git revert HEAD~1
 ```
 
 #### Checkout
+``git checkout`` is the old command which was used to three things:
+* switch branches
+* copy files from the stage to the working tree
+* copy files from a tree-ish to the working tree
+From release of Git 2.23 we have new  commands ``git switch`` and ``git restore``
+
+
 Using the checkout command, we can extract a set of files from a commit
 and restore the stage area and workspace contents.
 
