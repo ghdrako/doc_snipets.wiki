@@ -1019,3 +1019,45 @@ if you are going to use more than one flag, you must put your alias in quotes
 ```
 git config --global alias.nx "log --name-only --oneline"
 ```
+
+#### Stash
+the stash is a place where you can hold (stash) files you've modified but not yet committed
+```
+ git stash
+```
+it takes everything in the work area and in the index and puts it in the stash without committing it. At that point, the work area is reset to the state it was in before you started modifying files—that is the previous position of HEAD.
+
+```
+git stash list
+git stash show
+git stash clear
+```
+
+#### Submodules
+Python has pip packages, JavaScript npm, and .NET NuGet packages, and many languages have their own. The native package management should be the preferred solution for sharing code across code bases. In some scenarios, such a solution might not present itself. C and C++ do not come with a native dependency management solution, for instance. In these scenarios, we can turn to Git Submodules
+to share code across code bases.
+
+With Git Submodules, we add folders whose content should come from a different
+repository. Git Submodules uses a file called .gitmodules to keep track of paths that are
+submodules. This allows Git to restore the content of that folder to what we remote we
+have added.
+
+```
+$ cat .gitmodules
+[submodule "katas"]
+path = katas
+url = git@github.com:eficode-academy/git-katas
+```
+Git Submodule configuration lives in .git/config, but as that is not shared across remotes, we need to
+initialize submodules to re-create the configuration from .gitmodules on new clones.
+This initialization is either done by git submodule init, followed by git submodule
+update, or git submodule update --init. The latter is preferred unless you need
+to customize submodule locations. Init restores configuration to .git/config, while
+update checks out the content to the path.
+
+#### Attributes
+It is one of the places where we can fundamentally change the way Git writes objects in its internal database.
+They are commonly used to enforce line endings or how to handle binary files, but can
+also be used to convert to specific coding styles on check-in. As this is something that
+happens client-side, if we truly want to enforce anything, we need to implement it server-
+side or in automation engines.
