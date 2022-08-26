@@ -1116,6 +1116,6 @@ also be used to convert to specific coding styles on check-in. As this is someth
 happens client-side, if we truly want to enforce anything, we need to implement it server-
 side or in automation engines.
 
-#### .keep
+#### .keep or .gitkeep
 The solution to making Git recognize a directory is clearly to put a file inside of it. The usual convention is to create a hidden,
 zero-byte ``.keep`` file inside the directory you want Git to “see.”
