@@ -346,6 +346,7 @@ git branch <name> # create a new branch
 git branch -d <name> # branch-a usuniecie bez zmian
 git branch -D <name > # force delete the branch, despite it having unmerged changes. You can use this command if you wish to permanently do away with all the commits affiliated with a specific type of development.
 git branch -m <branch> # Will rename the current branch to <branch>. 
+git branch -M main  # change local name of branch to main in ex because github change convention defsul name of branch from master to main
 git branch -a # Will list out all the remote branches of the project file.
 
 git checkout branch1 #przełacz wskaznik HEAD na branch1           
