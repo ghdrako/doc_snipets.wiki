@@ -990,3 +990,32 @@ If there were conflicts, then Git would stop the rebasing process and ask for re
 #### Combine Commits
 Using the rebase command, we can combine multiple commits in one. The command for the last commit is changed to ``squash`` 
 to  combines the last commit into the previous one.
+
+
+#### Notes
+Notes are just bits of text you can attach to a commit after it is already in the repo.
+A common use for notes is to explain how a commit fits in with other commits, or
+perhaps to flag a commit for amending or rebasing, or really to add any information
+you want to paste onto the commit. It does not change the commit; it is like a post-it
+you tack on.
+```
+git notes add -m "Remove from program.cs" bb4927c
+```
+
+#### Aliases
+Aliases they allow you to create shortcuts to git commands. 
+```
+git config --global alias.st status
+git config --global alias.bc checkout -b
+git config --global alias.cam commit -a -m
+git cam "Here is my message"
+
+git config –global alias.lg log --graph --pretty=format:'%Cred%h%Creset-%C(yellow)%d%Creset %s %Cgreen(%cr) %C(yellow)<%an>%Creset' --abbrev-commit
+git lg
+
+git config --edit --global
+```
+if you are going to use more than one flag, you must put your alias in quotes
+```
+git config --global alias.nx "log --name-only --oneline"
+```
