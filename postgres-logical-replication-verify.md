@@ -3,8 +3,10 @@ show cloudsql.enable_pglogical; # verify logical replication enable
 select * from pglogical.node;
 select * from pglogical.local_node;
 select * FROM pglogical.node_interface; # show node 
+SELECT * FROM pglogical.node_interface where if_name = 'provider';
 select * FROM pg_replication_slots; # show slots
 select * from pglogical.replication_set;
+select * from pglogical.replication_set_table;
 SELECT * FROM pglogical.replication_set_table
 WHERE set_id = (select set_id from pglogical.replication_set where set_name='default');
 
