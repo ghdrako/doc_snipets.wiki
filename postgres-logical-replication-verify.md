@@ -19,4 +19,14 @@ select pg_drop_replication_slot(slot_name) from pg_replication_slots where slot_
 
 SELECT * FROM pg_create_logical_replication_slot('repl_slot2', 'wal2json');
 
+
+SELECT count(*) FROM pg_logical_slot_get_changes('repl_slot1', NULL, NULL, 'pretty-print', '1') 
+union all
+SELECT count(*) FROM pg_logical_slot_get_changes('repl_slot2', NULL, NULL, 'pretty-print', '1')
+union all
+SELECT count(*) FROM pg_logical_slot_get_changes('repl_slot3', NULL, NULL, 'pretty-print', '1')
+union all
+SELECT count(*) FROM pg_logical_slot_get_changes('repl_slot4', NULL, NULL, 'pretty-print', '1')
+
+
 ```
