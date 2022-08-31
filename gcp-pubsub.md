@@ -136,3 +136,55 @@ gcloud pubsub schemas validate-message \
         --schema-name=SCHEMA_NAME
 ```
 
+#### Create a topic
+```
+gcloud pubsub topics create my-topic
+```
+
+#### Add a subscription
+```
+gcloud pubsub subscriptions \
+    create my-sub --topic my-topic \
+    --ack-deadline=60
+```
+
+#### List topics and subscriptions
+```
+gcloud pubsub topics list
+gcloud pubsub subscriptions list
+```
+
+#### Publish messages to the topic
+```
+gcloud pubsub topics publish my-topic --message hello
+gcloud pubsub topics publish my-topic --message goodbye
+```
+When you successfully publish a message, you should see the messageId returned from the server. This is a unique id automatically assigned by the server to each message.
+
+#### Pull messages from the subscription
+```
+gcloud pubsub subscriptions \
+    pull --auto-ack --limit=2 my-sub
+```
+Note: Cloud Pub/Sub doesn't guarantee the order of the messages. It is also possible that you saw only one message. In that case, try running the same command several times until you see the other message.
+
+#### Acknowledge and acknowledgement deadline
+After you pull a message and correctly process it, you must notify Cloud Pub/Sub that you successfully received the message. This action is called acknowledge.
+
+You may have noticed the --auto-ack flag passed along with the pull command. The --auto-ack flag automatically pulls the message and acknowledges it.
+
+#### Manual acknowledgement
+```
+gcloud pubsub \
+    topics publish my-topic --message thanks  # Send a new message
+gcloud pubsub subscriptions \
+    pull my-sub                               # Pull messages again
+```
+This should display the thanks message, as well as MESSAGE_ID, and ACK_ID. The ACK_ID is another id that you can use for acknowledging the message.
+
+#### Acknowledge the message
+After you pull a message, you need to acknowledge the message before the acknowledgement deadline has passed. For example, if a subscription is configured to have a 60 seconds acknowledgement deadline, as we did in this tutorial, you need to acknowledge the message within 60 seconds after you pulled the message. Otherwise, Cloud Pub/Sub will re-send the message.
+```
+gcloud pubsub subscriptions ack \
+    my-sub --ack-ids ACK_ID
+```
