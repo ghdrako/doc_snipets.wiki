@@ -1,10 +1,44 @@
 JWTs consist of the following three parts:
-* ``Header—Composed`` of the type and the hashing algorithm
-* ``Payload—Contains`` the user claims
-* ``Signature—Used`` to verify the authenticity of the JWT
+* ``Header`` — Composed of the type and the hashing algorithm
+* ``Payload`` — Contains the user claims
+* ``Signature`` — Used to verify the authenticity of the JWT
 
 Those three parts—the header, payload, and signature—are separated by dots (.) and Base64 URL encoded, which makes a JWT perfect for use in HTTP requests.
 
+JWT typically looks like the following.
+```
+xxxxx.yyyyy.zzzzz
+```
+#### Header 
+```
+{
+  "alg": "HS256",   # or "RSA"
+  "typ": "JWT"
+}
+This JSON is Base64Url encoded to form the first part of the JWT
+```
+#### Payload
+The second part of the token is the payload, which contains the claims. Claims are statements about an entity (typically, the user) and additional data. There are three types of claims: registered, public, and private claims.
+* [Registered claims](https://tools.ietf.org/html/rfc7519#section-4.1): These are a set of predefined claims which are not mandatory but recommended, to provide a set of useful, interoperable claims. Some of them are: iss (issuer), exp (expiration time), sub (subject), aud (audience), and [others](https://tools.ietf.org/html/rfc7519#section-4.1).
+* [Public claims](https://tools.ietf.org/html/rfc7519#section-4.2): These can be defined at will by those using JWTs. But to avoid collisions they should be defined in the [IANA JSON Web Token Registry](https://www.iana.org/assignments/jwt/jwt.xhtml) or be defined as a URI that contains a collision resistant namespace.
+* [Private claims](https://tools.ietf.org/html/rfc7519#section-4.3): These are the custom claims created to share information between parties that agree on using them and are neither registered or public claims.
+
+Registered claims
+------------
+{
+"exp": 4743986578,  # Expiration time
+"group": "user",    # "group" claim
+"iat": 1590386578,  # Issue time
+"iss": "testing@secure.istio.io", # Token issuer
+"sub": "9b792b56-7dfa-4e4b-a83f-e20679115d79" # Subject or principal of the token
+}
+```
+The claims enable the service to determine the identity and authorization of a client.
+
+The payload is then Base64Url encoded to form the second part of the JSON Web Token.
+
+#### Signature
+To create the signature part you have to take the encoded header, the encoded payload, a secret, the algorithm specified in the header, and sign that.
 
 JWTs can be signed using a secret (with the HMAC algorithm) or a public/private key pair using RSA or ECDSA.
 
@@ -18,18 +52,7 @@ HMACSHA256(
   secret)
 ```
 
-```
-Token claims
-------------
-{
-"exp": 4743986578,  # Expiration time
-"group": "user",    # "group" claim
-"iat": 1590386578,  # Issue time
-"iss": "testing@secure.istio.io", # Token issuer
-"sub": "9b792b56-7dfa-4e4b-a83f-e20679115d79" # Subject or principal of the token
-}
-```
-The claims enable the service to determine the identity and authorization of a client.
+### How JWT work
 
 The JWT is issued by an authentication server that contains a private key for signing
 the token and a public key for validating it. The public key is known as a **JSON Web
@@ -48,7 +71,7 @@ Step to using JWT:
 
 
 
-The “x5c” (X.509 certificate chain) Header Parameter contains the X.509 public key certificate or certificate chain corresponding to the key used to digitally sign the JWS (JSON Web Signature).
+
 
 Property in the key is defined by the JWK specification [RFC 7517 Section 4](https://tools.ietf.org/html/rfc7517#section-4) or, for algorithm-specific properties, in [RFC 7518](https://tools.ietf.org/html/rfc7518)].
 
@@ -76,6 +99,8 @@ JWK will have members that are key type specific , the idea being that it provid
 
 
 ----
+The “x5c” (X.509 certificate chain) Header Parameter contains the X.509 public key certificate or certificate chain corresponding to the key used to digitally sign the JWS (JSON Web Signature).
+
 x5c means x509 certificate chain, represented as an array of certificates. The first certificate in the array is the one that contains the public key represented by this JWK.
 
 1. Reads the x5c[0] member and parses it into a Certificate
