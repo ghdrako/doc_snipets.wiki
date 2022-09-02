@@ -64,7 +64,14 @@ https://cloud.google.com/bigquery/docs/reference/auditlogs
 https://cloud.google.com/logging/docs/logs-based-metrics/
 https://cloud.google.com/logging/docs/logs-based-metrics/counter-metrics
 
-Create a counter metric
+Log-based metrics derive metric data from the content of log entries. 
+There are two kinds of log-based metrics:
+* [System-defined log-based metrics](https://cloud.google.com/logging/docs/logs-based-metrics#system_logs-based_metrics), provided by Cloud Logging for use by all Google Cloud projects.
+* [User-defined log-based metrics](https://cloud.google.com/logging/docs/logs-based-metrics#user-metrics), created by you to track things in your Google Cloud project that are of particular interest to you.For example, you might create a log-based metric to count the number of log entries that match a given filter.
+  * By default, user-defined log-based metrics are calculated from all logs received by the Logging API for the Cloud project, regardless of any [inclusion filters](https://cloud.google.com/logging/docs/routing/overview#inclusion-filters) or [exclusion filters](https://cloud.google.com/logging/docs/routing/overview#exclusions) that might apply to the Cloud project.
+  * Preview: You can also create user-defined log-based metrics for a specific log bucket in a Cloud project. Bucket-level log-based metrics are calculated from all logs destined for the bucket, regardless of where they originated. For more information see [Log-based metrics on log buckets](https://cloud.google.com/logging/docs/logs-based-metrics/bucket-lbm).
+
+#### Create a counter metric
 ```
 gcloud logging metrics create METRIC_NAME \
       --description "METRIC_DESCRIPTION" \
@@ -73,6 +80,13 @@ gcloud logging metrics create METRIC_NAME \
 gcloud logging metrics create error_count \
      --description "Errors in syslog." \
      --log-filter "resource.type=gce_instance AND logName:logs/syslog AND severity>=ERROR"
+```
+#### Manage metrics
+```
+gcloud logging metrics list
+gcloud logging metrics describe METRIC_NAME
+gcloud logging metrics update METRIC_NAME --description=DESCRIPTION --log-filter=FILTER
+gcloud logging metrics delete METRIC_NAME
 ```
 
 ### Logging query language
