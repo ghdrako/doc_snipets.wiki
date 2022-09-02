@@ -14,7 +14,7 @@ xxxxx.yyyyy.zzzzz
 #### Header 
 ```
 {
-  "alg": "HS256",   # or "RSA"
+  "alg": "HS256",   # or "RS256"
   "typ": "JWT"
 }
 ```
@@ -115,3 +115,10 @@ x5c means x509 certificate chain, represented as an array of certificates. The f
 2. Reads the public key from that cert
 3. Creates a public key from the modulus (member n) and exponent (member e) of the JWK
 4. Compares that the two keys are indeed the same
+
+
+#### Reference to RFC
+* JWT – JSON Web Token – The resulting signed Identity Assertion – [RFC 7519](https://tools.ietf.org/html/rfc7519)
+* JWA – JSON Web Algorithm – A set of supported algorithms for signing a JWT – [RFC 7518](https://tools.ietf.org/html/rfc7518)
+* JWS – JSON Web Signature – Officially a superset to describe JSON data structures secured with digital signatures, but the relevant part is that the spec defines the how to describe the process used for signing  – [RFC 7515](https://tools.ietf.org/html/rfc7515)
+* JWK – JSON Web Key – A mechanism for representing keys for validating JWTs – [RFC 7517](https://tools.ietf.org/html/rfc7517)
