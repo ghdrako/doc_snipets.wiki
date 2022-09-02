@@ -24,8 +24,7 @@ The second part of the token is the payload, which contains the claims. Claims a
 * [Public claims](https://tools.ietf.org/html/rfc7519#section-4.2): These can be defined at will by those using JWTs. But to avoid collisions they should be defined in the [IANA JSON Web Token Registry](https://www.iana.org/assignments/jwt/jwt.xhtml) or be defined as a URI that contains a collision resistant namespace.
 * [Private claims](https://tools.ietf.org/html/rfc7519#section-4.3): These are the custom claims created to share information between parties that agree on using them and are neither registered or public claims.
 
-Registered claims
-------------
+Example Registered claims
 ```
 {
 "exp": 4743986578,  # Expiration time
