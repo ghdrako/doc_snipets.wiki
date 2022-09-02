@@ -52,3 +52,20 @@ e | The exponent for the RSA public key.
 kid | The unique identifier for the key.
 x5t | The thumbprint of the x.509 cert (SHA-1 thumbprint).
 
+
+#### Validating signature
+JWS -  a signed representation of the JWT
+a signed JWT (i.e. JWS)  has base64 encoded header, payload, and signature separated by dot (.) . Since the signature is created by using the private key, its validation requires access to the corresponding public key.
+
+A JSON Web Key (JWK) is a JSON data structure that represents a cryptographic key. A JWK Set JSON data structure as the name suggests, represents a set of JWKs.
+
+JWK will have members that are key type specific , the idea being that it provides enough information to the consumer to verify signature.
+
+
+----
+x5c means x509 certificate chain, represented as an array of certificates. The first certificate in the array is the one that contains the public key represented by this JWK.
+
+1. Reads the x5c[0] member and parses it into a Certificate
+2. Reads the public key from that cert
+3. Creates a public key from the modulus (member n) and exponent (member e) of the JWK
+4. Compares that the two keys are indeed the same
