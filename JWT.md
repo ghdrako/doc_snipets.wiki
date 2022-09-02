@@ -97,11 +97,7 @@ microservice will accept a token with the audience value ``<microservice identif
 Claim | Name | Purpose | 
 --- | --- | --- |
 iss | Issuer | Indicates who created the JWT. This is a single string and often the URI of the authentication service.
-aud | Audience |  Indicates who the JWT is for. An array of strings identifying the intended recip-
-ients of the JWT. If there is only a single value, then it can be a simple string
-value rather than an array. The recipient of a JWT must check that its identi-
-fier appears in the audience; otherwise, it should reject the JWT. Typically, this
-is a set of URIs for APIs where the token can be used.
+aud | Audience |  Indicates who the JWT is for. An array of strings identifying the intended recipients of the JWT. If there is only a single value, then it can be a simple string value rather than an array. The recipient of a JWT must check that its identifier appears in the audience; otherwise, it should reject the JWT. Typically, this is a set of URIs for APIs where the token can be used.
 iat | Issued-At | The UNIX time at which the JWT was created.
 nbf | Not-Before | The JWT should be rejected if used before this time.
 exp | Expiry | The UNIX time at which the JWT expires and should be rejected by recipients.
