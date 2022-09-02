@@ -125,6 +125,9 @@ x5c means x509 certificate chain, represented as an array of certificates. The f
 * JWS – JSON Web Signature – Officially a superset to describe JSON data structures secured with digital signatures, but the relevant part is that the spec defines the how to describe the process used for signing  – [RFC 7515](https://tools.ietf.org/html/rfc7515)
 * JWK – JSON Web Key – A mechanism for representing keys for validating JWTs – [RFC 7517](https://tools.ietf.org/html/rfc7517)
 
+JSON Web Token (JWT) is a means of representing claims to be transferred between two parties. The claims in a JWT are encoded as a JSON object that is digitally signed using JSON Web Signature (JWS) and/or encrypted using JSON Web Encryption (JWE).
+
+
 #### JWKs – JSON Web Keys
 A JSON Web Key provides a mechanism for distributing the public keys that can be used to verify JWTs. As a result, identity providers will typically provide an API endpoint to allow clients to retrieve a JWK, which they can then use to verify tokens issued by that identity provider.
 
