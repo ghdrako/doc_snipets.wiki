@@ -3,6 +3,23 @@ debuger  https://jwt.io/
 JSON Web Token (JWT) defines a container to transport data between interested parties.There are multiple applications of JWT. The OpenID Connect is one of them. In OpenID Connect the id_token is represented as a JWT. Both in securing APIs and Microservices, the JWT is used as a way to propagate and verify end-user identity.
 
 
+
+
+
+A signed JWT is known as a JWS (JSON Web Signature). **In fact a JWT does not exist itself** — either it has to be a 
+* JWS (JSON Web Signature) or a 
+* JWE (JSON Web Encryption). 
+Its like an abstract class — the JWS and JWE are the concrete implementations.
+
+### JWS representation of JWT
+
+The JSON Web Signature (JWS) is the most commonly used format of a JWT, which has
+three parts with a dot (.) separating each part.
+* The first part is known as the JSON Object Signing and Encryption (JOSE) header.
+* The second part is the claim set or the body (or payload).
+* The third part is the signature.
+
+
 JWTs consist of the following three parts:
 * ``Header`` — Composed of the type and the hashing algorithm
 * ``Payload`` — Contains the user claims
@@ -14,17 +31,6 @@ JWT typically looks like the following.
 ```
 xxxxx.yyyyy.zzzzz
 ```
-
-
-**There are multiple applications of JWT. The OpenID Connect is one of them. In OpenID Connect the id_token is represented as a JWT. Both in securing APIs and Microservices, the JWT is used as a way to propagate and verify end-user identity.**
-
-### JWS representation of JWT
-
-The JSON Web Signature (JWS) is the most commonly used format of a JWT, which has
-three parts with a dot (.) separating each part.
-* The first part is known as the JSON Object Signing and Encryption (JOSE) header.
-* The second part is the claim set or the body (or payload).
-* The third part is the signature.
 
 
 #### Header 
