@@ -46,7 +46,9 @@ To create the signature part you have to take the encoded header, the encoded pa
 JWTs can be signed using a secret (with the HMAC algorithm) or a public/private key pair using RSA or ECDSA.
 
 **Signed tokens** can verify the integrity of the claims contained within it, while **encrypted tokens** hide those claims from other parties. When tokens are signed using public/private key pairs, the signature also certifies that only the party holding the private key is the one that signed it.
-
+```
+signature = Crypto(secret, base64(header), base64(payload))
+```
 To use the HMAC SHA256 algorithm, the signature will be created in the following way:
 ```
 HMACSHA256(
@@ -147,3 +149,13 @@ Typically, as it relates to JWT verification, a JWK will look like this (though 
 JWKs were intended to allow clients to select an appropriate key for whatever JWTs are presented to them, and so most of these attributes are used to describe how to select the appropriate key. 
 
 https://redthunder.blog/2017/06/08/jwts-jwks-kids-x5ts-oh-my/
+
+
+#### Refresh Tokens
+Upon initial authentication, the user will receive two tokens (note that the names might differ per auth provider):
+1. Access Token: Your typical JSON Web Token that is sent with every request. Contains the user claim.
+2. Refresh Token: This special kind of token is persisted in a database, mostly owned by an Authentication Service of some sort. This is often not a JWT — but rather a unique hash.
+
+Access Token will be sent with every request (fetch blog posts, create blog post, add comment etcetera) and at some point the token will expired. Then, the front-end will send a refresh request with the refresh token. The auth server will generate a new Access Token (JWT) with the most up-to-date claims, and send it back to the user. The user will use this token until it’s expired, and then refresh again. Over and over.
+
+Refresh tokens can be valid for months, and that is often the case. When the refresh token expires, the user will be signed out and need to authenticate again. 
