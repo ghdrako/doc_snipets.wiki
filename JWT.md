@@ -5,6 +5,19 @@ JWTs consist of the following three parts:
 
 Those three parts—the header, payload, and signature—are separated by dots (.) and Base64 URL encoded, which makes a JWT perfect for use in HTTP requests.
 
+
+JWTs can be signed using a secret (with the HMAC algorithm) or a public/private key pair using RSA or ECDSA.
+
+**Signed tokens** can verify the integrity of the claims contained within it, while **encrypted tokens** hide those claims from other parties. When tokens are signed using public/private key pairs, the signature also certifies that only the party holding the private key is the one that signed it.
+
+To use the HMAC SHA256 algorithm, the signature will be created in the following way:
+```
+HMACSHA256(
+  base64UrlEncode(header) + "." +
+  base64UrlEncode(payload),
+  secret)
+```
+
 ```
 Token claims
 ------------
