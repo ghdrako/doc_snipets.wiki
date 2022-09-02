@@ -1,5 +1,8 @@
 debuger  https://jwt.io/  
 
+JSON Web Token (JWT) defines a container to transport data between interested parties.There are multiple applications of JWT. The OpenID Connect is one of them. In OpenID Connect the id_token is represented as a JWT. Both in securing APIs and Microservices, the JWT is used as a way to propagate and verify end-user identity.
+
+
 JWTs consist of the following three parts:
 * ``Header`` — Composed of the type and the hashing algorithm
 * ``Payload`` — Contains the user claims
@@ -11,7 +14,22 @@ JWT typically looks like the following.
 ```
 xxxxx.yyyyy.zzzzz
 ```
+
+
+**There are multiple applications of JWT. The OpenID Connect is one of them. In OpenID Connect the id_token is represented as a JWT. Both in securing APIs and Microservices, the JWT is used as a way to propagate and verify end-user identity.**
+
+### JWS representation of JWT
+
+The JSON Web Signature (JWS) is the most commonly used format of a JWT, which has
+three parts with a dot (.) separating each part.
+* The first part is known as the JSON Object Signing and Encryption (JOSE) header.
+* The second part is the claim set or the body (or payload).
+* The third part is the signature.
+
+
 #### Header 
+The JOSE header expresses the metadata related to the token, such as an algorithm used
+to sign the message.
 ```
 {
   "alg": "HS256",   # or "RS256"
@@ -38,9 +56,47 @@ Example Registered claims
 ```
 The claims enable the service to determine the identity and authorization of a client.
 
+The value of the ``exp`` attribute in the decoded JWT claim set
+(shown in figure H.3) expresses the time of expiration in seconds, which is calculated from
+1970-01-01T0:0:0Z as measured in Universal Time Coordinated (UTC). Any recipient of a JWT
+must make sure that the time represented by the exp attribute is not in the past when
+accepting a JWT. 
+
+The ``iat`` attribute in the JWT claim set expresses the time when the JWT was
+issued. That too is expressed in seconds and calculated from 1970-01-01T0:0:0Z as measured
+in UTC.
+
+The ``nbf`` (not before) attribute -  You shouldn’t start processing a JWT (or accept it
+as a valid token) before the time specified in a nbf attribute. The value of nbf is also
+expressed in seconds and calculated from 1970-01-01T0:0:0Z as measured in UTC.
+
+The ``iss`` attribute ID is set to the value sts.ecomm.com in the decoded JWT claim set, which is
+the issuer of the JWT. The JWT is signed by the issuer’s private key. In a typical microservices
+deployment within a given trust domain, all the microservices trust a single issuer. The issuer
+is also called a security token service (STS).
+
+he aud attribute
+specifies the audience of the token—in other words, the intended recipient of the token. In
+figure H.3, it’s set to the string value *.ecomm.com. The value of the aud attribute can be any
+string or an URI that’s known to the microservice or the recipient of the JWT. Each microservice
+must check the value of the aud parameter to see whether it’s known before accepting any
+JWT as valid. If you’ve a microservice called foo with the audience value foo.ecomm.com, the
+microservice should reject any JWT carrying the aud value bar.ecomm.com, for example. The
+logic in accepting or rejecting a JWT based on audience is up to the corresponding microservice
+and to the overall microservices security design. By design, you can agree that any
+microservice will accept a token with the audience value ``<microservice identifier>.ecomm.com`` or ``*.ecomm.com``, for example.
+
+
 The payload is then Base64Url encoded to form the second part of the JSON Web Token.
 
 #### Signature
+A JWS can be serialized in two formats or represented in two ways: 
+* compact serialization
+* JSON serialization.
+
+
+
+
 To create the signature part you have to take the encoded header, the encoded payload, a secret, the algorithm specified in the header, and sign that.
 
 JWTs can be signed using a secret (with the HMAC algorithm) or a public/private key pair using RSA or ECDSA.
