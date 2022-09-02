@@ -242,3 +242,16 @@ Upon initial authentication, the user will receive two tokens (note that the nam
 Access Token will be sent with every request (fetch blog posts, create blog post, add comment etcetera) and at some point the token will expired. Then, the front-end will send a refresh request with the refresh token. The auth server will generate a new Access Token (JWT) with the most up-to-date claims, and send it back to the user. The user will use this token until it’s expired, and then refresh again. Over and over.
 
 Refresh tokens can be valid for months, and that is often the case. When the refresh token expires, the user will be signed out and need to authenticate again. 
+
+#### JSON Web Encryption (JWE)
+JWE represents an encrypted message using compact serialization or JSON serialization. A JWE is called a JWT only when compact serialization is
+used. In other words, a JWT can be either a JWS or a JWE, which is compact serialized and
+used to carry different types of assertions from one place to another. JWS addresses the
+integrity and no repudiation aspects of the data contained in it, while JWE protects the data for
+confidentiality.
+A compact-serialized JWE has five parts; the parts are base64url-encodedand separated by dots (.). 
+* A JOSE header is the part of the JWE that carries metadata related to the encryption. 
+* The JWE encrypted key, 
+* initialization vector, and 
+* ciphertext and
+* authentication tag are related to the cryptographic operations performed during the encryption.
