@@ -13,7 +13,7 @@ A signed JWT is known as a JWS (JSON Web Signature). **In fact a JWT does not ex
 Its like an abstract class — the JWS and JWE are the concrete implementations.
 https://medium.facilelogin.com/jwt-jws-and-jwe-for-not-so-dummies-b63310d201a3
 
-#### JWS representation of JWT
+#### JWS Compact Serialization
 
 The JSON Web Signature (JWS) is the most commonly used format of a JWT, which has
 three parts with a dot (.) separating each part.
@@ -184,6 +184,15 @@ x5c means x509 certificate chain, represented as an array of certificates. The f
 
 
 #### Reference to RFC
+While JWT itself is just one specification (https://tools.ietf.org/html/rfc7519), it builds on a collection of standards collectively known as JSON Object Signing and Encryption (JOSE). JOSE itself consists of several related standards:
+* JSON Web Signing (JWS, https://tools.ietf.org/html/rfc7515) defines how JSON objects can be authenticated with HMAC and digital signatures.
+* JSON Web Encryption (JWE, https://tools.ietf.org/html/rfc7516) defines how to encrypt JSON objects.
+* JSON Web Key (JWK, https://tools.ietf.org/html/rfc7517) describes a standard format for cryptographic keys and related metadata in JSON.
+* JSON Web Algorithms (JWA, https://tools.ietf.org/html/rfc7518) then specifies signing and encryption algorithms to be used.
+JOSE has been extended over the years by new specifications to add new algorithms
+and options. It is common to use JWT to refer to the whole collection of specifica-
+tions, although there are uses of JOSE beyond JWTs.
+
 * JWT – JSON Web Token – The resulting signed Identity Assertion – [RFC 7519](https://tools.ietf.org/html/rfc7519)
 * JWA – JSON Web Algorithm – A set of supported algorithms for signing a JWT – [RFC 7518](https://tools.ietf.org/html/rfc7518)
 * JWS – JSON Web Signature – Officially a superset to describe JSON data structures secured with digital signatures, but the relevant part is that the spec defines the how to describe the process used for signing  – [RFC 7515](https://tools.ietf.org/html/rfc7515)
