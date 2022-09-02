@@ -38,6 +38,10 @@ xxxxx.yyyyy.zzzzz
 #### Header 
 The JOSE header expresses the metadata related to the token, such as an algorithm used
 to sign the message.
+
+The ``alg`` header identifies the JWS or JWE cryptographic algorithm that was used to
+authenticate or encrypt the contents. This is also the only mandatory header value.
+
 ```
 {
   "alg": "HS256",   # or "RS256"
@@ -104,7 +108,25 @@ exp | Expiry | The UNIX time at which the JWT expires and should be rejected by 
 sub | Subject | The identity of the subject of the JWT. A string. Usually a username or other unique identifier.
 jti | JWT ID | A unique ID for the JWT, which can be used to detect replay.
 
+Only the issuer, issued-at, and subject claims express a positive state-
+ment. The remaining fields all describe constraints on how the token can be used
+rather than making a claim. These constraints are intended to prevent certain kinds
+of attacks against security tokens, such as replay attacks in which a token sent by a genu-
+ine party to a service to gain access is captured by an attacker and later replayed so
+that the attacker can gain access. Setting a short expiry time can reduce the window of
+opportunity for such attacks, but not eliminate them. The JWT ID can be used to add
+a unique value to a JWT, which the recipient can then remember until the token
+expires to prevent the same token being replayed. Replay attacks are largely pre-
+vented by the use of TLS but can be important if you have to send a token over an
+insecure channel or as part of an authentication protocol.
 
+The issuer and audience claims can be used to prevent a different form of replay
+attack, in which the captured token is replayed against a different API than the origi-
+nally intended recipient. If the attacker replays the token back to the original issuer,
+this is known as a reflection attack, and can be used to defeat some kinds of authentica-
+tion protocols if the recipient can be tricked into accepting their own authentication
+messages. By verifying that your API server is in the audience list, and that the token
+was issued by a trusted party, these attacks can be defeated.
 
 The payload is then Base64Url encoded to form the second part of the JSON Web Token.
 
