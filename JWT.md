@@ -1,3 +1,5 @@
+debuger  https://jwt.io/  
+
 JWTs consist of the following three parts:
 * ``Header`` — Composed of the type and the hashing algorithm
 * ``Payload`` — Contains the user claims
