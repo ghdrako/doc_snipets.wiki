@@ -83,16 +83,31 @@ the issuer of the JWT. The JWT is signed by the issuer’s private key. In a typ
 deployment within a given trust domain, all the microservices trust a single issuer. The issuer
 is also called a security token service (STS).
 
-he aud attribute
-specifies the audience of the token—in other words, the intended recipient of the token. In
-figure H.3, it’s set to the string value *.ecomm.com. The value of the aud attribute can be any
+The ``aud`` attribute specifies the audience of the token—in other words, the intended recipient of the token. 
+The value of the aud attribute can be any
 string or an URI that’s known to the microservice or the recipient of the JWT. Each microservice
 must check the value of the aud parameter to see whether it’s known before accepting any
 JWT as valid. If you’ve a microservice called foo with the audience value foo.ecomm.com, the
-microservice should reject any JWT carrying the aud value bar.ecomm.com, for example. The
+microservice should reject any JWT carrying the aud value ``bar.ecomm.com``, for example. The
 logic in accepting or rejecting a JWT based on audience is up to the corresponding microservice
 and to the overall microservices security design. By design, you can agree that any
 microservice will accept a token with the audience value ``<microservice identifier>.ecomm.com`` or ``*.ecomm.com``, for example.
+
+
+Claim | Name | Purpose | 
+--- | --- | --- |
+iss | Issuer | Indicates who created the JWT. This is a single string and often the URI of the authentication service.
+aud | Audience |  Indicates who the JWT is for. An array of strings identifying the intended recip-
+ients of the JWT. If there is only a single value, then it can be a simple string
+value rather than an array. The recipient of a JWT must check that its identi-
+fier appears in the audience; otherwise, it should reject the JWT. Typically, this
+is a set of URIs for APIs where the token can be used.
+iat | Issued-At | The UNIX time at which the JWT was created.
+nbf | Not-Before | The JWT should be rejected if used before this time.
+exp | Expiry | The UNIX time at which the JWT expires and should be rejected by recipients.
+sub | Subject | The identity of the subject of the JWT. A string. Usually a username or other unique identifier.
+jti | JWT ID | A unique ID for the JWT, which can be used to detect replay.
+
 
 
 The payload is then Base64Url encoded to form the second part of the JSON Web Token.
