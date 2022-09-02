@@ -53,7 +53,7 @@ HMACSHA256(
   secret)
 ```
 
-### How JWT work
+#### How JWT work
 
 The JWT is issued by an authentication server that contains a private key for signing
 the token and a public key for validating it. The public key is known as a **JSON Web
@@ -67,7 +67,10 @@ There are multiple solutions to set up an authentication server:
 
 Step to using JWT:
 1. The client gets the JWT by authenticating to the authentication server.
-2. The client using JWT in HTTP Request to Server
+2. The client using JWT in HTTP Request to Server - Whenever the user wants to access a protected route or resource, the user agent should send the JWT, typically in the Authorization header using the Bearer schema. The content of the header should look like the following:
+```
+Authorization: Bearer <token>
+```
 3. The server gets the JSON Web Key Set (JWKS) to validate the token sent by the client. The JWKS contains the public key that is used to decrypt the signature which is then compared to the hash of the token data. If those match, the token claims can be trusted.
 
 
