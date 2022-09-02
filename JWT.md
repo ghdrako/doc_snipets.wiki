@@ -9,6 +9,7 @@ JSON Web Token (JWT) defines a container to transport data between interested pa
 A signed JWT is known as a JWS (JSON Web Signature). **In fact a JWT does not exist itself** — either it has to be a 
 * JWS (JSON Web Signature) or a 
 * JWE (JSON Web Encryption). 
+
 Its like an abstract class — the JWS and JWE are the concrete implementations.
 https://medium.facilelogin.com/jwt-jws-and-jwe-for-not-so-dummies-b63310d201a3
 
