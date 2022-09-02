@@ -33,3 +33,22 @@ Step to using JWT:
 2. The client using JWT in HTTP Request to Server
 3. The server gets the JSON Web Key Set (JWKS) to validate the token sent by the client. The JWKS contains the public key that is used to decrypt the signature which is then compared to the hash of the token data. If those match, the token claims can be trusted.
 
+
+
+The “x5c” (X.509 certificate chain) Header Parameter contains the X.509 public key certificate or certificate chain corresponding to the key used to digitally sign the JWS (JSON Web Signature).
+
+Property in the key is defined by the JWK specification [RFC 7517 Section 4](https://tools.ietf.org/html/rfc7517#section-4) or, for algorithm-specific properties, in [RFC 7518](https://tools.ietf.org/html/rfc7518)].
+
+
+
+Property name | Description
+-- | --
+alg | The specific cryptographic algorithm used with the key.
+kty | The family of cryptographic algorithms used with the key.
+use | How the key was meant to be used; sig represents the signature.
+x5c | The x.509 certificate chain. The first entry in the array is the  certificate to use for token verification; the other certificates can be  used to verify this first certificate.
+n | The modulus for the RSA public key.
+e | The exponent for the RSA public key.
+kid | The unique identifier for the key.
+x5t | The thumbprint of the x.509 cert (SHA-1 thumbprint).
+
