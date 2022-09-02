@@ -122,3 +122,28 @@ x5c means x509 certificate chain, represented as an array of certificates. The f
 * JWA – JSON Web Algorithm – A set of supported algorithms for signing a JWT – [RFC 7518](https://tools.ietf.org/html/rfc7518)
 * JWS – JSON Web Signature – Officially a superset to describe JSON data structures secured with digital signatures, but the relevant part is that the spec defines the how to describe the process used for signing  – [RFC 7515](https://tools.ietf.org/html/rfc7515)
 * JWK – JSON Web Key – A mechanism for representing keys for validating JWTs – [RFC 7517](https://tools.ietf.org/html/rfc7517)
+
+#### JWKs – JSON Web Keys
+A JSON Web Key provides a mechanism for distributing the public keys that can be used to verify JWTs. As a result, identity providers will typically provide an API endpoint to allow clients to retrieve a JWK, which they can then use to verify tokens issued by that identity provider.
+
+Typically, as it relates to JWT verification, a JWK will look like this (though technically this is a JWK Set, containing a single JWK entry):
+```
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "use": "sig",
+      "x5t": "M2maFm3VYlMBOn3GetVWGXkrKrk",
+      "kid": "SIGNING_KEY",
+      "x5c": [
+        "MIIE………(base64 encoded cert)………..zM=",
+        "MIIC………(base64 encoded cert)………..tow=="
+      ],
+      "alg": "RS256"
+    }
+  ]
+}
+```
+JWKs were intended to allow clients to select an appropriate key for whatever JWTs are presented to them, and so most of these attributes are used to describe how to select the appropriate key. 
+
+https://redthunder.blog/2017/06/08/jwts-jwks-kids-x5ts-oh-my/
