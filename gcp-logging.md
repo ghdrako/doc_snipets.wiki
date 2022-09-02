@@ -64,6 +64,16 @@ https://cloud.google.com/bigquery/docs/reference/auditlogs
 https://cloud.google.com/logging/docs/logs-based-metrics/
 https://cloud.google.com/logging/docs/logs-based-metrics/counter-metrics
 
+Create a counter metric
+```
+gcloud logging metrics create METRIC_NAME \
+      --description "METRIC_DESCRIPTION" \
+      --log-filter "FILTER"
+
+gcloud logging metrics create error_count \
+     --description "Errors in syslog." \
+     --log-filter "resource.type=gce_instance AND logName:logs/syslog AND severity>=ERROR"
+```
 
 ### Logging query language
 To write filters for sinks and logs-based metrics, you use the same syntax and expressions that are used to query your logs data.
