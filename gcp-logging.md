@@ -89,6 +89,13 @@ gcloud logging metrics update METRIC_NAME --description=DESCRIPTION --log-filter
 gcloud logging metrics delete METRIC_NAME
 ```
 
+A _metrics scope_ is a list of projects that are monitored by the project that hosts the metrics scope; the hosting project is called a _scoping project_. By default, each project hosts a metrics scope that includes only itself, so a project is a scoping project for itself. You can also create a multi-project metrics scope for the scoping project. With a multi-project metrics scope, the scoping project can see the metrics from all the projects in the metrics scope. 
+
+log-based metric types:
+* Counters: these metrics count the number of log entries that match a specified filter. 
+* Distribution: these metrics also count values, but they collect the counts into ranges of values (histogram buckets). 
+* Boolean: these metrics capture whether or not a log entry matches a specified filter.
+
 ### Logging query language
 To write filters for sinks and logs-based metrics, you use the same syntax and expressions that are used to query your logs data.
 ```
