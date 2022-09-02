@@ -10,6 +10,7 @@ A signed JWT is known as a JWS (JSON Web Signature). **In fact a JWT does not ex
 * JWS (JSON Web Signature) or a 
 * JWE (JSON Web Encryption). 
 Its like an abstract class — the JWS and JWE are the concrete implementations.
+https://medium.facilelogin.com/jwt-jws-and-jwe-for-not-so-dummies-b63310d201a3
 
 #### JWS representation of JWT
 
