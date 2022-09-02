@@ -74,6 +74,8 @@ Step to using JWT:
 
 
 
+#### Property
+
 Property in the key is defined by the JWK specification [RFC 7517 Section 4](https://tools.ietf.org/html/rfc7517#section-4) or, for algorithm-specific properties, in [RFC 7518](https://tools.ietf.org/html/rfc7518)].
 
 
