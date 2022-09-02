@@ -149,6 +149,24 @@ Typically, as it relates to JWT verification, a JWK will look like this (though 
   ]
 }
 ```
+
+```
+{
+"keys": [
+  {
+    "alg": "RS256",
+    "kty": "RSA",
+    "use": "sig",
+    "x5c": [    "..."
+    ],
+    "n": "...",
+    "e": "AQAB",
+    "kid": "NjVBRjY5MDlCMUIwNzU4RTA2QzZFMDQ4QzQ2MDAyQjVDNjk1RTM2Qg",
+    "x5t": "NjVBRjY5MDlCMUIwNzU4RTA2QzZFMDQ4QzQ2MDAyQjVDNjk1RTM2Qg"
+  }
+]}
+
+```
 JWKs were intended to allow clients to select an appropriate key for whatever JWTs are presented to them, and so most of these attributes are used to describe how to select the appropriate key. 
 
 https://redthunder.blog/2017/06/08/jwts-jwks-kids-x5ts-oh-my/
