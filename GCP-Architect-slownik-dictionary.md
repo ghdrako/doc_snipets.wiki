@@ -16,3 +16,4 @@
 * elevated - podniesiony
 * legitimately - legalnie
 * tampered - maruszony
+* indistinguishable - nie do odroznienia
