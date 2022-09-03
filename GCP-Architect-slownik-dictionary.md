@@ -15,3 +15,4 @@
 * Authorization - is the process of allowing or denying an already authenticated user to perform an operation such as creating, reading, updating, or deleting a resource.
 * elevated - podniesiony
 * legitimately - legalnie
+* tampered - maruszony
