@@ -1,0 +1,316 @@
+* https://www.timescale.com/blog/how-to-create-lots-of-sample-time-series-data-with-postgresql-generate_series/
+* https://www.timescale.com/blog/generating-more-realistic-sample-time-series-data-with-postgresql-generate_series/
+* 
+
+``generate_series()`` is a built-in PostgreSQL function that makes it easy to create ordered tables of numbers or dates.
+
+```
+SELECT * FROM generate_series(1,3);
+1
+2
+3
+```
+```
+SELECT * from generate_series(0,10,2);
+0
+2
+4
+6
+8
+10
+```
+```
+SELECT * from generate_series(
+	'2021-01-01',
+    '2021-01-02', INTERVAL '1 hour'
+  );
+
+```
+The reason we got 25 rows (representing 25 hours rather than 24 as you might expect) is that the stop value can be reached using the equal one-hour INTERVAL (the step parameter). As long as the INTERVAL can increment evenly up to the stop date, it will be included.
+
+```
+SELECT * from generate_series(
+	'2021-01-01','2021-01-02', 
+    INTERVAL '1 hour 25 minutes'
+   );
+```
+
+```
+SELECT 'Hello' as myStr, * FROM generate_series(1,3);
+myStr     | generate_series 
+---------+-----------------
+ Hello |               1
+ Hello |               2
+ Hello |               3
+```
+```
+SELECT random()*100 as CPU, * FROM generate_series(1,5);
+
+```
+
+
+#### Cartesian product
+```
+SELECT * from generate_series(1,10) a, generate_series(1,2) b;
+```
+
+```
+SELECT time, device_id, random()*100 as cpu_usage 
+FROM generate_series(
+	'2021-01-01 00:00:00',
+    '2021-01-01 11:00:00',
+    INTERVAL '1 hour'
+  ) as time, 
+generate_series(1,4) device_id;
+```
+#### Create 6 months of data with one-hour intervals, ending now()
+```
+SELECT time, device_id, random()*100 as cpu_usage 
+FROM generate_series(
+	now() - INTERVAL '6 months',
+    now(),
+    INTERVAL '1 hour'
+   ) as time, 
+generate_series(1,4) device_id;
+```
+#### Create 1 year of data with one-hour intervals, ending on a timestamp
+```
+SELECT time, device_id, random()*100 as cpu_usage 
+FROM generate_series(
+	'2021-08-01 00:00:00' - INTERVAL '6 months',
+    '2021-08-01 00:00:00',
+    INTERVAL '1 hour'
+  ) as time, 
+generate_series(1,4) device_id;
+```
+#### Create 1 year of data with one-hour intervals, beginning on a timestamp
+```
+SELECT time, device_id, random()*100 as cpu_usage 
+FROM generate_series(
+	'2020-12-15 00:00:00',
+    '2020-12-15 00:00:00' + INTERVAL '2 months',
+    INTERVAL '1 hour'
+  ) as time, 
+generate_series(1,4) device_id;
+```
+
+#### Creating more realistic numbers
+
+```
+Final value = random() * (max allowed value - min allowed value) + min allowed value
+```      
+This equation will always generate a decimal value between (and inclusive of) the min and max value. If random() returns a value of 1, the final output will equal the maximum value. If random() returns a value of 0, then the result will equal the minimum value. Any other number that random() returns will produce some output between the min and max values.
+
+
+```
+SELECT
+  time,
+  device_id,
+  round((random()* (100-3) + 3)::NUMERIC, 4) AS cpu,
+  floor(random()* (83-28) + 28)::INTEGER AS tempc
+FROM 
+	generate_series(now() - interval '1 hour', now(), interval '1 minute') AS time, 
+	generate_series(1,10,1) AS device_id;
+
+```
+This example produces a reading every minute for one hour for 10 devices. The cpu value will always fall between 3 and 100 (with four decimals of precision), and the temperature will always be an integer between 28 and 83.
+
+
+```
+/*
+ * Function to create a random numeric value between two numbers
+ * 
+ * NOTICE: We are using the type of 'numeric' in this function in order
+ * to visually return values that look like integers (no decimals) and 
+ * floats (with decimals). However, if inserted into a table, the assumption
+ * is that the appropriate column type is used. The `numeric` type is often
+ * not the correct or most efficient type for storing numbers in a table.
+ */
+CREATE OR REPLACE FUNCTION random_between(min_val numeric, max_val numeric, round_to int=0) 
+   RETURNS numeric AS
+$$
+ DECLARE
+ 	value NUMERIC = random()* (min_val - max_val) + max_val;
+BEGIN
+   IF round_to = 0 THEN 
+	 RETURN floor(value);
+   ELSE 
+   	 RETURN round(value,round_to);
+   END IF;
+END
+$$ language 'plpgsql';
+
+SELECT
+  time,
+  device_id,
+  random_between(3,100, 4) AS cpu,
+  random_between(28,83) AS temperature_c
+FROM 
+	generate_series(now() - interval '1 hour', now(), interval '1 minute') AS time, 
+	generate_series(1,10,1) AS device_id;
+```
+In general, the numeric data type will often perform worse in queries and features like compression because of how numeric  values are represented internally. We recommend avoiding numeric types in schema design whenever possible, preferring the float or integer types instead.
+
+
+### Creating more realistic text
+```
+WITH symbols(characters) as (VALUES ('ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 {}')),
+w1 AS (
+	SELECT string_agg(substr(characters, (random() * length(characters) + 1) :: INTEGER, 1), '') r_text, 'g1' AS idx
+	FROM symbols,
+generate_series(1,10) as word(chr_idx) -- word length
+	GROUP BY idx)
+SELECT
+  time,
+  device_id,
+  random_between(3,100, 4) AS cpu,
+  random_between(28,83) AS temperature_c,
+  w1.r_text AS note
+FROM w1, generate_series(now() - interval '1 hour', now(), interval '1 minute') AS time, 
+	generate_series(1,10,1) AS device_id
+ORDER BY 1,2;
+```
+
+
+```
+/*
+ * Function to create random text, of varying length
+ */
+CREATE OR REPLACE FUNCTION random_text(min_val INT=0, max_val INT=50) 
+   RETURNS text AS
+$$
+DECLARE 
+	word_length NUMERIC  = floor(random() * (max_val-min_val) + min_val)::INTEGER;
+	random_word TEXT = '';
+BEGIN
+	-- only if the word length we get has a remainder after being divided by 5. This gives
+	-- some randomness to when words are produced or not. Adjust for your tastes.
+	IF(word_length % 5) > 1 THEN
+	SELECT * INTO random_word FROM (
+		WITH symbols(characters) AS (VALUES ('ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 '))
+		SELECT string_agg(substr(characters, (random() * length(characters) + 1) :: INTEGER, 1), ''), 'g1' AS idx
+		FROM symbols
+		JOIN generate_series(1,word_length) AS word(chr_idx) on 1 = 1 -- word length
+		group by idx) a;
+	END IF;
+	RETURN random_word;
+END
+$$ LANGUAGE 'plpgsql';
+
+
+SELECT
+  time,
+  device_id,
+  random_between(3,100, 4) AS cpu,
+  random_between(28,83) AS temperature_c,
+  random_text(2,10) AS note
+FROM generate_series(now() - interval '1 hour', now(), interval '1 minute') AS time, 
+	generate_series(1,10,1) AS device_id
+ORDER BY 1,2;
+```
+
+### Creating sample JSON
+```
+WITH random_json AS (
+SELECT json_object_agg(key, random_between(1,10)) as json_data
+    FROM unnest(array['a', 'b']) as u(key))
+  SELECT json_data, generate_series(1,5) FROM random_json;
+
+json_data       |generate_series|
+----------------+---------------+
+{"a": 6, "b": 2}|              1|
+{"a": 6, "b": 2}|              2|
+{"a": 6, "b": 2}|              3|
+{"a": 6, "b": 2}|              4|
+{"a": 6, "b": 2}|              5|
+```      
+
+```
+CREATE OR REPLACE FUNCTION random_json(keys TEXT[]='{"a","b","c"}',min_val NUMERIC = 0, max_val NUMERIC = 10) 
+   RETURNS JSON AS
+$$
+DECLARE 
+	random_val NUMERIC  = floor(random() * (max_val-min_val) + min_val)::INTEGER;
+	random_json JSON = NULL;
+BEGIN
+	-- again, this adds some randomness into the results. Remove or modify if this
+	-- isn't useful for your situation
+	if(random_val % 5) > 1 then
+		SELECT * INTO random_json FROM (
+			SELECT json_object_agg(key, random_between(min_val,max_val)) as json_data
+	    		FROM unnest(keys) as u(key)
+		) json_val;
+	END IF;
+	RETURN random_json;
+END
+$$ LANGUAGE 'plpgsql';
+
+SELECT random_json();
+SELECT device_id, random_json() FROM generate_series(1,5) device_id; # because we kept the same random output mechanism from the random_text() example, not every row includes JSON.
+```
+
+```
+SELECT
+  time,
+  device_id,
+  random_between(3,100, 4) AS cpu,
+  random_between(28,83) AS temperature_c,
+  random_text(2,10) AS note,
+  random_json(ARRAY['building','rack'],1,20) device_location
+FROM generate_series(now() - interval '1 hour', now(), interval '1 minute') AS time, 
+	generate_series(1,10,1) AS device_id
+ORDER BY 1,2;
+```
+
+### how to create data that mimics a desired shape or trend
+
+``row_number() over()`` window function allows us to return the row number of a result set, and can utilize the ORDER BY and PARTITION keywords to further determine the row values.
+
+```
+SELECT ts, row_number() over(order by time) AS rownum
+FROM generate_series('2022-01-01','2022-01-05',INTERVAL '1 day') ts;
+```
+``row_number() over()`` requires PostgreSQL (and any other SQL database) to process the query results twice to add the values correctly. Therefore, it's very useful, but also very expensive as datasets grow. 
+
+``generate_series()`` is a [Set Returning Function (SRF)](https://www.postgresql.org/docs/current/functions-srf.html). Like the results from a table, set data can be JOINed and queried. Additionally, PostgreSQL provides the WITH ORDINALITY clause that can be applied to any SRF to generate an additional, incrementing BIGINT column. The best part? It doesn't require a second pass through the data in order to generate this value!
+
+```
+SELECT ts AS time, rownum
+FROM generate_series('2022-01-01','2022-01-05',INTERVAL '1 day') WITH ORDINALITY AS t(ts,rownum);
+```
+
+``WITH ORDINALITY`` is more more efficient, but you can accomplish the same results using ``row_number() over()``
+
+#### Counters with reset
+
+, we can use the incrementing row number and after some period of time, reset the count and start over using the modulus operator (%).
+
+– This example resets the counter every 10 rows 
+```
+WITH counter_rows AS (
+	SELECT ts, 
+		CASE WHEN rownum % 10 = 0 THEN 10
+		     ELSE rownum % 10 END AS row_counter
+	FROM generate_series(now() - INTERVAL '5 minutes', now(), INTERVAL '1 second') WITH ORDINALITY AS t(ts, rownum)
+)
+SELECT ts, row_counter
+FROM counter_rows;
+```    
+
+#### Increasing trend over time
+```
+SELECT ts, (10 + 10 * random()) * rownum as value FROM generate_series
+       ( '2020-01-01'::date
+       , '2021-12-31'::date
+       , INTERVAL '1 day') WITH ORDINALITY AS t(ts, rownum);
+```
+
+#### Simple cycles (sine wave)
+```
+–- subtract 1 from the row number for wave to start
+-- at zero radians and produce a more representative chart
+SELECT  ts,
+ cos(rownum-1) as value
+FROM generate_series('2021-01-01','2021-01-30',INTERVAL '1 day') WITH ORDINALITY AS t(ts, rownum);
+```      
+    
