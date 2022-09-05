@@ -1,4 +1,6 @@
 ### psql
+
+* Tips https://psql-tips.org/psql_tips_all.html
 ```
 psql -d mydb -U myuser              - connect to postgresql on local host
 psql -h myhost -d mydb -U myuser    - connect to postgresql on remote host
