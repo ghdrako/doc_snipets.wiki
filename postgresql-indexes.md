@@ -1,3 +1,12 @@
+```
+CREATE INDEX index_name ON table_name [USING method]
+(
+    column_name [ASC | DESC] [NULLS {FIRST | LAST }],
+    ...
+);
+```
+method such as btree, hash, gist, spgist, gin, and brin. PostgreSQL uses btree by default.
+
 rebuild invalid indexes
 two choices:
 * Use the REINDEX command (not suggested);
@@ -35,6 +44,19 @@ create index concurrently "index12" on test using btree (id, subject_name);
 create unique index concurrently "index14" on test using btree (id);
 create index concurrently "index15" on toy using btree(availability) where availability is true;
 create index concurrently on employee ((lower (name)));
+```
+```
+SELECT
+    tablename,
+    indexname,
+    indexdef
+FROM
+    pg_indexes
+WHERE
+    tablename LIKE 'c%'
+ORDER BY
+    tablename,
+    indexname;
 
 \d employee;  
 ```
