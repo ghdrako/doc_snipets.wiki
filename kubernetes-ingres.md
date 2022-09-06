@@ -2,7 +2,30 @@
 
 An ingress controller is a service where all the incoming traffic land. Once it lands, traffic is forwarded to the respective application based on rules.
 
-creating ingress rules
+Standard Kubernetes Ingress solutions provide load balancing only at layer 7 (HTTP or HTTPS traffic) and route transactions from outside of the cluster to Services within the cluster.
+
+An Ingress cannot work without an Ingress controller. The Ingress controller evaluates the collection of rules defined by an Ingress that determine traffic routing. One example of a production-grade Ingress controller is the F5 NGINX Ingres Controler
+
+```
+$ minikube addons enable ingress
+$ kubectl get pods -n ingress-nginx
+```
+
+The Ingress controller runs as a Pod in the namespace ingress-nginx:
+
+Ingress rules
+
+Rules defined by an Ingress object follow the three criteria
+<!--StartFragment-->
+
+Type | Example | Description
+-- | -- | --
+An optional host | mycompany.abc.com | If a host is provided, then the rules apply to that host. If no host is defined, then all inbound HTTP(S) traffic is handled.
+A list of paths | /corellian/api | Incoming traffic must match the host and path to correctly forward the traffic to a Service.
+The backend | corellian:8080 | A combination of Service name and port.
+
+
+
 ```
 apiVersion: v1
 kind: Service
