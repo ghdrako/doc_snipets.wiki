@@ -16,6 +16,48 @@ detect invalid indexes
 ```
 SELECT * FROM pg_class, pg_index WHERE pg_index.indisvalid = false AND pg_index.indexrelid = pg_class.oid;
 ```
+
+### Performance index creation https://www.cybertec-postgresql.com/en/postgresql-parallel-create-index-for-better-performance/
+The best tuning method for creating indexes is a very high value for ``maintenance_work_mem``.
+```
+SET maintenance_work_mem TO '4 GB';
+```
+
+In PostgreSQL 11 parallel index creation is on by default. The 
+parameter in charge for this issue is called 
+max_parallel_maintenance_workers, which can be set in postgresql.conf:
+```
+SHOW max_parallel_maintenance_workers;
+```
+```
+SET max_parallel_maintenance_workers TO 0; # no multicore indexing is available
+SET max_parallel_maintenance_workers TO 2;
+
+ALTER TABLE t_demo SET (parallel_workers = 4);
+SET max_parallel_maintenance_workers TO 4;
+```
+
+Set PostgreSQL to use larger checkpoint distances
+postgresql.conf to the following values:
+```
+checkpoint_timeout = 120min
+max_wal_size = 50GB
+min_wal_size = 80MB
+```
+Those settings can be activated by reloading the config file:
+```
+SELECT pg_reload_conf();
+```
+Using tablespaces in PostgreSQL to speed up indexing
+```
+CREATE TABLESPACE indexspace LOCATION '/ssd1/tabspace1';
+CREATE TABLESPACE sortspace LOCATION '/ssd2/tabspace2';
+SET temp_tablespaces TO sortspace;
+CREATE INDEX idx6 ON t_demo (data) TABLESPACE indexspace;
+```
+
+
+
 ### Create Index Concurrently (CIC) https://www.enterprisedb.com/blog/explaining-create-index-concurrently
 An index created concurrently will not lock the table against writes, which means you can still insert or update new rows. In order to execute the (slightly slower) index creation, Postgres will do the following:
 * Scans the table once to build the index;
