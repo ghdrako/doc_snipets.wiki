@@ -1,5 +1,47 @@
 * https://devopscube.com/setup-prometheus-monitoring-on-kubernetes/
 
+An ingress controller is a service where all the incoming traffic land. Once it lands, traffic is forwarded to the respective application based on rules.
+
+creating ingress rules
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: apache-svc
+spec:
+  selector:
+    app: apache
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+```
+```
+kubectl create -f apache-svc.yaml command. Proceed with creating ingress rules. The following is the YAML for it.
+```
+```
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: apache
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx-example
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: apache-svc
+            port:
+              number: 8080
+```
+Once this is created, the ingress controller is told that whatever traffic is coming for domain apache.mario.com should be routed to the apache service. 
+
+
 Ingress is a native Kubernetes resource like pods, deployments, etc. Using ingress, you can maintain the DNS routing configurations. The ingress controller does the actual routing by reading the routing rules from ingress objects stored in etcd.
 
 Without Kubernetes ingress, to expose an application to the outside world, you will add a service Type Loadbalancer to the deployments.
