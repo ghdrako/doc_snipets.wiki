@@ -26,6 +26,21 @@ The config file has two main sections.
 * The first with global indicates how often to scrape (to read information from the targets) and other general configuration values.
 * The second, scrape_config, describes what to scrape from, and the main parameter is targets. Here, we need to configure all our targets. This one in particular needs to be described by its external IP, which will be the IP from your computer.
 
+2. Start container
+```
+docker run -p 9090:9090  -v /full/path/to/file/prometheus.yml:/etc/prometheus/prometheus.yml prom/prometheus
+```
+3. Querying Prometheus
+Prometheus has its own query system, called PromQL.
+
+```
+rate(django_http_requests_latency_seconds_by_view_method_count[1m])
+sum(rate(django_http_requests_latency_seconds_by_view_method_count[1m])) by (method)
+histogram_quantile(0.95, rate(django_http_requests_latency_seconds_by_view_method_bucket[5m])) # plot histogram 0.95 quantile over a period of 5 minutes
+```
+
+#### Alerting https://prometheus.io/docs/alerting/latest/overview/
+
 
 
 https://devopscube.com/setup-prometheus-monitoring-on-kubernetes/
