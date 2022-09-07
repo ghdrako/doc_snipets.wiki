@@ -214,4 +214,8 @@ AND    connamespace = '<schema_name>'::regnamespace
 ORDER  BY conrelid::regclass::text, contype DESC;
 
 
+ALTER TABLE ONLY TEST
+    ADD CONSTRAINT con_id PRIMARY KEY (con_id);
+alter table TEST drop constraint IF exists con_id;
+
 ```
