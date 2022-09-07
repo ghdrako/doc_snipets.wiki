@@ -203,3 +203,13 @@ FROM pg_catalog.pg_user
 ORDER BY role_name desc;
 	
 ````
+PK Constraints in schema
+```
+ SELECT conrelid::regclass AS table_name,
+       conname AS primary_key, 
+       pg_get_constraintdef(oid) 
+FROM   pg_constraint 
+WHERE  contype = 'p' 
+AND    connamespace = '<schema_name>'::regnamespace   
+ORDER  BY conrelid::regclass::text, contype DESC;
+```
