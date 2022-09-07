@@ -66,6 +66,9 @@ CREATE SCHEMA test_schema;
 
 \di          - list indexes
 
+select * from pg_indexes where tablename not like 'pg%';
+select tablename,indexname,tablespace,indexdef  from pg_indexes where tablename = 'your_table_name';
+
 \dx+ pg_trgm - show info about extension
 ````
 ----------------
