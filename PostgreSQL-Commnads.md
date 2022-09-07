@@ -209,7 +209,9 @@ PK Constraints in schema
        conname AS primary_key, 
        pg_get_constraintdef(oid) 
 FROM   pg_constraint 
-WHERE  contype = 'p' 
+WHERE  contype = 'p' -- p - primary key u - unique f -foreign key 
 AND    connamespace = '<schema_name>'::regnamespace   
 ORDER  BY conrelid::regclass::text, contype DESC;
+
+
 ```
