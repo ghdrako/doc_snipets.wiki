@@ -31,5 +31,13 @@ logger.info('This is an info message')
 logger.debug('This is a debug message, not to be displayed')
 ```
 
+
+
+### Detecting expected errors
+
+
 ### Handlers https://docs.python.org/3/howto/logging.html#useful-handlers.
 * ``StreamHandler`` - the destination of the stream to be sys.stdout
+* ``FileHandler`` to send the logs to a file
+* ``SysLogHandler`` to send logs to a syslog destination
+* ``TimeRotatingFileHandler``, which rotates the logs based on time, meaning it stores the last defined time, and archives older versions.
