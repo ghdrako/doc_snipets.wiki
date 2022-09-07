@@ -401,3 +401,17 @@ Create directory structure
 ```
 mkdir -p modules/gcs-static-website-bucket
 ```
+
+Repeat command !
+```
+​​history
+!<number associated with the command>
+​​!1​  # rerun first command in history
+​​!!​  # rerun the most recent command
+```
+This comes in handy if you execute a command that should have been run with ``sudo``:
+```
+​$ ​​mkdir​​ ​​/var/website​
+mkdir: /var/website: Permission denied
+​$ ​​sudo​​ ​​!!​
+```
