@@ -34,6 +34,77 @@ logger.debug('This is a debug message, not to be displayed')
 
 
 ### Detecting expected errors
+```
+import logging
+import requests
+URL = 'https://httpbin.org/status/500'
+response = requests.get(URL)
+status_code = response.status_code
+if status_code != 200:
+    logging.error(f'Error accessing {URL} status code {status_code}')
+```
+he https://httpbin.org/ service, a simple HTTP request and response service that can be used to test code. In particular, the https://httpbin.org/status/<code> endpoint returns the specified status code, making it easy to generate errors.
+
+### Capturing unexpected errors
+```
+import logging
+import requests
+URL = 'https://httpbin.org/status/500'
+logging.info(f'GET {URL}')
+response = requests.ge(URL)
+status_code = response.status_code
+if status_code != 200:
+    logging.error(f'Error accessing {URL} status code {status_code}')
+```
+By default in Python, it will show the error and stack trace in the stdout. When the code is executed as part of a web server, this is sometimes enough to send these messages as ERROR logs, depending on how the configuration is set up.
+
+
+If you need to create a script that needs to be running endlessly and is protected against any unexpected errors, be sure to use a ``try..except`` block as it's generic, so any possible exception will be captured and handled.
+
+```
+import logging
+import requests
+from time import sleep
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+while True:
+    
+    try:
+        sleep(3)
+        logging.info('--- New request ---')
+    
+        URL = 'https://httpbin.org/status/500'
+        logging.info(f'GET {URL}')
+        response = requests.ge(URL)
+        scode = response.status_code
+        if scode != 200:
+            logger.error(f'Error accessing {URL} status code {scode}')
+    except Exception as err:
+        logger.exception(f'ERROR {err}')
+```
+```
+while True:
+    try:
+        code
+    except Exception as err:
+        logger.exception(f'ERROR {err}')
+```
+The try..except block is inside the loop, so even if there's an error, the loop will be uninterrupted. If there's any error, except Exception will capture it, no matter what the exception is.
+
+Any unexpected error should be logged as ERROR
+
+### Log strategies
+
+Log level | Action to take | Comments
+-- | -- | --
+DEBUG | None. | Not tracked. Only useful while developing.
+INFO | None. | INFO logs show generic information about the flow of the actions in the app to help track systems.
+WARNING | Track the number of logs. Alert on raising levels. | WARNING logs track errors that are automatically fixed, like retries to connect to an external service, or fixable format errors in a database. A sudden increase may require investigation.
+ERROR | Track the number of logs. Alert on raising levels. Review all errors. | ERROR logs track errors that can't be recovered. A sudden increase may require immediate action. All of them should be periodically reviewed to fix common occurrences and mitigate them, perhaps moving them to WARNING level.
+CRITICAL | Immediate response. | CRITICAL logs indicate a catastrophic failure in the application. A single one indicates the system is not working at all and can't recover.
+
+
+
 
 
 ### Handlers https://docs.python.org/3/howto/logging.html#useful-handlers.
