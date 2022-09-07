@@ -402,7 +402,7 @@ Create directory structure
 mkdir -p modules/gcs-static-website-bucket
 ```
 
-#### Repeat command !
+#### Repeat command using !
 ```
 ​​history
 !<number associated with the command>
@@ -415,3 +415,18 @@ This comes in handy if you execute a command that should have been run with ``su
 mkdir: /var/website: Permission denied
 ​$ ​​sudo​​ ​​!!​
 ```
+#### Switching Between Directories
+* ``pushd`` - changes your current working directory and adds it to a directory stack, or a list of directories. 
+* ``popd`` - removes the first entry from the stack, and then changes your location to the new first entry:
+
+```
+$ ​​dirs​​ ​​-v​
+
+0  /usr/bin
+1  /tmp
+2  /var
+3  ~
+
+pushd​​ ​​+2 #  Jump to the /var folder and moves the /var folder to the top of the stack.
+cd​​ ​​~3    #  switch to an entry in the stack, but this does modify the stack
+
