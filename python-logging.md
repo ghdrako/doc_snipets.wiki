@@ -1,3 +1,5 @@
+https://docs.python.org/3/library/logging.html.
+
 ```
 import logging
 # Generate two logs with different severity levels
