@@ -30,3 +30,6 @@ logger.warning('This is a warning message')
 logger.info('This is an info message')
 logger.debug('This is a debug message, not to be displayed')
 ```
+
+### Handlers https://docs.python.org/3/howto/logging.html#useful-handlers.
+* ``StreamHandler`` - the destination of the stream to be sys.stdout
