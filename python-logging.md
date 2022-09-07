@@ -103,7 +103,7 @@ WARNING | Track the number of logs. Alert on raising levels. | WARNING logs trac
 ERROR | Track the number of logs. Alert on raising levels. Review all errors. | ERROR logs track errors that can't be recovered. A sudden increase may require immediate action. All of them should be periodically reviewed to fix common occurrences and mitigate them, perhaps moving them to WARNING level.
 CRITICAL | Immediate response. | CRITICAL logs indicate a catastrophic failure in the application. A single one indicates the system is not working at all and can't recover.
 
-
+In web applications, as a rule of thumb, ERROR logs should only be created when the status code is one of the 50X variants (like 500, 502, and 503). Remember that the 40X errors mean that the sender has a problem, while 50X means that the application has the problem, and it's your team's responsibility to fix it.
 
 
 
