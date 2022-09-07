@@ -68,6 +68,7 @@ CREATE SCHEMA test_schema;
 
 select * from pg_indexes where tablename not like 'pg%';
 select tablename,indexname,tablespace,indexdef  from pg_indexes where tablename = 'your_table_name';
+SELECT * FROM pg_indexes WHERE  schemaname = 'public';
 
 \dx+ pg_trgm - show info about extension
 ````
