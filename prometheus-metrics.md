@@ -21,4 +21,11 @@ scrape_configs:
       # 192.168.1.196 IS AN EXAMPLE THAT WON'T WORK IN YOUR SYSTEM
       - targets: ["192.168.1.196:8000"]
 ```
+
+The config file has two main sections. 
+* The first with global indicates how often to scrape (to read information from the targets) and other general configuration values.
+* The second, scrape_config, describes what to scrape from, and the main parameter is targets. Here, we need to configure all our targets. This one in particular needs to be described by its external IP, which will be the IP from your computer.
+
+
+
 https://devopscube.com/setup-prometheus-monitoring-on-kubernetes/
