@@ -61,6 +61,7 @@ web.yml
 ```
 basic_auth_users:
     admin: $2b$12$hNf2lSsxfm0.i4a.1kVpSOVyBCfIB51VRjgBUyv6kdnyTlgWj81Ay
+           $2b$12$8errM8Agm72K0oixYxnXnOwzwkKrrG6s.domrKXGI5zkQTMY1DZyS pko123
 ```
 ```
 $ promtool check web-config web.yml
