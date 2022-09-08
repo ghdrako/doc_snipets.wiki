@@ -44,3 +44,26 @@ histogram_quantile(0.95, rate(django_http_requests_latency_seconds_by_view_metho
 
 
 https://devopscube.com/setup-prometheus-monitoring-on-kubernetes/
+
+## Basic loggin https://prometheus.io/docs/guides/basic-auth/
+```
+import getpass
+import bcrypt
+
+password = getpass.getpass("password: ")
+hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+print(hashed_password.decode())
+```
+```
+$ python3 gen-pass.py
+```
+web.yml
+```
+basic_auth_users:
+    admin: $2b$12$hNf2lSsxfm0.i4a.1kVpSOVyBCfIB51VRjgBUyv6kdnyTlgWj81Ay
+```
+```
+$ promtool check web-config web.yml
+web.yml SUCCESS
+```
+
