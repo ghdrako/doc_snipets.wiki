@@ -1,3 +1,4 @@
+https://www.postgresql.org/docs/current/plpgsql.html
 ### Storage function
 ```
 CREATE FUNCTION repeat(times integer, s text)
