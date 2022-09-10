@@ -39,3 +39,24 @@ END $$;
 -- call it
 CALL check_commit(10);
 ```
+
+### Iterations
+* unconditional loop, which is repeated infinitely until an explicit EXIT is invoked. EXIT forces the current loop to stop immediately and can be subject to a Boolean condition specified by a WHEN predicate
+
+```
+testdb=> DO $code$
+ DECLARE
+   counter int := 0;
+ BEGIN
+   LOOP
+      counter := counter + 1;
+      RAISE INFO 'This is the % time I say HELLO!', counter;
+      EXIT WHEN counter > 3;
+   END LOOP;
+
+   RAISE INFO 'Good bye';
+ END $code$;
+
+INFO:  This is the 1 time I say HELLO!
+INFO:  This is the 2 time I say...
+```
