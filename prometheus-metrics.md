@@ -1,4 +1,10 @@
-prometheus
+Most monitoring systems use a pushing mechanism where clients (applications /servers) are responsible for pushing their metric data to a centralized collection platform (server). In contrast to a “push” mechanic system, Prometheus is relying on targets (applications/servers) providing simple HTTP endpoints that its data retrieval workers can pull/scrape from.
+
+* It works by pulling(scraping) real-time metrics from applications on a regular cadence by sending HTTP requests on metrics endpoints of applications.
+* It gives the Client libraries that can be used to instrument custom applications including Go, Python, Ruby, Node.js, Java, .NET, Haskell, Erlang, and Rust.
+* It collects data from application services and hosts, then compresses and stores them in a time-series database.
+* For situations where pulling metrics is not feasible (e.g. short lived jobs) Prometheus provides a Pushgateway that allows applications to still push metric data if required.
+
 
 Prometheus uses the **pulling** approach to metrics generation. That means that any system that produces metrics will run its own internal Prometheus client that keeps track of metrics.
 
@@ -69,3 +75,25 @@ $ promtool check web-config web.yml
 web.yml SUCCESS
 ```
 
+### Configuring Prometheus
+configuration file: prometheus.yml
+
+```
+Chapter 1: Installation and Getting Started
+Listing 1.11: The default Prometheus configuration file
+global:
+scrape_interval: 15s
+evaluation_interval: 15s
+alerting:
+alertmanagers:
+-static_configs:
+-targets:
+# -alertmanager:9093
+rule_files:
+# -"first_rules.yml"
+# -"second_rules.yml"
+scrape_configs:
+-job_name: 'prometheus'
+static_configs:
+-targets: ['localhost:9090']
+```
