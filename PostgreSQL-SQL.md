@@ -48,5 +48,16 @@ INSERT INTO todos_2021
             SELECT * FROM ah_well;
 
 ````
+CTE as a table
+```
+WITH a(x) AS (
+  VALUES ('è'),('é')
+) SELECT *
+FROM a
+
+```
+
+
+
 
 https://pgdash.io/blog/postgres-tips-and-tricks.html
