@@ -2,6 +2,9 @@
 * https://www.timescale.com/blog/generating-more-realistic-sample-time-series-data-with-postgresql-generate_series/
 * 
 
+There are also some commercial tools used to generate application-specific test data for PostgreSQL. They are available at http://www.sqlmanager.net/products/postgresql/datagenerator and http://www.datanamic.com/datagenerator/index.html.
+
+
 ``generate_series()`` is a built-in PostgreSQL function that makes it easy to create ordered tables of numbers or dates.
 
 ```
