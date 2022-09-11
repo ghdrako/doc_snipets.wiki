@@ -22,6 +22,7 @@ LOAD CSV
   $$;
 ```
 ```
+$ cat /tmp/file.csv
 Header, with a © sign
 "2.6.190.56","2.6.190.63","33996344","33996351","GB","United Kingdom"
 "3.0.0.0","4.17.135.31","50331648","68257567","US","United States"
