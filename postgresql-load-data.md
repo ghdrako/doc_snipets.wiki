@@ -1,5 +1,12 @@
+### COPY
+
+
 ### file_fdw contrib module
 it lets you create a virtual table that will parse the text file every time it is scanned. 
+
+### pg_restore
+The pg_restore utility has an option to reload data in parallel, -j number_of_threads, though this is only possible if the dump was produced using the custom pg_dump format.
+
 
 ### EDB*Loader
 https://www.enterprisedb.com/docs/epas/latest/epas_compat_tools_guide/02_edb_loader/.
