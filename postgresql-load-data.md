@@ -1,3 +1,9 @@
+### file_fdw contrib module
+it lets you create a virtual table that will parse the text file every time it is scanned. 
+
+### EDB*Loader
+https://www.enterprisedb.com/docs/epas/latest/epas_compat_tools_guide/02_edb_loader/.
+
 ### pgloader
 pgloader copes gracefully with errors. The ``COPY`` command loads all rows in a single transaction, so only a single error is enough to abort the load. pgloader breaks down an input file into reasonably sized chunks and loads them piece by piece. If some rows in a chunk cause errors, then pgloader will split it iteratively until it loads all the good rows and skips all the bad rows, which are then saved in a separate rejects file for later inspection. This behavior is very convenient if you have large data files with a small percentage of bad rows – for instance, you can edit the rejects, fix them, and finally, load them with another pgloader run.
 
