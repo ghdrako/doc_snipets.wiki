@@ -123,6 +123,28 @@ This example produces a reading every minute for one hour for 10 devices. The cp
 
 
 ```
+(random()*(2*10^9))::integer
+(random()*(9*10^18))::bigint
+(random()*100.)::numeric(5,2)
+repeat('1',(random()*40)::integer)  -- For a random-length string, up to a maximum length
+substr('abcdefghijklmnopqrstuvwxyz',1, (random()*25)::integer) -- For a random-length substring
+ARRAY['one','two','three'])[0.5+random()*3] -- random string from a list of strings
+
+SELECT key
+      ,(random()*100.)::numeric(4,2)
+      ,repeat('1',(random()*25)::integer)
+FROM generate_series(1,10) AS f(key);
+
+-- use random ordering
+SELECT key
+      ,(random()*100.)::numeric(4,2)
+      ,repeat('1',(random()*25)::integer)
+  FROM generate_series(1,10) AS f(key)
+ ORDER BY random() * 1.0;
+```
+
+
+```
 /*
  * Function to create a random numeric value between two numbers
  * 
