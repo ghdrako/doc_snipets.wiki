@@ -54,3 +54,20 @@ list the triggers on a particular table
 ```
 SELECT tgname FROM pg_trigger, pg_class WHERE tgrelid=pg_class.oid AND relname='table_name';
 ```
+
+### Event trigger
+Event triggers can only be created by super users and will be called for all DDL statements, executed by any user.
+
+Example using event trigger to enforce naming:
+```
+CREATE EVENT TRIGGER enforce_naming_conventions
+ON ddl_command_end
+EXECUTE FUNCTION check_object_names();
+```
+The check_object_names() function can then access the details of newly created objects using a query like this
+```
+SELECT object_identity
+FROM pg_event_trigger_ddl_command()
+WHERE NOT in_extension
+   AND command_tage LIKE 'CREATE%';
+```
