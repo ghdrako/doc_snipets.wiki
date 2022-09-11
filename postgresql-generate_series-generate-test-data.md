@@ -20,6 +20,12 @@ SELECT * from generate_series(0,10,2);
 10
 ```
 ```
+SELECT date(t)                     
+FROM generate_series(now(),
+  now() + '1 week', '1 day') AS f(t);
+```
+
+```
 SELECT * from generate_series(
 	'2021-01-01',
     '2021-01-02', INTERVAL '1 hour'
