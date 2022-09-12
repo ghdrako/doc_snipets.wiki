@@ -112,3 +112,33 @@ scrape_configs:
 ### Pushgateway
 A pushgateway serves as an intermediary between jobs and Prometheus. The pushgateway gets metrics from these jobs and pushes them to the Prometheus server.
 https://prometheus.io/docs/practices/pushing/
+
+### Prometheus clients
+You can use client libraries to expose metrics on an endpoint that can be scraped by Prometheus using HTTP requests.
+There are several language options you can select. You can find a complete list at https://prometheus.io/docs/instrumenting/clientlibs/.
+The idea behind the client libraries is to implement an endpoint that gets all the metrics that you need from the host and exposes them using HTTP. Then, Prometheus can scrap them by connecting to the endpoint through HTTP requests.
+
+### Exporters
+You can expose metrics from endpoints using exporters. These are pieces of software that have been developed either by the external community or the Prometheus GitHub organization – these are called official exporters.
+
+You can find lists of all the available exporters at 
+* https://prometheus.io/docs/instrumenting/exporters/ and 
+* https://github.com/prometheus/prometheus/wiki/Default-port-allocations.
+
+#### Exporters for messaging systems
+To export messages from MQTT brokers using either https://github.com/inovex/mqtt_blackbox_exporter or https://github.com/hikhvar/mqtt2prometheus.
+These exporters will let you subscribe to MQTT topics and expose them so that they canbbe scraped by Prometheus.
+
+RabbitMQ, you can find the official exporter at https://www.rabbitmq.com/prometheus.html. This exporter doesn’t expose messages from devices. Instead, it provides the state of the RabbitMQ service by showing metrics such as queues, consumers, connections, and so on.
+
+
+### Data model
+Every metric has a metric name to identify it and can have one or many key/value pairs called labels.
+```
+<metric name>{<label name>=<label value>, ...}
+```
+#### Metric types
+* Counter
+* Gauge
+* Histogram
+* 
