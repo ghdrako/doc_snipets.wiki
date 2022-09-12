@@ -15,3 +15,13 @@ psql "sslmode=verify-ca sslrootcert=server-ca.pem \
 psql -1 -f myscript.sql
 psql --single-transaction -f myscript.sql
 ```
+
+### Execute script to exit in first error
+The default mode for the psql script tool is to continue processing when it finds an error.
+```
+psql -f test.sql -v ON_ERROR_STOP=on
+```
+or in initial line of script:
+```
+\set ON_ERROR_STOP on
+```
