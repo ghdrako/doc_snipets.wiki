@@ -138,6 +138,10 @@ kubectl create job hello --image=busybox:1.28 -- echo "Hello World"
 # create a CronJob that prints "Hello World" every minute
 kubectl create cronjob hello --image=busybox:1.28   --schedule="*/1 * * * *" -- echo "Hello World"
 
+# remov jobs 
+kubectl -n acp delete jobs --field-selector status.successful=1
+
+
 kubectl explain pods                           # get the documentation for pod manifests
 
 # Create multiple YAML objects from stdin
