@@ -9,3 +9,9 @@ psql "sslmode=verify-ca sslrootcert=server-ca.pem \
       hostaddr=01.23.45.67 \
       user=postgres dbname=postgres"
 ```
+
+#### Execute scripy as single transaction
+```
+psql -1 -f myscript.sql
+psql --single-transaction -f myscript.sql
+```
