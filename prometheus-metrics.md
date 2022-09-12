@@ -97,3 +97,18 @@ scrape_configs:
 static_configs:
 -targets: ['localhost:9090']
 ```
+
+### Scraping configuration 
+* https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+
+Once you have configured one or more endpoints, you must scrap them from the Prometheus server.
+```
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['endpoint-host-or-ip:9090']
+```
+
+### Pushgateway
+A pushgateway serves as an intermediary between jobs and Prometheus. The pushgateway gets metrics from these jobs and pushes them to the Prometheus server.
+https://prometheus.io/docs/practices/pushing/
