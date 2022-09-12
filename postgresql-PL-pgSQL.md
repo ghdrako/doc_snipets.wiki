@@ -61,7 +61,7 @@ $$;
 
 CALL annual_pay_rise(2);
 ```
-
+Implementation of restart mechanism
 ```
 CREATE TABLE job_status
 (id bigserial not null primary key,status text not null,restartdata bigint);
