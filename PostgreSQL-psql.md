@@ -30,3 +30,28 @@ or in initial line of script:
 ```
 \set ON_ERROR_STOP on
 ```
+
+When you run psql, a startup file will be executed, sometimes called a profile file. You can place your psql commands in that startup file to customize your environment. Adding ON_ERROR_STOP to your profile will ensure that this setting is applied to all psql sessions:
+```
+$ $EDITOR ~/.psqlrc
+```
+\set ON_ERROR_STOP
+
+You can forcibly override this and request psql to execute without a startup file using -X
+
+
+N_ERROR_STOP is one of some special variables that affects the way psql behaves. The full list is available at the following URL: https://www.postgresql.org/docs/current/static/app-psql.html#APP-PSQL-VARIABLES.
+
+
+### Using psql variables - user defined
+```
+\set tabname mytable
+\set colname mycol
+\set colval 'myval'
+
+ALTER TABLE :tabname ADD COLUMN :colname text;
+UPDATE :tabname SET :colname = :'colval';
+```
+```
+psql -v tabname=mytab2 -f vartest.sql
+```
