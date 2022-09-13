@@ -262,7 +262,37 @@ process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 23
 ```
 This operation shows that we have effectively filtered the results of the instant vector, which is fundamental for alerting
 
+Moreover, we can use the bool modifier to not only return all matched time series but also modify each returned sample to become 1 or 0, depending on whether the sample would be kept or dropped by the comparison operator.
 
+Using the bool modifier is the only way to compare scalars; for example, ``42 == bool 42``.
+Therefore, we can apply the same query with the bool modifier to our previous example:
+```
+process_open_fds{job="hey-service"} > bool 10
+```
+This would return the following:
+```
+process_open_fds{instance="172.17.0.10:8000", job="hey-service"} 0
+process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 1
+```
 
-
-
+#### Vector matching
+Vector matching, as the name implies, is an operation only available between vectors.
+* One-to-one
+Since binary operators require two operands, as we described previously, when vectors of the same size and label set are located on each side of one operator, that is, one-to-one, samples with the exact same label/value pairs are matched together, while the metric name and all non-matching elements are dropped.
+We'll start by using the following instant vectors:
+```
+node_filesystem_avail_bytes{instance="172.17.0.13:9100", job="node-exporter-service", mountpoint="/Users"} 100397019136
+node_filesystem_avail_bytes{instance="172.17.0.13:9100", job="node-exporter-service", mountpoint="/data"} 14120038400
+node_filesystem_size_bytes{instance="172.17.0.13:9100", job="node-exporter-service", mountpoint="/Users"} 250685575168
+node_filesystem_size_bytes{instance="172.17.0.13:9100", job="node-exporter-service", mountpoint="/data"} 17293533184
+```
+We'll then apply the following operation:
+```
+node_filesystem_avail_bytes{} / node_filesystem_size_bytes{} * 100
+```
+This will return the resulting instant vector:
+```
+{instance="172.17.0.13:9100", job="node-exporter-service", mountpoint="/Users"} 40.0489813060515
+{instance="172.17.0.13:9100", job="node-exporter-service", mountpoint="/data"} 81.64923991971679
+```
+It might be useful to aggregate vectors with mismatching labels. In those situations, you can apply the ``ignoring`` keyword right after the binary operator to ignore the specified labels. Additionally, it is also possible to restrict which labels from both sides should be used in matching by using the on keyword after the binary operator.
