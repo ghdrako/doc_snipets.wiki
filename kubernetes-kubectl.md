@@ -141,6 +141,11 @@ kubectl create cronjob hello --image=busybox:1.28   --schedule="*/1 * * * *" -- 
 # remov jobs 
 kubectl -n acp delete jobs --field-selector status.successful=1
 
+# Delete jobs with status failed
+kubectl -n acp delete job $(kubectl -n acp get job -o=jsonpath='{.items[?(@.status.failed==1)].metadata.name}')
+
+
+
 
 kubectl explain pods                           # get the documentation for pod manifests
 
