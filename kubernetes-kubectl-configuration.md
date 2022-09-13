@@ -24,4 +24,11 @@ access_token=$(gcloud auth application-default print-access-token)
 
 
 ````
+```
+apiVersion: v1
+clusters:
+- cluster:
+    insecure-skip-tls-verify: true
+    server:
+```
 
