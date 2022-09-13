@@ -173,6 +173,27 @@ The way Prometheus stores collected data locally can be seen as a three-part pro
 * Instant vectors
 * Range vectors
 
+#### Label matchers
+Matchers are employed to restrict a query search to a specific set of label values. Four available label matcher operators: ``=, !=, =~, and !~``
+
+Example
+```
+mode="idle", mode="iowait", mode="irq", mode="nice", mode="softirq", mode="steal", mode="user", mode="system"
+
+node_cpu_seconds_total{cpu="0"}
+node_cpu_seconds_total{cpu!="0"}
+```
+Operators ``=~ and !~`` are PromQL matchers for this operation and they both accept RE2 type regex syntax. 
+```
+node_cpu_seconds_total{mode=~"(system|user)"}
+```
+Prometheus provides a way to negate the regex matcher, by using ``!~``. This matcher excludes results that match the expression and allows all the remaining time series.
+```
+node_cpu_seconds_total{mode!~"(system|user)"}
+```
+
+
+
 #### Layout
 Data is organized into a series of directories (blocks) containing the data chunks, the LevelDB index for that data, a meta.json file with human-readable information about the block, and tombstones for data that's no longer required. Each one of these blocks represents a database.
 
