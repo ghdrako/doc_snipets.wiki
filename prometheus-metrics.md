@@ -296,3 +296,44 @@ This will return the resulting instant vector:
 {instance="172.17.0.13:9100", job="node-exporter-service", mountpoint="/data"} 81.64923991971679
 ```
 It might be useful to aggregate vectors with mismatching labels. In those situations, you can apply the ``ignoring`` keyword right after the binary operator to ignore the specified labels. Additionally, it is also possible to restrict which labels from both sides should be used in matching by using the on keyword after the binary operator.
+
+* Many-to-one and one-to-many
+to perform operations where the element of one side is matched with several elements on the other side of the operation.
+If the higher cardinality is on the left-hand side of the operation, you can use the group_left modifier after either on or ignoring; if it's on the right-hand side, then group_right should be applied. The group_left operation is commonly used for its ability to copy labels over from the right side of the expression.
+#### Logical operators
+```
+node_filesystem_size_bytes and node_filesystem_size_bytes < 200000
+node_filesystem_avail_bytes > 200000 or node_filesystem_avail_bytes < 2500000
+node_filesystem_avail_bytes unless node_filesystem_avail_bytes < 200000
+```
+the ``unless`` logical operator will return the elements from the first expression that do not match the label name/value pairs from the second. In set theory, this is called a complement. Practically speaking, this operator works in the opposite way to and, which means it can also be used as an ``if not``
+statement.
+
+#### Aggregation operators
+<!--StartFragment-->
+
+
+
+Operator | Description | Requirements
+sum | Sums the elements |  
+min | Selects the minimum element |  
+max | Selects the maximum element |  
+avg | Calculates the average of the elements |  
+stddev | Calculates the standard deviation of the elements |  
+stdvar | Calculates the standard variance of the elements |  
+count | Counts the number of elements |  
+count_values | Counts the number of elements with the same value |  
+bottomk | The lower k elements by sample | Requires the number of elements (k) as a scalar
+topq | The higher k elements by sample value | Requires the number of elements (k) as a scalar
+quantile | Calculates the quantile of the elements | Requires the quantile (0 ≤ φ ≤ 1) definition as a scalar
+
+The operators that require a parameter (such as count_values, bottomk, topk, and quantile) need to specify it before the vector expression. There are two available modifiers to use in conjunction with aggregation operators that take a list of label names: without allows you to define which labels to aggregate away, effectively dropping those labels from the resulting vector, while by does exactly the opposite; that is, it allows you to specify which labels to keep from being aggregated. Only a single modifier can be used per aggregation operator. These modifiers will influence which dimensions will be aggregated by the operators.
+
+```
+sum(rate(http_requests_total[5m]))
+sum by (handler) (rate(http_requests_total[5m]))
+```
+
+#### Functions https://prometheus.io/docs/prometheus/latest/querying/functions/
+PromQL has almost 50 different functions for a variety of use cases, such as math; sorting; counter, gauge and histogram manipulation; label transformations; aggregations over time; type conversions; and finally, date and time functions.
+
