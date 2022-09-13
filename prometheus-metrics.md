@@ -167,6 +167,10 @@ The way Prometheus stores collected data locally can be seen as a three-part pro
 * **Write ahead log** - a write-ahead log (WAL) in disk keeps the state of the in-memory data so that it can be replayed if Prometheus, for any reason, crashes or restarts.
 * **Disk** - After the two-hour time window, the chunks get written to disk. These chunks are immutable and, even though data can be deleted, it's not an atomic operation. Instead, tombstone files are created with the information of the data that's no longer required.
 
+#### Layout
+Data is organized into a series of directories (blocks) containing the data chunks, the LevelDB index for that data, a meta.json file with human-readable information about the block, and tombstones for data that's no longer required. Each one of these blocks represents a database.
+
+
 ### PromQL
 * Selectors
 * Label matchers
@@ -191,10 +195,74 @@ Prometheus provides a way to negate the regex matcher, by using ``!~``. This mat
 ```
 node_cpu_seconds_total{mode!~"(system|user)"}
 ```
+#### Instant vectors
+Instant vector selectors are named as such because they return a list of samples, relative to the query evaluation time, for the time series that match them. This list is called an instant vector, as it's a result at a given instant. A sample is a data point of a time series, composed of a value and a timestamp. This timestamp, in most cases, reflects the time when the scrape occurred and that value was ingested, with the exception of metrics pushed to the Pushgateway, which, due to their nature, will never have timestamps. However, if functions are applied or operations are performed on the time series, the timestamp for the instant vector samples will reflect the query time and not the ingested time.
+
+The way instant vectors operate – by only returning the most recent samples relative to query time that match the selector - means that Prometheus will not return time series that are considered stale. A stale marker (a special kind of sample that marks that time series as stale) is inserted when either the originating target disappears from the discovery mechanism, or if they are not present in the scrape after the last successful one where they existed. A time series with a stale marker as its last sample will not be returned when using instant vector selectors.
+
+Every example in the Label Matchers section was an instant vector selector, and so every result was an instant vector.
+
+
+#### Range vectors
+A range vector selector is similar to an instant vector selector, but it returns a set of samples for a given time range, for each time series that matches it. 
+
+To define a range vector selector query, you have to set an instant vector selector and append a range using square brackets ``[ ]``.
+
+Abbreviation | Unit
+-- | --
+s | Seconds
+m | Minutes
+h | Hours
+d | Days
+w | Weeks
+y | Years
+
+Example
+```
+http_requests_total{code="200"}[2m]
+```
+#### The offset modifier
+The offset modifier allows you to query data in the past. This means that we can offset the query time of an instant or range vector selector relative to the current time. It is applied on a per-selector basis, which means that offsetting one selector but not another effectively unlocks the ability to compare current behavior with past behavior for each of the matched time series. To use this modifier, we need to specify it right after the selector and add the offset time.
+
+Example
+```
+http_requests_total{code="200"}[2m] offset 1h
+```
+
+#### Subqueries
+```
+max_over_time(rate(http_requests_total{handler="/health", instance="172.17.0.9:8000"}[5m])[1h:1m])
+```
+
+Component | Description
+rate(http_requests_total{handler="/health", instance="172.17.0.9:8000"}[5m]) | The inner query to be run, which in this case is aggregating five minutes' worth of data into an instant vector.
+[1h | Just like a range vector selector, this defines the size of the range relative to the query evaluation time.
+:1m] | The resolution step to use. If not defined, it defaults to the global evaluation interval
+max_over_time | The subquery returns a range vector, which is now able to become the argument of this aggregation operation over time.
+
+
+Subqueries are fairly expensive to evaluate, so it is strongly discouraged to use them for dashboarding, as recording rules would produce the same result given enough time. Similarly, they should not be used in recording rules for the same reason. Subqueries are best suited for exploratory querying, where it is not known in advance which aggregations are needed to be looked at over time.
+
+#### Operators
+PromQL allows the use of binary, vector matching, and aggregation operators.
+* Binary operators
+Example
+we have the following instant vector:
+```
+process_open_fds{instance="172.17.0.10:8000", job="hey-service"} 8
+process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 23
+```
+To that, we apply a comparison operator such as the following:
+```
+process_open_fds{job="hey-service"} > 10
+```
+The result will be as follows:
+```
+process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 23
+```
+This operation shows that we have effectively filtered the results of the instant vector, which is fundamental for alerting
 
 
 
-#### Layout
-Data is organized into a series of directories (blocks) containing the data chunks, the LevelDB index for that data, a meta.json file with human-readable information about the block, and tombstones for data that's no longer required. Each one of these blocks represents a database.
 
 
