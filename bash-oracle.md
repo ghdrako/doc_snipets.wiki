@@ -40,6 +40,31 @@ exit;
 EOF
 ```
 
+```
+sqlplus -s /nolog << EOF
+CONNECT admin/password;
+
+whenever sqlerror exit sql.sqlcode;
+set echo off 
+set heading off
+
+@pl_script_1.sql
+@pl_script_2.sql
+
+exit;
+EOF 
+```
+
+
+
+Redirect the output to a log file to look for errors
+```
+sqlplus -s <<EOF>> LOG_FILE_NAME user/passwd@host/db
+#Your SQL code
+EOF
+```
+
+
 
 
 #### Checking the Database is Up
