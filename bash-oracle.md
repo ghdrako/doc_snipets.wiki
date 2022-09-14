@@ -14,6 +14,12 @@ else
 fi
 
 ```
+```
+sqlplus /nolog @your_script.sql
+```
+
+
+
 Send parameter from bash to sql
 ```
 file-with-sql-1.sql:
