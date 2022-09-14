@@ -13,3 +13,5 @@ Zabbix monitors the main parameters of the [hardware hosts](https://www.virtuozz
 * web monitoring of the user dashboard and JCA (availability, response time, download speed)
 * web monitoring critical internal platform parameters (statistics, billing, etc.)
 * other kinds of [web monitoring](https://www.zabbix.com/documentation/current/manual/web_monitoring)
+
+**Zabbix proxy** is a process that may collect monitoring data from one or more monitored devices and send the information to the Zabbix server, essentially working on behalf of the server. All collected data is buffered locally and then transferred to the Zabbix server the proxy belongs to.
