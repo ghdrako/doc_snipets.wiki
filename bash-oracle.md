@@ -17,7 +17,25 @@ fi
 ```
 sqlplus /nolog @your_script.sql
 ```
+```
+#!/usr/bin/env bash
+username="username"
+password="XXXXXXXXXXX"
+db_ip="ipaddress"
+port="1521"
+sid=""
+schema="schema"
 
+
+echo "
+
+select * from $schema.$tablename ;
+## you can place all your queries here.
+commmit;
+exit
+" | sqlplus -s "$username/$password@$db_ip:$port/$sid"
+
+```
 
 
 Send parameter from bash to sql
