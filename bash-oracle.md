@@ -14,6 +14,18 @@ else
 fi
 
 ```
+Send parameter from bash to sql
+```
+file-with-sql-1.sql:
+ select * from users where username='&1';
+
+#!/bin/bash
+MY_USER=bob
+sqlplus <user>/<password> @file-with-sql-1.sql $MY_USER
+
+```
+
+
 
 ```
 sqlplus /nolog << EOF
