@@ -1,3 +1,6 @@
+In Kubernetes, [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) is a native object that allows you to access your services externally by defining a set of rules. Using a reverse proxy, an [Ingress controller](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/) implements these defined rules and routes external traffic to your services.
+
+
 * https://devopscube.com/setup-prometheus-monitoring-on-kubernetes/
 
 An ingress controller is a service where all the incoming traffic land. Once it lands, traffic is forwarded to the respective application based on rules.
