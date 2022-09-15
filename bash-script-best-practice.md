@@ -1,8 +1,10 @@
-1. Shebang
+1. **Shebang**
 ```
 #!/usr/bin/env bash
 ```
-2. Fail fast https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
+2. **Fail fast**
+https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
+
 Normally Bash does not care if some command failed, returning a non-zero exit status code.
 ```
 set -Eeuo pipefail
@@ -53,7 +55,7 @@ fi
 * ``-E``  -e without -E will cause an ERR trap to not fire in certain scenarios
 
 
-#### Try to clean up
+3. **Try to clean up**
 ```
 trap cleanup SIGINT SIGTERM ERR EXIT
 
@@ -63,7 +65,7 @@ cleanup() {
 }
 ```
 
-#### Parse any parameters
+4. **Parse any parameters**
 ```
 parse_params() {
   # default values of variables set from params
@@ -95,8 +97,21 @@ parse_params() {
   return 0
 }
 ```
+5. **Display helpful help**
+```
+usage() {
+  cat << EOF # remove the space between << and EOF, this is due to web plugin issue
+Usage: $(basename "${BASH_SOURCE[0]}") [-h] [-v] [-f] -p param_value arg1 [arg2...]
 
-### Use template
+Script description here.
+
+...
+EOF
+  exit
+}
+```
+6. [ShellCheck](https://github.com/koalaman/shellcheck) linter
+7. **Use template**
 * https://gist.github.com/m-radzikowski/53e0b39e9a59a1518990e76c2bff8038
 * https://github.com/pforret/bashew
 * https://gitlab.com/methuselah-0/bash-coding-utils.sh
