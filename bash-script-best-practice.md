@@ -51,3 +51,53 @@ fi
 * ``-x`` causes bash to print each command before executing it. This can be a great help when trying to debug a bash script failure.
 
 * ``-E``  -e without -E will cause an ERR trap to not fire in certain scenarios
+
+
+#### Try to clean up
+```
+trap cleanup SIGINT SIGTERM ERR EXIT
+
+cleanup() {
+  trap - SIGINT SIGTERM ERR EXIT
+  # script cleanup here
+}
+```
+
+#### Parse any parameters
+```
+parse_params() {
+  # default values of variables set from params
+  flag=0
+  param=''
+
+  while :; do
+    case "${1-}" in
+    -h | --help) usage ;;
+    -v | --verbose) set -x ;;
+    --no-color) NO_COLOR=1 ;;
+    -f | --flag) flag=1 ;; # example flag
+    -p | --param) # example named parameter
+      param="${2-}"
+      shift
+      ;;
+    -?*) die "Unknown option: $1" ;;
+    *) break ;;
+    esac
+    shift
+  done
+
+  args=("$@")
+
+  # check required params and arguments
+  [[ -z "${param-}" ]] && die "Missing required parameter: param"
+  [[ ${#args[@]} -eq 0 ]] && die "Missing script arguments"
+
+  return 0
+}
+```
+
+### Use template
+* https://gist.github.com/m-radzikowski/53e0b39e9a59a1518990e76c2bff8038
+* https://github.com/pforret/bashew
+* https://gitlab.com/methuselah-0/bash-coding-utils.sh
+* https://github.com/GhostWriters/DockSTARTer/blob/master/main.sh
