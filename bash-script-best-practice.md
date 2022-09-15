@@ -2,8 +2,52 @@
 ```
 #!/usr/bin/env bash
 ```
-2. Fail fast
+2. Fail fast https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
 Normally Bash does not care if some command failed, returning a non-zero exit status code.
 ```
 set -Eeuo pipefail
 ```
+* ``-e`` option will cause a bash script to exit immediately when a command fails. you can append a command with ``|| true`` for those rare cases where you don’t want a failing command to trigger an immediate exit.
+
+```
+#!/bin/bash
+set -e
+
+foo || true
+$(ls foobar) || true
+echo "bar"
+
+# output
+# ------
+# line 4: foo: command not found
+# ls: foobar: No such file or directory
+# bar
+```
+Failing commands in a conditional statement will not cause an immediate exit
+```
+#!/bin/bash
+set -e
+
+# we make 'ls' exit with exit code 1 by giving it a nonsensical param
+if ls foobar; then
+  echo "foo"
+else
+  echo "bar"
+fi
+
+# output
+# ------
+# ls: foobar: No such file or directory
+# bar
+```
+
+
+
+
+* ``-o pipefail`` - The bash shell normally only looks at the exit code of the last command of a pipeline. It causes the ``-e`` option to only be able to act on the exit code of a pipeline’s last command. This particular option sets the exit code of a pipeline to that of the rightmost command to exit with a non-zero status, or to zero if all commands of the pipeline exit successfully.
+
+* ``-u`` This option causes the bash shell to treat unset variables as an error and exit immediately. 
+
+* ``-x`` causes bash to print each command before executing it. This can be a great help when trying to debug a bash script failure.
+
+* ``-E``  -e without -E will cause an ERR trap to not fire in certain scenarios
