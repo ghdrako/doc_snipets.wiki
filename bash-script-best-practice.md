@@ -116,3 +116,4 @@ EOF
 * https://github.com/pforret/bashew
 * https://gitlab.com/methuselah-0/bash-coding-utils.sh
 * https://github.com/GhostWriters/DockSTARTer/blob/master/main.sh
+* https://github.com/xshoji/bash-script-starter
