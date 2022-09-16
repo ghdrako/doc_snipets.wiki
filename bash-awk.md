@@ -26,6 +26,13 @@ FS = "[':\t]"
 awk 'BEGIN { print "Hello, world" }' # BEGIN pattern specifies actions that are performed before the first line of input is read.
 ```
 
+
+```
+awk '{if (length!=850) { print NR}}' MRCP20160428_2
+awk '{if (length!=850) { print }}' MRCP20160428_2 > bledne_linie.txt
+awk '{print length}' MRCP20160427_2|sort|uniq -
+```
+
 ```
 awk -F',' '{print $17,$15,$18,$16}' flightdelays.csv # select and change order of column
 awk -F',' '{print $17"___"$15"---"$18","$16}' flightdelays.csv |head
