@@ -97,6 +97,15 @@ parse_params() {
   return 0
 }
 ```
+4. Check that arguments are of the correct type
+Easy way to check if an argument is numeric
+```
+if ! [ "$1" -eq "$1" 2> /dev/null ]
+then
+  echo "ERROR: $1 is not a number!"
+  exit 1
+fi
+```
 5. **Display helpful help**
 ```
 usage() {
@@ -117,3 +126,16 @@ EOF
 * https://gitlab.com/methuselah-0/bash-coding-utils.sh
 * https://github.com/GhostWriters/DockSTARTer/blob/master/main.sh
 * https://github.com/xshoji/bash-script-starter
+
+8. Check if needed files actually exist
+```
+if [ ! -f $1 ]; then
+    echo "$1 -- no such file"
+fi
+
+9. Variable Annotations
+Bash allows for a limited form of variable annotations. The most important ones are:
+  * local (for local variables inside a function)
+  * readonly (for read-only variables)
+
+```
