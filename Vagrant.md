@@ -332,9 +332,9 @@ Stage 3 - Booting the system
            
 In project directory is .vagrant directory.It's place where Vagrant stores ID and some other informationa 
 about the guest OS
------------------------------------------------------
-Configuring VM
 
+### Configuring VM
+```
 v.gui = true
 v.memory = 4096  Verify memory in Guest OS: free m or cat /proc/meminfo or sudo lshw
 v.cpu = 2
@@ -358,20 +358,15 @@ checksum veryfication in box-es
 config.vm.box_download_checsum_type = "sha256"
 config.vm.box_download_checsum = "01234567890"
 config.vm.box = "http://..../apache-v1.0.0.box"
+```
+Calculating checsum in windows ``openssl dgst -sha256 filename.box``
 
-Calculating checsum in windows openssl dgst -sha256 filename.box
-
-
-
-
-------------------------------------------------------
-Problems
+#### Problems
+```
 vagrant up --debug
-
-
-------------------------------------------------------
-Multimachine settings
-
+```
+#### Multimachine settings
+```
 Vagrant.configure("2") do |config|
   config.vm.provision "shell", inline: "echo Hello"
 
@@ -383,21 +378,22 @@ Vagrant.configure("2") do |config|
     db.vm.box = "ubuntu/trusty32"
   end
 end
+```
 
 
----
-Controling multiple machines
-
+#### Controling multiple machines
+```
 vagrant ssh web or vagrant ssh db
 vagrant up web or vagrant up db
-
+```
 
 private network can be used to make a private network between multiple machines and the host.
----
+
 Specifing primary machine to use when specific machine is not specified in eg. vagrant up
 config.vm.define "web", primary: true do |web|
----
-Autostart Machines
+
+#### Autostart Machines
+```
 vagrant reload  -- restart VMa np. po zmianach w Vagrantfile
 config.vm.define "web"
 config.vm.define "db"
@@ -405,11 +401,7 @@ config.vm.define "db_follower", autostart: false
 
 vagrant up start only web and db
 vagrant up db_follower - manualy force start "db_follower" machine
-------------------------------------------------------
-
-
-
-
+```
 
 
 Ctrl+V zaznacza blok w Vim
