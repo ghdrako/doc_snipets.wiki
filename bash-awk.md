@@ -17,10 +17,27 @@ echo a b c d | awk 'BEGIN { one = 1; two = 2 } { print $(one + two) }'  # print 
 ### Field Splitting
 FS = "[':\t]"
 
+#### Escape sequence
+Sequence | Description
+---- | ----
+\ddd | Character represented as 1 to 3 digit octal value
+\xhex | Character represented as hexadecimal value[3]
+\c | Any literal character c (e.g., \" for ")[4]
+#### Variable
+Variable is an identifier that references a value. Each variable has a string and numeric value and awk use the appropriate value based on the context expresion.(String that not consist of numbers have numeric value 0) Awk automaticaly inicialize variable to empty string, which acyt like 0 if used as a number.
 
 
+```
+# Count blank lines in file
+/^$/ {
+print ++x
+}
+END {
+print x
+}
 
-
+awk -f awkscr test
+```
 
 ```
 awk 'BEGIN { print "Hello, world" }' # BEGIN pattern specifies actions that are performed before the first line of input is read.
