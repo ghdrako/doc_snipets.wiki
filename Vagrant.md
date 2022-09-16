@@ -321,10 +321,10 @@ git status
 ```
 vagrant status
 ```
-* running  - vagrant up
-* poweroff - vagrant halt
-* saved    - vagrant suspend - zamrozenie vagrant resume - odmrozenie
-* not created - in twho situation befor vagrant up and after vagrant destroy
+* running  - ``vagrant up``
+* poweroff - ``vagrant halt``
+* saved    - ``vagrant suspend`` - zamrozenie ``vagrant resume`` - odmrozenie
+* not created - in two situation befor ``vagrant up`` and after ``vagrant destroy``
 * aborted
 
 
