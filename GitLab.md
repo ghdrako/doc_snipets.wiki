@@ -13,3 +13,13 @@ git config core.sshCommand "ssh -o IdentitiesOnly=Yes -i ~/.ssh/private-key-file
 ```
 
 ```
+
+### Refreshing Fork
+https://forum.gitlab.com/t/refreshing-a-fork/32469
+
+GitLab Repository Mirror
+Navigate into Settings > Repository > Mirroring repositories.
+* Add the upstream URL
+* Mirror direction: Pull
+* Tick Only mirror protected branches (optional)
+This feature is available in the Premium tier: [Pull from a remote repository | GitLab](https://docs.gitlab.com/ee/user/project/repository/mirror/pull.html)
