@@ -4,6 +4,10 @@ Vagrant:
 * Supervisor to run virtual machine
 * Work with VirtualBox(For Vagrant VirtualBox is provider) Vagrant acts as a wrapper for VirtualBox
 * Writen in Ruby
+
+
+
+
 Providers:  
 * VirtualBox,
 * VMWare(Fusion and Workstation),
@@ -141,6 +145,7 @@ vagrant ssh   -- uwaga dziala ale w consoli bashowej np Gita,CygWin,MinGW
 ```
 
 ### Zarzadzanie box-ami
+Every VM start from box. Box is a file from each VM is created
 * vbox - is VM starting point
 * packer - narzedzie do tworzenia swoich box-ow
 * https://vagrantcloud.com  - tool to discover and distribute vboxes
