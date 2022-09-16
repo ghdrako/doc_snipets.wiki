@@ -201,8 +201,8 @@ config.vm.synced.folder ".","/vagrant", type "rsync", rsync__exclude: ".git/"
 To monior change in host folder use rsync_auto set to true      
 
 
-2.  NFS,SMB
-NFS:
+3.  NFS,SMB 
+  * NFS:
 ```
 config.vm.network "private_network", type "dhcp"
 config.vm.synced.folder ".","/vagrant", type "nfs"  - nfs dziala tylko z private network. 
@@ -210,7 +210,7 @@ config.vm.synced.folder ".","/vagrant", type "nfs"  - nfs dziala tylko z private
 Is not default avaliable on Windows host, Vagrant ignore type: nfs. We can change this by
 install vagrant-winnfsd plugin.   
 
-SMB:
+   * SMB:
 ```
 config.vm.synced.folder ".","/vagrant", type "smb"
 ```
@@ -224,18 +224,23 @@ Vagrant.configure("2") do |config|
 ...
   config.vm.provision "NAME OF PROVISIONER" ...
 end
+```
+
+#### Provisioners:
+* shell,
+* puppet,
+* ansible,
+* chef-solo 
 
 
-Provisioners:shell,puppet,ansible,chef-solo 
-
-
-Shell script
+#### Shell script
+```
 Vagrant.configure("2") do |config|
   config.vm.box = "hashicorp/precise32"
   config.vm.provision :shell, path: "bootstrap.sh"
 end
-
-
+```
+```
 vagrant up --provision - boot system and run provisioner even if were already applied
 vagrant up --np-provision - turn off provisioner even if is first time vagrant up executed
 vagrant up --provision-with x,y,z
@@ -259,8 +264,9 @@ config.vm.network "private_network", type: "dhcp"
 All guest machinnes running on host can communicate withch each other  because they share IP address space.IP
 are private the traffic from remote machines is not routed to or from the guests.When boot the machine 
 with private network, Vagrant create a new network interface in the host's configuration.
+```
 ifconfig
-
+```
 The interface are not removed even you shout down VM's. To remove interface from the host:
 ```
 VBoxManage hostonlyif remove vboxnet0
