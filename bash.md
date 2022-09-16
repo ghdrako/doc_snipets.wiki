@@ -32,6 +32,16 @@ echo Hello, $Name!
 date | tee file1 file2
 uptime | tee -a file2
 ```
+### Default value
+```
+A=${A:-hello} # if A is undefined or empty set hello
+
+FOO="${VARIABLE:-default}"  # If variable not set or null, use default.
+# If VARIABLE was unset or null, it still is after this (no assignment done).
+
+FOO="${VARIABLE:=default}"  # If variable not set or null, set it to default.
+```
+
 ### Redirection
 ```
 exec > filename # redirects stdout to the designated file
