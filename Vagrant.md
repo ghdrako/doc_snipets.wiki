@@ -128,15 +128,15 @@ wget -O [FILENAME] [URL]
 * http://www.vagrantbox.es
 
 Most important boxes:
-Hashicorp: http://atlas.hashicorp.com/hasicorp
-Puppetlabs: http://atlas.hashicorp.com/puppetlabs
+* Hashicorp: http://atlas.hashicorp.com/hasicorp
+* Puppetlabs: http://atlas.hashicorp.com/puppetlabs
             http://puppet-vagrant-boxes.puppetlabs.com
             http://github.com/puppetlabs/puppet-vagrant-boxes
-Chef: http://atlas.hashicorp.com/chef
+* Chef: http://atlas.hashicorp.com/chef
       http://chef.github.io/bento/
       http://github.com/chef/bento
-Ubuntu: http://atlas.hashicorp.com/ubuntu
-        http://cloud-images.ubuntu.com/vagrant/  
+* Ubuntu: http://atlas.hashicorp.com/ubuntu
+          http://cloud-images.ubuntu.com/vagrant/  
 
 ### SSH
 VM user i haslo: vagrant
