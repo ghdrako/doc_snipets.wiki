@@ -253,8 +253,8 @@ vagrant reload --provision
 Three way to communicate with VM
 1. Port forwarding
 ```
-config.vm.network :forwarded_port, guest: 80, host: 8080, host_ip: "127.0.0.1", auto_correct: true  -- host_ip # forwardowanie portu tylko dla lokalnej maszyny/hosta, 
-```                                                                                   bez tego z dowolnej co moze byc niebezpieczne
+config.vm.network :forwarded_port, guest: 80, host: 8080, host_ip: "127.0.0.1", auto_correct: true  -- host_ip # forwardowanie portu tylko dla lokalnej maszyny/hosta, bez tego z dowolnej co moze byc niebezpieczne
+````                                                                                 
 2. Private network
 You can communicate with multiple guest. Can be configured manually or by VirtualBox build-in DHCP server
 ```
