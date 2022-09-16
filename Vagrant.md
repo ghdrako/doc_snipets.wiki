@@ -398,9 +398,10 @@ vagrant up web or vagrant up db
 
 private network can be used to make a private network between multiple machines and the host.
 
-Specifing primary machine to use when specific machine is not specified in eg. vagrant up
+Specifing primary machine to use when specific machine is not specified in eg. ``vagrant up``
+```
 config.vm.define "web", primary: true do |web|
-
+```
 #### Autostart Machines
 ```
 vagrant reload  -- restart VMa np. po zmianach w Vagrantfile
@@ -413,7 +414,7 @@ vagrant up db_follower - manualy force start "db_follower" machine
 ```
 
 
-Ctrl+V zaznacza blok w Vim
+``Ctrl+V`` zaznacza blok w Vim
 
 Vagrantfile - informacje jak startowac VM - mozna odblokowac GUI wtedy bedzie widoczne okno VirtualBoxa
                                             przydane bo widac wiecej komunikatow o bledach
@@ -421,25 +422,17 @@ Vagrantfile - informacje jak startowac VM - mozna odblokowac GUI wtedy bedzie wi
 
 
 
-
-vagrant suspend   -- hibernate VM wykonujemy w katalogu gdzie Vagrant file aby bylo wiadomo o ktory VM chodzi
-vagrant resume    --odhibernovanie VM
-
-vagrant halt -- shutdown VM
-
-
-
-
-
-
+```
+vagrant suspend   # hibernate VM wykonujemy w katalogu gdzie Vagrant file aby bylo wiadomo o ktory VM chodzi
+vagrant resume    # odhibernovanie VM
+vagrant halt      # shutdown VM
 vagrant destroy
-
 vagrant -h  --help
-
 vagrant status - czy maszyna wirtualna jest uruchomina
-
+```
 
 vbox - is VM starting point
+
 packer - narzedzie do tworzenia swoich box-ow
 
 
@@ -447,7 +440,7 @@ packer - narzedzie do tworzenia swoich box-ow
 np hashicorp/precise32 - vbox provided by hashicorp contain 32-b ubuntu 12.04
                          that has Chef/Puppet preinstalled.
 
-
+```
 vagrant box add precise32 http://files.vagrantup.com/precise32.box - sciagnie box do lokalnego repozytorim box-ow
 
 vagrant box -h info o opcjach zarzadzania swoimi prywatnymi boxami
@@ -456,68 +449,66 @@ vagrant box repackage  -- jesli chemy wyeksportowac na inny komputer vboxas
                           np. jesli nie mamy dostepu do internetu
 
 vagrant package - packages a currently running VirtualBox environment into a re-usable box
-np. 1) init and up the existing box first
-    2) vagrant package --output vagrant_example.box
-    --base NAME - Instead of packaging a VirtualBox machine that Vagrant manages, this will package a VirtualBox machine that VirtualBox manages. NAME should be the name or UUID of the machine from the VirtualBox GUI.
+```
+np. 
+1. init and up the existing box first
+2. ``vagrant package --output vagrant_example.box --base NAME``  # Instead of packaging a VirtualBox machine that Vagrant manages, this will package a VirtualBox machine that VirtualBox manages. NAME should be the name or UUID of the machine from the VirtualBox GUI.
 
 
-Veewee -  narzedzie do budowy VMow od podstaw z instalek ISO   
-Packer - jak wyzej bardziej dobra dokumentacja
-chef and puppet - tools for provisioning software packages and system configuration
+* Veewee -  narzedzie do budowy VMow od podstaw z instalek ISO   
+* Packer - jak wyzej bardziej dobra dokumentacja
+* chef and puppet - tools for provisioning software packages and system configuration
 
-
-
-
-
-
+```
 vagrant init ubuntu/trusty64 --minimal
+```
 
+For Virtual Box provider, the logs are stored at ``~/VirtualBox VMs/vagrant_box_name/Logs``
 
-
-For Virtual Box provider, the logs are stored at ~/VirtualBox VMs/vagrant_box_name/Logs
-
---------------------------------------------------------------------------------------------------
-------------------------------------------------------
-How to Create a Vagrant Base Box from an Existing One
-------------------------------------------------------
-#1) Make the Box as Small as possible,
+#### How to Create a Vagrant Base Box from an Existing One
+1. Make the Box as Small as possible,
+```
 sudo apt-get clean                       # remove APT cache
 sudo dd if=/dev/zero of=/EMPTY bs=1M     # “zero out” the drive (this is for Ubuntu)
 sudo rm -f /EMPTY
 cat /dev/null > ~/.bash_history && history -c && exit #clear the Bash History and exit the VM
-#2) Repackage the VM into a New Vagrant Box
+2. Repackage the VM into a New Vagrant Box
+```
 vagrant package --output mynew.box
-#3) Add the Box into Your Vagrant Install
+```
+3. Add the Box into Your Vagrant Install
+```
 vagrant box add mynewbox mynew.box
-#4) delete and remove the Vagrant file we built this box from.
+```
+4. delete and remove the Vagrant file we built this box from.
+```
 vagrant destroy
 rm Vagrantfile
-#5) Initialize Your New Vagrant Box
+```
+5. Initialize Your New Vagrant Box
+```
 vagrant init mynewbox
+```
 
 
-
-W powyzszysposob stworzyłem boxa precise64java
-w ktorym zainstalowana jest oracle java 7 w ponizszy 
-sposob:
+W powyzszy sposob stworzyłem boxa precise64java w ktorym zainstalowana jest oracle java 7 w ponizszy sposob:
+```
 sudo apt-get install python-software-properties
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
 sudo apt-get install oracle-java7-installer
 sudo apt-get install oracle-java7-set-default
+```
 
--------------------------------------------------------------------------------------------------------
-Could not reliably determine the server's fully qualified domain name ?
-
+#### Could not reliably determine the server's fully qualified domain name ?
+```
 install apache
-
-
- echo "ServerName localhost" | sudo tee /etc/apache2/conf.d/fqdn
+echo "ServerName localhost" | sudo tee /etc/apache2/conf.d/fqdn
+```
 But on Ubuntu 14.04:
-
+```
  echo "ServerName localhost" | sudo tee /etc/apache2/conf-available/fqdn.conf
  sudo a2enconf fqdn
+```
  
- 
--------------------------------------------------------------------------------------------------------- 
 
