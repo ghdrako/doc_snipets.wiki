@@ -288,17 +288,18 @@ Vagrantfile:
 VAGRANTFILE_API_VERSION = "2"   -- okresla format pliku konfiguracyjnego - teraz jest 2 a w przyszlosci bedzie 3
 ```
 
------------------------------------------------------
-Wersjonowanie projektow
 
+#### Wersjonowanie projektow
+```
 git
 
 global gitignore 
-
+```
 - file *.box
 - directory /.vagrant/
 
 in project directory:
+```
 git init
 echo .vagrant > .gitignore
 echo ".box" >> .gitignore
@@ -308,32 +309,31 @@ git tag -a v0.1.0 -m "Release 0.1.0"
 git tag                               - check avaliable versions
 git log --oneline --decorate          - liprint history with tag list
 git status
+```
 
-------------------------------------------------------
-Guest OS State
-
+#### Guest OS State
+```
 vagrant status
-
--running  - vagrant up
--poweroff - vagrant halt
--saved    - vagrant suspend - zamrozenie vagrant resume - odmrozenie
--not created - in twho situation befor vagrant up and after vagrant destroy
--aborted
-
-
+```
+* running  - vagrant up
+* poweroff - vagrant halt
+* saved    - vagrant suspend - zamrozenie vagrant resume - odmrozenie
+* not created - in twho situation befor vagrant up and after vagrant destroy
+* aborted
 
 
-------------------------------------------------------
-Booting VM in Vagrant
-Stage 1 - Download and instal the box in the system $AGRANT_HOME/.vagrant.d/boxes if not exist
-          Directory to store downloaded boxes is the same as URI, but each slash(/) replaced with -VAGRANTSLASH-
-Stage 2 - Importing the base box into the project
-          to directory ~/VirtualBox VMs/
-          ls ~/VirtualBox\ VMs/
-          Name of the direcory is name of project's directory with timestamps. Imported box is decompressed. 
-Stage 3 - Booting the system 
+#### Booting VM in Vagrant
+1. Stage 1  
+   * Download and instal the box in the system $AGRANT_HOME/.vagrant.d/boxes if not exist
+   * Directory to store downloaded boxes is the same as URI, but each slash(/) replaced with -VAGRANTSLASH-
+2. Stage 2 
+   * Importing the base box into the project
+   * to directory ~/VirtualBox VMs/
+   * ls ~/VirtualBox\ VMs/
+   * Name of the direcory is name of project's directory with timestamps. Imported box is decompressed. 
+3. Stage 3 - Booting the system 
            
-In project directory is .vagrant directory.It's place where Vagrant stores ID and some other informationa 
+In project directory is ``.vagrant`` directory.It's place where Vagrant stores ID and some other informationa 
 about the guest OS
 
 ### Configuring VM
@@ -344,20 +344,20 @@ v.cpu = 2
 
 
 config.vm.hostname = "abc"
-
 config.vm.post_up_message = " The application is avaliable at http://xxx:8765"
-
 config.ssh.forward_x11 = true - wyswietalnie okien aplikacji z VMa np  Xming-iem
-
-
+```
+```
 sudo apt-get install x11-apps -y
 sudo apt-get install firefox -y
+```
 In windows you need in VM set DISPLAY variable
+```
 export DISPLAY="192.168.0.100:0.0"
 xeyes
-
+```
 checksum veryfication in box-es
-
+```
 config.vm.box_download_checsum_type = "sha256"
 config.vm.box_download_checsum = "01234567890"
 config.vm.box = "http://..../apache-v1.0.0.box"
