@@ -1,3 +1,31 @@
+### Awk's Programming Model
+An awk program consists of what we will call a main input loop. A loop is a routine that is executed
+over and over again until some condition exists that terminates it. The main input loop
+in awk is a routine that reads one line of input from a file and makes it available for processing. The
+actions you write to do the processing assume that there is a line of input available.The main input loop is executed as many times as there are lines of input. 
+
+Awk allows you to write two special routines that can be executed before any input is read and after all
+input is read. These are the procedures associated with the ``BEGIN`` and ``END`` rules, respectively.
+
+
+Awk makes the assumption that its input is structured. In default it takes each input line as a record and each word, separated by spaces or tabs, as a field.
+```
+awk '{ print $2, $1, $3 }' names
+awk -F"\t" '{ print $2 }' names
+echo a b c d | awk 'BEGIN { one = 1; two = 2 } { print $(one + two) }'  # print c
+```
+### Field Splitting
+FS = "[':\t]"
+
+
+
+
+
+
+```
+awk 'BEGIN { print "Hello, world" }' # BEGIN pattern specifies actions that are performed before the first line of input is read.
+```
+
 ```
 awk -F',' '{print $17,$15,$18,$16}' flightdelays.csv # select and change order of column
 awk -F',' '{print $17"___"$15"---"$18","$16}' flightdelays.csv |head
