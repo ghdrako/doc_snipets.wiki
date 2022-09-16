@@ -1,7 +1,8 @@
 Vagrant:
+
 * Abstract virtualization
 * Supervisor to run virtual machine
-* Work with VirtualBox(For Vagrant VirtualBox is provider)
+* Work with VirtualBox(For Vagrant VirtualBox is provider) Vagrant acts as a wrapper for VirtualBox
 * Writen in Ruby
 Providers:  
 * VirtualBox,
@@ -10,6 +11,7 @@ Providers:
 * Hyper-V,
 * AWS
 ```
+vagrant --version
 vagrant up --provider=vmware_fusion
 vagrant up --provider=aws
 ```
@@ -26,6 +28,51 @@ In windows i EnvirometVariables dialog box.
 vagrant -h
 vagrant box -h
 vagrant box add -h  
+```
+#### Default Ubuntu VM
+```
+mkdir ubuntu
+cd ubuntu
+vagrant init hashicorp/precise32
+lub vagrant init hashicorp/precise32 --minimal    Vagrantfile bedzie maly
+vagrant up
+vagrant ssh   -- uwaga dziala ale w consoli bashowej np Gita,CygWin,MinGW
+```
+
+```
+vagrant box list  -- lista zainstalowanych VM
+vagrant box remove box/name  -- kasowanie VM
+
+vagrant ssh-config  --informacje do polaczenia z ssh
+
+vboxmanage -version
+vboxmanage list runningvms  -- lista dzialajacych VM -- dziala w CMD bash nie widzi ale vagranta widzi ?
+```
+
+Ctrl+V zaznacza blok w Vim
+
+Vagrantfile - informacje jak startowac VM - mozna odblokowac GUI wtedy bedzie widoczne okno VirtualBoxa                                        przydane bo widac wiecej komunikatow o bledach
+
+``vagrant reload``  -- restart VMa np. po zmianach w Vagrantfile
+
+
+Default VM user i haslo vagrant
+
+
+katalog w ktorym jest Vagrantfile jest wspoldzielony z VM,  z poziomu VMa jest to katalog vagrant
+```
+cd /vagrant/
+```
+```
+vagrant suspend   -- hibernate VM wykonujemy w katalogu gdzie Vagrant file aby bylo wiadomo o ktory VM chodzi
+vagrant resume    --odhibernovanie VM
+vagrant halt -- shutdown VM
+boxmanage list vms  - wyswietla wszystkie VM jakie ma VirtualBox
+vagrant destroy  -- skasowanie VMa dziala w cmd windowsa a w git bashu nie ????
+vagrant destroy -f -- gdy sa problemy z tym pierwszym np nie moze sie polaczyc z TTY 
+vagrant status  - czy maszyna jest uruchomina
+vagrant provision - uruchamia provisioning
+vagrant --help
 ```
 
 #### Problem z certyfikatem w ssl przy sciaganiu box-a
@@ -94,12 +141,76 @@ vagrant ssh   -- uwaga dziala ale w consoli bashowej np Gita,CygWin,MinGW
 ```
 
 ### Zarzadzanie box-ami
+* vbox - is VM starting point
+* packer - narzedzie do tworzenia swoich box-ow
+* https://vagrantcloud.com  - tool to discover and distribute vboxes
+* http://www.vagrantbox.es
+
+np hashicorp/precise32 - vbox provided by hashicorp contain 32-b ubuntu 12.04
+                         that has Chef/Puppet preinstalled.
+```
+vagrant box add precise32 http://files.vagrantup.com/precise32.box - sciagnie box do lokalnego repozytorim box-ow
+
+vagrant box -h  # info o opcjach zarzadzania swoimi prywatnymi boxami
+vagrant box list 
+vagrant box repackage  # jesli chemy wyeksportowac na inny komputer vboxas np. jesli nie mamy dostepu do internetu
+vagrant package # packages a currently running VirtualBox environment into a re-usable box
+```
+Example using ``vagrant package``
+1. init and up the existing box first
+2. ``vagrant package --output vagrant_example.box  --base NAME`` # Instead of packaging a VirtualBox machine that Vagrant manages, this will package a VirtualBox machine that VirtualBox manages. NAME should be the name or UUID of the machine from the VirtualBox GUI.
+
+
+
+
+
 Every VM start from box. Box is a file from each VM is created.Are use as tampletes to current project.Boxes are compressed.
 ```
 vagrant box add hashicorp/precise32  -- sciagniecie boxa do lokalnego repozytorium
-vagrant box list                     -- lista zainstalowanych VM
-vagrant box remove box/name          -- kasowanie VM
+vagrant box list                     -- lista zainstalowanych VM(box-ow)
+vagrant box remove box/name          -- Usuniecie boxa z repozytorim
 ```
+When you “add” a box, it essentially downloads a pre-built Virtual Machine Disk (VMDK) from the internet/network and stores it.
+The VMDK’s get downloaded to a hidden sub-directory in your home directory.
+
+Boxes exist in 	``%userprofile%/.vagrant.d/boxes``
+
+```
+cd ~/.vagrant.d/boxes
+cd ~/.vagrant.d/boxes/precise32/virtualbox
+
+ls
+Vagrantfile  box-disk1.vmdk  box.ovf  metadata.json
+```
+* VMDK 
+* Vagrantfile describing the box
+* Open Virtualization Format (OVF) file for VirtualBox (so VirtualBox can import it)
+* metadata JSON file telling Vagrant the provider (in this case VirtualBox)
+
+The files inside the ``.vagrant.d/boxes`` directory are the initial VM files that are copied over the first time you ``vagrant up``.
+
+By default Vagrant uses`` ~/.vagrant.d``. Fortunately, vagrant provides an environment variable called ``VAGRANT_HOME`` by which you can set vagrant home. Just do the following to change the vagrant home (this only works in the current session)
+```
+export VAGRANT_HOME=/path/to/vagrant
+```
+To make it permanent, add this to your ``~/.bash_profile`` (for login shell).
+
+``VAGRANT_HOME`` has to be set and that the property "machinefolder" in VirtualBox has to be set 
+through "VBoxManage setproperty machinefolder <path>"
+```
+cd /C/"Program Files"/Oracle/VirtualBox
+VBoxManage setproperty machinefolder /d/data/vagrant
+```
+
+It might be useful to permanently set this on a Windows box by executing
+```
+setx VAGRANT_HOME "/d/.vagrant.d/"
+```
+You have to run it from path where setx app is located. Most common path is: ``C:\Windows\System32`` 
+
+
+
+
 Base boxes can be downloaded manually:
 ```
 curl [URL] -o [FILENAME]
@@ -216,7 +327,13 @@ config.vm.synced.folder ".","/vagrant", type "smb"
 ```
 To use SMB you need administrator privileges.
 
+
 ### Provisioning
+Vagrant will provision the virtual machine only once on the first run, 
+any subsequent provisioning must be executed with the ``--provisio``n flag 
+either ``vagrant up --provision`` or ``vagrant reload --provisio``. 
+The provisioning will re-run also if you destroy the VM and rebuild it with ``vagrant destroy`` and ``vagrant up``.
+
 ```
 vagrant reload --provision
 
@@ -245,9 +362,81 @@ vagrant up --provision - boot system and run provisioner even if were already ap
 vagrant up --np-provision - turn off provisioner even if is first time vagrant up executed
 vagrant up --provision-with x,y,z
 vagrant provision  --run only provision
-
 vagrant reload --provision
-```                             
+```                       
+
+By default Vagrant execute sell script as a root. Using privileged: false change this, Script execute as vagrant user. If root right are needed use sudo
+
+```
+config.vm.provision "shell", inline: "echo Hello"
+config.vm.provision "shell", path: "manifests/puppet.sh"
+config.vm.provision "shell", inline: <<-SHELL 
+     sudo apt-get update
+     sudo apt-get install -y apache2
+SHELL , privileged: false
+config.vm.provision "shell" do |s|
+    s.path "provision/setup.sh"
+end
+```
+Vagrant has two types of shell provisioning, 
+ * inline - you can write shell commands in the Vagrantfile itself
+ * external -  load and run a shell script from a file (relative to Vagrantfile) or even from a URL.
+
+
+#### Example Install MySQL
+Installation process of MySQL will prompt you for the root password, but Vagrant needs to automate the installation 
+and somehow fill in the password automatically.For this we need to install a tool called debconf-utils.
+we can use this tool to tell the MySQL installation process to stop prompting for a password and use the password from 
+the command line instead. Then we can go ahead and install MySQL without getting the root password prompts.
+
+provision/setup.sh (as root):
+````
+apt-get update 
+apt-get install debconf-utils -y > /dev/null
+debconf-set-selections <<< "mysql-server mysql-server/root_password password 1234"
+debconf-set-selections <<< "mysql-server mysql-server/root_password_again password 1234"
+apt-get install mysql-server -y > /dev/null
+```
+Example (execute with  privileged: false)
+```
+sudo apt-get update 
+sudo apt-get install -y apache2 php php-mbstring php-zip phpunit unzip libapache2-mod-php
+debconf-set-selections <<< "mysql-server mysql-server/root_password admin"
+sudo debconf-set-selections <<< "mysql-server mysql-server/root_password_again admin"
+sudo apt-get install mysql-server
+sudo mysql start
+mysql -u root -padmin < /vagrant/createUser.sql
+curl -Ss https://getcomposer.org/installer | php
+sudo mv composer.phar /usr/bin/composer
+sudo chown -R vagrant:vagrant /var/www
+composer global require laravel/installer
+cd /var/www
+composer create-project --prefer-dist laravel/laravel myProject
+chmod -R 777 /var/www/myProject/storage
+sudo sed -i 's/DocumentRoot.*/DocumentRoot \/var\/www\/myProject\/public/' /etc/apache2/site-avaliable/000-default.conf
+sudo apachectl restart
+sed -i '/mysql/{n;n;n;n;s/'\''DB_DATABASE'\'', '\''.*'\''/'\''DB_DATABASE'\'','\''myproject'\''/g}' /var/www/myProject/config/database.php
+sed -i '/mysql/{n;n;n;n;s/'\''DB_USERNAME'\'', '\''.*'\''/'\''DB_USERNAME'\'','\''myproject'\''/g}' /var/www/myProject/config/database.php
+sed -i '/mysql/{n;n;n;n;s/'\''DB_PASSWORD'\'', '\''.*'\''/'\''DB_PASSWORD'\'','\''mypassword'\''/g}' /var/www/myProject/config/database.php
+```
+createUser.sql:
+```
+CREATE DATABASE myproject;
+CREATE USER 'myproject@localhost' IDENTIFIED BY 'mypassword';
+GRANT ALL PRIVILAGES ON myproject.* TO 'myproject@localhost';
+```
+
+FLUSH PRIVILEGES:
+```
+config.vm.provision "shell" do |s|
+    s.path "provision/setup.sh"
+end
+```
+
+
+
+
+      
 ### Networking
 
 Three way to communicate with VM
@@ -280,6 +469,35 @@ Guest with public network is avaliable for remote access.
 ```
 config.vm.network "public_network"
 config.vm.network "public_network", ip "192.168.0.17"  bez DHCP
+```
+
+To remove the interfaces from the host, use the following commands:
+```
+# Host OS
+$ VBoxManage hostonlyif remove vboxnet0
+$ VBoxManage hostonlyif remove vboxnet1
+$ VBoxManage hostonlyif remove vboxnet2 
+```
+■ Note on Windows, VBoxManage.exe is not in the path, so you need to prepend the full path. here is 
+an example:
+```
+# Host OS
+$ /c/Program\ Files/Oracle/VirtualBox/VBoxManage.exe hostonlyif remove vboxnet0
+```
+
+#### Putty configuration
+
+PuTTYGen
+
+przycisk Load ``%userprofile%/.vagrant.d/insecure_public_key``  - ten klucz nie dziala bo VM podmienia na losowo wygenerowany
+u mnie zmienione na D:\data\vagrant
+```
+<katalog_vm>/\.vagrant\machines\default\virtualbox\private_key
+```
+Vagrant 1.7+ default to using a different SSH key for each host.To revert to the earlier behavior of using the same SSH key
+``config.ssh.insert_key = false``
+```
+vagrant ssh-config
 ```
 
 ### Global command - nie trzeba wykonywac wewnatrz katalogu konkretnego VMa 
