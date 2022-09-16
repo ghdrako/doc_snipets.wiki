@@ -472,6 +472,7 @@ sudo apt-get clean                       # remove APT cache
 sudo dd if=/dev/zero of=/EMPTY bs=1M     # “zero out” the drive (this is for Ubuntu)
 sudo rm -f /EMPTY
 cat /dev/null > ~/.bash_history && history -c && exit #clear the Bash History and exit the VM
+```
 2. Repackage the VM into a New Vagrant Box
 ```
 vagrant package --output mynew.box
