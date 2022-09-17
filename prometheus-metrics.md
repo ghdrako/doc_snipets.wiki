@@ -172,6 +172,30 @@ Data is organized into a series of directories (blocks) containing the data chun
 
 
 ### PromQL
+```
+http_requests_total
+http_requests_total{job="apiserver", handler="/api/comments"}
+
+# Range query for 5min
+http_requests_total{job="apiserver", handler="/api/comments"}[5m]
+
+# Pattern matching
+http_requests_total{job=~".*server"}
+http_requests_total{status!~"4.."}
+
+# Aggregate and group by
+sum(rate(http_requests_total[5m])) by (job)
+sum by(a,b)(mymetric{field="value")
+
+# Math
+(instance_memory_limit_bytes - instance_memory_usage_bytes) / 1024 / 1024
+
+# Top keys
+topk(3, sum(rate(instance_cpu_time_ns[5m])) by (app, proc))
+
+# Count and group
+count(instance_cpu_time_ns) by (app)
+```
 * Selectors
 * Label matchers
 * Instant vectors
