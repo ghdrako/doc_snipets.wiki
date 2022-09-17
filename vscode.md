@@ -40,3 +40,10 @@ centerLayout.
 - Ctrl+K W close all editors in the editor group.
 - Ctrl+K Ctrl+W close all editors
 
+
+### Plugins
+* Settings Sync - sync your VS Code settings across as many machines https://marketplace.visualstudio.com/items?itemName=Shan.code-settings-sync
+* Gitlens
+
+
+
