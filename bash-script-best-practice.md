@@ -9,7 +9,7 @@ Normally Bash does not care if some command failed, returning a non-zero exit st
 ```
 set -Eeuo pipefail
 ```
-* ``-e`` option will cause a bash script to exit immediately when a command fails. you can append a command with ``|| true`` for those rare cases where you don’t want a failing command to trigger an immediate exit.
+* ``-e`` or  ``-o errexit`` - option will cause a bash script to exit immediately when a command fails. you can append a command with ``|| true`` for those rare cases where you don’t want a failing command to trigger an immediate exit.
 
 ```
 #!/bin/bash
@@ -48,9 +48,9 @@ fi
 
 * ``-o pipefail`` - The bash shell normally only looks at the exit code of the last command of a pipeline. It causes the ``-e`` option to only be able to act on the exit code of a pipeline’s last command. This particular option sets the exit code of a pipeline to that of the rightmost command to exit with a non-zero status, or to zero if all commands of the pipeline exit successfully.
 
-* ``-u`` This option causes the bash shell to treat unset variables as an error and exit immediately. 
+* ``-u`` or ``-o nounset`` - This option causes the bash shell to treat unset variables as an error and exit immediately. 
 
-* ``-x`` causes bash to print each command before executing it. This can be a great help when trying to debug a bash script failure.
+* ``-x`` or ``-o xtrace`` causes bash to print each command before executing it. This can be a great help when trying to debug a bash script failure.
 
 * ``-E``  -e without -E will cause an ERR trap to not fire in certain scenarios
 
@@ -132,10 +132,101 @@ EOF
 if [ ! -f $1 ]; then
     echo "$1 -- no such file"
 fi
-
+```
 9. Variable Annotations
 Bash allows for a limited form of variable annotations. The most important ones are:
-  * local (for local variables inside a function)
-  * readonly (for read-only variables)
+  * ``local`` (for local variables inside a function)
+  * ``readonly`` (for read-only variables)
 
+10. Always use $(cmd) for command substitution (as opposed to backquotes)
+11. Prefer using Double Brackets
+12. Avoiding Temporary Files
+Some commands expect filenames as parameters so straightforward pipelining does not work.
+This is where <() operator comes in handy as it takes a command and transforms it into something
+which can be used as a filename:
 ```
+diff <(wget -O - url1) <(wget -O - url2)
+```
+13. Debugging
+```
+bash -n myscript.sh  # perform a syntax check/dry run of your bash script
+bash -v myscripts.sh # produce a trace of every command executed or set -o verbose
+bash -x myscript.sh  # produce a trace of the expanded command or set -o xtrace
+```
+14. Logging
+  * 0: /dev/stdin
+  * 1: /dev/stdout
+  * 2: /dev/stderr
+You can redirect these so that, for example, stdout can go to a file:
+```
+exec 1>log
+```
+Now, anything written to the stdout file descriptor within the current shell (and all sub-shells) goes to the file log.
+
+Two equivalent ways of writing from /dev/stdout to /dev/stderr.
+```
+command 1>&2
+command >&2
+```
+15. printf is preferable to echo
+```
+error() {
+    printf "${red}!!! %s${reset}\\n" "${*}" 1>&2
+  }
+```
+16. Use function
+```
+foo() {
+    local first_arg="${1}"
+    local second_arg="${2}"
+    [...]
+  }
+```
+
+17. Template
+```
+#! /usr/bin/env bash
+#
+# Author: 
+#
+#/ Usage: SCRIPTNAME [OPTIONS]... [ARGUMENTS]...
+#/
+#/ 
+#/ OPTIONS
+#/   -h, --help
+#/                Print this help message
+#/
+#/ EXAMPLES
+#/  
+
+
+#{{{ Bash settings
+# abort on nonzero exitstatus
+set -o errexit
+# abort on unbound variable
+set -o nounset
+# don't hide errors within pipes
+set -o pipefail
+#}}}
+#{{{ Variables
+IFS=$'\t\n'   # Split on newlines and tabs (but not on spaces)
+script_name=$(basename "${0}")
+script_dir=$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )
+readonly script_name script_dir
+
+#}}}
+
+main() {
+  # check_args "${@}"
+  :
+}
+
+#{{{ Helper functions
+
+
+
+#}}}
+
+main "${@}"
+
+``` 
