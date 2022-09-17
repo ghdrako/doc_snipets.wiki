@@ -109,6 +109,40 @@ scrape_configs:
       - targets: ['endpoint-host-or-ip:9090']
 ```
 
+
+Enable Scraping in Kubernetes:
+Scraping is either enabled globally or explicitly.
+
+For explicit scraping add the following annotation for Pods or services.
+```
+---
+apiVersion: v1
+kind: Service
+metadata:
+   name: my-service
+   annotations:
+     prometheus.io/scrape: "true"
+     prometheus.io/path: "/metrics"            # optional
+     prometheus.io/port: "9102"
+```
+Note that for Daemonsets you have to put the annotation in the template spec:
+```
+---
+apiVersion: apps/v1beta2
+kind: DaemonSet
+spec:
+  [...]
+  template:
+    metadata:
+      [...]
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '9102'
+```
+
+
+
+
 ### Pushgateway
 A pushgateway serves as an intermediary between jobs and Prometheus. The pushgateway gets metrics from these jobs and pushes them to the Prometheus server.
 https://prometheus.io/docs/practices/pushing/
