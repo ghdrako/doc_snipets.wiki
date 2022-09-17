@@ -1,3 +1,10 @@
+* download https://prometheus.io/download/#prometheus
+* https://www.digitalocean.com/community/tutorials/how-to-use-alertmanager-and-blackbox-exporter-to-monitor-your-web-server-on-ubuntu-16-04
+* https://linuxczar.net/blog/2017/06/15/prometheus-histogram-2/ 
+* https://grafana.com/grafana/dashboards/8670-cluster-cost-utilization-metrics/
+
+
+
 Most monitoring systems use a pushing mechanism where clients (applications /servers) are responsible for pushing their metric data to a centralized collection platform (server). In contrast to a “push” mechanic system, Prometheus is relying on targets (applications/servers) providing simple HTTP endpoints that its data retrieval workers can pull/scrape from.
 
 * It works by pulling(scraping) real-time metrics from applications on a regular cadence by sending HTTP requests on metrics endpoints of applications.
