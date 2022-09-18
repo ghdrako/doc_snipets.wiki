@@ -1,6 +1,6 @@
 https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
 
-Tables
+#### Tables
 
 Tables aren't part of the core Markdown spec, but they are part of GFM and Markdown Here supports them. They are an easy way of adding tables to your email -- a task that would otherwise require copy-pasting from another application.
 
@@ -22,3 +22,29 @@ Markdown | Less | Pretty
 *Still* | `renders` | **nicely**
 1 | 2 | 3
 ```
+
+#### Linebreaks
+```
+Hello  (<-- two spaces)
+World
+```
+Hello  World
+```
+Hello
+World
+```
+Hello 
+World
+```
+Hello<br/>
+World
+```
+Hello<br/> World
+
+Hello
+
+World
+
+Hello
+
+World
