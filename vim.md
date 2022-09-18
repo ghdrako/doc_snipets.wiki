@@ -19,7 +19,18 @@ u | undo
 ctrl+r | redo
 zz | zapisanie wyniku I wyjscie z vima
 
-----
+#### Remove ^M at the end of lines
+```
+$ vi file
+:set fileformat=unix
+:wq
+```
+or
+```
+dos2unix file
+```
+
+
 ### NERDtree plugin
 
 Com | Desc
