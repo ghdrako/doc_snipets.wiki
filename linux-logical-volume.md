@@ -34,7 +34,9 @@ sudo lvs /dev/vgsw/software-lv
 
 The fourth step in this process is to create a filesystem on your logical volume.
 ```
+sudo mkfs.ext3 /dev/mapper/vg00
 sudo mkfs.xfs /dev/vgsw/software-lv
+
 ```
 Create a mount point for your filesystem.
 ```
@@ -42,6 +44,7 @@ $ sudo mkdir /sw
 ```
 Mount the filesystem onto the mount point.
 ```
+$ lvdisplay                   # To lookup partition name
 $ sudo mount /dev/vgsw/software-lv /sw
 $ mount |grep software
 /dev/mapper/vgsw-software--lv on /sw type xfs \
@@ -85,3 +88,21 @@ $ sudo xfs_growfs /dev/vgsw/software-lv
 ```
 
 ** NOTE ** You cannot shrink an XFS volume.
+
+```
+resize2fs /dev/vda
+```
+
+#### Adding Disks to Existing Volume
+
+Via: [LVM - Add another disk](http://sujithemmanuel.blogspot.com/2007/04/how-to-add-disk-to-lvm.html)
+```
+# Setup partition with (use parted for >2TB)
+(parted) mklabel gpt       # only when >2TB
+(parted) mkpart primary lvm 0 4T    # setup disk full size (e.g. 4TB)
+
+pvcreate /dev/sdb1       # Create physical LVM disk
+vgextend vg01 /dev/sdb1      # Add to volume group
+vgextend -L +4t /dev/mapper/vg01-lvdata  # Extend your volume 
+resize2fs /dev/mapper/vg01-lvdata   # Auto-resize file system
+```
