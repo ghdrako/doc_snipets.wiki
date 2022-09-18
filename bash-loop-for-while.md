@@ -1,3 +1,14 @@
+## WHILE loop
+
+```
+while true
+do
+  curl -I -vk https://blaataap.com
+  sleep 1
+done
+```
+
+
 ## FOR loop
 
 ### loop iterates over a list of items 
