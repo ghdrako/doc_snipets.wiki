@@ -42,6 +42,10 @@ awk -f awkscr test
 ```
 awk 'BEGIN { print "Hello, world" }' # BEGIN pattern specifies actions that are performed before the first line of input is read.
 ```
+```
+awk '$1 ~ /pattern/ { ... }' infile      # match lines to regex pattern
+awk '{if($1 ~ /pattern/) { ... }}' infile # matching for conditions
+awk '{print $(NF - 1)}' # 
 
 
 ```
