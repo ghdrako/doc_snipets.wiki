@@ -61,34 +61,36 @@ sed -n "/pattern/p; s/abc/def/"
 Grouping with sed
 
 Always use single quotes!
-
+```
 sed 's/^.*\(pattern\).*/\1/'
-
+```
 Single Quoting Single Quotes
 
 If you want to do extraction and need a pattern based on single quotes use \x27 instead of trying to insert a single quote. For example:
-
+```
 sed 's/.*var=\x27\([^\x27]*\)\x27.*/\1/'
-
+```
 to extract “some string” from “var=‘some string’”. Or if you don’t know about the quoting, but know there are quotes
-
+```
 sed 's/.*var=.\([^"\x27]*\)..*/\1/'
-
+```
 Conditional Replace with sed
-
+```
 sed '/conditional pattern/{s/pattern/replacement/g}'
-
+```
 Prefix files with a boilerplate using sed
-
+```
 sed -i '1s/^/# DO NOT TOUCH THIS FILE!\n\n/' *
-
+```
 Removing Newlines with sed
 
 The only way to remove new line is this:
-
+```
 sed ':a;N;$!ba;s/\n//g' file
-
+```
 Check out [this explanation](https://technotes.adelerhof.eu/Removing-newlines-with-sed) if you want to know why.
-Selecting Blocks
 
+Selecting Blocks
+```
 sed '/first line/,/last line/!d' file
+```
