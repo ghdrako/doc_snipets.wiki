@@ -172,7 +172,28 @@ These exporters will let you subscribe to MQTT topics and expose them so that th
 
 RabbitMQ, you can find the official exporter at https://www.rabbitmq.com/prometheus.html. This exporter doesn’t expose messages from devices. Instead, it provides the state of the RabbitMQ service by showing metrics such as queues, consumers, connections, and so on.
 
+#### Node exporter
+Prometheus exporter for hardware and OS metrics exposed by *NIX kernels, written in Go with pluggable metric collectors.
 
+* https://github.com/prometheus/node_exporter
+* Download: https://prometheus.io/download/#node_exporter
+
+#### Blackbox exporter
+The blackbox exporter allows blackbox probing of endpoints over HTTP, HTTPS, DNS, TCP and ICMP.
+* https://github.com/prometheus/blackbox_exporter
+* Download: https://prometheus.io/download/#blackbox_exporter
+
+#### Third-party exporters
+https://prometheus.io/docs/instrumenting/exporters/#third-party-exporters
+
+link | description
+---  | -----
+https://github.com/jonnenauha/prometheus_varnish_exporter | Varnish exporter for Prometheus
+https://github.com/infinityworks/github-exporter | Prometheus GitHub Exporter
+https://github.com/nlamirault/speedtest_exporter | Prometheus exporter for Speedtest metrics
+https://github.com/V3ckt0r/fluentd_exporter | Prometheus exporter for Fluentd
+https://github.com/pjhampton/kibana-prometheus-exporter | Prometheus metrics for Kibana
+https://github.com/jonnenauha/prometheus_varnish_exporter | Varnish exporter for Prometheus
 ### Data model
 Every metric has a metric name to identify it and can have one or many key/value pairs called labels.
 ```
@@ -375,9 +396,6 @@ the ``unless`` logical operator will return the elements from the first expressi
 statement.
 
 #### Aggregation operators
-<!--StartFragment-->
-
-
 
 Operator | Description | Requirements
 sum | Sums the elements |  
