@@ -37,5 +37,15 @@ ansible testserver -i hosts -m service -a name=nginx state=stoped -b --e ansible
 ```
 ### Ansible playbook
 ```
+ansible-playbook <YAML>                   # Run on all hosts defined
+ansible-playbook <YAML> -f 10             # Run 10 hosts parallel
+ansible-playbook <YAML> --verbose         # Verbose on successful tasks
+ansible-playbook <YAML> -C                # Test run
+ansible-playbook <YAML> -C -D             # Dry run
+ansible-playbook <YAML> -l <host>         # Run on single host
+ansible-playbook --syntax-check <YAML>    # Syntax Check
+ansible-playbook <YAML> --list-hosts
+ansible-playbook <YAML> --list-tasks
+
 ansible-playbook -i hosts vars_playbook.yml -e "myvar='Command line var'"
 ```
