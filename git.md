@@ -330,25 +330,45 @@ git bisect good
 #### Dobre praktyki 
 * jak najwiecej jak najmniejszych commitów ale zeby to były spojne calosc. Łatwiej wtedy wycofywac zmiany
 
-#### Branching
+#### Branching 
 * w git nazwany wskaźnik do commita
 * master - branch domyślny
-
+* https://nickymeuleman.netlify.app/blog/delete-git-branches
 
 czyli jak mamy innego branchach i robimy commita to wskaźnik tego brancha wskazuje na nowego commita a wskaznik master wskazuje na starego commita
 czyli commity sa liniowo
 
 ``HEAD`` wskaźnik na brancha na ktorym obecnie pracujemy  a branch wskaźnik na commita 
 ```
-git branch    # list of all the branches in repository
-git branch -v # ostatni commit do brancha
-git branch <name> # create a new branch
+git branch    # list all local branches
+git branch -r # list remote branch
+git branch -a # list all branches (local and remote)
+git branch --merged # list all local merged branches
+git branch --no-merged # list all local unmerged branches
+git branch -r --no-merged # list all remote unmerged branches
+# ------- Deleting local branches
 git branch -d <name> # branch-a usuniecie bez zmian
 git branch -D <name > # force delete the branch, despite it having unmerged changes. You can use this command if you wish to permanently do away with all the commits affiliated with a specific type of development.
+
+git branch --merged | egrep -v "(^\*|master|dev)" | xargs git branch -d # delete all merged local branches
+# ------ Deleting remote branches
+git remote prune <remote> --dry-run
+git remote prune origin
+
+git push <remote> --delete <branch> # Deleting a single remote branch
+git push origin --delete lint # delete the branch remotes/origin/lint.This will work for both merged and unmerged branches, but only for branches you own
+
+git branch -r --merged | egrep -v "(^\*|master|dev)" | sed 's/origin\///' | xargs -n 1 git push origin --delete # To delete all merged remote branches
+git branch -r --unmerged | egrep -v "(^\*|master|dev)" | sed 's/origin\///' | xargs -n 1 git push origin --delete
+git branch -r | egrep -v "(^\*|master|dev)" | sed 's/origin\///' | xargs -n 1 git push origin --delete
+
+
+git branch -v # ostatni commit do brancha
+git branch <name> # create a new branch
 git branch (-m | -M) [<oldbranch>] <newbranch> # If <newbranch> exists, -M must be used to force the rename to happen.
 git branch -m <branch> # Will rename the current branch to <branch>. 
 git branch -M main  # change local name of branch to main in ex because github change convention defsul name of branch from master to main
-git branch -a # Will list out all the remote branches of the project file.
+
 
 git checkout branch1 #przełacz wskaznik HEAD na branch1           
 git log --graph
