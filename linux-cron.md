@@ -58,7 +58,66 @@ Schedule tasks to execute on yearly ( @yearly  timestamp is similar to “0 0 1 
 ```
 @yearly /scripts/script.sh
 ```
+Schedule tasks to execute on monthly @monthly timestamp is similar to “0 0 1 * *”. It will execute a task in the first minute of the month.
+```
+@monthly /scripts/script.sh
+```
+Schedule tasks to execute on Weekly ( @weekly ).
 
+@weekly timestamp is similar to “0 0 1 * mon”. It will execute a task in the first minute of the week
+
+@weekly /bin/script.sh
+
+Schedule tasks to execute on daily @daily timestamp is similar to “0 0 * * *”. It will execute a task in the first minute of every day
+```
+@daily /scripts/script.sh
+```
+Schedule tasks to execute on hourly @hourly timestamp is similar to “0 * * * *”. It will execute a task in the first minute of every hour
+```
+@hourly /scripts/script.sh
+```
+Schedule tasks to execute on system reboot ( @reboot ).
+
+@reboot is useful for those tasks which you want to run on your system startup. It will be the same as system startup scripts. It is useful for starting tasks in the background automatically.
+```
+@reboot /scripts/script.sh
+```
+Redirect Cron Results to specified email account.
+
+By default, cron sends details to the current user where cron is scheduled. If you want to redirect it to your other account, can be done by setup MAIL variable like below
+```
+# crontab -l
+MAIL=blaataap
+0 2 * * * /script/backup.sh
+```
+Taking backup of all crons to plain text file.
+Check current scheduled cron:
+```
+# crontab -l
+MAIL=blaataap
+0 2 * * * /script/backup.sh
+```
+Backup cron to text file:
+```
+# crontab -l > cron-backup.txt
+# cat cron-backup.txt
+MAIL=blaataap
+0 2 * * * /script/backup.sh
+```
+Removing current scheduled cron:
+```
+# crontab -r
+# crontab -l
+```
+no crontab for root
+
+Restore crons from text file:
+```
+# crontab cron-backup.txt
+# crontab -l
+MAIL=blaataap
+0 2 * * * /script/backup.sh
+```
 
 
 
