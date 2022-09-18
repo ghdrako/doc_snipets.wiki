@@ -63,6 +63,19 @@ systemctl kill -s SIGKILL SERVICE.service # Kill SERVICE (all processes) with SI
 
 ```
 
+#### Run levels
+Action | Command
+-- | --
+Go to single user mode | systemctl rescue
+Go to multi-user mode | systemctl isolate multi-user.target
+(= old runlevel 3) | systemctl isolate runlevel3.target
+Go to graphical level | systemctl isolate graphical.target
+Get default runlevel | systemctl get-default
+Set default runlevel | systemctl set-default graphical.target
+Shutdown | systemctl poweroff
+Reboot, suspend, hibernate | systemctl STATE
+
+
 ```
 [Unit]
 Description=My custom service
