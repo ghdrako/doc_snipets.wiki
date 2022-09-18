@@ -55,15 +55,6 @@ ansible-playbook <YAML> --list-tasks
 
 ansible-playbook -i hosts vars_playbook.yml -e "myvar='Command line var'"
 ```
-Remote Execution
-
-ansible all -m ping
-
-Execute arbitrary commands
-
-ansible <hostgroup> -a <command>
-ansible all -a "ifconfig -a"
-
 ### Debugging
 
 List facts and state of a host
