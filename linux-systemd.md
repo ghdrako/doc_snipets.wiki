@@ -32,6 +32,7 @@ systemctl list-units           # list the active units that systemd currently ha
 systemctl list-units --all     # list all units either not active
 systemctl list-units -t service # list the active units specific type
 systemctl list-units -t service --state=dead #  see the services that are dead
+sudo systemctl --failed       # List failed services on boot
 systemctl --state=help          # see a list of all of the different states that you can view for the different unit types
 systemctl is-enabled systemd-timesyncd
 systemctl is-active systemd-timesyncd
@@ -57,6 +58,9 @@ systemctl list-units --type service --all
 systemctl mask name.service           # Prevent a service from starting dynamically or even manually unless unmasked
 systemctl edit httpd.service
 systemctl daemon-reload           # To make systemd aware of the new service, reload its service files
+systemctl kill SERVICE.service    # Kill SERVICE (all processes) with SIGTERM
+systemctl kill -s SIGKILL SERVICE.service # Kill SERVICE (all processes) with SIGKILL
+
 ```
 
 ```
