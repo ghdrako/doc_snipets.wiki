@@ -1,3 +1,9 @@
+kill all Nginx Processes - Remember to keep first letter in bracket !!!
+```
+kill $(ps aux | grep '[n]ginx' | awk '{print $2}')
+```
+
+
 ```
 pkill swiftfox  #  zabije w tym przypadku wszystkie procesy pasujące do wyszukiwanego tekstu swiftfox
 
@@ -17,7 +23,7 @@ pkill -9 -u mark gnome # kill proces user mark contain  gnome in name
 
 pkill -9 -n screen  # to kill the most recently created screen 
 ```
-Use the kill -l command to list all available signals.
+Use the ``kill -l`` command to list all available signals.
 
 The most commonly used signals are:
 
