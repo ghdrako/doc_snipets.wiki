@@ -1,4 +1,4 @@
-
+```
 pkill swiftfox  #  zabije w tym przypadku wszystkie procesy pasujące do wyszukiwanego tekstu swiftfox
 
 pgrep -l swiftfox # lista procesow ktore zabilby pkill
@@ -16,17 +16,17 @@ pkill -9 -u mark gnome # kill proces user mark contain  gnome in name
 
 
 pkill -9 -n screen  # to kill the most recently created screen 
-
+```
 Use the kill -l command to list all available signals.
 
 The most commonly used signals are:
 
-    1 (HUP): to reload a process.
-    9 (KILL): to kill a process.
-    15 (TERM): to gracefully stop a process.
+   * 1 (HUP): to reload a process.
+   * 9 (KILL): to kill a process.
+   * 15 (TERM): to gracefully stop a process.
 
 Signals can be specified in three different ways:
 
-    using a number (e.g., -1)
-    with the “SIG” prefix (e.g., -SIGHUP)
-    without the “SIG” prefix (e.g., -HUP)
+  *  using a number (e.g., -1)
+  *  with the “SIG” prefix (e.g., -SIGHUP)
+  *  without the “SIG” prefix (e.g., -HUP)
