@@ -27,6 +27,12 @@ $ vi file
 ```
 or
 ```
+$ vi file
+:%s/^V^M//g
+:wq
+```
+or
+```
 dos2unix file
 ```
 
