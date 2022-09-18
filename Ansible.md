@@ -20,7 +20,13 @@ testserver ansible_host=192.168.1.13 ansible_port=22 myvar="This is inventory fi
 ### Ansible commandline
 ```
 ansible --version
+
+### Remote execution
+ansible all -m ping
 ansible -m ping -i hosts all
+ansible <hostgroup> -a <command>
+ansible all -a "ifconfig -a"
+
 ansible -m copy -a 'src=hello.txt dest=/home/dev' -i hosts all
 ansible testserver -i hosts -m ping
 ansible testserver -i hosts -m command -a uptime
@@ -48,4 +54,25 @@ ansible-playbook <YAML> --list-hosts
 ansible-playbook <YAML> --list-tasks
 
 ansible-playbook -i hosts vars_playbook.yml -e "myvar='Command line var'"
+```
+Remote Execution
+
+ansible all -m ping
+
+Execute arbitrary commands
+
+ansible <hostgroup> -a <command>
+ansible all -a "ifconfig -a"
+
+### Debugging
+
+List facts and state of a host
+```
+ansible <host> -m setup                            # All facts for one host
+ansible <host> -m setup -a 'filter=ansible_eth*'   # Only ansible fact for one host
+ansible all -m setup -a 'filter=facter_*'          # Only facter facts but for all hosts
+```
+Save facts to per-host files in /tmp/facts
+```
+ansible all -m setup --tree /tmp/facts
 ```
