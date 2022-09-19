@@ -1,4 +1,4 @@
-* backlog - rejestr produktu
+* backlog - rejestr produktu (historyjki, test case, bledy, use case)
 * refainment - uszegóławianie backlogu
 * star points - 
 * planowanie -
