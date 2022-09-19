@@ -8,7 +8,7 @@ nc [options] host port
 * ``-w`` specifies a timeout for connection that can not be established. 
 * ``-l`` option setting the Netcat to listen on a specific port and then establishing a regular TCP connection from the other host and sending the file over it.
 
-General Options
+#### General Options
 command | Description
 -- | --
 nc -4 [options] [host] [port] | Use IPv4 addressing only
@@ -23,11 +23,25 @@ nc -w [timeout] [host] [port] | Apply 'n' second timeout
 nc -v [host] [port] | Verbose output
 
 
-
-
-
+#### Port Scanning
+command | Description
+-- | --
+nc -zv hostname.com 80 | Scan a single TCP port
+nc -zv hostname.com 80-84 | Scan a range of ports
+nc -zv hostname.com 80 84 | Scan multiple ports
 
 #### SimpleHTTP Server
+
+Single use web server listening on port 8080
+```
+( echo -ne "HTTP/1.1 200 OK
+Content-Length: $(wc -c <index.html)\r\n\r\n" ; cat index.html ) | nc -l 8080
+```
+Bash while loop restarts web server after each request
+```
+while : ; do ( echo -ne "HTTP/1.1 200 OK\r\nContent-Length: $(wc -c <index.html)\r\n\r\n" ; cat index.html; ) | nc -l -p 8080 ; done
+```
+
 ```
 $ while : ; do ( echo -ne "HTTP/1.1 200 OK\r\n" ; cat index.html; ) | nc -l -p 8080 ; done
 
@@ -42,8 +56,13 @@ $cat index.html
 </html>
 ```
 
+#### Simple Proxy
+```
+mknod backpipe p ; nc -l [proxy port] < backpipe \| nc [destination host] [destination port] > pipe 
+```
+Create a named pipe. Setup an a listener on proxy port. Forward  requests from listener to a client which in-turn sends them onto the  destination host. The client redirects the response from the destination  host into the named pipe. The listener picks up the response from the  named pipe and returns it. The named pipe thus allows the proxy to  transmit data bi-directionally.
 
-Listen
+#### Listen
 ```
 nc –l 5500
 nc receiving.host.com 5555 < file_name # send the file
