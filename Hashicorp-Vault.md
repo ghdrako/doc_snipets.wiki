@@ -89,7 +89,43 @@ Token Types
 * service tokens and 
 * batch tokens
 
-### App Role
+### App Role https://www.vaultproject.io/docs/auth/approle
+
+An "AppRole" represents a set of Vault policies and login constraints that must be met to receive a token with those policies.
+The credentials required for successful login depend upon the constraints set on the AppRole associated with the credentials.
+
+Approle - represent endpoint in valut secret path, from which we can get role_id and generate secret_id 
+
+Joining two information role_id and secret_id we can get generatated token (with ttl). This token is using to access application secrets
+
+A common solution, to deliver those values to the client securely, involves three personas instead of two: 
+* admin, 
+* app, and 
+* trusted entity. 
+The trusted entity delivers the RoleID and SecretID to the client by separate means.
+
+
+Example
+```
+auth/<approle_name>    - endpoint path - login endpoint
+
+# loging to approle using role_id and secret_id 
+vault write auth/approle/login \
+    role_id=db02de05-fa39-4855-059b-67221c5c2f63 \
+    secret_id=6a174c20-f6de-a53c-74d2-6018fcceff64
+
+# as output we get token 
+Key                Value
+---                -----
+token              65b74ffd-842c-fd43-1386-f7d7006e520a
+token_accessor     3c29bc22-5c72-11a6-f778-2bc8f48cea0e
+token_duration     20m0s
+token_renewable    true
+token_policies     [default]
+
+
+```
+
 Register an approle auth backend using a self-chosen name (e.g. Jenkins). This approle is identified by a **role-id** and secured with a **secret_id**. If you have both of those values you can ask Vault for a token that can be used to access vault. When registering the approle backend you can set a couple of different parameters:
 * How long should the secret_id live (can be indefinite)
 * how often can one use a token that is obtained via this backend
@@ -129,8 +165,32 @@ curl \
 
 #### Using  AppRole
 https://www.vaultproject.io/docs/auth/approle
+1. Enable AppRole auth method
 ```
 $ vault auth enable approle
+```
+2. Create role
+  * First, create a policy named jenkins with following definition.
+```
+# Read-only permission on secrets stored at 'secret/data/mysql/webapp'
+path "secret/data/mysql/webapp" {
+  capabilities = [ "read" ]
+}
+
+
+vault policy write jenkins -<<EOF
+# Read-only permission on secrets stored at 'secret/data/mysql/webapp'
+path "secret/data/mysql/webapp" {
+  capabilities = [ "read" ]
+}
+EOF
+```
+* Creates a approle named jenkins with jenkins policy attached. The generated token's time-to-live (TTL) is set to 1 hour and can be renewed for up to 4 hours of its first creation 
+```
+$ vault write auth/approle/role/jenkins token_policies="jenkins" \
+    token_ttl=1h \ 
+    token_max_ttl=4h
+
 $ vault write auth/approle/role/my-role \
     secret_id_ttl=10m \
     token_num_uses=10 \
@@ -138,12 +198,46 @@ $ vault write auth/approle/role/my-role \
     token_max_ttl=30m \
     secret_id_num_uses=40
 
+
+vault write auth/approle/role/<ROLE_NAME> [parameters]
+
+```
+To attach multiple policies, pass the policy names as a comma separated string: ``token_policies="jenkins,anotherpolicy"``
+
+
+4. Read role_id 
+```
+$ vault read auth/approle/role/jenkins               # read role
+$ vault read auth/approle/role/jenkins/role-id
 $ vault read auth/approle/role/my-role/role-id       # Get a RoleID of the AppRole
+```
+5. Generate secret_id
+```
+$ vault write -force auth/approle/role/jenkins/secret-id
 $ vault write -f auth/approle/role/my-role/secret-id # Get a SecretID of the AppRole
-
 ```
 
+6. login, use the auth/approle/login endpoint by passing the RoleID and SecretID.
 ```
+$ vault write auth/approle/login role_id="675a50e7-cfe0-be76-e35f-49ec009731ea" \
+    secret_id="ed0a642f-2acf-c2da-232f-1b21300d5f29"
+```
+Vault returns a client token with default and jenkins policies attached.
+
+Store the generated token value in an environment variable named, APP_TOKEN.
+```
+Example:
+
+$ export APP_TOKEN="s.ncEw5bAZJqvGJgl8pBDM0C5h"
+```
+
+7. Read secrets using the AppRole token
+```
+$ VAULT_TOKEN=$APP_TOKEN vault kv get secret/mysql/webapp
+```
+
+
+
 # licznik uzyc secret_id - moze byc np 1 i nie da sie uzyc kolejny raz
 $role_id=$(vault read auth/approle/role/<approle name>/role-id)
 $secret_id=$(vault write -force auth/approle/role/<approle name>/secret-id)
