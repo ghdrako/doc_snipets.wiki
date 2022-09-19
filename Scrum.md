@@ -3,7 +3,7 @@
 * star points - 
 * planowanie -
 * historyjki - Card Conversation Confirmation
-* Confirmation - kryteria akceptacji
+* Confirmation - kryteria akceptacji/dokumentacja
 * Priorytety
   1. krytycze + co nas wyroznia - na tym sie skupiamy
   2. Krytyczne + standardowe - moze byc kupine narzedzie 
