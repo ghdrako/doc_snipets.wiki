@@ -1,10 +1,10 @@
-backlog - rejestr produktu
-refainment - uszegóławianie backlogu
-star points - 
-planowanie -
-historyjki -
-Priorytety
-krytycze + co nas wyroznia - na tym sie skupiamy
-Krytyczne + standardowe - moze byc kupine narzedzie 
-nie krytyczne + co nas wyroznia - do eksperymentowania
-nie krytyczne  
+* backlog - rejestr produktu
+* refainment - uszegóławianie backlogu
+* star points - 
+* planowanie -
+* historyjki -
+* Priorytety
+  1. krytycze + co nas wyroznia - na tym sie skupiamy
+  2. Krytyczne + standardowe - moze byc kupine narzedzie 
+  3. nie krytyczne + co nas wyroznia - do eksperymentowania
+  4. nie krytyczne + standardowe - olewamy  
