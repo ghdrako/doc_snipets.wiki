@@ -1,8 +1,56 @@
 Netcat
+```
+nc [options] host port
+```
+* ``-z`` option will tell nc to only scan for open ports, without sending any data to them
+* ``-v`` option to provide more verbose information
+* ``-u`` option to establish a UDP connection insted TCP (default) 
+* ``-w`` specifies a timeout for connection that can not be established. 
+* ``-l`` option setting the Netcat to listen on a specific port and then establishing a regular TCP connection from the other host and sending the file over it.
+
+General Options
+command | Description
+-- | --
+nc -4 [options] [host] [port] | Use IPv4 addressing only
+nc -6 [options] [host] [port] | Use IPv6 addressing only
+nc -u [options] [host] [port] | UDP instead of TCP
+nc -l [host] [port] | Listen for an incoming connection
+nc -k -l [host] [port] | Continue listening after client has disconnected
+nc -n [host] [port] | No DNS lookups
+nc -p [source port] [host] [port] | Use specific source port
+nc -s [source ip] [host] [port] | Use source IP
+nc -w [timeout] [host] [port] | Apply 'n' second timeout
+nc -v [host] [port] | Verbose output
+
+
+
+
+
+
+#### SimpleHTTP Server
+```
+$ while : ; do ( echo -ne "HTTP/1.1 200 OK\r\n" ; cat index.html; ) | nc -l -p 8080 ; done
+
+$cat index.html
+<html>
+        <head>
+                <title>Test Page</title>
+        </head>
+        <body>
+                      <p>Serving this file using Netcat Basic HTTP server!</p>
+        </body>
+</html>
+```
+
 
 Listen
 ```
 nc –l 5500
+nc receiving.host.com 5555 < file_name # send the file
+nc -l 5555 > file_name # write output to file
+nc -l 5555 | tar xzvf - # extract resived tar file
+tar czvf - /path/to/dir | nc receiving.host.com 5555
+
 ```
 Listen keep open
 ```
