@@ -1,4 +1,5 @@
 * https://cloud.spring.io/spring-cloud-config/reference/html/
+* https://learn.microsoft.com/pl-pl/azure/spring-apps/how-to-config-server
 
 Spring Cloud Config is Spring's client/server approach for storing and serving distributed configurations across multiple applications and environments.
 
