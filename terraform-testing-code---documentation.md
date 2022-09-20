@@ -5,3 +5,4 @@
 4) Teratest
 5) Kitchen-Terraform
 6) Terraform Compliance
+7) https://github.com/terraform-docs/terraform-docs
