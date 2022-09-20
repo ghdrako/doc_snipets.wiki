@@ -162,3 +162,23 @@ container is a Docker container whose only purpose is to declare a
 volume. Then, other containers can use it (with the --volumes-from 
 <container> option) instead of declaring the volume directly. Read more 
 at https://docs.docker.com/storage/volumes/
+
+
+#### [determining container responsible for largest overlay directories](https://fabianlee.org/2021/04/08/docker-determining-container-responsible-for-largest-overlay-directories/)
+```
+# as root
+sudo su
+
+# grab the size and path to the largest overlay dir
+du /var/lib/docker/overlay2 -h | sort -h | tail -n 100 | grep -vE "overlay2$" > large-overlay.txt
+
+# make sure json parser is installed 
+apt-get install jq -y 
+
+# construct mappings of name to hash
+docker inspect $(docker ps -qa) | jq -r 'map([.Name, .GraphDriver.Data.MergedDir]) | .[] | "\(.[0])\t\(.[1])"' > docker-mappings.txt
+
+# for each hashed path, find matching container name
+If you navigate into the ‘/var/lib/docker/overlay2’ directory, you will  see cryptic hashed ids representing the containers layers instead of a human readable name.  This can be resolved using docker inspect and some scripting.
+cat large-overlay.txt | xargs -l bash -c 'if grep $1 docker-mappings.txt; then echo -n "$0 "; fi'
+```
