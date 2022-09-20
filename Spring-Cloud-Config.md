@@ -14,8 +14,6 @@ $ curl localhost:8888/foo/development
 ]}
 ```
 
-```
-
 
 The HTTP service has resources in the following form:
 ```
