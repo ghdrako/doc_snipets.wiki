@@ -27,3 +27,13 @@ $ pg_dump -Fd mydb -f dumpdir
 $ pg_dump -Fd mydb -j 5 -f dumpdi
 
 ```
+
+#### Extract ddl
+```
+pg_dump -U <user_name> -h <host> <database> -s -t <table_or_view_names> -f <table_or_view_names>.sql
+pg_dump -t 'schema-name.table-name' --schema-only database-name
+pg_dump -d appdb -s -t city -t street  # generate ddl table city and street
+pg_dump -d appdb -s                    # generate ddl all objects in appdb database
+
+
+```
