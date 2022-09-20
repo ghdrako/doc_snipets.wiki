@@ -1,5 +1,9 @@
 Method
 1. pgdump
+“-s” (schema only) and “-t” (tables) options you get the DDL for the complete table.
+```
+pg_dump -s -t t1 ddl | egrep -v "^--|^$"
+```
 2. \d+  
 ```
 # \d+ city_high  -- ddl view   
@@ -7,7 +11,7 @@ Method
 # \df+ dup       -- ddl function
 ```
 3. Build-in function
-4. Using SQLs on metadata views
+4. Using SQLs on metadata views https://alberton.info/postgresql_meta_info.html
 
 ### Build-in function
 There are many inbuilt functions to extract the DDL for various types of the objects. But, there is no method to get the DDL of a table.
