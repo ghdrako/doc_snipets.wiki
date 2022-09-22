@@ -435,4 +435,7 @@ sum by (app) (increase(istio_requests_total {app='acp_service})[5m])) - przyrost
 istio_request_duration_miillisecond_count - czas trwania zadania
 
 
-##### Histogram z bucket  metric
+#### Histogram z bucket  metric
+
+
+#### Spring micrometer + Actuator
