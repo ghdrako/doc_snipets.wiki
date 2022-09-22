@@ -427,3 +427,5 @@ sum by (handler) (rate(http_requests_total[5m]))
 #### Functions https://prometheus.io/docs/prometheus/latest/querying/functions/
 PromQL has almost 50 different functions for a variety of use cases, such as math; sorting; counter, gauge and histogram manipulation; label transformations; aggregations over time; type conversions; and finally, date and time functions.
 
+#### Istio metrics
+istio_metric_total
