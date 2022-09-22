@@ -428,4 +428,11 @@ sum by (handler) (rate(http_requests_total[5m]))
 PromQL has almost 50 different functions for a variety of use cases, such as math; sorting; counter, gauge and histogram manipulation; label transformations; aggregations over time; type conversions; and finally, date and time functions.
 
 #### Istio metrics
-istio_metric_total
+istio_requests_total
+```
+sum by (app) (increase(istio_requests_total {app='acp_service})[5m])) - przyrost requestow w okine 5 minutowej - ile przybywalo requestow na 5 minut
+```
+istio_request_duration_miillisecond_count - czas trwania zadania
+
+
+##### Histogram z bucket  metric
