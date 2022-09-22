@@ -439,3 +439,6 @@ istio_request_duration_miillisecond_count - czas trwania zadania
 
 
 #### Spring micrometer + Actuator
+* https://micrometer.io/
+* https://github.com/micrometer-metrics/micrometer
+* https://productionready.dev/micrometer-i-jego-integracja-ze-spring-boot/
