@@ -1,3 +1,12 @@
+A physical volume is a partition or disk that’s managed by a logical volume. The physical volume looks exactly like a disk partition. For example, the partition /dev/sdd1 is also the physical volume /dev/sdd1.
+
+A volume group contains physical volumes. A logical volume is equivalent to a partition on a disk but you create logical volume partitions from volume groups. Logical volumes contain filesystems that are named and those names can be descriptive.
+
+Another way of thinking about logical block devices is that volume groups are analogous to disks and logical volumes are analogous to disk partitions.
+
+The advantages of abstracting physical volumes into logical ones are that you have the flexibility of spanning multiple disks to create very large volume groups and that you can dynamically resize (Shrink and grow) logical volumes without taking the system offline to do so.
+
+
 ### Implementing Logical Volumes
 ####  set up a logical volume from a raw disk (  convert a currently used disk to a logical volume cause lose all data)
 ```
