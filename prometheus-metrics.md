@@ -436,7 +436,9 @@ istio_request_duration_miillisecond_count - czas trwania zadania
 
 
 #### Histogram z bucket  metric
-
+```
+sum(rate(http_request_duration_seconds_bucket{le="0.3"}[5m])) by (job)
+```
 
 #### Spring micrometer + Actuator
 * https://micrometer.io/
