@@ -18,3 +18,5 @@
 * tampered - maruszony
 * indistinguishable - nie do odroznienia
 * Throttling - a process by which a client’s requests are slowed down without disconnecting the client completely.
+* lofty - wysoki
+* strenuous - forsowny
