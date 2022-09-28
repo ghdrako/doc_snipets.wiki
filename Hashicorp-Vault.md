@@ -1,3 +1,13 @@
+Notes
+
+```
+vault read auth/token/lookup-self -field=policies  # listuje polisy ktore posiadasz
+vault list secrets/<path>/
+Zwroci Error listing  Cod 404 - jak nie ma wsciezce zadnego sekretu mimo ze do sciezki mam uprawnienia. W GUI nie pokazuje takiej sciezki tez.
+
+
+```
+
 ### SHow user politics
 ```
 vault read auth/token/lookup-self -field=policies
