@@ -1,3 +1,5 @@
+* https://cloud.google.com/compute/docs/instance-templates/create-instance-templates#gcloud
+
 ```
 #! /bin/bash
 apt-get update
