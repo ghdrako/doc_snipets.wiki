@@ -1,7 +1,7 @@
 Resource:
 * https://cloud.google.com/compute/docs/instance-groups?utm_source=youtube&utm_medium=unpaidsoc&utm_campaign=CDR_ret_gcp_xtiykyzj3c0_ComputeEngineBasics_100721&utm_content=description
 * https://www.youtube.com/watch?v=xTiyKYZJ3c0
-
+* https://cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups
 
 There are two types of instance groups:
 * **Managed instance groups**: This type of instance group allows your workloads
