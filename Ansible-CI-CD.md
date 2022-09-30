@@ -7,6 +7,22 @@
 
 Once the Ansible plugin has been installed and configured, an Ansible playbook can be executed from the Jenkins server (or the agent) by calling it inside the pipeline stages.
 ```
-pip
+pipeline {
+  agent any
+  stages {
+    stage("Fetch Ansible content") {
+      steps {
+        git ""
+      }
+    }
+    stage("Deploy application using Ansible") {
+      steps {
+        ansiblePlaybook credentialsId: 'private-key', disableHostKeyChecking: true, installation: 'Ansible', inventory: 'prod.inventory', playbook: 'deploy-web.yaml'
+      }
+    }
+  }
+}
+
+
 
 ```
