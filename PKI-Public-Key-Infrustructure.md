@@ -148,6 +148,7 @@ CN - common name nazwa pospolita podmiotu - nazwa wyrozniajaca
 
 Odciski - wyliczane przez firefox
 
+Na linux popularne PKI EJBCA
 
 
 
