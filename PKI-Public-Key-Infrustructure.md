@@ -73,3 +73,68 @@ uwiezytelnienie wieloskladnikowe - nie oznacza silne haslo i sms, glos + lokaliz
 
 
 Atak na kod blik - chca wyciagnac kod blik 
+lokalizacja telefonu w innym miejscu niz bankomat gdzie chemy uzyc kodu blik
+
+MAC - uwiezytelnienie wiadomosaci
+HMAC 
+
+w HMAC klucz moze byc dowolnej dlugosci ale powinien byc co najmniej 128  - klucz trzeba wspolnie ustalic np DH
+zalecana funkcja skrotu sha2 czyli sha256 sha384
+
+Kazda wiadomosc musi byc zabezpieczona hmac
+
+Nie ma jeszcze niezaprzeczalnosci
+
+mac -kod uwiezytelniajacy wiadomosc
+
+uwiezytelnienie zalezy od klucza semytrecznego
+
+DH tez trzeba uwiezytelnic - potrzebny podpis cyfrowy
+
+
+Problem z hashem miedzy java a C bo C konczy string zerem
+
+nie uzywac klucza w roznych konekstach - derywacja klucza
+
+
+Uwiezytelnianie i szyfrowanie
+
+sa gotowe tryby szyfrowania z uwiezytelnieniem - jest zrobione dobrze nie trzeba wymyslac
+
+tryby AE albo AEAD (z danymi dodatkowymi)
+
+Tryb GCM w AES  - dodatkowa dana 96 bit jest jawna ale dla kazdego klucza musi byc inna - szyfrowanie z uwiezytelnianiem
+
+
+Podpis cyfrowy dla DH-a
+
+
+W ECDSA do podpisu jest niuans gdzie uzywana jest liczba losowa
+RSA podpisywania
+
+
+ASN.1 metoda kodowania dfanych by aplikacje mogly sparowac dane
+
+
+ECDSA jak wybiezemy krzywa 384 to sha 384 - dobra praktyka
+
+wersja deterministyczna bez liczby losowej
+
+
+RSA do podpisu kluczy Klucze DH efemeralne i AES  GCS do szyfrowania i uwiezytelniania
+W tym modelu potrzebne jest tylko uwiezytelniewnie kluczy RSA - kluczami publicznymi
+
+Te kluczy RSA podpiszmy jednym wyzszym poziome - zaufana strona 3 - centrum certyfikacji
+
+Tak dziala SSL/TLS
+
+Kanal zielony bezpieczny jest potrzebny tylko raz - komunikacje z centrum certyfikacji
+
+PKI - daje nam jeden punkt zaufania
+
+
+Czy najpierw szyfrowac a potem liczyc mac-a czy odwrotnie
+
+
+
+
