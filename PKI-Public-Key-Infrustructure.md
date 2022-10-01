@@ -56,3 +56,6 @@ ECB - kazdy blok
 algorytm DH
 problem logarytmu dyskretnego
 
+#### Funkcje skrutu
+sha1 zlaman, uzywac sha2 sha256
+sha3
