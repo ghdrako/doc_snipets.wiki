@@ -132,6 +132,25 @@ Kanal zielony bezpieczny jest potrzebny tylko raz - komunikacje z centrum certyf
 
 PKI - daje nam jeden punkt zaufania
 
+Trust store trust anchor - klucze publiczne ktore wiezymy z definicji
+
+Zaufana strona łaczy klucz z tozsamoscia - twozy domene bezpieczenstwa 
+
+CRS dokument zadanie podpisania kluczy - udawadnia ze jest wlascicielem pary kluczy - podpisal swoim kluczem prywatnym i klucz publiczny
+
+Dowud ze jestesmy wlascicielem domeny np wystawic plik w tej domenie
+
+PKCS #10 - dokument opisujacy CSR
+
+
+CN - common name nazwa pospolita podmiotu - nazwa wyrozniajaca
+
+
+Odciski - wyliczane przez firefox
+
+
+
+
 
 
 
