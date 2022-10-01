@@ -95,7 +95,7 @@ DH tez trzeba uwiezytelnic - potrzebny podpis cyfrowy
 Problem z hashem miedzy java a C bo C konczy string zerem
 
 nie uzywac klucza w roznych konekstach - derywacja klucza
-
+Czy najpierw szyfrowac a potem liczyc mac-a czy odwrotnie
 
 Uwiezytelnianie i szyfrowanie
 
@@ -133,7 +133,7 @@ Kanal zielony bezpieczny jest potrzebny tylko raz - komunikacje z centrum certyf
 PKI - daje nam jeden punkt zaufania
 
 
-Czy najpierw szyfrowac a potem liczyc mac-a czy odwrotnie
+
 
 
 
