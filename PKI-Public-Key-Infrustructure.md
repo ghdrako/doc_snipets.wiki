@@ -59,3 +59,17 @@ problem logarytmu dyskretnego
 #### Funkcje skrutu
 sha1 zlaman, uzywac sha2 sha256
 sha3
+
+integralnosc ale brak uwiezytelnienia - nie wiemy kto wygenerowal skrót
+
+kody uwiezytalniajace wiadomos - uzaleznienie skrotu od jakiegos klucza - ktory wymienimy DiffiHellmanem
+
+zlozonosc funkcji skrotu to polowa ikosci bitow np sha256 sila 128
+
+
+#### Uwiezytelnienie
+uwiezytelnie silne - pod spodem kryptografie
+uwiezytelnienie wieloskladnikowe - nie oznacza silne haslo i sms, glos + lokalizacja
+
+
+Atak na kod blik - chca wyciagnac kod blik 
