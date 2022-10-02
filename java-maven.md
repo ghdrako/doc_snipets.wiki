@@ -1,0 +1,23 @@
+### maven
+
+#### settings.xml
+ Maven looks for the settings.xml file in
+two locations – in the conf folder of Maven’s installation and .m2 folder in
+the user’s home directory. The settings.xml file under conf folder is called
+global settings, and the file under .m2 folder is referred to as user settings.
+If both files exist, Maven will merge the contents of two files and the user
+settings will take precedence.
+
+#### .m2 folder
+By default, the .m2 folder is located in your home directory. In
+Windows, this directory is usually c:\Users\<<your_user_
+name>>. 
+```
+ mvn help:evaluate -Dexpression=settings.localRepository
+```
+
+```
+<settings>
+    <localRepository>C:/maven_repository</localRepository>
+    ...
+```
