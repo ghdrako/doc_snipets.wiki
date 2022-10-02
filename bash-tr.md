@@ -1,22 +1,23 @@
+```
 tr flags [SET1] [SET2] # characters in SET1 are translated to characters in SET2.
-
+```
 
 You can complement the SET1 using -c option. For example, to remove all characters except digits, you can use the following.
-
+```
 $ echo "my username is 432234" | tr -cd [:digit:]
 432234
-
+```
 The following command can be used to remove all non-printable characters from a file.
-
+```
 $ tr -cd [:print:] < file.txt
-
+```
 
 Join all the lines in a file into a single line
 
 The below command will translate all newlines into spaces and make the result as a single line.
-
+```
 $ tr -s '\n' ' ' < file.txt
-
+```
 
 
 ```
