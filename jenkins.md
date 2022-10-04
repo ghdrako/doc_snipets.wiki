@@ -23,8 +23,19 @@ docker run -d -p 9090:8080 `
 3. Check whether Jenkins is running ``` $ docker logs jenkins ```
 
 After performing these steps, you can access your Jenkins instance at http://localhost:8080/
+### Job
+A job is set of tasks/subtasks implemented as a sequential process to perform different phases of the build release lifecycle. 
 
-### Using job
+It will typically include the following steps:
+1. Pulling a change from the repository using a plugin, which will integrate with the given source code management system (e.g., a Git plugin).
+2. Compiling a change by using a build tool like Maven and the Jenkins plugin (e.g., a Maven plugin).
+3. Running unit/integration testing on the compiled code using the build tool again.
+4. Running static analysis to check the code against coding standards and for dead code. This is done using a tool like SonarQube, which again is triggered using the Jenkins plugin.
+5. Bundling the compiled and tested files in the form of library files, like .JAR or .WAR files. This also can be done by using a build tool that’s triggered using the Jenkins plugin.
+6. Deploying this built library file on the production/test environment.
+7. Running end-end tests on this deployed application using end- end test automation tools (e.g., UI automation tools like Selenium, Protractor, etc.).
+8. Sending an email notification to the concerned team members regarding the status of this newly created application build. Includes the report of the end-end tests.
+#### Using job
 1. Create a job
 2. Fill in the Enter an item name textbox by providing the name of the project in ex. hit_counter.
 3. Click Freestyle project and then click OK
