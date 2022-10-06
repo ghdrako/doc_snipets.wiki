@@ -172,3 +172,15 @@ export IAMUSER=mydbuser
 java -jar ~/workbench/sqlworkbench.jar \
     -url=jdbc:postgresql://$INSTANCE:5432/$DBNAME \
 ```
+
+
+#### Export/Import dump
+```
+gcloud sql export sql INSTANCE URI [--async] [--database=DATABASE,[DATABASE,…], -d DATABASE,[DATABASE,…]] [--offload] [--table=TABLE,[TABLE,…], -t TABLE,[TABLE,…]] [GCLOUD_WIDE_FLAG …]
+
+gcloud sql import sql INSTANCE URI [--async] [--database=DATABASE, -d DATABASE] [--user=USER] [GCLOUD_WIDE_FLAG …]
+
+gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME sqldumpfile.gz --database=DATABASE_NAME --offload
+
+gcloud sql import sql INSTANCE_NAME gs://BUCKET_NAME IMPORT_FILE_NAME --database=DATABASE_NAME
+```
