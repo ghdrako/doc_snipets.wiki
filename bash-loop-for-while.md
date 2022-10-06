@@ -38,7 +38,10 @@ for person in $ME $3 Pat ${RA[2]} Sue; do
     echo $person
 done
 ```
-
+```
+# show file name and content
+for fn in *; do printf "::::::\n$fn\n:::::\n"; cat "$fn"; done
+```
 ### Loop over a number range
 ```
 for i in $(seq 1 10)
