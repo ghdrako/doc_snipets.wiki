@@ -175,6 +175,8 @@ java -jar ~/workbench/sqlworkbench.jar \
 
 
 #### Export/Import dump
+* https://cloud.google.com/sdk/gcloud/reference/sql/export/sql
+* https://cloud.google.com/sql/docs/postgres/import-export/import-export-sql#gcloud
 ```
 gcloud sql export sql INSTANCE URI [--async] [--database=DATABASE,[DATABASE,…], -d DATABASE,[DATABASE,…]] [--offload] [--table=TABLE,[TABLE,…], -t TABLE,[TABLE,…]] [GCLOUD_WIDE_FLAG …]
 
