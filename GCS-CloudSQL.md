@@ -182,7 +182,7 @@ gcloud sql export sql INSTANCE URI [--async] [--database=DATABASE,[DATABASE,…]
 
 gcloud sql import sql INSTANCE URI [--async] [--database=DATABASE, -d DATABASE] [--user=USER] [GCLOUD_WIDE_FLAG …]
 
-gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME sqldumpfile.gz --database=DATABASE_NAME --offload
+gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME/sqldumpfile.gz --database=DATABASE_NAME --offload
 
-gcloud sql import sql INSTANCE_NAME gs://BUCKET_NAME IMPORT_FILE_NAME --database=DATABASE_NAME
+gcloud sql import sql INSTANCE_NAME gs://BUCKET_NAME/IMPORT_FILE_NAME --database=DATABASE_NAME
 ```
