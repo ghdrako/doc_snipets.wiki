@@ -58,21 +58,6 @@ agent {
 }
 ```
 ```
-
-steps
-
-The agent section defines the worker or machine where the pipeline will be executed. This section must be defined at the top level inside the pipeline block or overridden at the stage level. The agent can be any of the following:
-
-Jenkins worker or node (refer to chapter 3 for distributed builds on Jenkins)
-
-Docker container based on a Docker image or a custom Dockerfile (covered in chapter 9)
-
-Pod deployed on a Kubernetes cluster (covered in chapter 14)
-
-For example, you can define the pipeline to run on a custom Docker container, as shown in the following listing.
-
-Listing 2.2 Declarative pipeline agents definition
-
 pipeline{
     agent {
         node {
@@ -100,10 +85,6 @@ pipeline{
     }
 }
 ```
-
-
-
-
 
 * ```Node```
 Run your complete pipeline, or stage, on an agent available in Jenkins with a specific label. The behavior is similar to the Label parameter. However, the Node parameter allows you to specify additional options such as custom Workspace. Workspace, or Jenkins Pipeline workspace, is a reserved directory on your Jenkins agent, where all your source code is downloaded and where your builds are performed.
