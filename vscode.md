@@ -45,5 +45,6 @@ centerLayout.
 * Settings Sync - sync your VS Code settings across as many machines https://marketplace.visualstudio.com/items?itemName=Shan.code-settings-sync
 * Gitlens
 
-
-
+### Markdown
+VS Code supports Markdown files out of the box.
+To switch between views, press ``Ctrl+Shift+V`` in the editor. You can view the preview side-by-side (``Ctrl+K V``) with the file you are editing and see changes reflected in real-time as you edit.
