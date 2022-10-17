@@ -1,3 +1,5 @@
+* https://stackoverflow.com/questions/29937195/how-to-diff-ansible-vault-changes
+
 Szyfrowanie AES256
 1. Utworzenie pliku do bezpiecznego przechowywania i wejscie w tryb edycji edytorem ze zmiennej EDITOR
 ```
