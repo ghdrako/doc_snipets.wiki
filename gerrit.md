@@ -28,6 +28,12 @@ git fetch origin "+refs/changes/*:refs/remotes/origin/changes/*"
 git checkout -b name_of_branch origin/master
 ```
 
+#### Wyslanie localnego brancha do gerrita
+```
+git push origin HEAD
+```
+
+
 #### Drop local repo
 ```
 git branch -d acphotfix  # drop local brantch merged
