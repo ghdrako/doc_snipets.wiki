@@ -1150,3 +1150,8 @@ side or in automation engines.
 #### .keep or .gitkeep
 The solution to making Git recognize a directory is clearly to put a file inside of it. The usual convention is to create a hidden,
 zero-byte ``.keep`` file inside the directory you want Git to “see.”
+
+# create branch
+```
+https://<gerrit_url>/#/admin/projects/inv-dev,branches
+```
