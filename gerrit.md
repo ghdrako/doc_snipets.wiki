@@ -27,5 +27,11 @@ git fetch origin "+refs/changes/*:refs/remotes/origin/changes/*"
 git branch -d acphotfix  # drop local brantch merged
 git branch -D acphotfix  # drop local brantch not merged
 git push origin --delete acphotfix # drop  remote branch
+```
+You can also use this shorter command to delete a branch remotely: ``git push <remote> :<branch>``
+
+For example: 
+```
+git push origin :fix/authentication
 git push origin :acphotfix
 ```
