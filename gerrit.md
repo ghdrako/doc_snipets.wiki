@@ -40,4 +40,4 @@ Try to synchronize your branch list using:
 ```
 git fetch -p
 ```
-The -p flag means "prune". After fetching, branches which no longer exist on the remote will be deleted.
+The ``-p`` flag means "prune". After fetching, branches which no longer exist on the remote will be deleted.
