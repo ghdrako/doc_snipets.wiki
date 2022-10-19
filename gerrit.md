@@ -29,7 +29,7 @@ git branch -D acphotfix  # drop local brantch not merged
 ```
 The ``-d`` option will delete the branch only if it has already been pushed and merged with the remote branch. Use ``-D`` instead if you want to force the branch to be deleted, even if it hasn't been pushed or merged yet.
 #### Drop remote repo
-
+```
 git push origin --delete acphotfix # drop  remote branch
 ```
 You can also use this shorter command to delete a branch remotely: ``git push <remote> :<branch>``
