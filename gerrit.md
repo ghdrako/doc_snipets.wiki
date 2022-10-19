@@ -22,6 +22,12 @@ git push origin --no-thin HEAD:refs/for/master
 ```
 git fetch origin "+refs/changes/*:refs/remotes/origin/changes/*"
 ```
+
+#### Create branch
+```
+git checkout -b name_of_branch origin/master
+```
+
 #### Drop local repo
 ```
 git branch -d acphotfix  # drop local brantch merged
