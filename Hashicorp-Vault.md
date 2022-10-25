@@ -219,12 +219,12 @@ To attach multiple policies, pass the policy names as a comma separated string: 
 ```
 $ vault read auth/approle/role/jenkins               # read role
 $ vault read auth/approle/role/jenkins/role-id
-$ vault read auth/approle/role/my-role/role-id       # Get a RoleID of the AppRole
+$ vault read auth/approle/role/my-role/role-id       # Get a RoleID of the AppRole -wyswietli cos typu "675a50e7-cfe0-be76-e35f-49ec009731ea"
 ```
 5. Generate secret_id
 ```
 $ vault write -force auth/approle/role/jenkins/secret-id
-$ vault write -f auth/approle/role/my-role/secret-id # Get a SecretID of the AppRole
+$ vault write -f auth/approle/role/my-role/secret-id # Get a SecretID of the AppRole - w odpowiedzi vault wyswietli secret-id typu "ed0a642f-2acf-c2da-232f-1b21300d5f29"  
 ```
 
 6. login, use the auth/approle/login endpoint by passing the RoleID and SecretID.
