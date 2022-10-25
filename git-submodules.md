@@ -4,6 +4,10 @@ Submodules allow you to keep a Git repository as a subdirectory of another Git r
 
 1. Add existing project as submodule * git submodule add*:
 ```
+git submodule add <remote_url> <destination_folder>  # desctination folder is optional
+```
+
+```
 $ git submodule add https://github.com/chaconinc/DbConnector
 $ git status
 ```
