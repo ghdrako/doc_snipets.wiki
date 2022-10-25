@@ -48,10 +48,10 @@ Whenever [you are cloning a Git repository](https://devconnected.com/how-to-clon
 
 ```
 $ git clone https://github.com/chaconinc/MainProject  # powstanie DbConnector ale pusty
-#$ git submodule init                                  # pobranie danych submodule
+#$ git submodule init                                  # initialize submodule configuration
 $ git submodule update --init --recursive
 ```
-W jednym kroku
+W jednym kroku - clone a repository including its submodules
 ```
 $ git clone --recurse-submodules https://github.com/chaconinc/MainProject
 ```
@@ -103,3 +103,22 @@ When executing the “git submodule deinit” command, you will delete the local
 As a consequence, the line referencing the submodule will be deleted from your .git/config file.
 
 The “git rm” command is used in order to delete submodules files from the working directory and remaining .git folders.
+
+To remove a submodule called mymodule you need to:
+```
+    git submodule deinit -f — mymodule
+    rm -rf .git/modules/mymodule
+    git rm -f mymodule
+```
+
+
+
+
+
+###  Executing a command on every submodule
+```
+git submodule foreach 'git reset --hard'
+# including nested submodules
+git submodule foreach --recursive 'git reset --hard'
+
+```
