@@ -2,7 +2,7 @@ https://git-scm.com/book/en/v2/Git-Tools-Submodules
 
 Submodules allow you to keep a Git repository as a subdirectory of another Git repository. This lets you clone another repository into your project and keep your commits separate.
 
-1. Add existing project as submodule * git submodule add*:
+1. Add a Git submodule to your main project. *git submodule add*:  
 ```
 git submodule add <remote_url> <destination_folder>  # desctination folder is optional
 ```
@@ -12,6 +12,14 @@ $ git submodule add https://github.com/chaconinc/DbConnector
 $ git status
 ```
 By default, submodules will add the subproject into a directory named the same as the repository, in this case “DbConnector”. You can add a different path at the end of the command if you want it to go elsewhere.
+
+When adding a new Git submodule into your project, multiple actions will be performed for you :
+* A folder is created in your Git repository named after the submodule that you chose to add
+* [A hidden file](https://devconnected.com/how-to-show-hidden-files-on-linux/) named “.gitmodules” is created in your Git repository : this file contains the references to the remote repositories that you cloned as submodules;
+* Your Git configuration (located at .git/config) was also modified in order to include the submodule you just added;
+* The submodule you just added are marked as changes to be committed in your repository.
+
+
 ```
 .gitmodules file. 
 
@@ -24,7 +32,7 @@ By default, submodules will add the subproject into a directory named the same a
 git config submodule.DbConnector.url PRIVATE_URL
 ```
 
-2. 
+2. When adding a Git submodule, your submodule will be staged. As a consequence, you will need to commit your submodule by using the “git commit” command.
 ```
 $ git commit -am 'Add DbConnector module'
 ```
@@ -36,11 +44,62 @@ git push origin master
 
 ***
 ### Cloning a Project with Submodules
+Whenever [you are cloning a Git repository](https://devconnected.com/how-to-clone-a-git-repository/) having submodules, you need to execute an extra command in order for the submodules to be pulled.
+
 ```
 $ git clone https://github.com/chaconinc/MainProject  # powstanie DbConnector ale pusty
-$ git submodule init                                  # pobranie danych submodule
+#$ git submodule init                                  # pobranie danych submodule
+$ git submodule update --init --recursive
 ```
 W jednym kroku
 ```
 $ git clone --recurse-submodules https://github.com/chaconinc/MainProject
 ```
+
+pulling a Git submodule in our colleague Git repository detached the HEAD at a given commit.
+
+The submodule is always set to have its HEAD detached at a given commit by default : as the main repository is not tracking the changes of the submodule, it is only seen as a specific commit from the submodule repository.
+
+
+### Update a Git Submodule
+```
+$ git submodule update --remote --merge
+```
+
+Using the “–remote” command, you will be able to update your existing Git submodules without having to run “git pull” commands in each submodule of your project.
+
+When using this command, your detached HEAD will be updated to the newest commit in the submodule repository.
+
+
+### Fetch new submodule commits
+```
+$ cd repository/submodule 
+
+$ git fetch
+```
+```
+git log --oneline origin/master -3
+git checkout -q 93360a2
+```
+
+Your HEAD is now aligned with the newest commits from the submodule repository.
+
+You can now go back to your main repository and commit your changes for other developers to fetch those new commits.
+```
+$ cd repository
+$ git add .
+$ git commit -m "Added new commits from the submodule repository"
+$ git push
+```
+
+### Remove Git submodules
+```
+$ git submodule deinit <submodule>
+
+$ git rm <submodule>
+```
+When executing the “git submodule deinit” command, you will delete the local submodule configuration stored in your repository.
+
+As a consequence, the line referencing the submodule will be deleted from your .git/config file.
+
+The “git rm” command is used in order to delete submodules files from the working directory and remaining .git folders.
