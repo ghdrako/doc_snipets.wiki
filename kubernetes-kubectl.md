@@ -232,3 +232,7 @@ spec:
   selector:
     app: nginx
 ```
+
+
+#### Kopiowanie pliku do dzialajacego poda
+kubectl cp /tmp/foo_dir <some-pod>:/tmp/bar_dir
