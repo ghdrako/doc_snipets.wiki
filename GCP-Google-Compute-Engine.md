@@ -200,6 +200,15 @@ gcloud compute instances create INSTANCE_NAME  --zone=ZONE \
   * [roles/compute.osAdminLogin](https://cloud.google.com/compute/docs/access/iam#compute.osAdminLogin), which grants administrator permissions
 
 
+Troubleshooting
+
+```
+gcloud compute ssh your-server-name --zone us-central1-a --project your-project-id --internal-ip
+gcloud compute instances remove-metadata your-server-name --keys=enable-oslogin --zone us-central1-a --project your-project-id
+gcloud  --verbosity=debug compute ssh your-server-name --zone us-central1-a --project your-project-id --internal-ip
+```
+
+
 ### Images 
 An image in Compute Engine is a cloud resource that provides a reference to an immutable disk. That disk representation is then encapsulated using a few data formats.
 For an image to be bootable, it must contain the following:
