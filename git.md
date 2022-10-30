@@ -73,10 +73,16 @@ git log --oneline --until="one month ago"
 git log --oneline MASTER~3..MASTER~1
 git log --oneline --author="Altay"
 git log --oneline  --grep="[Aa]nimation" # grep parameter searches for commits that have the specified string in their message. Syntax like linux grep
+git log --oneline --author="Altay" --grep="[Aa]nimation" --all-match #  bez --all-match uzyskamy liste commitow pasujacych do dowolnego kryterjum a nie obu
 git log --patch -S"Line1"  # -S"" search inside commits - in combination with the patch parameter, shows the places where the enquired string is changed
+git log --$nazwa_funkcji  # znajdzie ostatni commit w ktorym dodano lub usunieto wywolanie okreslonej funkcji
 git log --oneline --reverse # change order
+git log -p -2 #  # -p wyswietla roznice w commicie -2 ogranicza do dwoch zmian
 git log --oneline --stat # reports a summary of changes that happened to files
 git log --oneline --graph # graph parameter helps to visualize interconection between branches
+
+
+
 ```
 * Bug terminal is not fully functional
 ```
@@ -205,7 +211,18 @@ git clone remote1 local1
 git status -v      #verbose pokarz co sie zmieniło
 git log
 ```
+### Cofanie pliku z obrzaru przechowywania
+```
+git add .
+git status # modified: pomiary.rb
+git reset HEAD pomiary.rb  # unstage file pomiary.rb
 
+```
+### Wycofanie zmian w zmodyfikowanym pliku
+```
+git status # unstaged modified: pomiary.rb
+git checkout -- pomiary.rb  # tracimy zmiany nadpisujac je plikiem z ostatniego commit-u
+```
 #### Cofniecie konkretnego commita localnie
 ```
 git push origin master          # origin to nazwa serwera zdalnego tego remote1 - mozna zmienic nazwe
