@@ -1,5 +1,9 @@
 Netcat
 ```
+nc -znvw <ip> <port> # sprawdzenie czy ruch otwarty
+```
+
+```
 nc [options] host port
 ```
 * ``-z`` option will tell nc to only scan for open ports, without sending any data to them
