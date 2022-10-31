@@ -1,6 +1,9 @@
 #### Dig
  https://www.cyberciti.biz/faq/linux-unix-dig-command-examples-usage-syntax/
 
+```
+dig <url> | grep IN A
+```
 Basic syntax
 ```
 dig Hostname
