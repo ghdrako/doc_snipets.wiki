@@ -440,25 +440,3 @@ $ ​​dirs​​ ​​-v​
 pushd​​ ​​+2 #  Jump to the /var folder and moves the /var folder to the top of the stack.
 cd​​ ​​~3    #  switch to an entry in the stack, but this does modify the stack
 ```
-#### Finding files
-The find command searches a directory and its subdirectories by default
-```
-find​​ ​​~/Desktop​​ ​​-name​​ ​​"greetings.txt"​
-find​​ ​​~/Desktop​​ ​​-name​​ ​​"gr*.txt"​  
-find​​ ​​~/Desktop​​ ​​-name​​ ​​"GR*.txt"   # -name argument is case-sensitive
-find​​ ​​~/Desktop​​ ​​-iname​​ ​​"GR*.txt"​ #  -iname find anything that matches, regardless of case
-```
-```
-find​​ ​​/var/log​​ ​​-mmin​​ ​​-30​         # files that changed in the last 30 minutes
-```
-Using a minus sign in front of the number makes the search look for files from the current time backward to the specified number of minutes. If you leave the minus sign off, you’d be looking for files that changed exactly that many minutes ago. If you used a plus sign, you’d be looking for things that changed more than 30 minutes ago.
-
-```
-find​​ ​​/var/log​​ ​​-mmin​​ ​​-30​​ ​​-ls​  # -ls show files attributes
-​​find​​ ​​/var/log​​ ​​-mmin​​ ​​-30​​ ​​-exec​​ ​​ls​​ ​​-ldh​​ ​​{}​​ ​​\;​ # -d switch tells ls to treat a directory as a file rather than listing its contents
-                                            # {} is a placeholder for the file that gets passed to the program
-                                            # \; at the end tells find to run the command on each file it finds.
-find​​ ​​/var/log​​ ​​-mmin​​ ​​-30​​ ​​-exec​​ ​​ls​​ ​​-ldh​​ ​​{}​​ ​​+​  # +, the find command will attempt to group the arguments into a single call. 
-                                            # This can be more efficient
-                                            # ls command runs only once, instead of once for each file in the list
-```
