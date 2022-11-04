@@ -439,7 +439,7 @@ $ ​​dirs​​ ​​-v​
 
 pushd​​ ​​+2 #  Jump to the /var folder and moves the /var folder to the top of the stack.
 cd​​ ​​~3    #  switch to an entry in the stack, but this does modify the stack
-
+```
 #### Finding files
 The find command searches a directory and its subdirectories by default
 ```
