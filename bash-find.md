@@ -1,0 +1,40 @@
+#### Finding files
+The find command searches a directory and its subdirectories by default
+```
+find​​ ​​~/Desktop​​ ​​-name​​ ​​"greetings.txt"​
+find​​ ​​~/Desktop​​ ​​-name​​ ​​"gr*.txt"​  
+find​​ ​​~/Desktop​​ ​​-name​​ ​​"GR*.txt"   # -name argument is case-sensitive
+find​​ ​​~/Desktop​​ ​​-iname​​ ​​"GR*.txt"​ #  -iname find anything that matches, regardless of case
+```
+```
+find​​ ​​/var/log​​ ​​-mmin​​ ​​-30​         # files that changed in the last 30 minutes
+```
+Using a minus sign in front of the number makes the search look for files from the current time backward to the specified number of minutes. If you leave the minus sign off, you’d be looking for files that changed exactly that many minutes ago. If you used a plus sign, you’d be looking for things that changed more than 30 minutes ago.
+
+```
+find​​ ​​/var/log​​ ​​-mmin​​ ​​-30​​ ​​-ls​  # -ls show files attributes
+​​find​​ ​​/var/log​​ ​​-mmin​​ ​​-30​​ ​​-exec​​ ​​ls​​ ​​-ldh​​ ​​{}​​ ​​\;​ # -d switch tells ls to treat a directory as a file rather than listing its contents
+                                            # {} is a placeholder for the file that gets passed to the program
+                                            # \; at the end tells find to run the command on each file it finds.
+find​​ ​​/var/log​​ ​​-mmin​​ ​​-30​​ ​​-exec​​ ​​ls​​ ​​-ldh​​ ​​{}​​ ​​+​  # +, the find command will attempt to group the arguments into a single call. 
+                                            # This can be more efficient
+                                            # ls command runs only once, instead of once for each file in the list
+```
+
+### Find difference between dirs
+```
+# Files that are in both Dir1 and Dir2:
+find "$Dir1/" "$Dir2/" -printf '%P\n' | sort | uniq -d
+
+# Files that are in Dir1 but not in Dir2:
+find "$Dir1/" "$Dir2/" "$Dir2/" -printf '%P\n' | sort | uniq -u
+
+# Files that are in Dir2 but not in Dir1:
+find "$Dir1/" "$Dir1/" "$Dir2/" -printf '%P\n' | sort | uniq -u
+```
+
+I had a special case where I wanted to compare Dir1 and Dir2, but Dir2 is a subfolder of Dir1. In that case I needed to exclude the output of Dir2 in Dir1. This is what I used to find Files that are in Dir1 but not in Dir2: 
+```
+(find . -printf '%P\n' | grep -v Dir2  && find Dir2/ -printf '%P\n' && find Dir2/ -printf '%P\n') | sort | uniq -u
+```
+ It assumes I am already inside Dir1
