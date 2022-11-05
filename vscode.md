@@ -48,3 +48,17 @@ centerLayout.
 ### [Markdown](https://code.visualstudio.com/docs/languages/markdown)
 VS Code supports Markdown files out of the box.
 To switch between views, press ``Ctrl+Shift+V`` in the editor. You can view the preview side-by-side (``Ctrl+K V``) with the file you are editing and see changes reflected in real-time as you edit.
+
+### Workspace
+A project that consists of one or more [root folders](https://en.wikipedia.org/wiki/Root_directory), along with all of the Visual Studio Code configurations that belong to that project. These configurations include:
+
+   * [settings](https://code.visualstudio.com/docs/getstarted/settings) that should be applied when that project is open
+   * [recommended extensions](https://code.visualstudio.com/docs/editor/extension-gallery#_workspace-recommended-extensions) for the project (useful when sharing the configuration files with colleagues)
+   * project-specific [debugging configurations](https://code.visualstudio.com/docs/editor/multi-root-workspaces#_debugging)
+
+#### .code-workspace file
+It is a [JSON file with comments](https://code.visualstudio.com/docs/languages/json#_json-with-comments) that [stores all](https://code.visualstudio.com/docs/editor/multi-root-workspaces#_settings) of the configuration data mentioned above, in addition to the location of all root folders belonging to a workspace.
+
+The .code-workspace is needed only if you're creating a [multi-root workspace](https://code.visualstudio.com/docs/editor/multi-root-workspaces), in which case you'll have a single .code-workspace file that automatically restores all of the workspace settings, in addition to all of the root folders that you want to be displayed in [the Explorer](https://code.visualstudio.com/docs/getstarted/userinterface#_explorer).
+
+
