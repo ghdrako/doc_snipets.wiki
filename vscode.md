@@ -1,3 +1,8 @@
+#### Compare file
+  *  Right click the first file and "Select for Compare"
+  *  Right click on the second file and "Compare with Selected"
+  *  You should see the diff panel appear once you've completed these steps:
+
 ### Shortcuts
 Ctrl + B   - enhance editor (hide left panel) 
 
