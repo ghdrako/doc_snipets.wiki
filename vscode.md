@@ -6,7 +6,8 @@
 ### Shortcuts
 Ctrl + B   - enhance editor (hide left panel) 
 
-### Side-By-Side Editing
+### Side-By-Side Editing - Multiple file editing in parallel
+- Right-click a file name in the Explorer bar and then select *Open to Side*.
 - Alt-click on a file in the Explorer.
 - Ctrl+\ to split the active editor into two.
 - Open to the Side (Ctrl+Enter) from the Explorer context menu on a file.
@@ -15,6 +16,7 @@ Ctrl + B   - enhance editor (hide left panel)
 - Ctrl+Enter (macOS: Cmd+Enter) in the Quick Open (Ctrl+P) file list.
 When you have more than one editor active, you can switch between them easily by holding the
 Ctrl (macOS: Cmd) key and pressing 1, 2, and 3. 
+
 
 ### Minimap
  you can move the minimap to the left-hand side or even disable it completely by simply
