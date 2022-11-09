@@ -5,6 +5,11 @@ firewall-cmd --list-services
 
 ```
 
+### Show rules
+```
+firewall-cmd --get-all-rules --direct
+```
+
 ### Start
 ```
 systemctl unmask firewalld
