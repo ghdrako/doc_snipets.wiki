@@ -1,6 +1,9 @@
 * https://docs.fedoraproject.org/en-US/quick-docs/understanding-and-administering-systemd/
 
 
+Systemd is a suite of basic building blocks for a Linux system. It provides a system and service manager that runs as PID 1 and starts the rest of the system.
+
+
 The advantages of systemd:
 * simplicity - simpler script,  we have a much cleaner way of killing processes - all processes that are associated with that service will also get terminated.
 * consistency - same commands on all Linux distros. 
@@ -53,7 +56,7 @@ systemctl enable name.service
 systemctl disable name.service
 systemctl list-dependencies --after
 systemctl list-dependencies --before
-systemctl list-units --type service  # list all currently loaded service units
+systemctl list-units --type service  # list all currently loaded service units - see which services are available and their status
 systemctl list-units --type service --all
 systemctl mask name.service           # Prevent a service from starting dynamically or even manually unless unmasked
 systemctl edit httpd.service
