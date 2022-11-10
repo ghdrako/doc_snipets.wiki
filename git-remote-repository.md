@@ -1,3 +1,35 @@
+Zdalne gałęzie sa referencjami (wskaźnikami) na stan gałęzi znajdujacy sie w zdalnym repozytorium - zakładki przypominajace w jakim stanie byla gałąź prz ostatnim kontakcie z serwerem. Zapisujemy w formacie:
+```
+(zdalny_serwer)/(gałąź)
+
+origin/master
+```
+Origin nie ma w gicie szczegolnego znaczenia - to domyslna nazwa zdalnego serwera nadawana kiedy uzywamy ``git clone``
+```
+git clone -o moj_serwer  # domyslna nazwa serwera bedzie moj_serwer
+```
+
+
+### Synchronizacja lokalnej galezi ze zdalna
+```
+git fetch origin  
+```
+```
+git remote add moj_serwer2
+```
+```
+git fetch moj_serwer2
+```
+
+### Wypychanie zmian
+```
+git push origin moja_galaz
+```
+### Utworzenie lokalnej gałezi na podstawie zdalnej
+```
+git checkout -b moj_branch origin/moj_branch
+```
+
 ### Wyswietlanie listy zdalnych repozytoriow
 ```
 git clone <url>
