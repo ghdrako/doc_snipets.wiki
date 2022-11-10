@@ -380,7 +380,7 @@ git branch -r --unmerged | egrep -v "(^\*|master|dev)" | sed 's/origin\///' | xa
 git branch -r | egrep -v "(^\*|master|dev)" | sed 's/origin\///' | xargs -n 1 git push origin --delete
 
 
-git branch -v # ostatni commit do brancha
+git branch -v # lista branczy z info o ostatnim commit do branch-a
 git branch <name> # create a new branch
 git branch (-m | -M) [<oldbranch>] <newbranch> # If <newbranch> exists, -M must be used to force the rename to happen.
 git branch -m <branch> # Will rename the current branch to <branch>. 
