@@ -62,6 +62,10 @@ There are two choices here:
 * We can allow the joe role directly so that only the joe role will be able to connect.
 * Alternatively, we can grant permissions to the bookkeeper role. It is not risky if we grant permissions to the bookkeeper role, because the role is not allowed to log in to the instance in the first place, so it purely serves as a source of permissions.
 
+### Change db owner
+```
+ALTER DATABASE <db_name> owner to <new_owner>
+```
 ### Adjusting schema-level permissions
 ```
 CREATE TABLE t_broken (id int);  # allowed for joe
