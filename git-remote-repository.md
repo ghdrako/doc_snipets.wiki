@@ -4,7 +4,7 @@ Zdalne gałęzie sa referencjami (wskaźnikami) na stan gałęzi znajdujacy sie 
 
 origin/master
 ```
-Origin nie ma w gicie szczegolnego znaczenia - to domyslna nazwa zdalnego serwera nadawana kiedy uzywamy ``git clone``
+*Origin* - nie ma w gicie szczegolnego znaczenia - to domyslna nazwa zdalnego serwera nadawana kiedy uzywamy ``git clone``
 ```
 git clone -o moj_serwer  # domyslna nazwa serwera bedzie moj_serwer
 ```
