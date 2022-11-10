@@ -62,6 +62,19 @@ Można istniejaca lokalna gałąź powiazac ze zdalna opcja ``-o`` lub ``--set-u
 git brancch -u origin/my_branch # lokalny aktywny branch zostaje powiazany z origin/my_branch
 ```
 
+### Lista galezi sledzacych
+```
+git branch -vv # stan na moment poprzedniego pobrania
+
+
+git fetch all
+git branch -vv # biezacy stan
+```
+
+### Usuwanie zdalnej gałęźi
+```
+git push origin --delete server_patch
+```
 ### Dodanie zdalnego repozytorium
 ```
 git remote # zwraca origin
