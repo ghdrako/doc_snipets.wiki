@@ -30,12 +30,36 @@ git push origin moja_galaz
 git checkout -b moj_branch origin/moj_branch
 ```
 
-### Wyswietlanie listy zdalnych repozytoriow
+### Wyświetlanie listy zdalnych repozytoriów
 ```
 git clone <url>
 cd <repo>
-git remote     # jesli repo zostalo sklonowane to zwroci origin poniewaz Git domyslnie domyslnie w ten sposob nazywa wszystkie klonowane repozytoria
-git remote -v  # zwroci dodatkowo adresy url dla repozytoriow zdalnych. Kazde ma domyslnie 2 adresy dla odczytu i zapisu
+git remote     # jeśli repo zostało sklonowane to zwróci **origin** ponieważ Git domyślnie w ten sposób nazywa wszystkie klonowane repozytoria
+git remote -v  # zwróci dodatkowo adresy URL dla repozytoriów zdalnych. Każde ma domyślnie 2 adresy dla odczytu i zapisu
+```
+
+### Gałęzie śledzące Tracking branch
+Pobranie lokalnej gałęzi na bazie zdalnej automatycznie uruchamia mechanizm nazywany * gałęzią śledząca* tracking branch.
+
+Gałęzią śledząca nazywamy taka gałąź lokalna która ma bezpośrednie powiązanie z gałęzią zdalna. Samo polecenie ``git push`` powoduje wypchniecie zmian a Git bedzie wiedział o jaki serwer i jaka gałąź chodzi. Tak samo ``git pull``
+
+Po sklonowaniu repo Git automatycznie tworzy gałąź *master* która śledzi zdala gałąź *origin/master*. Dlatego polecenia ``git push`` i ``git pull`` moga dzialac na niej bez dodatkowych parametrów.
+
+#### Tworzenie gałęźi śledzacej
+```
+git checkout -b [branch] [remote_server]/[branch]
+```
+Istnieje specjalny skrót ``--track``
+```
+git checkout --track [remote_server]/[branch]
+```
+Nazwa lokalna brancha moze roznic sie od nazwy zdalnego:
+```
+git checkout -b sp origin/server_patch # branch sp automatycznie wypycha do origin/server_patch
+```
+Można istniejaca lokalna gałąź powiazac ze zdalna opcja ``-o`` lub ``--set-upstream-to`` 
+```
+git brancch -u origin/my_branch # lokalny aktywny branch zostaje powiazany z origin/my_branch
 ```
 
 ### Dodanie zdalnego repozytorium
