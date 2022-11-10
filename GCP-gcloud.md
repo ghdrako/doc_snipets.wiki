@@ -1,6 +1,9 @@
 ### Config
 ```
 gcloud init
+
+gcloud info --run-diagnostics  # sprawdza czy jest mozliwosc polaczenia z gcloud i czy certy sa poprawne np w przypadku przechodzenia przez proxy
+
 gcloud config configurations list
 gcloud config configurations create dev
 gcloud config configurations activate dev
