@@ -26,6 +26,13 @@ git fetch moj_serwer2
 git push origin moja_galaz
 git push origin master
 ```
+
+### Wypychanie brancha pierwszy raz 
+Use option ``-u`` to makes sure that a [tracking connection](https://www.git-tower.com/learn/git/ebook/en/desktop-gui/remote-repositories/inspecting-remote-data#start) between the local and the newly created remote branch is established
+```
+git push -u origin master
+```
+
 ### Utworzenie lokalnej gałezi na podstawie zdalnej
 ```
 git checkout -b moj_branch origin/moj_branch
