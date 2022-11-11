@@ -24,6 +24,7 @@ git fetch moj_serwer2
 ### Wypychanie zmian
 ```
 git push origin moja_galaz
+git push origin master
 ```
 ### Utworzenie lokalnej gałezi na podstawie zdalnej
 ```
