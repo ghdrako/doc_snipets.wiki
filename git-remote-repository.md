@@ -37,6 +37,11 @@ Use option ``-u`` to makes sure that a [tracking connection](https://www.git-tow
 ```
 git push -u origin master
 ```
+After having set up such a tracking connection, you can perform future pushes without providing additional options - since the tracking connection provides default values for the push command:
+```
+git push
+```
+
 
 ### Utworzenie lokalnej gałezi na podstawie zdalnej
 ```
@@ -56,9 +61,9 @@ Pobranie lokalnej gałęzi na bazie zdalnej automatycznie uruchamia mechanizm na
 
 Gałęzią śledząca nazywamy taka gałąź lokalna która ma bezpośrednie powiązanie z gałęzią zdalna. Samo polecenie ``git push`` powoduje wypchniecie zmian a Git bedzie wiedział o jaki serwer i jaka gałąź chodzi. Tak samo ``git pull``
 
-Po sklonowaniu repo Git automatycznie tworzy gałąź *master* która śledzi zdala gałąź *origin/master*. Dlatego polecenia ``git push`` i ``git pull`` moga dzialac na niej bez dodatkowych parametrów.
+Po sklonowaniu repo Git automatycznie tworzy gałąź *master* która śledzi zdalną gałąź *origin/master*. Dlatego polecenia ``git push`` i ``git pull`` mogą działać na niej bez dodatkowych parametrów.
 
-#### Tworzenie gałęźi śledzacej
+#### Tworzenie gałęzi śledzącej
 ```
 git checkout -b [branch] [remote_server]/[branch]
 ```
@@ -66,11 +71,11 @@ Istnieje specjalny skrót ``--track``
 ```
 git checkout --track [remote_server]/[branch]
 ```
-Nazwa lokalna brancha moze roznic sie od nazwy zdalnego:
+Nazwa lokalna brancha możne różnic się od nazwy zdalnego:
 ```
 git checkout -b sp origin/server_patch # branch sp automatycznie wypycha do origin/server_patch
 ```
-Można istniejaca lokalna gałąź powiazac ze zdalna opcja ``-o`` lub ``--set-upstream-to`` 
+Można istniejąca lokalna gałąź powiązać ze zdalna opcja ``-o`` lub ``--set-upstream-to`` 
 ```
 git brancch -u origin/my_branch # lokalny aktywny branch zostaje powiazany z origin/my_branch
 ```
@@ -109,19 +114,19 @@ git fetch origin # pobranie zmian ze sklonowanego repozytorium ktore na nim zasz
 ```
 ### Wypychanie zmian do zdalnego repozytorium
 ```
-git push [nazwa-servera] [nazwa-galezi]
-# Jesli chcesz wypchnac swoja galaz master do serwera o nazwie origin:
+git push [nazwa-servera] [nazwa-galezi-zdalnej]
+# Jeśli chcesz wypchnąć swoja galaz master do serwera o nazwie origin:
 git push origin master
-# polecenie zadziala jesli repozytorium zdalne nie bylo zmieniane od czasu klonowania lub fetch-a/pull-a
+# polecenie zadziała jeśli repozytorium zdalne nie było zmieniane od czasu klonowania lub fetch-a/pull-a
 ```
 ### Sprawdzanie zdalnego repozytorium
 ```
 git remote show  [nazwa serwera]
-git remote show origin  # wyswietla ktore zdalne rep sa sledzone ktore lokalne branche sa powiazane ze zdalnymi przy git pull/push, ktorych juz nie ma w zdalych i jakie sa nowe branche ktorych nie masz lokalnie
+git remote show origin  # wyświetla które zdalne rep są śledzone które lokalne branche są powiązane ze zdalnymi przy git pull/push, których już nie ma w zdalnych i jakie są nowe branche których nie masz lokalnie
 ```
-### Usuwanie zdalnych repozytoriow i zmienianie ich nazwy
+### Usuwanie zdalnych repozytoriów i zmienianie ich nazwy
 ```
-git remote rename   # pozwala ustawic nowa nazwe zdalnego serwera
+git remote rename   # pozwala ustawić nowa nazwę zdalnego serwera
 git remote rename pb paul # zmiana z pb na paul
 git remote
 ```
