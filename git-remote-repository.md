@@ -22,6 +22,11 @@ git fetch moj_serwer2
 ```
 
 ### Wypychanie zmian
+Before using "git push", make sure the correct local branch is checked out. Then, to perform the push, simply specify which remote branch you want to push to:
+```
+git checkout develop
+git push origin develop
+```
 ```
 git push origin moja_galaz
 git push origin master
