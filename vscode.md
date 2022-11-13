@@ -1,3 +1,6 @@
+#### IntelliSense
+``<Ctrl><Space>``
+
 #### Multi cursor
 1. Create cursor on all instance of string
    * select sting
