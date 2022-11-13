@@ -1,6 +1,6 @@
 
 #### Formating
-``<Ctrl><Alt><F>``
+``<Ctrl><Alt><F>`` or by context menu
 
 ``editor.formatOnSave``
 
