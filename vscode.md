@@ -1,3 +1,8 @@
+#### Line Action
+* ``<Shift><Alt><DownArrow>`` , ``<Shift><Alt><UpArrow>`` - copy line and insert it belowe or above current position
+* ``<Alt><UpArrow>``,``<Alt><DownArrow>`` - move line below or above current position
+* ``<Ctrl><Shift><K> - delete current line
+
 #### IntelliSense
 ``<Ctrl><Space>``
 
@@ -5,7 +10,7 @@
 1. Create cursor on all instance of string
    * select sting
    * press ``<Ctrl><Shift><L>``
-2. Select multiline cursor ``<Ctrl><Alt><Down Arror>`` or ``<Ctrl><Alt><Up Arror>``
+2. Select multiline cursor ``<Ctrl><Alt><DownArror>`` or ``<Ctrl><Alt><UpArror>``
 3. Place cursor anywhere ``<Alt>+Click``
 
 
