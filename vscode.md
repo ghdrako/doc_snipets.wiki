@@ -3,7 +3,7 @@
   * select sting
   * press ``<Ctrl><Shift><L>``
 2. Select multiline cursor ``<Ctrl><Alt><Down Arror>`` or ``<Ctrl><Alt><Up Arror>``
-3. Place cursor anywhere <Alt>+Click
+3. Place cursor anywhere ``<Alt>+Click``
 
 
 #### Compare file
