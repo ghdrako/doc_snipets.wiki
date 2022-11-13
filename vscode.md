@@ -1,3 +1,11 @@
+#### Multi cursor
+1. Create cursor on all instance of string 
+  * select sting
+  * <Ctrl><Shift><L>
+2. Select multiline cursor <Ctrl><Alt><Down Arror> or <Ctrl><Alt><Up Arror>
+3. Place cursor anywhere <Alt>+Click
+
+
 #### Compare file
   *  Right click the first file and "Select for Compare"
   *  Right click on the second file and "Compare with Selected"
