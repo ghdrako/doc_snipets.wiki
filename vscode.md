@@ -12,7 +12,7 @@
   *  You should see the diff panel appear once you've completed these steps:
 
 ### Shortcuts
-Ctrl + B   - enhance editor (hide left panel) 
+``<Ctrl><B>``   - enhance editor (hide left panel) 
 
 ### Side-By-Side Editing - Multiple file editing in parallel
 - Right-click a file name in the Explorer bar and then select *Open to Side*.
