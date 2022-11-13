@@ -1,3 +1,9 @@
+
+#### Formating
+``<Ctrl><Alt><F>``
+
+``editor.formatOnSave``
+
 #### Coment block of code
 ``<Ctrl><\>``
 #### Line Action
