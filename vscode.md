@@ -1,8 +1,8 @@
 #### Multi cursor
 1. Create cursor on all instance of string
   * select sting
-  * press <Ctrl><Shift><L>
-2. Select multiline cursor <Ctrl><Alt><Down Arror> or <Ctrl><Alt><Up Arror>
+  * press ``<Ctrl><Shift><L>``
+2. Select multiline cursor ``<Ctrl><Alt><Down Arror>`` or ``<Ctrl><Alt><Up Arror>``
 3. Place cursor anywhere <Alt>+Click
 
 
