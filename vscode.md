@@ -1,4 +1,8 @@
 
+#### Code Folding (Zwijanie/Rozwijanie bloku kodu)
+``<Shift><Ctrl><[>`` ``<Shift><Ctrl><]>`` 
+
+
 #### Formating
 ``<Ctrl><Alt><F>`` or by context menu
 
