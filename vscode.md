@@ -1,3 +1,5 @@
+#### Coment block of code
+``<Ctrl><\>``
 #### Line Action
 * ``<Shift><Alt><DownArrow>`` , ``<Shift><Alt><UpArrow>`` - copy line and insert it belowe or above current position
 * ``<Alt><UpArrow>``,``<Alt><DownArrow>`` - move line below or above current position
