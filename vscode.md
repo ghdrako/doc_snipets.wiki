@@ -9,7 +9,7 @@
 ``<Ctrl><P>``
 
 #### Error/Warnings
-<F8> go to next and show message
+``<F8>`` go to next and show message
 
 #### Code Folding (Zwijanie/Rozwijanie bloku kodu)
 ``<Shift><Ctrl><[>`` ``<Shift><Ctrl><]>`` 
@@ -29,8 +29,8 @@
 * ``<Shift><Alt><DownArrow>`` , ``<Shift><Alt><UpArrow>`` - copy line and insert it belowe or above current position
 * ``<Alt><UpArrow>``,``<Alt><DownArrow>`` - move line below or above current position
 * ``<Ctrl><Shift><K>`` - delete current line
-* ``<Ctrl><L> - select line
-* ``<Ctrl><G> - go to line number
+* ``<Ctrl><L>`` - select line
+* ``<Ctrl><G>`` - go to line number
 #### IntelliSense
 ``<Ctrl><Space>``
 
