@@ -23,7 +23,7 @@
 ``editor.formatOnSave``
 
 #### Coment  of code
-* ``<Ctrl><\>``
+* ``<Ctrl></>``
 * ``<shift><alt><A>`` - block coment
 #### Line Action
 * ``<Shift><Alt><DownArrow>`` , ``<Shift><Alt><UpArrow>`` - copy line and insert it belowe or above current position
