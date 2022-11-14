@@ -75,9 +75,11 @@ Nazwa lokalna brancha możne różnic się od nazwy zdalnego:
 ```
 git checkout -b sp origin/server_patch # branch sp automatycznie wypycha do origin/server_patch
 ```
-Można istniejąca lokalna gałąź powiązać ze zdalna opcja ``-o`` lub ``--set-upstream-to`` 
+Można istniejąca lokalna gałąź powiązać ze zdalna opcja ``-u`` lub ``--set-upstream-to`` 
 ```
-git brancch -u origin/my_branch # lokalny aktywny branch zostaje powiazany z origin/my_branch
+git branch --set-upstream-to origin/my_branch my_local_branch
+git branch --set-upstream-to origin/my_branch 
+git branch -u origin/my_branch # lokalny aktywny branch zostaje powiazany z origin/my_branch
 ```
 
 ### Lista galezi sledzacych
