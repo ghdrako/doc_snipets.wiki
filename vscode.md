@@ -29,6 +29,7 @@
 * ``<Alt><UpArrow>``,``<Alt><DownArrow>`` - move line below or above current position
 * ``<Ctrl><Shift><K>`` - delete current line
 * ``<Ctrl><L> - select line
+* ``<Ctrl><G> - go to line number
 #### IntelliSense
 ``<Ctrl><Space>``
 
