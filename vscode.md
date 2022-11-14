@@ -1,3 +1,7 @@
+#### Search file to open
+``<Ctrl><P>``
+
+
 #### Split editor
 ``<Ctrl><\>``
 #### Error/Warnings
@@ -18,7 +22,7 @@
 * ``<Shift><Alt><DownArrow>`` , ``<Shift><Alt><UpArrow>`` - copy line and insert it belowe or above current position
 * ``<Alt><UpArrow>``,``<Alt><DownArrow>`` - move line below or above current position
 * ``<Ctrl><Shift><K>`` - delete current line
-
+* ``<Ctrl><L> - select line
 #### IntelliSense
 ``<Ctrl><Space>``
 
