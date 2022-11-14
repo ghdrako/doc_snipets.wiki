@@ -12,7 +12,7 @@
 ``<F8>`` go to next and show message
 
 #### Code Folding (Zwijanie/Rozwijanie bloku kodu)
-``<Shift><Ctrl><[>`` ``<Shift><Ctrl><]>`` 
+``<Shift><Ctrl><[>`` or ``<Shift><Ctrl><]>`` 
 
 #### Indent/outdent lines
 ``<ctrl><[>`` or ``<ctrl><]>``
@@ -23,8 +23,8 @@
 ``editor.formatOnSave``
 
 #### Coment  of code
-``<Ctrl><\>``
-``<shift><alt><A>`` - block coment
+* ``<Ctrl><\>``
+* ``<shift><alt><A>`` - block coment
 #### Line Action
 * ``<Shift><Alt><DownArrow>`` , ``<Shift><Alt><UpArrow>`` - copy line and insert it belowe or above current position
 * ``<Alt><UpArrow>``,``<Alt><DownArrow>`` - move line below or above current position
