@@ -3,19 +3,19 @@
 * ``<Ctrl><J>`` - terminal show / hide
 * ``<Ctrl><B>`` - toggle sidebar show / hide
 * ``<Shift><Ctrl><B>`` - show command pallete
+* ``<Ctrl><\>`` - Split editor
 
 #### Search file to open
 ``<Ctrl><P>``
 
-
-#### Split editor
-``<Ctrl><\>``
 #### Error/Warnings
 <F8> go to next and show message
 
 #### Code Folding (Zwijanie/Rozwijanie bloku kodu)
 ``<Shift><Ctrl><[>`` ``<Shift><Ctrl><]>`` 
 
+#### Indent/outdent lines
+``<ctrl><[>`` or ``<ctrl><]>``
 
 #### Formating
 ``<Ctrl><Alt><F>`` or by context menu
