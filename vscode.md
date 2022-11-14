@@ -1,3 +1,9 @@
+
+#### Editor
+``<Ctrl><J>`` - terminal show / hide
+``<Ctrl><B>`` - toggle sidebar show / hide
+``<Shift><Ctrl><B>`` - show command pallete
+
 #### Search file to open
 ``<Ctrl><P>``
 
