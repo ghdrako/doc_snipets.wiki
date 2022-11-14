@@ -1,3 +1,7 @@
+#### Split editor
+``<Ctrl><\>``
+#### Error/Warnings
+<F8> go to next and show message
 
 #### Code Folding (Zwijanie/Rozwijanie bloku kodu)
 ``<Shift><Ctrl><[>`` ``<Shift><Ctrl><]>`` 
