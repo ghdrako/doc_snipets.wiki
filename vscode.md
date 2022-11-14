@@ -25,6 +25,12 @@
 #### Coment  of code
 * ``<Ctrl></>``
 * ``<shift><alt><A>`` - block coment
+
+#### Go to definition
+* <F12>
+* <Alt><F12>
+
+
 #### Line Action
 * ``<Shift><Alt><DownArrow>`` , ``<Shift><Alt><UpArrow>`` - copy line and insert it belowe or above current position
 * ``<Alt><UpArrow>``,``<Alt><DownArrow>`` - move line below or above current position
