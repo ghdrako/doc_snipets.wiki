@@ -22,7 +22,7 @@ gcloud sql instances patch [INSTANCE_NAME] --database-flags cloudsql.enable_pgau
 2. Running a command to create the pgAudit extension.
 ```
 CREATE EXTENSION pgaudit;
-
+SELECT * FROM pg_extension;
 ```
 3. Setting values for the pgaudit.log flag.
 ```
