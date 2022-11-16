@@ -21,7 +21,7 @@ When adding a new Git submodule into your project, multiple actions will be perf
 
 
 ```
-.gitmodules file. 
+$ cat .gitmodules
 
 [submodule "DbConnector"]
 	path = DbConnector
@@ -29,11 +29,13 @@ When adding a new Git submodule into your project, multiple actions will be perf
 ```
 
 ```
-git config submodule.DbConnector.url PRIVATE_URL
+$git config submodule.DbConnector.url PRIVATE_URL
 ```
 
 2. When adding a Git submodule, your submodule will be staged. As a consequence, you will need to commit your submodule by using the “git commit” command.
 ```
+$ git diff --cached DbConnector 
+$ git diff --cached DbConnector  --submodule
 $ git commit -am 'Add DbConnector module'
 ```
 
@@ -53,6 +55,7 @@ $ git submodule update --init --recursive
 ```
 W jednym kroku - clone a repository including its submodules
 ```
+$ git clone --recursive https://github.com/chaconinc/MainProject
 $ git clone --recurse-submodules https://github.com/chaconinc/MainProject
 ```
 
@@ -60,6 +63,19 @@ pulling a Git submodule in our colleague Git repository detached the HEAD at a g
 
 The submodule is always set to have its HEAD detached at a given commit by default : as the main repository is not tracking the changes of the submodule, it is only seen as a specific commit from the submodule repository.
 
+In submodule dir:
+```
+git fetch
+```
+
+Automatyczne pobieranie zmian dla wszyskich podmodułów
+```
+git submodule update --remote DbConnector  # domysnie aktualizujemy na podstawie gałęzi master
+```
+```
+git config -f .gitsubmodules submodule.DbConnector.branch stable 
+git submodule update --remote
+```
 
 ### Update a Git Submodule
 ```
@@ -111,7 +127,15 @@ To remove a submodule called mymodule you need to:
     git rm -f mymodule
 ```
 
+```
+git push recursive-submodules=check
+# or
+cd submodule
+git push
 
+# automatycznie
+git push recursive-submodules=on-demand
+```
 
 
 
@@ -121,4 +145,10 @@ git submodule foreach 'git reset --hard'
 # including nested submodules
 git submodule foreach --recursive 'git reset --hard'
 
+
+git submodule foreach --recursive 'git stash'
+
+git submodule foreach --recursive 'git checkout -B funkcjaA' # automatyczne utworzenie galezi w podmodulach i przejscie do nich
+
+git submodule foreach 'git diff'
 ```
