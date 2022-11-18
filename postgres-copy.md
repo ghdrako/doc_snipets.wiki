@@ -1,6 +1,6 @@
 ## Copy
 ### Delimiter character as hex
-DELIMITER E'\x3A' for : ASCII hex representation as well E'\xB' for vertical tab (VT) character. 
+`` DELIMITER E'\x3A' ``for : ASCII hex representation as well ``E'\xB'`` for vertical tab (VT) character. 
 
 ### Preprocessing file
 ```
