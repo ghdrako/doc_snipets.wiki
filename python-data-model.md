@@ -1,0 +1,7 @@
+```
+s.count(x) # zliczenie wystapienie x w sekwencji s
+len(s)
+collection.namedtuple  #  do konstrukcji prostej klasy z atrybutami bez metod - jak rekord w bazie
+import collection
+Card = collection.namedtuple('Card',['rank','suit'])
+```
