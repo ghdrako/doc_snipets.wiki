@@ -8,3 +8,10 @@ Card = collection.namedtuple('Card',['rank','suit'])
 from random import choice
 choice(s)
 ```
+
+### dunder methods
+```
+__getitem_
+__len__
+__repr__
+```
