@@ -10,4 +10,7 @@ a,*body,c,d = range(5)
 *head,b,c,d = range(5)
 [record]=query_returning_single_row()
 [[field]]=query_returning_single_row_with_single_value()
+(record,),=query_returning_single_row()
+((field,),)=query_returning_single_row_with_single_value()
+
 ```
