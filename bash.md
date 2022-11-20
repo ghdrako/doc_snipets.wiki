@@ -328,7 +328,7 @@ if [[ $FN =~ .*xyzz*.*jpg ]]; then ...
 #### Check if an environment variable is set in bash
 ```
 # long
-if [[ -z "${CIRCLE_BRANCH}"] ]; then
+if [[ -z "${CIRCLE_BRANCH}" ]]; then
     npm run redis-cli flushall
 fi
  
