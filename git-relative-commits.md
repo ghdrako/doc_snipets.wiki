@@ -1,0 +1,16 @@
+* ``HEAD``: Indicates the current commit (most recent commit)
+* Parent commit: The following indicate the parent commit of the current commit —
+* ``HEAD ~1 or HEAD ~ or HEAD ^`` : The parent to the current commit 
+* ``HEAD^^ HEAD~2`` : Grandparent commit — The following indicate the grandparent commit of the current commit
+* ``HEAD~3^2`` :  ^2 which indicates a second parent. So we take that out of the HEAD~3^2 and what we have left is HEAD~3
+(i.e HEAD ~ 3 + ^2). What this means is that we are looking for the second parent of the great grandparent to the current commit HEAD.
+
+
+The main difference between the caret^ and the tilde~ is when a commit is created from a merge.
+
+A merge commit has two parents. With a merge commit, the ^ reference is used to indicate the first parent of the commit while ^2 indicates the second parent.
+
+The first parent is the branch you were on when you ran git merge while the second parent is the branch that was merged in.
+```
+git rev-parse main #  
+```
