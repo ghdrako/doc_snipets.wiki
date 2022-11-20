@@ -54,5 +54,21 @@ case $space_free in
      ;;
 esac
 ```
+```
+case $CIRCLE_BRANCH in
+    "develop")
+        export ENVIRONMENT="dev"
+        export HEROKU_APP=dev-app
+        ;;
+    "staging")
+        export ENVIRONMENT="staging"
+        export HEROKU_APP=staging-app
+        ;;
+    "production")
+        export ENVIRONMENT="production"
+        export HEROKU_APP=production-app
+        ;;
+esac
+```
 
 
