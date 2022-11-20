@@ -32,6 +32,22 @@ echo Hello, $Name!
 date | tee file1 file2
 uptime | tee -a file2
 ```
+```
+read -p "Are you sure you want to merge 'develop' into 'staging'? (y/N)" -n 1 -r
+echo # we like having a new line
+
+if [[ $REPLY =~ ^[Yy]$ ]]
+then
+  git merge develop --ff-only
+  git push
+fi
+
+```
+
+
+
+
+
 ### Default value
 ```
 A=${A:-hello} # if A is undefined or empty set hello
