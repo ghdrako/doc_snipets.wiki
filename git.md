@@ -1172,3 +1172,19 @@ zero-byte ``.keep`` file inside the directory you want Git to “see.”
 ```
 https://<gerrit_url>/#/admin/projects/inv-dev,branches
 ```
+
+
+### 
+```
+git commit --date="10 day ago" -m "Your commit message" 
+GIT_AUTHOR_DATE=$(date -d'...') GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE" git commit -m '...'
+
+# If it is your latest commit:
+git commit --amend --date="Wed Jan 13 12:00 2014 +0100"
+# If it is for example your 5th last commit
+git rebase -i HEAD~5
+<find the commit and change 'pick' to 'e', save and close file>
+git commit --amend --date="Wed Jan 13 12:00 2014 +0100"
+git rebase --continue
+
+```
