@@ -301,15 +301,6 @@ git config --global core.excludesfile [file]
 
 sa narzedzia ktore generuja .gitignore dla poularnych narzedzi/frameworkow i sa referencyjne .gitignore
 
-#### Stash
-```
-git stash - pozwala na boku zapisac tymczasowe zmiany
-
-git stash lista
-git stash pop
-git stash drop
-```
-zmiany odłozone na bok - mozna nazwa stasha. Np. sa zmiany ktore chcecie zachwac ale nie sa gotowe na commita
 
 #### Blame
 ```
@@ -1111,18 +1102,6 @@ if you are going to use more than one flag, you must put your alias in quotes
 git config --global alias.nx "log --name-only --oneline"
 ```
 
-#### Stash
-the stash is a place where you can hold (stash) files you've modified but not yet committed
-```
- git stash
-```
-it takes everything in the work area and in the index and puts it in the stash without committing it. At that point, the work area is reset to the state it was in before you started modifying files—that is the previous position of HEAD.
-
-```
-git stash list
-git stash show
-git stash clear
-```
 
 #### Submodules
 Python has pip packages, JavaScript npm, and .NET NuGet packages, and many languages have their own. The native package management should be the preferred solution for sharing code across code bases. In some scenarios, such a solution might not present itself. C and C++ do not come with a native dependency management solution, for instance. In these scenarios, we can turn to Git Submodules
