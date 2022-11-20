@@ -296,6 +296,24 @@ fi
 [[ -h FILE ]] # Is symbolic link
 ```
 ```
+#File Conditions Example
+if [ ! -f ./pdfgen/pdfgen ]; then
+    echo "Building pdfgen binary"
+    npm run --prefix pdfgen build:linux
+else
+    echo "Pdfgen binary already exists, skipping build"
+fi
+
+
+if [ ! -L /usr/local/bin/heroku ];
+then
+    wget https://cli-assets.heroku.com/branches/stable/heroku-linux-amd64.tar.gz
+    sudo mkdir -p /usr/local/lib /usr/local/bin
+    sudo tar -xvzf heroku-linux-amd64.tar.gz -C /usr/local/lib
+    sudo ln -s /usr/local/lib/heroku/bin/heroku /usr/local/bin/heroku
+fi
+```
+```
 # Boolean conditions:
 a|[[ ! EXPR ]] |Not
 a|[[ BOOL && BOOL ]] |And
@@ -306,6 +324,22 @@ the double bracket syntax supports an additional comparison operator, =~, which 
 ```
 if [[ $FN =~ .*xyzz*.*jpg ]]; then ...
 ```
+
+#### Check if an environment variable is set in bash
+```
+# long
+if [[ -z "${CIRCLE_BRANCH}"] ]; then
+    npm run redis-cli flushall
+fi
+ 
+npm run sync
+
+# one-liner
+[-z "${CIRCLE_BRANCH}"] && npm run redis-cli flushall; npm run sync
+```
+
+
+
 ### Aliases
 ```
 alias ping='ping -c 5' # Redefine command `ping` as alias to send only 5 packets
