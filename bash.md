@@ -3,7 +3,6 @@
 #!/usr/bin/env bash
 ```
 
-
 ### Reload shell after change in configuration 
 ```
 exec -l $SHELL
@@ -24,6 +23,12 @@ echo "Script's arguments separated into different variables: $1 $2..."
 echo "I'm in $(pwd)" # execs `pwd` and interpolates output
 echo "I'm in $PWD" # interpolates the variable
 ```
+
+### Inject .env into your bash session/environment
+```
+export $(cat .env | xargs)
+```
+
 ### Reading a value from input:
 ```
 echo "What's your name?"
