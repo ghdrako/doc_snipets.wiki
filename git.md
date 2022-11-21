@@ -1167,3 +1167,26 @@ git commit --amend --date="Wed Jan 13 12:00 2014 +0100"
 git rebase --continue
 
 ```
+
+### Add executable to git repo
+You must first remove the flag, run the git command, then put the flag back:
+```
+chmod -x <file>
+git update-index --chmod=+x <file>
+chmod +x <file>
+```
+then git sees a change and will allow you to commit the change.
+
+
+```
+git add --chmod=+x -- afile
+git commit -m"Executable!"
+
+    add: add --chmod=+x / --chmod=-x options
+
+    The executable bit will not be detected (and therefore will not be set) for paths in a repository with core.filemode set to false, though the users may still wish to add files as executable for compatibility with other users who do have core.filemode functionality.
+    For example, Windows users adding shell scripts may wish to add them as executable for compatibility with users on non-Windows.
+
+    Although this can be done with a plumbing command (git update-index --add --chmod=+x foo), teaching the git-add command allows users to set a file executable with a command that they're already familiar with.
+
+```
