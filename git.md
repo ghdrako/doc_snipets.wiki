@@ -1169,6 +1169,17 @@ git rebase --continue
 ```
 
 ### Add executable to git repo
+```
+C:\Temp\TestRepo>touch foo.sh
+C:\Temp\TestRepo>git add foo.sh
+C:\Temp\TestRepo>git ls-files --stage
+C:\Temp\TestRepo>git update-index --chmod=+x foo.sh
+C:\Temp\TestRepo>git ls-files --stage
+C:\Temp\TestRepo>git commit -m"Executable!"
+```
+
+
+
 You must first remove the flag, run the git command, then put the flag back:
 ```
 chmod -x <file>
