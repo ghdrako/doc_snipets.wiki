@@ -1180,6 +1180,7 @@ then git sees a change and will allow you to commit the change.
 
 ```
 git add --chmod=+x -- afile
+git ls-files --stage
 git commit -m"Executable!"
 
     add: add --chmod=+x / --chmod=-x options
