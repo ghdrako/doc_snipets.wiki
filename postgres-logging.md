@@ -1,3 +1,5 @@
+_If you’re running your own Postgres installation, configure the logging settings in the [postgresql.conf](https://www.postgresql.org/docs/current/config-setting.html) file or by using [ALTER SYSTEM](https://www.postgresql.org/docs/current/sql-altersystem.html)._
+
 ### PostgreSQL Log Levels
 To can change the log level of PostgreSQL using the ``log_min_error_statement`` parameter in the PostgreSQL configuration file, selecting any of the following levels:
 * **DEBUG1, DEBUG2, DEBUG3… DEBUG5**: Gives developers more detailed information
@@ -8,6 +10,130 @@ To can change the log level of PostgreSQL using the ``log_min_error_statement`` 
 * **LOG**: Logs data like checkpoint activity, which can be useful for the administrator
 * **FATAL**: Occurs for errors that caused the current running session to abort
 * **PANIC**: Occurs for errors that cause all database sessions to abort
+
+### Default setting
+
+#### log_min_messages
+```log_min_messages = WARNING```
+The log_min_messages setting is the volume control for Postgres’s system messages. The default means you’ll see logs with severity WARNING or higher (ERROR, LOG, FATAL, PANIC). 
+
+```
+ERROR: out of memory
+LOG:  parameter "log_lock_waits" changed to "ON"
+FATAL:  terminating connection due to conflict with recovery
+```
+#### log_min_error_statement
+```log_min_error_statement = ERROR```
+log_min_error_statement is the SQL statement version of log_min_messages. That means it controls the logging level for statements associated with errors. In the example below, the first log line is emitted depending on log_min_messages, and the paired second log line is emitted because of log_min_error_statement.
+```
+ERROR: current transaction is aborted, commands ignored until end of transaction block
+STATEMENT: SELECT * FROM mytable WHERE id = 1 FOR UPDATE;
+```
+
+Because the logs produced by these two parameters (log_min_messages and log_min_error_statement) are paired in this way, you may prefer to match their settings. For example, setting log_min_error_statement to WARNING as well. That way every system log that has a corresponding SQL statement will be logged with the statement.
+
+#### log_error_verbosity
+```
+log_error_verbosity = DEFAULT
+```
+In Postgres, ``log_error_verbosity`` has three possible settings. ``DEFAULT`` is a good middle ground between ``TERSE`` and ``VERBOSE``. ``DEFAULT`` adds detail, hint, query, and context information to the log if they are available for that error. For example,
+
+```
+ERROR: cannot drop table customers because other objects depend on it
+DETAIL: constraint orders_fkey on table orders depends on table customers
+HINT: Use DROP ... CASCADE to drop the dependent objects too.
+```
+For general use, stick with DEFAULT. TERSE doesn’t provide guidance on what to do about an error. Turn to VERBOSE only if you plan to actually look up the Postgres source code.
+
+#### log_connections
+```
+log_connections = ON
+```
+An important feature of ``log_connections`` is that it will log a connection attempt as one line and make a separate log line for successful connections. This is handy for identifying bad connection attempts and where they originate: ``log_connections`` will show you the IP address of the connection attempt.
+```
+LOG: connection received: host=122.220.2.133 port=5432 pid=655912
+LOG: connection authorized: user=bob database=postgres SSL enabled (protocol=TLSv1.2, cipher=ECDHE-RSA-AES256-GCM-SHA384, compression=off)
+ 
+LOG: connection received: host=122.220.2.133 port=5432 pid=655920
+FATAL: password authentication failed for user "bob"
+DETAIL: Password does not match for user "bob".
+Connection matched pg_hba.conf line 7: "host all all 122.220.2.133/32 password"
+ 
+LOG: connection received: host=24.2.2.134 port=5432 pid=655908
+FATAL: no pg_hba.conf entry for host "24.2.2.134", user "alice", database "postgres", SSL on
+```
+
+#### log_checkpoints
+```
+log_checkpoints = ON
+```
+[Checkpoints](https://www.postgresql.org/docs/current/wal-configuration.html) are an important part of a Postgres server’s lifecycle. They represent the moment when the Write Ahead Log (WAL) is synchronized to the Postgres data directory. Checkpoints are I/O intensive events, but recent checkpoints also help with server restart times. log_checkpoints gives you insight into when checkpoints start, how long they take, and some statistics like buffers written.
+
+```
+LOG: checkpoint starting: time
+LOG: checkpoint complete (108): wrote 4122 buffers (1.6%); 1 WAL file(s) added, 0 removed, 0 recycled; write=269.657 s, sync=0.000 s, total=269.688 s; sync files=48, longest=0.002 s, average=0.000 s; distance=126856 kB, estimate=126856 kB
+```
+#### log_disconnections
+```
+log_disconnections = ON
+```
+(Default is OFF). As you might guess, log_disconnections is the counterpart to log_connections. If you need to know when connections end and how long each connection lasted, consider turning this ON.
+```
+LOG: disconnection: session time: 0:05:42.621 user=alice database=postgres host=122.220.2.133 port=5432
+```
+#### log_lock_waits
+```
+log_lock_waits = ON
+```
+(Default is OFF). If you suspect that [lock waits](https://www.citusdata.com/blog/2018/02/15/when-postgresql-blocks/) are impacting the performance of your application on Postgres, or you’ve had trouble with locks before and want to keep an eye on them, log_lock_waits is the parameter for you.
+
+A log is generated if a session waited longer than [deadlock_timeout](https://www.postgresql.org/docs/current/runtime-config-locks.html) for a lock. The two parameters (deadlock_timeout and log_lock_waits) work in tandem. To have effective lock logging, don’t set deadlock_timeout too low—your logs will start getting verbose and the important waits won’t stand out. The default for deadlock_timeout is 1s.
+```
+LOG: process 667740 still waiting for ShareLock on transaction 599 after 1000.013 ms
+DETAIL: Process holding the lock: 658912. Wait queue: 667740.
+CONTEXT: while locking tuple (0,2) in relation "mytable"
+STATEMENT: SELECT * FROM mytable WHERE id = 2 FOR UPDATE;
+LOG: process 667740 acquired ShareLock on transaction 599 after 30671.632 ms
+```
+Note that actual deadlocks are logged independently of the log_lock_waits parameter, because they are classified as a database error. You’ll see them if log_min_messages is set to at least ERROR.
+```
+ERROR: deadlock detected
+DETAIL: Process 658912 waits for ShareLock on transaction 597; blocked by process 660260.
+               Process 660260 waits for ShareLock on transaction 596; blocked by process 658912.
+               Process 658912: SELECT * FROM mytable WHERE id = 2 FOR UPDATE;
+               Process 660260: SELECT * FROM mytable WHERE id = 1 FOR UPDATE;
+HINT: See server log for query details.
+CONTEXT: while locking tuple (0,2) in relation "mytable"
+STATEMENT: SELECT * FROM mytable WHERE id = 2 FOR UPDATE;
+```
+#### log_line_prefix
+```
+log_line_prefix = %m user=%u db=%d pid=%p:
+```
+(Postgres default is %m [%p] , time and process ID; Azure Postgres default is %t-%c-, time and session ID)
+
+This is one of my favorite logging parameters because it has a positive impact on all your Postgres logs. log_line_prefix tells Postgres to add some standard information to the beginning of each log line. The suggested value of %m user=%u db=%d pid=%p: would provide the timestamp, user name, database name, and process id for each log. That way when you see a log you can quickly narrow down on who (user) and where (database). Logging the process or session ID allows you to correlate associated events.
+```
+2020-03-05 23:43:07.793 UTC user=bob db=postgres pid=670232: LOG: parameter "work_mem" changed to "8192"
+2020-04-05 02:05:07.423 UTC user=alice db=postgres pid=879234: ERROR: permission denied for table customers
+```
+
+**In general, be very careful of statement log settings. Most of them are Booleans (everything or nothing). They are all off by default.**
+
+ 
+
+#### log_statement
+
+[log_statement_stats](https://www.postgresql.org/docs/current/runtime-config-statistics.html)
+
+#### log_duration
+
+#### debug_print_parse, debug_print_plan, debug_print_rewritten
+
+
+If you were interested in ``log_statement = ALL`` for auditing purposes, consider using pgAudit instead. ``pgAudit`` provides rich controls for configuring audit logging. You can learn more about pgAudit in [this blog post](https://techcommunity.microsoft.com/t5/azure-database-for-postgresql/auditing-know-what-s-going-on-in-your-postgres-database/ba-p/885243).
+
+
 
 ### Log Types
 Log can divide them into two types: admin-specific logs and application-user-specific logs.
@@ -24,3 +150,12 @@ When it comes to application-user-specific logs, there are several important Pos
 * **Connection logs** are useful to find any unwanted connections to the server. You can enable ``log_connections`` in the ``postgresql.conf`` file to log each attempt to connect to your server; ``log_disconnections`` lets you see all the clients that disconnected from the server.
 * **Error logs** help you identify if any of your queries create unwanted issues in the server; ``log_min_error``_statement controls the error statement logging severity level.
 * **Audit logs** and access logs are critical from the admin’s point of view. The former show changes made to the database, while the latter identify who made what queries; these can be enabled via the ``log_statement`` configuration or a PostgreSQL plugin like ``pgAudit``.
+
+#### Logging your slow queries with log_min_duration_statement
+The [log_min_duration_statement](https://www.postgresql.org/docs/13/runtime-config-logging.html#RUNTIME-CONFIG-LOGGING-WHEN) configuration parameter allows Postgres to do some of the work in finding slow queries. You decide the threshold, and the server logs the SQL statements that take at least that much time to run.
+
+```
+ALTER DATABASE us SET log_min_duration_statement = '100ms';
+
+```
+
