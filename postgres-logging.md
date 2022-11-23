@@ -1,5 +1,5 @@
 ### PostgreSQL Log Levels
-To can change the log level of PostgreSQL using the log_min_error_statement parameter in the PostgreSQL configuration file, selecting any of the following levels:
+To can change the log level of PostgreSQL using the ``log_min_error_statement`` parameter in the PostgreSQL configuration file, selecting any of the following levels:
 * **DEBUG1, DEBUG2, DEBUG3… DEBUG5**: Gives developers more detailed information
 * **INFO**: Retrieves specific data requested by a user like verbose output
 * **NOTICE**: Offers useful information to users like identifier truncation
