@@ -179,6 +179,17 @@ CONTEXT: while locking tuple (0,2) in relation "mytable"
 STATEMENT: SELECT * FROM mytable WHERE id = 2 FOR UPDATE;
 ```
 #### log_line_prefix
+The quality of the information in the log is also established by the ``log_line_prefix`` parameter. log_line_prefix is a pattern string that defines what to insert at the beginning of every logline, and therefore can be used to detail the event that is logged. 
+
+Useful and common placeholders are as follows:
+* ``%a`` represents the application name (for example, psql).
+* ``%u`` represents the username connected to the cluster (role name).
+* ``%d`` is the database where the event happened.
+* ``%p`` is the operating system process identifier (PID).
+* ``%h`` represents the remote host from which the connection to the cluster has been established.
+* ``%l`` is the session line number, an autoincrement counter that helps us to understand the ordering of every statement executed in an interactive session.
+* ``%t`` is the timestamp at which the event happened.
+
 ```
 log_line_prefix = %m user=%u db=%d pid=%p:
 ```
