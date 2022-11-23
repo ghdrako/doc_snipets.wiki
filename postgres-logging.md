@@ -192,6 +192,7 @@ Useful and common placeholders are as follows:
 
 ```
 log_line_prefix = %m user=%u db=%d pid=%p:
+log_line_prefix = '%t [%p]: [%l] user=%u,db=%d,app=%a,client=%h '
 ```
 (Postgres default is %m [%p] , time and process ID; Azure Postgres default is %t-%c-, time and session ID)
 
