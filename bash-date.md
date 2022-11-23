@@ -13,7 +13,7 @@ vi file-$(date "+%Y-%m-%d_%I:%M:%S").txt
 ```
 dd abbreviates to date --date="<given_date>".
 
-``
+```
 date "<some_format>" # prints the date in the specified format
 ```
 * %Y is the current year
