@@ -214,6 +214,17 @@ When it comes to application-user-specific logs, there are several important Pos
 
 #### Logging your slow queries with log_min_duration_statement
 The [log_min_duration_statement](https://www.postgresql.org/docs/13/runtime-config-logging.html#RUNTIME-CONFIG-LOGGING-WHEN) configuration parameter allows Postgres to do some of the work in finding slow queries. You decide the threshold, and the server logs the SQL statements that take at least that much time to run.
+If you set ``log_min_duration_statement = 0``, then all queries would be logged, which will typically swamp the log file, causing more performance problems itself, and thus this is not recommended. 
+
+#### log_min_duration_sample (PostgreSQL 13+)
+to set a limit for sampling queries. 
+The two settings are designed to work together:
+* Any query elapsed time less than log_min_duration_sample is not logged at all.
+* Any query elapsed time higher than log_min_duration_statement is always logged.
+* For any query elapsed time that falls between the two settings, we sample the queries and log them at a rate set by log_statement_sample_rate
+(default 1.0 = all). Note that the sampling is blind—it is not stratified/weighted, so rare queries may not show up at all in the log.Query logging will show the parameters that are being used for the slow query, even when pg_stat_statements does not.
+
+
 
 ```
 ALTER DATABASE us SET log_min_duration_statement = '100ms';
