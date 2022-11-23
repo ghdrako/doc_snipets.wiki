@@ -120,8 +120,6 @@ This is one of my favorite logging parameters because it has a positive impact o
 
 **In general, be very careful of statement log settings. Most of them are Booleans (everything or nothing). They are all off by default.**
 
- 
-
 #### log_statement
 
 [log_statement_stats](https://www.postgresql.org/docs/current/runtime-config-statistics.html)
@@ -132,6 +130,59 @@ This is one of my favorite logging parameters because it has a positive impact o
 
 
 If you were interested in ``log_statement = ALL`` for auditing purposes, consider using pgAudit instead. ``pgAudit`` provides rich controls for configuring audit logging. You can learn more about pgAudit in [this blog post](https://techcommunity.microsoft.com/t5/azure-database-for-postgresql/auditing-know-what-s-going-on-in-your-postgres-database/ba-p/885243).
+
+#### [PostgreSQL Auditing Extension](https://www.pgaudit.org/) more commonly known by its shorter name: pgAudit
+```
+CREATE EXTENSION pgaudit; # execute on every database needed pgaudit logging
+```
+The CLASS categorizes the kind of statement (READ, WRITE, DDL etc) and COMMAND tells you what sub-class it is. The OBJECT_TYPE and OBJECT_NAME identify whether a table, view etc was accessed and which one it was. The STATEMENT field is a key factor that sets pgAudit apart from using Postgres statement logging only. You may have been asking, why can't I just use log_statement=all as my audit logging? It's because pgAudit shows you not only the query that was sent by the client, but the actual statement executed on the back end.
+
+Format
+```
+AUDIT: SESSION,1,1,<CLASS>,<COMMAND>,,<STATEMENT>
+AUDIT: OBJECT,1,1,<CLASS>,<COMMAND>,<OBJECT TYPE>,<OBJECT NAME>
+```
+* AUDIT_TYPE - SESSION or OBJECT.
+* STATEMENT_ID - Unique statement ID for this session. Each statement ID represents a backend call. Statement IDs are sequential even if some statements are not logged. There may be multiple entries for a statement ID when more than one relation is logged.
+*  SUBSTATEMENT_ID - Sequential ID for each sub-statement within the main statement. For example, calling a function from a query. Sub-statement IDs are continuous even if some sub-statements are not logged. There may be multiple entries for a sub-statement ID when more than one relation is logged.
+* CLASS - e.g. READ, ROLE (see [pgaudit.log](https://github.com/pgaudit/pgaudit/blob/master/README.md#pgauditlog)).
+* COMMAND - e.g. ALTER TABLE, SELECT.
+* OBJECT_TYPE - TABLE, INDEX, VIEW, etc. Available for SELECT, DML and most DDL statements.
+* OBJECT_NAME - The fully-qualified object name (e.g. public.account). Available for SELECT, DML and most DDL statements.
+* STATEMENT - Statement executed on the backend.
+* PARAMETER - If pgaudit.log_parameter is set then this field will contain the statement parameters as quoted CSV or <none> if there are no parameters. Otherwise, the field is <not logged>.
+
+Example
+```
+Log Output:
+
+AUDIT: OBJECT,1,1,READ,SELECT,TABLE,public.account,select password
+  from account,<not logged>
+AUDIT: OBJECT,2,1,WRITE,UPDATE,TABLE,public.account,update account
+   set password = 'HASH2',<not logged>
+AUDIT: OBJECT,3,1,READ,SELECT,TABLE,public.account,select account.password,
+       account_role_map.role_id
+  from account
+       inner join account_role_map
+            on account.id = account_role_map.account_id,<not logged>
+AUDIT: OBJECT,3,1,READ,SELECT,TABLE,public.account_role_map,select account.password,
+       account_role_map.role_id
+  from account
+       inner join account_role_map
+            on account.id = account_role_map.account_id,<not logged
+```
+
+
+pgAudit alone does not give us the who or the when. pgAudit relies on Postgres's [log_line_prefix parameter](https://www.postgresql.org/docs/current/runtime-config-logging.html) for this information. Log_line_prefix sets the initial text of each log. Postgres's default prefix is '%m [%p] ' which logs time stamp and process ID. For auditing, it is helpful to enhance this prefix. For example, the setting `t=%m u=%u db=%d pid=[%p]: ` gives you a log like:
+```
+t=2019-10-01 01:21:41.377 UTC u=alice db=postgres pid=[96]: LOG: AUDIT: SESSION,1,1,READ,SELECT,,,SELECT 1,<not logged>
+```
+
+pgAudit offers some settings that can help control the volume of logs that are generated. There are two types of logging and you can enable one or both: ``session-level`` and ``object-level`` auditing.
+* Session auditing logs all statements that are executed by users.  You can use the ``pgaudit.log`` parameter to scope this down to certain classes of statements: ``READ, WRITE, FUNCTION, ROLE, DDL, MISC``. Select all the classes or the subset that is most pertinent for you.
+* object auditing records statements for specific relations. For example, you can have an audit trail for a table that stores credit card information, but not have auditing for a table that stores non-personally identifiable data. (Of course, account for your compliance requirements when deciding). Using this finer grained audit option requires some additional setup. You need to register a Postgres role that has permissions on the relation in question. As new relations are created, you need to be sure you are including the relevant ones in the auditor role's permissions. Also, object auditing logs only ``selects, inserts, updates, and deletes``.
+
+
 
 
 
