@@ -1,3 +1,75 @@
+### Auditing database access
+* Which privileges can be executed? (Auditing access)
+* Which SQL statements were executed? (Auditing SQL)
+* Which tables were accessed? (Auditing table access)
+* Which data rows were changed? (Auditing data changes)
+* Which data rows were viewed? (usually too much data)
+#### Auditing access
+Reviewing which users have access to which information is important. There are a few ways of doing this:
+* Write scripts that access the database catalog tables. Access control list (ACL) information is not held in one place, so you have lots of places to look at:
+```
+select relname, attname
+from pg_attribute join pg_class c on attrelid = c.oid
+where attname like '%acl%' and relkind = 'r';
+```
+* Write scripts that test access conforms to a specific definition. This can be achieved by writing tests using the database information functions provided by PostgreSQL — for example, has_table_privilege(), has_column_privilege(), and so on
+
+#### There are a few ways to capture SQL statements:
+* Using the PostgreSQL log_statement parameter—a fairly crude approach
+* Using the pgaudit extension's pgaudit.log parameter
+* Using EDB Postgres' audit facility
+The ``log_statement`` parameter can be set to one of the following options:
+• **ALL**: Logs all SQL statements executed at the top level
+• **MOD**: Logs all SQL statements for INSERT, UPDATE, DELETE, and TRUNCATE
+• **ddl**: Logs all SQL statements for DDL commands
+• **NONE**: No statements logged
+
+It is still possible to perform SQL without it being logged by this setting if you use any of the Python Languages (PLs), either through DO statements or by calling a function that includes SQL statements.
+
+The pgaudit extension provides two levels of audit logging: session and object levels.
+The session level has been designed to solve some of the problems of log_statement.
+pgaudit will log all access, even if it is not executed as a top-level statement, and it will
+log all dynamic SQL. pgaudit.log can be set to include zero or more of the following
+settings:
+* READ: SELECT and COPY
+* WRITE: INSERT, UPDATE, DELETE, TRUNCATE, and COPY
+* FUNCTION: Function calls and DO blocks
+* ROLE: GRANT, REVOKE, CREATE/ALTER/DROP ROLE
+* DDL: All DDL not already included in the ROLE category
+* MISC: Miscellaneous—DISCARD, FETCH, CHECKPOINT, VACUUM, and so on
+
+For example, to log all DDL commands, edit your postgresql.conf file to set the
+following:
+```
+pgaudit.log = 'role, ddl'
+```
+You should set these parameters to reduce the overhead of logging:
+```
+pgaudit.log_catalog = off
+pgaudit.log_relation = off
+pgaudit.log_statement_once = on
+```
+
+Auditing table access
+pgaudit can log access to each table.
+
+To make it easier to access the audit log per table, adjust these settings:
+```
+pgaudit.log_relation = on
+pgaudit.log_statement_once = off
+```
+If you want even finer-grained auditing, pgaudit allows you to control which tables are audited. The user cannot tell which tables are logged and which are not, so it is possible for investigators to quietly enhance the level of logging once they are alerted to a suspect or a potential attack.
+First, set the role that will be used by the auditor:
+```
+pgaudit.role = 'investigator'
+```
+Then, you can define logging through the privilege system, as in the following command:
+```
+GRANT INSERT, UPDATE, DELETE on <vulnerable_table> TO investigator;
+```
+Remove it again when no longer required. Privileges may be set at the individual column level to protect personally identifiable information (PII).
+
+
 _If you’re running your own Postgres installation, configure the logging settings in the [postgresql.conf](https://www.postgresql.org/docs/current/config-setting.html) file or by using [ALTER SYSTEM](https://www.postgresql.org/docs/current/sql-altersystem.html)._
 
 ### PostgreSQL Log Levels
