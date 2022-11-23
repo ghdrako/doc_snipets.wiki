@@ -121,8 +121,13 @@ This is one of my favorite logging parameters because it has a positive impact o
 **In general, be very careful of statement log settings. Most of them are Booleans (everything or nothing). They are all off by default.**
 
 #### log_statement
+Controls which SQL statements are logged. Valid values are ``none (off), ddl, mod, and all`` (all statements). 
+* ``ddl`` logs all data definition statements, such as CREATE, ALTER, and DROP statements. 
+* ``mod`` logs all ddl statements, plus data-modifying statements such as INSERT, UPDATE, DELETE, TRUNCATE, and COPY FROM. PREPARE, EXECUTE, and EXPLAIN ANALYZE statements are also logged if their contained command is of an appropriate type. For clients using extended query protocol, logging occurs when an Execute message is received, and values of the Bind parameters are included (with any embedded single-quote marks doubled).
 
-[log_statement_stats](https://www.postgresql.org/docs/current/runtime-config-statistics.html)
+The default is none.
+
+#### [log_statement_stats](https://www.postgresql.org/docs/current/runtime-config-statistics.html)
 
 #### log_duration
 
