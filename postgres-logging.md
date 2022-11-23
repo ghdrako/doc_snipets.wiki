@@ -288,6 +288,9 @@ When it comes to application-user-specific logs, there are several important Pos
 The [log_min_duration_statement](https://www.postgresql.org/docs/13/runtime-config-logging.html#RUNTIME-CONFIG-LOGGING-WHEN) configuration parameter allows Postgres to do some of the work in finding slow queries. You decide the threshold, and the server logs the SQL statements that take at least that much time to run.
 If you set ``log_min_duration_statement = 0``, then all queries would be logged, which will typically swamp the log file, causing more performance problems itself, and thus this is not recommended. 
 
+Usually, it is much more useful to configure the log_min_duration_statement setting to log only "slow" statements, instead of logging them all by log_statement=all.
+
+
 #### log_min_duration_sample (PostgreSQL 13+)
 to set a limit for sampling queries. 
 The two settings are designed to work together:
@@ -302,4 +305,39 @@ The two settings are designed to work together:
 ALTER DATABASE us SET log_min_duration_statement = '100ms';
 
 ```
+
+There are two parameters that can be used to tune the log threshold:``log_min_messages`` and ``client_min_messages``.
+
+``log_min_messages`` specifies what the cluster has to insert into the logs without any regard for incoming user connections, nor their settings. ``client_min_messages`` decides which log events the client has to report to the user during the connection. Both these settings can assume a value from the preceding list of thresholds.
+A typical use case of a development or test environment could be the following one:
+```
+log_min_messages = 'info'
+client_min_messages = 'debug1'
+```
+With the preceding configuration, the cluster will log only info messages in the textual logs, which is something related to the normal execution of the processes, while incoming user connections will report more detailed messages such as development ones back to the user.
+
+Setting thresholds is not the only way you can decide when to trigger log insertion: there
+are another couple of settings that can be used to take care of the duration of statements
+and utilities. For example, ``log_min_duration_statement`` inserts into the logs the textual
+representation of an SQL statement that has run for more than the specified amount of time
+(expressed in milliseconds). ``log_autovacuum_min_duration`` logs the autovacuum
+actions that took more than the specified amount of milliseconds.
+Another very important parameter to decide when to log activity is
+log_transaction_sample_rate. This setting was introduced in PostgreSQL 12 and logs
+every statement within an explicit transaction with a sample rate. The sample rate is a value
+between 0 (no sampling) and 1 (full sampling), and therefore is a value of 0.5:
+```
+log_transaction_sample_rate = 0.5
+```
+This will log every single statement from every explicit transaction out of two. As another
+example, consider setting it to a very low value as follows:
+```
+log_transaction_sample_rate = 0.01
+```
+Having a low value as in the preceding will log a transaction every 100 transactions. The
+aim of this parameter is to get a sample of a full transaction on a heavily loaded system, so
+as to help to get an idea of what transaction is executing without the need to log every
+single statement of every single transaction. As you can imagine, the sampling is not an
+absolute value, but rather an approximation of the number of transactions to wait before
+activating the logging.
 
