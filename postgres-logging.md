@@ -130,6 +130,11 @@ The default is none.
 #### [log_statement_stats](https://www.postgresql.org/docs/current/runtime-config-statistics.html)
 
 #### log_duration
+Causes the duration of every completed statement to be logged. The default is off.
+
+Note
+
+The difference between enabling log_duration and setting [log_min_duration_statement](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-MIN-DURATION-STATEMENT) to zero is that exceeding log_min_duration_statement forces the text of the query to be logged, but this option doesn't. Thus, if log_duration is on and log_min_duration_statement has a positive value, all durations are logged but the query text is included only for statements exceeding the threshold. This behavior can be useful for gathering statistics in high-load installations.
 
 #### debug_print_parse, debug_print_plan, debug_print_rewritten
 
