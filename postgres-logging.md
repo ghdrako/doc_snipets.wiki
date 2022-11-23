@@ -50,7 +50,35 @@ pgaudit.log_relation = off
 pgaudit.log_statement_once = on
 ```
 
-Auditing table access
+Auditing table access - Auditing by role
+The idea is that you define a database role, and grant permissions related to the action you
+want to audit to the role. Once the role and its permissions are set, you inform PgAudit to
+audit by that role, which means PgAudit will report in the logs any action that matches the
+one granted to the auditing role without any regard to the role that has performed it.
+
+The first step is therefore the creation of a role that is used only to specify which actions to
+audit, and therefore will not be used as an ordinary role for interactive sessions:
+```
+CREATE ROLE auditor WITH NOLOGIN;
+```
+In order to specify which actions the role must audit, we simply have to GRANT those to the
+role. For example, assuming we want to audit all DELETE on every table and INSERT only
+on posts and categories, we have to grant the role with the following set of permissions:
+```
+GRANT DELETE ON ALL TABLES IN SCHEMA public TO auditor;
+GRANT INSERT ON posts TO auditor;
+GRANT INSERT ON categories TO auditor;
+```
+Everything is now prepared for PgAudit to do its job, but it is fundamental that the
+auditing system knows that the auditor role has to be used, therefore we need either to
+configure pgaudit.role in the cluster configuration or in the current session. The former
+method is, of course, the right one to use with a production environment, while setting the
+configuration parameter in a single session is useful for testing purposes. Let's set the
+parameter in the session, as a database administrator, to test it in action:
+```
+SET pgaudit.role TO auditor;
+```
+
 pgaudit can log access to each table.
 
 To make it easier to access the audit log per table, adjust these settings:
@@ -68,6 +96,11 @@ Then, you can define logging through the privilege system, as in the following c
 GRANT INSERT, UPDATE, DELETE on <vulnerable_table> TO investigator;
 ```
 Remove it again when no longer required. Privileges may be set at the individual column level to protect personally identifiable information (PII).
+
+Auditing by session
+```
+SET pgaudit.log TO 'write, ddl';
+```
 
 
 _If you’re running your own Postgres installation, configure the logging settings in the [postgresql.conf](https://www.postgresql.org/docs/current/config-setting.html) file or by using [ALTER SYSTEM](https://www.postgresql.org/docs/current/sql-altersystem.html)._
@@ -353,3 +386,18 @@ single statement of every single transaction. As you can imagine, the sampling i
 absolute value, but rather an approximation of the number of transactions to wait before
 activating the logging.
 
+A complete example of logging configuration
+```
+sudo cat /postgres/12/logging.conf
+log_destination = 'stderr'
+logging_collector = on
+log_directory = 'log'
+log_filename = 'postgresql-%Y-%m-%d.log'
+log_rotation_age = '1d'
+log_rotation_size = '100MB'
+log_line_prefix = '%t [%p]: [%l] user=%u,db=%d,app=%a,client=%h'
+log_checkpoints = on
+log_connections = on
+log_disconnections = on
+log_min_duration_statement = '100ms'
+```
