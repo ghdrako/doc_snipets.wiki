@@ -15,8 +15,9 @@ awk -F"\t" '{ print $2 }' names
 echo a b c d | awk 'BEGIN { one = 1; two = 2 } { print $(one + two) }'  # print c
 ```
 ### Field Splitting
+```
 FS = "[':\t]"
-
+```
 #### Escape sequence
 Sequence | Description
 ---- | ----
@@ -46,7 +47,7 @@ awk 'BEGIN { print "Hello, world" }' # BEGIN pattern specifies actions that are 
 awk '$1 ~ /pattern/ { ... }' infile      # match lines to regex pattern
 awk '{if($1 ~ /pattern/) { ... }}' infile # matching for conditions
 awk '{print $(NF - 1)}' # 
-
+```
 
 ```
 awk '{if (length!=850) { print NR}}' MRCP20160428_2
