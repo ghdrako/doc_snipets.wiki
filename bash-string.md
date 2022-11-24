@@ -235,3 +235,128 @@ $ number="Phone Number: 234-234-2343"
 $ echo "${number//[0-9]/X}
 Phone number: XXX-XXX-XXXX
 ```
+
+#### String condition
+```
+if [[ "one" == "one" ]]; then
+    echo "Strings are equal."
+fi
+
+if [[ "one" != "two" ]]; then
+    echo "Strings are not equal."
+fi
+
+if [[ "aaa" < "bbb" ]]; then
+    echo "aaa is smaller."
+fi
+
+Output:
+Strings are equal.
+Strings are not equal.
+aaa is smaller.
+```
+
+#### Compare strings to globs
+```
+file="todo.gz"
+if [[ "$file" = *.gz ]]; then     # (Note that the glob is not quoted.)
+    echo "Found gzip file: $file"
+fi
+if [[ "$file" = todo.* ]]; then
+    echo "Found file named todo: $file"
+fi
+
+Output
+Found gzip file: todo.gz
+Found file named todo: todo.gz
+```
+
+#### Bash String Regex Match
+```
+name="aardvark"
+if [[ "$name" =~ ^aa ]]; then   # checking if a string starts with aa
+    echo "Starts with aa: $name"
+fi
+
+Output
+Starts with aa: aardvark
+```
+
+```
+name="aardvark"
+if [[ "$name" =~ dvark ]]; then  #  string contains a certain substring
+    echo "Contains dvark: $name"
+fi
+
+Output
+Contains dvark: aardvark
+```
+
+
+#### Split Strings using regexp group
+```
+if [[ "1|tom|1982" =~ (.*)\|(.*)\|(.*) ]]; 
+then 
+  echo "ID = ${BASH_REMATCH[1]}" ; 
+  echo "Name = ${BASH_REMATCH[2]}" ; 
+  echo "Year = ${BASH_REMATCH[3]}" ; 
+else 
+  echo "Not proper format"; 
+fi
+
+Output
+ID = 1
+Name = tom
+Year = 1982
+```
+
+### Split string using $IFS Internal Field Separator 
+By default, bash treats spaces as the delimiter between separate elements.
+```
+list="foo bar baz"
+for word in $list; do # <-- $list is not in double quotes
+  echo "Word: $word"
+done
+
+Output
+Word: foo
+Word: bar
+Word: baz
+```
+
+If you wrap space-delimited items in brackets, you get an array.
+```
+list="foo bar baz"
+array=($list)
+echo "Zeroth: ${array[0]}"  
+echo "First: ${array[1]}"  
+echo "Whole Array: ${array[*]}" 
+
+Output
+Zeroth: foo
+First: bar
+Whole Array: foo bar baz
+```
+
+```
+text="1|tom|1982"
+
+IFS='|' 
+array=($text)
+unset IFS;
+
+echo "ID = ${array[1]}" ; 
+echo "Name = ${array[2]}" ; 
+echo "Year = ${array[3]}" ; 
+
+Output
+ID = 1
+Name = tom
+Year = 1982
+```
+
+#### trimming the whitespace aroud string
+```
+echo "   lol  " | xargs
+lol
+```
