@@ -1,3 +1,5 @@
+* https://earthly.dev/blog/awk-examples/
+
 ### Awk's Programming Model
 An awk program consists of what we will call a main input loop. A loop is a routine that is executed
 over and over again until some condition exists that terminates it. The main input loop
