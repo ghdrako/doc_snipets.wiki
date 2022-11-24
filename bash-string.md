@@ -1,5 +1,6 @@
 * https://www.thegeekstuff.com/2010/07/bash-string-manipulation/
 * https://earthly.dev/blog/bash-string/
+* https://tldp.org/LDP/abs/html/string-manipulation.html
 
 #### Assigning content to a variable and printing its content
 ```
