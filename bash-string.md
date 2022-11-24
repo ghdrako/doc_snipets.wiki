@@ -1,3 +1,5 @@
+* https://www.thegeekstuff.com/2010/07/bash-string-manipulation/
+
 #### Assigning content to a variable and printing its content
 ```
 VariableName='value'
