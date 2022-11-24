@@ -57,7 +57,33 @@ $ curl https://api.github.com/repos/stedolan/jq | jq ' .owner'
 $ https://api.github.com/repos/stedolan/jq | jq ' .owner.login' 
 "stedolan"
 ```
+#### Select FROM Arrays
+```
+curl https://api.github.com/repos/stedolan/jq/issues?per_page=5 | jq '.[4]'
 
+$ echo "[1,2,3,4,5]" | jq '.[2:4]'
+[3,4]
+
+$ echo "[1,2,3,4,5]" | jq '.[2:]'
+[3,4,5]
+
+$ echo "[1,2,3,4,5]" | jq '.[-2:]'
+[4,5]
+
+$ curl https://api.github.com/repos/stedolan/jq/issues?per_page=5 | jq '.[4].title' 
+```
+All elements
+```
+curl https://api.github.com/repos/stedolan/jq/issues?per_page=5 | jq '.[].title'  
+```
+Array-Index
+
+jq lets you select the whole array ``[]``, a specific element ``[3]``, or ranges ``[2:5]`` and combine these with the object index if needed.
+
+It ends up looking something like this:
+```
+jq '.key[].subkey[2]
+```
 
 #### Simple Extraction
 
