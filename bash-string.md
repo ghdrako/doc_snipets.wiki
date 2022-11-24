@@ -43,10 +43,29 @@ echo ${var1} ${var2} ${var3}
 var=$var1 $var2 $var3  # not work !!!
 ```
 
-#### substring
+#### Concatenate strings inside Bash Shell using an array
+```
+o create an array:
+arr=("value1" value2 $value3)
+
+To print an array:
+echo ${arr[@]}
+
+To print length of an array:
+echo ${#arr[@]}
+
+Using indices (index starts from 0):
+echo ${arr[index]}
+
+Note: echo ${arr} is the same as echo ${arr[0]}
+
+```
+#### Extract a substring from a string
 ```
 ${string:position} # Extract substring from $string at $position
 ${string:position:length} # Extract $length of characters substring from $string starting from $position
+${string:position}  --> returns a substring starting from $position till end
+${string:position:length} --> returns a substring of $length characters starting from $position.
 ```
 Example
 ```
@@ -56,6 +75,28 @@ ng
 $ echo ${NAME:0:4}
 Bael
 ```
+
+Note: $length and $position must be always greater than or equal to zero. 
+If the $position is less than 0, it will print the complete string.
+If the $length is less than 0, it will raise an error and will not execute.
+
+Substring matching: In Bash, the shortest and longest possible match of a substring can be found and deleted from either front or back.
+
+Syntax:
+
+To delete the shortest substring match from front of $string:
+${string#substring}
+
+To delete the shortest substring match from back of $string:
+${string%substring}
+
+To delete the longest substring match from front of $string:
+${string##substring}
+
+To delete the shortest substring match from back of $string of $string:
+${string%%substring}
+
+
 #### Pattern Matching
 ```
 if [[ "file.jpg" = *.jpg ]]; then echo "is jpg"; fi
