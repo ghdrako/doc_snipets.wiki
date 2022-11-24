@@ -1,3 +1,4 @@
+* https://earthly.dev/blog/jq-select/
 * https://stedolan.github.io/jq/manual/
 * https://stedolan.github.io/jq/tutorial/
 * https://www.baeldung.com/linux/jq-command-json
@@ -14,6 +15,25 @@ Note: for redirection you need to pass a filter too to avoid a syntax error:
 ```
 jq . my.json > output.json
 ```
+
+#### Select Elements
+```
+$ curl https://api.github.com/repos/stedolan/jq | jq ' .name' 
+"jq"
+
+$ curl https://api.github.com/repos/stedolan/jq | jq ' .owner' 
+{
+    "login": "stedolan",
+    "id": 79765
+}
+
+
+$ https://api.github.com/repos/stedolan/jq | jq ' .owner.login' 
+"stedolan"
+
+
+```
+
 
 #### Simple Extraction
 
