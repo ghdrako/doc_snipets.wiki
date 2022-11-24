@@ -31,7 +31,7 @@ $ shopt -s extglob
 $ if [[ "file.jpg" = *.jp?(e)g ]]; then echo "is jpg"; fi
 ```
 
-#### Pattern Matching - pattern matching
+#### Pattern Matching - regular expression
 ```
 $ if [[ "file.jpg" =~ .*\.jpe?g ]]; then echo "is jpg"; fi
 is jpg
