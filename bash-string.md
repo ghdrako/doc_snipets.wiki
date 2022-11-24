@@ -45,6 +45,14 @@ echo ${var1} ${var2} ${var3}
 var=$var1 $var2 $var3  # not work !!!
 ```
 
+#### Concatenate string using  +=
+```
+concat=""
+concat+="1"
+concat+="2"
+echo "$concat"
+12
+```
 #### Concatenate strings inside Bash Shell using an array
 ```
 o create an array:
