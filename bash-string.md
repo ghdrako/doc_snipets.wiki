@@ -1,7 +1,41 @@
+#### String length
 ```
 ${#string} # Identify String Length inside Bash Shell Script
+```
+#### substring
+``
 ${string:position} # Extract substring from $string at $position
 ${string:position:length} # Extract $length of characters substring from $string starting from $position
+``
+Example
+```
+$ NAME=Baeldung
+$ echo ${NAME:6}
+ng
+$ echo ${NAME:0:4}
+Bael
+```
+#### Pattern Matching
+```
+if [[ "file.jpg" = *.jpg ]]; then echo "is jpg"; fi
+```
+
+#### Pattern Matching - extended globbing
+* *(pattern) – matches any number of occurrence of pattern
+* ?(pattern) – matches zero or one occurrence of pattern
+* +(pattern) – matches one or more occurrence of pattern
+* !(pattern) – negates the pattern, matches anything that doesn’t match the pattern
+
+```
+$ shopt -s extglob
+$ if [[ "file.jpg" = *.jp?(e)g ]]; then echo "is jpg"; fi
+```
+
+#### Pattern Matching - pattern matching
+```
+$ if [[ "file.jpg" =~ .*\.jpe?g ]]; then echo "is jpg"; fi
+is jpg
+```
 
 
 filename="bash.string.txt"
