@@ -18,6 +18,31 @@ variableName=value
 echo ${#variablename}
 ```
 
+#### Concatenate strings inside Bash Shell using variables
+```
+var=${var1}${var2}${var3}
+# or
+var=$var1$var2$var3
+# or
+var="$var1""$var2""$var3"
+
+# The following will insert "**" between the strings
+var=${var1}**${var2}**${var3}
+# or
+var=$var1**$var2**$var3
+# or
+var="$var1"**"$var2"**"$var3"
+
+# The following concatenate the strings using space:
+var=${var1} ${var2} ${var3}
+# or
+var="$var1" "$var2" "$var3"
+# or
+echo ${var1} ${var2} ${var3}
+
+var=$var1 $var2 $var3  # not work !!!
+```
+
 #### substring
 ```
 ${string:position} # Extract substring from $string at $position
