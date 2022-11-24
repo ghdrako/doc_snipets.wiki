@@ -18,6 +18,33 @@ jq . my.json > output.json
 
 #### Select Elements
 ```
+$ curl https://api.github.com/repos/stedolan/jq
+
+{
+  "id": 5101141,
+  "node_id": "MDEwOlJlcG9zaXRvcnk1MTAxMTQx",
+  "name": "jq",
+  "full_name": "stedolan/jq",
+  "private": false,
+  "owner": {
+    "login": "stedolan",
+    "id": 79765
+  },
+  "html_url": "https://github.com/stedolan/jq",
+  "description": "Command-line JSON processor",
+  "stargazers_count": 19967,
+  "watchers_count": 19967,
+  "language": "C",
+  "license": {
+    "key": "other",
+    "name": "Other",
+    "spdx_id": "NOASSERTION",
+    "url": null,
+    "node_id": "MDc6TGljZW5zZTA="
+  }
+}
+```
+```
 $ curl https://api.github.com/repos/stedolan/jq | jq ' .name' 
 "jq"
 
@@ -27,15 +54,14 @@ $ curl https://api.github.com/repos/stedolan/jq | jq ' .owner'
     "id": 79765
 }
 
-
 $ https://api.github.com/repos/stedolan/jq | jq ' .owner.login' 
 "stedolan"
-
-
 ```
 
 
 #### Simple Extraction
+
+Object Identifier-Index ``jq '.key.subkey.subsubkey'``
 
 Consider this example document
 ```
