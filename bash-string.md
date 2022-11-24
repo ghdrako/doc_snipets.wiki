@@ -36,7 +36,7 @@ $ if [[ "file.jpg" = *.jp?(e)g ]]; then echo "is jpg"; fi
 $ if [[ "file.jpg" =~ .*\.jpe?g ]]; then echo "is jpg"; fi
 is jpg
 ```
-
+We can use [Extended Regular Expressions](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap09.html#tag_09_04) here, like when calling [grep](http://man7.org/linux/man-pages/man1/grep.1p.html) with the -E flag. If we use the capture groups, they’ll be stored in the ``BASH_REMATCH`` array variable and can be accessed later.
 
 filename="bash.string.txt"
 # Shortest Substring Match
