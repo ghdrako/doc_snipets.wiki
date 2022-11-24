@@ -1,7 +1,23 @@
+#### Assigning content to a variable and printing its content
+```
+VariableName='value'
+echo $VariableName
+# or
+VariableName="value"
+echo ${VariableName}
+# or
+VariableName=value
+echo "$VariableName"
+```
+
 #### String length
 ```
 ${#string} # Identify String Length inside Bash Shell Script
+
+variableName=value
+echo ${#variablename}
 ```
+
 #### substring
 ```
 ${string:position} # Extract substring from $string at $position
