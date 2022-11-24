@@ -3,10 +3,10 @@
 ${#string} # Identify String Length inside Bash Shell Script
 ```
 #### substring
-``
+```
 ${string:position} # Extract substring from $string at $position
 ${string:position:length} # Extract $length of characters substring from $string starting from $position
-``
+```
 Example
 ```
 $ NAME=Baeldung
