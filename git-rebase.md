@@ -20,7 +20,7 @@ This command rebases the current branch onto the target branch. This means the c
 
 ```
 $ git checkout feature
-$ git rebase master
+$ git rebase master  # git rebase <target branch>
 ```
 git rebase actually does is:
 * Relocates the branch head pointer to the target branch pointer. (feature now points to the master)
