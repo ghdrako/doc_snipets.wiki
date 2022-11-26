@@ -1228,3 +1228,11 @@ patch
     ? - print help
 ```
     After deciding the fate for all hunks, if there is any hunk that was chosen, the index is updated with the selected hunks.
+
+#### Squash commits
+Za pomoca git reset --soft cofamy sie do commit-a po ktorym commity chcemy zlaczyc w jeden - zmian trafiaja do stage i mozna wykonac
+git commit -m "Squash commit"
+```
+git reset --soft <sha-1 commit>
+git commit -m "Squash commit"
+```
