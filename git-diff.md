@@ -1,5 +1,6 @@
 ```
-git diff <ID1>..<ID2>
+git diff [--options] <commit> <commit> [--] [<path>...]
+git diff <ID1>..<ID2> -- <filename> # see all changes to the file between the two commits on a commit-by-commit basis,  
 git diff <ID1> <ID2> -- <filename>  # show difference only in specyfic file
 git diff <ID1> <ID2> --name-only    # # get only files names
 ```
@@ -34,4 +35,11 @@ git range-diff rev1...rev2 - compare two commit trees, starting by their common 
 or 
 ```
 git range-diff rev1~..rev1 rev2~..rev2 - compare of changes introduced by 2 given commits
+```
+
+
+
+You can also compare two different files in two different revisions, like this:
+```
+git diff <revision_1>:<file_1> <revision_2>:<file_2>
 ```
