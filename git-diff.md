@@ -17,9 +17,16 @@ git diff --staged # Staging area and the latest commit
 git diff 4ac0a6733 # working copy and commit 4ac0a6733
 git diff 4ac0a6733 HEAD # Commit 4ac0a6733 and the latest commit
 ```
-
 ```
 git log -p # show the changes introduced with each commit
 git log -p --reverse old_hash..new_hash
+```
 
+Since Git 2.19, you can simply use:
+```
+git range-diff rev1...rev2 - compare two commit trees, starting by their common ancestor
+```
+or 
+```
+git range-diff rev1~..rev1 rev2~..rev2 - compare of changes introduced by 2 given commits
 ```
