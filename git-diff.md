@@ -20,4 +20,6 @@ git diff 4ac0a6733 HEAD # Commit 4ac0a6733 and the latest commit
 
 ```
 git log -p # show the changes introduced with each commit
+git log -p --reverse old_hash..new_hash
+
 ```
