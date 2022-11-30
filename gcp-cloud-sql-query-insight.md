@@ -1,3 +1,5 @@
+* https://cloud.google.com/sql/docs/postgres/using-query-insights
+
 There's no additional cost for Query insights. You can access one week of data on the Query insights dashboard.
 Query insights doesn't occupy any storage space in your Cloud SQL instance storage space. Metrics are stored in Cloud Monitoring.
 
