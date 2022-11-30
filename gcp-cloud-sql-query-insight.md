@@ -1,6 +1,9 @@
 * https://cloud.google.com/sql/docs/postgres/using-query-insights
 * https://cloud.google.com/blog/topics/developers-practitioners/boost-your-query-performance-troubleshooting-skills-cloud-sql-insights
 * https://cloud.google.com/blog/topics/developers-practitioners/introducing-sqlcommenter-open-source-orm-auto-instrumentation-library
+* https://google.github.io/sqlcommenter/#support
+* https://github.com/google/sqlcommenter
+* https://codelabs.developers.google.com/codelabs/cloud-sql-insights-intro#0
 
 
 There's no additional cost for Query insights. You can access one week of data on the Query insights dashboard.
