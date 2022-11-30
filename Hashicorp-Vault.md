@@ -307,3 +307,7 @@ https://github.com/hashicorp/vault/issues/14316
 ### Integration with db (postgres)
 * https://learn.hashicorp.com/tutorials/vault/database-secrets?in=vault/db-credentials
 * https://learn.hashicorp.com/tutorials/vault/application-integration
+
+
+### Kubernetes auth method
+* https://developer.hashicorp.com/vault/docs/auth/kubernetes
