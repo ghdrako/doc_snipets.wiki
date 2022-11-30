@@ -16,3 +16,13 @@ gcloud sql instances patch INSTANCE_ID --insights-config-query-insights-enabled
 ```
 gcloud sql instances patch INSTANCE_ID --no-insights-config-query-insights-enabled
 ```
+
+
+Developers can use tags to associate queries with specific business functions, such as payment, inventory, business analytics, and shipping. Developers can then quickly evaluate the database load contributed by specific microservices or user flows, for example.
+
+Developers simply add tags to their application code:
+```
+UPDATE "payment" SET "balance" = ("payment"."balance" + ?) WHERE "payment"."name"::text LIKE ? /* application='rideshare',controller='payment_charge',route='demo/charge'*/
+```
+
+ORMs are used in most applications to simplify database query development. One of the drawbacks of ORMs is that they can generate inefficient queries that are very difficult to diagnose. Insights provides [SQL Commenter](https://google.github.io/sqlcommenter/), an open-source library that auto-instruments your ORMs to help identify which application code is causing problems. Once installed, SQL Commenter automatically tags queries, alleviating the need to make any changes to application code. SQL Commenter supports [many popular ORMs](https://google.github.io/sqlcommenter/#frameworks) such as Hibernate, Spring, Express, Django, Flask, and others.
