@@ -1,4 +1,4 @@
-### Dodanie nowej stron
+### Dodanie nowej stron z mozliwoscia dodawania załączników
 1. Utwórz w niebieskim pasku na środku
 2. Pojawi się strona Wprowadź tytuł
 3. Dodanie załączników:
