@@ -29,6 +29,10 @@ rsync -a /opt/filename.zip /tmp/
 rsync -a /opt/filename.zip /tmp/newfilename.zip
 ```
 
+```
+rsync -v tmp/ata*.txt /backup/
+```
+
 #### Copy/Sync a Directory on Local Computer
 ```
 rsync -avzh /root/rpmpkgs /tmp/backups/
