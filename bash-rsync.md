@@ -24,16 +24,24 @@ Remote to Local: rsync [OPTION]... [USER@]HOST:SRC... [DEST]
 sync a single file on a local machine from one location to another location. Here in this example, a file name backup.tar needs to be copied or synced to /tmp/backups/ folder.
 ```
 rsync -zvh backup.tar.gz /tmp/backups/
+rsync -a /opt/filename.zip /tmp/
+rsync -a /opt/filename.zip /tmp/newfilename.zip
 ```
 
 #### Copy/Sync a Directory on Local Computer
 ```
 rsync -avzh /root/rpmpkgs /tmp/backups/
+rsync -a /var/www/domain.com/public_html/ /var/www/domain.com/public_html_backup/ # if dest dir does not exist rsync will create it
 ```
+
+It is worth mentioning that rsync gives different treatment to the source directories with a trailing slash (/). If the source directory has a trailing slash, the command will copy only the directory contents to the destination directory. When the trailing slash is omitted, rsync copies the source directory inside the destination directory.
+
+
 
 #### Copy/Sync Files and Directory to or From a Server
 ```
 rsync -avzh /root/rpmpkgs root@192.168.0.141:/root/
+rsync -a /opt/media/ remote_user@remote_host_or_ip:/opt/media/
 ```
 
 #### Copy/Sync a Remote Directory to a Local Machine
@@ -52,6 +60,17 @@ Copy a File from a Local Server to a Remote Server with SSH
 rsync -avzhe ssh backup.tar.gz root@192.168.0.141:/backups/
 ```
 
+If SSH on the remote host is listening on a port other than the default 22 , specify the port using the -e option:
+```
+rsync -a -e "ssh -p 2322" /opt/media/ remote_user@remote_host_or_ip:/opt/media/
+```
+When transferring large amounts of data it is recommended to run the rsync command inside a [screen](https://linuxize.com/post/how-to-use-linux-screen/) session or to use the -P option:
+```
+rsync -a -P remote_user@remote_host_or_ip:/opt/media/ /opt/media/
+```
+
+
+
 #### Show progress
 ```
 rsync -avzhe ssh --progress /root/rpmpkgs root@192.168.0.141:/root/rpmpkgs
@@ -61,7 +80,13 @@ rsync -avzhe ssh --progress /root/rpmpkgs root@192.168.0.141:/root/rpmpkgs
 ```
 rsync -avze ssh --include 'R*' --exclude '*' root@192.168.0.141:/var/lib/rpm/ /root/rpm
 rsync -az --delete --exclude=.git --exclude=data source destination
+rsync -a --exclude=node_modules --exclude=tmp /src_directory/ /dst_directory # exclude the node_modules and tmp directories
 ```
+The second option is to use the --exclude-from option and specify the files and directories you want to exclude in a file.
+```
+rsync -a --exclude=node_modules --exclude=tmp /src_directory/ /dst_directory/
+```
+
 
 ####  Use of –delete Option
 If a file or directory does not exist at the source, but already exists at the destination, you might want to delete that existing file/directory at the target while syncing.
