@@ -19,6 +19,7 @@ Remote to Local: rsync [OPTION]... [USER@]HOST:SRC... [DEST]
 * ``--delete``. When this option is used, rsync deletes extraneous files from the destination location. It is useful for mirroring.
 * ``-q, --quiet``. Use this option if you want to suppress non-error messages.
 * ``-e``. This option allows you to choose a different remote shell. By default, rsync is configured to use ssh.
+* ``-v`` option to see the verbose output of the command. 
 
 #### Copy/Sync Files 
 sync a single file on a local machine from one location to another location. Here in this example, a file name backup.tar needs to be copied or synced to /tmp/backups/ folder.
