@@ -6,9 +6,9 @@
 ### RDP test
 ```
 #powershell:
-Test-Netconnection ip -remoteport 3389
+Test-Netconnection ip -remoteport 3389 # test connection on rdp port
 
-netsh lan show interfaces
+netsh lan show interfaces  # show network interface
 ```
 
 
