@@ -13,7 +13,7 @@ Remote to Local: rsync [OPTION]... [USER@]HOST:SRC... [DEST]
 
 #### The most widely used options are:
 
-* ``-a, --archive`` archive mode, which allows copying files recursively and it also preserves symbolic links, file permissions, user & group ownerships, and timestamps. ``-a`` option of rsync is equivalent to -rlptgoD options.
+* ``-a, --archive`` archive mode, which allows copying files recursively and it also preserves symbolic links, file permissions, user & group ownerships, and timestamps. ``-a`` option of rsync is equivalent to ``-rlptgoD`` options.
      * The -r option is for recursively transferring directories.
      * The -l option is for keeping symlinks.
      * The -p and the -t options are for keeping file permissions and modification times of source files, respectively.
