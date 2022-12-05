@@ -13,7 +13,14 @@ Remote to Local: rsync [OPTION]... [USER@]HOST:SRC... [DEST]
 
 #### The most widely used options are:
 
-* ``-a, --archive`` archive mode, which allows copying files recursively and it also preserves symbolic links, file permissions, user & group ownerships, and timestamps.
+* ``-a, --archive`` archive mode, which allows copying files recursively and it also preserves symbolic links, file permissions, user & group ownerships, and timestamps. ``-a`` option of rsync is equivalent to -rlptgoD options.
+     * The -r option is for recursively transferring directories.
+     * The -l option is for keeping symlinks.
+     * The -p and the -t options are for keeping file permissions and modification times of source files, respectively.
+     * The -g and the -o options are necessary for keeping the group and the owner of source files, respectively. The -o option needs root privileges.
+     * the -D option is for copying device files and special files such as FIFO files and named sockets. We must have root privileges for transferring device files.
+
+
 * ``z, --compress``. This option forces rsync to compresses the data as it is sent to the destination machine. Use this option only if the connection to the remote machine is slow.
 * ``-P``, equivalent to --partial --progress. When this option is used, rsync shows a progress bar during the transfer and keeps the partially transferred files. It is useful when transferring large files over slow or unstable network connections.
 * ``--delete``. When this option is used, rsync deletes extraneous files from the destination location. It is useful for mirroring.
