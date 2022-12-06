@@ -2,7 +2,9 @@
 ```
 git log -1 --format=%s
 git show -s --format=%s
-git show-branch --no-name HEAD # work much faster then above command
+git show-branch --no-name HEAD # work much faster then above command !!!  
+time git show-branch --no-name HEAD
+
 ```
 Flags:
 * The ``-1`` in git log -n command refers to the latest commit. 
