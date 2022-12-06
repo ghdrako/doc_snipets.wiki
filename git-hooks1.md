@@ -33,7 +33,7 @@ It can also:
 
 This hook is run whenever pushing to a remote.
 
-Setting GIT_GRAPNEL_PRE_PUSH_CHECKS to 1 will automatically lint the codebase and run the testing scripts present in package.json, and abort the push if any of them fail.
+Setting ``GIT_GRAPNEL_PRE_PUSH_CHECKS`` to 1 will automatically lint the codebase and run the testing scripts present in package.json, and abort the push if any of them fail.
 
 #### [post-merge](https://github.com/cheap-glitch/git-grapnel/blob/main/src/post-merge)
 
