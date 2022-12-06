@@ -18,14 +18,14 @@ Setting ``GIT_GRAPNEL_LINT_ON_COMMIT`` to 1 will enable the automatic linting of
 
 This hook is run whenever committing to a repo.
 
-Setting GIT_GRAPNEL_COMMIT_MSG_FORMAT to one of the following values will enforce that particular format for commit message:
+Setting ``GIT_GRAPNEL_COMMIT_MSG_FORMAT`` to one of the following values will enforce that particular format for commit message:
 
    * basic: the message must start with a capital letter and not end with a full stop
    * conventional-commits: the message must conform to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0) specification
 
 It can also:
 
-   * spellcheck the commit message and highlight possible typos (GIT_GRAPNEL_SPELLCHECK)
+   * spellcheck the commit message and highlight possible typos (``GIT_GRAPNEL_SPELLCHECK``)
    * convert pairs of single quotes ('') into a single back quote — useful when you surround the message in double quotes on the command line (``GIT_GRAPNEL_CONVERT_SINGLE_QUOTE_PAIRS``)
    * automatically add a corresponding emoji at the start of Conventional Commits messages (``GIT_GRAPNEL_ADD_EMOJIS``)
 
