@@ -3,7 +3,7 @@
 git log -1 --format=%s
 git show -s --format=%s
 git show-branch --no-name HEAD # work much faster then above command !!!  
-time git show-branch --no-name HEAD
+time git show-branch --no-name HEAD # show execution time
 
 ```
 Flags:
