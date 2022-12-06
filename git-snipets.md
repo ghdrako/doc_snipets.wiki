@@ -1,8 +1,12 @@
-Output the latest commit message
+#### Output the latest commit message
 ```
 git log -1 --format=%s
 git show -s --format=%s
 ```
-Format:
+Flags:
+* The ``-1`` in git log -n command refers to the latest commit. 
+* The ``-s`` flag (or ``--no-patch``) is optional. However, it is specified here to suppress the diff output — which is shown by the git show command by default in addition to the full commit details. 
+
+[Format](https://git-scm.com/docs/pretty-formats):
 * The ``%s`` in ``--format=<format>`` option refers to the "subject" line of the commit output.
 * the ``%h`` [format modifier](https://git-scm.com/docs/git-show#_pretty_formats) to also output the short hash of the commit (or ``%H`` for the full hash)
