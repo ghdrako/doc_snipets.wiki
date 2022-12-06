@@ -13,3 +13,13 @@ Flags:
 [Format](https://git-scm.com/docs/pretty-formats):
 * The ``%s`` in ``--format=<format>`` option refers to the "subject" line of the commit output.
 * the ``%h`` [format modifier](https://git-scm.com/docs/git-show#_pretty_formats) to also output the short hash of the commit (or ``%H`` for the full hash)
+
+#### Find Git Commit ID by Commit Message
+```
+git log --grep="Updated"
+git log --grep="Updated" -i              # case sensitice
+git log --grep="Updated" --grep="readme" # logical or commit message matches at least one of the given patterns
+git log --grep="Updated" --grep="readme" --all-match  # logical and
+```
+Flags
+* ``-i`` flag (or ``--regexp-ignore-case``) 
