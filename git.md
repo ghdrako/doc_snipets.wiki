@@ -417,23 +417,7 @@ git push origin branch1 # wyslanie brancha na remote
 git push origin :branch1 # skasowanie brancha na remote
 ```
 
-#### Merge
-* polaczenia historii rozgałezionej historii zmiany
 
-```
-git merge branchfrom branchto
-```
-* 3way merge - porownanie zmiana janiny, zmiana stefan, wersja przed zmianami
-* 2way merge - porownanie zmiana janiny, zmiana stefan
-
-Git uzywa 3 way merge
-
-
-**Fast forward merge** - gdy w rodzicu nie było zmian to doklejamy zmiany do mastera - przewijanie
-```
-git merge -no-ff # wymusza no fast forward czyli zachowuje w historii istnienie brancha 
-                 # a nie splaszcza drzewo np chcemy zachowac info ze pracowalismy nad takim branchem                
-```
 ```                 
 git svn - narzedzie pozwalajace pracowalc lokalnie gitem majac zdalne repozytorium svn
 ```
