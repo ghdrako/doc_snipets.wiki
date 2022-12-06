@@ -9,6 +9,19 @@ origin/master
 git clone -o moj_serwer  # domyslna nazwa serwera bedzie moj_serwer
 ```
 
+### Create a Remote Git Branch
+```
+# create new branch locally
+git checkout -b <branch-name>
+
+# push local branch to remote server and create remote branch
+git push -u <remote-name> <branch-name>
+# or If you want to have a different name for the remote branch than the local one
+git push -u <remote-name> <local-branch-name>:<remote-branch-name>
+```
+
+Flags:
+* ``-u`` flag (or ``--set-upstream``), the local branch will track the remote branch. 
 
 ### Synchronizacja lokalnej galezi ze zdalna
 ```
