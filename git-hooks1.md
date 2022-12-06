@@ -1,6 +1,8 @@
 * [The official documentation on Git hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks)
 * [git-toolbelt](https://github.com/nvie/git-toolbelt) – A collection of convenient utilities for everyday git usage
 * https://github.com/adnanh/webhook
+* https://gitbetter.substack.com/p/automate-repetitive-tasks-with-custom
+* https://www.digitalocean.com/community/tutorials/how-to-use-git-hooks-to-automate-development-and-deployment-tasks
 
 Each of the hooks can be bypassed by calling its git command with the --no-verify option.
 
