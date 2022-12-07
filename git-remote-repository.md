@@ -9,7 +9,7 @@ origin/master
 git clone -o moj_serwer  # domyslna nazwa serwera bedzie moj_serwer
 ```
 
-### Create a Remote Git Branch
+#### Create a Remote Git Branch
 ```
 # create new branch locally
 git checkout -b <branch-name>
@@ -23,7 +23,57 @@ git push -u <remote-name> <local-branch-name>:<remote-branch-name>
 Flags:
 * ``-u`` flag (or ``--set-upstream``), the local branch will track the remote branch. 
 
-### Synchronizacja lokalnej galezi ze zdalna
+#### Checkout a Remote Git Branch
+```
+# git 2.23+
+git fetch
+git switch remote_branch_name
+```
+```
+# git 1.6.6+
+git fetch
+git checkout remote_branch_name
+```
+These commands will create the branch locally if it doesn't exist already and set the upstream to the remote-tracking branch "origin/remote_branch_name".
+
+Please note that this is different from ``git checkout remote_name/branch_name``. Using that command would result in a [detached HEAD](https://www.designcise.com/web/tutorial/what-does-detached-head-mean-in-git#detached-head-when-checking-out-a-remote-branch) (unnamed branch).
+
+ You may, alternatively, also use either set of the following commands (especially when you want to name the local branch differently):
+```
+git fetch remote_name
+git switch -c local_branch_name --track remote_name/remote_branch_name
+```
+```
+git fetch remote_name
+git checkout -b local_branch_name --track remote_name/remote_branch_name
+```
+#### Checkout a Remote Git Branch when exist multiple remotes
+```
+# git 2.23+
+git fetch remote_name
+git switch -c local_branch_name remote_name/remote_branch_name
+```
+```
+git fetch remote_name
+git checkout -b local_branch_name remote_name/remote_branch_name
+```
+Either of the commands mentioned above will create the local branch called "local_branch_name" and set the upstream to the remote-tracking branch "remote_name/remote_branch_name".
+
+If your local branch and remote branch names are the same, then you may use either of the following shortcuts: 
+```
+# git 2.23+
+git fetch remote_name
+git switch --track remote_name/remote_branch_name
+```
+```
+# git 1.6.1+
+git fetch remote_name
+git checkout --track remote_name/remote_branch_name
+```
+
+
+
+#### Synchronizacja lokalnej galezi ze zdalna
 ```
 git fetch origin  
 ```
@@ -56,12 +106,12 @@ git push
 ```
 
 
-### Utworzenie lokalnej gałezi na podstawie zdalnej
+#### Utworzenie lokalnej gałezi na podstawie zdalnej
 ```
 git checkout -b moj_branch origin/moj_branch
 ```
 
-### Wyświetlanie listy zdalnych repozytoriów
+#### Wyświetlanie listy zdalnych repozytoriów
 ```
 git clone <url>
 cd <repo>
@@ -69,7 +119,7 @@ git remote     # jeśli repo zostało sklonowane to zwróci **origin** ponieważ
 git remote -v  # zwróci dodatkowo adresy URL dla repozytoriów zdalnych. Każde ma domyślnie 2 adresy dla odczytu i zapisu
 ```
 
-### Gałęzie śledzące Tracking branch
+#### Gałęzie śledzące Tracking branch
 Pobranie lokalnej gałęzi na bazie zdalnej automatycznie uruchamia mechanizm nazywany * gałęzią śledząca* tracking branch.
 
 Gałęzią śledząca nazywamy taka gałąź lokalna która ma bezpośrednie powiązanie z gałęzią zdalna. Samo polecenie ``git push`` powoduje wypchniecie zmian a Git bedzie wiedział o jaki serwer i jaka gałąź chodzi. Tak samo ``git pull``
@@ -95,7 +145,7 @@ git branch --set-upstream-to origin/my_branch
 git branch -u origin/my_branch # lokalny aktywny branch zostaje powiazany z origin/my_branch
 ```
 
-### Lista galezi sledzacych
+#### Lista galezi sledzacych
 ```
 git branch -vv # stan na moment poprzedniego pobrania
 
@@ -104,11 +154,11 @@ git fetch all
 git branch -vv # biezacy stan
 ```
 
-### Usuwanie zdalnej gałęźi
+#### Usuwanie zdalnej gałęźi
 ```
 git push origin --delete server_patch
 ```
-### Dodanie zdalnego repozytorium
+#### Dodanie zdalnego repozytorium
 ```
 git remote # zwraca origin
 git remote add pb  <url> # dodanie repo Paula
@@ -117,7 +167,7 @@ git fetch pb # pobranie repo Paula lokalnie
 # Od teraz galaz master z repozytorium Paula bedzie dostepna lokalnie pod nazwa pb/master
 ```
 
-### Pobieranie i wypychanie zmian do zdalnego repozytorium
+#### Pobieranie i wypychanie zmian do zdalnego repozytorium
 ```
 git fetch [nazwa-zdalna]
 
@@ -127,19 +177,19 @@ git fetch origin # pobranie zmian ze sklonowanego repozytorium ktore na nim zasz
 # Jesli jakas galez lokalna zostala skonfigurowana tak ze sledzi zdalan galaz za pomoca git pull mozna pobrac zmiany i zlaczyc z lokalna galezia
 
 ```
-### Wypychanie zmian do zdalnego repozytorium
+#### Wypychanie zmian do zdalnego repozytorium
 ```
 git push [nazwa-servera] [nazwa-galezi-zdalnej]
 # Jeśli chcesz wypchnąć swoja galaz master do serwera o nazwie origin:
 git push origin master
 # polecenie zadziała jeśli repozytorium zdalne nie było zmieniane od czasu klonowania lub fetch-a/pull-a
 ```
-### Sprawdzanie zdalnego repozytorium
+#### Sprawdzanie zdalnego repozytorium
 ```
 git remote show  [nazwa serwera]
 git remote show origin  # wyświetla które zdalne rep są śledzone które lokalne branche są powiązane ze zdalnymi przy git pull/push, których już nie ma w zdalnych i jakie są nowe branche których nie masz lokalnie
 ```
-### Usuwanie zdalnych repozytoriów i zmienianie ich nazwy
+#### Usuwanie zdalnych repozytoriów i zmienianie ich nazwy
 ```
 git remote rename   # pozwala ustawić nowa nazwę zdalnego serwera
 git remote rename pb paul # zmiana z pb na paul
@@ -149,3 +199,24 @@ git remote
 git remote rm paul # usuniecie z repo informacji o zdalnym repozytorium
 git remote
 ```
+
+#### Rename a Local and Remote Git Branch
+If you're already on the branch (on your local) that you want to rename (along with its corresponding remote branch), then you can do the following: 
+```
+# rename the branch
+git branch -m new-name
+
+# delete the old remote branch and push the new local branch
+git push origin :old-name new-name
+
+# switch to the new branch
+git checkout new-name
+
+# reset the upstream for the new local branch
+git push origin -u new-name
+```
+ If you're not already on the branch you wish to rename, then you just need to add the local branch name to the first command like so:
+```
+git branch -m old-name new-name
+```
+Rest of the commands should work in either case. 
