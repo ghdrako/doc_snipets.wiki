@@ -1,5 +1,10 @@
 ```
 %APPDATA%\pip\pip.ini
+%USERPROFILE%\pip\pip.ini
+C:\ProgramData\pip\pip.conf
+C:\ProgramData\pip\pip.ini
+C:\Users\<username>\pip\pip.ini
+C:\Users\<username>\AppData\Roaming\pip\pip.ini
 ````
 Ask pip of valid location config file
 ```
