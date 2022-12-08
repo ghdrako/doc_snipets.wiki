@@ -1,4 +1,12 @@
 * https://stackoverflow.com/questions/29937195/how-to-diff-ansible-vault-changes
+```
+ansible-vault create <vault-encrypted-file>
+ansible-vault view <vault-encrypted-file>
+ansible-vault edit <vault-encrypted-file>
+ansible-vault encrypt <plain-text-file>
+ansible-vault rekey --ask-vault-pass <vault-encrypted-file> # change password of encrypted files
+ansible-vault decrypt --ask-vault-pass <vault-encrypted-file> # replace encrypted file with decrypted file in place
+```
 
 Szyfrowanie AES256
 1. Utworzenie pliku do bezpiecznego przechowywania i wejscie w tryb edycji edytorem ze zmiennej EDITOR
