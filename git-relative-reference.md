@@ -1,3 +1,8 @@
+Ancestry references can be used to specify a commit in git - is denoted by two special characters -
+
+*    ^ – Caret
+*    ~ – Tilde
+
 ```
               9ec05ca
                  |
