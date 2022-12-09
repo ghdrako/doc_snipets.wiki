@@ -1220,3 +1220,10 @@ git commit -m "Squash commit"
 git reset --soft <sha-1 commit>
 git commit -m "Squash commit"
 ```
+
+
+#### Bezpośrednie przypisanie gałąź do commita za pomocą opcji -f
+
+```
+git branch -f main HEAD~3  # przenosi (na siłę) gałąź main trzy commity wstecz - za HEADa
+```
