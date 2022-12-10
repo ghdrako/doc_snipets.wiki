@@ -3,6 +3,17 @@ Ancestry references can be used to specify a commit in git - is denoted by two s
 *    ^ – Caret
 *    ~ – Tilde
 
+Parents commit
+```
+HEAD^
+HEAD~
+HEAD~1
+```
+Grandparents commit
+```
+HEAD^^HEAD~2
+```
+
 ```
               9ec05ca
                  |
@@ -30,3 +41,8 @@ HEAD^^^ --> ((HEAD^1)^1)^1
 
 If X has more than one parent, one needs to distinguish between them when using the ^ notation. So ``X^1`` would be the first parent, ``X^2`` would be the second parent, and so on. ``X^`` is equivalent to ``X^1`` (and also equivalent to ``X~1``).
 ```
+#### Go forward
+```
+git reset HEAD@{1}
+```
+To go one commit forward in time. To go forward multiple commits, use HEAD@{2}, HEAD@{3}, etc.
