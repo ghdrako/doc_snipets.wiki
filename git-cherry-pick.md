@@ -5,8 +5,8 @@ git cherry-pick <commit_id>..<commit_id>
 git cherry-pick <Commit1> <Commit2> <...>
 ```
 Jest to bardzo prosty sposób określenia, że chcesz przenieść zmiany poniżej swojej obecnej lokalizacji (HEAD)
-Przyklad
-Chcemy skopiowac z brancha feature 3  commity 4ce909f do 508775f 
+
+Przyklad - Chcemy skopiowac z brancha feature 3  commity 4ce909f do 508775f 
 ```
 git checkout feature
 git log
