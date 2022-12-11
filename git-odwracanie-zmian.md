@@ -13,5 +13,5 @@ Mimo że resetowanie działa świetnie w przypadku lokalnych gałęzi na twoim k
 W celu odwrócenia zmian i podzielenia się nimi z innymi, musimy użyć git revert.
 
 ```
-git revert HEAD
+git revert HEAD  # dodaje commita w biezacej galezi ktory odwraca zmiany poprzedniego
 ```
