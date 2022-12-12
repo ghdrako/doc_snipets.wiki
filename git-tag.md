@@ -1,5 +1,6 @@
 Gałęzie łatwo przemieszczać, a w momencie ukończenia pracy nad nimi, często odnoszą się do różnych commitów. Gałęzie łatwo ulegają mutacjom, często są tymczasowe i zawsze się zmieniają.
-Tagi pozwalaja na trwałe zaznaczanie ważnych punktów w historii projektu. Tagi to sposób na oznaczenie tych commitów czymś bardziej trwałym niż gałąź, w przypadku takich rzeczy jak duże wydania i duże scalenia/ merge
+
+Tagi pozwalają na trwałe zaznaczanie ważnych punktów w historii projektu. Tagi to sposób na oznaczenie tych commitów czymś bardziej trwałym niż gałąź, w przypadku takich rzeczy jak duże wydania i duże scalenia/ merge
 
 
 #### Tag
