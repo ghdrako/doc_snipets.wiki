@@ -6,6 +6,9 @@ Tagi pozwalają na trwałe zaznaczanie ważnych punktów w historii projektu. Ta
 git tag <nazwa taga> <commit>
 git tag <nazwa taga>  # gdy nie podamy commita git użyje commita na który wskazuje HEAD
 ```
+Ponieważ znaczniki służą jako świetne "kotwice" w bazie kodu, git ma polecenie ``git decribe``opisujące, gdzie jesteś w stosunku do najbliższej "kotwicy".
+
+
 #### Tag
 Tags are marks inserted on commits, and they are useful to quickly access
 those commits. They are especially useful for marking release commits
