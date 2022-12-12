@@ -1,0 +1,33 @@
+#### Tag
+Tags are marks inserted on commits, and they are useful to quickly access
+those commits. They are especially useful for marking release commits
+at the end of a development cycle.
+
+```
+git tag v1.0 a62a34c # add a tag to the merge point
+git checkout V1.0    # jump to the place the tag is inserted
+git tag              #  lists all tags
+git tag --delete V1.0 #  remove a tag
+git tag -am "Release version 1.0" V1.0 HEAD # add an annotated tag, we can use the -am parameter
+git tag -n # list of all annotated and unannotated tags
+
+```
+
+
+#### Tagi (wszystkie system cvs maja to)
+* lighwaigth odradza sie z tego uzywac - jak ustawimy to nie mozna zmienic
+```
+ git tag -I "v1.4"
+```
+* annotaded - mozna zmieniac po ustawieniu
+```
+git tag -a v1.4 -m "my version 1.4"
+```
+Tagi wymagaja osobnego pusha
+```
+git push origin --tags
+```
+```
+git tag #lista tagow
+```
+dodac dodatkowo informacje o commitie np w tym commicie jest juz wersja 1.0
