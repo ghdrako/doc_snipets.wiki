@@ -7,7 +7,16 @@ git tag <nazwa taga> <commit>
 git tag <nazwa taga>  # gdy nie podamy commita git użyje commita na który wskazuje HEAD
 ```
 Ponieważ znaczniki służą jako świetne "kotwice" w bazie kodu, git ma polecenie ``git decribe``opisujące, gdzie jesteś w stosunku do najbliższej "kotwicy".
+```
+git describe <ref>
+```
+Gdzie ``<ref>`` jest czymkolwiek, co git może odnieść do commita. Jeśli nie podasz ``<ref>``, git użyje aktualnie checkoutowanego miejsca (HEAD).
 
+Wynik polecenia wygląda następująco:
+```
+<tag>_<numCommits>_g<hash>
+```
+tag jest znacznikiem najbliższego przodka w historii, numCommits jest liczbą commitów od tego znacznika, a <hash> jest haszem opisywanego commitu.
 
 #### Tag
 Tags are marks inserted on commits, and they are useful to quickly access
