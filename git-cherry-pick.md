@@ -4,7 +4,9 @@ skopiować commita (bądź kilka commitów) z jednego brancha na drugi.
 git cherry-pick <commit_id>..<commit_id>
 git cherry-pick <Commit1> <Commit2> <...>
 ```
-Jest to bardzo prosty sposób określenia, że chcesz przenieść zmiany poniżej swojej obecnej lokalizacji (HEAD)
+Jest to bardzo prosty sposób określenia, że chcesz przenieść zmiany poniżej swojej obecnej lokalizacji (HEAD).
+
+git cherry-pick zrzuci commit z dowolnego miejsca drzewa na HEAD (o ile ten commit nie jest przodkiem HEAD).
 
 Przyklad - Chcemy skopiowac z brancha feature 3  commity 4ce909f do 508775f 
 ```
