@@ -44,6 +44,7 @@ git push
 lub w skrócie
 ```
 git pull --rebase
+git push
 ```
 * merge
 ```
