@@ -29,3 +29,7 @@ Drugi rodzic:
 ```
 git checkout main^2
 ```
+Modyfikatory moga byc ze soba laczone
+```
+git checkout HEAD~^2~2
+```
