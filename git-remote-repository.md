@@ -20,7 +20,16 @@ git fetch wykonuje dwie rzeczy:
 * pobiera commity, które są w zdalnym repozytorium, ale których brakuje w naszym lokalnym repozytorium i...
 * aktualizuje miejsca, które wskazują nasze zdalne gałęzie (na przykład origin/main)
 
-git fetch zasadniczo synchronizuje lokalną reprezentację zdalnego repozytorium z tym, jak w rzeczywistości zdalne repozytorium wygląda (w danej chwili).
+git fetch zasadniczo synchronizuje lokalną reprezentację zdalnego repozytorium z tym, jak w rzeczywistości zdalne repozytorium wygląda (w danej chwili) natomiast nie zmienia naszych lokalnych gałęzi. Sciaga wszyskie commity i potem możemy je uzyc do aktualizacji lokalnych.
+
+Istnieje wiele sposobów, aby to zrobić - kiedy masz już nowe commity dostępne lokalnie, możesz je dołączyć tak, jakby były zwykłymi commitami na innych gałęziach. Oznacza to, że możesz wykonywać polecenia takie jak:
+* git cherry-pick o/main
+* git rebase o/main
+* git merge o/main
+
+Za pomoca ``git pull'' mozna na raz wykonac pobieraniu zdalnych zmian (fetch), a następnie łączenie ich lokalnie (merge)
+
+
 #### Create a Remote Git Branch
 ```
 # create new branch locally
