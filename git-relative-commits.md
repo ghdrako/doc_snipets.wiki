@@ -33,3 +33,8 @@ Modyfikatory moga byc ze soba laczone
 ```
 git checkout HEAD~^2~2
 ```
+
+Stworzenie brancha na wybranym commicie - wskazjac go sciezka relatywna
+```
+git branch bugFix HEAD~^2~
+```
