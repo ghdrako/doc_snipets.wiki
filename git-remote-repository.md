@@ -52,7 +52,11 @@ git fetch
 git merge origin/main
 git push
 ```
-
+lub w skrocie
+```
+git pull
+git push
+```
 
 #### Create a Remote Git Branch
 ```
