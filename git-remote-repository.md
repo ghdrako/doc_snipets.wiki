@@ -1,13 +1,20 @@
-Zdalne gałęzie sa referencjami (wskaźnikami) na stan gałęzi znajdujacy sie w zdalnym repozytorium - zakładki przypominajace w jakim stanie byla gałąź prz ostatnim kontakcie z serwerem. Zapisujemy w formacie:
+Zdalne gałęzie są referencjami (wskaźnikami) na stan gałęzi znajdujący się w zdalnym repozytorium - zakładki przypominające w jakim stanie była gałąź przed ostatnim kontakcie z serwerem. Pomagają zrozumieć różnicę między pracą lokalną a dostępną publicznie.
+
+Zdalne gałęzie mają specjalną właściwość. Kiedy je checkoutujesz, Git wprowadza cię w tryb odłączonego HEADa. Robi to celowo, ponieważ nie możesz pracować bezpośrednio na tych gałęziach; Zdalna gałąź zaktualizuje się tylko przy aktualizacji zdalnego repozytorium.
+
+Zapisujemy w formacie:
 ```
 (zdalny_serwer)/(gałąź)
+<remote name>/<branch name>
 
 origin/master
 ```
-*Origin* - nie ma w gicie szczegolnego znaczenia - to domyslna nazwa zdalnego serwera nadawana kiedy uzywamy ``git clone``
+*Origin* - nie ma w gicie szczególnego znaczenia - to domyślna nazwa zdalnego serwera nadawana kiedy używamy ``git clone``
 ```
 git clone -o moj_serwer  # domyslna nazwa serwera bedzie moj_serwer
 ```
+
+
 
 #### Create a Remote Git Branch
 ```
