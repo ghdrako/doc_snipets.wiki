@@ -25,3 +25,7 @@ Git zazwyczaj podąża za "pierwszym" rodzicem w górę od commitu scalającego,
 
 
 Jesli main wskazuje na merge commit i jeśli checkoutujemy ``main^`` bez liczby na końcu, przejdziemy do pierwszego rodzica po merge commicie.
+Drugi rodzic:
+```
+git checkout main^2
+```
