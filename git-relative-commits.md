@@ -22,3 +22,6 @@ Podobnie jak modyfikator ``~``, modyfikator ``^`` również przyjmuje po sobie o
 Zamiast określać liczbę pokoleń do cofnięcia się (co robi ``~``), modyfikator ``^`` określa, do którego rodzica należy się odwołać po wykonaniu merge commita. Pamiętaj, że scalanie ma wielu rodziców, więc wybór ścieżki nie jest jednoznaczny.
 
 Git zazwyczaj podąża za "pierwszym" rodzicem w górę od commitu scalającego, ale określenie liczby za pomocą ``^`` zmienia to domyślne zachowanie.
+
+
+Jesli main wskazuje na merge commit i jeśli checkoutujemy ``main^`` bez liczby na końcu, przejdziemy do pierwszego rodzica po merge commicie.
