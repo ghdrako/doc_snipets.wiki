@@ -41,6 +41,10 @@ git fetch
 git rebase origin/main
 git push
 ```
+lub w skrócie
+```
+git pull --rebase
+```
 * merge
 ```
 git fetch
