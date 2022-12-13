@@ -2,6 +2,10 @@ Rebase the feature branch onto the master branch using the following commands.
 ```
 $ git checkout feature
 $ git rebase master
+
+# or shorter
+
+git rebase master feature # nie trzeba sie  chekoutowac
 ```
 This moves the entire feature branch on top of the master branch. It does this by re-writing the project history by creating brand new commits for each commit in the original (feature) branch.
 
