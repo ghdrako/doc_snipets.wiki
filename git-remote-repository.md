@@ -27,8 +27,9 @@ Istnieje wiele sposobów, aby to zrobić - kiedy masz już nowe commity dostępn
 * git rebase o/main
 * git merge o/main
 
-Za pomoca ``git pull'' mozna na raz wykonac pobieraniu zdalnych zmian (fetch), a następnie łączenie ich lokalnie (merge)
+Za pomoca ``git pull`` mozna na raz wykonac pobieraniu zdalnych zmian (fetch), a następnie łączenie ich lokalnie (merge)
 
+Przeciwienstwem ``git pull`` jest ``git push``. Zachowanie git push bez argumentów różni się w zależności od jednego z ustawień Git o nazwie push.default. Domyślna wartość tego ustawienia zależy od wersji Git np moze byc ``upstream``
 
 #### Create a Remote Git Branch
 ```
