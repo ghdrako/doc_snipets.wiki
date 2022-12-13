@@ -14,3 +14,11 @@ The first parent is the branch you were on when you ran git merge while the seco
 ```
 git rev-parse main #  
 ```
+
+#### Określanie rodziców
+
+Podobnie jak modyfikator ``~``, modyfikator ``^`` również przyjmuje po sobie opcjonalną liczbę.
+
+Zamiast określać liczbę pokoleń do cofnięcia się (co robi ``~``), modyfikator ``^`` określa, do którego rodzica należy się odwołać po wykonaniu merge commita. Pamiętaj, że scalanie ma wielu rodziców, więc wybór ścieżki nie jest jednoznaczny.
+
+Git zazwyczaj podąża za "pierwszym" rodzicem w górę od commitu scalającego, ale określenie liczby za pomocą ``^`` zmienia to domyślne zachowanie.
