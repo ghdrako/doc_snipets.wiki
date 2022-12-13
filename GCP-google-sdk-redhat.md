@@ -14,7 +14,8 @@ EOM
 ```
 
 ```
-yum install google-cloud-sdk
+sudo yum repolist
+sudo yum install google-cloud-sdk
 ```
 
 ```
