@@ -32,6 +32,23 @@ Za pomocą ``git pull`` można na raz wykonać pobieraniu zdalnych zmian (fetch)
 Przeciwieństwem ``git pull`` jest ``git push``. Wypycha nasze zmiany na zdalne repozytorium ale tez aktualizuje stan zdalnej galezi lokalnie np origin/main
 Zachowanie git push bez argumentów różni się w zależności od jednego z ustawień Git o nazwie push.default. Domyślna wartość tego ustawienia zależy od wersji Git np możne być ``upstream``
 
+
+Wypchniecie zmian do zdalnego repozytorium moze sie nie udac gdy od ostatniego pobrania ``git fetch`` zaszly w nim zmiany.
+W tym przypadku musimy pobrać lokalnie te zmiany i scalic je z naszymi lokalnymi. Mozna to zrobic na 2 sposoby:
+* rebase
+```
+git fetch
+git rebase origin/main
+git push
+```
+* merge
+```
+git fetch
+git merge origin/main
+git push
+```
+
+
 #### Create a Remote Git Branch
 ```
 # create new branch locally
