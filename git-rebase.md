@@ -10,6 +10,12 @@ git rebase master feature # nie trzeba sie  chekoutowac
 This moves the entire feature branch on top of the master branch. It does this by re-writing the project history by creating brand new commits for each commit in the original (feature) branch.
 
 
+```
+---c1(main)---c2-----c3(*,another)
+git rebase another main
+---c1------c2-----c3(*,another,main)
+```
+
 * https://www.linuxfordevices.com/tutorials/linux/git-rebase
 
 Git rebase - changes the base of the branch.
