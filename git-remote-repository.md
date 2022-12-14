@@ -122,6 +122,14 @@ git checkout --track remote_name/remote_branch_name
 
 
 
+Ustawienie galezi sledzacej o innej nazwie - checkout nowej gałęzi wykorzystujący zdalną gałąź jako określoną referencję. Polecenie
+```
+git checkout -b totallyNotMain origin/main
+```
+tworzy nową gałąź o nazwie totallyNotMain i każe jej śledzić o/main.
+
+
+
 #### Synchronizacja lokalnej galezi ze zdalna
 ```
 git fetch origin  
