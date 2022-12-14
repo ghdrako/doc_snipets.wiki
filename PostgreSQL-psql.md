@@ -5,6 +5,7 @@
 * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/deploying_different_types_of_servers/using-databases
 * https://computingforgeeks.com/install-postgresql-13-on-centos-rhel/
 * https://www.cyberciti.biz/faq/install-and-setup-postgresql-on-rhel-8/
+* https://computingforgeeks.com/how-to-install-postgresql-13-on-centos-7/
 
 #### Install
 ```
