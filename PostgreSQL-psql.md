@@ -13,7 +13,9 @@ sudo dnf repolist
 sudo yum search postgresql13
 sudo dnf install postgresql13 postgresql13-server
 ```
-
+```
+yum module install postgresql:13/server
+```
 ```
 # Client version
 psql --version
