@@ -2,6 +2,19 @@
 
 * Tips https://psql-tips.org/psql_tips_all.html
 * https://pgpedia.info/p/psql.html  
+* https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/deploying_different_types_of_servers/using-databases
+* https://computingforgeeks.com/install-postgresql-13-on-centos-rhel/
+
+#### Install
+```
+
+sudo dnf install https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+sudo dnf -qy module disable postgresql
+sudo dnf repolist
+sudo yum search postgresql13
+sudo dnf install postgresql13 postgresql13-server
+```
+
 ```
 # Client version
 psql --version
