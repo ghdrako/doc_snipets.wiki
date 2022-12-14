@@ -15,8 +15,16 @@ sudo yum search postgresql13
 sudo dnf install postgresql13 postgresql13-server
 ```
 ```
-sudo yum module list | grep postgresql
+sudo yum module list | grep postgresql                                                                                                                             
+postgresql           10 [d][e]       client, server [d]                       PostgreSQL server and client module                                                                                                                               
+postgresql           13              client [i], server [d]                   PostgreSQL server and client module                                            
+
+# w 10 jest [e] i nie da sie zainstalowac 13
 sudo yum module install postgresql:13/server
+sudo yum module list | grep postgresql                                                                                                                             
+postgresql           10 [d]          client, server [d]                       PostgreSQL server and client module                                                                                                                               
+postgresql           13 [e]          client [i], server [d]                   PostgreSQL server and client module                                            
+# w 13 jest [e] i da sie zainstalowac 13
 sudo yum module install postgresql:13/client
 ```
 ```
