@@ -11,6 +11,10 @@ subscription-manager unregister
 ```
 subscription-manager repos --list
 ```
+### Help
+```
+yum --help
+```
 ### List package version
 ```
 yum module list postgresql
@@ -40,6 +44,16 @@ yum install yum-cron
 chkconfig yum-cron on
 service yum-cron start
 service yum-cron status
+```
+### Uninstall package using yum
+```
+yum list installed
+yum list installed | grep <search_term>
+yum remove <package>
+yum remove <package_name> -y
+yum remove <package_1> <package_2>
+yum remove @"<group_name>"  # or yum group remove "<group_name>"
+
 ```
 Searching Packages
 ```
