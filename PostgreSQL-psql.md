@@ -1,6 +1,24 @@
 ### psql
 
 * Tips https://psql-tips.org/psql_tips_all.html
+* https://pgpedia.info/p/psql.html  
+```
+# Client version
+psql --version
+psql -V
+locate bin/psql
+```
+```
+# Server version
+postgres --version
+postgres -V
+locate bin/postgres
+sudo -u postgres psql
+SELECT version();
+SHOW server_version;
+```
+
+
 ```
 psql -d mydb -U myuser              - connect to postgresql on local host
 psql -h myhost -d mydb -U myuser    - connect to postgresql on remote host
