@@ -4,6 +4,7 @@
 * https://pgpedia.info/p/psql.html  
 * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/deploying_different_types_of_servers/using-databases
 * https://computingforgeeks.com/install-postgresql-13-on-centos-rhel/
+* https://www.cyberciti.biz/faq/install-and-setup-postgresql-on-rhel-8/
 
 #### Install
 ```
@@ -14,7 +15,8 @@ sudo yum search postgresql13
 sudo dnf install postgresql13 postgresql13-server
 ```
 ```
-yum module install postgresql:13/server
+sudo yum module list | grep postgresql
+sudo yum module install postgresql:13/server
 ```
 ```
 # Client version
