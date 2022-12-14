@@ -17,6 +17,7 @@ sudo dnf install postgresql13 postgresql13-server
 ```
 sudo yum module list | grep postgresql
 sudo yum module install postgresql:13/server
+sudo yum module install postgresql:13/client
 ```
 ```
 # Client version
