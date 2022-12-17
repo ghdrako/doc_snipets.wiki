@@ -159,6 +159,16 @@ git push origin moja_galaz
 git push origin master
 ```
 
+```
+git push <remote> <place>
+git push origin main
+```
+Przejdź do gałęzi o nazwie "main" w moim repozytorium, weź wszystkie commity, a potem idź do gałęzi "main" na zdalnym repozytorium, które nazywa się "origin". Umieść na tej gałęzi wszystkie commity, których tam jeszcze nie ma, i daj znać, jak skończysz.
+
+Wpisując main w miejscu argumentu "place" (miejsce), powiedzieliśmy Gitowi, skąd ma wziąć commity i gdzie je umieścić. To w zasadzie właśnie "miejsce", czyli "lokalizacja" do zsynchronizowania na obu repozytoriach.
+
+Pamiętaj, że skoro powiedzieliśmy Gitowi wszystko, co musi wiedzieć (podając oba argumenty), będzie kompletnie ignorować, jakie miejsce mamy aktualnie wybrane!
+
 ### Wypychanie brancha pierwszy raz 
 Use option ``-u`` to makes sure that a [tracking connection](https://www.git-tower.com/learn/git/ebook/en/desktop-gui/remote-repositories/inspecting-remote-data#start) between the local and the newly created remote branch is established
 ```
