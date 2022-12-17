@@ -1,4 +1,5 @@
 * https://pynative.com/python-exercises-with-solutions/
+* https://pynative.com/useful-python-tips-and-tricks-every-programmer-should-know/
 
 
 ```
