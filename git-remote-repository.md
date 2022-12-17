@@ -173,6 +173,7 @@ By określić zarówno źródło, jak i cel dla <place>, po prostu połącz je d
 ```
 git push origin <source>:<destination>
 git push origin foo:bar # wypychanie zmian z lokalnej galezi foo do zdalnej bar
+git push origin foo^:main # wypchniecie rodzica foo do zdalnego jako main
 ```
 
 To nic innego jak refspec z dwukropkiem. Refspec to tylko wymyślny termin oznaczający lokalizację, którą Git potrafi zidentyfikować (na przykład gałąź foo albo po prostu HEAD~1).
