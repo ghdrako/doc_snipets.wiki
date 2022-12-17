@@ -169,6 +169,16 @@ Wpisując main w miejscu argumentu "place" (miejsce), powiedzieliśmy Gitowi, sk
 
 Pamiętaj, że skoro powiedzieliśmy Gitowi wszystko, co musi wiedzieć (podając oba argumenty), będzie kompletnie ignorować, jakie miejsce mamy aktualnie wybrane!
 
+By określić zarówno źródło, jak i cel dla <place>, po prostu połącz je dwukropkiem:
+```
+git push origin <source>:<destination>
+git push origin foo:bar # wypychanie zmian z lokalnej galezi foo do zdalnej bar
+```
+
+To nic innego jak refspec z dwukropkiem. Refspec to tylko wymyślny termin oznaczający lokalizację, którą Git potrafi zidentyfikować (na przykład gałąź foo albo po prostu HEAD~1).
+
+
+
 ### Wypychanie brancha pierwszy raz 
 Use option ``-u`` to makes sure that a [tracking connection](https://www.git-tower.com/learn/git/ebook/en/desktop-gui/remote-repositories/inspecting-remote-data#start) between the local and the newly created remote branch is established
 ```
