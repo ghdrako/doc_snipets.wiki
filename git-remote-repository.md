@@ -27,6 +27,14 @@ Istnieje wiele sposobów, aby to zrobić - kiedy masz już nowe commity dostępn
 * git rebase o/main
 * git merge o/main
 
+```
+git fetch origin foo
+```
+Git przejdzie do gałęzi foo w zdalnym repozytorium, weźmie wszystkie commity, których brakuje lokalnie, i zrzuci je nam na lokalną gałąź o/foo.
+
+
+
+
 Za pomocą ``git pull`` można na raz wykonać pobieraniu zdalnych zmian (fetch), a następnie łączenie ich lokalnie (merge)
 
 Przeciwieństwem ``git pull`` jest ``git push``. Wypycha nasze zmiany na zdalne repozytorium ale tez aktualizuje stan zdalnej galezi lokalnie np origin/main
