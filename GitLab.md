@@ -23,3 +23,9 @@ Navigate into Settings > Repository > Mirroring repositories.
 * Mirror direction: Pull
 * Tick Only mirror protected branches (optional)
 This feature is available in the Premium tier: [Pull from a remote repository | GitLab](https://docs.gitlab.com/ee/user/project/repository/mirror/pull.html)
+
+
+### Remove protecting on branche
+Go to project: "Settings" → "Repository" → scroll down to "Protected branches".
+
+And add to Allwed to push
