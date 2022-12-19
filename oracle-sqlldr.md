@@ -1,0 +1,34 @@
+* https://thinktibits.blogspot.com/2011/03/sql-loader-automation-exit-codes.html
+
+
+
+  | Unix | Windows
+-- | -- | --
+Successful   Execution | 0 | 0
+An unrecoverable   failure has happened | 1 | 3
+At least one row   got rejected | 2 | 2
+Any O/S specific   Errors | 3 | 4
+
+To read this exit code and handle it in windows, the following batch script can be used:
+```
+---------------begin script ------------------------------
+sqlldr userid/pwd CONTROL=load.ctl log=load.log
+if errorlevel 0 echo SQL*Loader execution successful
+if errorlevel 2 echo SQL*Loader got executed, but atleast some rows got rejected, check the log file.
+if errorlevel 3 echo SQL*Loader encountered an unrecoverable failure,check the logfile for more details
+if errorlevel 4 echo SQL*Loader execution encountered OS Specific Error
+---------------end script ------------------------------
+```
+
+In Oracle 11GR2 the codes are as follows:
+```
+EX_SUCC 0
+EX_FAIL 1
+EX_WARN 2
+EX_FTL 4
+```
+http://docs.oracle.com/cd/E14072_01/server.112/e10701/ldr_params.htm
+
+Also, errorlevels should be tested in descending order:
+
+http://support.microsoft.com/kb/39585
