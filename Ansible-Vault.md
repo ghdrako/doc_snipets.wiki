@@ -39,7 +39,7 @@ or
 ```
 echo "password" > password_file
 ansible-playbook secret.yml --vault-password-file=password_file
-
+```
 
 6. Edycja pliku
 ```
