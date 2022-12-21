@@ -239,6 +239,7 @@ databases, there is no need to manually create the slot and no need for
 
 ### Replication monitoring
 Od strony source: select * from pg_stat_replication;
+Od stony destination: selet * from pg_stat_subscription
 [Monitoring PostgreSQL Server, Postgres replication | Grafana Labs](https://grafana.com/grafana/dashboards/4164-vm-pgsql-box-a/)
 
 ### Cavits
