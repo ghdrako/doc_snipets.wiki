@@ -237,6 +237,10 @@ databases, there is no need to manually create the slot and no need for
 ```create_slot = false```.
 
 
+### Replication monitoring
+Od strony source: select * from pg_stat_replication;
+[Monitoring PostgreSQL Server, Postgres replication | Grafana Labs](https://grafana.com/grafana/dashboards/4164-vm-pgsql-box-a/)
+
 ### Cavits
  Unlike Slony, Bucardo, or pglogical, native logical replication **does not support
 sequences**. We didn't explain how to copy sequences in those recipes, but the
