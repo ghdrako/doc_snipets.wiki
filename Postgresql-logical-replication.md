@@ -238,9 +238,88 @@ databases, there is no need to manually create the slot and no need for
 
 
 ### Replication monitoring
+
+Natywna replikackja logiczna
+
+https://dba.stackexchange.com/questions/224490/using-postgresql-logical-replication-how-do-you-know-that-the-subscriber-is-cau
+
+
 Od strony source: select * from pg_stat_replication;
 Od stony destination: selet * from pg_stat_subscription
 [Monitoring PostgreSQL Server, Postgres replication | Grafana Labs](https://grafana.com/grafana/dashboards/4164-vm-pgsql-box-a/)
+
+On the publisher side there are few things you can check:
+* pg_catalog.pg_publication;
+* pg_catalog.pg_publication_tables;
+* pg_current_wal_lsn();
+
+Interesting information is in the table pg_catalog.pg_stat_subscription.
+Here the important columns are:
+* received_lsn: Last write-ahead log location received .
+* last_msg_send_time: send time of last message received from the publisher.
+* last_msg_receipt_time: Receipt time of last message received from the publisher.
+* latest_end_lsn: Last write-ahead log location reported to the publisher.
+* latest_end_time: Time of last write-ahead log location reported to the publisher.
+
+You have to check these columns to catch what is happening.
+First, check if the two databases are in sync;
+
+Publisher side:
+```
+test_logical_replication=> select pg_current_wal_lsn();  
+ pg_current_wal_lsn  
+--------------------  
+ 0/8EB83768     
+```
+This shows the location in the WAL file where we are now, before starting a new insert.
+
+
+Let's look how pg_catalog.pg_stat_subscription values change during replication on the subscriber:
+```
+test_logical_replication_subscriber=# select received_lsn,last_msg_send_time,last_msg_receipt_time,latest_end_lsn,latest_end_time from pg_catalog.pg_stat_subscription;
+```
+
+The difference in time in the columns ``last_msg_send_time`` and ``last_msg_receipt_time`` can give information about the lag between the publisher and subscriber.
+
+
+Show lags on publisher:
+```
+On publisher(provider) side check output of this SQL(for version>=PG10) to get lags:
+
+select   pid, client_addr, state, sync_state,  
+         pg_wal_lsn_diff(sent_lsn, write_lsn) as write_lag,  
+         pg_wal_lsn_diff(sent_lsn, flush_lsn) as flush_lag,  
+         pg_wal_lsn_diff(sent_lsn, replay_lsn) as replay_lag
+from pg_stat_replication;
+```
+
+PGLogical extention:
+
+https://github.com/2ndQuadrant/pglogical#subscription-management
+
+
+And if you're using pglogical extension, you can check replication status of your tables. If following query returns tables having problems (for exp. consistency problem) on subscriber side:
+```
+SELECT sub.sub_name, sync_kind, sync_relname, sync_status 
+  FROM pglogical.local_sync_status stat 
+  JOIN pglogical.subscription sub ON sub.sub_id = stat.sync_subid 
+ WHERE sync_status!='r'
+```
+
+
+
+
+We can check on the subscriber that at this moment the two database are in sync, because the value returned by pg_current_wal_lsn() on the publisher matches the value in the columns received_lsn and latest_end_lsn on the subscriber:
+```
+test_logical_replication_subscriber=# select received_lsn, latest_end_lsn from pg_catalog.pg_stat_subscription;  
+
+received_lsn    | latest_end_lsn  
+----------------+------------------     
+ 0/8EB83768     | 0/8EB83768        
+```
+
+
+
 
 ### Cavits
  Unlike Slony, Bucardo, or pglogical, native logical replication **does not support
