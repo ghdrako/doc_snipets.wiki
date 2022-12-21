@@ -7,3 +7,11 @@ The proxy also supports three flags related to credentials:
     --token to use an OAuth2 token
     --credentials-file to use a service account key file
     --gcloud-auth to use the Gcloud user's credentials (local development only)
+
+
+If you are connecting from Compute Engine, make sure your VM has the proper scope to connect using the Cloud SQL Admin API.
+
+Configure the service account to have either of the following access scopes:
+
+    https://www.googleapis.com/auth/sqlservice.admin
+    https://www.googleapis.com/auth/cloud-platform
