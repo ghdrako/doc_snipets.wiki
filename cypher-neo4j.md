@@ -52,4 +52,5 @@ MERGE (karl:Person {name:'Karl'}) // Creates or matches a node to represent Karl
                                   // Binds it to variable "karl"
 MERGE (karl)-[:LIVES_IN]->(london) // Create or match a LIVES_IN relationship
                                    // between the karl and london nodes
+MATCH (n) RETURN (n)               // Show all
 ```
