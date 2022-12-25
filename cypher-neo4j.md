@@ -53,4 +53,5 @@ MERGE (karl:Person {name:'Karl'}) // Creates or matches a node to represent Karl
 MERGE (karl)-[:LIVES_IN]->(london) // Create or match a LIVES_IN relationship
                                    // between the karl and london nodes
 MATCH (n) RETURN (n)               // Show all
+                                   //  in larger datasets it’s advisable to add a LIMIT to the end so you don’t wait for millions of nodes and relationships to render
 ```
