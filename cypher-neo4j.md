@@ -74,9 +74,8 @@ MATCH (rosa:Person {name:'Rosa'})-[:FRIEND*2..2]->(fof:Person) WHERE rosa <> fof
 There are more pattern enhancements we can apply through WHERE,
 including Boolean operations, string matching, path patterns, list
 operations, property checks, and more, such as:
-• WHERE n.name STARTS WITH 'Ka'
-• WHERE n.name CONTAINS 'os'
-• WHERE NOT n.name ENDS WITH 'y'
-• WHERE NOT (p)-[:KNOWS]->(:Person {name:'Karl'})
-• WHERE n.name IN ['Rosa', 'Karl'] AND (p)-
-[LIVES_IN]->(:Place {city:'Berlin'})
+* WHERE n.name STARTS WITH 'Ka'
+* WHERE n.name CONTAINS 'os'
+* WHERE NOT n.name ENDS WITH 'y'
+* WHERE NOT (p)-[:KNOWS]->(:Person {name:'Karl'})
+* WHERE n.name IN ['Rosa', 'Karl'] AND (p)-[LIVES_IN]->(:Place {city:'Berlin'})
