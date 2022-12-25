@@ -83,7 +83,6 @@ operations, property checks, and more, such as:
 * WHERE NOT n.name ENDS WITH 'y'
 * WHERE NOT (p)-[:KNOWS]->(:Person {name:'Karl'})
 * WHERE n.name IN ['Rosa', 'Karl'] AND (p)-[LIVES_IN]->(:Place {city:'Berlin'})
-
 ```
 MATCH (:Place {city:'Berlin'})<-[:LIVES_IN]-(f:Person)<-[:FRIEND*1..2]-(p:Person) WHERE f <> p RETURN p //  Correctly finding friends and friends of friends who live in Berlin
 
@@ -106,3 +105,10 @@ know something about your graph, explicitly put it in your query. For
 example, adding the Person label rather than using an anonymous node
 () will help the query planner create better query plans by reducing the
 scope of the search.
+
+
+Cypher has aggregation functions avg (average), max
+(maximum), min (minimum), sum, and so forth along with clauses like SKIP
+(skip some results) and LIMIT (limit the number of results returned). Using
+these, we can craft queries that run over very large knowledge graphs and still
+return compact, pertinent aggregate information to the user.
