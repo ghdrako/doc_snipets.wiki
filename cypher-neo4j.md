@@ -55,3 +55,28 @@ MERGE (karl)-[:LIVES_IN]->(london) // Create or match a LIVES_IN relationship
 MATCH (n) RETURN (n)               // Show all
                                    //  in larger datasets it’s advisable to add a LIMIT to the end so you don’t wait for millions of nodes and relationships to render
 ```
+
+#### update and enrich the data in knowledge graph
+```
+MATCH (p:Person) WHERE p.name='Rosa' SET p.dob=19841203 // add a property that specifes Rosa’s date of birth
+MATCH (p:Person) WHERE p.name='Rosa' REMOVE p.dob       // remove properies (without deleting the associated node or relationship)
+MATCH (p:Person) WHERE p.name='Rosa' REMOVE p:Person    // strip a label from a node
+
+```
+
+#### Graph Local Queries
+```
+MATCH (p:Person)-[:LIVES_IN]->(:Place {city:'Berlin', country:'DE'}) RETURN (p)  // Who lives in Berlin?
+MATCH (:Person {name:'Rosa'})-[:FRIEND*2..2]->(fof:Person) RETURN (fof)          // Naive Friends of Friends
+MATCH (rosa:Person {name:'Rosa'})-[:FRIEND*2..2]->(fof:Person) WHERE rosa <> fof RETURN (fof) // Correctly finding friends of friends
+```
+
+There are more pattern enhancements we can apply through WHERE,
+including Boolean operations, string matching, path patterns, list
+operations, property checks, and more, such as:
+• WHERE n.name STARTS WITH 'Ka'
+• WHERE n.name CONTAINS 'os'
+• WHERE NOT n.name ENDS WITH 'y'
+• WHERE NOT (p)-[:KNOWS]->(:Person {name:'Karl'})
+• WHERE n.name IN ['Rosa', 'Karl'] AND (p)-
+[LIVES_IN]->(:Place {city:'Berlin'})
