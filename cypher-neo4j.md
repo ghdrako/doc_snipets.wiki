@@ -79,3 +79,16 @@ operations, property checks, and more, such as:
 * WHERE NOT n.name ENDS WITH 'y'
 * WHERE NOT (p)-[:KNOWS]->(:Person {name:'Karl'})
 * WHERE n.name IN ['Rosa', 'Karl'] AND (p)-[LIVES_IN]->(:Place {city:'Berlin'})
+
+```
+MATCH (:Place {city:'Berlin'})<-[:LIVES_IN]-(f:Person)<-[:FRIEND*1..2]-(p:Person) WHERE f <> p RETURN p //  Correctly finding friends and friends of friends who live in Berlin
+
+```
+
+#### Graph Global Queries
+
+Which are the most popular cities to live in?
+```
+MATCH (p:Place)<-[l:LIVES_IN]-(:Person)
+RETURN p AS place, count(l) AS rels ORDER BY rels DESC
+```
