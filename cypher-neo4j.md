@@ -1,0 +1,55 @@
+
+Using Cypher’s CREATE keyword to insert a subgraph.
+```
+CREATE (:Place {city:'Berlin', country:'DE'})
+<-[:LIVES_IN {since:2020}]-(:Person {name:'Rosa'})
+```
+``(:Person {name:'Rosa'})`` is read as a person named Rosa.
+
+Between the nodes we see the boxed arrow syntax ``-[:LIVES_IN]->`` which
+shows the direction of a relationship and its name. Unlike node labels,
+relationships only have one name but you can have many relationships with
+arbitrary names and directions between nodes. We can add properties to
+relationships too, using the same map syntax, like ``<-[:LIVES_IN
+{since:2020}]-``. 
+
+Using CREATE always inserts new records in the database
+
+
+
+Find any nodes, represented by parentheses (n) and bind those matches the variable n
+to be returned to the caller.
+```
+MATCH (n) RETURN n
+```
+
+#### Avoiding Duplicates When Enriching a Knowledge Graph
+Cypher supports ``DELETE`` which removes the matched records or cleanly aborts if that would leave any relationships dangling. It also has a specalized ``DETACH DELETE`` which removes a matched node and its associated relationships
+```
+MATCH (n) DELETE n // Deletes nodes
+// Cleanly aborts if it leaves relationships dangling.
+MATCH ()-[r:LIVES_IN]->() // Deletes LIVES_IN relationships between any nodes
+DELETE r
+MATCH (n) DETACH DELETE n // Deletes all nodes and any relationships attached,
+                          // effectively deleting whole graph.
+```
+
+
+```
+CREATE CONSTRAINT no_duplicate_cities FOR (p:Place) REQUIRE (p.country,p.city) IS NODE KEY
+```
+This statement declares that Place nodes need a unique composite key composed from a combination of city and country properties.2 In turn this ensures coexistence of London, UK and London, Ontario in the database but prevents duplicates of either of them (and any other city and country combination).
+
+
+```
+MERGE (london:Place {city:'London', country:'UK'}) // Creates or matches a node to represent London, UK
+                                                   // Binds it to variable "london"
+MERGE (fred:Person {name:'Fred'}) // Creates or matches a node to represent Fred
+                                  // Binds it to variable "fred"
+MERGE (fred)-[:LIVES_IN]->(london) // Create or match a LIVES_IN relationship
+                                   // between the fred and london nodes
+MERGE (karl:Person {name:'Karl'}) // Creates or matches a node to represent Karl
+                                  // Binds it to variable "karl"
+MERGE (karl)-[:LIVES_IN]->(london) // Create or match a LIVES_IN relationship
+                                   // between the karl and london nodes
+```
