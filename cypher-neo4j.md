@@ -65,6 +65,10 @@ MATCH (p:Person) WHERE p.name='Rosa' REMOVE p:Person    // strip a label from a 
 ```
 
 #### Graph Local Queries
+We’ve anchored our queries to specific nodes, for example asking
+explicitly about Rosa or Berlin. We call these “graph local” queries because
+they’re bound to a specific part of the graph, using a particular node as their
+starting point. 
 ```
 MATCH (p:Person)-[:LIVES_IN]->(:Place {city:'Berlin', country:'DE'}) RETURN (p)  // Who lives in Berlin?
 MATCH (:Person {name:'Rosa'})-[:FRIEND*2..2]->(fof:Person) RETURN (fof)          // Naive Friends of Friends
@@ -86,6 +90,9 @@ MATCH (:Place {city:'Berlin'})<-[:LIVES_IN]-(f:Person)<-[:FRIEND*1..2]-(p:Person
 ```
 
 #### Graph Global Queries
+if we want to query the whole graph, as is often the case with
+knowledge graphs? We call these queries graph global.
+
 
 Which are the most popular cities to live in?
 ```
