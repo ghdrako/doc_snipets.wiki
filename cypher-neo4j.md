@@ -112,3 +112,30 @@ Cypher has aggregation functions avg (average), max
 (skip some results) and LIMIT (limit the number of results returned). Using
 these, we can craft queries that run over very large knowledge graphs and still
 return compact, pertinent aggregate information to the user.
+
+#### Supporting Tools for Writing Knowledge Graph Queries
+The ``EXPLAIN and PROFILE`` keywords help query
+developers understand the behavior of their queries. These tools provide a
+deeper understanding of how your queries are performing - especially
+important as your knowledge graphs become larger.
+
+
+
+* https://neo4j.com/docs/java-reference/current/extending-neo4j/procedures/
+* https://neo4j.com/docs/java-reference/current/extending-neo4j/functions/
+
+It’s also possible to write queries in any programming language that runs
+on the Java Virtual Machine. We tend to drop down into a programming
+language when we need an algorithm that is more easily coded and tested
+in that language than in Cypher. It’s not uncommon for Cypher and other
+languages to be mixed, where Cypher calls procedures and functions coded
+in the external language that are tuned to some specific part of the
+problem or graph topology.
+Calling a procedure from Cypher is simple, with just the procedure name
+and any arguments. For example, the procedure CALL db.labels()
+will return the labels currently used in the database while CALL
+db.labels() YIELD label RETURN count (label) will return
+the number of labels currently in use. Similarly CALL
+dbms.security.createUser('example_username',
+'example_password', false) is an example of how to call a
+procedure with arguments.
