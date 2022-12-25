@@ -99,3 +99,10 @@ Which are the most popular cities to live in?
 MATCH (p:Place)<-[l:LIVES_IN]-(:Person)
 RETURN p AS place, count(l) AS rels ORDER BY rels DESC
 ```
+We don’t strictly need the Person label
+in this query since we know that only Place and Person nodes are
+joined by LIVES_IN relationships. But when querying graphs, if you
+know something about your graph, explicitly put it in your query. For
+example, adding the Person label rather than using an anonymous node
+() will help the query planner create better query plans by reducing the
+scope of the search.
