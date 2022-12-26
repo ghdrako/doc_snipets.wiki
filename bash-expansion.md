@@ -125,4 +125,9 @@ $ echo {1..9}
 1 2 3 4 5 6 7 8 9
 $ echo {0,1}{0..9}
 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19
+
+$ echo sp{el,il,al}l
+spell spill spall
 ```
+
+Brace expansion is performed before any other expansions, and any characters special to other expansions are preserved in the result. It is strictly textual. Bash does not apply any syntactic interpretation to the context of the expansion or the text between the braces. To avoid conflicts with parameter expansion, the string "${" is not considered eligible for brace expansion.
