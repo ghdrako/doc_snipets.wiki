@@ -216,7 +216,13 @@ cut -d',' -f15 flightdelays.csv |awk '{sss+=$1} END {print sss}' # sum
 ```
 
 
-***
+### Condition
+```
+# succeed with the cd or bail with a message
+cd $DIR || { echo "cd to $DIR failed." ;  exit ; }
+# the && and || operators are of equal precedence and are left Associated
+[ -n "$DIR" ] && [ -d "$DIR" ] && cd "$DIR" || exit 2
+```
 
 ### IF structure
 ``[`` is a Bash builtin, while ``[[`` is a Bash keyword
