@@ -1,6 +1,9 @@
 ## Expantion
 ### Parameter expansion ${ }:
 * https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Shell-Parameter-Expansion
+
+The basic form of parameter expansion is ``${parameter}``. The value of parameter is substituted.
+
 Parameter Expansion gets a value from a variable. It "expands" or prints the value. During the expansion time the value or parameter can be modified.
 
 Syntax | Description
@@ -18,7 +21,10 @@ ${parameter/pat/string} | Results in the expanded value of 'parameter' with the 
 ${parameter//pat/string} | As above, but every match of 'pat' is replaced.
 ${parameter/#pat/string} | As above, but matched against the beginning. Useful for adding a common prefix with a null pattern: "${array[@]/#/prefix}".
 ${parameter/%pat/string} | As above, but matched against the end. Useful for adding a common suffix with a null pattern.
-
+${parameter^pattern}     | converts lowercase letters matching pattern to uppercase
+${parameter^^pattern}    | convert only the first character in the expanded value to lowercase
+${parameter,pattern}     |  converts matching uppercase letters to lowercase
+${parameter,,pattern}    | convert only the first character in the expanded value to uppercase
 
 ```
 # Parameter expansion ${ }:
