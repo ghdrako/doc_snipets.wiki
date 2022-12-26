@@ -219,6 +219,7 @@ cut -d',' -f15 flightdelays.csv |awk '{sss+=$1} END {print sss}' # sum
 ***
 ## Expantion
 ### Parameter expansion ${ }:
+* https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Shell-Parameter-Expansion
 Parameter Expansion gets a value from a variable. It "expands" or prints the value. During the expansion time the value or parameter can be modified.
 
 Syntax | Description
@@ -317,7 +318,9 @@ Note: You cannot use multiple PEs together. If you need to execute multiple PEs 
 $ file=$HOME/image.jpg; file=${file##*/}; echo "${file%.*}"
 image
 ```
+Good Practice:
 
+You may be tempted to use external applications such as sed, awk, cut, perl or others to modify your strings. Be aware that all of these require an extra process to be started, which in some cases can cause slowdowns. Parameter Expansions are the perfect alternative. 
 
 ###  Brace Expansion { }
 Used to generate arbitrary strings
