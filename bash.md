@@ -63,7 +63,17 @@ Variables that the shell provides for you:
 * Export: declare -x variable: The variable is marked for export which means it will be inherited by any child process. 
 
 
+### Sourcing
+When the script that you ran (or any other program, for that matter) finishes executing, its environment is discarded. The environment of the first script will be same as it was before the second script was called, although of course some of bash's special parameters may have changed (such as the value of $?, the return value of the most recent command).
 
+
+What you can do is to source the script, instead of running it as a child. You can do this using the . (dot) command:
+```
+. ./myscript   #runs the commands from the file myscript in this environment
+```
+This is often called dotting in a script. The . tells [BASH](https://mywiki.wooledge.org/BASH) to read the commands in ./myscript and run them in the current shell environment. Since the commands are run in the current shell, they can change the current shell's variables, working directory, open file descriptors, functions, etc.
+
+Note that Bash has a second name for this command, ``source``, but since this works identically to the ``. command``, it's probably easier to just forget about it and use the ``. command``, as that will work everywhere.
 
 ### Inject .env into your bash session/environment
 ```
