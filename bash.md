@@ -66,6 +66,8 @@ Variables that the shell provides for you:
 ### Sourcing
 When the script that you ran (or any other program, for that matter) finishes executing, its environment is discarded. The environment of the first script will be same as it was before the second script was called, although of course some of bash's special parameters may have changed (such as the value of $?, the return value of the most recent command).
 
+A child process can never affect any part of the parent's environment, which includes its variables, its current working directory, its open files, its resource limits, etc. 
+
 
 What you can do is to source the script, instead of running it as a child. You can do this using the . (dot) command:
 ```
@@ -74,6 +76,14 @@ What you can do is to source the script, instead of running it as a child. You c
 This is often called dotting in a script. The . tells [BASH](https://mywiki.wooledge.org/BASH) to read the commands in ./myscript and run them in the current shell environment. Since the commands are run in the current shell, they can change the current shell's variables, working directory, open file descriptors, functions, etc.
 
 Note that Bash has a second name for this command, ``source``, but since this works identically to the ``. command``, it's probably easier to just forget about it and use the ``. command``, as that will work everywhere.
+
+If the command you execute is a function, not a script, it will be executed in the current shell. Therefore, it's possible to define a function to do what we tried to do with an external file in the examples above, without needing to "dot in" or "source" anything. Define the following function and then call it simply by typing mycd:
+```
+   mycd() { cd /tmp; }
+```
+Put it in ~/.bashrc [or similar](https://mywiki.wooledge.org/DotFiles) if you want the function to be available automatically in every new shell you open.
+
+
 
 ### Inject .env into your bash session/environment
 ```
