@@ -1,6 +1,9 @@
+* https://mywiki.wooledge.org/BashGuide
+
+
 ### Bash header
-```
-#!/usr/bin/env bash
+```  
+#!/usr/bin/env bash   
 ```
 
 ### Reload shell after change in configuration 
@@ -12,6 +15,20 @@ exec -l $SHELL
 source ~/.profile
 ```
 running the $SHELL -l command would "apply" those changes. Running source ~/.profile would do so similarly without starting a new shell, except any variables or functions in your config that are not overwritten will remain set as they were initially.
+
+
+Parameter Name | Usage | Description
+-- | -- | --
+0 | "$0" | Contains the name, or the path, of the script.  This is not always reliable.
+1 2 etc. | "$1" etc. | Positional Parameters contain the arguments that were passed to the current script or function.
+* | "$*" | Expands to all the words of all the positional  parameters.  Double quoted, it expands to a single string containing  them all, separated by the first character of the IFS variable (discussed later).
+@ | "$@" | Expands to all the words of all the positional  parameters.  Double quoted, it expands to a list of them all as  individual words.
+# | $# | Expands to the number of positional parameters that are currently set.
+? | $? | Expands to the exit code of the most recently completed foreground command.
+$ | $ | Expands to the PID (process ID number) of the current shell.
+! | $! | Expands to the PID of the command most recently executed in the background.
+_ | "$_" | Expands to the last argument of the last command that was executed.
+
 
 ### Built-in variables:
 ```
@@ -48,10 +65,6 @@ then
 fi
 
 ```
-
-
-
-
 
 ### Default value
 ```
@@ -244,6 +257,10 @@ cd $DIR || { echo "cd to $DIR failed." ;  exit ; }
 [ -n "$DIR" ] && [ -d "$DIR" ] && cd "$DIR" || exit 2
 ```
 ### IF structure
+``[`` is a Bash builtin, while ``[[`` is a Bash keyword
+
+
+
 ```
 if [ $Name != $USER ]
 then
