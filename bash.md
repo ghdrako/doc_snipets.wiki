@@ -284,6 +284,41 @@ gz
 
 
 ```
+```
+$ file="$HOME/.secrets/007"; \
+echo "File location: $file"; \
+echo "Filename: ${file##*/}"; \
+echo "Directory of file: ${file%/*}"; \
+echo "Non-secret file: ${file/secrets/not_secret}"; \
+echo; \
+echo "Other file location: ${other:-There is no other file}"; \
+echo "Using file if there is no other file: ${other:=$file}"; \
+echo "Other filename: ${other##*/}"; \
+echo "Other file location length: ${#other}"
+File location: /home/lhunath/.secrets/007
+Filename: 007
+Directory of file: /home/lhunath/.secrets
+Non-secret file: /home/lhunath/.not_secret/007
+
+Other file location: There is no other file
+Using file if there is no other file: /home/lhunath/.secrets/007
+Other filename: 007
+Other file location length: 26
+```
+Remember the difference between ${v#p} and ${v##p}. The doubling of the # character means patterns will become greedy. The same goes for %:
+```
+$ version=1.5.9; echo "MAJOR: ${version%%.*}, MINOR: ${version#*.}."
+MAJOR: 1, MINOR: 5.9.
+$ echo "Dash: ${version/./-}, Dashes: ${version//./-}."
+Dash: 1-5.9, Dashes: 1-5-9.
+```
+Note: You cannot use multiple PEs together. If you need to execute multiple PEs on a parameter, you will need to use multiple statements:
+```
+$ file=$HOME/image.jpg; file=${file##*/}; echo "${file%.*}"
+image
+```
+
+
 ###  Brace Expansion { }
 Used to generate arbitrary strings
 ```
