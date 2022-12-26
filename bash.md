@@ -55,6 +55,16 @@ Variables that the shell provides for you:
 * ``PS1``: Contains a string that describes the format of your shell prompt.
 * ``TMPDIR``: Contains the directory that is used to store temporary files (by the shell). 
 
+### Variable Types
+* Array: declare -a variable: The variable is an array of strings.
+* Associative array: declare -A variable: The variable is an associative array of strings (bash 4.0 or higher).
+* Integer: declare -i variable: The variable holds an integer. Assigning values to this variable automatically triggers Arithmetic Evaluation.
+* Read Only: declare -r variable: The variable can no longer be modified or unset.
+* Export: declare -x variable: The variable is marked for export which means it will be inherited by any child process. 
+
+
+
+
 ### Inject .env into your bash session/environment
 ```
 export $(cat .env | xargs)
@@ -419,6 +429,20 @@ trap "rm $TEMP_FILE; exit" SIGHUP SIGINT SIGTERM # execute `rm` if it receives a
 ``` 
 
 ## Aritmetics
+```
+$ a=5; a+=2; echo "$a"; unset a
+52
+$ a=5; let a+=2; echo "$a"; unset a
+7
+$ declare -i a=5; a+=2; echo "$a"; unset a
+7
+$ a=5+2; echo "$a"; unset a
+5+2
+$ declare -i a=5+2; echo "$a"; unset a
+7
+```
+Most experienced shell scripters prefer to use explicit arithmetic commands (with ((...)) or let) when they want to perform arithmetic. And they don't use declare -i. The same is explicit declaration of an array using declare -a. It is sufficient to write array=(...) insteed.
+The exception to this is the associative array, which must be declared explicitly: ``declare -A myarray``. 
 ```
 declare -i MYVAR #declare variable as integer
 declare -i SEE
