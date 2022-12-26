@@ -14,7 +14,7 @@ exec -l $SHELL
 ```
 source ~/.profile
 ```
-running the $SHELL -l command would "apply" those changes. Running source ~/.profile would do so similarly without starting a new shell, except any variables or functions in your config that are not overwritten will remain set as they were initially.
+running the ``$SHELL -l`` command would "apply" those changes. Running ``source ~/.profile`` would do so similarly without starting a new shell, except any variables or functions in your config that are not overwritten will remain set as they were initially.
 
 
 Parameter Name | Usage | Description
