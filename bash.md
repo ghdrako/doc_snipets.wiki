@@ -81,7 +81,7 @@ If the command you execute is a function, not a script, it will be executed in t
 ```
    mycd() { cd /tmp; }
 ```
-Put it in ~/.bashrc [or similar](https://mywiki.wooledge.org/DotFiles) if you want the function to be available automatically in every new shell you open.
+Put it in ``~/.bashrc`` [or similar](https://mywiki.wooledge.org/DotFiles) if you want the function to be available automatically in every new shell you open.
 
 
 
