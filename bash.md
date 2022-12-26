@@ -305,7 +305,7 @@ Using file if there is no other file: /home/lhunath/.secrets/007
 Other filename: 007
 Other file location length: 26
 ```
-Remember the difference between ${v#p} and ${v##p}. The doubling of the # character means patterns will become greedy. The same goes for %:
+Remember the difference between ``${v#p}`` and ``${v##p}``. The doubling of the # character means patterns will become greedy. The same goes for ``%``:
 ```
 $ version=1.5.9; echo "MAJOR: ${version%%.*}, MINOR: ${version#*.}."
 MAJOR: 1, MINOR: 5.9.
