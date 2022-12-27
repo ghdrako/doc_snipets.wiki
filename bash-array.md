@@ -1,3 +1,8 @@
+Array: An array is a numbered list of strings: It maps integers to strings. 
+```
+$ files=(~/*.jpg); cp "${files[@]}" /backups/
+```
+
 # Declare
 ```
 declare -a arr
@@ -9,6 +14,18 @@ mylist[0]=foo
 mylist\+=(bar) # push to list element
 ```
 ```
+names=("Bob" "Peter" "$USER" "Big Bad John")
+
+# Specify explicit indexes
+names=([0]="Bob" [1]="Peter" [20]="$USER" [21]="Big Bad John")
+names[0]="Bob"
+
+# fill an array with filenames using Globs
+photos=(~/"My Photos"/*.jpg)
+$ files=$(ls)    # BAD, BAD, BAD!
+$ files=($(ls))  # STILL BAD!
+$ files=(*)      # Good!
+
 names=('Alex' 'Ada' 'Alexandra')
 names+=('Soto') # Appends element
 unset names[3] # Removes element
@@ -39,7 +56,24 @@ unset -v array[i]  # Erases the i th array value from array .
   ${#arr[0]}        # Length of item zero
 ```
 
-Print all elements from a plain array:
+#### Print all elements from a plain array:
+The declare -p command prints the contents of one or more variables.
+```
+$ declare -p myfiles
+declare -a myfiles='([0]="/home/wooledg/.bashrc" [1]="billing codes.xlsx" [2]="hello.c")'
+```
+print the array using printf
+```
+$ printf '%s\n' "${myfiles[@]}"
+/home/wooledg/.bashrc
+billing codes.xlsx
+hello.c
+```
+``$ for file in "${myfiles[@]}"; do
+>     cp "$file" /backups/
+> done`
+```
+
 ```
 for i in "${names[@]}"; do
   echo "Hello $i"
@@ -54,6 +88,10 @@ for val in "${score[@]}"; do
   echo $val
 done
 ```
+
+Good Practice:
+Always quote your array expansions properly, just like you would your normal parameter expansions.
+Use ``"${myarray[@]}"`` to expand all your array elements and ONLY use ``"${myarray[*]}"`` when you want to merge all your array elements into a single string.
 
 ### Output
 ```
