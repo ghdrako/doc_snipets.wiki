@@ -5,3 +5,4 @@ The functionality of netstat has been replicated over time in different Linux ut
 Listing All Sockets
 ```
 netstat -a | less
+```
