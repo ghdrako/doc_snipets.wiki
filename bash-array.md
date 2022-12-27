@@ -57,7 +57,7 @@ unset -v array[i]  # Erases the i th array value from array .
 ```
 
 #### Print all elements from a plain array:
-The declare -p command prints the contents of one or more variables.
+The ``declare -p`` command prints the contents of one or more variables.
 ```
 $ declare -p myfiles
 declare -a myfiles='([0]="/home/wooledg/.bashrc" [1]="billing codes.xlsx" [2]="hello.c")'
@@ -69,7 +69,8 @@ $ printf '%s\n' "${myfiles[@]}"
 billing codes.xlsx
 hello.c
 ```
-``$ for file in "${myfiles[@]}"; do
+```
+$ for file in "${myfiles[@]}"; do
 >     cp "$file" /backups/
 > done`
 ```
