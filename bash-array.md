@@ -3,7 +3,7 @@ Array: An array is a numbered list of strings: It maps integers to strings.
 $ files=(~/*.jpg); cp "${files[@]}" /backups/
 ```
 
-# Declare
+### Declare
 ```
 declare -a arr
 local -a arr
@@ -92,6 +92,42 @@ done
 Good Practice:
 Always quote your array expansions properly, just like you would your normal parameter expansions.
 Use ``"${myarray[@]}"`` to expand all your array elements and ONLY use ``"${myarray[*]}"`` when you want to merge all your array elements into a single string.
+
+
+### Expanding Inddexes
+ You may need to refer to multiple elements at the same time, or refer to the same index in multiple arrays at the same time. In these cases, it's better to expand the array indexes, instead of the array values. 
+```
+$ first=(Jessica Sue Peter)
+$ last=(Jones Storm Parker)
+$ for i in "${!first[@]}"; do
+> echo "${first[i]} ${last[i]}"
+> done
+Jessica Jones
+Sue Storm
+Peter Parker
+```
+``"${!arrayname[@]}"`` expands to a list of the indices of an array, in sequential order. 
+
+ Let's suppose we want to process an array two elements at a time, and let's also suppose we know this array can't be sparse. Then: 
+```
+$ a=(a b c q w x y z)
+$ for ((i=0; i<${#a[@]}; i+=2)); do
+> echo "${a[i]} and ${a[i+1]}"
+> done
+```
+### Sparse Arrays
+```
+$ nums=(zero one two three four)
+$ nums[70]="seventy"
+$ unset 'nums[3]'
+$ declare -p nums
+declare -a nums='([0]="zero" [1]="one" [2]="two" [4]="four" [70]="seventy")'
+```
+ This can be useful if you want to re-index an array to remove all of the gaps:
+```
+$ array=("${array[@]}")      # This re-creates the indexes with no gap.
+```
+
 
 ### Output
 ```
