@@ -33,3 +33,27 @@ The ``-t`` option prints each command that will be executed to the terminal. Thi
 echo 'one two three' | xargs -t rm
 rm one two three
 ```
+### view the command and prompt for execution
+
+The ``-p`` command will print the command to be executed and prompt the user to run it. This can be useful for destructive operations where you really want to be sure on the command to be run. l
+```
+echo 'one two three' | xargs -p touch
+touch one two three ?...
+```
+
+### run multiple commands with xargs
+It is possible to run multiple commands with xargs by using the ``-I`` flag. This replaces occurrences of the argument with the argument passed to xargs. The following echos a string and creates a folder.
+```
+cat foo.txt
+one
+two
+three
+
+cat foo.txt | xargs -I % sh -c 'echo %; mkdir %'
+one 
+two
+three
+
+ls 
+one two three
+```
