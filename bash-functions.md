@@ -1,3 +1,6 @@
+* https://www.gnu.org/software/bash/manual/bash.html#Shell-Functions
+
+
 ```
 function_name () {
   commands
@@ -22,7 +25,35 @@ hello_world () {
 
 hello_world
 ```
+
+```
+#!/bin/bash
+open() {
+    case "$1" in
+        *.mp3|*.ogg|*.wav|*.flac|*.wma) xmms "$1";;
+        *.jpg|*.gif|*.png|*.bmp)        display "$1";;
+        *.avi|*.mpg|*.mp4|*.wmv)        mplayer "$1";;
+    esac
+}
+for file; do
+    open "$file"
+done
+```
+Then, a for loop iterates over all of the script's positional parameters. (Remember, for file is equivalent to for file in ``"$@"`` and both of them iterate over the full set of positional parameters.)
+
 ### Variables Scope
+Functions may also have local variables, declared with the ``local`` or ``declare`` keywords. This lets you do work without potentially overwriting important variables from the caller's namespace.
+```
+#!/bin/bash
+count() {
+    local i
+    for ((i=1; i<=$1; i++)); do echo $i; done
+    echo 'Ah, ah, ah!'
+}
+for ((i=1; i<=3; i++)); do count $i; done
+```
+The local variable i inside the function is stored differently from the variable i in the outer script. This allows the two loops to operate without interfering with each other's counters. 
+
 
 ```
 var1='A'
@@ -44,6 +75,8 @@ echo "After executing function: var1: $var1, var2: $var2"
 #Inside function: var1: C, var2: D
 #After executing function: var1: A, var2: D
 ```
+
+
 ### Return Values
 ```
 my_function () {
@@ -129,7 +162,7 @@ foo "My name is" $Name
 ```
 
 
-# Passing function as argument
+### Passing function as argument
 ```
 function x()      { echo "Hello world";          }
 function around() { echo before; $1; echo after; }
