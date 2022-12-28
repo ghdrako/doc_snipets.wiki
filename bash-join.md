@@ -1,0 +1,114 @@
+The join command in UNIX is a command line utility for joining lines of two files on a common field. It can be used to join two files by selecting fields within the line and joining the files on them. The result is written to standard output.
+
+Syntax:
+```
+$join [OPTION] FILE1 FILE2
+```
+
+### Join two files on first field
+
+```
+cat foodtypes.txt
+1 Protein
+2 Carbohydrate
+3 Fat
+
+cat foods.txt
+1 Cheese 
+2 Potato
+3 Butter
+
+#These files share a join field as the first field and can be joined.
+
+join foodtypes foods.txt
+1 Protein Cheese
+2 Carbohydrate Potato
+3 Fat Butter
+```
+
+#### join two files on different fields
+```
+cat wine.txt
+Red Beaunes France
+White Reisling Germany
+Red Riocha Spain
+
+cat reviews.txt
+Beaunes Great!
+Reisling Terrible!
+Riocha Meh
+
+# In wine.txt 2nd field and in reviews.txt is 1st field
+
+join -1 2 -2 1 wine.txt reviews.txt
+Beaunes Red France Great!
+Reisling White Germany Terrible!
+Riocha Red Spain Meh
+```
+Join expects that files will be sorted before joining. Running join on unsorted files results in an error.
+
+```
+join -1 2 -2 1 <(sort -k 2 wine.txt) <(sort reviews.txt)
+Beaunes Red France Great!
+Reisling White Germany Terrible!
+Riocha Red Spain Meh
+```
+
+#### Specify a field separator for joining
+```
+cat names.csv
+1,John Smith,London
+2,Arthur Dent, Newcastle
+3,Sophie Smith,London
+
+cat transactions.csv
+£1234,Deposit,John Smith
+£4534,Withdrawal,Arthur Dent
+£4675,Deposit,Sophie Smith
+
+# Using the -t option the comma can set as the delimiter.
+
+join -1 2 -2 3 -t , names.csv transactions.csv
+John Smith,1,London,£1234,Deposit
+Arthur Dent,2, Newcastle,£4534,Withdrawal
+Sophie Smith,3,London,£4675,Deposit
+```
+
+### Specify the output format
+To specify the order the list of fields are passed to -o. For this example this is -o 1.1,1.2,1.3,2.2,2.1. This formats the output in the order desired.
+```
+join -1 2 -2 3 -t , -o 1.1,1.2,1.3,2.2,2.1 names.csv transactions.csv
+1,John Smith,London,Deposit,£1234
+2,Arthur Dent, Newcastle,Withdrawal,£4534
+3,Sophie Smith,London,Deposit,£4675
+```
+
+
+### Display unpairable fields (left/right jon)
+```
+$cat file1.txt
+1 AAYUSH
+2 APAAR
+3 HEMANT
+4 KARTIK
+5 DEEPAK
+
+$cat file2.txt
+1 101
+2 102
+3 103
+4 104
+
+$join file1.txt file2.txt
+1 AAYUSH 101
+2 APAAR 102
+3 HEMANT 103
+4 KARTIK 104
+
+
+$join file1.txt file2.txt -a 1
+1 AAYUSH 101
+2 APAAR 102
+3 HEMANT 103
+4 KARTIK 104
+5 DEEPAK
