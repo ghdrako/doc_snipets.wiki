@@ -45,6 +45,13 @@ Beaunes Red France Great!
 Reisling White Germany Terrible!
 Riocha Red Spain Meh
 ```
+
+If in both file comon field in the smae position -j
+```
+$join -1 2 -2 2 file1.txt file2.txt
+# or 
+$join -j2 file1.txt file2.txt
+```
 Join expects that files will be sorted before joining. Running join on unsorted files results in an error.
 
 ```
