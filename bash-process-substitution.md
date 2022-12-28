@@ -1,6 +1,8 @@
+* https://mywiki.wooledge.org/BashGuide/InputAndOutput
+
 Process Substitution operator, which comes in two forms: ``<(cmd)`` and ``>(cmd)``. It's a convenient way to get the benefits of temporary files or named pipes without having to create them yourself. Whenever you think you need a temporary file to do something, process substitution might be a better way to handle it.
 
-The ``>()``` form is relatively rare, and we won't cover it here, because it'll just confuse things. Once you understand how ``<()`` works, ``>()`` just does the same thing in reverse (writing instead of reading).
+The ``>()`` form is relatively rare, and we won't cover it here, because it'll just confuse things. Once you understand how ``<()`` works, ``>()`` just does the same thing in reverse (writing instead of reading).
 
 What ``<()`` does, is run the command inside the parentheses, and gives you a temporary filename that you can use to read the command's output. The advantage over pipes is that you can use the filename as an argument to a command that expects to see a filename.
 
@@ -37,7 +39,7 @@ diff -y /dev/fd/63 /dev/fd/62
 box2$ echo <(cat /dev/null)
 /var/tmp//sh-np-605454726
 ```
-For examples using the >() form, see [ProcessSubstitution](https://mywiki.wooledge.org/ProcessSubstitution) and [Bash FAQ 106](https://mywiki.wooledge.org/BashFAQ/106).
+For examples using the ``>()`` form, see [ProcessSubstitution](https://mywiki.wooledge.org/ProcessSubstitution) and [Bash FAQ 106](https://mywiki.wooledge.org/BashFAQ/106).
 
 **Good Practice:**
     **Process Substitution gives you a concise way to create temporary FIFOs automatically. They're less flexible than creating your own named pipes by hand, but they're perfect for common short commands like diff that need filenames for their input sources.**
