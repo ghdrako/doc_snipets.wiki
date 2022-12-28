@@ -89,8 +89,27 @@ join -1 2 -2 3 -t , -o 1.1,1.2,1.3,2.2,2.1 names.csv transactions.csv
 2,Arthur Dent, Newcastle,Withdrawal,£4534
 3,Sophie Smith,London,Deposit,£4675
 ```
+### Ignoring case in compare
+```
+$cat file1.txt
+A AAYUSH
+B APAAR
+C HEMANT
+D KARTIK
 
+$cat file2.txt
+a 101
+b 102
+c 103
+d 104
 
+$join -i file1.txt file2.txt
+A AAYUSH 101
+B APAAR 102
+C HEMANT 103
+D KARTIK 104
+
+```
 ### Display unpairable fields (left/right jon)
 ```
 $cat file1.txt
