@@ -1,5 +1,13 @@
 * https://earthly.dev/blog/awk-examples/
 
+### AWK
+```
+awk -F',' '{print $17,$15,$18,$16}' flightdelays.csv # select and change order of column
+awk -F',' '{print $17"___"$15"---"$18","$16}' flightdelays.csv |head
+cut -d',' -f15 flightdelays.csv |awk '{sss+=$1} END {print sss}' # sum
+```
+
+
 ### Awk's Programming Model
 An awk program consists of what we will call a main input loop. A loop is a routine that is executed
 over and over again until some condition exists that terminates it. The main input loop
