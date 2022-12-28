@@ -3,6 +3,27 @@ Array: An array is a numbered list of strings: It maps integers to strings.
 $ files=(~/*.jpg); cp "${files[@]}" /backups/
 ```
 
+## Array
+```
+breeds=(husky setter "border collie" chiwawa)
+breeds[0]
+breeds[1]
+${#breeds[@]} #total number of items
+
+array0=(one two three four five six) # Declare an array with 6 elements
+echo $array0 # => "one"              # Print first element
+echo ${array0[0]} # => "one"         # Print first element
+echo ${array0[@]} # => "one two three four five six" # Print all elements
+echo ${#array0[@]} # => "6"          # Print number of elements
+echo ${#array0[2]} # => "5"          # Print number of characters in third element
+echo ${array0[@]:3:2} # => "four five" # Print 2 elements starting from forth
+for i in "${array0[@]}"; do            # Print all elements. Each of them on new line.
+    echo "$i"
+done
+```
+
+
+
 ### Declare
 ```
 declare -a arr
