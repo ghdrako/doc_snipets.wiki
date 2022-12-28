@@ -1,4 +1,19 @@
 ### Associative Arrays - since  Bash 4 was released
+
+### Bash map
+```
+declare -a score
+score[alex]="1"
+score[edson]="2"
+score[sebi]="3"
+unset score[alex] # Delete alex entry
+echo ${!score[@]} # alex edson sebi
+echo ${score[@]} # 2 1 3
+echo ${#score[@]} # 3
+```
+
+
+
 ```
 $ declare -A fullNames
 $ fullNames=( ["lhunath"]="Maarten Billemont" ["greycat"]="Greg Wooledge" )
