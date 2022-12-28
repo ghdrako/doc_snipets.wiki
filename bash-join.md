@@ -61,6 +61,8 @@ Reisling White Germany Terrible!
 Riocha Red Spain Meh
 ```
 
+In order to remove this error/warning then we have not sorted files  to use ``--nocheck-order``
+
 #### Specify a field separator for joining
 ```
 cat names.csv
