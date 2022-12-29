@@ -382,7 +382,7 @@ on Windows and do not have the cksum command
 $ openssl dgst somefile.txt*
 ```
 
-# decrypt the file using the wrong encryption key or IV
+##### decrypt the file using the wrong encryption key or IV
 ```
 $ openssl enc \
 -aes-256-cbc \
