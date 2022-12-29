@@ -415,3 +415,14 @@ $ openssl enc \
 No output, meaning that openssl did not detect any errors.
 Note the size of somefile.txt.decrypted: 3904, the same size as somefile.txt.encrypted.
 The checksums of somefile.txt and somefile.txt.decrypted are different, as expected.
+
+#### Message Digest on the command line
+```
+$ man openssl-dgst             # show documentation
+$ seq 20000 >somefile.txt      # generate test file
+$ openssl dgst –list           # list digest algorithms are supported
+$ openssl dgst -sha3-256 somefile.txt
+SHA3-256(somefile.txt)=
+658656e129914052546af527ba8cf573ab27fb47551a0682ffcf00eeaf5...
+
+
