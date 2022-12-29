@@ -1,3 +1,34 @@
+OpenSSL is an open source software toolkit that includes a cryptography and SSL/TLS library, as well as command-line utilities that use the library to provide some useful functionality on the command line, such as generating encryption keys and X.509 certificates. The main part of OpenSSL is its library, which means that OpenSSL is mainly useful for software developers.
+
+OpenSSL supports a lot of cryptographic algorithms, among which are algorithms for symmetric and asymmetric encryption, digital signatures, essage digests, and key exchange. OpenSSL supports X.509 certificates, SSL, TLS, and DTLS protocols, as well as other cryptography-related
+technologies that are less popular.
+
+The OpenSSL project used its BSD-style open source license until version 3.0. Since version 3.0, it uses Apache License 2.0.
+
+The concept of **OpenSSL operation implementation providers** was introduced. A **provider** is a unit of code that provides the implementation of cryptographic algorithms. The existing OpenSSL cryptography code will mostly be available via Default and Legacy providers. **Engines** are still supported in OpenSSL 3.0 but have been deprecated in favor of providers.
+
+### Kernel TLS(KTLS) - in OpenSSL 3.0 
+When using KTLS, an application can create a special
+TLS socket, similar to a TCP socket. OpenSSL then performs a
+TLS handshake and hands the negotiated encryption key and
+other data to the operating system kernel in the form of TLS
+socket options. Then, the actual data transmission in the TLS
+protocol is handled by the KTLS code. Such TLS offloading to
+the kernel can speed up data transmission on high-load
+systems where performance is important, especially when the
+kernel can use hardware acceleration for Advanced
+Encryption Standard (AES) and thus offload the main CPU.
+Of course, KTLS support is needed both in the TLS library and
+in the operating system kernel. At the time of writing, only
+the Linux and FreeBSD kernels support KTLS. 
+
+### Install
+Install OpenSSL on Debian or Ubuntu Linux, you only need to issue
+one command:
+```
+$ sudo apt install openssl libssl3 libssl-dev libssl-doc
+```
+
 ## General OpenSSL Commands
 ### Generating Public and Private Keys
 #### Generating RSA 
@@ -271,3 +302,24 @@ openssl verify -CAfile /var/run/secrets/istio/root-cert.pem \
 <(openssl s_client -connect \
 catalog.istioinaction.svc.cluster.local:80 -showcerts 2>/dev/null)
 ```
+
+#### Generating random number
+on Linux, you can get secure random bytes from a /
+dev/random device
+```
+$ xxd -plain -len 32 -cols 32 /dev/random
+```
+If you want to generate secure random bytes in your C code,
+OpenSSL provides the RAND_bytes() function, which uses an
+OS-dependent cryptographically secure pseudorandom
+generator (CSPRNG) and will provide you with the
+requested amount of secure random bytes. You can also use
+that function on the command line using the openssl rand
+command:
+```
+$ openssl rand -hex 32
+```
+The obtained encryption key can be used for symmetric
+encryption. It must also be saved in a safe place or securely
+transmitted to the decrypting party in order to decrypt the
+ciphertext later.
