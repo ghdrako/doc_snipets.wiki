@@ -326,3 +326,92 @@ The obtained encryption key can be used for symmetric
 encryption. It must also be saved in a safe place or securely
 transmitted to the decrypting party in order to decrypt the
 ciphertext later.
+
+#### Encrypt and decrypt with AES on the command line
+```
+# generate a sample file
+$ seq 1000 >somefile.txt
+```
+we are choosing the following parameters for our encryption:
+* Cipher: AES-256
+* Operation mode: CBC (we should have chosen GCM, but that mode is not supported by the command-line tool) 
+* Padding type: standard block padding
+
+```
+$ man openssl
+$ man openssl-enc
+$ man openssl-rand
+```
+We see that the enc subcommand needs an encryption key and IV, among other parameters. We can just generate those values randomly with the rand subcommand. 
+```
+# let’s generate a 256-bit encryption key using our recently acquired knowledge:
+$ openssl rand -hex 32
+74c8a19fee9e0710683afe526462ce8a960ca1356e113bf3a08736a68a48eca0
+# We also need to generate a 128-bit IV, the same length as the block size:
+$ openssl rand -hex 16
+4007fbd36f08cb04869683b1f8a15c99
+# Finally, let’s encrypt some files:
+$ openssl enc \
+-aes-256-cbc \
+–K \
+74c8a19fee9e0710683afe526462ce8a960ca1356e113bf3a08736a68a48eca0
+\
+-iv 4007fbd36f08cb04869683b1f8a15c99 \
+-e \
+-in somefile.txt \
+-out somefile.txt.encrypted
+
+# Let’s try to decrypt the file:
+$ openssl enc \
+-aes-256-cbc \
+-K
+74c8a19fee9e0710683afe526462ce8a960ca1356e113bf3a08736a68a48eca0
+\
+-iv 4007fbd36f08cb04869683b1f8a15c99 \
+-d \
+-in somefile.txt.encrypted \
+-out somefile.txt.decrypted
+```
+
+Weryfication:
+```
+$ cksum somefile.txt*
+```
+on Windows and do not have the cksum command
+```
+$ openssl dgst somefile.txt*
+```
+
+# decrypt the file using the wrong encryption key or IV
+```
+$ openssl enc \
+-aes-256-cbc \
+-K
+00c8a19fee9e0710683afe526462ce8a960ca1356e113bf3a08736a68a48eca0
+\
+-iv 4007fbd36f08cb04869683b1f8a15c99 \
+-d \
+-in somefile.txt.encrypted \
+-out somefile.txt.decrypted
+bad decrypt
+140283139302720:error:06065064:digital envelope
+routines:EVP_DecryptFinal_ex:bad decrypt:../crypto/
+evp/evp_enc.c:610:
+```
+It is the standard padding that helped! The decryption of the last block resulted in a block of garbage data, which did not have the right dding at the end, and openssl detected that.
+
+Let’s try to decrypt our file in CTR mode - tried to decrypt with the wrong key and in the wrong mode!:
+```
+$ openssl enc \
+-aes-256-ctr \
+-K
+00c8a19fee9e0710683afe526462ce8a960ca1356e113bf3a08736a68a48eca0
+\
+-iv 4007fbd36f08cb04869683b1f8a15c99 \
+-d \
+-in somefile.txt.encrypted \
+-out somefile.txt.decrypted
+```
+No output, meaning that openssl did not detect any errors.
+Note the size of somefile.txt.decrypted: 3904, the same size as somefile.txt.encrypted.
+The checksums of somefile.txt and somefile.txt.decrypted are different, as expected.
