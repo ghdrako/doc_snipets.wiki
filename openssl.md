@@ -424,5 +424,29 @@ $ openssl dgst –list           # list digest algorithms are supported
 $ openssl dgst -sha3-256 somefile.txt
 SHA3-256(somefile.txt)=
 658656e129914052546af527ba8cf573ab27fb47551a0682ffcf00eeaf5...
+```
 
+#### calculate HMAC on the command line
+The openssl tool provides two methods of HMAC calculation:
+* openssl dgst
+* openssl mac ( from OpenSSL 3.0)
+
+```
+$ seq 20000 >somefile.txt
+$ openssl rand -hex 32      # generate secret password
+df036c471b612f8ad099078d8e3bd9c64339e7aeab56ec75e2222c415db..
+$ openssl dgst -sha-256 -mac HMAC -macopt \
+hexkey:df036c471b612f8ad099078d8e3bd9c64339e7aeab56ec75e2222c415db113de \
+somefile.txt
+HMAC-SHA256(somefile.txt)=
+55e18ba91be755133ab0f4dbca5d06f2e7df0b6bb4cd5f16f9f2d2f7cf8
+
+###
+
+$ openssl mac -digest SHA-256 –macopt \
+hexkey:df036c471b612f8ad099078d8e3bd9c64339e7aeab56ec75e2222c415db113de \
+-in somefile.txt \
+HMAC
+55E18BA91BE755133AB0F4DBCA5D06F2E7DF0B6BB4CD5F16F9F2D2F7CF8
+```
 
