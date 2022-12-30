@@ -21,3 +21,4 @@
 * lofty - wysoki
 * strenuous - forsowny
 * forgery - fauszerstwo
+* entitled - uprawniony
