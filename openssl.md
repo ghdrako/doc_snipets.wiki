@@ -450,3 +450,22 @@ HMAC
 55E18BA91BE755133AB0F4DBCA5D06F2E7DF0B6BB4CD5F16F9F2D2F7CF8
 ```
 
+#### Deriving a key from a password on the command line
+```
+$ man openssl-kdf
+$ openssl rand -hex 16        # generate salt
+cf0e0acf943629ecffea41c87bab94d4
+$ $ openssl kdf \
+-keylen 32 \
+-kdfopt 'pass:SuperPa$$w0rd' \
+-kdfopt hexsalt:cf0e0acf943629ecffea41c87bab94d4 \
+-kdfopt n:65536 -kdfopt r:8 -kdfopt p:1 \
+SCRYPT
+D0:3D:31:A1:A2:2A:F6:68:99:B3:02:22:60:3B:D7:21:5B:15:5B:80
+```
+Note that the command-line argument containing the
+password is enclosed in single quotes. This is to avoid the
+special interpretation of $ characters by the command
+interpreter. Another method of passing special characters in a
+password would be to pass a hex-encoded password using the
+``-kdfopt hexpass:`` option instead of ``-kdfopt pass:``.
