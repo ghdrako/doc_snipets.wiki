@@ -11,6 +11,7 @@ mTLS
 
 * https://blog.anvileight.com/posts/simple-python-http-server/
 * https://github.com/VaradLanke/https-file-server-python
+* https://docs.python.org/3/library/ssl.html#ssl-contexts
 ```
 #script.py
 import BaseHTTPServer, SimpleHTTPServer
