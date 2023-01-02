@@ -125,6 +125,13 @@ openssl req -x509 -newkey <alg:opt> -nodes -out CERT.pem # Generate Certificate 
 openssl req -out CSR.csr -new -newkey rsa:2048 -nodes -keyout privateKey.key # Generate a new private key and Certificate Signing Request
 ```
 #### Auto Generate a new private key and Certificate Signing Request
+The path to the cnf file needs to be defined for your windows environment.
+```
+SET OPENSSL_CONF=z:\<path to openssl>\openssl.cnf
+```
+
+
+
 https://mediatemple.net/community/products/dv/360038646712/generating-a-san-ssl-csr
 ```
 app.cnf:
@@ -144,6 +151,9 @@ emailAddress = E-mail address
 [ req_ext ]
 subjectAltName = @alt_names
 [alt_names]
+```
+```
+openssl req -new -sha256 -nodes -out <csr name>.csr -newkey rsa:2048 -keyout <key file name>.key -config <path to config file>.cfg
 ```
 ```
  openssl req -new -newkey rsa:2048 -nodes -keyout app.key -out app.csr -config app.cnf
