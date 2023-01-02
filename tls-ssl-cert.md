@@ -8,6 +8,7 @@ Originally, SSL certificates only allowed the designation of a single host name 
 
 It is still a practice to define both CN and SAN when requesting a certificate. An important point is that CN and SAN are not complimentary and any CN defined should be a subset of SAN list.
 
+CN max char 64. SAN much more.
 
 * **CN** **commonName field** **Common Name** - represents the server name protected by the SSL certificate. The certificate is valid only if the request hostname matches the certificate common name. The common name can only contain up to one entry: either a wildcard or non-wildcard name. SAN was introduced to solve this limitation. CN has max size 64 char 
 
