@@ -24,6 +24,7 @@ ALTER DATABASE moja_baza OWNER TO postgres; # change db owner
 select pg_size_pretty(pg_database_size('dvdrental'));  # specified db size
 SELECT pg_database_size('dvdrental');
 
+select current_database();
 ````
 ----------------
 ### Tablespace
@@ -41,6 +42,7 @@ ALTER DATABASE test_baza SET TABLESPACE test_tbs;
 CREATE SCHEMA test_schema;
 \dn
 \dn+
+select current_schema();
 ```
 
 ------------------
