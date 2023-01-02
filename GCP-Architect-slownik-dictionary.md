@@ -22,3 +22,4 @@
 * strenuous - forsowny
 * forgery - fauszerstwo
 * entitled - uprawniony
+* impediments - przyszkody
