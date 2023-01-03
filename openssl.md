@@ -34,12 +34,49 @@ $ sudo apt install openssl libssl3 libssl-dev libssl-doc
 
 ## General OpenSSL Commands
 ### Generating Public and Private Keys
+```
+man openssl-genpkey
+```
+OpenSSL has a concept of a **Public or Private Key (PKEY)**. Very often when mentioning a private key, the documentation really means a keypair. It applies to both command-line tools documentation and OpenSSL API documentation.
+
+
 #### Generating RSA 
 ```
 ssh-keygen -t rsa -b 4096 
 openssl genrsa -out KEY1.pem 2048 # KeysGenerate 2048 bit RSA Private Key saved as KEY1.pem
 openssl genrsa -out KEY2.pem -aes128 4096 # Generate 4096 bit RSA Private Key, encrypted with AES128 
                                           # safer to transfer between devices
+```
+It has been deprecated since OpenSSL 3.0, together with openssl genrsa, openssl rsautl, and other key type-specific subcommands.
+```
+$ openssl genpkey \
+-algorithm RSA \
+-pkeyopt rsa_keygen_bits:4096 \
+-out rsa_keypair.pem
+
+$ cat rsa_keypair.pem
+-----BEGIN PRIVATE KEY-----
+MIIJQwIBADANBgkqhkiG9w0BAQEFAASCCS0wggkpAgEAAoICAQDC2/
+sxiM72yGgy
+... a lot of base64-encoded data …
+FZTCpfZK4ecBXkHHaVnHBmdS10EyngU=
+-----END PRIVATE KEY-----
+```
+The keypair is saved in the **Privacy Enhanced Mail (PEM)** format. PEM is the default format used by OpenSSL for storing keys or certificates.
+PEM format is really a Base64 wrapping around some binary data, with a text header (the BEGIN line) and a text footer (the END line). If you remove the header and the footer from the keypair PEM file and Base64-decode it, you will get the keypair in the **Distinguished Encoding Rules (DER)** format. DER is another popular format for storing keys and certificates supported by OpenSSL.
+
+Extract the public key from the keypair:
+```
+$ openssl pkey \
+-in rsa_keypair.pem \
+-pubout \
+-out rsa_public_key.pem
+```
+
+
+
+```
+man openssl-pkey
 ```
 * Key size must be last argument of command
 * Omit -out <FILE> argument to output to StdOut
@@ -81,6 +118,13 @@ openssl rsa -in KEY.pem -noout -text                   # Converting an RSA Priva
 openssl rsa -in ENCRYPTED-KEY.pem -out KEY.pem         # Removing encryption from an RSA key file
 openssl rsa -in KEY.pem -aes128 -out ENCRYPTED-KEY.pem # Encrypting an RSA Key File
 ```
+```
+man openssl-pkey
+$ openssl pkey -in rsa_keypair.pem -noout -text # inspect the keypair structure
+```
+
+
+
 #### Inspecting DSA Parameters and Keys
 ```
 openssl dsaparam -in DSA-PARAM.pem -text -noout # Inspecting DSA Parameters file
