@@ -72,8 +72,10 @@ $ openssl pkey \
 -pubout \
 -out rsa_public_key.pem
 ```
-
-
+Inspect the structure of public key file
+```
+$ openssl pkey -pubin -in rsa_public_key.pem -noout -text
+```
 
 ```
 man openssl-pkey
