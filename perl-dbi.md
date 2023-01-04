@@ -136,3 +136,17 @@ printf "%d %s %s\n", @res;
 $sth = $dbh -> prepare('select count(*), min(col) from tab where col > ?');
 my @res = $dbh -> selectrow_array($sth, {}, 'f%');
 ```
+#### selectall_arrayref
+```
+$ary_ref = $dbh->selectall_arrayref($statement, \%attr, @bind_values); 
+
+$ary_ref = $dbh->selectall_arrayref($statement);
+$ary_ref = $dbh->selectall_arrayref($statement, \%attr);
+$ary_ref = $dbh->selectall_arrayref($statement, \%attr, @bind_values);
+```
+This means that the selectall_arrayref method takes either one, two, or any number of arguments. The first two have to be scalars, a string (SQL query) and a reference to a hash (attributes). After that, you can supply a list of values for the placeholders in your query, if any.
+```
+my $query2 = qq{ select id, name, salary from employees where employer = ? };
+
+my $employees_loh = $dbh->selectall_arrayref($query2, {Slice => {}}, $employer); 
+```
