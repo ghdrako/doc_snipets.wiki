@@ -14,4 +14,6 @@ System disk encryption ([cryptsetup](https://linux.die.net/man/8/cryptsetup)/[lu
 #### Database encryption solution 3:
 
 [Pgcrypto](https://www.postgresql.org/docs/current/static/pgcrypto.html) can be used to encrypt part of the database instead of a solution that would encrypt everything. an example is demonstrated [here](https://marcopeg.com/2019/per-user-encryption-in-postgres).
+* https://www.postgresql.org/docs/current/static/encryption-options.html
+* http://www.postgresonline.com/article_pfriendly/165.html
  
