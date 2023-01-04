@@ -1,3 +1,145 @@
+#### POSIX
+```
+use strict;
+use warnings;
+
+use POSIX qw/strftime/;
+# POSIX function strftime() to format date and time
+# doc https://metacpan.org/pod/POSIX
+
+
+# localtime() function, which returns values for the current date and time if given no arguments. Following is the 9-element list returned by the localtime function while using in list context −
+# sec,     # seconds of minutes from 0 to 61
+# min,     # minutes of hour from 0 to 59
+# hour,    # hours of day from 0 to 24
+# mday,    # day of month from 1 to 31
+# mon,     # month of year from 0 to 11
+# year,    # year since 1900
+# wday,    # days since sunday
+# yday,    # days since January 1st
+# isdst    # hours of daylight savings time
+
+
+
+
+
+sub is_dec_proc {
+ my @t = localtime;
+ my $flag;
+ return $t[3] >= 11?1:0;
+}
+ 
+
+my $curr_date = strftime('%Y%m%d',localtime);
+
+print "current date:",$curr_date,"\n";;
+
+#------------------------------------------------
+# two month ago
+my @t = localtime;
+$t[4] -= 2;  # $t[4] is tm_mon
+my $two_months_ago = strftime('%Y%m%d',@t);
+print "two month ago:",$two_months_ago,"\n";
+
+#------------------------------------------------
+# last_day_prev_month
+my @t1 = localtime;
+$t1[3] = 0;
+my $last_day_prev_month = strftime('%Y%m%d',@t1);
+print "last_day_prev_month:",$last_day_prev_month,"\n";
+
+print substr($last_day_prev_month,-2),"\n";
+
+
+print is_dec_proc();
+print "\n";
+
+
+print strftime '%Y-%m-%d', gmtime();  # print cuurent Greenwich time w formacie yyyy-mm-dd
+print "\n";
+print strftime '%Y-%m-%d-%H-%M-%S', gmtime(); # w formacie yyyy-mm-dd--hh24-mi-ss
+print "\n";
+my $datestring = strftime "%a %b %e %H:%M:%S %Y", localtime;
+print $datestring,"\n";
+
+# %%      PERCENT
+# %a      day of the week abbr
+# %A      day of the week
+# %b      month abbr
+# %B      month
+# %c      MM/DD/YY HH:MM:SS
+# %C      ctime format: Sat Nov 19 21:05:57 1994
+# %d      numeric day of the month, with leading zeros (eg 01..31)
+# %e      like %d, but a leading zero is replaced by a space (eg  1..32)
+# %D      MM/DD/YY
+# %G      GPS week number (weeks since January 6, 1980)
+# %h      month abbr
+# %H      hour, 24 hour clock, leading 0's)
+# %I      hour, 12 hour clock, leading 0's)
+# %j      day of the year
+# %k      hour
+# %l      hour, 12 hour clock
+# %L      month number, starting with 1
+# %m      month number, starting with 01
+# %M      minute, leading 0's
+# %n      NEWLINE
+# %o      ornate day of month -- "1st", "2nd", "25th", etc.
+# %p      AM or PM 
+# %P      am or pm (Yes %p and %P are backwards :)
+# %q      Quarter number, starting with 1
+# %r      time format: 09:05:57 PM
+# %R      time format: 21:05
+# %s      seconds since the Epoch, UCT
+# %S      seconds, leading 0's
+# %t      TAB
+# %T      time format: 21:05:57
+# %U      week number, Sunday as first day of week
+# %w      day of the week, numerically, Sunday == 0
+# %W      week number, Monday as first day of week
+# %x      date format: 11/19/94
+# %X      time format: 21:05:57
+# %y      year (2 digits)
+# %Y      year (4 digits)
+# %Z      timezone in ascii. eg: PST
+# %z      timezone in format -/+0000
+
+
+
+
+
+
+
+
+# %Y    Year        YYYY                                                 2014
+# %m    Month       mm                                                     11
+# %d    Day         dd                                                     09
+# %H    Hour        HH                                                     08
+# %M    Min         MM                                                     05
+# %S    Seconds     SS  
+# %j   Day of the year as a zero-padded decimal number. 0n January 1 this will be 001
+# %w   Weekday as a decimal number, where 0 is Sunday and 6 is Saturday.
+# %U   Week number of the year as a zero padded decimal number.(Sunday as the first day of the week)
+#      All days in a new year preceding the first Sunday
+#      are considered to be in week 0
+
+# %W   Week number of the year as a decimal number.(Monday as the first day of the week)
+#      All days in a new year preceding the first Monday
+#      are considered to be in week 0.
+
+
+
+sub gen_last_day_prev_mth {
+        my @t = localtime;
+        $t[3] = 0; #day
+		#$t[4] -= 1;
+    return strftime('%Y%m%d',@t);
+};
+my $yyyymmdd = gen_last_day_prev_mth();
+print "last day prev month:",$yyyymmdd;
+```
+
+
+
 #### Benchmark 
 ```
 use Benchmark;
