@@ -150,3 +150,45 @@ my $query2 = qq{ select id, name, salary from employees where employer = ? };
 
 my $employees_loh = $dbh->selectall_arrayref($query2, {Slice => {}}, $employer); 
 ```
+
+#### 
+```
+CREATE OR REPLACE PROCEDURE my_proc
+   (id    IN NUMBER,
+    uname IN VARCHAR2,
+    card  IN VARCHAR2)
+AS BEGIN
+    INSERT INTO TABLE
+    VALUES (id, uname, card);
+END;
+
+my $sth = $dbh->prepare('call owner.my_proc(?, ?, ?)');
+    for (1..$iter) {
+        print "$_\n";
+        $sth->execute($id, $name, $card);
+        $id++;
+    }
+$dbh->commit;
+```
+
+```
+my $script = qq(
+    declare
+        x number := 1;
+    begin
+        insert into xxx values (x);
+        commit;
+    end;
+);
+
+my $sth = $DBH->prepare($script) or die;
+$sth->execute() or die;
+
+$DBH->disconnect();
+```
+
+```
+$dbh->do("begin procedure_call; end;");
+```
+ Actually, you can access procedure parameters (even in/out ones) and
+ read dbms_output. It is doented in the ```DBD::Oracle`` POD.
