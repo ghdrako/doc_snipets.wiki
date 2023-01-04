@@ -243,6 +243,84 @@ $lang->time2str("%a %b %e %T %Y\n", time);
 # %z      timezone in format -/+0000
 ```
 
+#### DateSimple
+```
+use Date::Simple qw/today ymd date d8/;
+use 5.010;
+
+my $d = today;
+$d = ymd($d->year, $d->month, 1) - 1;
+say "last day previous month: ",$d;
 
 
+# Difference in days between two dates:
+$diff = date('2001-08-27') - date('1977-10-05');
+say "Differ ",$diff," days";
+
+# Offset $n days from now:
+$date = today() + $n;
+say $date;  # uses ISO 8601 format (YYYY-MM-DD)
+
+
+my $date  = Date::Simple->new('1972-01-17');
+my $year  = $date->year;
+my $month = $date->month;
+my $day   = $date->day; 
+# or my ($year, $month, $day) = $date->as_ymd;
+
+
+my $date2 = ymd($year, $month, $day);
+my $date3 = d8('19871218');
+my $today = today();
+my $tomorrow = $today + 1;  #my $tomorrow = $today->next;  my $yesterday = $today->prev;
+
+if ($tomorrow->year != $today->year) {
+    print "Today is New Year's Eve!\n";
+}
+ 
+if ($today > $tomorrow) {
+    die "warp in space-time continuum";
+}
+ 
+print "Today is ";
+print(('Sun','Mon','Tues','Wednes','Thurs','Fri','Satur')[$today->day_of_week]);
+print "day.\n";
+
+
+if ($date cmp "2001-07-01") {
+ say "sss";
+}
+
+if ($date <=> [2001, 7, 1]) {
+ say "aaa";
+}
+
+
+#DATE->as_str ([STRING])
+#DATE->format ([STRING])
+#DATE->strftime ([STRING])
+
+my $iso_date1 = $date->format("%Y-%m-%d");
+
+
+#UTILITIES
+#leap_year (YEAR)  - Returns true if YEAR is a leap year.
+#days_in_month (YEAR, MONTH)  - Returns the number of days in MONTH, YEAR.
+#leap_year (YEAR) - Returns true if YEAR is a leap year.
+#days_in_month (YEAR, MONTH) - Returns the number of days in MONTH, YEAR.
+
+#OPERATORS
+#DATE + NUMBER
+#DATE - NUMBER  You can construct a new date offset by a number of days using the + and - operators.
+#DATE += NUMBER
+#DATE -= NUMBER
+#DATE1 - DATE2
+#You can subtract two dates to find the number of days between them.
+#DATE1 == DATE2
+#DATE1 < DATE2
+#DATE1 <=> DATE2
+#DATE1 cmp DATE2
+```
+
+#### DateLocale
 
