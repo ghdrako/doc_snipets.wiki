@@ -120,3 +120,19 @@ $sth->execute;
 # retrieve the string
 $date_string = $dbh->func( 'dbms_output_get' );
 ```
+
+#### selectrow_array
+```
+my @res = $dbh -> selectrow_array('select count(*), min(col), max(col) from tab'); 
+```
+
+ Using bind variables:
+```
+#
+@res = $dbh -> selectrow_array('select count(*), min(col), max(col) from tab where col like ?', {}, 'b%'); 
+printf "%d %s %s\n", @res;
+
+
+$sth = $dbh -> prepare('select count(*), min(col) from tab where col > ?');
+my @res = $dbh -> selectrow_array($sth, {}, 'f%');
+```
