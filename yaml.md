@@ -29,6 +29,18 @@ Simple sequence
    - 2.434
    - 'abc'
 ```
+```
+
+# A list of fruits
+- Apple
+- Orange
+- Banana
+- Mango
+---
+```
+
+
+
 Sequence of sequences
 ```
  my_list_of_lists:
