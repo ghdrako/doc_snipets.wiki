@@ -279,6 +279,27 @@ Variables can broadly be of three types:
 * dictionary variables.
 
 
+#### Jinja2 templates
+Ansible allows for templating files using dynamic Jinja2 templates. You can use the Python syntax within the file, starting with ``{{`` and ending with ``}}``. That will allow you to substitute variables during runtime and run complex computations on variables.
+
+Example - supply the MySQL username and password dynamically during execution
+```
+$cat index.php
+<html>
+<head>
+<title>PHP to MQSQL</title>
+</head>
+<body>
+<?php
+mysqli_connect('db', '{{ mysql_user }}', '{{ mysql_password
+}}') or die('Could not connect the database : Username or
+password incorrect');
+echo 'Database Connected successfully';
+?>
+</body>
+</html>
+```
+
 ### Debugging
 
 List facts and state of a host
