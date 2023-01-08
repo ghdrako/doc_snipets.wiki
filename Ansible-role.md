@@ -25,6 +25,25 @@ roles/
 * ``meta``: This directory contains the metadata and dependencies associated with the role within a main.yaml file.
 
 
+#### Tip
+While choosing between the vars and defaults directories, the thumb
+rule is to put variables that will not change within the vars directory. Put the
+variables that are likely to change within the defaults directory.
+
+#### Tip
+Think about the full life cycle of a specific service while designing roles rather
+than building the entire stack, in other words, instead of using lamp as a role,
+use apache and mysql roles instead.
+
+#### Tip
+Use specific roles, such as apache or mysql, instead of using webserver
+or dbserver. Typical enterprises have a mix and match of multiple web
+server and database technologies. Therefore, giving a generic name to a role
+will confuse things.
+
+
+
+
 In Ansible, the role is the primary mechanism for breaking a playbook into multiple files. This simplifies writing complex playbooks, and it makes them easier to reuse. The breaking of playbook allows you to logically break the playbook into reusable components.
 
 Roles are not playbooks. Roles are small functionality which can be independently used but have to be used within playbooks. There is no way to directly execute a role. Roles have no explicit setting for which host the role will apply to.
