@@ -268,6 +268,9 @@ volumes:
 
 ***
 ### Inheritance using multiple configuration files
+Docker Compose allows us to apply multiple YAML files in a sequence where the next configuration overrides the last. That
+way, we can have separate override files for various environments and manage multiple environments using a set of these files.
+
 ````
 docker-compose -f docker-compose.yml -f docker-compose-simply.yml up -d
 docker-compose -f docker-compose.yml -f docker-compose-simple.yml -f dockercompose-simple-dev.yml up -d
@@ -373,4 +376,13 @@ networks:
 echo "MY_PG_PASS=passw0rd" > ./.env  #linux
 Add-Content ./.env "MY_PG_PASS=passw0rd"
 
+```
+
+####  Dependencies in production
+When you change a particular container and want to redeploy the container, docker-
+compose also redeploys any dependencies. In production, this might not be something that
+you wish to do, and therefore, you can override this behavior by using the following
+command:
+```
+$ docker-compose up --no-deps -d <container_service_name>
 ```
