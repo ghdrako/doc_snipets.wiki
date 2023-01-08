@@ -9,6 +9,14 @@ sudo pip3 install pyvmomi
 sudo pip3 install ansible
 sudo pip3 install ansible[azure]
 ```
+
+```
+$ sudo apt update
+$ sudo apt install software-properties-common -y
+$ sudo apt-add-repository --yes --update ppa:ansible/ansible
+$ sudo apt install ansible -y
+$ ansible --version
+```
 ### Inventory 
 The default location for inventory is a file called /etc/ansible/hosts. You can specify a different inventory file at the command line using the -i <path> option. 
 
