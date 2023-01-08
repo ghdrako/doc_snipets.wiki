@@ -30,8 +30,11 @@ $ sudo su – ansible
 $ ssh-keygen -t rsa -N "" -f ~/.ssh/id_rsa  # Create the SSH key on the Ansible control node 
 $ cat ~/.ssh/id_rsa.pub
 
-$ ssh-copy-id ansible@web
+$ ssh-copy-id ansible@web  # or add pk manulally to /etc/sudoers in managed machines
 $ ssh-copy-id ansible@deb
+
+$ $ ssh web hostname  # werify if passwordless connection establish
+
 ```
 
 Within node servers:
@@ -78,6 +81,15 @@ ansible_python_interpreter=/usr/bin/python3
 ```
 The [all:vars] section has a provision for variables that will apply to all groups. we're explicitly defining ansible_python_interpreter to python3 so that Ansible uses python3 instead of python2.
 
+
+
+```
+[all:vars]
+ansible_connection=ssh
+ansible_port=22
+ansible_user=admin
+ansible_pass=P@$$word123
+```
 
 ### Setting up the Ansible configuration file
 * By setting an environment variable, ``ANSIBLE_CONFIG``, pointing to the Ansible configuration file
