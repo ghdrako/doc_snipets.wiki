@@ -27,8 +27,11 @@ $ sudo su - root
 $ useradd -m ansible
 $ echo 'ansible ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 $ sudo su – ansible
-$ ssh-keygen -t rsa -N "" -f ~/.ssh/id_rsa
+$ ssh-keygen -t rsa -N "" -f ~/.ssh/id_rsa  # Create the SSH key on the Ansible control node 
 $ cat ~/.ssh/id_rsa.pub
+
+$ ssh-copy-id ansible@web
+$ ssh-copy-id ansible@deb
 ```
 
 Within node servers:
