@@ -1,6 +1,29 @@
 * https://pl.euro-linux.com/blog/ansible-w-eurolinuxie-czesc-piata-role/
 
 Roles provide a framework for fully independent, or interdependent collections of variables, tasks, files, templates, and modules.
+```
+<playbook>.yaml
+roles/
+  <role>/
+  tasks/
+  handlers/
+  library/
+  files/
+  templates/
+  vars/
+  defaults/
+  meta/
+```
+
+* ``tasks``: This directory contains a list of tasks' yaml files. It should contain a file called main.yaml (or main.yml or main), containing the entire list of tasks or importing tasks from other files within the directory.
+* ``handlers``: This directory contains a list of handlers associated with the role within a file called main.yaml.
+* ``library``: This directory contains Python modules that can be used with the role.
+* ``files``: This directory contains all files that we require for our configuration.
+* ``templates``: This directory contains the Jinja2 templates that the role deploys.
+* ``vars``: This directory contains a main.yaml file with a list of variables associated with the role.
+* ``defaults``: This directory contains a main.yaml file containing the default variables associated with the role that can be easily overridden by any other variable that includes inventory variables.
+* ``meta``: This directory contains the metadata and dependencies associated with the role within a main.yaml file.
+
 
 In Ansible, the role is the primary mechanism for breaking a playbook into multiple files. This simplifies writing complex playbooks, and it makes them easier to reuse. The breaking of playbook allows you to logically break the playbook into reusable components.
 
