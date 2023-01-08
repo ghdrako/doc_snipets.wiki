@@ -190,6 +190,17 @@ CMD is executed when you run a container from your image | RUN instruction is ex
 You can have only one CMD instruction in a Dockerfile. If you add more, only the last one takes effect  | you can have as many RUN instructions as you need in the same Dockerfile
 
 #### ENTRYPOINT
+Every Docker container has a default ``ENTRYPOINT`` – ``/bin/sh -c``. Anything you add to ``CMD`` is appended post ``ENTRYPOINT`` and executed; for example, ``CMD ["nginx", "-g", "daemon off;"]`` will be generated as ``/bin/sh -c nginx -g daemon off;``. Now, if you use a custom ``ENTRYPOINT`` instead, the commands you use while launching the container will be appended post it. So, if you define ``ENTRYPOINT ["nginx", "-g"]`` and use ``docker run nginx daemon off;``, you will get a similar result.
+
+To get a similar behavior without adding any ``CMD`` arguments while launching the container, you can also use ``ENTRYPOINT ["nginx", "-g", "daemon off;"]``.
+
+**Tip**
+Use ENTRYPOINT unless there is a need for a specific CMD requirement.
+Using ENTRYPOINT ensures that users cannot change the default behavior of
+your container, so it's a more secure alternative.
+
+
+
 The CMD and ENTRYPOINT instructions define which command is executed
 when running a container.
 
