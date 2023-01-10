@@ -50,6 +50,9 @@
     state: touch
 ```
 
+ make this idempotent by adding ``modification_time=preserve`` ``access_time=preserve``
+
+
 stat is slow and collects a lot of info that is not required for file existence check
 ```
 - raw: test -e /path/to/something && echo -n true || echo -n false
