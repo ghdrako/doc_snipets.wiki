@@ -58,3 +58,16 @@ stat is slow and collects a lot of info that is not required for file existence 
 - debug: msg="Path exists"
   when: file_exists.stdout == "true"
 ```
+
+```
+- name: Register file
+      stat:
+        path: "/tmp/test_file"
+      register: file_path
+
+- name: Create file if it doesn't exists
+      file: 
+        path: "/tmp/test_file"
+        state: touch
+      when: file_path.stat.exists == False
+```
