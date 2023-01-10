@@ -41,3 +41,20 @@
 - debug: msg="Path exists and is a directory"
   when: p.stat.isdir is defined and p.stat.isdir
 ```
+
+#### To be ensure the file exists you would use the file module:
+```
+- name: make sure file exists
+  file:
+    path: /etc/file.txt
+    state: touch
+```
+
+stat is slow and collects a lot of info that is not required for file existence check
+```
+- raw: test -e /path/to/something && echo -n true || echo -n false
+  register: file_exists
+
+- debug: msg="Path exists"
+  when: file_exists.stdout == "true"
+```
