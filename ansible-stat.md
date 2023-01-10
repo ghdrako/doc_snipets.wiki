@@ -30,6 +30,8 @@
 
 ```
      when: not stat_result.stat.exists | bool == true
+     when: stat_result.stat.exists == False
+     when: not stat_result.stat.exists
 ```
 
 ```
