@@ -74,3 +74,17 @@ stat is slow and collects a lot of info that is not required for file existence 
         state: touch
       when: file_path.stat.exists == False
 ```
+
+```
+- set_fact:
+    file: "/tmp/test_file"
+
+  - name: check file exists
+    shell: "ls {{ file }}"
+    register: file_path
+    ignore_errors: true
+
+  - name: create file if don't exist
+    shell: "touch {{ file }}"
+    when: file_path.rc != 0
+```
