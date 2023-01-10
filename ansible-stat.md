@@ -27,3 +27,7 @@
           state: touch
         when: not stat_result.stat.exists
 ```
+
+```
+     when: not stat_result.stat.exists | bool == true
+```
