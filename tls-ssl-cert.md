@@ -63,3 +63,25 @@ O
 L
 ST
 C - 
+
+
+#### CA Bundle
+**CA Bundle** is the file that contains root and intermediate certificates. Together with your server certificate (issued specifically for your domain), these files complete the [SSL chain of trust](https://www.ssldragon.com/blog/root-vs-intermediate-certificates/). The chain is required to improve the compatibility of the certificates with web browsers, email clients, and mobile devices.
+
+If you’ve received your root and intermediate certs as separate files, you should combine them into a single one to create the CA Bundle file. 
+
+* certyfikat główny - CARoot.crt
+* certyfikat pośredni 1 - Intermediate1.crt
+* certyfikat pośredni 2 - Intermediate2.crt
+* certyfikat pośredni 3 - Intermediate3.crt
+* certyfikat wystawiony dla domeny/witryny - twoja_domena.crt
+
+Polaczenie plikow w bundle:
+* Linux i systemy oparte na UNIX -- 
+```
+cat EssentialSSLCA_2.crt ComodoUTNSGCCA.crt UTNAddTrustSGCCA.crt AddTrustExternalCARoot.crt > yourDomain.ca-bundle
+```
+* Windows lub DOS
+```
+copy EssentialSSLCA_2.crt + ComodoUTNSGCCA.crt + UTNAddTrustSGCCA.crt + AddTrustExternalCARoot.crt yourDomain.ca-bundle 
+```
