@@ -31,3 +31,11 @@
 ```
      when: not stat_result.stat.exists | bool == true
 ```
+
+```
+- stat: path=/path/to/something
+  register: p
+
+- debug: msg="Path exists and is a directory"
+  when: p.stat.isdir is defined and p.stat.isdir
+```
