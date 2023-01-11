@@ -1,4 +1,44 @@
 ### sed
+When invoke the sed command, an execution cycle refers
+to various options that are specified and executed until the end of the
+file/input is reached. Specifically, an execution cycle performs the
+following steps:
+* Reads an entire line from stdin/file.
+* Removes any trailing newline.
+* Places the line in its pattern buffer.
+* Modifies the pattern buffer according to the supplied commands.
+* Prints the pattern buffer to stdout.
+
+```
+sed –n /3/p numbers.txt
+```
+The ``–n`` option suppresses all output, and the ``p`` option prints the
+matching line. If you omit the ``–n`` option, then every line is printed, and
+the ``p`` option causes the matching line to be printed again.
+```
+sed –n ̎/123/,/five/p̎ numbers.txt # match two patterns and print everything between the lines that match
+```
+
+### SUBSTITUTING STRING PATTERNS
+```
+x=abc
+echo $x |sed s/abc/def/
+```
+
+```
+$ echo abcdefabc |sed s/abc//
+defabc
+$ echo abcdefabc |sed s/abc//g
+def
+```
+Note that we are operating directly on the main stream with this
+command, as we are not using the -n tag. You can also suppress the
+main stream with -n and print the substitution, achieving the same
+output if you use the terminal p (print) instruction:
+```
+$ echo abcdefabc |sed -n s/abc//gp
+```
+
 Command Syntax
 ```
 /abc/p      # Print all with "abc"
