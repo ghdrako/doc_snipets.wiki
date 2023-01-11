@@ -131,3 +131,15 @@ spell spill spall
 ```
 
 Brace expansion is performed before any other expansions, and any characters special to other expansions are preserved in the result. It is strictly textual. Bash does not apply any syntactic interpretation to the context of the expansion or the text between the braces. To avoid conflicts with parameter expansion, the string "${" is not considered eligible for brace expansion.
+
+
+### Command expansion / substitution
+```
+mkdir textfiles
+cp `ls *txt` textfiles
+cp `ls –R *.txt` textfiles
+cp –r `ls –R *.txt` textfiles
+rm `cat remove_list.txt`
+
+# Make dir and copy files
+mkdir *sh $HOME/backup-shell-scripts  
