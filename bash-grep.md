@@ -20,6 +20,14 @@ git grep "describe"  # grep ignore all files git ignore and match result highlig
 ```
 grep -r --color "describe" # match result highlighted in red
 ```
+
+#### logical AND and logical OR operations
+```
+grep abc *sh | grep def # matches lines containing abc AND
+def
+grep abc\|def *sh  # matches lines containing abc OR def
+
+```
 ### Add context to results
 ```
 grep -n "#" *.md  # add line number in result
