@@ -62,6 +62,8 @@ BEGIN
    END IF;
 END;
 ````
+In order for PL/SQL code to be able to write to a file in the emergency_dir
+directory, the directory ownership has to change from root to racle. 
 ```
 BEGIN
 loggingPackage.LOG_ACTION('A log message', 'Trouble at mill');
@@ -85,3 +87,7 @@ WHEN OTHERS THEN -- handles all other errors
 'update_employees'
 || ' Callstack message: ' || callstack_msg);
    ROLLBACK;
+````
+
+``FORMAT_CALL_STACK`` function from the ``DBMS_UTILITY`` package - recording where in the code the exception occurs.
+
