@@ -4,6 +4,172 @@ $ files=(~/*.jpg); cp "${files[@]}" /backups/
 ```
 
 ## Array
+
+#### Inicialize
+```
+# initialize the names array
+names[0]="john"
+names[1]="nancy"
+names[2]="jane"
+names[3]="steve"
+names[4]="bob"
+# display the first and second entries
+echo "First Index: ${names[0]}"
+echo "Second Index: ${names[1]}"
+```
+Access all the items in an array
+```
+${array_name[*]}
+${array_name[@]}
+```
+Initialize array and print values
+```
+$ cat names.txt
+Jane Smith
+John Jones
+Dave Edwards
+
+$ cat  array-from-file.sh
+#!/bin/bash
+numbers="1 2 3 4 5 6 7 8 9 10"
+array1=( `echo "$numbers"` )     # inicialize array
+total1=0
+total2=0
+for num in "${array1[@]}"
+do
+ #echo "array item: $num"
+total1+=$num
+let total2+=$num
+done
+echo "Total1: $total1"
+echo "Total2: $total2"
+```
+
+#### Inicialize from file
+```
+#!/bin/bash
+names="names.txt"
+contents1=( `cat "$names"` )
+echo "First loop:"
+for w in "${contents1[@]}"
+do
+  echo "$w"
+done
+IFS=""
+names="names.txt"
+contents1=( `cat "$names"` )
+echo "Second loop:"
+for w in "${contents1[@]}"
+do
+  echo "$w"
+done
+
+Output:
+First loop:
+Jane
+Smith
+John
+Jones
+Dave
+Edwards
+Second loop:
+Jane Smith
+John Jones
+Dave Edwards
+
+
+```
+The second loop is the same code as the first loop, but this time with the value of ``IFS`` equal to "', which has the effect of using the newline as a separator, one data element per row.
+
+
+
+#### Update
+```
+array=("I" "love" "deep" "dish" "pizza")
+#the first array element:
+echo ${array[0]}
+#all array elements:
+echo ${array[@]}
+#all array indexes:
+echo ${!array[@]}
+#Remove array element at index 3:
+unset array[3]
+#add new array element with index 1234:
+array[1234]="in Chicago"
+#all array elements:
+echo ${array[@]}
+```
+
+#### Access element
+
+```
+#!/bin/bash
+# method #1:
+fruits[0]="apple"
+fruits[1]="banana"
+fruits[2]="cherry"
+fruits[3]="orange"
+fruits[4]="pear"
+echo "first fruit: ${fruits[0]}"
+# method #2:
+declare -a fruits2=(apple banana cherry orange pear)
+echo "first fruit: ${fruits2[0]}"
+# range of elements:
+echo "last two: ${fruits[@]:3:2}"
+# substring of element:
+echo "substring: ${fruits[1]:0:3}"
+arrlength=${#fruits[@]}
+echo "length: ${#fruits[@]}"
+```
+#### Array loop
+```
+$ cat array-loops.sh
+#!/bin/bash
+fruits[0]="apple"
+fruits[1]="banana"
+fruits[2]="cherry"
+fruits[3]="orange"
+fruits[4]="pear"
+# array length:
+arrlength=${#fruits[@]}
+echo "length: ${#fruits[@]}"
+# print each element via a loop:
+for (( i=1; i<${arrlength}+1; i++ ));
+do
+  echo "element $i of ${arrlength} : " ${fruits[$i-1]}
+done
+
+Output:
+length: 5
+element 1 of 5 : apple
+element 2 of 5 : banana
+element 3 of 5 : cherry
+element 4 of 5 : orange
+element 5 of 5 : pear
+```
+
+```
+$ cat array-function.sh
+#!/bin/bash
+items() {
+for line in "${@}"
+do
+printf "%s\n" "${line}"
+done
+}
+arr=( 123 -abc 'my data' )
+items "${arr[@]}"
+
+Output:
+123
+-abc
+my data
+
+
+```
+
+
+
 ```
 breeds=(husky setter "border collie" chiwawa)
 breeds[0]
