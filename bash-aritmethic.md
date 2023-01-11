@@ -9,8 +9,12 @@ _Arithmetic expansion_ allows the evaluation of an arithmetic expression and the
 ```
 $(( expression ))
 ```
-
-
+```
+#add integers a to b and assign to c:
+a=5
+b=7
+c=$((a+b))
+```
 ## Aritmetics
 ```
 $ a=5; a+=2; echo "$a"; unset a
