@@ -1,8 +1,8 @@
 ```
-$ x=̎/tmp/a.b.c̎
+$ x=/tmp/a.b.c
 $ basename $x
 $ a.b.c
-$ a=̎/tmp/a.b̎
+$ a=/tmp/a.b
 $ basename $a
 a.b
 $ dirname $x
