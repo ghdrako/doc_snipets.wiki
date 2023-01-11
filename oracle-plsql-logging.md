@@ -1,6 +1,22 @@
 logging
-
 ```
+CREATE TABLE LOGGING (
+Logging_ID NUMBER GENERATED ALWAYS AS IDENTITY,
+EVENT_DATE TIMESTAMP NOT NULL,
+ACTION_MESSAGE VARCHAR2(255),
+CODE_LOCATION VARCHAR2(255)
+);
+COMMIT;
+```
+```
+create or replace PACKAGE loggingPackage
+AS
+PROCEDURE LOG_ACTION(
+action_message IN VARCHAR2, code_location IN VARCHAR2);
+END loggingPackage;
+
+
+
 create or replace PROCEDURE LOG_ACTION
 (action_message IN logging.action_message%TYPE,
 code_location IN logging.code_location%TYPE)
@@ -46,9 +62,11 @@ BEGIN
    END IF;
 END;
 ````
-
-
-
+```
+BEGIN
+loggingPackage.LOG_ACTION('A log message', 'Trouble at mill');
+END;
+```
 ```
 
 WHEN INVALID_CURSOR THEN
