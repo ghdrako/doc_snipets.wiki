@@ -28,6 +28,40 @@ def
 grep abc\|def *sh  # matches lines containing abc OR def
 
 ```
+
+### Options
+* The ``-c`` option counts the number of occurrences of a string: even though ABC4.sh has no matches, it still counts them and returns zero:
+``
+grep –c abc *sh
+The output of the preceding command is here:
+ABC4.sh:0
+abc3.sh:3
+```
+* The ``-e`` option lets you match patterns that would otherwise cause syntax problems (the – character normally is interpreted as an argument or grep):
+``
+grep –e -abc *sh
+abc3.sh:ends with -abc
+```
+The -e option also lets you match multiple patterns.
+```
+grep –e -abc -e comment *sh
+ABC4.sh:# ABC in a comment
+abc3.sh:ends with -abc
+```
+* The ``-i`` option performs a case insensitive match
+* The ``-v`` option “inverts” the matching string
+* The ``-l`` option lists only the filenames that contain a successful match
+* The ``-n`` option specifies the line numbers of any matching file
+* The ``-h`` option suppresses the display of the filename for a
+* The ``-o`` option shows only the matched string (this is how you avoid returning the entire line that matches):
+* The ``-o`` option followed by the ``–b`` option shows the position of the matched string (it returns the character position, not the line number.
+The "o" in "one" is the 59th character of the file):
+```
+grep –o –b one columns4.txt
+```
+* The ``-r`` option specify a recursive search This searches not only every file in directory /etc, but every file in every subdirectory of etc):
+grep –r abc /etc
+successful match
 ### Add context to results
 ```
 grep -n "#" *.md  # add line number in result
