@@ -1,3 +1,41 @@
+### Join using grep
+```
+$ cat joinlines.sh
+inputfile=test1.csv
+outputfile=joinedlines.csv
+tmpfile2=tmpfile2
+# patterns to match:
+klm1=1,KLM,̎
+klm5=5,KLM,̎
+xyz1=1,XYZ,̎
+xyz5=5,XYZ,̎
+#output:
+#klm1,xyz1
+#klm5,xyz5
+# step 1: match patterns with CSV file:
+klm1line="`grep $klm1 $inputfile`"
+klm5line="`grep $klm5 $inputfile`"
+xyz1line="`grep $xyz1 $inputfile`"
+# $xyz5 matches 2 lines (we want first line):
+grep $xyz5 $inputfile > $tmpfile2
+xyz5line=head -1 $tmpfile2
+echo klm1line: $klm1line
+echo klm5line: $klm5line
+echo xyz1line: $xyz1line
+echo xyz5line: $xyz5line
+# step 3: create summary file:
+echo $klm1line | tr -d \n > $outputfile
+echo $xyz1line >> $outputfile
+echo $klm5line | tr -d \n >> $outputfile
+echo $xyz5line >> $outputfile
+echo; echo
+
+Output:
+1,KLM,,1.4,,0.8,,1.2,,1.1,,,2.2,,,1.41,XYZ,,4.03,3.96,,3.99,,3.84,4.12,,,,4.04,,
+5,KLM,,0.7,,0.8,,1.0,0.8,,0.5,,,1.1,,5,KLM,,0.03,,0.03,,0.04,0.04,,0.02,,,0.04,,5,XYZ,,4.73,,4.48,,4.49,4.40,,,4.59,,,4.63,
+
+```
+### Join command
 The join command in UNIX is a command line utility for joining lines of two files on a common field. It can be used to join two files by selecting fields within the line and joining the files on them. The result is written to standard output.
 
 Syntax:
