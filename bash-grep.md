@@ -31,7 +31,7 @@ grep abc\|def *sh  # matches lines containing abc OR def
 
 ### Options
 * The ``-c`` option counts the number of occurrences of a string: even though ABC4.sh has no matches, it still counts them and returns zero:
-``
+```
 grep –c abc *sh
 The output of the preceding command is here:
 ABC4.sh:0
