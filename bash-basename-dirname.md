@@ -1,0 +1,10 @@
+```
+$ x=̎/tmp/a.b.c̎
+$ basename $x
+$ a.b.c
+$ a=̎/tmp/a.b̎
+$ basename $a
+a.b
+$ dirname $x
+/tmp
+```
