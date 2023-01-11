@@ -24,6 +24,96 @@ awk '{ print $2, $1, $3 }' names
 awk -F"\t" '{ print $2 }' names
 echo a b c d | awk 'BEGIN { one = 1; two = 2 } { print $(one + two) }'  # print c
 ```
+#### Built-in Variables that Control awk
+Name | Default  | Description
+--- | --- | ----
+FS  | " " | field separator (similar to delimiters/IFS)
+RS  | "\n" | record separator
+OFS | " " | output field separator
+ORS | "\n" | output record separator
+SUBSEP | |
+IGNORECASE | |
+FILENAME | | name of the file that awk is currently reading
+FNR | | current record number in the current file
+NF | | the number of fields in the current input record
+NR | | the number of input records awk has processed since the beginning of the program’s execution
+
+Print a blank line after each line of a file by changing the ORS, from default of one newline to two newlines
+```
+$ cat columns.txt | awk  BEGIN { ORS = \n\n } ; { print $0  } 
+```
+```
+$ x=a b c d e
+$ echo $x |awk -F {print $1}
+a
+$ echo $x |awk -F {print NF}
+5
+$ echo $x |awk -F {print $0}
+a b c d e
+$ echo $x |awk -F {print $3, $1}
+c a
+```
+
+Change the FS (record separator) to an empty string to calculate the length of a string
+```
+$ echo abcde | awk BEGIN { FS =  } ; { print NF }
+5
+```
+
+Equivalent ways to specify test.txt as the input file for an awk command:
+```
+awk < test.txt ̍{ print $1 }
+awk ̍{ print $1 } < test.txt
+awk ̍{ print $1 }  test.txt
+cat test.txt | awk ̍{ print $1 }  # inefficient not use
+```
+
+#### Format output - align column
+```
+$ cat columns2.txt
+one two
+three four
+one two three four
+five six
+one two three
+four five
+
+$ awk 
+{
+# left-align $1 on a 10-char column
+# right-align $2 on a 10-char column
+# right-align $3 on a 10-char column
+# right-align $4 on a 10-char column
+printf(̎%-10s*%10s*%10s*%10s*\n, $1, $2, $3, $4)
+}
+ columns2.txt
+
+one    *  two*    *      *
+three  *  four*   *      *
+one    *  two*    three* four*
+five   *  six*    *      *
+one    *  two*    three* *
+four   *  five*   *      *
+```
+
+### CONDITIONAL LOGIC AND CONTROL STATEMENTS
+```
+echo ̎̎ | awk ̍
+BEGIN { x = 10 } 
+{
+  if (x % 2 == 0) }
+      print ̎x is even̎
+  }
+  else }
+      print ̎x is odd̎
+  }
+}
+```
+The preceding code block initializes the variable x with the value
+10 and prints “x is even” if x is divisible by 2, otherwise it prints “x
+is odd.”
+
+
 ### Field Splitting
 ```
 FS = "[':\t]"
