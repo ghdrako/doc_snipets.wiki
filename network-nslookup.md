@@ -4,6 +4,16 @@ nslookup can operate in two modes: interactive and non-interactive.
 The interactive mode allows you to query name servers for information about various hosts and domains or to print a list of hosts in a domain.
 The non-interactive mode allows you to print just the name and requested information for a host or domain.
 
+IP Address of the domain will be displayed after writing the following command:-
+```
+$ nslookup [domain name]
+```
+We can also perform a reverse domain-lookup by using the following command:-
+```
+$ nslookup [ip adress]
+```
+
+
 #### Interactive mode
 ```
 nslookup
