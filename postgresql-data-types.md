@@ -1,1 +1,138 @@
-box type
+PostgreSQL provides you with two temporal [data types](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-data-types/) for handling timestamp:
+* timestamp: a timestamp without timezone one.
+* timestamptz: timestamp with a timezone.
+
+PostgreSQL stores the timestamptz in UTC value. 
+* When you insert a value into a timestamptz column, PostgreSQL converts the timestamptz value into a UTC value and stores the UTC value in the table.
+* When you query timestamptz from the database, PostgreSQL converts the UTC value back to the time value of the timezone set by the database server, the user, or the current database connection.
+
+```
+SELECT 
+pg_column_size('2000-01-01 00:00:00 +00:00'::timestamp) as "timestamp byte size",
+pg_column_size('2000-01-01 00:00:00 +00:00'::timestamptz) as "timestamptz byte size";
++--------------------+-----------------------+
+|timestamp byte size | timestamptz byte size |
++--------------------+-----------------------+
+|                  8 |                     8 |
++--------------------+-----------------------+
+select pg_column_size(timestamp without time zone 'now'),
+       pg_column_size(timestamp with time zone 'now');
+
+```
+PostgreSQL doesn’t store the time zone they come from with your timestamp.
+
+_For timestamp with time zone, the internally stored value is always in UTC (Universal Coordinated Time, traditionally known as Greenwich Mean Time, GMT). An input value that has an explicit time zone specified is converted to UTC using the appropriate offset for that time zone. If no time zone is stated in the input string, then it is assumed to be in the time zone indicated by the system’s TimeZone parameter, and is converted to UTC using the offset for the timezone zone._
+
+```
+CREATE TABLE timestamp_demo (
+    ts TIMESTAMP, 
+    tstz TIMESTAMPTZ
+);
+
+SET timezone = 'America/Los_Angeles';
+SHOW TIMEZONE;
+INSERT INTO timestamp_demo (ts, tstz)
+VALUES('2016-06-22 19:10:25-07','2016-06-22 19:10:25-07');
+SELECT 
+   ts, tstz
+FROM 
+   timestamp_demo;
+         ts          |          tstz
+---------------------+------------------------
+ 2016-06-22 19:10:25 | 2016-06-22 19:10:25-07
+(1 row)
+
+SET timezone = 'America/New_York';
+SELECT
+	ts,
+	tstz
+FROM
+	timestamp_demo;
+Code language: SQL (Structured Query Language) (sql)
+
+         ts          |          tstz
+---------------------+------------------------
+ 2016-06-22 19:10:25 | 2016-06-22 22:10:25-04
+(1 row)
+```
+
+
+```
+SELECT NOW();
+```
+``now()`` function always returns the same timestamp within a single transaction. If you want to see the clock running while in a transaction, use the ``clock_timestamp()`` function instead.
+
+```
+SELECT CURRENT_TIMESTAMP;
+SELECT TIMEOFDAY();
+ timeofday
+-------------------------------------
+ Wed Jun 22 20:51:12.632420 2016 PDT
+SHOW TIMEZONE;
+Code language: SQL (Structured Query Language) (sql)
+
+      TimeZone
+---------------------
+ America/Los_Angeles
+(1 row)
+
+-- To convert 2016-06-01 00:00 to America/New_York timezone
+SELECT timezone('America/New_York','2016-06-01 00:00');
+Code language: SQL (Structured Query Language) (sql)
+
+      timezone
+---------------------
+ 2016-06-01 03:00:00
+
+
+-- Note that we pass the timestamp as a string to the timezone() function, PostgreSQL casts it to timestamptz implicitly. It is better to  -- cast a timestamp value to the timestamptz data type explicitly as the following statement:
+
+SELECT timezone('America/New_York','2016-06-01 00:00'::timestamptz);
+
+SET TIME ZONE ‘UTC+3’;
+```
+
+```
+SELECT '2000-09-15 19:00+11:00'::TIMESTAMP, '2000-09-15 19:00+11:00'::TIMESTAMPTZ;
+SELECT ‘2019-07-14 17:00:00.545454’::TIMESTAMP(0); – rounded up
+
+```
+```
+select timestamptz '2017-01-08 04:05:06',  -- handled by the timezone session parameter
+       timestamptz '2017-01-08 04:05:06+02'; --  input the time zone in the timestamp values directly
+```
+
+
+```
+---  convert the stored timestamp to the client’s timezone at the database layer
+SELECT '2000-01-01 00:00:00 +00:00'::timestamptz at time zone 'Europe/Rome' as "Rome's timestamp";
+```
+
+```
+CURRENT_TIMESTAMP(precision)
+```
+If you omit the precision argument, the ``CURRENT_TIMESTAMP()`` function will return a TIMESTAMP with a time zone that includes the full fractional seconds precision available.
+The ``CURRENT_TIMESTAMP()`` function returns a [TIMESTAMP WITH TIME ZONE](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-timestamp/) that represents the date and time at which the transaction started.Internally, the CURRENT_TIMESTAMP() is implemented with the [NOW()](https://www.postgresqltutorial.com/postgresql-now/) function
+
+```
+CREATE TABLE note(
+    note_id serial PRIMARY KEY,
+    message varchar(255) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+``TRANSACTION_TIMESTAMP()`` function is equivalent to the ``CURRENT_TIMESTAMP`` function. 
+
+
+### TIME and TIMETZ
+* ``TIME`` is still encoded with 8 bytes, representing microseconds since midnight.
+* ``TIMETZ`` is encoded with 12 bytes, with 8 bytes representing microseconds since midnight and 4 bytes for storing the time zone offset in seconds west of UTC
+
+```
+ CURRENT_TIME
+```
+```
+select ‘10:00’::time + ‘14 hours’::interval;
+select ‘17:00:00.545454’::time(0), ‘17:00:00.545454+03’::timetz(0);  -- parsing
+```
