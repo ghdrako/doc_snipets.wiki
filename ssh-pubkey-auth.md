@@ -1,4 +1,8 @@
 ```
+$ ssh 10.0.0.50 df -h  #  execute a single command on the remote host using ssh
+```
+
+```
 ssh-keygen
 chmod 700 ~/.ssh
 chmod 600 ~/.ssh/*
