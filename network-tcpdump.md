@@ -1,3 +1,7 @@
+```
+$ sudo tcpdump host ubuntu18 -n -c 5  # examine all packets sent to or from a particular host, Ubuntu18 in this example
+```
+
 #### Filtrowanie po interfejsach
 ```
 # List interface
