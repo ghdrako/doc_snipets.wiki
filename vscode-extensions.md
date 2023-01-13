@@ -1,3 +1,10 @@
+Convert Base64<->test
+Select text -> right click-> Convert Selection
+Preview cert
+ctrl+shift+p -->OpenSSl:Show OpenSSL preview
+
+
+
 * Material Theme: [https://bit.ly/vsc-material](https://morioh.com/redirect?id=61e3b0f162bf2a1337beb43c&own=5e3b965bc03635020c1aa4bb&l=https%3A%2F%2Fbit.ly%2Fvsc-material) 
 * CodeSnap: [https://bit.ly/vsc-codesnap](https://morioh.com/redirect?id=61e3b0f162bf2a1337beb43c&own=5e3b965bc03635020c1aa4bb&l=https%3A%2F%2Fbit.ly%2Fvsc-codesnap) 
 * Rest Client: [https://bit.ly/vsc-restclient](https://morioh.com/redirect?id=61e3b0f162bf2a1337beb43c&own=5e3b965bc03635020c1aa4bb&l=https%3A%2F%2Fbit.ly%2Fvsc-restclient) 
