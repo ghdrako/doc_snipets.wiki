@@ -1,3 +1,6 @@
+* https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
+
+### TIMESTAMP and TIMESTAMPTZ
 PostgreSQL provides you with two temporal [data types](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-data-types/) for handling timestamp:
 * timestamp: a timestamp without timezone one.
 * timestamptz: timestamp with a timezone.
@@ -136,3 +139,47 @@ CREATE TABLE note(
 select ‘10:00’::time + ‘14 hours’::interval;
 select ‘17:00:00.545454’::time(0), ‘17:00:00.545454+03’::timetz(0);  -- parsing
 ```
+
+### Time Intervals
+An interval describes a duration, like a month or two weeks, or even a millisecond:
+```
+set intervalstyle to postgres;
+
+select interval '1 month',
+       interval '2 weeks',
+       2 * interval '1 week',
+       78389 * interval '1 ms';
+interval │ interval │ ?column? │   ?column?   
+══════════╪══════════╪══════════╪══════════════
+ 1 mon    │ 14 days  │ 14 days  │ 00:01:18.389
+(1 row)
+
+```
+
+```
+set intervalstyle to postgres_verbose;
+
+select interval '1 month',
+       interval '2 weeks',
+       2 * interval '1 week',
+       78389 * interval '1 ms';
+ interval │ interval  │ ?column?  │      ?column?       
+══════════╪═══════════╪═══════════╪═════════════════════
+ @ 1 mon  │ @ 14 days │ @ 14 days │ @ 1 min 18.389 secs
+(1 row)
+```
+
+```
+select d::date as month,
+       (d + interval '1 month' - interval '1 day')::date as month_end,
+       (d + interval '1 month')::date as next_month,
+       (d + interval '1 month')::date - d::date as days
+
+  from generate_series(
+                       date '2017-01-01',
+                       date '2017-12-01',
+                       interval '1 month'
+                      )
+       as t(d);
+```
+When you attach an interval to a date or timestamp in PostgreSQL then the number of days in that interval adjusts to the specific calendar entry you’ve picked. Otherwise, an interval of a month is considered to be 30 days. 
