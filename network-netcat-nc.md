@@ -1,4 +1,4 @@
-Netcat
+### Netcat
 ```
 nc -znvw <ip> <port> # sprawdzenie czy ruch otwarty
 ```
@@ -101,3 +101,32 @@ python -m SimpleHTTPServer 1337
     # Port scan
     nc –v –n –z –w1 <ip> <port>
 ```
+
+
+#### Simulate telnet
+
+Connect to a webserver and get the headers:
+```
+nc -v www.microsoft.com 80
+```
+
+Then type your GET request for / with a minimal  host header.
+```
+GET / HTTP/1.1 [enter]
+Host: example.com [enter]
+```
+This method can be used for all ports. You can also get the headers for mail servers, ssh servers.
+
+If you only want to know if the port is open, simply use:
+```
+nc -vz www.microsoft.com 80
+```
+You can also use netcat to verify if  UDP ports are open:
+```
+nc -vz -u 8.8.8.8 53
+```
+And netcat can be used as a port scanner:
+```
+nc -vz <hostname or ip address> 1-1000
+```
+ 
