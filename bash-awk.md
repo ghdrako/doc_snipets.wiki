@@ -209,3 +209,15 @@ AWK also has functionality to change the column and row delimiter
 ```
 $ awk -F ',' 'BEGIN{OFS="|";ORS="\n\n"} $1 ~ /^A/ {print substr($1,1,4),$2,$3,$4,$5}'  sales_100.csv
 ```
+Build-in function
+```
+ awk -F ',' 'BEGIN{OFS="|";ORS="\n"} $1 ~ /^A/ {print tolower(substr($1,1,4)),tolower($2),$3,$4,$5}'  sales_100.csv
+```
+
+create a separate file with business logic and it call be called with AWK
+```
+$ vi businesslogic.awk
+{sp=$9 * $10;cp=$9 * $11; {printf "%f,%f,%s,%s \n",sp,cp,$1,$2 }}
+
+$ awk -F ',' -f businesslogic.awk sales_100.csv
+```
