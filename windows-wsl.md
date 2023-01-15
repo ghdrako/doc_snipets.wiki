@@ -50,3 +50,24 @@ wsl --import <DistroName> <PathToDistroNewDirectory> <PathToTarArchive>
 wsl -l -v
 ```
 You'll get the <DistroName> from the output of wsl -l -v.
+
+### How to Copy Files From Windows to Ubuntu in WSL on the Same Host
+* Using /mnt
+```
+$ sudo ls /mnt/*
+sudo cp /mnt/c/Users/<user>/Documents/linuxtest.txt .
+```
+
+* Using SSH and WinSCP
+```
+$ sudo apt remove openssh-server
+$ sudo apt install openssh-server
+$ sudo service ssh start
+$ sudo nano /etc/ssh/sshd_config
+# set the PermitRootLogin and the PasswordAuthentication to Yes
+
+# check ip addres:
+$ sudo apt install net-tools
+$ ifconfig
+```
+Next install and configure winscp
