@@ -194,3 +194,18 @@ awk '$3 <  40 { print $0 }' information.txt #  find all the information of emplo
 6 Giorgos       Georgiou        35      London     300
 7 Timmy         Turner          32      Berlin     N/A
 ```
+```
+$ awk -F ',' '{sp=$9 * $10;cp=$9 * $11; {printf "%f,%f,%s,%s \n",
+sp,cp,$1,$2 }}' sales_100.csv
+
+# Return all rows starting with A in Column 1
+$ awk -F ',' '$1 ~ /^A/ {print}' sales_100.csv
+# Return all rows which has Space in Column 1
+$ awk -F ',' '$1 ~ /\s/ {print}' sales_100.csv
+```
+AWK also has functionality to change the column and row delimiter
+* OFS : Output Field Separator
+* ORS : Ouput Row Separator
+```
+$ awk -F ',' 'BEGIN{OFS="|";ORS="\n\n"} $1 ~ /^A/ {print substr($1,1,4),$2,$3,$4,$5}'  sales_100.csv
+```
