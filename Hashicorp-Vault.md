@@ -244,10 +244,6 @@ $ export APP_TOKEN="s.ncEw5bAZJqvGJgl8pBDM0C5h"
 7. Read secrets using the AppRole token
 ```
 $ VAULT_TOKEN=$APP_TOKEN vault kv get secret/mysql/webapp
-```
-
-
-
 # licznik uzyc secret_id - moze byc np 1 i nie da sie uzyc kolejny raz
 $role_id=$(vault read auth/approle/role/<approle name>/role-id)
 $secret_id=$(vault write -force auth/approle/role/<approle name>/secret-id)
