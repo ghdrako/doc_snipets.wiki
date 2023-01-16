@@ -1,3 +1,20 @@
+### Query plan
+
+explain (analyze) select * from users where customer_id < 'ID_HERE'::uuid
+
+When you run ANALYZE what that's doing behind the scenes is computing stats about the distribution of data in your tables. One of those stats is called histogram_bounds, which is range of equally spaced buckets that ANALYZE built after randomly sampling the table. 
+
+what's in that histogram via the [pg_stats table](https://www.postgresql.org/docs/9.3/view-pg-stats.html)
+
+SELECT array_length(histogram_bounds, 1) histogram_size,
+       tablename, 
+	   attname, 
+	   histogram_bounds
+FROM pg_stats WHERE tablename = 'users';
+
+analyze users;
+
+
 ### Unlogged table
 An **UNLOGGED** table can be created with less I/O because it does not write WAL. It is better than a temporary table because it doesn't disappear if you disconnect and then reconnect. If you are choosing to use an unlogged table, then you are telling PostgreSQL that you are able to recreate the contents of that table in the (unlikely) event of a crash. Because you lose its contents after a crash.
 ```
