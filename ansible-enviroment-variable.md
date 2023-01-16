@@ -25,7 +25,7 @@ $ ansible-playbook envtest1.yml
 
 ```
 
-Another way to retrieve the variable using the default ansible module: ansible.builtin.env. We need to get the variable values using the lookup operation as shown below.
+Another way to retrieve the variable using the default ansible module: ``ansible.builtin.env``. We need to get the variable values using the ``lookup`` operation as shown below.
 ```
 $ cat envtest1.yml
 ---
