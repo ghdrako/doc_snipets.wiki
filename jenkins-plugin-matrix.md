@@ -3,7 +3,6 @@ Most Jenkins jobs are designed to run a single build. Sometimes multiple builds 
 * https://manhadalasanha.wordpress.com/2013/06/20/projeto-de-multiplas-configuracoes-matrix-no-jenkins/
 * https://www.jenkins.io/blog/2019/11/22/welcome-to-the-matrix/
 ```
-
 Jenkinsfile
 
 pipeline {
@@ -29,8 +28,6 @@ pipeline {
 ```
 
 ```
-
-
 pipeline {
     agent none
     stages {
@@ -64,17 +61,13 @@ pipeline {
     }
 }
 
-
-
 ```
 ### Excluding invalid combinations
 Each exclude has one or more axis directives with name and values. The axis directives inside an exclude generate a set of combinations (similar to generating the matrix cells). The matrix cells that match all the values from an exclude combination are removed from the matrix. If I have more than one exclude directive, each are evaluated separately to remove cells.
 
 When dealing with a long lists of values to exclude, I can use notValues instead of values to specify axis values we don’t want excluded. Yes, that’s a double negative, so it can get a little confusing. I try to use it only when I really need it.
 
-
-
-
+```
 pipeline {
     agent none
     stages {
@@ -132,8 +125,6 @@ pipeline {
 ```
 This pipeline uses two axes but there is no limit on the number of axis directives.
 ```
-
-
 exclude {
     axis {
         name 'PLATFORM'
@@ -149,8 +140,6 @@ Inside the matrix directive I can also add "per-cell" directives. These are the 
 
 On my Jenkins server I have configured agents with labels that match the OS for each agent ("linux-agent", "windows-agent", and "mac-agent"). To run each cell in my matrix on the appropriate operating system, I configure the label for that cell using Groovy string templating.
 ```
-
-
 matrix {
     axes { ... }
     excludes { ... }
@@ -229,4 +218,4 @@ pipeline {
     }
 }
 ```
-If I run this Pipeline from the Jenkins UI and set the PLATFORM_FILTER parameter to mac,
+If I run this Pipeline from the Jenkins UI and set the PLATFORM_FILTER parameter to mac
