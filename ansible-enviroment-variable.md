@@ -27,7 +27,18 @@ msg: "{{ansible_env}}"
 $ ansible-playbook envtest1.yml
 
 ```
+### Lookup
 
+```
+- name: "PRE \| Display inventory variables"
+  debug:
+    var: hostvars[inventory_hostname]
+  tags: debug_info
+  when: lookup('env', 'debug') is defined and lookup('env', 'debug') == 'true'
+  tags:
+   - tst
+   - prd
+```
 Another way to retrieve the variable using the default ansible module: ``ansible.builtin.env``. We need to get the variable values using the ``lookup`` operation as shown below.
 ```
 $ cat envtest1.yml
