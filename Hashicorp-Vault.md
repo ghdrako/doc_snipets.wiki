@@ -307,3 +307,7 @@ https://github.com/hashicorp/vault/issues/14316
 
 ### Kubernetes auth method
 * https://developer.hashicorp.com/vault/docs/auth/kubernetes
+
+
+### Recomended Patterns
+https://developer.hashicorp.com/vault/tutorials/recommended-patterns/pattern-approle?in=vault%2Frecommended-patterns#approle-in-a-ci-pipeline-with-wrapped-secretids
