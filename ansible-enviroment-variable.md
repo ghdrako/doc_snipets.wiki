@@ -1,3 +1,6 @@
+* https://docs.ansible.com/ansible/latest/collections/ansible/builtin/env_lookup.html
+* https://www.educba.com/ansible-environment-variables/
+
 Let say we need to retrieve the environment variables from the remote hosts so we can use the ``ansible_env`` inbuilt variable, which retrieves the stored environment variables on the remote operating systems.
 ```
 $ cat envtest1.yml
