@@ -1,3 +1,5 @@
+* https://andydote.co.uk/2023/01/16/feature-flags-ci/
+
 GitHub Actions are event driven, so a workflow is triggered based on
 specific events such as a new pull request being opened or a new commit
 being pushed to the repository, just to name a few. Every event triggers a
