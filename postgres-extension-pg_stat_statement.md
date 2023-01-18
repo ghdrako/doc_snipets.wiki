@@ -90,7 +90,7 @@ Three quick reminders about the data columns above:
 *  All values are for the same query form after parameterizing the query and based on the resulting hashed queryid.
 *  The current configuration for Timescale Cloud services does not track query planning statistics because of the small added overhead. We may allow this through user configuration in the future.
 
-which queries are very frequently run, as well as what they consume on average:
+Which queries are very frequently run, as well as what they consume on average:
 ```
 SELECT 
   (total_time / 1000 / 60) as total, 
