@@ -10,7 +10,21 @@ pg_stat_statements is included in the contrib module, so it ships with standard 
 CREATE EXTENSION pg_stat_statements;
 ```
 
+
 #### Setting up pg_stat_statements
+Options offered by the extension to customize how it behaves.
+* ``pg_stat_statements.max`` – sets the max number of statements PostgreSQL will keep track of.hink of this as rows in the pg_stat_statements table. The Default is 5000.
+* ``pg_stat_statements.track`` – Default is top.
+
+    *  all – Tracks all statements, including those inside function calls
+    * top – Tracks only statements issued by clients
+    * none – disable collection
+
+* ``pg_stat_statements.track_utility`` – On or Off . Tracks whether or not queries besides just SELECT, UPDATE, DELETE AND INSERT queries are tracked. Default is on.
+
+* ``pg_stat_statements.save`` – On or Off. This sets whether the data should reset when the instance restarts, setting to off will reset the * pg_stat_statements table after instance restart.
+
+
 ```
 $ cat postgresql.conf 
 pg_stat_statements.max = 10000
@@ -21,11 +35,16 @@ shared_preload_libraries = 'pg_stat_statements'
 ```
 In Google Cloud SQL, this step above is not required as it is [already supported](https://cloud.google.com/sql/docs/postgres/extensions).
 
+Add extension
 ```
 CREATE EXTENSION IF NOT EXISTS "pg_stat_statements";
 ```
+If you run on a major [cloud provider](https://docs.microsoft.com/azure/postgresql/concepts-extensions#using-pgstatstatements) there is a strong likelihood they have already installed and enabled it for you.
 
-
+Drop extension
+```
+drop extension pg_stat_statements;
+```
 #### Reset stats:
 ```
 SELECT pg_stat_reset(); -- Local database
@@ -36,6 +55,11 @@ Useful after a significant optimization effort to see if the new query performs 
 
 
 #### Usage
+Once pg_stat_statements is installed, it begins silently going to work under the covers. Pg_stat_statements records queries that are run against your database, strips out a number of variables from them, and then saves data about the query, such as how long it took, as well as what happened to underlying reads/writes.
+
+Note: It doesn’t save each individual query, rather it parameterizes them and then saves the aggregated result
+
+
 View pg_stat_statements
 
 ```
@@ -65,6 +89,18 @@ Three quick reminders about the data columns above:
 *  All values are cumulative since the last time the service was started, or a superuser manually resets the values.
 *  All values are for the same query form after parameterizing the query and based on the resulting hashed queryid.
 *  The current configuration for Timescale Cloud services does not track query planning statistics because of the small added overhead. We may allow this through user configuration in the future.
+
+which queries are very frequently run, as well as what they consume on average:
+```
+SELECT 
+  (total_time / 1000 / 60) as total, 
+  (total_time/calls) as avg, 
+  query 
+FROM pg_stat_statements 
+ORDER BY 1 DESC 
+LIMIT 100;
+```
+
 
 Long-Running Queries
 ```
