@@ -8,7 +8,10 @@ Setting up pg_stat_statements
 
 ```
 $ cat postgresql.conf 
+pg_stat_statements.max = 10000
 pg_stat_statements.track = all
+track_activity_query_size = 2048
+
 shared_preload_libraries = 'pg_stat_statements'
 ```
 In Google Cloud SQL, this step above is not required as it is [already supported](https://cloud.google.com/sql/docs/postgres/extensions).
