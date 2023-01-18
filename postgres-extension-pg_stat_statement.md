@@ -35,12 +35,15 @@ Useful after a significant optimization effort to see if the new query performs 
 
 
 
+#### Usage
+View pg_stat_statements
+
 ```
 \d pg_stat_statements
 SELECT * FROM pg_stat_statements;
 ```
 
-#### Usage
+
 ```
 SELECT
   (total_exec_time / 1000 / 60) as total_min,
