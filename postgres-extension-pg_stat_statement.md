@@ -90,7 +90,15 @@ Three quick reminders about the data columns above:
 *  All values are for the same query form after parameterizing the query and based on the resulting hashed queryid.
 *  The current configuration for Timescale Cloud services does not track query planning statistics because of the small added overhead. We may allow this through user configuration in the future.
 
-Which queries are very frequently run, as well as what they consume on average:
+Top 10 I/O-intensive queries
+```
+select userid::regrole, dbid, query
+    from pg_stat_statements
+    order by (blk_read_time+blk_write_time)/calls desc
+    limit 10;
+```
+
+Top 100 very frequently queries run, as well as what they consume on average:
 ```
 SELECT 
   (total_time / 1000 / 60) as total, 
