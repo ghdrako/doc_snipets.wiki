@@ -1,4 +1,5 @@
 * https://www.timescale.com/blog/identify-postgresql-performance-bottlenecks-with-pg_stat_statements/
+* https://docs.yugabyte.com/preview/explore/query-1-performance/pg-stat-statements/
 
 pg_stat_statements is useed for monitoring your queries, and extract information for the historically best to worst performing queries, allowing you to know what queries should be optimized first. This extension can also be used in conjunction with load tests, allowing you to pinpoint queries that contribute to potential bottlenecks in your application.
 
@@ -97,7 +98,34 @@ select userid::regrole, dbid, query
     order by (blk_read_time+blk_write_time)/calls desc
     limit 10;
 ```
-
+Top 10 time-consuming queries
+```
+select userid::regrole, dbid, query
+    from pg_stat_statements
+    order by mean_time desc
+    limit 10;
+```
+Top 10 response-time outliers
+```
+select userid::regrole, dbid, query
+    from pg_stat_statements
+    order by stddev_time desc
+    limit 10;
+```
+Top 10 queries by memory usage
+```
+select userid::regrole, dbid, query
+    from pg_stat_statements
+    order by (shared_blks_hit+shared_blks_dirtied) desc
+    limit 10;
+```
+Top 10 consumers of temporary space
+```
+select userid::regrole, dbid, query
+    from pg_stat_statements
+    order by temp_blks_written desc
+    limit 10;
+```
 Top 100 very frequently queries run, as well as what they consume on average:
 ```
 SELECT 
