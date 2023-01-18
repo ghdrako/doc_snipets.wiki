@@ -1,3 +1,5 @@
+* https://www.timescale.com/blog/identify-postgresql-performance-bottlenecks-with-pg_stat_statements/
+
 pg_stat_statements is useed for monitoring your queries, and extract information for the historically best to worst performing queries, allowing you to know what queries should be optimized first. This extension can also be used in conjunction with load tests, allowing you to pinpoint queries that contribute to potential bottlenecks in your application.
 
 pg_stat_statements is included in the contrib module, so it ships with standard Postgres, but might not be automatically enabled:
@@ -61,7 +63,47 @@ Three quick reminders about the data columns above:
 *  All values are for the same query form after parameterizing the query and based on the resulting hashed queryid.
 *  The current configuration for Timescale Cloud services does not track query planning statistics because of the small added overhead. We may allow this through user configuration in the future.
 
+Long-Running Queries
+```
+SELECT calls, 
+	mean_exec_time, 
+	query
+FROM pg_stat_statements
+WHERE calls > 500
+AND shared_blks_hit > 0
+ORDER BY mean_exec_time DESC
+LIMIT 10;
+```
 
+Hit Cache Ratio
+```
+SELECT calls, 
+	shared_blks_hit,
+	shared_blks_read,
+	shared_blks_hit/(shared_blks_hit+shared_blks_read)::NUMERIC*100 hit_cache_ratio,
+	query
+FROM pg_stat_statements
+WHERE calls > 500
+AND shared_blks_hit > 0
+ORDER BY calls DESC, hit_cache_ratio ASC
+LIMIT 10;
+```
+
+Queries With High Standard Deviation
+```
+SELECT calls, 
+	min_exec_time,
+	max_exec_time, 
+	mean_exec_time,
+	stddev_exec_time,
+	(stddev_exec_time/mean_exec_time) AS coeff_of_variance,
+	query
+FROM statements
+WHERE calls > 500
+AND shared_blks_hit > 0
+ORDER BY mean_exec_time DESC
+LIMIT 10;
+```
 
 
 
