@@ -43,6 +43,8 @@ gcloud sql instances patch [INSTANCE_NAME] --database-flags \
   cloudsql.enable_pgaudit=on,pgaudit.log=all
 ```
 
+**Note** The database instance is restarted whenever the database flag value for cloudsql.enable_pgaudit is changed.
+
 The generated pgAudit logs for a given instance are sent to Cloud Logging as [Data Access audit logs](https://cloud.google.com/logging/docs/audit#data-access). Users can view the generated pgAudit logs through the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application.
 
 In the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application, the pgAudit logs can be viewed by selecting the cloudaudit.googleapis.com/data_access log filter.
