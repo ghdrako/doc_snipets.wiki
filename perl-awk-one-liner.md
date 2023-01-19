@@ -1,4 +1,5 @@
 * https://lifecs.likai.org/2008/10/using-perl-like-awk-and-sed.html
+* https://blog.robin.smidsrod.no/2011/08/29/using-perl-instead-of-awk-in-my-one-liner
 
 ```
 cat | egrep 'pattern'
