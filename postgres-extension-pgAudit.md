@@ -43,8 +43,11 @@ gcloud sql instances patch [INSTANCE_NAME] --database-flags \
   cloudsql.enable_pgaudit=on,pgaudit.log=all
 ```
 
-n the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application, the pgAudit logs can be viewed by selecting the cloudaudit.googleapis.com/data_access log filter.
+The generated pgAudit logs for a given instance are sent to Cloud Logging as [Data Access audit logs](https://cloud.google.com/logging/docs/audit#data-access). Users can view the generated pgAudit logs through the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application.
 
+In the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application, the pgAudit logs can be viewed by selecting the cloudaudit.googleapis.com/data_access log filter.
+
+Alternatively, you can use the following query to show all pgAudit logs for a given Cloud SQL project:
 ```
 resource.type="cloudsql_database"
 logName="projects/<your-project-name>/logs/cloudaudit.googleapis.com%2Fdata_access"
