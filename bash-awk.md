@@ -1,4 +1,5 @@
 * https://earthly.dev/blog/awk-examples/
+* https://ferd.ca/awk-in-20-minutes.html
 
 ### AWK
 
