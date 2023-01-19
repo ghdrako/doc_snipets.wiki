@@ -14,6 +14,8 @@ set pgaudit.log = 'read, ddl';
 
 ```
 
+Opis parametrow w https://github.com/pgaudit/pgaudit/blob/master/README.md
+
 Object audit logging logs statements that affect a particular relation. Only SELECT, INSERT, UPDATE and DELETE commands are supported. TRUNCATE is not included in object audit logging.
 
 Object audit logging is intended to be a finer-grained replacement for pgaudit.log = 'read, write'.
