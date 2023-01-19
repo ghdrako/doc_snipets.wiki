@@ -14,6 +14,10 @@ set pgaudit.log = 'read, ddl';
 
 ```
 
+```
+SELECT name,setting FROM pg_settings WHERE name LIKE 'pgaudit%';
+```
+
 Opis parametrow w https://github.com/pgaudit/pgaudit/blob/master/README.md
 
 Object audit logging logs statements that affect a particular relation. Only SELECT, INSERT, UPDATE and DELETE commands are supported. TRUNCATE is not included in object audit logging.
