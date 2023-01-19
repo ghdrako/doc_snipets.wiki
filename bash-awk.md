@@ -7,6 +7,11 @@
 # running accumulators for multiple types of things - how many processes each user has
 ps aux|awk '{count[$1]++} END { for (u in count) { print u, ": ", count[u]}}'
 ```
+```
+#!/usr/bin/awk -f
+BEGIN { FS = "," }
+$1 > ymin && $1 < ymax && $2 > xmin && $2 < xmax {print $2 "," $1 "," $3}
+```
 
 ```
 awk -F',' '{print $17,$15,$18,$16}' flightdelays.csv # select and change order of column
