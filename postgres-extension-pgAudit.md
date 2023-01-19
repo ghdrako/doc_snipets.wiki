@@ -1,5 +1,6 @@
 * https://www.pgaudit.org/
 * https://github.com/pgaudit/pgaudit/blob/master/README.md
+* https://cloud.google.com/sql/docs/postgres/pg-audit
 
 Since logs are generally stored with the OS this may lead to disk space being exhausted very quickly. In cases where it is not possible to limit audit logging to certain tables, be sure to assess the performance impact while testing and allocate plenty of space on the log volume. This may also be true for OLTP environments. Even if the insert volume is not as high, the performance impact of audit logging may still noticeably affect latency.
 
