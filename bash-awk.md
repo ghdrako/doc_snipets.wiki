@@ -1,6 +1,12 @@
 * https://earthly.dev/blog/awk-examples/
 
 ### AWK
+
+```
+# running accumulators for multiple types of things - how many processes each user has
+ps aux|awk '{count[$1]++} END { for (u in count) { print u, ": ", count[u]}}'
+```
+
 ```
 awk -F',' '{print $17,$15,$18,$16}' flightdelays.csv # select and change order of column
 awk -F',' '{print $17"___"$15"---"$18","$16}' flightdelays.csv |head
