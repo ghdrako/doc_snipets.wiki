@@ -26,6 +26,14 @@ gcloud sql instances patch INSTANCE_ID --insights-config-query-insights-enabled
 gcloud sql instances patch INSTANCE_ID --no-insights-config-query-insights-enabled
 ```
 
+in tf:
+```
+query_insights_enabled      = "true"
+record_application_tags     = "true"
+record_client_address       = "true"
+```
+
+
 Does this Google Insight use [pg_stat_statement](https://www.postgresql.org/docs/current/pgstatstatements.html)? [pgSentinel](https://github.com/pgsentinel/pgsentinel)? [pg_stat_monitor](https://github.com/percona/pg_stat_monitor)? [pg_stat_plans](https://github.com/2ndQuadrant/pg_stat_plans)? or another of the many contributions from the PostgreSQL community?
 
 Actually, those two Google extensions are installed in Cloud SQL PostgreSQL:
