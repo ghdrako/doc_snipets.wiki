@@ -12,7 +12,7 @@ SELECT COUNT(*) + 1, 'new_user' FROM users;
 The data types ``smallserial, serial and bigserial`` are not true types, but merely a notational convenience for creating unique identifier columns (similar to the ``AUTO_INCREMENT`` property supported by some other databases).
 
 Using a serial column to create the users table would look like this:
-
+```
 CREATE TABLE users (
   id serial PRIMARY KEY,
   name text NOT NULL
