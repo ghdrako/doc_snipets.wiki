@@ -45,6 +45,17 @@ values (
       {"time": "11:02", "duration": 0.5, "type": "Walking"}
     ]'
 );
+```
 
 
+#### JSON subscripting
+can use subscripts to iterate through JSON key pairs and fetch corresponding values. For example, using this capability, nested JSON fields can be quickly traversed to retrieve values to reconstruct application objects.
+```
+select (
+  '{ "PostgreSQL": { "release": 14 }}'::jsonb
+)['PostgreSQL']['release'];
+
+ jsonb
+-------
+ 14
 ```
