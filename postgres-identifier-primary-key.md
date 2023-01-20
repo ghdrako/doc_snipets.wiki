@@ -1,3 +1,5 @@
+* https://supabase.com/blog/choosing-a-postgres-primary-key
+
 #### integer/biginteger
 ```
 CREATE TABLE users (
@@ -43,4 +45,38 @@ CREATE TABLE (
   name text NOT NULL
 )
 ```
+#### Random Numeric IDs
 
+```
+from secrets import randbelow
+# ...
+def create_user():
+    """
+    Add new user to the database (using secure random numbers)
+    """
+    user_id = randrange(1, MAX_RANDOM_USER_ID)
+    user = User(id=user_id, name="new user")
+    db.save(user)
+```
+#### Random UUIDs
+There are a lot of [versions of UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier#Versions), but let's discuss the ones we're more likely to use/see day to day.
+* UUIDv1
+
+[Version 1 UUIDs](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_1_(date-time_and_MAC_address)) have three two components:
+
+    a 60 bit date-time (at nanosecond precision)
+    a 48 bit [MAC address](https://en.wikipedia.org/wiki/MAC_address)
+
+You can generate v1 UUIDs in Postgres natively thanks to the [uuid-ossp contrib module](https://www.postgresql.org/docs/current/uuid-ossp.html). Here's how to generate a v1 UUID with random MAC address:
+```
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION
+
+SELECT uuid_generate_v1mc();
+
+          uuid_generate_v1mc
+--------------------------------------
+ dd1bbf10-0b47-11ed-80de-db48f6faaf86
+ 
+(1 row)
+```
