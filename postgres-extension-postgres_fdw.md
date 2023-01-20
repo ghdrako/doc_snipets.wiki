@@ -1,0 +1,35 @@
+* https://www.postgresql.org/docs/current/dblink.html
+* https://www.postgresql.org/docs/current/postgres-fdw.html
+* https://www.crunchydata.com/blog/understanding-postgres_fdw
+```
+CREATE EXTENSION postgres_fdw;
+-- Create a foreign server:
+CREATE SERVER salesinfo_bridge
+	FOREIGN DATA WRAPPER postgres_fdw
+    OPTIONS (host 'p.2gdmzr2pcbadzcstrkuolxvtpq.db.postgresbridge.com', dbname 'sales');
+-- Set up a user mapping to authenticate:
+CREATE USER MAPPING FOR postgres
+	SERVER salesinfo_bridge
+    OPTIONS (user 'fdw_user', password 'password');
+```
+set up foreign tables that correspond to the tables I want to query on the foreign server. This is done in two different ways:
+* Run CREATE FOREIGN TABLE, which is pretty similar to CREATE TABLE in that you have to define column names, data types, constraints etc.
+* Run IMPORT FOREIGN SCHEMA, which imports tables and views from a schema, and creates foreign tables that match the definitions for the external tables. You even have the option to include/exclude specific tables only, which makes it even more convenient:
+```
+test=# IMPORT FOREIGN SCHEMA public LIMIT TO (payment_methods, accounts)
+FROM SERVER salesinfo_bridge INTO public;
+
+test=# SELECT c.id, pm.type, acct.balance
+FROM contacts c
+LEFT JOIN accounts acct ON c.id = acct.contact_id
+LEFT JOIN payment_methods pm ON acct.id = pm.acct_id
+WHERE acct.balance > 0;
+```
+[psql](https://www.postgresql.org/docs/current/app-psql.html) commands that provide information related to foreign data wrappers:
+
+* ``\des`` - list foreign servers
+* ``\deu`` - list uses mappings
+* ``\det`` - list foreign tables
+* ``\dtE`` - list both local and foreign tables
+* ``\d <name of foreign table>`` - show columns, data types, and other table metadata
+```
