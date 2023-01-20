@@ -1,4 +1,4 @@
-* https://www.postgresql.org/docs/12/sql-creatematerializedview.html#:~:text=parameters
+* https://www.postgresql.org/docs/current/sql-creatematerializedview.html#:~:text=parameters
 ```
 create materialized view transcripts as
     select
