@@ -1,3 +1,6 @@
+* https://www.crunchydata.com/developers/playground/basics-of-jsonb
+
+Postgres has two JSON datatypes: JSONB and JSON. JSONB is an optimized binary version of JSON, which is slower to store, but is optimized for querying and processing. JSON is an exact copy of the data with limited query functionality.
 ```
 CREATE TABLE calendar (
     id uuid DEFAULT uuid_generate_v4() NOT NULL,
@@ -46,6 +49,51 @@ values (
     ]'
 );
 ```
+#### jsonb_to_recordset
+Using jsonb_to_recordset, we can turn a array into a set of records:
+```
+SELECT 
+	* 
+FROM jsonb_to_recordset('[{"name": "batman"}, {"name": "superman"}]'::jsonb) AS x(name TEXT);
+
+   name   
+----------
+ batman
+ superman
+(2 rows)
+```
+
+#### convert from set of records back to JSON
+```
+SELECT
+	to_jsonb(employees) 
+FROM employees
+LIMIT 5;
+
+ SELECT 
+	to_jsonb(truncated_employees) 
+FROM (
+	SELECT first_name, last_name FROM employees LIMIT 10
+) AS truncated_employees;
+```
+### Extracting data from JSONB data
+```
+SELECT 
+	('{"name": "batman", "superpower": "fighting skills"}'::jsonb)->'name';
+```
+We used array notation [0] to return the first element of the array, then used the ->> operator to return the value of the name attribute.
+
+For top-level array, use the 0 as the value to be retrieved:
+```
+SELECT 
+	('["batman", "superman"]'::jsonb)->>0;
+```
+[Postgres JSON functions](https://www.postgresql.org/docs/13/functions-json.html), - a large list of JSON manipulation and querying operators.
+
+Above are examples using operators, and below, we will use JSONPath. JSONPath allows for more expressive manipulation and extracting.
+```
+SELECT  	jsonb_path_query(('[{"name": "batman"}, {"name": "superman"}]'::jsonb), '$[0].name');
+
 
 
 #### JSON subscripting
