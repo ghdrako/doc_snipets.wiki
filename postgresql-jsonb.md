@@ -1,4 +1,5 @@
 * https://www.crunchydata.com/developers/playground/basics-of-jsonb
+* https://www.crunchydata.com/blog/state-of-json-in-postgres-2022
 
 Postgres has two JSON datatypes: JSONB and JSON. JSONB is an optimized binary version of JSON, which is slower to store, but is optimized for querying and processing. JSON is an exact copy of the data with limited query functionality.
 ```
