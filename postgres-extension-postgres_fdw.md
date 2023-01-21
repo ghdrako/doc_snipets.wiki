@@ -32,7 +32,7 @@ WHERE acct.balance > 0;
 * ``\det`` - list foreign tables
 * ``\dtE`` - list both local and foreign tables
 * ``\d <name of foreign table>`` - show columns, data types, and other table metadata
-```
+
 
 ```
 CREATE EXTENSION if not exists file_fdw;
