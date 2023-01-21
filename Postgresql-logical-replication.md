@@ -242,7 +242,7 @@ databases, there is no need to manually create the slot and no need for
 Natywna replikackja logiczna
 
 https://dba.stackexchange.com/questions/224490/using-postgresql-logical-replication-how-do-you-know-that-the-subscriber-is-cau
-
+https://www.postgresql.org/docs/current/logical-replication-monitoring.html
 
 Od strony source: select * from pg_stat_replication;
 Od stony destination: selet * from pg_stat_subscription
