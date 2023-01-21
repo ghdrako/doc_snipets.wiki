@@ -94,7 +94,7 @@ Above are examples using operators, and below, we will use JSONPath. JSONPath al
 ```
 SELECT  	jsonb_path_query(('[{"name": "batman"}, {"name": "superman"}]'::jsonb), '$[0].name');
 
-
+```
 
 #### JSON subscripting
 can use subscripts to iterate through JSON key pairs and fetch corresponding values. For example, using this capability, nested JSON fields can be quickly traversed to retrieve values to reconstruct application objects.
