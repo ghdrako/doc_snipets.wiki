@@ -33,3 +33,21 @@ WHERE acct.balance > 0;
 * ``\dtE`` - list both local and foreign tables
 * ``\d <name of foreign table>`` - show columns, data types, and other table metadata
 ```
+
+```
+CREATE EXTENSION if not exists file_fdw;
+
+CREATE SERVER if not exists aoc2022 FOREIGN DATA WRAPPER file_fdw;
+
+DROP SCHEMA if exists aoc_signal CASCADE;
+CREATE SCHEMA aoc_signal;
+SET search_path = aoc_signal;
+
+DROP FOREIGN TABLE if exists aoc_day13;
+
+CREATE FOREIGN TABLE aoc_day13 (line text)
+  SERVER aoc2022 options(filename '/tmp/aoc2022.day13.input');
+
+DROP SEQUENCE if exists aoc;
+CREATE SEQUENCE aoc;
+```
