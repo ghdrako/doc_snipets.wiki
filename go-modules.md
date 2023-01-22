@@ -20,3 +20,8 @@ The go tool provides several commands that are related to modules.
 There are additional commands related to Go modules.
 
 The ``go list -m`` lists available modules. The go get installs dependencies and updates the ``go.mod`` file. The ``go build`` and ``go test`` commands add new dependencies to ``go.mod`` as needed.
+
+The problem is because you have not publish your module to a central location like github. You have to run this command to tell go that the module is a local module
+```
+go mod edit --replace external_folder_module_name= ../pathItsLocated
+```
