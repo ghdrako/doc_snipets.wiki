@@ -21,7 +21,12 @@ There are additional commands related to Go modules.
 
 The ``go list -m`` lists available modules. The go get installs dependencies and updates the ``go.mod`` file. The ``go build`` and ``go test`` commands add new dependencies to ``go.mod`` as needed.
 
+
+
+* https://thewebivore.com/using-replace-in-go-mod-to-point-to-your-local-module/
 The problem is because you have not publish your module to a central location like github. You have to run this command to tell go that the module is a local module
 ```
 go mod edit --replace external_folder_module_name= ../pathItsLocated
+
+$ go mod edit -replace github.com/pselle/bar=/Users/pselle/Projects/bar
 ```
