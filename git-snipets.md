@@ -1,3 +1,12 @@
+### empty commit
+At least two occasions where creating an empty commit can make quite a bit of sense:
+* Initializing new repositories.
+* Triggering continuous deployment pipelines.
+```
+git commit --allow-empty -m "Initial commit"
+```
+
+
 #### Output the latest commit message
 ```
 git log -1 --format=%s
