@@ -5,9 +5,9 @@ devices.
 The netmiko module has numerous features that are better to use than the
 paramiko module, such as:
 * It can support more than 40 vendors like Cisco, Juniper, Huawei, and Nokia. Netmiko is created on top of the paramiko module.
-• It is based on paramiko and supports SSH, telnet, and SCP connections. Instead of paramiko, we can log in to many vendor network devices by
+* It is based on paramiko and supports SSH, telnet, and SCP connections. Instead of paramiko, we can log in to many vendor network devices by
 telnet in the netmiko module.
-• Netmiko has simplified code. The paramiko module had many functions to run in the code, code lines are fewer in netmiko, making it easier to
+* Netmiko has simplified code. The paramiko module had many functions to run in the code, code lines are fewer in netmiko, making it easier to
 understand
 
 ```
