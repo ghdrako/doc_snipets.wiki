@@ -21,3 +21,6 @@ tel.write(b"exit\n")
 ```
 print(tel.read_all().decode('ascii'))
 ```
+When we run the telnet connection script, the code may give an error or never
+finish, so we need to add the try…except statement in the while statement
+to avoid any problems.
