@@ -32,11 +32,16 @@ $ sudo dnf --disablerepo="*" --enablerepo="epel" list available # List packages 
 $ sudo dnf --disablerepo="*" --enablerepo="epel" list available | grep <package>
 $ sudo dnf --disablerepo="*" --enablerepo="epel" list available | grep chromium
 
+$ sudo dnf repository-packages epel list
+$ sudo dnf repository-packages epel list | grep -i zabbix
 ```
 ### Install package from EPEL repository, just run
 ```
-sudo dnf --enablerepo="epel" install <package>
-sudo dnf --enablerepo="epel" install chromium
+$ sudo dnf --enablerepo="epel" install <package>
+$ sudo dnf --enablerepo="epel" install chromium
+
+$ dnf –enablerepo=”epel” install <pkg_name>
+$ sudo dnf --enablerepo="epel" install neofetch -y
 ```
 
 #### Basic DNF commands useful for package management
