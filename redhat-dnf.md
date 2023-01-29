@@ -2,7 +2,12 @@ dnf - Dandified YUM and is basically an improved version of the YUM package mana
 
 In more recent systems, both yum and dnf actually link to the same executable, dnf-3 – so it does not matter which one is used.
 
-### Installation of EPEL repository
+### Installation of EPEL repository Redhat 9
+```
+$ sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
+$ sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+```
+### Installation of EPEL repository Redhat 8
 ```
 sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 ```
@@ -17,6 +22,7 @@ sudo subscription-manager repos --enable "codeready-builder-for-rhel-8-${ARCH}-r
 ### Verify repo install-ation
 ```
 $ sudo dnf repolist epel
+$ sudo dnf repolist epel -v
 ```
 
 ### Search
