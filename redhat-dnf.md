@@ -44,4 +44,5 @@ $ dnf updateinfo list available or $ dnf updateinfo list available sec # These l
 $ dnf updateinfo list available sec --sec-severity Critical # This lists all the security advisories in the system marked "critical."
 $ dnf updateinfo FEDORA-2018-a86100a264 –info # This verifies the information of any advisory via the --info switch.
 $ dnf repolist all # This downloads and lists all enabled repositories in the system.
+$ dnf upgrade --security or $ dnf upgrade --sec-severity Critical # This applies all the security advisories available in the system. With the --sec-severity option, you can include the packages with severity marked either Critical, Important, Moderate, or Low.
 ```
