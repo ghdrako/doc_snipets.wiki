@@ -24,10 +24,24 @@ subscription-manager repos --list
 ### Help
 ```
 yum --help
+yum help
 ```
 ### List package version
 ```
 yum module list postgresql
+
+yum list # list of package names from the repository
+yum list available # list of all available packages
+yum list installed # list of all installed packages
+yum list installed httpd # is the specified package installed
+yum list all # list of installed and available packages
+yum list kernel # list of packages related to the kernel
+```
+### Package info
+```
+yum info httpd # list of packages related to the kernel
+yum deplist httpd # list of dependencies and required packages
+yum provides '*bin/top' # find the package that contains the file
 ```
 # Install from local directory
 ```
