@@ -1,12 +1,10 @@
+yum - YellowDog Updater Modified
+
 Repositories
 * Software publishers - {Redhat, CentOS}
 * Third Party - {EPEL, RPMForge}
 * your own
 * authenticated
-
-
-
-
 
 ### Register to satelite in developer-free subsription:
 ```
@@ -43,7 +41,7 @@ yum info httpd # list of packages related to the kernel
 yum deplist httpd # list of dependencies and required packages
 yum provides '*bin/top' # find the package that contains the file
 ```
-# Install from local directory
+### Install from local directory
 ```
 yum localinstal <paclkage>.rpm
 ```
@@ -114,6 +112,22 @@ yum install /usr/sbin/named
 ```
 
 ### Extra Packages for Enterprise Linux (EPEL)
+Example:
+* Epel, 
+* Remi - Contains the latest versions of php and mysql. Requires Epel.
+* Atrpms
+* RPMForge
+* ELRepo
+In order to enable these repositories, you need to edit one of the following files accordingly:
+* /etc/yum.repos.d/epel.repo
+* /etc/yum.repos.d/remi.repo
+* /etc/yum.repos.d/atrpms.repo
+* /etc/yum.repos.d/rpmforge.repo
+
+The value of the ``ENABLED`` parameter determines whether it is enabled (1) or disabled (0).
+
+
+
 
 ### Install a repository .rpm
 ```
@@ -130,7 +144,7 @@ $ sudo yum-config-manager --enable remi-php72
 ### Manually set up a repository
 create a .repo file within /etc/yum.repo.d
 ```
-nano /etc/yum.repo.d/mysql57-community.repo
+$ nano /etc/yum.repo.d/mysql57-community.repo
 [mysql57-community]
 name=MySQL 5.7 Community Server
 baseurl=http://repo.mysql.com/yum/mysql-5.7-community/el/7/$basearch/
@@ -139,5 +153,5 @@ gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql
 
 
-yum-config-manager mysql57-community #  verify that repo is configured properly
+$ yum-config-manager mysql57-community #  verify that repo is configured properly
 ```
