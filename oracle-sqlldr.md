@@ -1,3 +1,7 @@
+```
+$ sqlldr scott/tiger control=.ctl
+```
+
 ### Loading a CONSTANT, RECNUM, and SYSDATE
 ```
 OPTIONS (ERRORS=100, SILENT=(FEEDBACK))
