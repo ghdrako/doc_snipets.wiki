@@ -1,3 +1,14 @@
+### Decimal separator
+```
+"TO_NUMBER(:MyVariable, '9999999999D999999', 'NLS_NUMERIC_CHARACTERS = ''.,''')"
+```
+or 
+```
+set NLS_NUMERIC_CHARACTERS=,. 
+```
+!!! NOTE nie zadziala bo sqlldr bedzie mial inna sesje
+ALTER SESSION SET NLS_NUMERIC_CHARACTERS = ",."
+
 
 ### Load zip file
 ```
