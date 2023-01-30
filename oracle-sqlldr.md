@@ -1,3 +1,23 @@
+### Logical record
+
+Assembling Logical Records 
+```
+CONCATENATE CONCATENATE <number_of_physical_records> 
+CONCATENATE 3 
+CONTINUEIF CONTINUEIF THIS [PRESERVE] (start_position:end_position) = value 
+CONTINUEIF THIS (1:2) = '%%'
+CONTINUEIF THIS PRESERVE (1:2) = '%%' 
+CONTINUEIF CONTINUEIF NEXT [PRESERVE] (start_position:end_position) = value 
+CONTINUEIF NEXT (1:2) = '%%'
+CONTINUEIF NEXT PRESERVE (1:2) = '%%' 
+CONTINUEIF CONTINUEIF LAST (start_position:end_position) = value 
+```
+-- Tests against the last non-blank character.
+ -- Allows only a single character for the test 
+
+ PRESERVE Preserves the CONTINUEIF characters 
+
+
 ### Decimal separator
 ```
 "TO_NUMBER(:MyVariable, '9999999999D999999', 'NLS_NUMERIC_CHARACTERS = ''.,''')"
