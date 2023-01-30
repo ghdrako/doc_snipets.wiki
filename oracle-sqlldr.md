@@ -1,3 +1,42 @@
+### Numbers with trailing + and - signs
+```
+LOAD DATA
+ INFILE *
+TRUNCATE
+INTO TABLE loadnums (
+col1 position(1:5),
+ col2 position(7:16) "TO_NUMBER(:col2,'99,999.99MI')")
+ BEGINDATA
+ abcde 1,234.99-
+ abcde 11,234.34+
+ abcde 45.23-
+ abcde 99,234.38-
+ abcde 23,234.23+
+ abcde 98,234.23+
+```
+### Loading negative numeric values
+```
+LOAD DATA
+ INFILE *
+INTO TABLE emp
+ REJECT ROWS WITH ALL NULL FIELDS
+ (
+ empno  POSITION(01:04) INTEGER EXTERNAL,
+ ename  POSITION(06:15) CHAR,
+ job    POSITION(17:25) CHAR,
+ mgr    POSITION(27:30) INTEGER EXTERNAL,
+ sal    POSITION(32:39) DECIMAL EXTERNAL,
+ comm   POSITION(41:48) DECIMAL EXTERNAL,
+ deptno POSITION(50:51) INTEGER EXTERNAL)
+BEGINDATA
+7781 CLARK      MANAGER   7838 -572.50           10
+7839XKING       PRESIDENT      5500.00           10
+7934 MILLER     CLERK     7782 -920.00           10
+7566 JONES      MANAGER   7839 3123.75           20
+7499 ALLEN      SALESMAN  7698 1600.00   300.01  30
+7654 MARTIN     SALESMAN  7698 1312.50  1400.00  30
+7658 CHAN       ANALYST   7566 3450.00           20
+```
 ### Record numbering with a SQLLoader using sequence
 ```
 LOAD DATA
