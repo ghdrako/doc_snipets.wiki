@@ -11,12 +11,11 @@ CONTINUEIF CONTINUEIF NEXT [PRESERVE] (start_position:end_position) = value
 CONTINUEIF NEXT (1:2) = '%%'
 CONTINUEIF NEXT PRESERVE (1:2) = '%%' 
 CONTINUEIF CONTINUEIF LAST (start_position:end_position) = value 
-```
 -- Tests against the last non-blank character.
- -- Allows only a single character for the test 
+-- Allows only a single character for the test 
 
- PRESERVE Preserves the CONTINUEIF characters 
-
+PRESERVE Preserves the CONTINUEIF characters 
+```
 
 ### Decimal separator
 ```
