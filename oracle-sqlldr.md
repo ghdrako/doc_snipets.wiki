@@ -1,3 +1,16 @@
+### Record numbering with a SQLLoader using sequence
+```
+LOAD DATA
+ INFILE *
+APPEND
+INTO TABLE emp
+ FIELDS TERMINATED BY ","
+ OPTIONALLY ENCLOSED BY '"'
+ (<column_name>, <column_name> DATE "DD-Month-YYYY",
+ <column_name> CHAR TERMINATED BY ':',
+ <column_name> SEQUENCE(MAX,1))
+```
+
 ### Generate externa table definition from ctl file
 ```
 sqlldr scott/tiger control=c: emp\sqlldr02 log=c: emp\ddl_file.txt external_table=generate_only
