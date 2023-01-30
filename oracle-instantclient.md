@@ -4,9 +4,9 @@ The Oracle website has the answer:
     _Always set the TNS_ADMIN environment variable or registry to the location of the tnsnames.ora file (full directory path only, do not include the file name). This practice will ensure that you are using the appropriate tnsnames.ora for your application when running with Instant Client._
 
 So, for UNIX and Linux systems set the variable TNS_ADMIN like so in your ``.profile`` or ``.bash_profile``:
-
+```
 export TNS_ADMIN=/opt/oracle/instantclient_11_2/
-
+```
 On Windows systems, set the environment variables via the Advanced System properties:
 * Open CMD, enter sysdm.cpl
 * In the Advanced tab, select Environment Variables
