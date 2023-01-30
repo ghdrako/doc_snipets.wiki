@@ -1,3 +1,15 @@
+### Loading a CONSTANT, RECNUM, and SYSDATE
+```
+OPTIONS (ERRORS=100, SILENT=(FEEDBACK))
+ LOAD DATA
+ INFILE *
+REPLACE
+INTO TABLE dept
+ FIELDS TERMINATED BY ','
+ OPTIONALLY ENCLOSED BY '"'
+ (recno RECNUM, deptno  CONSTANT "XX", dname, loc, tdate SYSDATE)
+```
+
 ### Numbers with trailing + and - signs
 ```
 LOAD DATA
