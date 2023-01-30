@@ -1,4 +1,4 @@
-how do you specify the location of your TNSNAMES.ORA file?
+#### How do you specify the location of your TNSNAMES.ORA file?
 
 The Oracle website has the answer:
     _Always set the TNS_ADMIN environment variable or registry to the location of the tnsnames.ora file (full directory path only, do not include the file name). This practice will ensure that you are using the appropriate tnsnames.ora for your application when running with Instant Client._
