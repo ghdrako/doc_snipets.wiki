@@ -1,3 +1,8 @@
+#### Copy line
+
+On the the linii  press Y in command mode.
+Move to want to put and press p(paste). 
+
 ### Vim
 
 Com | Desc
