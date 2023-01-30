@@ -1,3 +1,19 @@
+
+### Load zip file
+```
+$ mknod named_pipe.dat p 
+$gzip -dc myfile.gz > named_pipe.dat & sqlldr control=x.ctl 
+```
+where ``x.ctl`` uses "named_pipe.dat" as the source data 
+```
+$ mknod npipe p
+$ gunzip -c < ascii_file.txt.gz > npipe &
+$ sqlldr scott/tiger data=npipe
+```
+
+
+### Error exit codes
+
 * https://thinktibits.blogspot.com/2011/03/sql-loader-automation-exit-codes.html
 
 
