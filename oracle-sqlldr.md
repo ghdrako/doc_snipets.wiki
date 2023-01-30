@@ -2,6 +2,12 @@
 $ sqlldr scott/tiger control=.ctl
 ```
 
+
+```
+NAZWA CHAR(45) "convert(:NAZWA,'WE8ISO8859P1')",
+```
+
+
 ### Loading a CONSTANT, RECNUM, and SYSDATE
 ```
 OPTIONS (ERRORS=100, SILENT=(FEEDBACK))
