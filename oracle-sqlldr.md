@@ -1,3 +1,7 @@
+### Generate externa table definition from ctl file
+```
+sqlldr scott/tiger control=c: emp\sqlldr02 log=c: emp\ddl_file.txt external_table=generate_only
+```
 ### Logical record
 
 Assembling Logical Records 
