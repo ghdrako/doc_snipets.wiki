@@ -85,11 +85,14 @@ $ $EDITOR ~/.psqlrc
 ```
 \set ON_ERROR_STOP
 
-You can forcibly override this and request psql to execute without a startup file using -X
 
 
-N_ERROR_STOP is one of some special variables that affects the way psql behaves. The full list is available at the following URL: https://www.postgresql.org/docs/current/static/app-psql.html#APP-PSQL-VARIABLES.
+You can forcibly override this and request psql to execute without a startup file using ``-X``
 
+
+``ON_ERROR_STOP`` is one of some special variables that affects the way psql behaves. The full list is available at the following URL: https://www.postgresql.org/docs/current/static/app-psql.html#APP-PSQL-VARIABLES.
+
+https://stackoverflow.com/questions/4480381/how-can-i-stop-a-postgres-script-when-it-encounters-an-error
 
 ### Using psql variables - user defined
 ```
