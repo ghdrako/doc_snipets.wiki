@@ -53,4 +53,6 @@ Fill the EMPNO column using some other mechanism that tries to keep the number g
 Advantage: If you renumber the empno at some day, your foreign keys will not break, because they point to the EMPID column.
 
 
+If you want to have "serial numbering" for the folder columns, then don't use a sequence. You can store the "last used folder value" on a separate table, and use it manually to get a new number each time you need one. Make sure you raise the transaction level to SERIALIZABLE when you perform these updates.
+
 
