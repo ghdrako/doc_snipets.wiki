@@ -1,0 +1,16 @@
+### FFmpeg
+#### Conversion
+```
+ffmpeg -i some-video.mov same-video.mp4
+ffmpeg -i song-video.mp4 song-audio.mp3
+```
+The Windows/DOS counterpart for the Linux null device (/dev/
+null) is NUL. This means that you should replace all instances of 2> /
+dev/null in this book with 2> NUL. This construct is used to prevent the
+commands from displaying text messages on the screen. ffmpeg outputs
+all its messages to standard error, which happens to be the screen. In case
+it outputs something to standard output, which also happens to be screen,
+and has to be blocked, the Linux remedy is to use > /dev/null. To do the
+same on your Windows computer, you will have to use > NUL instead.
+
+
