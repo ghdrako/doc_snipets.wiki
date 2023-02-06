@@ -40,6 +40,13 @@ firewall-cmd --new-service=service-name
 firewall-cmd --new-service-from-file=service-name.xml
 ```
 
+### 
+```
+firewall-cmd --zone=public --add-port=1234/tcp --permanent
+
+```
+
+
 # controlling ports
 ```
 firewall-cmd --list-ports                       # List all allowed ports
