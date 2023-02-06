@@ -15,3 +15,10 @@ Configure the service account to have either of the following access scopes:
 
     https://www.googleapis.com/auth/sqlservice.admin
     https://www.googleapis.com/auth/cloud-platform
+
+
+### Firewall rule
+
+* https://cloud.google.com/sql/docs/postgres/sql-proxy
+
+While the Cloud SQL Auth proxy can listen on any port, it creates outgoing or egress connections to your Cloud SQL instance only on port 3307. Because Cloud SQL Auth proxy calls APIs through the domain name sqladmin.googleapis.com, which does not have a fixed IP address, all egress TCP **connections on port 443 must be allowed**. If your client machine has an outbound firewall policy, **make sure it allows outgoing connections to port 3307 on your Cloud SQL instance's IP**.
