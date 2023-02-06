@@ -40,7 +40,7 @@ firewall-cmd --new-service=service-name
 firewall-cmd --new-service-from-file=service-name.xml
 ```
 
-### 
+### Enable port
 ```
 firewall-cmd --zone=public --add-port=1234/tcp --permanent
 
