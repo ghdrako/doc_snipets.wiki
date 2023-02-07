@@ -11,6 +11,27 @@ A Git repository containing a shared library has three folders: vars, src, and r
 * **src directory** - the Groovy classes with the complex business logic are stored. The src directory uses the Java source structure. 
 * **resources directory** contains the static files that can be referenced from the code in the shared library. For example, if there are several functions that need a reference to the list of hosts in our environment, the list can be saved in a file in this directory.
 
+
+in “Jenkinsfile”:
+```
+@Library (‘opstree-library@master’) _
+opstreePipeline()
+```
+The structure of shared library is as follows:
+opstree-library
+├── resources #Static files which can be used by
+shared library
+│ └── input.yaml
+├── src # Sources file for groovy classpath
+│ └── org
+│ └── opstree
+│ └── JavaCIPipeline.groovy
+└── vars # Vars file for src libraries
+└── JavaCIPipelineVars.groovy
+
+
+
+
 ### Create Shared Libraries workflow
 1. Initiate a new empty Git Repository.
 ```
