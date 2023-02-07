@@ -1,4 +1,37 @@
-### Installing Jenkins with Docker
+### Installing 
+
+#### Instaling with Ansible
+```
+# role for stable installation of the Jenkins
+$ ansible-galaxy install opstree_devops.jenkins
+```
+Create a “hosts” file in the directory where you have cloned this ansible role.
+Define the server connection details where Jenkins should be installed and
+configured.
+```
+[jenkins]
+10.1.1.100 ansible_ssh_user=ubuntu
+ansible_ssh_private_key_file=<file_path>
+Create a file named site.yml:
+---
+- hosts: jenkins
+become: yes
+roles:
+-opstree_devops.jenkins
+```
+Once these two files are created, we can run the ansible by using this
+command:
+```
+$ ansible-playbook -i hosts site.yml
+```
+ Some features supported by this role are as follows:
+* Plugin installation while installing Jenkins
+* Credentials management
+* Global tool configuration
+* Default package installation
+
+
+#### Installing Jenkins with Docker
 ```
 $ docker run -p <host_port>:8080 -v <host_volume>:/var/jenkins_home jenkins/jenkins
 ```
