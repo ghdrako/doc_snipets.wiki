@@ -1,3 +1,8 @@
+For writing the Jenkins pipeline, we have to install two plugins in the Jenkins server:
+* https://plugins.jenkins.io/workflow-aggregator/
+* https://plugins.jenkins.io/pipeline-utility-steps/
+
+
 ### Pipeline Concepts
 * **Pipeline**: A pipeline is code that defines your entire build process, which includes different stages of building an application, testing, and delivering.
 * **Node**: A node is a machine capable of executing a pipeline.
