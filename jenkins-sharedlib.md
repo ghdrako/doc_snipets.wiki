@@ -18,6 +18,7 @@ in “Jenkinsfile”:
 opstreePipeline()
 ```
 The structure of shared library is as follows:
+```
 opstree-library
 ├── resources #Static files which can be used by
 shared library
@@ -28,7 +29,7 @@ shared library
 │ └── JavaCIPipeline.groovy
 └── vars # Vars file for src libraries
 └── JavaCIPipelineVars.groovy
-
+```
 
 
 
