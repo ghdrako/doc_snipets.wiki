@@ -20,6 +20,17 @@ Each pipeline must use these predefined block attributes or sections:
 * stages
 * steps
 
+#### Pipeline
+Pipeline is a block in which we define the complete execution process, which
+typically includes information like the following:
+* Which node to use for workflow/pipeline execution
+* Different stages’ information
+```
+pipeline {
+  agent any
+}
+```
+
 #### agent
 The agent section defines where the whole Pipeline, or a specific stage, runs. It is positioned right at the beginning of the pipeline {} block and is compulsory. Additionally, you can also use it inside the stage directive, but that’s optional.
 
@@ -90,6 +101,9 @@ pipeline{
 ```
 
 * ```Node```
+Node block is used to define the host where Jenkins pipeline/workflow will be
+executed. By default, it is “master” but can be set to any other host as well.
+
 Run your complete pipeline, or stage, on an agent available in Jenkins with a specific label. The behavior is similar to the Label parameter. However, the Node parameter allows you to specify additional options such as custom Workspace. Workspace, or Jenkins Pipeline workspace, is a reserved directory on your Jenkins agent, where all your source code is downloaded and where your builds are performed.
 ```
 pipeline {
@@ -236,6 +250,8 @@ unstable | Run the steps in the post section only if the current Pipeline or
 
 
 #### stages
+A stage is a sequence of steps in a pipeline. 
+
 The stages section is the core of the pipeline. This section
 defines what is to be done at a high level. It contains a
 sequence of more stage directives for each discrete part of
@@ -262,6 +278,31 @@ You can either directly enter these scripts into a Jenkins job definition or sto
 
 #### Steps
 The steps section contains one or more steps that should run inside a stage directive. The steps section is used to segregate a single or a collection of steps from the rest of the code inside a stage directive.
+```
+steps {
+  sh “make world”
+  echo “Hello World”
+}
+```
+#### Parallel
+Parallel is an in-built function of a pipeline that we use to run nested stages
+parallelly. As we know, Jenkins stages get executed sequentially, and they are
+dependent on each other. But in some cases, you may need to run the stages
+parallel to reduce the execution time of Jenkins ‘Job’. In such cases, we can use
+similar functions, for example: in continuous integration, we can use parallel
+execution for unit testing and code coverage stages.
+The parallel block is supported in both types of the pipeline, i.e., scripted and
+declarative:
+```
+parallel {
+  stage (“Unit testing”) {
+    echo “Unit Testing Execution”
+  }
+  stage(“Code Coverage”) {
+    echo “Code Coverage Execution”
+  }
+}
+```
 
 #### Directives
 Directives are supporting actors that give direction, set conditions, and provide assistance to the steps of your pipeline in order to achieve the required purpose.
