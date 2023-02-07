@@ -14,7 +14,39 @@ Jenkins supports two types of pipelines
 * declarative pipelines and 
 * scripted pipelines.
 
+#### Scripted Pipeline
+ This is a traditional way of writing code for Jenkinsfile or
+Jenkins pipeline. It uses strictly groovy-based syntax. In this way of writing the
+pipeline, we have a lot of control over the pipeline script, and we can mutate it
+as per our use. This pipeline helps to develop complex features in pipeline
+code.
+Here’s an example:
+```
+node {
+  stage(“Hello World Stage”) {
+    echo “Hello World”
+  }
+}
+```
+
 #### Declarative Pipelines
+provides user-friendly syntax to develop Jenkins pipeline. Writing and reading
+pipeline code in this syntax is easier than in the scripted pipeline.
+```
+pipeline {
+  agent any
+    stages {
+      stage (“Hello World Stage”) {
+        steps {
+          echo “Hello World”
+        }
+     }
+  }
+}
+```
+For writing pipelines, we can use the Pipeline Syntax Generator option provided by Jenkins. Once we click on this “Pipeline Syntax” button, it will redirect us to a page where we can generate the pipeline syntaxes.
+
+
 Declarative pipelines contain a pipeline block that defines the entire build process.
 ```
 pipeline
