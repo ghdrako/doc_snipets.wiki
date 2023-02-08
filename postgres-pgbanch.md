@@ -4,6 +4,14 @@
 
 
 With pgbench, you can either use a sample database provided with pgbench or have pgbench run custom queries against an application database.
+
+#### 0. Install
+```
+yum whatprovides pgbench
+yum install postgresql-contrib-13.7-2.module+el8.6.0+15347+b8eabcef.x86_64
+
+```
+
 ### 1. Create database for pgbench test
 ```
 # CREATE DATABASE example;
