@@ -18,6 +18,7 @@ yum install postgresql-contrib-13.7-2.module+el8.6.0+15347+b8eabcef.x86_64
 ```
 ### 2. Setting up the pgbench sample database
 ```
+pgbench -U ebkadm -h 127.0.0.1 -p 5432 -i -s 50 example
 $ pgbench -i -s 50 example  # -i (initialize) option
 ```
 ```
