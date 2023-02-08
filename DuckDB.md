@@ -21,3 +21,9 @@ mydf = pd.DataFrame({'a' : [1, 2, 3]})
 print(duckdb.query("SELECT sum(a) FROM mydf;").fetchall())
 ```
 DuckDB enables users to connect to powerful BI tools like Tableau, Looker, or Superset with standard ODBC or JDBC drivers. Additionally, DuckDB is available in Python, R, Javan, node.JS, Julia, C/C++, and WASM.
+
+DuckDB is optimized for read operations and can also perform updates in a transactional ACID-compliant fashion. It stores data in a compressed columnar format, which provides the best performance for large-scale aggregations.
+
+DuckDB has a vectorized query engine, enabling small batches of data to be analyzed simultaneously via processors supporting SIMD (Simultaneous Instruction on Multiple Data). These small batches are optimized for locality to the CPU, utilizing the L1/L2/L3 caches which have the lowest latency, as opposed to only using main memory.
+
+The SQL engine is extremely thoroughly tested and aims to support PostgreSQL-style SQL, along with some special analytical functions and custom syntax that’s helpful for analysts. You get [window functions](https://duckdb.org/docs/sql/window_functions), [statistical sampling](https://duckdb.org/docs/sql/samples), a good [math library](https://duckdb.org/docs/sql/functions/numeric), and even support for [working with nested data](https://duckdb.org/docs/sql/functions/nested).
