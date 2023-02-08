@@ -1,3 +1,14 @@
+#### List databases
+```
+select oid as database_id,
+       datname as database_name,
+       datallowconn as allow_connect,
+       datconnlimit as connection_limit
+from pg_database
+order by oid;
+```
+
+
 #### List users
 ```
 SELECT usename AS role_name,
