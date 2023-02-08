@@ -39,6 +39,21 @@ What this means is our pgbench_accounts table now has 5,000,000 records. It also
 
 ### 3. Establishing a baseline
 ```
+
+# pgbench -U ebkadm -h 127.0.0.1 -p 5432 -c 10 -j 2 -t 10000 example
+starting vacuum...end.
+transaction type: <builtin: TPC-B (sort of)>
+scaling factor: 50
+query mode: simple
+number of clients: 10
+number of threads: 2
+number of transactions per client: 10000
+number of transactions actually processed: 100000/100000
+latency average = 38.777 ms
+tps = 257.886690 (including connections establishing)
+tps = 257.901055 (excluding connections establishing)
+
+
 # $ pgbench -c 10 -j 2 -t 10000 example
 ```
 ```
