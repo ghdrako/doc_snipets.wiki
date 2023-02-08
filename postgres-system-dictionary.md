@@ -7,8 +7,10 @@ select oid as database_id,
 from pg_database
 order by oid;
 ```
-
-
+#### List installed extensions
+```
+SELECT * FROM pg_extension;
+```
 #### List users
 ```
 SELECT usename AS role_name,
