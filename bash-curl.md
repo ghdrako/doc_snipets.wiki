@@ -49,8 +49,8 @@ curl -k https://example.com:8443/cli/agentCLI -u username:password
 
 ````
 To download the .pem from the server:
-    • that is usually found in /etc/ssl/ if you have access to the server, 
-    • or that you can download, 
+    * that is usually found in /etc/ssl/ if you have access to the server, 
+    * or that you can download, 
 using: 
 ````
 echo "HEAD / HTTP/1.0\n Host: example.com\n\n EOT\n" | 
