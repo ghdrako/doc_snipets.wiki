@@ -1,3 +1,6 @@
+* https://cloud.google.com/sql/docs/postgres/flags#list-flags-postgres # lista flag z info czy restart
+
+
 Cloud SQL automatically creates a VPC peering, so any attempts to login from another peered VPC will not work.
 Cloud SQL is running on VM in Google Managed Enviroment (VPC itd)
 
