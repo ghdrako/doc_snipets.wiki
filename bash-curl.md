@@ -12,25 +12,25 @@ curl http://example.com
 curl ftp://example.com
 ````
 list of curl supported protocols:
-DICT
-FILE
-FTP
-FTPS
-GOPHER
-HTTP
-HTTPS
-IMAP
-IMAPS
-LDAP
-POP3
-RTMP
-RTSP
-SCP
-SFTP
-SMB
-SMBS
-TELNET
-TFTP
+* DICT
+* FILE
+* FTP
+* FTPS
+* GOPHER
+* HTTP
+* HTTPS
+* IMAP
+* IMAPS
+* LDAP
+* POP3
+* RTMP
+* RTSP
+* SCP
+* SFTP
+* SMB
+* SMBS
+* TELNET
+* TFTP
 
 
 ### Wymuszenie tlsv1.3
