@@ -3,6 +3,7 @@
 * https://curlbuilder.com/       # construct curl command line
 * https://everything.curl.dev/   # book
 * https://reqbin.com/curl        # run curl online
+* https://curlconverter.com/     # convert curl to programming language ex python
 
 
 ### Measure latency 
