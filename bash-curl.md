@@ -1,7 +1,8 @@
 ## Curl 
-* https://curl.se/docs/manual.html
-* https://curlbuilder.com/
-* https://everything.curl.dev/
+* https://curl.se/docs/manual.html 
+* https://curlbuilder.com/       # construct curl command line
+* https://everything.curl.dev/   # book
+* https://reqbin.com/curl        # run curl online
 
 
 ### Measure latency 
