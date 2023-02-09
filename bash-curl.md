@@ -2,6 +2,36 @@
 * https://curl.se/docs/manual.html
 * https://everything.curl.dev/
 
+
+### Measure latency 
+* https://sylwit.medium.com/how-to-measure-latency-with-curl-2d3bfc312601
+```
+
+$ curl -o /dev/null -s -w {time_connect}:%{time_starttransfer}:%{time_total}\\n  http://www.google.com
+$ curl -vw "\ndnslookup: %{time_namelookup} | connect: %{time_connect} | appconnect: %{time_appconnect} | pretransfer: %{time_pretransfer} | redirect: %{time_redirect} | starttransfer: %{time_starttransfer} | total: %{time_total} | size: %{size_download}\n" -so /dev/null http://10.222.199.2:5432
+```
+* -w    -  Write out
+
+```
+curl_format.txt:
+\n   
+   namelookup: %{time_namelookup}\n
+      connect: %{time_connect}\n
+   appconnect: %{time_appconnect}\n
+  pretransfer: %{time_pretransfer}\n
+     redirect: %{time_redirect}\n
+starttransfer: %{time_starttransfer}\n
+ — — — — — \n
+        total: %{time_total}\n
+         size: %{size_download}\n
+```
+```
+curl -w "@curl_format.txt" -so /dev/null https://kubernetes.io/
+```
+
+
+
+
 curl has many different supported protocols. However, curl will use HTTP protocol by default if no protocol is provided. 
 ````
 curl example.com
