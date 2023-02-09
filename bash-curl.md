@@ -56,7 +56,7 @@ using:
 echo "HEAD / HTTP/1.0\n Host: example.com\n\n EOT\n" | 
 openssl s_client -prexit -connect example.com:8443 > cert.pem
 ````
-to your computer, keep only the part between BEGIN CERTIFICATE and END CERTIFICATE within the file (including the BEGIN/END lines) and give it as parameter to the --cacert option, you might also download it. Then you'll get to authenticate your server each time you connect!
+to your computer, keep only the part between ``BEGIN CERTIFICATE`` and ``END CERTIFICATE`` within the file (including the BEGIN/END lines) and give it as parameter to the ``--cacert`` option, you might also download it. Then you'll get to authenticate your server each time you connect!
 ````
 curl --cacert cert.pem https://example.com:8443/cli/agentCLI -u username:password
 ````
@@ -83,7 +83,7 @@ ipv6
 curl http://[2a04:4e42::561]/
 curl http://[fdea::1]:8080/
 ```
-url globing -O option
+url globing ``-O`` option
 ```
 curl -O "http://example.com/[1-100].png"
 curl -O "http://example.com/[001-100].png"
@@ -96,7 +96,7 @@ curl "http://{one,two}.example.com" -o "file_#1.txt"  # output reference to glob
 curl "http://{site,host}.host[1-5].example.com" -o "subdir/#1_#2"
 
 ```
-Config file -K/--config option
+Config file ``-K/--config`` option
 ```
 curl -K cmdline.txt http://example.com
 cmdline.txt:
@@ -126,13 +126,13 @@ Progress
 -S / --show-error
 -# / --progress-bar
 ```
-Trace options --trace [filename]
+Trace options ``--trace [filename]``
 ```
 curl --trace dump http://example.com
 curl -v --trace-time http://example.com
 
 ```
-Write out --write-out or -w
+Write out ``--write-out`` or ``-w``
 
 It offers a large range of variables that you can include in the output, variables that have been set with values and information from the transfer.
 ```
@@ -143,7 +143,7 @@ curl -w "Type: %{content_type}\nCode: %{response_code}\n" http://example.com # v
 string and that variable will then be substituted by the correct value
 
 ```
-Storing downloads -o
+Storing downloads ``-o``
 ```
 curl -o output.html http://example.com/
 curl -o /tmp/index.html http://example.com/
@@ -266,7 +266,7 @@ jo -p name=jo n=17 | curl --json @- https://example.com/ | jq
 ```
 
 ### Conver to GET
--G or --get option, which takes all data you have specified with the different -d variants and appends that data to the inputted URL e.g. http://example.com separated with a '?' and then makes curl send a GET instead
+``-G`` or ``--get`` option, which takes all data you have specified with the different -d variants and appends that data to the inputted URL e.g. http://example.com separated with a '?' and then makes curl send a GET instead
 ```
 curl -G --data-urlencode "name=daniel stenberg" https://example.com/
 ```
