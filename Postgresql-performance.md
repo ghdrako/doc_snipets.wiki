@@ -10,6 +10,13 @@ select * from pg_settings;
 TABLE pg_settings ;
 select * from pg_file_settings ;
 TABLE pg_file_settings ;
+
+select pg_size_bytes(setting) * 8192/1024/1024
+   from pg_settings
+   where name = 'shared_buffers';
+
+select p.*,case unit from pg_settings p where p.name in ('shared_buffers','wal_buffers','effective_cache_size','work_mem','maintenance_work_mem');
+
 ```
 #### shared_buffers
 
