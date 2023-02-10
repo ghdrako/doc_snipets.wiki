@@ -46,7 +46,7 @@ grant ALL on orders to auditor ;
 ```
 By the above grant we enable full SELECT, INSERT, UPDATE and DELETE logging on table orders. 
 
-One caveat with OBJECT logging is that TRUNCATEs are not logged. We have to resort to SESSION logging for this. But in this case we end up getting all WRITE activity for all tables.
+**One caveat with OBJECT logging is that TRUNCATEs are not logged. We have to resort to SESSION logging for this. But in this case we end up getting all WRITE activity for all tables.**
 
 Another thing to keep in mind is that in the case of inheritance if we GRANT access to the auditor on some child table, and not the parent,** actions on the parent table which translate to actions on rows of the child table will not be logged.**
 
