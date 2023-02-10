@@ -27,7 +27,7 @@ pgaudit.log = 'all, -misc'
 pgaudit.log_relation = 'on'
 pgaudit.log_parameter = 'on'
 ```
-Using session audit logging will give us audit log entries for all operations belonging to the classes defined by pgaudit.log parameter on all tables.
+Using session audit logging will give us audit log entries for all operations belonging to the classes defined by ``pgaudit.log`` parameter on all tables.
 
 #### Object audit logging
 Gives us fine grained criteria to selected tables/columns via the PostgreSQL’s privilege system. In order to start using Object audit logging we must first configure the ``pgaudit.role`` parameter which defines the master role that pgaudit will use. **It makes sense not to give this user any login rights.**
