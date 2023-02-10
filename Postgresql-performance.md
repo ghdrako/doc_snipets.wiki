@@ -3,6 +3,7 @@
 * https://pgtune.leopard.in.ua/#/   # calculate tunning settings for postgres
 * https://sites.google.com/site/itmyshare/database-tips-and-examples/postgres/useful-sqls-to-check-contents-of-postgresql-shared_buffer
 * http://www.fibrevillage.com/database/134-useful-sqls-to-check-contents-of-postgresql-shared-buffer
+* https://www.postgresql.org/docs/current/runtime-config-resource.html
 ```
 SHOW ALL ;
 select * from pg_settings;
