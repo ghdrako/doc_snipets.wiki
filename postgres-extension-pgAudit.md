@@ -6,19 +6,19 @@
 
 
 Generally with pgaudit we can have two modes of operation or use them combined:
-* SESSION audit logging
-* OBJECT audit logging
+* ``SESSION`` audit logging
+* ``OBJECT`` audit logging
 
 #### Session audit logging 
 Supports most DML, DDL, privilege and misc commands via classes:
-* READ (select, copy from)
-* WRITE (insert, update, delete, truncate, copy to)
-* FUNCTION (function calls and DO blocks)
-* ROLE (grant, revoke, create/alter/drop role)
-* DDL (all DDL except those in ROLE)
-* MISC (discard, fetch, checkpoint, vacuum)
+* ``READ`` (select, copy from)
+* ``WRITE`` (insert, update, delete, truncate, copy to)
+* ``FUNCTION`` (function calls and DO blocks)
+* ``ROLE`` (grant, revoke, create/alter/drop role)
+* ``DDL`` (all DDL except those in ROLE)
+* ``MISC`` (discard, fetch, checkpoint, vacuum)
 
-Metaclass “all” includes all classes. – excludes a class.
+Metaclass ``all`` includes all classes. – excludes a class.
 
 Example - configure Session audit logging for all except MISC
 ```
