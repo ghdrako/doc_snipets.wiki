@@ -177,4 +177,11 @@ SELECT
   clock_timestamp(),
   pg_sleep(1),
   clock_timestamp();
+
+SELECT 
+  clock_timestamp(),
+  pg_sleep(.5),
+  clock_timestamp(),
+  pg_sleep(.5),
+  clock_timestamp();
 ```
