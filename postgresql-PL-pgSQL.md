@@ -1,4 +1,6 @@
 https://www.postgresql.org/docs/current/plpgsql.html
+https://database.guide/how-pg_sleep-works-in-postgresql/
+
 ### Storage function
 ```
 CREATE FUNCTION repeat(times integer, s text)
@@ -158,4 +160,21 @@ testdb=> DO $code$
 
 INFO:  This is the 1 time I say HELLO!
 INFO:  This is the 2 time I say...
+```
+#### pg_sleep pg_sleep_for pg_sleep_until
+```
+DO $$ BEGIN PERFORM pg_sleep(10); END $$;
+SELECT pg_sleep(10);
+SELECT pg_sleep_for('10 seconds');
+SELECT pg_sleep_until('today 21:45');
+SELECT pg_sleep_until('tomorrow 03:00');
+```
+```
+\x
+SELECT 
+  clock_timestamp(),
+  pg_sleep(1),
+  clock_timestamp(),
+  pg_sleep(1),
+  clock_timestamp();
 ```
