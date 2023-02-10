@@ -5,6 +5,10 @@
 * https://severalnines.com/blog/how-to-audit-postgresql-database/
 
 
+###  Settings
+Settings can be specified globally (in postgresql.conf or using ``ALTER SYSTEM ... SET``), at the database level (using ``ALTER DATABASE ... SET``), or at the role level (using ``ALTER ROLE ... SET``). Note that settings are not inherited through normal role inheritance and ``SET ROLE`` will not alter a user's pgAudit settings. This is a limitation of the roles system and not inherent to pgAudit.
+
+
 Generally with pgaudit we can have two modes of operation or use them combined:
 * ``SESSION`` audit logging
 * ``OBJECT`` audit logging
