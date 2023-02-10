@@ -6,7 +6,7 @@
 
 
 ###  Settings
-Settings can be specified 
+Settings can be specified:
 * globally (in ``postgresql.conf`` or using ``ALTER SYSTEM ... SET``), 
 * at the database level (using ``ALTER DATABASE ... SET``), or 
 * at the role level (using ``ALTER ROLE ... SET``). 
