@@ -15,6 +15,8 @@ select pg_size_bytes(setting) * 8192/1024/1024
    from pg_settings
    where name = 'shared_buffers';
 
+select current_setting('block_size');
+
 select p.*,case unit from pg_settings p where p.name in ('shared_buffers','wal_buffers','effective_cache_size','work_mem','maintenance_work_mem');
 
 ```
