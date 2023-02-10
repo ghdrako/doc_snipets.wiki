@@ -3,6 +3,7 @@
 * https://cloud.google.com/sql/docs/postgres/pg-audit
 * https://severalnines.com/blog/postgresql-audit-logging-best-practices/
 * https://severalnines.com/blog/how-to-audit-postgresql-database/
+* https://www.postgresql.org/docs/15/runtime-config-logging.html#RUNTIME-CONFIG-SEVERITY-LEVELS
 
 
 ###  Settings
