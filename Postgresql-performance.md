@@ -1,6 +1,15 @@
 ### Parameters
 * https://www.crunchydata.com/blog/optimize-postgresql-server-performance
 * https://pgtune.leopard.in.ua/#/   # calculate tunning settings for postgres
+* https://sites.google.com/site/itmyshare/database-tips-and-examples/postgres/useful-sqls-to-check-contents-of-postgresql-shared_buffer
+* http://www.fibrevillage.com/database/134-useful-sqls-to-check-contents-of-postgresql-shared-buffer
+```
+SHOW ALL ;
+select * from pg_settings;
+TABLE pg_settings ;
+select * from pg_file_settings ;
+TABLE pg_file_settings ;
+```
 #### shared_buffers
 
 PostgreSQL uses 'double buffering', meaning that PostgreSQL uses its own internal buffer as well as kernel buffered IO. In short, this means that data is stored in memory twice.
