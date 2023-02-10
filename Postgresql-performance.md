@@ -1,3 +1,50 @@
+### Parameters
+* https://www.crunchydata.com/blog/optimize-postgresql-server-performance
+* https://pgtune.leopard.in.ua/#/   # calculate tunning settings for postgres
+#### shared_buffers
+
+PostgreSQL uses 'double buffering', meaning that PostgreSQL uses its own internal buffer as well as kernel buffered IO. In short, this means that data is stored in memory twice.
+
+Generally speaking, the value for ``shared_buffers`` should be **roughly 25% of the total system RAM for a dedicated DB server**. The value for ``shared_buffers`` should never be set to reserve all of the system RAM for PostgreSQL. A value over 25% of the system RAM can be useful if, for example, it is set such that the entire database working set of data can fit in cache, as this would greatly reduce the amount of time reading from disk.
+
+#### wal_buffers
+
+Write-Ahead Logging (WAL) is a standard method for ensuring integrity of data. Much like in the shared_buffers setting, PostgreSQL writes WAL records into buffers and then these buffers are flushed to disk.
+
+The default size of the buffer is set by the  [wal_buffers](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-WAL-BUFFERS) setting- initially at 16MB. If the system being tuned has a large number of concurrent connections, then a higher value for  wal_buffers can provide better performance.
+
+#### effective_cache_size
+
+The effective_cache_size value provides a 'rough estimate' of the number of how much memory is available for disk caching by the operating system and within the database itself, after taking into account what's used by the OS itself and other applications.
+
+This value is used only by the PostgreSQL query planner to figure out whether plans it's considering would be expected to fit in RAM or not. As such, it's a bit of a fuzzy number to define for general use cases.
+
+A conservative value for  effective_cache_size  would be 1/2 of the total memory available on the system. Most commonly, the value is set to 75% of the total system memory on a dedicated DB server, but can vary depending on the specific discrete needs on a particular server workload.
+
+If the value for effective_cache_size  is too low, then the query planner may decide not to use some indexes, even if they would help greatly increase query speed.
+
+#### work_mem
+
+The value of [work_mem](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-WORK-MEM) is used for complex sort operations, and defines the maximum amount of memory to be used for intermediate results, such as hash tables, and for sorting.
+
+Important to ensure that the  work_mem  value is not set too high - because the system will try to allocate  ``work_mem``  several times over for each concurrent sort operation.
+
+Because of this important caveat, it's ideal to set the global value for  work_mem at a relatively low value, and then alter any specific queries themselves to use a higher  work_mem  value:
+```
+SET LOCAL work_mem = '256MB';
+SELECT * FROM db ORDER BY LOWER(name);
+```
+#### maintenance_work_mem
+
+While  work_mem  specifies how much memory is used for complex sort operations, [maintenance_work_mem](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-MAINTENANCE-WORK-MEM)  specifies how much memory is used for routine maintenance tasks, such as VACUUM, CREATE INDEX, and similar.
+
+Unlike  work_mem, however, only one of these maintenance operations can be executed at a time by a database session. As a result, most systems do not have many of these processes running concurrently, so it's typically safe to set this value much larger than work_mem, as the larger amounts of available memory could improve the performance of vacuuming and database dump restores.
+
+The default value for  maintenance_work_mem  is 64MB.
+
+
+
+
 ### Query plan
 
 explain (analyze) select * from users where customer_id < 'ID_HERE'::uuid
