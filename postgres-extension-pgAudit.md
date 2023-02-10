@@ -1,20 +1,81 @@
 * https://www.pgaudit.org/
 * https://github.com/pgaudit/pgaudit/blob/master/README.md
 * https://cloud.google.com/sql/docs/postgres/pg-audit
+* https://severalnines.com/blog/postgresql-audit-logging-best-practices/
+* https://severalnines.com/blog/how-to-audit-postgresql-database/
+
+
+Generally with pgaudit we can have two modes of operation or use them combined:
+* SESSION audit logging
+* OBJECT audit logging
+
+#### Session audit logging 
+Supports most DML, DDL, privilege and misc commands via classes:
+* READ (select, copy from)
+* WRITE (insert, update, delete, truncate, copy to)
+* FUNCTION (function calls and DO blocks)
+* ROLE (grant, revoke, create/alter/drop role)
+* DDL (all DDL except those in ROLE)
+* MISC (discard, fetch, checkpoint, vacuum)
+
+Metaclass “all” includes all classes. – excludes a class.
+
+Example - configure Session audit logging for all except MISC
+```
+pgaudit.log_catalog = off
+pgaudit.log = 'all, -misc'
+pgaudit.log_relation = 'on'
+pgaudit.log_parameter = 'on'
+```
+Using session audit logging will give us audit log entries for all operations belonging to the classes defined by pgaudit.log parameter on all tables.
+
+#### Object audit logging
+Gives us fine grained criteria to selected tables/columns via the PostgreSQL’s privilege system. In order to start using Object audit logging we must first configure the ``pgaudit.role`` parameter which defines the master role that pgaudit will use. **It makes sense not to give this user any login rights.**
+```
+CREATE ROLE auditor;
+ALTER ROLE auditor WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB NOLOGIN NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 0;
+```
+The we specify this value for ``pgaudit.role`` in ``postgresql.conf``:
+```
+pgaudit.log = none # no need for extensive SESSION logging
+pgaudit.role = auditor
+```
+Pgaudit OBJECT logging will work by finding if user auditor is granted (directly or inherited) the right to execute the specified action performed on the relations/columns used in a statement. So if we need to ignore all tables, but have detailed logging to table orders, this is the way to do it:
+```
+grant ALL on orders to auditor ;
+```
+By the above grant we enable full SELECT, INSERT, UPDATE and DELETE logging on table orders. 
+
+One caveat with OBJECT logging is that TRUNCATEs are not logged. We have to resort to SESSION logging for this. But in this case we end up getting all WRITE activity for all tables.
+
+Another thing to keep in mind is that in the case of inheritance if we GRANT access to the auditor on some child table, and not the parent,** actions on the parent table which translate to actions on rows of the child table will not be logged.**
+
+
 
 Since logs are generally stored with the OS this may lead to disk space being exhausted very quickly. In cases where it is not possible to limit audit logging to certain tables, be sure to assess the performance impact while testing and allocate plenty of space on the log volume. This may also be true for OLTP environments. Even if the insert volume is not as high, the performance impact of audit logging may still noticeably affect latency.
 
 To limit the number of relations audit logged for SELECT and DML statements, consider using object audit logging (see [Object Auditing](https://github.com/pgaudit/pgaudit/blob/master/README.md#object-audit-logging)). Object audit logging allows selection of the relations to be logged allowing for reduction of the overall log volume. However, when new relations are added they must be explicitly added to object audit logging. A programmatic solution where specified tables are excluded from logging and all others are included may be a good option in this case.
 
 #### Install
-1. The pgAudit extension must be loaded in [shared_preload_libraries](http://www.postgresql.org/docs/15/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES).
+0. Install extension
+```
+$ yum install pgaudit14_12
+```
+1. The pgAudit extension must be loaded in [shared_preload_libraries](http://www.postgresql.org/docs/15/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES). It will need restart instance.
+```
+shared_preload_libraries = 'pgaudit, pg_stat_statements'
+```
+
 2. ``CREATE EXTENSION pgaudit`` - The extension installs event triggers which add additional auditing for DDL. pgAudit will work without the extension installed but DDL statements will not have information about the object type and name.
+```
+CREATE EXTENSION pgaudit;
+```
 3. pgaudit.log
 ```
 set pgaudit.log = 'read, ddl';
 
 ```
-
+Verify pbAudit configuration:
 ```
 SELECT name,setting FROM pg_settings WHERE name LIKE 'pgaudit%';
 ```
