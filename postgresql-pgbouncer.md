@@ -3,7 +3,10 @@
 [pgBouncer](https://www.pgbouncer.org/) is an open-source connection pooling application that helps manage connection usage for high-traffic applications. PostgreSQL creates one new process (not thread) per connection.
 
 New connection creates a new backend process.
-server side connection pooler1. Install PgBouncer
+server side connection pooler
+### Install
+```
+1. Install PgBouncer
 sudo yum install -y pgbouncer2. Folder permissions to postgres user
 chown postgres:postgres /etc/pgbouncer/ -R
 
@@ -48,5 +51,4 @@ client_login_timeout = 60
 5. Start PgBouncer service
 systemctl start pgbouncer
 ```
-#### Instalation
-```
+
