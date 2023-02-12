@@ -1,1 +1,52 @@
+* https://medium.com/swlh/pgbouncer-installation-configuration-and-use-cases-for-better-performance-1806316f3a22
+
 [pgBouncer](https://www.pgbouncer.org/) is an open-source connection pooling application that helps manage connection usage for high-traffic applications. PostgreSQL creates one new process (not thread) per connection.
+
+New connection creates a new backend process.
+server side connection pooler1. Install PgBouncer
+sudo yum install -y pgbouncer2. Folder permissions to postgres user
+chown postgres:postgres /etc/pgbouncer/ -R
+
+3. Create Service file for PgBouncer and paste config into it
+vi /usr/lib/systemd/system/pgbouncer.service[Unit]
+Description=A lightweight connection pooler for PostgreSQL
+Documentation=man:pgbouncer(1)
+After=syslog.target network.target[Service]
+RemainAfterExit=yesUser=postgres
+Group=postgres# Path to the init file
+Environment=BOUNCERCONF=/etc/pgbouncer/pgbouncer.iniExecStart=/usr/bin/pgbouncer -q ${BOUNCERCONF}
+ExecReload=/usr/bin/pgbouncer -R -q ${BOUNCERCONF}# Give a reasonable amount of time for the server to start up/shut down
+TimeoutSec=300[Install]
+WantedBy=multi-user.target
+4. Open PgBouncer config/init file and paste the config below
+[databases]
+* = port=5432 auth_user=postgres[pgbouncer]
+logfile = pgbouncer.log
+pidfile = pgbouncer.pid
+listen_addr = 0.0.0.0
+listen_port = 6432
+auth_type = hba
+auth_hba_file = /path/to/pg_hba.conf
+admin_users = postgres
+stats_users = postgres
+pool_mode = session
+ignore_startup_parameters = extra_float_digits
+max_client_conn = 200
+default_pool_size = 50
+reserve_pool_size = 25
+reserve_pool_timeout = 3
+server_lifetime = 300
+server_idle_timeout = 120
+server_connect_timeout = 5
+server_login_retry = 1
+query_timeout = 60
+query_wait_timeout = 60
+client_idle_timeout = 60
+client_login_timeout = 60
+
+
+5. Start PgBouncer service
+systemctl start pgbouncer
+```
+#### Instalation
+```
