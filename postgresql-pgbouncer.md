@@ -7,7 +7,9 @@ server side connection pooler
 ### Install
 ```
 1. Install PgBouncer
-sudo yum install -y pgbouncer2. Folder permissions to postgres user
+sudo yum install -y pgbouncer
+
+2. Folder permissions to postgres user
 chown postgres:postgres /etc/pgbouncer/ -R
 
 3. Create Service file for PgBouncer and paste config into it
@@ -21,6 +23,7 @@ Environment=BOUNCERCONF=/etc/pgbouncer/pgbouncer.iniExecStart=/usr/bin/pgbouncer
 ExecReload=/usr/bin/pgbouncer -R -q ${BOUNCERCONF}# Give a reasonable amount of time for the server to start up/shut down
 TimeoutSec=300[Install]
 WantedBy=multi-user.target
+
 4. Open PgBouncer config/init file and paste the config below
 [databases]
 * = port=5432 auth_user=postgres[pgbouncer]
@@ -47,8 +50,9 @@ query_wait_timeout = 60
 client_idle_timeout = 60
 client_login_timeout = 60
 
-
 5. Start PgBouncer service
 systemctl start pgbouncer
 ```
+
+The last part of the config is PgBouncer config/init file(pgbouncer.ini). There are some different types of authentication for PgBouncer.
 
