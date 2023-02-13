@@ -60,6 +60,8 @@ systemctl start pgbouncer
 
 The last part of the config is PgBouncer ``config/init file(pgbouncer.ini)``. There are some different types of authentication for PgBouncer.
 
+* https://www.pgbouncer.org/config.html#authentication-settings
+
 Let’s consider the default ``auth_file = users.txt``.
 
 #### md5 : Default auth method for PgBouncer.
