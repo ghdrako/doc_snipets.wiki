@@ -108,10 +108,21 @@ ALTER SYSTEM SET pgaudit.log_parameter = 'on';
 SELECT pg_reload_conf();
 ```
 
-Verify pbAudit configuration:
+4. Verify pbAudit configuration:
 ```
 SELECT name,setting FROM pg_settings WHERE name LIKE 'pgaudit%';
 ```
+5. Configures log record to include user and host
+```
+$ alter system set log_line_prefix to '%m [%p] %u %h';
+$ select pg_reload_conf();
+```
+This GUC variable will change all log lines of PostgreSQL, not only
+pgaudit's.
+
+* https://github.com/pgaudit/pgaudit#format
+* https://www.postgresql.org/docs/10/static/runtime-config-logging.html#guc-log-line-prefix
+
 
 Opis parametrow w https://github.com/pgaudit/pgaudit/blob/master/README.md
 
