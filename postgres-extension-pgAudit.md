@@ -99,6 +99,15 @@ set pgaudit.log = 'read, ddl';
 $ set pg_audit.log = 'all';
 $ set pg_audit.log_relation = on;
 ```
+
+```
+ALTER SYSTEM SET pgaudit.log_catalog = off;
+ALTER SYSTEM SET pgaudit.log = 'all, -misc';
+ALTER SYSTEM SET pgaudit.log_relation = 'on';
+ALTER SYSTEM SET pgaudit.log_parameter = 'on';
+SELECT pg_reload_conf();
+```
+
 Verify pbAudit configuration:
 ```
 SELECT name,setting FROM pg_settings WHERE name LIKE 'pgaudit%';
