@@ -5,14 +5,16 @@
 New connection creates a new backend process.
 server side connection pooler
 ### Install
-```
 1. Install PgBouncer
+```
 sudo yum install -y pgbouncer
-
+```
 2. Folder permissions to postgres user
+```
 chown postgres:postgres /etc/pgbouncer/ -R
-
+```
 3. Create Service file for PgBouncer and paste config into it
+```
 vi /usr/lib/systemd/system/pgbouncer.service[Unit]
 Description=A lightweight connection pooler for PostgreSQL
 Documentation=man:pgbouncer(1)
@@ -23,8 +25,9 @@ Environment=BOUNCERCONF=/etc/pgbouncer/pgbouncer.iniExecStart=/usr/bin/pgbouncer
 ExecReload=/usr/bin/pgbouncer -R -q ${BOUNCERCONF}# Give a reasonable amount of time for the server to start up/shut down
 TimeoutSec=300[Install]
 WantedBy=multi-user.target
-
-4. Open PgBouncer config/init file and paste the config below
+```
+4. Open PgBouncer ``config/init`` file and paste the config below - https://www.pgbouncer.org/config.html
+```
 [databases]
 * = port=5432 auth_user=postgres[pgbouncer]
 logfile = pgbouncer.log
@@ -49,10 +52,34 @@ query_timeout = 60
 query_wait_timeout = 60
 client_idle_timeout = 60
 client_login_timeout = 60
-
+```
 5. Start PgBouncer service
+```
 systemctl start pgbouncer
 ```
 
-The last part of the config is PgBouncer config/init file(pgbouncer.ini). There are some different types of authentication for PgBouncer.
+The last part of the config is PgBouncer ``config/init file(pgbouncer.ini)``. There are some different types of authentication for PgBouncer.
 
+Let’s consider the default ``auth_file = users.txt``.
+
+#### md5 : Default auth method for PgBouncer.
+1.Run the query below.
+```
+    SELECT CONCAT('"',pg_shadow.usename, '" "', passwd, '"') FROM pg_shadow;
+```   
+2.Copy output and paste into ``/etc/pgbouncer/users.txt``
+3.In ``pgbouncer.ini`` make changes below
+```
+    auth_type = md5
+    auth_file = /etc/pgbouncer/userlist.txt
+```
+
+#### hba
+Don't forget to delete replication db configurations in your ''hba.conf'' file, because **pgbouncer doesn’t support replication**. You can use a fake ''hba.conf'' file instead of your original file.
+
+1. Check your pg_hba.conf and comment replication db parts. After that make sure that PgBouncer can parse it.
+2. In ‘pgbouncer.ini’ make changes below
+```
+auth_type = hba
+auth_file = /path/to/pg_hba.conf
+```
