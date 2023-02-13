@@ -117,8 +117,8 @@ $ select pg_reload_conf();
 $ grant auditor to myuser;
 $ grant select secret_col on test2 to auditor;  # audit specific column in table
 $ select id from test2; # will not be loged
-select secret_col from test2; # will be loged
-select * from test2; # will be loged
+$ select secret_col from test2; # will be loged
+$ select * from test2; # will be loged
 ```
 ### CloudSQL
 The steps for audit logging using the pgAudit extension include:
