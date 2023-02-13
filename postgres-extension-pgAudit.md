@@ -4,6 +4,7 @@
 * https://severalnines.com/blog/postgresql-audit-logging-best-practices/
 * https://severalnines.com/blog/how-to-audit-postgresql-database/
 * https://www.postgresql.org/docs/15/runtime-config-logging.html#RUNTIME-CONFIG-SEVERITY-LEVELS
+* https://git.postgresql.org/gitweb/?p=postgresql.git;a=commitdiff;h=e5f1a4f1e350f1e72531d032eaa9095ba5baeb51
 
 
 ###  Settings
