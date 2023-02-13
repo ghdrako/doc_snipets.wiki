@@ -94,7 +94,10 @@ CREATE EXTENSION pgaudit;
 3. pgaudit.log
 ```
 set pgaudit.log = 'read, ddl';
-
+```
+```
+$ set pg_audit.log = 'all';
+$ set pg_audit.log_relation = on;
 ```
 Verify pbAudit configuration:
 ```
@@ -106,8 +109,17 @@ Opis parametrow w https://github.com/pgaudit/pgaudit/blob/master/README.md
 Object audit logging logs statements that affect a particular relation. Only SELECT, INSERT, UPDATE and DELETE commands are supported. TRUNCATE is not included in object audit logging.
 
 Object audit logging is intended to be a finer-grained replacement for pgaudit.log = 'read, write'.
-
-
+```
+$ create role auditor;
+$ grant select, insert, update, delete on test to auditor;
+$ ALTER SYSTEM set pg_audit.role = 'auditor';
+$ select pg_reload_conf();
+$ grant auditor to myuser;
+$ grant select secret_col on test2 to auditor;  # audit specific column in table
+$ select id from test2; # will not be loged
+select secret_col from test2; # will be loged
+select * from test2; # will be loged
+```
 ### CloudSQL
 The steps for audit logging using the pgAudit extension include:
 1. Enabling the cloudsql.enable_pgaudit flag in Cloud SQL - Note: Changing the value of the cloudsql.enable_pgaudit flag [restarts](https://cloud.google.com/sql/docs/postgres/start-stop-restart-instance#restart) the instance.
