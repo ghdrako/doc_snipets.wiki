@@ -2,6 +2,8 @@
 
 [pgBouncer](https://www.pgbouncer.org/) is an open-source connection pooling application that helps manage connection usage for high-traffic applications. PostgreSQL creates one new process (not thread) per connection.
 
+pgbouncer is a PostgreSQL connection pooler. Any target application can be connected to pgbouncer as if it were a PostgreSQL server, and pgbouncer will create a connection to the actual server, or it will reuse one of its existing connections.
+
 New connection creates a new backend process.
 server side connection pooler
 ### Install
