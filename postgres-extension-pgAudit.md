@@ -166,6 +166,8 @@ In the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-
 Alternatively, you can use the following query to show all pgAudit logs for a given Cloud SQL project:
 ```
 resource.type="cloudsql_database"
+resource.labels.database_id="<project-name>:<instance-name>"
 logName="projects/<your-project-name>/logs/cloudaudit.googleapis.com%2Fdata_access"
 protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry"
+protoPayload.request.user="<user_name>"
 ```
