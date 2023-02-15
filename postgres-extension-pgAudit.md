@@ -83,8 +83,10 @@ $ yum install pgaudit14_12
 shared_preload_libraries = 'pgaudit, pg_stat_statements'
 ```
 ```
+$ psql -c "show shared_preload_libraries;" # checked first what is the shared_preload_libraries, because if there was anything there (like pg_stat_statements), I should keep it and set new value accordingly.
 $ psql -c "alter system set shared_preload_libraries = 'pg_audit';"
-$ pg_ctl restart
+$ pg_ctl restart # or $ sudo systemctl restart postgresql.service
+$ psql -c 'show shared_preload_libraries'
 ```
 
 2. ``CREATE EXTENSION pgaudit`` - The extension installs event triggers which add additional auditing for DDL. pgAudit will work without the extension installed but DDL statements will not have information about the object type and name.
