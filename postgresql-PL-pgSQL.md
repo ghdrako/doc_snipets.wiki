@@ -1,6 +1,16 @@
 https://www.postgresql.org/docs/current/plpgsql.html
 https://database.guide/how-pg_sleep-works-in-postgresql/
 
+### Testing
+https://pgtap.org/
+
+
+
+PL/pgSQL runs in same process as PostgreSQL core database engine and it use same data types.
+
+functions (a body of function) can be changed 100% safely (without any unavailability). Invalidation of cached function syntax trees works perfect. 
+
+
 ### Storage function
 ```
 CREATE FUNCTION repeat(times integer, s text)
