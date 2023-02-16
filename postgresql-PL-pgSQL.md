@@ -1,5 +1,6 @@
-https://www.postgresql.org/docs/current/plpgsql.html
-https://database.guide/how-pg_sleep-works-in-postgresql/
+* https://www.postgresql.org/docs/current/plpgsql.html
+* https://database.guide/how-pg_sleep-works-in-postgresql/
+* https://www.postgresqltutorial.com/postgresql-plpgsql/
 
 ### Testing
 https://pgtap.org/
