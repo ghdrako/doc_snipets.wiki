@@ -263,3 +263,9 @@ SELECT
   pg_sleep(.5),
   clock_timestamp();
 ```
+
+### Views
+
+To prevent users from the insert or update a row that not visible through the view, you use the ``WITH CHECK OPTION`` clause when creating the view.  ''WITH CASCADED CHECK OPTION'' -  checked the view-defining condition of view and also all the underlying views. To check the view-defining condition of the view that you insert or update, you use the ``WITH LOCAL CHECK OPTION``.
+
+
