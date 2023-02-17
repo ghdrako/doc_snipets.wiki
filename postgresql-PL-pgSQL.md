@@ -1,6 +1,7 @@
 * https://www.postgresql.org/docs/current/plpgsql.html
 * https://database.guide/how-pg_sleep-works-in-postgresql/
 * https://www.postgresqltutorial.com/postgresql-plpgsql/
+* https://www.postgresql.org/docs/current/plpgsql.html
 
 ### Testing
 https://pgtap.org/
@@ -148,7 +149,10 @@ END; $$;
 
 
 ```
-
+### Trigger
+To create a new trigger in PostgreSQL, you follow these steps:
+* First, create a trigger function using [CREATE FUNCTION](https://www.postgresqltutorial.com/postgresql-create-function/) statement.
+* Second, bind the trigger function to a table by using CREATE TRIGGER statement.
 
 
 
