@@ -152,9 +152,72 @@ END; $$;
 ### Trigger
 To create a new trigger in PostgreSQL, you follow these steps:
 * First, create a trigger function using [CREATE FUNCTION](https://www.postgresqltutorial.com/postgresql-create-function/) statement.
+```
+CREATE FUNCTION trigger_function() 
+   RETURNS TRIGGER 
+   LANGUAGE PLPGSQL
+AS $$
+BEGIN
+   -- trigger logic
+END;
+$$
+```
 * Second, bind the trigger function to a table by using CREATE TRIGGER statement.
+```
+CREATE TRIGGER trigger_name 
+   {BEFORE | AFTER} { event }
+   ON table_name
+   [FOR [EACH] { ROW | STATEMENT }]
+       EXECUTE PROCEDURE trigger_function
+```
+ The event can be INSERT , DELETE, UPDATE or TRUNCATE.
 
+Example
+```
+CREATE OR REPLACE FUNCTION log_last_name_changes()
+  RETURNS TRIGGER 
+  LANGUAGE PLPGSQL
+  AS
+$$
+BEGIN
+	IF NEW.last_name <> OLD.last_name THEN
+		 INSERT INTO employee_audits(employee_id,last_name,changed_on)
+		 VALUES(OLD.id,OLD.last_name,now());
+	END IF;
 
+	RETURN NEW;
+END;
+$$
+
+CREATE TRIGGER last_name_changes
+  BEFORE UPDATE
+  ON employees
+  FOR EACH ROW
+  EXECUTE PROCEDURE log_last_name_changes();
+```
+Rename trigger
+```
+ALTER TRIGGER trigger_name
+ON table_name 
+RENAME TO new_trigger_name;
+```
+
+```
+\dS <table_name> -- view all triggers associated with a table
+```
+
+PostgreSQL doesn’t support the OR REPLACE statement that allows you to modify the trigger definition like the function that will be executed when the trigger is fired.
+
+In order to do so, you can use the DROP TRIGGER and CREATE TRIGGER statements.
+
+Disable/enable trigger
+```
+ALTER TABLE table_name
+DISABLE TRIGGER trigger_name | ALL
+
+ALTER TABLE table_name
+ENABLE TRIGGER trigger_name | ALL
+```
 
 ### Iterations
 * unconditional loop, which is repeated infinitely until an explicit EXIT is invoked. EXIT forces the current loop to stop immediately and can be subject to a Boolean condition specified by a WHEN predicate
