@@ -13,7 +13,7 @@ For the languages supplied with the standard distribution, it is only necessary 
 language sql | language pl/pgsql
 ------------ | ------------------
 For simple scalar queries.  | dynamic SQL, where you build and [EXECUTE](https://www.postgresql.org/docs/current/plpgsql-tatements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN) statements dynamically.
-can only use pure SQL | 
+can only use pure SQL |  has loops, variables, error/exception handling, etc. Not all SQL is valid PL/PgSQL - as you discovered, for example, you can't use SELECT without INTO or RETURN QUERY. PL/PgSQL may also be used in DO blocks for one-shot procedures.
 may be inlined |
 single (or very few) calls per session. |  called repeatedly - [query plans can be cached for all SQL statements inside pl/pgsql function](https://www.postgresql.org/docs/current/plpgsql-implementation.html#PLPGSQL-PLAN-CACHING) - they are treated like prepared statements, the plan is cached for repeated calls within the same session
 | For [trigger functions](https://www.postgresql.org/docs/current/plpgsql-trigger.html).
@@ -21,9 +21,11 @@ ll statements in SQL functions are parsed at once | functions plan and execute e
 
 ```
 create or replace function f1(istr  varchar)
- returns text as $$ 
+ returns text as $func$ 
  select 'hello! '::varchar || istr;
- $$ language sql;
+ $func$ language sql;
+
+SELECT * FROM f1('ala');
 ```
 
 ```
