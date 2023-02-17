@@ -19,7 +19,22 @@ single (or very few) calls per session. |  called repeatedly - [query plans can 
 | For [trigger functions](https://www.postgresql.org/docs/current/plpgsql-trigger.html).
 ll statements in SQL functions are parsed at once | functions plan and execute each statement sequentially (like a prepared statement).
 
+```
+create or replace function f1(istr  varchar)
+ returns text as $$ 
+ select 'hello! '::varchar || istr;
+ $$ language sql;
+```
 
+```
+CREATE FUNCTION f2(istr varchar)
+  RETURNS text AS
+$func$
+BEGIN
+   RETURN 'hello! ';  -- defaults to type text anyway
+END
+$func$ LANGUAGE plpgsql;
+```
 
 
 ### Testing
