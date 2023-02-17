@@ -15,7 +15,9 @@ language sql | language pl/pgsql
 For simple scalar queries.  | dynamic SQL, where you build and [EXECUTE](https://www.postgresql.org/docs/current/plpgsql-tatements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN) statements dynamically.
 can only use pure SQL | 
 may be inlined |
-single (or very few) calls per session. |  called repeatedly - [query plans can be cached for all SQL statements inside](https://www.postgresql.org/docs/current/plpgsql-implementation.html#PLPGSQL-PLAN-CACHING)
+single (or very few) calls per session. |  called repeatedly - [query plans can be cached for all SQL statements inside pl/pgsql function](https://www.postgresql.org/docs/current/plpgsql-implementation.html#PLPGSQL-PLAN-CACHING) - they are treated like prepared statements, the plan is cached for repeated calls within the same session
+| For [trigger functions](https://www.postgresql.org/docs/current/plpgsql-trigger.html).
+ll statements in SQL functions are parsed at once | functions plan and execute each statement sequentially (like a prepared statement).
 
 
 
