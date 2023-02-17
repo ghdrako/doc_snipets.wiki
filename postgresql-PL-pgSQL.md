@@ -13,6 +13,55 @@ PL/pgSQL runs in same process as PostgreSQL core database engine and it use same
 functions (a body of function) can be changed 100% safely (without any unavailability). Invalidation of cached function syntax trees works perfect. 
 
 
+### Dollar-Quoted String Constants
+
+```
+-- Escaping single quote inside string
+select 'I''m also a string constant';
+select E'I\'m also a string constant';  -- in old version postgres
+```
+Syntax
+```
+$tag$<string_constant>$tag$
+```
+```
+select $$I'm a string constant that contains a backslash \$$;
+SELECT $message$I'm a string constant that contains a backslash \$message$;
+```
+Using dollar-quoted string constant in anonymous blocks
+```
+do 
+$$
+declare
+   film_count integer;
+begin 
+   select count(*) into film_count
+   from film;
+   raise notice 'The number of films: %', film_count;
+end;
+$$
+```
+Using dollar-quoted string constants in functions
+```
+create function find_film_by_id(
+   id int
+) returns film 
+language sql
+as 
+$$
+  select * from film 
+  where film_id = id;  
+$$; 
+```
+Using dollar-quoted string constants in stored procedures
+```
+create procedure proc_name(param_list)
+language lang_name
+as $$
+  -- stored procedure body
+$$
+```
+
 ### Storage function
 ```
 CREATE FUNCTION repeat(times integer, s text)
