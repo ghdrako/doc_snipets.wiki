@@ -3,6 +3,23 @@
 * https://www.postgresqltutorial.com/postgresql-plpgsql/
 * https://www.postgresql.org/docs/current/plpgsql.html
 
+ 
+PostgreSQL allows user-defined functions to be written in other languages besides SQL and C. These other languages are generically called procedural languages (PLs). There are currently four procedural languages available in the standard PostgreSQL distribution: PL/pgSQL ([Chapter 43](https://www.postgresql.org/docs/current/plpgsql.html)), PL/Tcl ([Chapter 44](https://www.postgresql.org/docs/current/pltcl.html)), PL/Perl ([Chapter 45](https://www.postgresql.org/docs/current/plperl.html)), and PL/Python ([Chapter 46](https://www.postgresql.org/docs/current/plpython.html)). There are additional procedural languages available that are not included in the core distribution.
+
+For the languages supplied with the standard distribution, it is only necessary to execute CREATE EXTENSION language_name to install the language into the current database.
+
+
+### Compare
+language sql | language pl/pgsql
+------------ | ------------------
+For simple scalar queries.  | dynamic SQL, where you build and [EXECUTE](https://www.postgresql.org/docs/current/plpgsql-tatements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN) statements dynamically.
+can only use pure SQL | 
+may be inlined |
+single (or very few) calls per session. |  called repeatedly - [query plans can be cached for all SQL statements inside](https://www.postgresql.org/docs/current/plpgsql-implementation.html#PLPGSQL-PLAN-CACHING)
+
+
+
+
 ### Testing
 https://pgtap.org/
 
