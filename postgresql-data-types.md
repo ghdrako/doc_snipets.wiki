@@ -1,5 +1,14 @@
 * https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
 
+
+```
+select to_date(20230219',YYYYMMDD');
+select to_timestamp('28 Oct 2020 09:36:47 am','DD Mon YYYY HH:MI:SS AM');
+select to_char(clock_change_date, 'Mon DD, YYYY') from clock_change;
+```
+
+
+
 ### TIMESTAMP and TIMESTAMPTZ
 PostgreSQL provides you with two temporal [data types](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-data-types/) for handling timestamp:
 * timestamp: a timestamp without timezone one.
