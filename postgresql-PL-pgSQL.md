@@ -453,4 +453,23 @@ END IF;
 IF p_arr_airport IS NOT NULL
 THEN v_where_flight:=concat_ws($$ AND $$,v_where_flight,
 $$arrival_airport=$$||quote_literal(p_arr_airport));
+END IF;
+IF p_dep_date IS NOT NULL
+THEN v_where_flight:=concat_ws($$ AND $$,v_where_flight,
+$$scheduled_departure BETWEEN $$||
+quote_literal(p_dep_date)||$$::date AND $$||quote_literal(p_dep_
+date)||$$::date+1$$);
+END IF;
+IF v_where_flight IS NOT NULL OR v_where_booking_leg IS NOT NULL
+THEN v_sql:=v_sql||$$ JOIN booking_leg bl USING (booking_id) $$;
+END IF;
+IF v_where_flight IS NOT NULL THEN
+v_sql:=v_sql ||$$ JOIN flight f USING (flight_id) $$;
+END IF;
+v_sql:=v_sql ||$$ WHERE $$||
+concat_ws($$ AND $$,v_where_booking, v_where_booking_leg, v_where_flight);
+--raise notice 'sql:%', v_sql;
+return query EXECUTE (v_sql);
+END;
+$func$ LANGUAGE plpgsql;
 ```
