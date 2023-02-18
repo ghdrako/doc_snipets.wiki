@@ -1,3 +1,5 @@
+### POSTGRES_FDW
+
 * https://www.postgresql.org/docs/current/dblink.html
 * https://www.postgresql.org/docs/current/postgres-fdw.html
 * https://www.crunchydata.com/blog/understanding-postgres_fdw
@@ -51,3 +53,8 @@ CREATE FOREIGN TABLE aoc_day13 (line text)
 DROP SEQUENCE if exists aoc;
 CREATE SEQUENCE aoc;
 ```
+
+### FILE_FDW
+* https://www.postgresql.org/docs/current/file-fdw.html
+* https://dbaclass.com/article/how-to-access-csv-files-on-file-system-using-file_fdw_in_postgres/
+* https://pgpedia.info/f/file_fdw.html
