@@ -29,6 +29,18 @@ SELECT * FROM f1('ala');
 ```
 
 ```
+create or replace function f_multiply_by_5(inout p_inout int) 
+as $$
+begin
+ select p_inout * 5
+ into p_inout;
+end;
+$$ language plpgsql;
+
+select f_multiply_by_5(3);
+```
+
+```
 CREATE FUNCTION f2(istr varchar)
   RETURNS text AS
 $func$
