@@ -50,6 +50,22 @@ END
 $func$ LANGUAGE plpgsql;
 ```
 
+```
+create or replace function f_multiply_together(variadic p_nums int[])
+ returns int as $$
+declare
+ v_tot int = 1;
+ v_ind int;
+begin
+ foreach v_ind in array p_nums loop
+ v_tot = v_tot * v_ind;
+ end loop;
+ return v_tot;
+end;
+$$ language plpgsql;
+
+select f_multiply_together(3,5,2);
+```
 
 ### Testing
 https://pgtap.org/
