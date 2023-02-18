@@ -382,4 +382,75 @@ SELECT
 
 To prevent users from the insert or update a row that not visible through the view, you use the ``WITH CHECK OPTION`` clause when creating the view.  ''WITH CASCADED CHECK OPTION'' -  checked the view-defining condition of view and also all the underlying views. To check the view-defining condition of the view that you insert or update, you use the ``WITH LOCAL CHECK OPTION``.
 
+### Dynamic queries
+```
+-- A function that builds a part of dynamic SQL - return string
+CREATE OR REPLACE FUNCTION age_category_dyn (p_age text)
+RETURNS text language plpgsql AS
+$body$
+BEGIN
+  RETURN ($$CASE
+    WHEN $$||p_age ||$$ <= 2 THEN 'Infant'
+    WHEN $$||p_age ||$$<= 12 THEN 'Child'
+    WHEN $$||p_age ||$$< 65 THEN 'Adult'
+    ELSE 'Senior'
+  END$$);
+END; $body$;
 
+
+CREATE TYPE passenger_age_cat_record AS (
+  passenger_id int,
+  age_category text
+);
+
+CREATE OR REPLACE FUNCTION passenger_age_category_select (p_limit int)
+RETURNS setof passenger_age_cat_record
+AS
+$body$
+BEGIN
+  RETURN QUERY
+  EXECUTE $$SELECT
+             passenger_id,
+             $$||age_category_dyn('age')||$$ AS age_category
+           FROM passenger LIMIT $$ ||p_limit::text
+  ;
+END;
+$body$ LANGUAGE plpgsql;
+
+--Now, we can execute the following statement:
+SELECT * FROM passenger_age_category_select (5000000)
+This will take about 11 seconds to execute, which is more than a
+```
+
+```
+-- A function that builds dynamic SQL to search by different criteria
+CREATE OR REPLACE FUNCTION select_booking_dyn (p_email text,
+p_dep_airport text,
+p_arr_airport text,
+p_dep_date date,
+p_flight_id int)
+returns setof booking_record_basic
+as
+$func$
+DECLARE
+v_sql text:='SELECT DISTINCT b.booking_id, b.booking_ref, booking_name,
+account_id, email
+FROM booking b ';
+v_where_booking text;
+v_where_booking_leg text;
+v_where_flight text;
+BEGIN
+IF p_email IS NOT NULL then v_where_booking :=$$ lower(email) like $$
+||quote_literal(p_email||'%'); END IF;
+IF p_flight_id IS NOT NULL then v_where_booking_leg:= $$ flight_id=$$||p_
+flight_id::text;
+END IF;
+IF p_dep_airport IS NOT NULL
+THEN v_where_flight:=concat_ws($$ AND $$, v_where_flight, $$departure_
+airport=$$||
+quote_literal(p_dep_airport));
+END IF;
+IF p_arr_airport IS NOT NULL
+THEN v_where_flight:=concat_ws($$ AND $$,v_where_flight,
+$$arrival_airport=$$||quote_literal(p_arr_airport));
+```
