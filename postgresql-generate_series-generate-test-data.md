@@ -6,6 +6,19 @@ There are also some commercial tools used to generate application-specific test 
 
 
 ``generate_series()`` is a built-in PostgreSQL function that makes it easy to create ordered tables of numbers or dates.
+```
+select id   from generate_series (1, 10) x(id); -- x - table name id - column name
+
+with x (id)
+  as (
+  select 1
+   union all
+  select id+1
+    from x
+   where id+1 <= 10
+  )
+  select * from x
+```
 
 ```
 SELECT * FROM generate_series(1,3);
