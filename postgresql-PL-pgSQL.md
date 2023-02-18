@@ -65,6 +65,7 @@ end;
 $$ language plpgsql;
 
 select f_multiply_together(3,5,2);
+select f_multiply_together(12,4,9,8,1,333,1,87,5,2);
 ```
 
 ### Testing
