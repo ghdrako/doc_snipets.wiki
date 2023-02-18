@@ -1,3 +1,5 @@
+* https://wiki.postgresql.org/wiki/Foreign_data_wrappers
+
 ### POSTGRES_FDW
 
 * https://www.postgresql.org/docs/current/dblink.html
