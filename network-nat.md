@@ -1,0 +1,13 @@
+* https://blog.oddbit.com/post/2023-02-19-vrf-and-nat/
+
+
+
+NAT - technika przesyłania [ruchu sieciowego](https://pl.wikipedia.org/wiki/Sie%C4%87_komputerowa) poprzez [router](https://pl.wikipedia.org/wiki/Router), która wiąże się ze zmianą źródłowych lub docelowych [adresów IP](https://pl.wikipedia.org/wiki/Adres_IP)[[1]](https://pl.wikipedia.org/wiki/Network_Address_Translation#cite_note-1), zwykle również numerów portów [TCP](https://pl.wikipedia.org/wiki/Protok%C3%B3%C5%82_sterowania_transmisj%C4%85)/[UDP](https://pl.wikipedia.org/wiki/User_Datagram_Protocol) [pakietów](https://pl.wikipedia.org/wiki/Pakiet_telekomunikacyjny) [IP](https://pl.wikipedia.org/wiki/Protok%C3%B3%C5%82_internetowy) podczas ich przepływu. Zmieniane są także [sumy kontrolne](https://pl.wikipedia.org/wiki/Suma_kontrolna) (zarówno w [pakiecie](https://pl.wikipedia.org/wiki/Pakiet_telekomunikacyjny) IP, jak i w segmencie TCP/UDP), aby potwierdzić wprowadzone zmiany.
+
+Większość systemów korzystających z NAT ma na celu umożliwienie dostępu wielu [hostom](https://pl.wikipedia.org/wiki/Host) w [sieci prywatnej](https://pl.wikipedia.org/wiki/Sie%C4%87_wewn%C4%99trzna) do [Internetu](https://pl.wikipedia.org/wiki/Internet) przy wykorzystaniu pojedynczego publicznego adresu IP (zob. [brama sieciowa](https://pl.wikipedia.org/wiki/Brama_sieciowa)).
+
+Dwa podstawowe typy NAT:
+* SNAT (Source Network Address Translation) to technika polegająca na zmianie adresu źródłowego pakietu [IP](https://pl.wikipedia.org/wiki/Protok%C3%B3%C5%82_internetowy) na jakiś inny. Stosowana często w przypadku podłączenia sieci dysponującej adresami prywatnymi do sieci Internet. Wtedy [router](https://pl.wikipedia.org/wiki/Router), przez który podłączono sieć, podmienia adres źródłowy prywatny na adres publiczny (najczęściej swój własny).
+* DNAT (Destination Network Address Translation) to technika polegająca na zmianie adresu docelowego pakietu [IP](https://pl.wikipedia.org/wiki/Protok%C3%B3%C5%82_internetowy) na jakiś inny. Stosowana często w przypadku, gdy [serwer](https://pl.wikipedia.org/wiki/Serwer), który ma być dostępny z Internetu ma tylko adres prywatny. W tym przypadku router dokonuje translacji adresu docelowego pakietów IP z Internetu na adres tego serwera.
+
+W przypadku systemu operacyjnego [GNU/Linux](https://pl.wikipedia.org/wiki/GNU/Linux) funkcje NAT definiowane są za pomocą programów [iptables](https://pl.wikipedia.org/wiki/Iptables) lub [ipchains](https://pl.wikipedia.org/wiki/Ipchains).
