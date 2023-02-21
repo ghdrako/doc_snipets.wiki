@@ -1,3 +1,8 @@
+Query procesing
+* Compilation - convert to logical plan
+* Optimize the logical plan and convert it into an execution plan.
+* Execute (interpret) the plan and return results.
+
 
 PostgreSQL never performs updates in place. Instead, a new version of an item (e.g., a table row) is inserted and stored in a free space in the same or a newly allocated block, while the previous version is not overwritten immediately. A VACUUM operation removes them and consolidates the free space in a block when old versions are no longer needed forcurrently running transactions.
 
