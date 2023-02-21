@@ -1,3 +1,15 @@
+
+PostgreSQL never performs updates in place. Instead, a new version of an item (e.g., a table row) is inserted and stored in a free space in the same or a newly allocated block, while the previous version is not overwritten immediately. A VACUUM operation removes them and consolidates the free space in a block when old versions are no longer needed forcurrently running transactions.
+
+in general, new versions are inserted into different locations, and therefore all indexes on the table must be modified. To reduce this negative effect, PostgreSQL uses a technique that sometimes is referred to as HOT(heap-only tuples); an attempt is made to insert the new version into the same block.If the block has sufficient free space and the update does not involve modifying any indexed columns, then there is no need to modify any indexes.
+
+PostgreSQL utilizes first commit wins stategy.
+
+Referential integrity constraints in PostgreSQL are implemented using system triggers, so all observations regarding integrity constraints are applicable for triggers.
+
+
+
+
 ### Parameters
 * https://www.crunchydata.com/blog/optimize-postgresql-server-performance
 * https://pgtune.leopard.in.ua/#/   # calculate tunning settings for postgres
