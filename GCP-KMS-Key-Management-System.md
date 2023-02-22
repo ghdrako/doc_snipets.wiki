@@ -1,3 +1,6 @@
+* https://github.com/sethvargo/secrets-in-serverless
+
+
 
 In Google Cloud, data at rest is encrypted by default in all platform products. A data
 is "at rest" when it's not being transferred over the network but simply stored on a GCP
@@ -8,8 +11,7 @@ AES256.
 There are three options available for server-side encryption:
 * **Google-Managed Encryption Keys**: This is where Cloud Storage will manage encryption keys on behalf of the customer, with no need for further setup.
 * **Customer-Supplied Encryption Keys (CSEKs)**: This is where the customer creates and manages their encryption keys.
-* **Customer-Managed Encryption Keys (CMEKs)**: This is where the customer generates and manages their encryption keys using GCP's Key Management
-Service (KMS).
+* **Customer-Managed Encryption Keys (CMEKs)**: This is where the customer generates and manages their encryption keys using GCP's Key Management Service (KMS).
 
 There is also the **client-side encryption option**, where encryption occurs before data is sent to Cloud Storage and additional encryption takes place at the server side.
 
