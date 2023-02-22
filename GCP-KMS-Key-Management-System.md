@@ -76,3 +76,9 @@ gcloud kms decrypt \
     --ciphertext-file ./pigeonsecret.txt.encrypted \
     --plaintext-file ./pigeonsecret.txt.decrypted
 ```
+
+
+#### Prepare to enable CMEK integration
+1. [Create a key ring](https://cloud.google.com/kms/docs/create-key-ring) or select an existing key ring
+2. In the selected key ring, [create a key](https://cloud.google.com/kms/docs/creating-keys) or select an existing key.
+3. In the selected key ring, [create a key](https://cloud.google.com/kms/docs/creating-keys) or select an existing key.
