@@ -7,6 +7,11 @@ select oid as database_id,
 from pg_database
 order by oid;
 ```
+#### List tables
+```
+SELECT * FROM pg_catalog.pg_tables;
+```
+
 #### List installed extensions
 ```
 SELECT * FROM pg_extension;
