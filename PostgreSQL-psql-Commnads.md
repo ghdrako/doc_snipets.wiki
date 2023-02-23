@@ -10,6 +10,9 @@ select pg_database_size('<db_name>');
 
 \c <db_name> -- connect to db or if not exist create 
 
+\conninfo  --  display information about current connection
+
+
 CREATE DATABASE my_database WITH OWNER my_user;
 CREATE DATABASE test_db WITH OWNER = test_usr ENCODING = 'UTF8' TABLESPACE = test_tbs LC_COLLATE = 'pl_PL.utf8' LC_CTYPE = 'pl_PL.utf8' CONNECTION LIMIT = -1;
 
