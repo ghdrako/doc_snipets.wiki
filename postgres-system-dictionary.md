@@ -10,6 +10,9 @@ order by oid;
 #### List tables
 ```
 SELECT * FROM pg_catalog.pg_tables;
+SELECT 'alter table '||tablename||' rename to bak_'||tablename||';' FROM pg_catalog.pg_tables where schemaname = 'ebk' and tablename like 'imp%' order by tablename ;
+SELECT 'drop table if exists '||tablename||' cascade;' FROM pg_catalog.pg_tables where schemaname = 'ebk' and tablename like 'bak_imp%' order by tablename ;
+
 ```
 
 #### List installed extensions
