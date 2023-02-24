@@ -1,6 +1,15 @@
 * https://mywiki.wooledge.org/BashGuide
 
+#### Modifing bash
+```
+umask  # change default permissions used when creating a file
+alias 
+shopt
+shopt -s cdspell # enable Bash to correct minormisspelling int its default directories when use cd command
+shopt -s checkjobs # list any stopped job that remains when you clse the shell
 
+
+```
 ### Bash header
 ```  
 #!/usr/bin/env bash   
