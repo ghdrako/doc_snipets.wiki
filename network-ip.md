@@ -40,3 +40,11 @@ ip route - print or display the routing table.
 $ ip route show # displays the contents of the routing table: and as default default trace
 $ ip r
 ```
+* default 
+* LLA(Link-Local Address) 169.254.0.0/16 - adres przeznaczony tylko do komunikacji z innymi adresami LLA w tym samym segmencie sieci
+
+Ekwiwalent tego polecenia to
+```
+netstat -rn
+route -n
+```
