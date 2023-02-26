@@ -8,6 +8,8 @@ This replaces the traditional ifconfig and route commands.
 Display the IP address and other information about a network interface using the following command:-
 ```
 $ ip addr show
+$ ip address
+$ ip a
 ```
 For temporarily assigning IP Address to a specific network interface (eth0), use the following command:-
 ```
@@ -35,5 +37,6 @@ $ man ip-address
 
 ip route - print or display the routing table. 
 ```
-$ ip route show # displays the contents of the routing table:
+$ ip route show # displays the contents of the routing table: and as default default trace
+$ ip r
 ```
