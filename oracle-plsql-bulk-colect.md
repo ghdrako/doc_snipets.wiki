@@ -1,3 +1,5 @@
+ Get the data from the database in bulk.
+
 ```
 declare
   cursor c_dutch_drivers
