@@ -22,7 +22,7 @@ end;
 /
 ```
 
-Bulk collect the result set into a collection variable,sa all data is transferred into memory.  Oracle Database provides the limit clause to limit the amount of memory used.
+Bulk collect the result set into a collection variable, so all data is transferred into memory. Oracle Database provides the ``limit`` clause to limit the amount of memory used.
 
 ```
 declare
