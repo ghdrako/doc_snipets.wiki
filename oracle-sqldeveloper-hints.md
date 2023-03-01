@@ -1,7 +1,10 @@
 
 w sqldeveloper uruchomic zapytanie jako **Run Script (F5)**
+* use Run Script (F5)
+* work in SQLcli
 
 ```
+ SELECT /*insert*/ * FROM EMPLOYEES;
  SELECT /*insert*/ * FROM EMPLOYEES; — Best appearance for ANSI terminal.
  SELECT /*ansiconsole*/ * FROM EMPLOYEES; — Best appearance for ANSI terminal.
 
