@@ -9,3 +9,15 @@ PostgreSQL data directory contains a file ``postgresql.auto.conf`` , which has t
 The system view [pg_file_settings](https://www.postgresql.org/docs/current/view-pg-file-settings.html) can be helpful for pre-testing changes to the configuration files, or for diagnosing problems if a SIGHUP signal did not have the desired effects.
 
 
+* ``ALTER SYSTEM`` command provides an SQL-accessible means of changing global defaults; it is functionally equivalent to editing ``postgresql.conf``
+* [ALTER DATABASE](https://www.postgresql.org/docs/current/sql-alterdatabase.html) command allows global settings to be overridden on a per-database basis
+* [ALTER ROLE](https://www.postgresql.org/docs/current/sql-alterrole.html) command allows both global and per-database settings to be overridden with user-specific values.
+
+System view [pg_settings](https://www.postgresql.org/docs/current/view-pg-settings.html) can be used to view and change session-local values.
+* select * from pg_settings
+*  SHOW ALL
+* SET configuration_parameter TO DEFAULT;
+* UPDATE pg_settings SET setting = reset_val WHERE name = 'configuration_parameter';
+
+
+
