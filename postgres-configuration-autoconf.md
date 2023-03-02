@@ -6,3 +6,6 @@ The configuration file is reread whenever the main server process receives a ``S
 PostgreSQL data directory contains a file ``postgresql.auto.conf`` , which has the same format as ``postgresql.conf`` but is intended to be edited automatically, not manually.This file holds settings provided through the [ALTER SYSTEM](https://www.postgresql.org/docs/current/sql-altersystem.html) command. This file is read whenever postgresql.conf is, and its settings take effect in the same way. Settings in postgresql.auto.conf override those in postgresql.conf.
 
 
+The system view [pg_file_settings](https://www.postgresql.org/docs/current/view-pg-file-settings.html) can be helpful for pre-testing changes to the configuration files, or for diagnosing problems if a SIGHUP signal did not have the desired effects.
+
+
