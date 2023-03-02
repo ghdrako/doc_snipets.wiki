@@ -1,3 +1,5 @@
+* https://www.postgresql.org/docs/current/config-setting.html
+
 PostgreSQL configuration files are stored in the ``/etc/postgresql/<version>/main`` directory. For example, if you install PostgreSQL 12, the configuration files are stored in the ``/etc/postgresql/12/main`` directory.
 
 The configuration file is reread whenever the main server process receives a ``SIGHUP`` signal; this signal is most easily sent by running ``pg_ctl reload`` from the command line or by calling the SQL function pg_reload_conf(). The main server process also propagates this signal to all currently running server processes, so that existing sessions also adopt the new values (this will happen after they complete any currently-executing client command). Alternatively, you can send the signal to a single server process directly.
