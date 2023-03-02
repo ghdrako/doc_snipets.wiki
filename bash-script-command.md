@@ -10,3 +10,16 @@ script [ -a ] [ filename ]
 * no log file name is given, it just uses a default name, typescript. 
 * the log file already exists, it just overwrites the old file.* 
 * ``-a ``  append to the old file not overwrites 
+
+Record and replay terminal session
+```
+### Record session
+# 1)
+script -t 2>~/session.time -a ~/session.log
+
+# 2)
+script --timing=session.time session.log
+
+### Replay session
+scriptreplay --timing=session.time session.log
+```
