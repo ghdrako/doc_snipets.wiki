@@ -1,5 +1,7 @@
 ```
 -Djava.net.debug=SSL,handshake
+
+-Djavax.net.debug=all
 ```
 
 Java 8,9,10 didn't implement TLS1.3 at all
