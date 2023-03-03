@@ -141,3 +141,40 @@ grep -R "createemployee" src/
 # recursive grep on directories starts with 'sr'
 grep -R "createEmployee" sr*
 ```
+
+Search for a "pattern" inside all files in the current directory
+```
+grep -rn "pattern"
+grep -RnisI "pattern" *
+fgrep "pattern" * -R
+```
+Show only for multiple patterns
+```
+grep 'INFO*'\''WARN' filename
+grep 'INFO\|WARN' filename
+grep -e INFO -e WARN filename
+grep -E '(INFO|WARN)' filename
+egrep "INFO|WARN" filename
+```
+Except multiple patterns
+```
+grep -vE '(error|critical|warning)' filename
+```
+Show data from file without comments
+```
+grep -v ^[[:space:]]*# filename
+```
+Show data from file without comments and new lines
+```
+egrep -v '#|^$' filename
+```
+Show strings with a dash/hyphen
+```
+grep -e -- filename
+grep -- -- filename
+grep "\-\-" filename
+```
+Remove blank lines from a file and save output to new file
+```
+grep . filename > newfilename
+```
