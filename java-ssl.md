@@ -13,3 +13,11 @@ It is therefore recommended to always generate certificates with explicit -keyal
 
 
 RSA is the keytool's new default algorithm in OpenJDK 14
+```
+-Djdk.tls.client.protocols="TLSv1.3"
+```
+
+```
+Disable TLS 1.3 using the following JVM property:
+ -Djdk.tls.client.protocols="TLSv1,TLSv1.1,TLSv1.2"
+```
