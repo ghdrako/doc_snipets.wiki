@@ -51,3 +51,41 @@ Most notably, the commas in the Perl print statement does not normally print out
 cat | awk 'BEGIN { OFS = ": " } { print NR, $0 }'
 cat | perl -MEnglish -ne 'BEGIN { $OFS = ": " } print $NR, $_'
 ```
+
+
+Search and replace (in place)
+```
+perl -i -pe's/SEARCH/REPLACE/' filename
+```
+Edit of *.conf files changing all foo to bar (and backup original)
+```
+perl -p -i.orig -e 's/\bfoo\b/bar/g' *.conf
+```
+Prints the first 20 lines from *.conf files
+```
+perl -pe 'exit if $. > 20' *.conf
+```
+Search lines 10 to 20
+```
+perl -ne 'print if 10 .. 20' filename
+```
+Delete first 10 lines (and backup original)
+```
+perl -i.orig -ne 'print unless 1 .. 10' filename
+```
+Delete all but lines between foo and bar (and backup original)
+```
+perl -i.orig -ne 'print unless /^foo$/ .. /^bar$/' filename
+```
+Reduce multiple blank lines to a single line
+```
+perl -p -i -00pe0 filename
+```
+Convert tabs to spaces (1t = 2sp)
+```
+perl -p -i -e 's/\t/  /g' filename
+```
+Read input from a file and report number of lines and characters
+```
+perl -lne '$i++; $in += length($_); END { print "$i lines, $in characters"; }' filename
+```
