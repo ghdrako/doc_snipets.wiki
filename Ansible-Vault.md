@@ -1,3 +1,12 @@
+[ansible-vault-win](https://pypi.org/project/ansible-vault-win/)
+```
+Windows
+pip install ansible-vault-win
+/c/Python_3_10/Scripts/ansible-vault.exe view vault
+
+````
+
+
 * https://stackoverflow.com/questions/29937195/how-to-diff-ansible-vault-changes
 ```
 ansible-vault create <vault-encrypted-file>
