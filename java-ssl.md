@@ -23,3 +23,7 @@ RSA is the keytool's new default algorithm in OpenJDK 14
 Disable TLS 1.3 using the following JVM property:
  -Djdk.tls.client.protocols="TLSv1,TLSv1.1,TLSv1.2"
 ```
+
+```
+-Djdk.tls.client.cipherSuites="TLS_RSA_WITH_AES_128_GCM_SHA256" -Djdk.tls.disabledAlgorithms=TLSv1.3
+```
