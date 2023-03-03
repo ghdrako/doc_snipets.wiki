@@ -151,7 +151,7 @@ sed -i <file> -re '<start>,<end>d'
 Replace newline(s) with a space
 ```
 sed ':a;N;$!ba;s/\n/ /g' /path/to/file
-```
+
 # cross-platform compatible syntax:
 sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/ /g' /path/to/file
 ```
