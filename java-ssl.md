@@ -10,3 +10,6 @@ Java 11,12
 * DSA is not supported anymore in TLS1.3
 
 It is therefore recommended to always generate certificates with explicit -keyalg RSA (or any other supported TLS1.3 algorithm) to avoid surprises.
+
+
+RSA is the keytool's new default algorithm in OpenJDK 14
