@@ -24,6 +24,12 @@ Disable TLS 1.3 using the following JVM property:
  -Djdk.tls.client.protocols="TLSv1,TLSv1.1,TLSv1.2"
 ```
 
+force to use a RSA cipher only
 ```
 -Djdk.tls.client.cipherSuites="TLS_RSA_WITH_AES_128_GCM_SHA256" -Djdk.tls.disabledAlgorithms=TLSv1.3
 ```
+
+#### Conscrypt
+* https://github.com/google/conscrypt
+* https://github.com/google/conscrypt/issues/984
+It implements parts of the Java Cryptography Extension (JCE) and Java Secure Socket Extension (JSSE).
