@@ -134,3 +134,41 @@ Selecting Blocks
 ```
 sed '/first line/,/last line/!d' file
 ```
+
+Print a specific line from a file
+```
+sed -n 10p /path/to/file
+```
+Remove a specific line from a file
+```
+sed -i 10d /path/to/file
+# alternative (BSD): sed -i'' 10d /path/to/file
+```
+Remove a range of lines from a file
+```
+sed -i <file> -re '<start>,<end>d'
+```
+Replace newline(s) with a space
+```
+sed ':a;N;$!ba;s/\n/ /g' /path/to/file
+```
+# cross-platform compatible syntax:
+sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/ /g' /path/to/file
+```
+* ``:a`` create a label ``a``
+* ``N`` append the next line to the pattern space
+* ``$!`` if not the last line, ba branch (go to) label ``a``
+* ``s`` substitute, ``/\n/`` regex for new line, ``/ /`` by a space, ``/g`` global match (as many times as it can)
+
+Alternatives:
+```
+# perl version (sed-like speed):
+perl -p -e 's/\n/ /' /path/to/file
+
+# bash version (slow):
+while read line ; do printf "%s" "$line " ; done < file
+```
+Delete string +N next lines
+```
+sed '/start/,+4d' /path/to/file
+```
