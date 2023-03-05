@@ -37,7 +37,7 @@ FROM    Ancestor
 
 Oracle only supports recursive CTE since 11g Release 2.
 
-In earlier versions, use CONNECT BY clause:
+In earlier versions, use ``CONNECT BY`` clause:
 ```
 SELECT  arg1, CONNECT_BY_ROOT arg2
 FROM    parent
