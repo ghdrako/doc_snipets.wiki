@@ -1,0 +1,135 @@
+```
+WITH cte_name ( column_name [,...n] )
+AS
+(
+CTE_query_definition –- Anchor member is defined.
+UNION ALL
+CTE_query_definition –- Recursive member is defined referencing cte_name.
+)
+-- Statement using the CTE
+SELECT * FROM cte_name
+```
+#### Example Oracle
+arg2 jest rodzicem dziecka arg1 
+
+w pierwszym zapytaniu wybieramy najwyzej w hierarchi ktory albo nie ma rodzica albo rodzic nie istnieje jako dziecko w tabeli
+
+w drugim zapytaniu wybieramy takie rekordy dla ktorych przodkiem jest rekord/y z pierwszego zapytania
+```
+WITH    Ancestor(arg1, arg2) AS
+        (
+        SELECT  p.arg1, p.arg2
+        FROM    parent p
+        WHERE   arg2 NOT IN
+        (
+            SELECT  arg1
+            FROM    parent
+        )
+        UNION ALL
+        SELECT  p.arg1, a.arg2
+        FROM    Ancestor a 
+        JOIN    parent p
+        ON      p.arg2 = a.arg1
+        )
+SELECT  *
+FROM    Ancestor
+```
+
+Oracle only supports recursive CTE since 11g Release 2.
+
+In earlier versions, use CONNECT BY clause:
+```
+SELECT  arg1, CONNECT_BY_ROOT arg2
+FROM    parent
+START WITH
+        arg2 NOT IN
+        (
+        SELECT  arg1
+        FROM    parent
+        )
+CONNECT BY
+        arg2 = PRIOR arg1
+```
+#### Example PostgreSQL
+```
+SHOW search_path;
+SET search_path = cte_rec;
+SHOW search_path;
+
+CREATE TABLE Employees
+(
+	EmployeeID smallint NOT NULL,
+	FirstName varchar(30)  NOT NULL,
+	LastName  varchar(40) NOT NULL,
+	Title varchar(50) NOT NULL,
+	DeptID smallint NOT NULL,
+	ManagerID int NULL,
+    CONSTRAINT PK_EmployeeID PRIMARY KEY (EmployeeID)
+);
+
+INSERT INTO Employees VALUES 
+ (1, 'Ken', 'Sánchez', 'Chief Executive Officer',16,NULL)
+,(273, 'Brian', 'Welcker', 'Vice President of Sales',3,1)
+,(274, 'Stephen', 'Jiang', 'North American Sales Manager',3,273)
+,(275, 'Michael', 'Blythe', 'Sales Representative',3,274)
+,(276, 'Linda', 'Mitchell', 'Sales Representative',3,274)
+,(285, 'Syed', 'Abbas', 'Pacific Sales Manager',3,273)
+,(286, 'Lynn', 'Tsoflias', 'Sales Representative',3,285)
+,(16,  'David','Bradley', 'Marketing Manager', 4, 273)
+,(23,  'Mary', 'Gibson', 'Marketing Specialist', 4, 16);
+
+select * from 
+
+WITH RECURSIVE DirectReports (ManagerID, EmployeeID, Title,  Level)
+AS
+(
+-- Anchor member definition
+    SELECT e.ManagerID, e.EmployeeID, e.Title,0 AS Level
+    FROM Employees AS e
+    WHERE ManagerID IS NULL
+    UNION ALL
+-- Recursive member definition
+    SELECT e.ManagerID, e.EmployeeID, e.Title,Level + 1
+    FROM Employees AS e
+    INNER JOIN DirectReports AS d
+        ON e.ManagerID = d.EmployeeID
+)
+-- Statement that executes the CTE
+SELECT ManagerID, EmployeeID, Title, Level
+FROM DirectReports;
+SET search_path ="$user", public
+```
+Explanation:
+1. The recursive CTE, DirectReports, defines one anchor member and one recursive member.
+The anchor member returns the base result set T0. This is the highest ranking employee in the company; that is, an employee who does not report to a manager.
+Here is the result set returned by the anchor member:
+```
+ManagerID EmployeeID Title                         Level
+--------- ---------- ----------------------------- ------
+NULL      1          Chief Executive Officer        0
+```
+2. The recursive member returns the direct subordinate(s) of the employee in the anchor member result set. This is achieved by a join operation between the Employee table and the DirectReports CTE. It is this reference to the CTE itself that establishes the recursive invocation. Based on the employee in the CTE DirectReports as input (Ti), the join (MyEmployees.ManagerID = DirectReports.EmployeeID) returns as output (Ti+1), the employees who have (Ti) as their manager. Therefore, the first iteration of the recursive member returns this result set:
+```
+ManagerID EmployeeID Title                         Level
+--------- ---------- ----------------------------- ------
+1         273        Vice President of Sales       1
+```
+3. The recursive member is activated repeatedly. The second iteration of the recursive member uses the single-row result set in step 3 (containing EmployeeID 273) as the input value, and returns this result set:
+```
+ManagerID EmployeeID Title                         Level
+--------- ---------- ----------------------------- ------
+273       16         Marketing Manager             2
+273       274        North American Sales Manager  2
+273       285        Pacific Sales Manager         2
+```
+4. The third iteration of the recursive member uses the result set above as the input value, and returns this result set:
+```
+ManagerID EmployeeID Title                         Level
+--------- ---------- ----------------------------- ------
+16        23         Marketing Specialist          3
+274       275        Sales Representative          3
+274       276        Sales Representative          3
+285       286        Sales Representative          3
+```
+The final result set returned by the running query is the union of all result sets generated by the anchor and recursive members. 
+
