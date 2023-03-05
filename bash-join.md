@@ -178,7 +178,7 @@ $join file1.txt file2.txt -a 1
 3 HEMANT 103
 4 KARTIK 104
 5 DEEPAK
-
+```
 #### Example
 how to join two files using "Join" command with one common field
 ```
