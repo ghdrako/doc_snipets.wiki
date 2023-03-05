@@ -196,7 +196,8 @@ St.John's:517000:405212:March 31, 1949:1
 Yellowknife:42800:1346106:July 15, 1870:11
 Whitehorse:31200:482443:June 13, 1898:12
 Iqaluit:29300:2093190:April 1, 1999:13
-
+```
+```
 file2:
 Alberta:9:AB
 British Comumbia:10:BC
@@ -211,8 +212,11 @@ Prince Edward Island:2:PE
 Quebec:5:QC
 Saskatchewan:8:SK
 Yukon Territories:12:YT
-
+```
+```
 bash-3.2$ join -t: -1 5 -2 2 -o 1.1 2.1 2.2 2.3 <(sort -t: -k5 file1) <(sort -t: -k2 file2)
+```
+```
 Victoria:British Comumbia:10:BC
 Yellowknife:Northwest Territories:11:NT
 Whitehorse:Yukon Territories:12:YT
