@@ -1,3 +1,29 @@
+#### Configuracja kont
+```
+groupadd -g 999 db2iadm1  
+groupadd -g 998 db2fadm1  
+groupadd -g 997 dasadm1
+
+useradd -g db2iadm1 -d /home/db2inst1 -m db2inst1 
+useradd -g db2fadm1 -d /home/db2fenc1 -m db2fenc1 
+useradd -g dbasgrp -d /home/dasusr1 -m dasusr1 
+
+passwd db2inst1
+passwd db2fenc1
+passwd dasusr1
+
+
+jako root
+
+/opt/IBM/db2/V9.1/instance/dascrt -u dasusr1
+
+jako db2inst1
+
+/opt/IBM/db2/V9.1/instance/db2icrt -a server -u db2fenc1 db2inst1
+```
+
+#### Konfiguracja polaczen
+
 ```
 su - db2inst1  (password db2inst1)  zmiana11
 db2
