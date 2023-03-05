@@ -178,3 +178,51 @@ $join file1.txt file2.txt -a 1
 3 HEMANT 103
 4 KARTIK 104
 5 DEEPAK
+
+#### Example
+how to join two files using "Join" command with one common field
+```
+file1:
+Toronto:12439755:1076359:July 1, 1867:6
+Quebec City:7560592:1542056:July 1, 1867:5
+Halifax:938134:55284:July 1, 1867:4
+Fredericton:751400:72908:July 1, 1867:3
+Winnipeg:1170300:647797:July 15, 1870:7
+Victoria:4168123:944735:July 20, 1871:10
+Charlottetown:137900:5660:July 1, 1873:2
+Regina:996194:651036:September 1, 1905:8
+Edmonton:3183312:661848:September 1, 1905:9
+St.John's:517000:405212:March 31, 1949:1
+Yellowknife:42800:1346106:July 15, 1870:11
+Whitehorse:31200:482443:June 13, 1898:12
+Iqaluit:29300:2093190:April 1, 1999:13
+
+file2:
+Alberta:9:AB
+British Comumbia:10:BC
+Manitoba:7:MB
+New Brunswick:3:NB
+Newfoundland and Labrador:1:NL
+Northwest Territories:11:NT
+Nova Scotia:4:NS
+Nunavut:13:NU
+Ontario:6:ON
+Prince Edward Island:2:PE
+Quebec:5:QC
+Saskatchewan:8:SK
+Yukon Territories:12:YT
+
+bash-3.2$ join -t: -1 5 -2 2 -o 1.1 2.1 2.2 2.3 <(sort -t: -k5 file1) <(sort -t: -k2 file2)
+Victoria:British Comumbia:10:BC
+Yellowknife:Northwest Territories:11:NT
+Whitehorse:Yukon Territories:12:YT
+Iqaluit:Nunavut:13:NU
+Charlottetown:Prince Edward Island:2:PE
+Fredericton:New Brunswick:3:NB
+Halifax:Nova Scotia:4:NS
+Quebec City:Quebec:5:QC
+Toronto:Ontario:6:ON
+Winnipeg:Manitoba:7:MB
+Regina:Saskatchewan:8:SK
+Edmonton:Alberta:9:AB
+```
