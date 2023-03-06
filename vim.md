@@ -14,6 +14,7 @@ $ | koniec wiersza
 ^ | poczatek wiersza
 0 | poczatek wiersza „zero”
 gg | poczatek pliku
+Gg | koniec pliku:w
 25G | skocz do wiersza 25
 :7 | skocz do wiersza 7
 /<string> | wyszukanie 
