@@ -6,7 +6,7 @@
 select relation::regclass, * from pg_locks;
 ````
 
-````
+```
 select pid, state, usename, query, query_start 
 from pg_stat_activity 
 where pid in (  select pid from pg_locks l 
