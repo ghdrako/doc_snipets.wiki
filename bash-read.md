@@ -85,3 +85,16 @@ $ {
 2. read command in a while loop which allows us to read the file line by line.
 3. close the file descriptor by calling again the exec command
 4. we defined the IFS as part of the while loop. This ensures that further word split operations outside the loop will use the default IFS
+
+### Reading from Other Commands
+```
+$ { 
+      ls -ll / | { declare -a input
+                   read
+                   while read -a input; 
+                   do
+                       echo "${input[0]} ${input[8]}"
+                   done }
+  }
+```
+redirect the output of the [ls](http://man7.org/linux/man-pages/man1/ls.1.html) command and extract the file names and their access rights from the  ⁄ (root) folder
