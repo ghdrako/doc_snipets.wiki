@@ -1,3 +1,19 @@
+* https://www.baeldung.com/linux/read-command
+### Options
+
+* ``-a array``: stores the results of the word split operation in an array rather than separate variables
+* ``–e``: use the Bash built-in [Readline](https://www.gnu.org/software/bash/manual/html_node/Readline-Interaction.html) library to read the input line
+* ``-s``: does not echo the input line to the standard output stream
+* ``–p prompt``: print the prompt text before requesting the input from the standard input stream without a <newline> character
+* ``–i text``: print the text as default input on the standard output stream (can only be used in combination with -e)
+* ``-d delim``: specify the delimiter of the input line rather than using the <newline> character
+* ``–u fd``: read the input line from a given file descriptor
+* ``–r``: treat the <backslash> character as it is (cannot be used for escaping special characters)
+* ``-t timeout``: attempt to read the input for a given period of seconds
+* ``–N``: read exactly N characters from the input unless a timeout occurs or EOF is reached
+
+
+
 ```
 read -p "What is your name? " name
 echo “Your name is” $name
