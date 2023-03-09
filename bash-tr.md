@@ -53,6 +53,7 @@ $ tr -d ",.\!?;:\"\'`" < file # delete file form punctation characters
 $ tr -s " " " " < file        # -s removes multiple consecutive occurrences of the same character in the second argument
                               #  multiple spaces in sequence have been replaced with a single space
 $ tr '\015' '\012' < file.mac > file.unix  # change the carriage returns at the end of each line in a Macintosh text file into the newline Unix expects 
+$ tr -d '\015' < pc.file      #  remove the carriage return from the carriage return/newline pair that a PC file uses as a line terminator
 $ tr -cs "[a-z][A-Z]" "[\012*]" # convert consecutive -s non letter chars -c to Unix new line 
 ```
 
