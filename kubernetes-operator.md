@@ -2,7 +2,7 @@
 * https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
 * https://sdk.operatorframework.io/
 * https://github.com/kubernetes-sigs/kubebuilder
-
+* https://metalbear.co/blog/writing-a-kubernetes-operator/
 
 A Kubernetes operator is a pattern of packaging, deploying, and managing a Kubernetes application. It extends the functionality of Kubernetes API. It’s an application-specific controller that extends the functionality of the Kubernetes API to create, configure, and manage instances of complex applications on behalf of a Kubernetes user. It’s a composition of basic Kubernetes resources and controller, also includes domain or application-specific knowledge to automate the entire life cycle of the application it manages. It extends K8s cluster behavior without modifying the K8s configuration code.
 
