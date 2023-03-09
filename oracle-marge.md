@@ -3,7 +3,6 @@
 
 
 ```
-```
 merge into constructorresults tgt
 using (select rsl.raceid as raceid
             , rsl.constructorid as constructorid
