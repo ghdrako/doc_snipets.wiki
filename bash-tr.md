@@ -1,6 +1,12 @@
 ```
 tr flags [SET1] [SET2] # characters in SET1 are translated to characters in SET2.
 ```
+Flags:
+* ``-c, -C, --complement`` use the complement of SET1
+* ``-d, --delete`` delete characters in SET1, do not translate
+* ``-s, --squeeze-repeats`` replace each sequence  of  a  repeated  character  that  is listed  in the last specified SET, with a single occurrence of that character
+* ``-t, --truncate-set1`` first truncate SET1 to length of SET2
+
 
 You can complement the SET1 using ``-c`` option. For example, to remove all characters except digits, you can use the following.
 ```
