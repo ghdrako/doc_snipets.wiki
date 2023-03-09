@@ -41,3 +41,18 @@ $ echo "my ID is 73535" | tr -cd [:digit:]  # complement the sets using -c optio
 tr -cs A-za-z '\n'   # z tekstu generuje kazde slowo w osobnej linii
 
 ```
+
+
+With Bash≥4, you don't need to tr to convert to upper case since you can use parameter expansions: ``${var^^}`` will expand to the uppercase expansion of var.
+```
+#!/bin/bash
+
+# Convert first argument to upper case and save in variable upper1
+upper1=${1^^}
+
+# print to console:
+printf '%s\n' "$upper1"
+
+# and save to file
+printf > file.txt '%s\n' "$upper1"
+```
