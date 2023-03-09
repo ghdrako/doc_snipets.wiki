@@ -364,7 +364,7 @@ time curl -s -o /dev/null -H \
 #### Get the HTTP Status
 * Using ``–head`` Option
 ```
-curl --head --silent https://www.example.com
-curl --silent --head https://www.example.com | awk '/^HTTP/{print $2}' # show response status code
-$ curl --silent --output /dev/null --write-out "%{http_code}" --location 'https://mail.google.com'
+$ curl --head --silent https://www.example.com
+$ curl --silent --head https://www.example.com | awk '/^HTTP/{print $2}' # show response status code
+$ curl --silent --output /dev/null --write-out "%{http_code}" --location 'https://mail.google.com' # the same more readably
 ```
