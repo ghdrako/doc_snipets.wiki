@@ -2,10 +2,12 @@
 * https://curl.se/docs/manual.html 
 * https://curlbuilder.com/       # construct curl command line
 * https://everything.curl.dev/   # book
-* https://reqbin.com/curl        # run curl online
+* https://reqbin.com/curl        # run curl online with examples
 * https://curlconverter.com/     # convert curl to programming language ex python
 * https://github.com/alexkart/curl-builder
-
+* https://curl.se/docs/httpscripting.html
+* https://docs.gitlab.com/ee/development/documentation/restful_api_styleguide.html
+* https://docs.gitlab.com/ee/api/branches.html
 
 ### Measure latency 
 * https://sylwit.medium.com/how-to-measure-latency-with-curl-2d3bfc312601
@@ -361,10 +363,13 @@ time curl -s -o /dev/null -H \
 "Host: simple-web.istioinaction.io" localhost
 ```
 
-#### Get the HTTP Status
+#### Get the HTTP Header
 * Using ``–head`` Option
 ```
 $ curl --head --silent https://www.example.com
+```
+#### Get the HTTP Status
+```
 $ curl --silent --head https://www.example.com | awk '/^HTTP/{print $2}' # show response status code
 $ curl --silent --output /dev/null --write-out "%{http_code}" --location 'https://mail.google.com' # the same more readably
 ```
@@ -402,4 +407,96 @@ $ curl -vso /dev/null https://www.baeldung.com 2>&1 | sed '/^[* {}<]/d'
 
 $ curl -vs https://www.baeldung.com 2>&1 >/dev/null | grep '>' | cut -c1-2 --complement
 $ curl -vso /dev/null https://www.baeldung.com 2>&1 | sed '/^[* {}<]/d; s/> //;'
+```
+
+#### Paginstion
+The link header provides the URL for the previous, next, first, and last page of results:
+* The URL for the previous page is followed by rel="prev".
+* The URL for the next page is followed by rel="next".
+* The URL for the last page is followed by rel="last".
+* The URL for the first page is followed by rel="first".
+In some cases, only a subset of these links are available.
+
+```
+$ curl --include --header --request GET --url "https://api.github.com/repos/octocat/Spoon-Knife/issues" --head --silent "Accept: application/vnd.github+json"|grep link
+link: <https://api.github.com/repositories/1300192/issues?page=2>; rel="next", <https://api.github.com/repositories/1300192/issues?page=527>; rel="last"
+```
+```
+pageoffset=50
+# Get result of page 1 to count for paging calls
+result1=$(curl "https://entreprise.data.gouv.fr/api/sirene/v1/full_text/MONTPELLIERAIN?per_page="$pageoffset"&page=1")
+
+# Prepare to be able to get/calculate pages and hence number of API calls and variables to use when looping through each page
+tot_result=$(echo $result1|jq -r .total_results)
+tot_page=$(echo $result1|jq -r .total_pages) # Here tot page is available. You may need to calculate if you only get total result
+calculated_tot_page=$(echo "if ( $tot_result%$pageoffset ) $tot_result/$pageoffset+1 else $tot_result/$pageoffset" |bc)
+
+# Take each page, get it and save as a separate file
+for ((i=1;i<=tot_page;i++));
+    do curl -s "https://entreprise.data.gouv.fr/api/sirene/v1/full_text/MONTPELLIERAIN?per_page="$pageoffset"&page="$i | jq '.[0].etablissement[]' --slurp >| "/tmp/content"$i".json";
+       sleep 0.3; # Add delay of 0.3s to not be kicked due to rate limitations
+done;
+
+# Merge your JSONs "et voilà!" as we say in French
+cat /tmp/content*.json | jq -s . >| /tmp/out.json
+```
+```
+curl -I "https://api.github.com/search/code?q=addClass+user:mozilla" The -I
+```
+```
+curl -O 'https://api.mysite.com/info?page=[1-100]'
+```
+```
+for ((i=0; ; i+=100)); do
+    contents=$(curl -u "username:password" -H "Content-Type: application/json" "https://<url>/api/core/v3/places?count=100&startIndex=$i")
+    echo "$contents" > $i.json
+    if jq -e '.list | length == 0' >/dev/null; then 
+       break
+    fi <<< "$contents"
+done
+
+```
+Get the total entries from the first page:
+```
+total=$(curl "$url&page=1" | jq .total_entries)
+```
+
+#### GitLab branches
+* Use https://gitlab.example.com/api/v4/ as an endpoint.
+* Wherever needed use this personal access token: <your_access_token>.
+* Always put the request first. GET is the default so you don’t have to include it.
+* Wrap the URL in double quotes (").
+* Prefer to use examples using the personal access token and don’t pass data of username and password.
+Get the details of a group:
+```
+curl --header "PRIVATE-TOKEN: <your_access_token>" "https://gitlab.example.com/api/v4/groups/gitlab-org"
+```
+Create a new project under the authenticated user’s namespace:
+```
+curl --request POST --header "PRIVATE-TOKEN: <your_access_token>" "https://gitlab.example.com/api/v4/projects?name=foo"
+```
+creates a new group. Be aware of the use of single (') and double (") quotes.
+```
+curl --request POST --header "PRIVATE-TOKEN: <your_access_token>" --header "Content-Type: application/json" \
+     --data '{"path": "my-group", "name": "My group"}' "https://gitlab.example.com/api/v4/groups"
+```
+List repository branches
+```
+curl --header “PRIVATE-TOKEN: <your_access_token>” https://gitlab.example.com/api/v4/projects/5/repository/branches
+```
+Get single repository branch
+```
+curl --header "PRIVATE-TOKEN: <your_access_token>" "https://gitlab.example.com/api/v4/projects/5/repository/branches/main"
+```
+Create a new branch in the repository
+```
+curl --request POST --header "PRIVATE-TOKEN: <your_access_token>" "https://gitlab.example.com/api/v4/projects/5/repository/branches?branch=newbranch&ref=main"
+```
+Delete repository branch
+```
+curl --request DELETE --header "PRIVATE-TOKEN: <your_access_token>" "https://gitlab.example.com/api/v4/projects/5/repository/branches/newbranch"
+```
+Delete merged branches
+```
+curl --request DELETE --header "PRIVATE-TOKEN: <your_access_token>" "https://gitlab.example.com/api/v4/projects/5/repository/merged_branches"
 ```
