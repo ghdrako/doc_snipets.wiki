@@ -66,3 +66,7 @@ $ sort -u dup.txt
 ```
 
 #### Sort by Keys
+
+
+#### Version sort
+``-V, --version-sort`` natural sort of (version) numbers within text
