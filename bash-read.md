@@ -29,3 +29,19 @@ echo “Your name, age, and email address are: ${array[@]} name age email”
 echo “Your name and age are: ${array[@]:0:1} name age”
 echo “Your email address is: ${array[2]} email”
 ```
+
+1. ``${array[@]}`` will loop through all variables.
+2. To iterate through the indexes 0 to 1, use ``${array[@]:0:1}`` with the variable names.
+3. To obtain the value of a particular variable at a specific index, use ``${array[2]}`` with the variable name.
+
+* ``-t`` flag timeout can be added as a condition of reading the code which makes the user enter information for a specific time. Otherwise, the program will move to the next line of code.
+```
+echo “What is the capital of Japan? Answer in 5 seconds”
+read –t 5 answer
+if [ “$answer” = “tokyo” ] || [ “$answer” = “Tokyo” ];
+then
+echo “Your answer is Correct!”
+else
+echo “Your answer is Wrong!”
+fi
+```
