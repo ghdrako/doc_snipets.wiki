@@ -360,3 +360,11 @@ curl --http2 http://example.com
 time curl -s -o /dev/null -H \
 "Host: simple-web.istioinaction.io" localhost
 ```
+
+#### Get the HTTP Status
+* Using ``–head`` Option
+```
+curl --head --silent https://www.example.com
+curl --silent --head https://www.example.com | awk '/^HTTP/{print $2}' # show response status code
+$ curl --silent --output /dev/null --write-out "%{http_code}" --location 'https://mail.google.com'
+```
