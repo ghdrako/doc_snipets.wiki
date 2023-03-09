@@ -72,7 +72,7 @@ Mitsubishi,Truck,1995,SCFFDABE1CG137362
 Now let’s consider extracting specific fields from this CSV file and printing specific fields out:
 ```
 $ {
-      exec {file_descriptor}<"./file.csv"
+      exec {file_descriptor}<"./file.csv"  
       declare -a input_array
       while IFS="," read -a input_array -u $file_descriptor 
           do
@@ -81,3 +81,7 @@ $ {
       exec {file_descriptor}>&-
   }
 ```
+1. call the [exec](https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Bourne-Shell-Builtins) built-in bash command to open a file descriptor on our input
+2. read command in a while loop which allows us to read the file line by line.
+3. close the file descriptor by calling again the exec command
+4. we defined the IFS as part of the while loop. This ensures that further word split operations outside the loop will use the default IFS
