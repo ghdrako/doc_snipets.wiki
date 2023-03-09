@@ -48,6 +48,19 @@ tr -cs A-za-z '\n'   # z tekstu generuje kazde slowo w osobnej linii
 
 ```
 
+```
+$ tr -d ",.\!?;:\"\'`" < file # delete file form punctation characters
+$ tr -s " " " " < file        # -s removes multiple consecutive occurrences of the same character in the second argument
+                              #  multiple spaces in sequence have been replaced with a single space
+$ tr '\015' '\012' < file.mac > file.unix  # change the carriage returns at the end of each line in a Macintosh text file into the newline Unix expects 
+```
+
+
+#### Convert to lower case
+
+```
+$ tr 'A-Z' 'a-z' < file 
+```
 
 With Bash≥4, you don't need to tr to convert to upper case since you can use parameter expansions: ``${var^^}`` will expand to the uppercase expansion of var.
 ```
