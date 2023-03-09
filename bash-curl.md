@@ -368,3 +368,38 @@ $ curl --head --silent https://www.example.com
 $ curl --silent --head https://www.example.com | awk '/^HTTP/{print $2}' # show response status code
 $ curl --silent --output /dev/null --write-out "%{http_code}" --location 'https://mail.google.com' # the same more readably
 ```
+
+#### Certificate Validation Methods
+* ``-k/--insecure`` - curl not  validate the peer
+* ``--cacert [file]`` - to verify the remote server when connecting, we can point out the CA cert
+* ``--with-ca-bundle=FILE`` - add the CA cert for our server to the existing default CA certificate store
+* ``--with-ca-path=PATH``
+
+* ``-v`` or ``–verbose`` to display the raw messages that we send to or receive from the opposite end
+* ``-L`` or ``–location`` parameter will make curl automatically follow the redirect(s).
+* ``-A`` or ``–user-agent`` parameter means user agent. Some web servers require it, some don’t.
+```
+$ openssl s_client -connect icanhazip.com:443 -showcerts > icanhazip_com.pem
+$ curl --verbose --cacert icanhazip_com.pem https://icanhazip.com
+```
+
+#### Displaying Message Header Only
+```
+curl -vsA "Mozilla" -o /dev/null https://www.baeldung.com 2>&1 | grep '>\|<'
+```
+**curl puts a ‘>’ character preceding the request message, and ‘<‘ preceding the response message**
+pattern ‘>\|<‘ in grep -  we want to get the output from the curl command that contains only a ‘>’ or ‘<‘ character
+
+```
+$ curl -vsA "Mozilla" -o /dev/null https://www.baeldung.com 2>&1 | sed '/^[* {}]/d'
+```
+``/^[* {}]/d``: remove line(s) starting with ‘*’, space, ‘{‘, or ‘}’ character
+
+#### Displaying Request Message Header Only
+```
+$ curl -vs https://www.baeldung.com 2>&1 >/dev/null | grep '>'
+$ curl -vso /dev/null https://www.baeldung.com 2>&1 | sed '/^[* {}<]/d'
+
+$ curl -vs https://www.baeldung.com 2>&1 >/dev/null | grep '>' | cut -c1-2 --complement
+$ curl -vso /dev/null https://www.baeldung.com 2>&1 | sed '/^[* {}<]/d; s/> //;'
+```
