@@ -61,3 +61,23 @@ else
 echo “Your answer is Wrong!”
 fi
 ```
+
+### Read from files
+```
+$cat file.csv
+car,car model,car year,car vin
+Mercury,Grand Marquis,2000,2G61S5S33F9986032
+Mitsubishi,Truck,1995,SCFFDABE1CG137362
+```
+Now let’s consider extracting specific fields from this CSV file and printing specific fields out:
+```
+$ {
+      exec {file_descriptor}<"./file.csv"
+      declare -a input_array
+      while IFS="," read -a input_array -u $file_descriptor 
+          do
+             echo "${input_array[0]},${input_array[2]}" 
+          done
+      exec {file_descriptor}>&-
+  }
+```
