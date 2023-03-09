@@ -2,7 +2,7 @@
 tr flags [SET1] [SET2] # characters in SET1 are translated to characters in SET2.
 ```
 
-You can complement the SET1 using -c option. For example, to remove all characters except digits, you can use the following.
+You can complement the SET1 using ``-c`` option. For example, to remove all characters except digits, you can use the following.
 ```
 $ echo "my username is 432234" | tr -cd [:digit:]
 432234
