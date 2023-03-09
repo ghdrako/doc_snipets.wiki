@@ -70,3 +70,7 @@ $ sort -u dup.txt
 
 #### Version sort
 ``-V, --version-sort`` natural sort of (version) numbers within text
+
+```
+last_version==$(echo -e "$versions" | grep -v "p" |sort -V | tail -n1)
+```
