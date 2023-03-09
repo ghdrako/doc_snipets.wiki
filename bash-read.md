@@ -98,3 +98,39 @@ $ {
   }
 ```
 redirect the output of the [ls](http://man7.org/linux/man-pages/man1/ls.1.html) command and extract the file names and their access rights from the  ⁄ (root) folder
+
+
+
+
+```
+## Pierwotny sposób wyciągania deploymentów i ich wersji. 
+	#kubectl --insecure-skip-tls-verify get deployments -n acp -o json | jq '.items[].spec.template.spec.containers[].image[30:100]' >> app_list_from_gke.txt
+
+	## Pobieram do zmiennych listę apek żeby poobcinać ilość znaków w wersji. SCDF pokazuje za dużo. W przypadku batch filtruje po defaultVersion == true.
+	batch_apps=$(curl -s -X GET https://$k8s_batch_mgmt/batch/apps/batch -H "$K8S_TOKEN" | jq '.[] | select(.defaultVersion == true) | (.name)+ ":" +(.version)' | tr -d '"' | sed 's/-RELEASE//')
+	online_apps=$(curl -s -X GET https://$k8s_batch_mgmt/batch/apps/deployments -H "$K8S_TOKEN" | jq '.[] | (.name)+ ":" +(.version)' | tr -d '"' | sed 's/-RELEASE//')
+
+	## BATCH LOOP
+	while IFS= read -r line; do
+	    	
+		app_version=${line#*:}
+                app_name=${line%:*}
+
+		app_version=$(echo ${line#*:} | cut -d  . -f -3 | sed 's/\./-/g')
+
+		echo "$app_name:$app_version" | tee -a ./$environment/app_list_from_gke.txt
+			
+	done <<< "$batch_apps"
+
+        ## DEPLOYEMNTS/ONLINE LOOP
+        while IFS= read -r line; do
+
+                app_version=${line#*:}
+                app_name=${line%:*}
+
+                app_version=$(echo ${line#*:} | cut -d  . -f -3 | sed 's/\./-/g')
+
+                echo "$app_name:$app_version" | tee -a ./$environment/app_list_from_gke.txt
+
+        done <<< "$online_apps"	
+```
