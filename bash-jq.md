@@ -5,9 +5,18 @@
 
 To test queries live use https://jqplay.org/
 
-Output Formatting
+### Output Formatting - Prettify JSON
 
 If you do only care about output formatting (pretty print) run
+```
+$ echo '{"fruit":{"name":"apple","color":"green","price":1.20}}' | jq '.'
+{
+  "fruit": {
+    "name": "apple",
+    "color": "green",
+    "price": 1.2
+  }
+}
 ```
 jq . my.json
 ```
@@ -15,8 +24,12 @@ Note: for redirection you need to pass a filter too to avoid a syntax error:
 ```
 jq . my.json > output.json
 ```
+Being able to prettify JSON is particularly useful when we want to retrieve data from an API and see the response in a clear, readable format.
+```
+curl http://api.open-notify.org/iss-now.json | jq '.'
+```
 
-#### Select Elements
+### Select Elements - Accessing Properties
 ```
 $ curl https://api.github.com/repos/stedolan/jq
 
@@ -57,7 +70,7 @@ $ curl https://api.github.com/repos/stedolan/jq | jq ' .owner'
 $ https://api.github.com/repos/stedolan/jq | jq ' .owner.login' 
 "stedolan"
 ```
-#### Select FROM Arrays
+#### Select FROM JSON Arrays
 ```
 curl https://api.github.com/repos/stedolan/jq/issues?per_page=5 | jq '.[4]'
 
@@ -76,13 +89,38 @@ All elements
 ```
 curl https://api.github.com/repos/stedolan/jq/issues?per_page=5 | jq '.[].title'  
 ```
-Array-Index
+#### Array-Index - Accessing by Index
 
 jq lets you select the whole array ``[]``, a specific element ``[3]``, or ranges ``[2:5]`` and combine these with the object index if needed.
 
 It ends up looking something like this:
 ```
 jq '.key[].subkey[2]
+```
+
+#### Slicing
+```
+$ echo '[1,2,3,4,5,6,7,8,9,10]' | jq '.[6:9]'
+[
+  7,
+  8,
+  9
+]
+
+$ echo '[1,2,3,4,5,6,7,8,9,10]' | jq '.[:6]' | jq '.[-2:]'
+[
+  5,
+  6
+]
+```
+#### Getting Keys
+```
+$ jq '.fruit | length' fruit.json
+```
+#### Returning the Length
+```
+$ jq '.fruit.name | length' fruit.json
+5  #   fruit name property has five characters: “apple”.
 ```
 
 #### Simple Extraction
@@ -156,6 +194,11 @@ To create proper JSON from a shell script and properly escape variables:
 ```
 jq -n --arg foobaz "$FOOBAZ" '{"foobaz":$foobaz}'
 ```
+* ``--arg name value``:
+
+This option passes a value to the jq program as a predefined variable. If you run jq with --arg foo bar, then $foo is available in the program and has the value "bar". Note that value will be treated as a string, so --arg foo 123 will bind $foo to "123".
+
+
 #### URL Encode
 
 Quick easy way to url encode something
