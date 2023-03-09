@@ -2,6 +2,7 @@
 * https://stedolan.github.io/jq/manual/
 * https://stedolan.github.io/jq/tutorial/
 * https://www.baeldung.com/linux/jq-command-json
+* https://github.com/stedolan/jq/wiki/Cookbook
 
 To test queries live use https://jqplay.org/
 
@@ -123,7 +124,61 @@ $ jq '.fruit | length' fruit.json
 $ jq '.fruit.name | length' fruit.json
 5  #   fruit name property has five characters: “apple”.
 ```
+#### Mapping Values
+applying the has function to each item in the array and looking to see if there is a name property
+```
+jq 'map(has("name"))' fruits.json
+```
+use the map function to apply operations to the elements in an array
+```
+jq 'map(.price+2)' fruits.json
+```
+#### Min and Max
+minimum or maximum element of an input array, we can utilize the min and max functions
+```
+jq '[.[].price] | min' fruits.json
+```
+#### Selecting Values
+Selects all the fruit with a price greater than 0.5.
+```
+$ jq '.[] | select(.price>0.5)' fruits.json
+```
+```
+$ jq '.[] | select(.color=="yellow")' fruits.json
+$ jq '.[] | select(.color=="yellow" and .price>=0.5)' fruits.json
+{
+  "name": "banana",
+  "color": "yellow",
+  "price": 0.5
+}
+```
+#### Support for Regular Expressions
+price of all the fruit whose name starts with the letter “a”.
+```
+$ jq '.[] | select(.name|test("^a.")) | .price' fruits.json
+```
+#### Finding Unique Values
+Use the map function to create a new array containing only colors. Then we pass each color in the new array to the unique function using a pipe |.
+```
+$ jq 'map(.color) | unique' fruits.json
+[
+  "green",
+  "yellow"
+]
+```
+#### Deleting Keys From JSON
+ to remove a key and corresponding value from JSON objects
+```
+$ jq 'del(.fruit.name)' fruit.json
+# outputs the fruit object without the deleted key:
 
+{
+  "fruit": {
+    "color": "green",
+    "price": 1.2
+  }
+}
+```
 #### Simple Extraction
 
 Object Identifier-Index ``jq '.key.subkey.subsubkey'``
