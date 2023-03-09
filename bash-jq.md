@@ -18,6 +18,7 @@ $ echo '{"fruit":{"name":"apple","color":"green","price":1.20}}' | jq '.'
   }
 }
 ```
+```
 jq . my.json
 ```
 Note: for redirection you need to pass a filter too to avoid a syntax error:
