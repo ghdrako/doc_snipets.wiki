@@ -152,6 +152,10 @@ $ jq '.[] | select(.color=="yellow" and .price>=0.5)' fruits.json
   "price": 0.5
 }
 ```
+
+```
+ jq --arg branch $branch '.[] | select(.name|match($branch)) | .name '
+```
 #### Support for Regular Expressions
 price of all the fruit whose name starts with the letter “a”.
 ```
