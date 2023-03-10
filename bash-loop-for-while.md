@@ -7,8 +7,20 @@ do
   sleep 1
 done
 ```
-
-
+#### One liner while
+```
+$ while true; do foo ; done
+$ while sleep 30; do mv *.prc arch; ls -l|wc -l; done
+$ while :; do foo; sleep 2; done
+$ while [ 1 ]; do foo; sleep 2; done
+$ nohup bash -c "while true; do foo ; done
+```
+## UNTIL loop
+```
+until [ ]; do foo; sleep 2; done
+until ((0)); do foo; sleep 2; done
+```
+Note that in contrast to while, until would execute the commands inside the loop as long as the test condition has an exit status which is not zero.
 ## FOR loop
 
 ### loop iterates over a list of items 
