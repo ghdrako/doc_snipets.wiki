@@ -15,3 +15,28 @@ Currently, there are three options to define the windowing clause. Oracle Databa
 * groups are where the data is divided based on the ordered values. Ties are part of the same group. 
 
 The offset specified refers to the preceding or following group. Because the windowing clause relies on an ordered result set, **it is required to include an order by in the analytic clause**. The windowing clause defaults to ``range unbounded preceding and current row`` when an order by is present. 
+
+Note When you want to know the last value in the partition, instead of the current last row in the window, specify ``unbounded following``. this expands the window from the current row to the last row.
+
+Since Oracle Database 21c, it is possible to define a reusable windowing clause.
+```
+select ltm.lap
+, ltm.milliseconds
+, sum (ltm.milliseconds) over win as running_total
+, first_value (ltm.lap) over win as win_start
+, last_value (ltm.lap) over win as win_end
+from f1data.laptimes ltm
+join f1data.races rcs
+on rcs.raceid = ltm.raceid
+where rcs.race_date between trunc (sysdate, 'yy') and sysdate
+and rcs.raceid = 1074 -- Bahrain Grand Prix
+and ltm.lap between 1 and 3
+and ltm.driverid = 844 -- Charles Leclerc
+window win as (partition by ltm.driverid
+order by ltm.lap)
+order by ltm.lap
+, ltm.milliseconds
+/
+```
+
+
