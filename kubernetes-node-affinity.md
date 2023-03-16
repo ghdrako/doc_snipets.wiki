@@ -1,5 +1,13 @@
 * https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 
+Na nodzie
+```
+taints:
+  - effect: NoSchedule
+    key: harvester
+    value: harvester
+```
+W podzie:
 ```
 spec:
   affinity:
