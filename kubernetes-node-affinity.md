@@ -1,5 +1,20 @@
 * https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 
+```
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: cloud.google.com/gke-nodepool
+            operator: In
+            values:
+            - batch-harvester
+```
+
+
+
 Node affinity is one of the mechanisms Kubernetes provides to define where Kubernetes should schedule a pod.
 
 Node affinity is conceptually similar to nodeSelector, allowing you to constrain which nodes your Pod can be scheduled on based on node labels. There are two types of node affinity:
