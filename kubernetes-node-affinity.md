@@ -12,7 +12,21 @@ spec:
             values:
             - batch-harvester
 ```
-
+```
+tolerations:
+  - effect: NoSchedule
+    key: harvester
+    operator: Equal
+    value: harvester
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+```
 
 
 Node affinity is one of the mechanisms Kubernetes provides to define where Kubernetes should schedule a pod.
