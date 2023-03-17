@@ -259,6 +259,16 @@ If more than one given map or object defines the same key or attribute, then the
 
 ```
 
+Example uses the expansion symbol (...) to transform the value into separate arguments
+```
+> merge([{a="b", c="d"}, {}, {e="f", c="z"}]...)
+{
+  "a" = "b"
+  "c" = "z"
+  "e" = "f"
+}
+```
+
 
 ### Expanding Function Arguments
 
@@ -266,3 +276,4 @@ If the arguments to pass to a function are available in a list or tuple value, t
 ```
 min([55, 2453, 2]...)   #  --->  konwertuje na min (55,2453, 2)
 ```
+
