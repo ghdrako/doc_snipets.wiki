@@ -1,13 +1,13 @@
 * https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 
-Na nodzie
+Na nodzie - taint - zabrania uruchamiac sie podom chyba ze maja tolerancje na danego tainta
 ```
 taints:
   - effect: NoSchedule
     key: harvester
     value: harvester
 ```
-W podzie:
+W podzie - wskazanie na ktorej maszynie pod ma sie uruchomic
 ```
 spec:
   affinity:
@@ -20,6 +20,7 @@ spec:
             values:
             - batch-harvester
 ```
+W podzie - wskazanie tolerancji na tainta z noda
 ```
 tolerations:
   - effect: NoSchedule
