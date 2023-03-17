@@ -241,3 +241,28 @@ Changes to Outputs:
 
 [HashiCorp’s subnets module](https://registry.terraform.io/modules/hashicorp/subnets/cidr/latest)
 ```
+
+### merge
+Takes an arbitrary number of maps or objects, and returns a single map or object that contains a merged set of elements from all arguments.
+If more than one given map or object defines the same key or attribute, then the one that is **later in the argument sequence takes precedence**.
+
+```
+> merge({a="b"}, {a=[1,2], c="z"}, {d=3})
+{
+  "a" = [
+    1,
+    2,
+  ]
+  "c" = "z"
+  "d" = 3
+}
+
+```
+
+
+### Expanding Function Arguments
+
+If the arguments to pass to a function are available in a list or tuple value, that value can be expanded into separate arguments. Provide the list value as an argument and follow it with the ... symbol:
+```
+min([55, 2453, 2]...)   #  --->  konwertuje na min (55,2453, 2)
+```
