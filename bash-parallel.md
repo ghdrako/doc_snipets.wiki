@@ -29,3 +29,16 @@ keep our output in the original order, so we add the --keep-order argument. The 
 ```
 parallel -a '<file>' --pipepart --keep-order --line-buffer --block 100M --recend '}\n' "jq '<query>'"
 ```
+
+
+## xargs 
+``xargs -P <n>`` allows you to run ``<n>`` commands in parallel.
+
+```
+time xargs -P 3 -I {} sh -c 'eval "$1"' - {} <<'EOF'
+sleep 1; echo 1
+sleep 2; echo 2
+sleep 3; echo 3
+echo 4
+EOF
+```
