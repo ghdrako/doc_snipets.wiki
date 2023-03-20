@@ -15,6 +15,11 @@ $ cat list.txt | parallel -j 4 wget -q {}
 # OR
 $ parallel -j 4 wget -q {} < list.txt
 ```
+```
+$(echo prog1; echo prog2) | parallel
+# Or
+$parallel ::: prog1 prog2
+```
 #### Process big JSON file
 
 * Parallel can split up files in an efficient manner using the ``--pipe-part`` option
