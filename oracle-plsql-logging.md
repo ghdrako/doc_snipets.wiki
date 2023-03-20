@@ -114,6 +114,7 @@ of the procedures include:
 
 ### The Error Stack
 * http://orasql.org/2021/05/20/oracle-diagnostic-events-cheat-sheet/
+
 A trace event is a diagnostic feature that allows you to gather additional information
 about the behavior of your code at runtime. To dump the errorstack, you can execute the 
 following command:
