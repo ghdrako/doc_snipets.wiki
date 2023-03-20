@@ -1,4 +1,4 @@
-logging
+### Own maintain logging
 ```
 CREATE TABLE LOGGING (
 Logging_ID NUMBER GENERATED ALWAYS AS IDENTITY,
@@ -91,3 +91,41 @@ WHEN OTHERS THEN -- handles all other errors
 
 ``FORMAT_CALL_STACK`` function from the ``DBMS_UTILITY`` package - recording where in the code the exception occurs.
 
+### Alternative logging
+
+#### The sys.dbms_system.ksdwrt Procedure
+Procedure ``sys.dbms_system.ksdwrt`` to write to trace files, alert logs, or both. This procedure has been widely used, but unfortunately, it is not documented and even has a wrapped declaration.
+```
+sys.dbms_system.ksdwrt(
+  dest in binary_integer,
+  tst  in varchar2)
+```
+where dest is: . Write to trace file . Write to alertlog . Write to both
+
+#### The dbms_adr and dbms_adr_app Packages
+These packages contain procedures for creating alert messages and
+incidents in the Automatic Diagnostic Repository (ADR, alert.log is a part of
+ADR). Although these procedures are not documented, we can still read their
+declaration section with a short description in the package specification. Some
+of the procedures include:
+1. write_trace
+2. write_log
+3. create_incident
+
+### The Error Stack
+* http://orasql.org/2021/05/20/oracle-diagnostic-events-cheat-sheet/
+A trace event is a diagnostic feature that allows you to gather additional information
+about the behavior of your code at runtime. To dump the errorstack, you can execute the 
+following command:
+```
+execute immediate q'[ALTER SESSION SET EVENTS 'immediate trace name errorstack level 3']';
+```
+Alternatively, if you only need to write a short message to the trace log, you
+can execute the following command:
+```
+execute immediate q'[alter session set events 'immediate trace("Something is wrong here...")']';
+```
+To learn more, we can run ``oradebug doc`` in ``sqlplus`` as a ``sys`` user
+```
+oradebug doc event action errorstack
+```
