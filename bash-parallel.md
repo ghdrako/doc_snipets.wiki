@@ -6,6 +6,11 @@ Syntax:
 parallel ::: prog1 prog2
 ```
 
+Example:
+```
+$ find . -type f -name '*.doc' | parallel gzip --best
+```
+
 #### Process big JSON file
 
 * Parallel can split up files in an efficient manner using the ``--pipe-part`` option
