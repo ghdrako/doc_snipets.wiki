@@ -61,3 +61,35 @@ three
 ls 
 one two three
 ```
+
+#### xargs -P <n> allows you to run <n> commands in parallel.
+```
+time xargs -P 3 -I {} sh -c 'eval "$1"' - {} <<'EOF'
+sleep 1; echo 1
+sleep 2; echo 2
+sleep 3; echo 3
+echo 4
+EOF
+```
+The xargs command itself won't return until all commands have finished, but you can execute it in the background by terminating it with control operator & and then using the wait builtin to wait for the entire xargs command to finish.
+```
+{
+  xargs -P 3 -I {} sh -c 'eval "$1"' - {} <<'EOF'
+sleep 1; echo 1
+sleep 2; echo 2
+sleep 3; echo 3
+echo 4
+EOF
+} &
+
+# Script execution continues here while `xargs` is running 
+# in the background.
+echo "Waiting for commands to finish..."
+
+# Wait for `xargs` to finish, via special variable $!, which contains
+# the PID of the most recently started background process.
+wait $!
+```
+Note:
+* BSD/macOS xargs requires you to specify the count of commands to run in parallel explicitly, whereas GNU xargs allows you to specify -P 0 to run as many as possible in parallel.
+* Output from the processes run in parallel arrives as it is being generated, so it will be unpredictably interleaved.
