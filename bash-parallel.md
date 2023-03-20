@@ -1,7 +1,12 @@
 * https://www.gnu.org/software/parallel/parallel_design.html#pipepart-vs-pipe
 * https://thenybble.de/posts/json-analysis/
 
-Process big JSON file
+Syntax:
+```
+parallel ::: prog1 prog2
+```
+
+#### Process big JSON file
 
 * Parallel can split up files in an efficient manner using the ``--pipe-part`` option
 
