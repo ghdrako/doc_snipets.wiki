@@ -333,6 +333,8 @@ openssl dhparam -out dhparams.pem 2048
 openssl dhparam -dsaparam -out dhparam.pem 4096
 ```
 #### PEM--->PKSC8
+format uzywany w java
+dbviewer dla klucza klienta ssl wymaga formatu pksc8
 ```
 openssl pkcs8 -topk8 -inform PEM -outform DER -nocrypt -in client-key.pem -out client-key.pk8
 ```
