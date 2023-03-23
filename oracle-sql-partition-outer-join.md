@@ -31,3 +31,37 @@ ORDER BY
    d.DEPTNO,
    e.JOB;
 ```
+
+In hrs table we have all hours (dense). We want have every combination hours and rooms even if is not booking
+```
+select hrs.hr,t1.room,t1.who
+from booking t1
+partition by (t1.room)
+right outer join hrs on (hrs.hr = t1.hr)
+```
+
+
+Classic way:
+```
+with q1 as
+(
+select distinct t1.room
+from   booking t1 
+),
+
+q2 as
+(
+select hrs.hr
+     , q1.room
+from   timeslots hrs
+cross  join q1
+)
+
+select q2.hr
+     , q2.room
+     , t1.who
+from   q2
+left   join booking t1
+on     q2.hr = t1.hr
+       and q2.room = t1.room;
+```
