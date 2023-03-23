@@ -1,3 +1,6 @@
+Using to fill gap in data , especially in dates
+
+
 ANSI Syntax:
 ```
 SELECT select_expression FROM   table_reference   PARTITION BY (expr [, expr ]... )   RIGHT OUTER JOIN table_reference
