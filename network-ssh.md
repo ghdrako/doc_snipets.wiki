@@ -121,6 +121,10 @@ chmod 700 ~/.ssh
 chmod 600 ~/.ssh/*
 # copy pub key to server
 ssh-copy-id user@012.345.67.89
+
+# copy pubkey to cliboard (linux)
+cat ~/.ssh/id_rsa.pub | pbcopy
+
 ```
 
 naive approach to copy files from internal nodes through a jump server
