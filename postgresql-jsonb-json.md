@@ -1,6 +1,57 @@
 * https://www.crunchydata.com/developers/playground/basics-of-jsonb
 * https://www.crunchydata.com/blog/state-of-json-in-postgres-2022
 
+PostgreSQL provides two native operators -> and ->> to help you query JSON data.
+The operator -> returns JSON object field as JSON. The operator ->> returns JSON object field as text.
+``->`` returns json (or jsonb) and ``->>`` returns text
+```
+with t (jo, ja) as (values
+    ('{"a":"b"}'::jsonb,('[1,2]')::jsonb)
+)
+select
+    pg_typeof(jo -> 'a'), pg_typeof(jo ->> 'a'),
+    pg_typeof(ja -> 1), pg_typeof(ja ->> 1)
+from t
+;
+ pg_typeof | pg_typeof | pg_typeof | pg_typeof 
+-----------+-----------+-----------+-----------
+ jsonb     | text      | jsonb     | text
+```
+we now have 2 different kinds of null:
+* (null) postgres null type
+* null json/b null type
+
+
+```
+create table json_test (
+  id integer,
+  val JSONB
+);
+
+INSERT INTO json_test (id, val) values
+(1, jsonb_build_object('member', null)),
+(2, jsonb_build_object('member', 12)),
+(3, null);
+
+SELECT id,
+  val -> 'member'  as arrow,
+  pg_typeof(val -> 'member')  as arrow_pg_type,
+  val -> 'member' IS NULL as arrow_is_null,
+  val ->> 'member' as dbl_arrow,
+  pg_typeof(val ->> 'member')  as dbl_arrow_pg_type,
+  val ->> 'member' IS NULL as dbl_arrow_is_null,
+  CASE WHEN jsonb_typeof(val -> 'member') = 'null' THEN true ELSE false END as is_json_null
+from json_test;
+```
+
+Notes:
+* for {"member": null}:
+       *  val -> 'member' IS NULL is false
+       * val ->> 'member' IS NULL is true
+* is_json_null can be used to get only the json-null condition
+
+
+
 Postgres has two JSON datatypes: JSONB and JSON. JSONB is an optimized binary version of JSON, which is slower to store, but is optimized for querying and processing. JSON is an exact copy of the data with limited query functionality.
 ```
 CREATE TABLE calendar (
