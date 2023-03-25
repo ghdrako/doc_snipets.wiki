@@ -34,3 +34,19 @@ mount
 strace ls
 strace -c curl -c https://mhausenblas.info > /dev/null # -c dane statystyczne wywolan systemowych - gdzie spedzas czas
 ```
+#### Kernel info
+```
+uname -srm # uzywana wersja jadra
+find /lib/modules/$(uname -r) -type f -name '*.ko'
+lsmod
+cat /etc/modules
+modprobe --show-depends async_memcpy
+```
+
+eBPF
+* https://ebpf.io
+
+#### Terminal info
+```
+infocmp
+```
