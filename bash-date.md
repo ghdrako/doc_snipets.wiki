@@ -1,4 +1,11 @@
 ```
+$ date +%s 
+1629582882
+$ date -d @1629582882 '+%m/%d/%Y:%H:%M:%S'
+08/21/2021:21:54:43
+ ```
+
+```
 date --date="next week Fridey"
 date --date="now"
 date --date="tomorrow"
