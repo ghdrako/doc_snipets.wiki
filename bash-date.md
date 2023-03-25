@@ -18,7 +18,7 @@ date --date="08/01/2015"
 date -r start.sh  # -r  find the last modified time of the file
 vi file-$(date "+%Y-%m-%d_%I:%M:%S").txt
 ```
-dd abbreviates to date --date="<given_date>".
+``dd`` abbreviates to ``date --date="<given_date>"``.
 
 ```
 date "<some_format>" # prints the date in the specified format
