@@ -46,8 +46,8 @@ from json_test;
 
 Notes:
 * for {"member": null}:
-       *  val -> 'member' IS NULL is false
-       * val ->> 'member' IS NULL is true
+       1. val -> 'member' IS NULL is false
+       2. val ->> 'member' IS NULL is true
 * is_json_null can be used to get only the json-null condition
 
 
