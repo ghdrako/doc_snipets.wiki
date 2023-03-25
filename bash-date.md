@@ -23,9 +23,9 @@ dd abbreviates to date --date="<given_date>".
 ```
 date "<some_format>" # prints the date in the specified format
 ```
-* %Y is the current year
-* %m is the current month
-* %d is today's date
-* %I is hours
-* %M is minutes
-* %S is seconds
+* ``%Y`` is the current year
+* ``%m`` is the current month
+* ``%d`` is today's date
+* ``%I`` is hours
+* ``%M`` is minutes
+* ``%S`` is seconds
