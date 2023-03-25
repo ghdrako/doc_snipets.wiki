@@ -23,8 +23,6 @@ ip route # info o rutingu
 
 #### Drivers info
 ```
-
-```
 ls -al /dev/devices/
 mount
 ```
