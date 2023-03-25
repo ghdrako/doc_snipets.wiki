@@ -10,8 +10,6 @@ cat /proc/$$/status | head -n6
 
 #### Memory info
 ```
-
-```
 grep MemTotal /proc/meminfo      # info o pamieci fizycznej zainstalowanej
 grep VmallocTotal /proc/meminfo  # dostepna pamiec wirtualna
 grep Huge /proc/meminfo          # rozmiar strony
