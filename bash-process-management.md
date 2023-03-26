@@ -6,7 +6,7 @@ If you want to be able to reconnect to it later, use ``screen`` or ``tmux``. Lau
 
 If you can't or don't want to do that, the traditional approach still works: ``nohup something &``
 
-Bash also has a disown command, if you want to log out with a background job running, and you forgot to nohup it initially.
+Bash also has a ``disown`` command, if you want to log out with a background job running, and you forgot to ``nohup`` it initially.
 
 ```
 sleep 1000
