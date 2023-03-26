@@ -190,11 +190,9 @@ $ docker rm  $(docker ps -a -q -f status=exited)
 
 $ docker rm -f <container_name> # remove a container even if it run (uses SIGKILL)
 
-
-
-docker volume create data
-docker run --name test123 -v data:/data -d busybox  ping google.com
-docker attach --detach_keys="ctrl-a"  test123
+$ docker volume create data
+$ docker run --name test123 -v data:/data -d busybox  ping google.com
+$ docker attach --detach_keys="ctrl-a"  test123
 ```
 #### inspect
 * --format option
@@ -217,7 +215,7 @@ docker inspect -f {{.nazwa}} <kontener>  # wyswietlic okreslone pole
 
 #### Monitoring
 Docker przechowuje strumien standardowego wyjscia i bledow w plikach json /var/lib/docker/<id kontenera>/<id kontenera>_json.log
-````
+```
 docker logs [OPTIONS] CONTAINER
 docker logs 7d6ac83a89a0
 docker logs -f 7d6ac83a89a0 # continue streaming the new output from the container’s 
@@ -232,13 +230,13 @@ docker stats nginx-test
 Endpoint /containers/<id kontenera>/stats # dostarcza dane statystyczne o działajacym kontenerze
 docker run --name running -d busybox /bin/sh -c 'while true; do echo hello && sleep 1; done'
 docker stats running
-````
+```
 ---------------
 ### Resource limitation
-````
+```
 docker container run -d --name nginx-test --cpu-shares 512 --memory 128M -p 8080:80 nginx
 docker container update --cpu-shares 512 --memory 128M nginx-test  # modify to running container
-````
+```
 
 #### Container Lifecycle
 
