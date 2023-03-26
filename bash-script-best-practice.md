@@ -10,6 +10,17 @@ Guide
 
 
 
+```
+# sprawdzenie zaleznosci
+if ! [ -x "$(command -v jq)" ]
+then
+  echo " Polecenie jq jest niedostepne" >&2
+  exit 1
+fi
+```
+
+
+
 1. **Shebang**
 ```
 #!/usr/bin/env bash
