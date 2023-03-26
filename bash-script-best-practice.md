@@ -1,3 +1,10 @@
+Shell frameworks:
+* bashing https://github.com/xsc/bashing
+* rerun https://github.com/rerun/rerun
+* rr http://taarr.com
+
+
+
 1. **Shebang**
 ```
 #!/usr/bin/env bash
