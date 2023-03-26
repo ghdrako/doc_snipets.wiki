@@ -293,13 +293,13 @@ ENV NAME Rafal
 ```
 #### Warstwy - AUFS limit 42 warstwy
 
-````
+```
 cat /home/docker/myimage.tar | docker import - <image name>
-````
+```
 
 Zapisywanie zmian w kontenerze jako obraz
-````
+```
 docker commit <id-contenera> <image-name>
-````
+```
 URI 
 {adres rejestru}/{przestrzen nazw}/{nazwa repozytorium}:{tag}
