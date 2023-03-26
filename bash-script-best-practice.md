@@ -3,6 +3,11 @@ Shell frameworks:
 * rerun https://github.com/rerun/rerun
 * rr http://taarr.com
 
+Guide
+* Shell Style Guide
+* Bash Style Guide
+* Bash best practices
+
 
 
 1. **Shebang**
