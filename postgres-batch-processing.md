@@ -1,4 +1,7 @@
 * https://stackoverflow.com/questions/7019831/bulk-batch-update-upsert-in-postgresql
+* https://www.postgresql.org/docs/current/sql-values.html
+* https://www.postgresql.org/docs/current/sql-update.html
+* https://www.postgresql.org/message-id/AANLkTi=Xy9Q7BXTy19EDbsG3YWEL46mS-FJ6VFLH+xfu@mail.gmail.com
 
 #### Bulk inserts
 ```
@@ -43,3 +46,16 @@ from
         unnest(array[44, 50, 10, 12]) as age) as data_table
 where tmp.name = data_table.name;
 ```
+```
+UPDATE employees SET salary = salary * v.increase
+  FROM (VALUES(1, 200000, 1.2), (2, 400000, 1.4)) AS v (depno, target, increase)
+  WHERE employees.depno = v.depno AND employees.sales >= v.target;
+```
+
+3 strategies for batch transactional work:
+
+* Generate SQL statements on the fly, concatenate them with semicolons, and then submit the statements in one shot. I've done up to 100 inserts in this way, and it was quite efficient (done against Postgres).
+* JDBC has batching capabilities built in, if configured. If you generate transactions, you can flush your JDBC statements so that they transact in one shot. This tactic requires fewer database calls, as the statements are all executed in one batch.
+* Hibernate also supports JDBC batching along the lines of the previous example, but in this case you execute a flush() method against the Hibernate Session, not the underlying JDBC connection. It accomplishes the same thing as JDBC batching.
+
+Incidentally, Hibernate also supports a batching strategy in collection fetching. If you annotate a collection with @BatchSize, when fetching associations, Hibernate will use IN instead of =, leading to fewer SELECT statements to load up the collections.
