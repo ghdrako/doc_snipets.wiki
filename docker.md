@@ -239,8 +239,7 @@ docker container update --cpu-shares 512 --memory 128M nginx-test  # modify to r
 ```
 
 #### Container Lifecycle
-
-````
+```
 for i in {1..5}; do docker container run -d --name nginx$(printf "$i") nginx; done
 
 docker container run -it --name test ubuntu /bin/bash  # -it  interactive terminal to interact with the container and run
