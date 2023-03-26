@@ -112,3 +112,11 @@ man systemd.unit
 * ```swap```: Swap units contain information about your swap partitions.
 
 Most of the systemd executables are found instead in the ```/lib/systemd/``` directory. Rest in ```/bin``` and ```/sbin```
+
+
+
+Narzedzia powloki ekosystemu systemd:
+* ``bootctl``  -pozwala sprawdzicstan programu rozruchowego i zarzadza programami tego typu
+* ``timedatectl`` - definiowanie i wyswietlanie info o dacie/czasie
+* ``coredumpctl`` - pozwala przetwarzac zapisane zrzuty wygenerowane przez jadro
+* ``jurnalctl``  - przegladanie dziennikow zdarzen ktorymi zarzadza systemd
