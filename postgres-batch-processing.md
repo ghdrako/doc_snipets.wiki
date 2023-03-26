@@ -1,0 +1,45 @@
+* https://stackoverflow.com/questions/7019831/bulk-batch-update-upsert-in-postgresql
+
+#### Bulk inserts
+```
+INSERT INTO "table" (col1, col2, col3)
+  VALUES (11, 12, 13) , (21, 22, 23) , (31, 32, 33);
+```
+```
+NSERT INTO "table" (col1, col2, col3)
+  VALUES (unnest(array[11,21,31]), 
+          unnest(array[12,22,32]), 
+          unnest(array[13,23,33]))
+```
+```
+INSERT INTO "table" (col1, col2, col3)
+  VALUES (unnest(?), unnest(?), unnest(?))
+```
+You have to pass arrays or lists as arguments to this query. This means you can do huge bulk inserts without doing string concatenation (and all its hazzles and dangers: sql injection and quoting hell).
+
+#### Bulk update
+```
+update "table" 
+  set value = data_table.new_value
+  from 
+    (select unnest(?) as key, unnest(?) as new_value) as data_table
+  where "table".key = data_table.key;
+```
+
+```
+create table tmp
+(
+  id serial not null primary key,
+  name text,
+  age integer
+);
+
+insert into tmp (name,age) 
+values ('keith', 43),('leslie', 40),('bexley', 19),('casey', 6);
+
+update tmp set age = data_table.age
+from
+(select unnest(array['keith', 'leslie', 'bexley', 'casey']) as name, 
+        unnest(array[44, 50, 10, 12]) as age) as data_table
+where tmp.name = data_table.name;
+```
