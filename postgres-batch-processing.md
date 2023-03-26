@@ -2,7 +2,7 @@
 * https://www.postgresql.org/docs/current/sql-values.html
 * https://www.postgresql.org/docs/current/sql-update.html
 * https://www.postgresql.org/message-id/AANLkTi=Xy9Q7BXTy19EDbsG3YWEL46mS-FJ6VFLH+xfu@mail.gmail.com
-
+* https://2ndquadrant.github.io/postgres/libpq-batch-mode.html
 #### Bulk inserts
 ```
 INSERT INTO "table" (col1, col2, col3)
