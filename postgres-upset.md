@@ -64,3 +64,4 @@ SET level = users.level + 1;
 ```
 
 the downside of ``MERGE's`` handling of concurrency is that when you concurrently INSERT, so at the same time as you're executing the MERGE statement, there is another INSERT going on, then MERGE might not notice that. MERGE would go into its INSERT logic, and then it would get a unique violation.
+In contrast  with ``INSERT ON CONFLICT``, the way it's designed with its speculative insertions, **guarantees that you either get an INSERT or an UPDATE and that is true even if there are concurrent inserts. You might want to choose INSERT ON CONFLICT if you need the guarantee.**
