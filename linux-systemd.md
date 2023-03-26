@@ -91,6 +91,50 @@ ExecStart=/usr/bin/sleep infinity
 [Install]
 WantedBy=multi-user.target
 ```
+Example
+```
+$ cat greeter.service
+```
+[Unit]
+Description=My custom service
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/ak/greeter.sh
+
+$cat greeter.timer
+[Unit]
+Description=Uruchamianie co godzine uslugi
+
+[Timer]
+OnCalendar=hourly
+```
+Oba pliki do /run/systemd/system
+
+Dystrybucje Debian automatycznie rozpoznaja i wlaczaja nowe uslugi. W Redhat trzeba wyraznie wskazac:
+```
+sudo systemctl start  greeter.timer
+```
+To samo tyczy sie wlaczenia uslugi do rozruchu w Redhat:
+```
+sudo systemctl enable  greeter.timer
+```
+Status:
+```
+sudo systemctl status  greeter.timer
+jurnalctl -f greeter.service  # -f wyswietla nowo pojawiajace sie wpisy
+```
+
+
+
+
+
+
+
+
+
+
 
 The systemd init system controls system and service operations with various types of unit files. Each unit file has a filename with a filename extension that describes which type of unit it is.
 
