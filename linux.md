@@ -50,3 +50,13 @@ eBPF
 ```
 infocmp
 ```
+#### Namespace info ( conteners)
+```
+sudo lsns
+```
+
+#### Croups info
+```
+systemctl status
+systemd-cgtop
+```
