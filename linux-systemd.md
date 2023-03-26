@@ -125,16 +125,6 @@ sudo systemctl status  greeter.timer
 jurnalctl -f greeter.service  # -f wyswietla nowo pojawiajace sie wpisy
 ```
 
-
-
-
-
-
-
-
-
-
-
 The systemd init system controls system and service operations with various types of unit files. Each unit file has a filename with a filename extension that describes which type of unit it is.
 
 The ```/lib/systemd/system/``` directory is the default location for unit files that either come with the operating system or come with any packages that you might install.
@@ -156,9 +146,7 @@ man systemd.unit
 
 Most of the systemd executables are found instead in the ```/lib/systemd/``` directory. Rest in ```/bin``` and ```/sbin```
 
-
-
-Narzedzia powloki ekosystemu systemd:
+#### Narzedzia powloki ekosystemu systemd:
 * ``bootctl``  -pozwala sprawdzicstan programu rozruchowego i zarzadza programami tego typu
 * ``timedatectl`` - definiowanie i wyswietlanie info o dacie/czasie
 * ``coredumpctl`` - pozwala przetwarzac zapisane zrzuty wygenerowane przez jadro
