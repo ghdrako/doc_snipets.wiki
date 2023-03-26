@@ -91,10 +91,9 @@ ExecStart=/usr/bin/sleep infinity
 [Install]
 WantedBy=multi-user.target
 ```
-Example
+#### Example
 ```
 $ cat greeter.service
-```
 [Unit]
 Description=My custom service
 After=network.target
