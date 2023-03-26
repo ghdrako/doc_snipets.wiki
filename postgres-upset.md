@@ -10,6 +10,13 @@ VALUES
 ON CONFLICT <target> <action>;
 ```
 
+Condition:
+```
+ON CONFLICT ON CONSTRAINT countries_pkey DO NOTHING;
+ON CONFLICT (country) DO NOTHING;
+```
+
+
 The <action> specified can be one of the following:
 * ``DO NOTHING``: Tells PostgreSQL to leave the conflicting record as-is. In essence, this action makes no changes, but suppresses the error that would normally occur if you tried to insert a row that violates a condition.
 * ``DO UPDATE``: This tells PostgreSQL that you want to update the row that is already in the table. The syntax for the update mirrors that of the normal UPDATE command.
@@ -55,3 +62,5 @@ ON CONFLICT (id) DO UPDATE
 SET level = users.level + 1;
 
 ```
+
+the downside of ``MERGE's`` handling of concurrency is that when you concurrently INSERT, so at the same time as you're executing the MERGE statement, there is another INSERT going on, then MERGE might not notice that. MERGE would go into its INSERT logic, and then it would get a unique violation.
