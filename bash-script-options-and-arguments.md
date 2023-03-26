@@ -1,3 +1,8 @@
+```
+param="${1:-default_value}"
+```
+
+
  _Positional Parameters_ - simple numerically indexed array of strings (in fact, in the POSIX shell, they are the only array the shell has). The first positional parameter is referred to with ``$1``; the second, with ``$2``; and so on. After the 9th one, you must use curly braces to refer to them: ``${10}, ${11}``, etc.
 
 ``"$@"`` substitution - refer to the entire set of _positional parameters_. The double quotes here are **extremely important**!! By using the quotes, you tell Bash that you want to preserve each parameter as a separate word. 
