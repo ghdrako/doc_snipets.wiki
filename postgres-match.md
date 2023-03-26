@@ -25,3 +25,25 @@ postgres-#   INSERT VALUES (B.prod_id, B.adjust_qty)
 postgres-# WHEN NOT MATCHED THEN                                D
 postgres-#   DO NOTHING;
 ```
+
+Alternative solution:
+```
+ WITH results as (
+      SELECT ...
+    ),
+
+    inserted_rows AS (
+      INSERT ...
+      SELECT * FROM results
+      ...
+    ),
+
+    deleted_rows AS (
+      DELETE ...
+      USING results
+      ... 
+    )
+
+    UPDATE ...
+    FROM results
+```
