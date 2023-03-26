@@ -26,3 +26,28 @@ ON CONFLICT (id) DO UPDATE
 SET name = EXCLUDED.name;
 ```
 This time, we specify a modification to make to the existing row if it conflicts with one of our proposed insertions. We use the virtual EXCLUDED table, which contains the items we intended to insert, to update the name column to a new value on conflict.
+
+```
+INSERT INTO customers (name, email)
+VALUES('Microsoft','hotline@microsoft.com') 
+ON CONFLICT (name) 
+DO 
+   UPDATE SET email = EXCLUDED.email || ';' || customers.email;
+```
+
+```
+INSERT INTO tablename (id, username, password, level, email) 
+     VALUES (1, 'John', 'qwerty', 5, 'john@mail.com')  
+ON CONFLICT (id) DO 
+     UPDATE SET   (username, password, level, email) = (EXCLUDED.username, EXCLUDED.password, EXCLUDED.level, EXCLUDED.email)
+
+-- longer version
+INSERT INTO tablename (id, username, password, level, email) 
+                VALUES (1, 'John', 'qwerty', 5, 'john@mail.com') 
+ON CONFLICT (id) DO UPDATE SET  username=EXCLUDED.username,
+                                password=EXCLUDED.password, 
+                                level=EXCLUDED.level,email=EXCLUDED.email
+```
+
+
+```
