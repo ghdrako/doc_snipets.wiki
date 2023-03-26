@@ -1,3 +1,6 @@
+* https://www.postgresql.org/docs/current/sql-merge.html
+
+
 ```
 postgres=# \d+ product_stock
                                      Table "public.product_stock"
