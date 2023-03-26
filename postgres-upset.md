@@ -1,0 +1,28 @@
+* https://www.postgresql.org/docs/current/sql-insert.html
+PostgreSQL lets you either add or modify a record within a table depending on whether the record already exists. This is commonly known as an ["upsert" operation](https://www.prisma.io/dataguide/intro/database-glossary#upsert)
+```
+INSERT INTO my_table (column1, column2)
+VALUES
+    (value1, value2),
+    (value3, value4),
+    (value5, value6),
+    (value7, value8)
+ON CONFLICT <target> <action>;
+```
+
+The <action> specified can be one of the following:
+* ``DO NOTHING``: Tells PostgreSQL to leave the conflicting record as-is. In essence, this action makes no changes, but suppresses the error that would normally occur if you tried to insert a row that violates a condition.
+* ``DO UPDATE``: This tells PostgreSQL that you want to update the row that is already in the table. The syntax for the update mirrors that of the normal UPDATE command.
+
+When DO UPDATE is specified, a special virtual table called EXCLUDED is available for use within the UPDATE clause. The table contains the values suggested in the original INSERT command (that conflicted with the existing table values).
+
+```
+INSERT INTO director (id, name)
+VALUES
+    (2, 'robert'),
+    (5, 'sheila'),
+    (6, 'flora')
+ON CONFLICT (id) DO UPDATE
+SET name = EXCLUDED.name;
+```
+This time, we specify a modification to make to the existing row if it conflicts with one of our proposed insertions. We use the virtual EXCLUDED table, which contains the items we intended to insert, to update the name column to a new value on conflict.
