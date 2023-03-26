@@ -59,3 +59,43 @@ UPDATE employees SET salary = salary * v.increase
 * Hibernate also supports JDBC batching along the lines of the previous example, but in this case you execute a flush() method against the Hibernate Session, not the underlying JDBC connection. It accomplishes the same thing as JDBC batching.
 
 Incidentally, Hibernate also supports a batching strategy in collection fetching. If you annotate a collection with @BatchSize, when fetching associations, Hibernate will use IN instead of =, leading to fewer SELECT statements to load up the collections.
+
+### Un-logged Mode
+Change Target Table to Un-logged Mode
+
+For PostgreSQL 9.5 and above, the target table can be first altered to UNLOGGED, then altered back to LOGGED once the data is loaded:
+```
+ALTER TABLE <target table> SET UNLOGGED
+<bulk data insert operations…>
+ALTER TABLE <target table> LOGGED
+```
+
+### Good practice
+Disable trigger
+```
+ALTER TABLE <target table> DISABLE TRIGGER ALL
+<bulk data insert operations…>
+ALTER TABLE <target table> ENABLE TRIGGER ALL
+```
+Drop and recreate index and forein key
+```
+DROP INDEX <index_name1>, <index_name2> … <index_name_n>
+<bulk data insert operations…>
+CREATE INDEX <index_name> ON <target_table>(column1, …,column n)
+```
+
+```
+ALTER TABLE <target_table> 
+    DROP CONSTRAINT <foreign_key_constraint>
+
+BEGIN TRANSACTION
+    <bulk data insert operations…>
+COMMIT
+
+ALTER TABLE <target_table> 
+    ADD CONSTRAINT <foreign key constraint>  
+    FOREIGN KEY (<foreign_key_field>) 
+    REFERENCES <parent_table>(<primary key field>)...
+```
+increasing the ``maintenance_work_mem`` configuration parameter can improve the performance of recreating foreign key constraints.
+
