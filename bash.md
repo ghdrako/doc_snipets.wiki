@@ -1,4 +1,5 @@
 * https://mywiki.wooledge.org/BashGuide
+* https://devhints.io/bash
 
 #### Modifing bash
 ```
