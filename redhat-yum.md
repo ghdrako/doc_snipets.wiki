@@ -24,7 +24,7 @@ subscription-manager repos --list
 yum --help
 yum help
 ```
-### List package version
+#### List package version
 ```
 yum module list postgresql
 
@@ -35,31 +35,31 @@ yum list installed httpd # is the specified package installed
 yum list all # list of installed and available packages
 yum list kernel # list of packages related to the kernel
 ```
-### Package info
+#### Package info
 ```
 yum info httpd # list of packages related to the kernel
 yum deplist httpd # list of dependencies and required packages
 yum provides '*bin/top' # find the package that contains the file
 ```
-### Install from local directory
+#### Install from local directory
 ```
 yum localinstal <paclkage>.rpm
 ```
 
-### Checking For Updates
+#### Checking For Updates
 ```
 yum check-update
 ```
 
-### Updating a Single Package
+#### Updating a Single Package
 ``` 
 yum update package_name
 ```
-### Updating All Packages and Their Dependencies
+#### Updating All Packages and Their Dependencies
 ```
 yum update
 ```
-### Updating Packages Automatically 
+#### Updating Packages Automatically 
 To customize yum-cron, edit the /etc/sysconfig/yum-cron file
 ```
 yum install yum-cron
@@ -67,7 +67,7 @@ chkconfig yum-cron on
 service yum-cron start
 service yum-cron status
 ```
-### Uninstall package using yum
+#### Uninstall package using yum
 ```
 yum list installed
 yum list installed | grep <search_term>
@@ -77,12 +77,12 @@ yum remove <package_1> <package_2>
 yum remove @"<group_name>"  # or yum group remove "<group_name>"
 
 ```
-Searching Packages
+#### Searching Packages
 ```
 yum search term…
 yum search vim gvim emacs
 ```
-### Listing Packages
+#### Listing Packages
 ```
 yum list glob_expression
 yum list abrt-addon\* abrt-plugin\*
@@ -94,7 +94,7 @@ yum list available gstreamer\*plugin\*
 yum grouplist
 yum repolist
 ```
-### 
+#### 
 ```
 yum info package_name
 yum info abrt
@@ -102,7 +102,7 @@ yumdb info package_name
 yumdb info yum
 repoquery --list package_name
 ```
-### Installing Individual Packages
+#### Installing Individual Packages
 ```
 yum install package_name
 yum install package_name package_name
@@ -111,7 +111,7 @@ yum install perl-Crypt-\*
 yum install /usr/sbin/named  
 ```
 
-### Extra Packages for Enterprise Linux (EPEL)
+#### Extra Packages for Enterprise Linux (EPEL)
 Example:
 * Epel, 
 * Remi - Contains the latest versions of php and mysql. Requires Epel.
@@ -129,19 +129,19 @@ The value of the ``ENABLED`` parameter determines whether it is enabled (1) or d
 
 
 
-### Install a repository .rpm
+#### Install a repository .rpm
 ```
 yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 ```
 
-### Set up only a section of a repository
+#### Set up only a section of a repository
 ```
 $ sudo yum -y install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
 $ sudo yum-config-manager --disable remi-php54
 $ sudo yum-config-manager --enable remi-php72
 ```
 
-### Manually set up a repository
+#### Manually set up a repository
 create a .repo file within /etc/yum.repo.d
 ```
 $ nano /etc/yum.repo.d/mysql57-community.repo
