@@ -48,6 +48,10 @@ ON CONFLICT (id) DO UPDATE SET  username=EXCLUDED.username,
                                 password=EXCLUDED.password, 
                                 level=EXCLUDED.level,email=EXCLUDED.email
 ```
-
+```
+INSERT INTO users (id, level)
+VALUES (1, 0)
+ON CONFLICT (id) DO UPDATE
+SET level = users.level + 1;
 
 ```
