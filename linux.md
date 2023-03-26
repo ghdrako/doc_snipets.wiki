@@ -53,10 +53,14 @@ infocmp
 #### Namespace info ( conteners)
 ```
 sudo lsns
+nsenter
+unshere
+cinf
 ```
 
 #### Croups info
 ```
 systemctl status
 systemd-cgtop
+cinf
 ```
