@@ -5,7 +5,7 @@ Perusing the [DBA Guide](https://docs.oracle.com/en/database/oracle/oracle-datab
 *  Start the redefinition, then use a combination of COPY_TABLE_DEPENDENTS, manual object creation to control all of the dependent objects
 * Start the redefinition, then use manual object creation to control all of the dependent objects
 
-
+Way to add a PK to a busy table
 
 ```
  SQL> create table redef1 as
