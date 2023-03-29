@@ -119,3 +119,19 @@ Selfhosted CI/CD Tools
 * Circle
 * Codeship
 
+
+#### ALM  application life-cycle management
+
+ALM tools include: 
+* portfolio management, 
+* project management, 
+* requirements management, 
+* software architecture, 
+* application development, 
+* continuous integration, 
+* quality assurance/software testing, 
+* software maintenance/support, 
+* change management, 
+* release management, and 
+* monitoring.
+
