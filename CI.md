@@ -134,4 +134,17 @@ ALM tools include:
 * change management, 
 * release management, and 
 * monitoring.
+Example ALM Suit:  Atlassian ALM suite consisting of Confluence, Bitbucket, Sourcetree,HipChat, Jira, and Bamboo.
 
+Dictionary:
+* _Artifact_: An artifact is a package stored in a binary repository and used for deployment to a target environment.
+* _Build_: This means combining source code and its dependencies and creating a runnable product (artifact).
+* _Deploy_: This means installing an artifact on a certain target environment. This can be a test environmentor a production environment.
+* _Promote_: This activity “promotes” a release candidate to a release. The release can be deployed to a production environment. Sometimes this is an implicit step: “we now call it a release.” But in some ALM platforms it is an explicit task.
+* _Promote_: This activity “promotes” a release candidate to a release. The release can be deployed to a production environment. Sometimes this is an implicit step: “we now call it a release.” But in some ALM platforms it is an explicit task.
+* _Release candidate_: This is an artifact to which no new features are added anymore. Only bug fixes are solved in a release candidate, so it becomes a new release candidate again, but with a different version. If all bugs are fixed and the release candidate passes all tests, it is promoted to a release (the noun).
+* _Trunk_: This is the main branch in a source control management system. It is also called mainline or master.
+* _Stage_: This is a group of related activities in a CI/CD pipeline. Examples of stages are Execute build, Analyze code, and Perform test.
+* _Tag_: A tag is used to identify a group. This group can consist of code, artifacts, stages, target resources, etc. A tag is often used to identify a release (candidate), with all its related code, CI/CD stage(s), and target resources.
+* _Task_: This is one activity in a stage. A testing stage for example can consist of different test types,like a regression test or a preproduction test, each performed as a task.
+* _COTS_: commercial off-the-self
