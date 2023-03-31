@@ -1,3 +1,14 @@
+A recursive query is made up of two parts: the base case and the recursive case. The base case is where we want to start our query. The recursive case is the “loop” that will continue to run until some endpoint is reached.
+```
+WITH RECURSIVE {name} AS (
+  {base case}
+  UNION
+  {recursive case}
+)
+```
+
+
+
 ```
 WITH cte_name ( column_name [,...n] )
 AS
@@ -50,6 +61,54 @@ START WITH
 CONNECT BY
         arg2 = PRIOR arg1
 ```
+#### Postgres Graph Database
+* https://www.dylanpaulus.com/posts/postgres-is-a-graph-database/
+To store a graph in Postgres we only need to create two tables: nodes and edges. The nodes table will store information about each entity, while the edges table will store information about the relationships between entities.
+```
+CREATE TABLE nodes (
+  id SERIAL PRIMARY KEY,
+  data VARCHAR(255)
+);
+CREATE TABLE edges (
+  previous_node INTEGER REFERENCES nodes(id),
+  next_node INTEGER REFERENCES nodes(id),
+  PRIMARY KEY (previous_node, next_node)
+);
+
+INSERT INTO nodes (data) VALUES ('Bob');
+INSERT INTO nodes (data) VALUES ('Hank');
+INSERT INTO nodes (data) VALUES ('Jeff');
+
+INSERT INTO edges (previous_node, next_node) VALUES (1, 2);
+INSERT INTO edges (previous_node, next_node) VALUES (1, 3);
+
+INSERT INTO nodes (data) VALUES ('Sally');
+INSERT INTO nodes (data) VALUES ('Sue');
+INSERT INTO nodes (data) VALUES ('Sam');
+
+INSERT INTO edges (previous_node, next_node) VALUES (2, 4);
+INSERT INTO edges (previous_node, next_node) VALUES (3, 4);
+INSERT INTO edges (previous_node, next_node) VALUES (4, 5);
+
+Postgres has a built-in feature that allows us to query graph data without having to know exactly how many joins we need: [recursive queries](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-RECURSIVE). Recursive queries allow us to traverse the graph starting from a specific node and following its edges until some determined endpoint.
+
+Writing a recursive query to find all Bob’s friends and their friends we would write the following SQL:
+
+WITH RECURSIVE friend_of_friend AS (
+  SELECT edges.next_node
+  FROM edges
+  WHERE edges.previous_node = 1
+  UNION
+  SELECT edges.next_node
+  FROM edges
+  JOIN friend_of_friend ON edges.previous_node = friend_of_friend.next_node
+)
+SELECT nodes.data
+FROM nodes
+JOIN friend_of_friend ON nodes.id = friend_of_friend.next_node;
+```
+In our example we want to start our query with Bob’s friends, so we find the edges where Bob (id: 1) is the previous_node. Then in the recursive case we continually join the edges table to itself until we reach the end of Bob’s graph (eg. when we reach friend_of_friend.next_node = NULL). Finally outside our recursive query we bring it all together. We need to query the nodes that are associated with the edges from the recursive query so we can get each of Bob’s friends’ names.
+
 #### Example PostgreSQL
 ```
 SHOW search_path;
