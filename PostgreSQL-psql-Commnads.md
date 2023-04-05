@@ -7,6 +7,7 @@
 
 \l+ <db_name>  -- show info about db ex size
 select pg_database_size('<db_name>');
+SELECT datname FROM pg_database;
 
 \c <db_name> -- connect to db or if not exist create 
 
