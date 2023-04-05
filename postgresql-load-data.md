@@ -1,5 +1,6 @@
 ### COPY
 * https://www.postgresql.org/docs/current/populate.html   - hints how faster load using copy
+* https://www.postgresql.org/docs/current/sql-copy.html
 
 
 ### file_fdw contrib module
