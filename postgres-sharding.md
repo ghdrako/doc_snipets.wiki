@@ -1,0 +1,1 @@
+* https://docs.citusdata.com/en/v11.2/sharding/data_modeling.html
