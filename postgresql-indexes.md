@@ -17,7 +17,8 @@ detect invalid indexes
 SELECT * FROM pg_class, pg_index WHERE pg_index.indisvalid = false AND pg_index.indexrelid = pg_class.oid;
 ```
 
-### Performance index creation https://www.cybertec-postgresql.com/en/postgresql-parallel-create-index-for-better-performance/
+#### Performance index creation 
+* https://www.cybertec-postgresql.com/en/postgresql-parallel-create-index-for-better-performance/
 The best tuning method for creating indexes is a very high value for ``maintenance_work_mem``.
 ```
 SET maintenance_work_mem TO '4 GB';
