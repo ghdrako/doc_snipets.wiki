@@ -59,7 +59,9 @@ CREATE INDEX idx6 ON t_demo (data) TABLESPACE indexspace;
 
 
 
-### Create Index Concurrently (CIC) https://www.enterprisedb.com/blog/explaining-create-index-concurrently
+#### Create Index Concurrently (CIC) 
+* https://www.enterprisedb.com/blog/explaining-create-index-concurrently
+
 An index created concurrently will not lock the table against writes, which means you can still insert or update new rows. In order to execute the (slightly slower) index creation, Postgres will do the following:
 * Scans the table once to build the index;
 * Runs the index a second time for things added or updated since the first pass.
