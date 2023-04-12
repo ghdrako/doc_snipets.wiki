@@ -1,3 +1,6 @@
+* https://developer.hashicorp.com/vault/docs/concepts/seal
+
+
 Notes
 
 ```
