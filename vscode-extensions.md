@@ -1,4 +1,5 @@
 * [opensslutils](https://marketplace.visualstudio.com/items?itemName=ffaraone.opensslutils)
+* [vscode-base64](https://marketplace.visualstudio.com/items?itemName=adamhartford.vscode-base64)
 
 
 
