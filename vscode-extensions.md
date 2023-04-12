@@ -1,4 +1,4 @@
-* opensslutils: [https://marketplace.visualstudio.com/items?itemName=ffaraone.opensslutils]
+* [opensslutils](https://marketplace.visualstudio.com/items?itemName=ffaraone.opensslutils)
 
 
 
