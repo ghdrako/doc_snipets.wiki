@@ -1,6 +1,10 @@
-Convert Base64<->test
+* opensslutils: [https://marketplace.visualstudio.com/items?itemName=ffaraone.opensslutils]
+
+
+
+#### Convert Base64<->test
 Select text -> right click-> Convert Selection
-Preview cert
+#### Preview cert
 ctrl+shift+p -->OpenSSl:Show OpenSSL preview
 
 
