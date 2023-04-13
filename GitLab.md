@@ -28,4 +28,8 @@ This feature is available in the Premium tier: [Pull from a remote repository | 
 ### Remove protecting on branche
 Go to project: "Settings" → "Repository" → scroll down to "Protected branches".
 
-And add to Allwed to push
+And add to ``Allwed to push``
+
+### API for GitLab
+* https://docs.gitlab.com/ee/api/projects.html#archive-a-project
+In example archive project
