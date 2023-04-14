@@ -70,7 +70,7 @@ Postgres 13 adds the FORCE option for DROP DATABASE. See [filiprem's answer](htt
 The shell utility [dropdb](https://www.postgresql.org/docs/current/app-dropdb.html) is basically just a wrapper around the SQL command and inherits the same option. So it's simple and reliable from the shell now, too:
 ```
 dropdb mydb --force
-``
+```
 Or short:
 ```
 dropdb mydb -f
