@@ -28,7 +28,41 @@ ALTER ROLE n1402431 VALID UNTIL '2024-12-04 12:00:00+00';
 
 
 #### drop database
+Do not use the database you want to drop.
+```
+psql -h localhost postgres postgres
+```
+1. Make sure no one can connect to this database. You can use one of following methods (the second seems safer, but does not prevent connections from superusers).
+
 ```
 \l
+
+/* Method 1: update system catalog */
+UPDATE pg_database SET datallowconn = 'false' WHERE datname = 'mydb';
+
+/* Method 2: use ALTER DATABASE. Superusers still can connect!
+ALTER DATABASE mydb CONNECTION LIMIT 0; */
+
+```
+Force disconnection of all clients connected to this database, using [pg_terminate_backend](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL-TABLE).
+```
+     SELECT pg_terminate_backend(pid)
+     FROM pg_stat_activity
+     WHERE datname = 'mydb';
+
+     /* For old versions of PostgreSQL (up to 9.1), change pid to procpid:
+
+     SELECT pg_terminate_backend(procpid)
+     FROM pg_stat_activity
+     WHERE datname = 'mydb'; */
+```
+
+    Drop the database.
+```
+     DROP DATABASE mydb;
+```
+Step 1 requires superuser privileges for the 1st method, and database owner privileges for the 2nd one. Step 2 requires superuser privileges. Step 3 requires database owner privilege.
+
+```
 DROP DATABASE <dbname> WITH (FORCE);
 ```
