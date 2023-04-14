@@ -33,3 +33,16 @@ And add to ``Allwed to push``
 ### API for GitLab
 * https://docs.gitlab.com/ee/api/projects.html#archive-a-project
 In example archive project
+
+
+### Problem with PUSH
+```
+remote: GitLab: Author 'user@bank.ad.bank.pl' is not a member of team
+To code.pkobp.pl:user/anthos-configs-new.git
+ ! [remote rejected] master -> master (pre-receive hook declined)
+error: failed to push some refs to 'code.bank.pl:user/anthos-configs-new.git
+```
+
+W Gtlab na projekcie do którego jest proba push-a
+Settings->Repository->Push Rules
+Uncheck ``Check whether the commit author is a GitLab user`` and click button Save Push Rules
