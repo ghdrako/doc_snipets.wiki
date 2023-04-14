@@ -25,3 +25,10 @@ Ustawienie wymuszenia zmiany hasla
 ```
 ALTER ROLE n1402431 VALID UNTIL '2024-12-04 12:00:00+00';
 ```
+
+
+#### drop database
+```
+\l
+DROP DATABASE <dbname> WITH (FORCE);
+```
