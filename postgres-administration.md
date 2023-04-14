@@ -76,8 +76,6 @@ Or short:
 dropdb mydb -f
 ```
 
-
-
 ```
 DROP DATABASE <dbname> WITH (FORCE);
 ```
