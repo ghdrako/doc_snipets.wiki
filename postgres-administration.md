@@ -44,7 +44,7 @@ UPDATE pg_database SET datallowconn = 'false' WHERE datname = 'mydb';
 ALTER DATABASE mydb CONNECTION LIMIT 0; */
 
 ```
-Force disconnection of all clients connected to this database, using [pg_terminate_backend](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL-TABLE).
+2. Force disconnection of all clients connected to this database, using [pg_terminate_backend](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL-TABLE).
 ```
      SELECT pg_terminate_backend(pid)
      FROM pg_stat_activity
@@ -57,11 +57,26 @@ Force disconnection of all clients connected to this database, using [pg_termina
      WHERE datname = 'mydb'; */
 ```
 
-    Drop the database.
+3. Drop the database.
 ```
      DROP DATABASE mydb;
 ```
 Step 1 requires superuser privileges for the 1st method, and database owner privileges for the 2nd one. Step 2 requires superuser privileges. Step 3 requires database owner privilege.
+
+
+Postgres 13 adds the FORCE option for DROP DATABASE. See [filiprem's answer](https://dba.stackexchange.com/a/11895/3684).
+* https://www.postgresql.org/docs/13/sql-dropdatabase.html
+
+The shell utility [dropdb](https://www.postgresql.org/docs/current/app-dropdb.html) is basically just a wrapper around the SQL command and inherits the same option. So it's simple and reliable from the shell now, too:
+```
+dropdb mydb --force
+``
+Or short:
+```
+dropdb mydb -f
+```
+
+
 
 ```
 DROP DATABASE <dbname> WITH (FORCE);
