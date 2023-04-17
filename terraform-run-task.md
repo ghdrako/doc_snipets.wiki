@@ -1,0 +1,1 @@
+Na poziomie terraforma mozna zdecydowac co kto moze powolywac. NP bazy o takich i takich parametrach.
