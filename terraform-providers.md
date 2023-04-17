@@ -5,6 +5,13 @@ https://registry.terraform.io/namespaces/hashicorp
 * https://registry.terraform.io/providers/hashicorp/google/latest
 * https://registry.terraform.io/providers/hashicorp/azurerm/latest
 
+Typy:
+* official - stworzeni przez hashicorp
+* partner - stworzeni przez wlasciceli technologi np Alibaba Cloud - troszke gorzej udokumentowani
+* Community - na podstawie sdk oferowanego przez hashicorpa przez community 
+
+
+
 ### Use provider
 * add a required_providers block to your code to specify which provider you want to use
 * add a provider block to configure that provider
