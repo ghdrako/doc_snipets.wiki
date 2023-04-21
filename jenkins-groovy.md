@@ -61,3 +61,60 @@ The vars directory hosted scripts that define global variables accessible from t
 | +- myVariables.groovy
 ```
 Internally, scripts in the vars directory are instantiated on-demand as singletons. This allows multiple methods to be defined in a single .Groovy file for convenience.
+
+#### withCredentials
+* https://www.jenkins.io/doc/pipeline/steps/credentials-binding/
+* https://www.jenkins.io/doc/pipeline/steps/credentials-binding/
+
+
+#### HTTP Request Plugin
+httpRequest: Perform an HTTP Request and return a response object
+```
+withCredentials([string(credentialsId: settings.code_credentials_id, variable: 'GITLAB_API_TOKEN')]) {
+   def response = httpRequest(url: "${GITLAB_URL}/api/v4/projects/${project_id}/hooks",
+                                contentType: 'APPLICATION_JSON',
+                                customHeaders: [[name: 'PRIVATE-TOKEN', value: "${GITLAB_API_TOKEN}"]],
+                                httpMode: 'GET',
+                                consoleLogResponseBody: false,
+                                quiet: true
+                            )
+  // println("HTTP Response: " + response.content)
+
+                            def webhooks = new JsonSlurper().parseText(response.content)
+                            // println("Configured webhooks:\n" + JsonOutput.prettyPrint(response.content))
+                            for (webhook in webhooks) {
+                                if (webhook.url == jenkinsUrl) {
+                                    NEED_WEBHOOK_INSTALLATION = false
+                                }
+                            }
+  if (NEED_WEBHOOK_INSTALLATION) {
+                                print "No webhook found, creating (${projectWithNamespace})..."
+
+                                // Not possible to disable push events (hardcode in sharedlibs to enable push and merge request events)
+                                // gitlab.addWebhook([
+                                //     gitlabApiToken: settings.code_credentials_id,
+                                //     webhookToken: webhookToken,
+                                //     jenkinsUrl: jenkinsUrl,
+                                //     projectId: projectWithNamespace
+                                // ])
+
+                                response = httpRequest(url: "${GITLAB_URL}/api/v4/projects/${project_id}/hooks",
+                                    contentType: 'APPLICATION_JSON',
+                                    customHeaders: [[name: 'PRIVATE-TOKEN', value: "${GITLAB_API_TOKEN}"]],
+                                    httpMode: 'POST',
+                                    requestBody: """
+                                        {
+                                            "enable_ssl_verification":"true",
+                                            "merge_requests_events":"true",
+                                            "push_events":"false",
+                                            "url": "${jenkinsUrl}"
+                                        }
+                                    """.stripIndent(),
+                                    consoleLogResponseBody: false,
+                                    quiet: true
+                                )
+                                println("HTTP Response: " + response.content)
+                            }
+                            SUMMARY += "| ${response.status} | Webhooks found: ${webhooks.size()} | Webhook added: ${NEED_WEBHOOK_INSTALLATION}\t| ${projectWithNamespace}"
+                        }
+'''
