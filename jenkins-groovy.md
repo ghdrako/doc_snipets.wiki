@@ -80,15 +80,15 @@ withCredentials([string(credentialsId: settings.code_credentials_id, variable: '
                             )
   // println("HTTP Response: " + response.content)
 
-                            def webhooks = new JsonSlurper().parseText(response.content)
-                            // println("Configured webhooks:\n" + JsonOutput.prettyPrint(response.content))
-                            for (webhook in webhooks) {
-                                if (webhook.url == jenkinsUrl) {
-                                    NEED_WEBHOOK_INSTALLATION = false
-                                }
-                            }
+  def webhooks = new JsonSlurper().parseText(response.content)
+  // println("Configured webhooks:\n" + JsonOutput.prettyPrint(response.content))
+  for (webhook in webhooks) {
+      if (webhook.url == jenkinsUrl) {
+        NEED_WEBHOOK_INSTALLATION = false
+      }
+  }
   if (NEED_WEBHOOK_INSTALLATION) {
-                                print "No webhook found, creating (${projectWithNamespace})..."
+    print "No webhook found, creating (${projectWithNamespace})..."
 
                                 // Not possible to disable push events (hardcode in sharedlibs to enable push and merge request events)
                                 // gitlab.addWebhook([
