@@ -6,6 +6,7 @@ $ sqlldr scott/tiger control=.ctl
 NAZWA CHAR(45) "convert(:NAZWA,'WE8ISO8859P1')",
 ```
 ### Separator
+* https://docs.oracle.com/database/121/SUTIL/GUID-AEBA1A45-2394-4947-81CB-37CD99BA5BA9.htm
 ```
 fields terminated by X'9' optionally enclosed by X'1F'
 TRAILING NULLCOLS {…} 
