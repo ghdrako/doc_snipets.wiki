@@ -3,3 +3,6 @@ NLS_TIMESTAMP_FORMAT defines the default timestamp format to use with the TO_CHA
 NLS_TIMESTAMP_FORMAT = 'YYYY-MM-DD HH:MI:SS.FF'
 NSL_DATE_FORMAT = 'YYYY-MM-DD HH:MI:SS'
 ```
+```
+SELECT TO_TIMESTAMP('11-nov-2000 01:00:00.336', 'dd-mon-yyyy hh:mi:ss.ff') FROM DUAL;
+```
