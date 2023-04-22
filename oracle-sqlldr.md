@@ -3,6 +3,14 @@ $ sqlldr scott/tiger control=.ctl
 ```
 
 
+#### Separator
+```
+fields terminated by X'9' optionally enclosed by X'1F'
+TRAILING NULLCOLS {…} 
+```
+
+
+
 ```
 NAZWA CHAR(45) "convert(:NAZWA,'WE8ISO8859P1')",
 ```
