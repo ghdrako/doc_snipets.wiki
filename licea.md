@@ -50,3 +50,16 @@ Rembertów | LI Liceum Ogólnokształcące im. Tadeusza Kościuszki | 1A [O] fiz
 Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cN [O] fiz-ang-mat (ang-niem*) | 164,30 | 183,70 | 167,76
 Śródmieście | II Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Stefana Batorego | 1MF [D] fiz-mat (ang- niem,hisz,fra*,wlo,ros) | 195,54 | 213,85 | 201,63
 Śródmieście | IX Liceum Ogólnokształcące im. Klementyny Hoffmanowej | 1c [O] fiz-inf-mat (ang- niem*,hisz*,fra*,ros) | 179,40 | 195,55 | 183,03
+Śródmieście | LXXXIII Liceum Ogólnokształcące im. Emiliana Konopczyńskiego | 1A [O] fiz-ang-mat (ang-niem*) | 155,90 | 165,40 | 159,66
+Śródmieście | Technikum Kinematograficzno-Komputerowe im. Krzysztofa Kieślowskiego | 1Bph [O] Technik programista (ang- hisz) | 155,15 | 172,00 | 161,88
+Śródmieście | Technikum Kinematograficzno-Komputerowe im. Krzysztofa Kieślowskiego | 1Bpn [O] Technik programista (ang- niem) | 151,85 | 167,40 | 156,43
+Śródmieście | XV Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Narcyzy Żmichowskiej | 1B1 [O] fiz-ang-mat (ang-fra*) | 165,20 | 172,25 | 168,30
+Śródmieście | XVIII Liceum Ogólnokształcące im. Jana Zamoyskiego | 1AF [O] fiz-inf-mat (ang- niem*,fra*,hisz) | 172,70 | 187,40 | 175,02
+Śródmieście | XXVII Liceum Ogólnokształcące im. Tadeusza Czackiego | 1M [O] fiz-inf-mat (niem,hisz,fra-ang) | 187,60 | 200,00 | 191,92
+Śródmieście | XXXVII Liceum Ogólnokształcące im. Jarosława Dąbrowskiego | 1CNk [O] fiz-inf-mat (ang-niem) | 172,00 | 180,15 | 175,05
+Targówek | CXXXVII Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Roberta Schumana | 1D [O] fiz-inf-mat (ang- niem*,hisz*,fra*) | 156,50 | 185,15 | 162,69
+Targówek | XIII Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. płk. Leopolda Lisa-Kuli | 1B [O] fiz-ang-mat (ang-hisz,niem) | 149,75 | 172,30 | 155,87
+Targówek | XIII Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. płk. Leopolda Lisa-Kuli | 1E [O] geogr-ang-wos (ang-fra,niem) | 147,50 | 170,15 | 155,29
+Ursus | LVI Liceum Ogólnokształcące im. Rotmistrza Witolda Pileckiego | 1A [O] mat-ang (ang-hisz,niem,ros) | 120,50 | 163,20 | 139,08
+Ursynów | LXIII Liceum Ogólnokształcące im. Lajosa Kossutha | 1dn [O] ang-mat (ang-niem*) | 147,40 | 174,90 | 154,74
+Ursynów | LXX Liceum Ogólnokształcące im. Aleksandra Kamińskiego | 1B1 [O] fiz-ang-mat (ang-niem) | 163,70 | 173,10 | 167,75
