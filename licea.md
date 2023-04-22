@@ -1,5 +1,5 @@
-https://www.miastopociech.pl/aktualnosci/progi-punktowe-do-liceow-i-technikow-w-warszawie
-
+* https://www.miastopociech.pl/aktualnosci/progi-punktowe-do-liceow-i-technikow-w-warszawie
+* https://www.wybieramszkole.pl/wyszukiwarka/
 
 
 Dzielnica | Nazwa szkoły | Grupa rekrutacyjna/oddział | Minimum | Maksimum | Średni
