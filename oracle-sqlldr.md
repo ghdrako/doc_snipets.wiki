@@ -8,6 +8,7 @@ NAZWA CHAR(45) "convert(:NAZWA,'WE8ISO8859P1')",
 ### Separator
 * https://docs.oracle.com/database/121/SUTIL/GUID-AEBA1A45-2394-4947-81CB-37CD99BA5BA9.htm
 * https://stackoverflow.com/questions/30615636/sqlloader-does-not-recognize-delimiter-%C2%A5
+* https://docs.oracle.com/en/database/oracle/oracle-database/19/sutil/oracle-sql-loader-control-file-contents.html#GUID-413DEE17-FA16-4AD7-A5E6-0A6D8BFE0057
 ```
 fields terminated by X'9' optionally enclosed by X'1F'
 TRAILING NULLCOLS {…} 
