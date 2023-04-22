@@ -13,6 +13,10 @@ fields terminated by X'9' optionally enclosed by X'1F'
 TRAILING NULLCOLS {…} 
 ```
 
+```
+RECORDS DELIMITED BY '\r\n'
+```
+
 
 ### Loading a CONSTANT, RECNUM, and SYSDATE
 ```
