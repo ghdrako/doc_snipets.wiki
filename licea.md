@@ -6,7 +6,24 @@ Dzielnica | Nazwa szkoły | Grupa rekrutacyjna/oddział | Minimum | Maksimum | �
 -- | -- | -- | -- | -- | --
 Bemowo | LXXVIII Liceum Ogólnokształcące im. Marii Pawlikowskiej- Jasnorzewskiej | 1Bf [O] fiz-ang-mat (ang-niem) | 131,40 | 168,00 | 143,41
 Białołęka | CLXV Liceum Ogólnokształcące | 1B [O] inf-ang-mat (ang-hisz*,niem*) | 108,85 | 171,60 | 134,63
-
-
-
-
+Bielany | CXXII Liceum Ogólnokształcące im. Ignacego Domeyki | 1A,1B/1 [O] fiz-ang-mat (ang-niem*) | 170,40 | 187,10 | 174,07
+Bielany | Technikum nr 25 im. Stanisława Staszica | 1ai [O] Technik informatyk (ang*- niem) | 109,55 | 152,95 | 124,29
+Bielany | XCIV Liceum Ogólnokształcące im. gen. Stanisława Maczka | 1An [O] fiz-mat (ang-niem) | 161,00 | 166,50 | 163,09
+Bielany | XLI Liceum Ogólnokształcące im. Joachima Lelewela | 1d [O] fiz-ang-mat (ang-hisz*) | 167,35 | 177,90 | 171,08
+Bielany | XXII Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Jose Marti | 1An [O] fiz-ang-mat (ang-niem) | 164,65 | 171,75 | 167,15
+Mokotów | CLV Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Bohaterek Powstania Warszawskiego | 1B_n [D] fiz-mat (ang-niem) | 179,64 | 193,43 | 184,59
+Mokotów | CLV Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Bohaterek Powstania Warszawskiego | 1C_n [O] inf-ang-mat (ang-niem) | 167,35 | 185,90 | 173,27
+Mokotów | CLVI Liceum Ogólnokształcące Integracyjne „Przy Łazienkach Królewskich” | 1D [I-o] inf-mat (ang-hisz*,niem*) | 127,60 | 152,60 | 135,24
+Mokotów | LXV Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. gen. Józefa Bema | 1a [I-o] ang-mat (ang-niem*) | 142,85 | 165,95 | 152,02
+Mokotów | LXXX Liceum Ogólnokształcące im. Leopolda Staffa | 1la/1lb [O] ang-mat-inf (ang- hisz,niem,ros*) | 156,00 | 176,45 | 160,73
+Mokotów | Technikum Mechatroniczne nr 1 | 1tb [O] Technik informatyk (ang- niem,hisz,ros*) | 167,00 | 190,55 | 171,76
+Mokotów | Technikum Mechatroniczne nr 1 | 1tc [O] Technik programista (ang- niem,hisz,ros*) | 172,85 | 185,10 | 177,46
+Mokotów | Technikum Mechatroniczne nr 1 | 1tm1/1tm2 [O] Technik mechatronik (ang-niem,hisz,ros*) | 162,60 | 182,65 | 168,80
+Mokotów | VI Liceum Ogólnokształcące im. Tadeusza Reytana | 1.1Nk [O] fiz-mat (ang-niem) | 169,00 | 172,75 | 170,87
+Mokotów | VI Liceum Ogólnokształcące im. Tadeusza Reytana | 1.7Hk [O] fiz-mat (ang-hisz) | 170,35 | 176,35 | 172,14
+Mokotów | VI Liceum Ogólnokształcące im. Tadeusza Reytana | 1.7Nk [O] fiz-mat (ang-niem) | 166,40 | 168,80 | 167,64
+Mokotów | X Liceum Ogólnokształcące im. Królowej Jadwigi | 1B-(niem) [O] mat-fiz-inf (ang-niem) | 165,95 | 175,35 | 168,33
+Mokotów | XLII Liceum Ogólnokształcące im. Marii Konopnickiej | 1A1 [O] inf-ang-mat (ang-niem) | 147,05 | 159,80 | 151,65
+Mokotów | XLIV Liceum Ogólnokształcące im. Stefana Banacha | 1A1/1E1 [O] fiz-ang-mat (ang-niem) | 153,15 | 173,40 | 159,27
+Mokotów | XLIX Liceum Ogólnokształcące z Odd. Dwujęzycznymi im. Johanna Wolfganga Goethego | 1c [O] inf-ang-mat (ang-niem*) | 161,00 | 183,55 | 166,46
+Mokotów | XXVIII Liceum Ogólnokształcące im. Jana Kochanowskiego | 1a1 [O] fiz-mat (ang-niem) | 167,65 | 182,15 | 170,78
