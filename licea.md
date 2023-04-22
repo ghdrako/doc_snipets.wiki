@@ -27,3 +27,26 @@ Mokotów | XLII Liceum Ogólnokształcące im. Marii Konopnickiej | 1A1 [O] inf-
 Mokotów | XLIV Liceum Ogólnokształcące im. Stefana Banacha | 1A1/1E1 [O] fiz-ang-mat (ang-niem) | 153,15 | 173,40 | 159,27
 Mokotów | XLIX Liceum Ogólnokształcące z Odd. Dwujęzycznymi im. Johanna Wolfganga Goethego | 1c [O] inf-ang-mat (ang-niem*) | 161,00 | 183,55 | 166,46
 Mokotów | XXVIII Liceum Ogólnokształcące im. Jana Kochanowskiego | 1a1 [O] fiz-mat (ang-niem) | 167,65 | 182,15 | 170,78
+Ochota | CLX Liceum Ogólnokształcące  im. gen. dyw. Stefana Roweckiego „Grota” | 1d [O] ang-mat (ang-niem,fra) | 142,70 | 173,30 | 153,98
+Ochota | LXIX Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bohaterów Powstania Warszawskiego 1944 | 1D [O] inf-mat (ang-niem,ros) | 111,90 | 166,00 | 129,48
+Ochota | VII Liceum Ogólnokształcące im. Juliusza Słowackiego | 1C [O] fiz-inf-mat (ang-niem*) | 171,15 | 181,35 | 173,81
+Ochota | XIV Liceum Ogólnokształcące im. Stanisława Staszica | 1FG [O] fiz-mat (ang-hisz*,niem*) | 174,40 | 194,60 | 180,58
+Ochota | XLVIII Liceum Ogólnokształcące im. Edwarda Dembowskiego | 1d [O] fiz-inf-mat (ang-ros*,niem*) | 156,85 | 167,55 | 160,42
+Ochota | XXI Liceum Ogólnokształcące im. Hugona Kołłątaja | 1a [O] fiz-inf-mat (ang- hisz*,niem*,ros*) | 168,90 | 186,65 | 172,42
+Ochota | XXI Liceum Ogólnokształcące im. Hugona Kołłątaja | 1f [O] inf-mat (ang-hisz*,niem*,ros*) | 168,20 | 183,75 | 173,29
+Praga-Południ | IV Liceum Ogólnokształcące im. Adama Mickiewicza | 1c [O] inf-ang-mat (ang-niem*) | 159,20 | 174,15 | 164,21
+Praga-Południ | Technikum Łączności im. prof. dr inż. Janusza Groszkowskiego | 1C [O] Technik programista (ang- niem*) | 137,50 | 163,40 | 148,53
+Praga-Południ | XCVI Liceum Ogólnokształcące im. Agnieszki Osieckiej | 1LOi [O] mat-inf-ang (ang-niem*) | 131,40 | 156,40 | 142,52
+Praga-Południ | XIX Liceum Ogólnokształcące im. Powstańców Warszawy | 1Dmat-fiz-ang [O] fiz-ang-mat (ang- fra*,niem*,ros*) | 163,90 | 188,05 | 168,23
+Praga-Południ | XLVII Liceum Ogólnokształcące im. Stanisława Wyspiańskiego | 1A [O] fiz-inf-mat (ang-hisz*,niem*) | 149,20 | 168,80 | 155,31
+Praga-Południ | XXXV Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Bolesława Prusa | 1C [O] fiz-ang-mat (ang-hisz*,fra,niem) | 165,65 | 176,85 | 170,07
+Praga-Północ | L Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Ruy Barbosy | 1K [O] mat-fiz-inf (ang*- niem*,por,ros*) | 148,25 | 169,50 | 152,73
+Praga-Północ | Technikum Geologiczno-Geodezyjno-Drogowe im. prof. dr Stanisława Kluźniaka | 1a [O] Technik programista (ang*- niem*) | 124,30 | 167,90 | 138,40
+Praga-Północ | VIII Liceum Ogólnokształcące im. Władysława IV | 1C [O] mat-fiz-inf (ang- niem*,hisz*,fra,ros) | 174,45 | 188,60 | 178,35
+Praga-Północ | XX Liceum Ogólnokształcące im. Bolesława Chrobrego | 1C_ogólna_programow [O] inf-ang (ang*-niem,ros) | 50,60 | 156,75 | 107,81
+Rembertów | LI Liceum Ogólnokształcące im. Tadeusza Kościuszki | 1A [O] fiz-inf-mat (ang-niem*) | 100,65 | 160,55 | 130,32
+Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cF [O] fiz-ang-mat (ang-fra) | 162,45 | 169,05 | 164,52
+Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cH [O] fiz-ang-mat (ang-hisz) | 166,05 | 173,95 | 169,50
+Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cN [O] fiz-ang-mat (ang-niem*) | 164,30 | 183,70 | 167,76
+Śródmieście | II Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Stefana Batorego | 1MF [D] fiz-mat (ang- niem,hisz,fra*,wlo,ros) | 195,54 | 213,85 | 201,63
+Śródmieście | IX Liceum Ogólnokształcące im. Klementyny Hoffmanowej | 1c [O] fiz-inf-mat (ang- niem*,hisz*,fra*,ros) | 179,40 | 195,55 | 183,03
