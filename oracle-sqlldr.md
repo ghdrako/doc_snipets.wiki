@@ -16,6 +16,18 @@ TRAILING NULLCOLS {…}
 ```
 RECORDS DELIMITED BY '\r\n'
 ```
+Stream records
+```
+load data
+infile "test3.dat" "str '**DLM**'"
+into table T
+TRUNCATE
+fields terminated by 'XXXXX' optionally enclosed by '"'
+(
+TEXT
+)
+```
+
 
 
 ### Loading a CONSTANT, RECNUM, and SYSDATE
