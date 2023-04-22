@@ -63,3 +63,6 @@ Targówek | XIII Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. pł
 Ursus | LVI Liceum Ogólnokształcące im. Rotmistrza Witolda Pileckiego | 1A [O] mat-ang (ang-hisz,niem,ros) | 120,50 | 163,20 | 139,08
 Ursynów | LXIII Liceum Ogólnokształcące im. Lajosa Kossutha | 1dn [O] ang-mat (ang-niem*) | 147,40 | 174,90 | 154,74
 Ursynów | LXX Liceum Ogólnokształcące im. Aleksandra Kamińskiego | 1B1 [O] fiz-ang-mat (ang-niem) | 163,70 | 173,10 | 167,75
+Zoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesława Limanowskiego | 1B_(mat+fiz+ang) [O] fiz-ang-mat (ang- fra*,hisz*,niem*) | 157,00 | 172,55 | 162,09
+Żoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesława Limanowskiego | 1B_(mat+info+ang) [O] inf-ang-mat (ang-fra*,hisz*,niem*) | 161,65 | 170,80 | 164,77
+Żoliborz | Technikum Elektroniczne nr 3 im. Żołnierzy Armii Krajowej "Żywiciel" | 1F,1G [O] Technik programista (ang*- hisz*) | 144,50 | 175,40 | 155,07
