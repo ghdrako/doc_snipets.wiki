@@ -219,13 +219,15 @@ Gałęzią śledząca nazywamy taka gałąź lokalna która ma bezpośrednie pow
 
 Po sklonowaniu repo Git automatycznie tworzy gałąź *master* która śledzi zdalną gałąź *origin/master*. Dlatego polecenia ``git push`` i ``git pull`` mogą działać na niej bez dodatkowych parametrów.
 
-#### Tworzenie gałęzi śledzącej
+#### Tworzenie gałęzi śledzącej - dodanie do lokalnego repo galezi zdalnej do sledzenia 
 ```
 git checkout -b [branch] [remote_server]/[branch]
 ```
 Istnieje specjalny skrót ``--track``
 ```
 git checkout --track [remote_server]/[branch]
+
+git checkout --track origin/serverfix
 ```
 Nazwa lokalna brancha możne różnic się od nazwy zdalnego:
 ```
