@@ -84,3 +84,6 @@ egress:
 ```
 kubectl apply -f sample-network-policy.yaml
 ```
+```
+kubectl describe networkpolicy sample-network-policy
+```
