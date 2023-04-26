@@ -9,6 +9,20 @@ The Kubernetes Network Policy API supports the following features:
 * Policy rules can specify the traffic that is allowed to/from pods, namespaces, or CIDRs
 * Policy rules can specify protocols (TCP, UDP, SCTP), named ports or port numbers
 
+```
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sample-network-policy
+  namespace: default
+```
+The next portion of the YAML file contains the specifications (specs) section, where we can stipulate filters to which the network policy will apply.
+
+The below segment features several vital parameters:
+* podSelector — Specifies which Pods are subject to the prescribed traffic policies. Our example uses the matchLabels parameter to ensure that the network policy applies to all Pods labeled app: wordpress. As a secondary result, the parameter excludes all other Pods from this network policy.
+* policyTypes — Contains two categories: Ingress and Egress
+* Ingress — Defines all incoming Pod/namespace/Pod collection traffic
+* Egress — Defines all outgoing Pod/namespace/Pod collection traffic
 
 ```
 spec:
