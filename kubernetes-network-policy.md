@@ -3,7 +3,7 @@
 * https://snyk.io/blog/kubernetes-network-policy-best-practices/
 
 
-he Kubernetes Network Policy API supports the following features:
+The Kubernetes Network Policy API supports the following features:
 * Policies are namespace scoped
 * Policies are applied to pods using label selectors
 * Policy rules can specify the traffic that is allowed to/from pods, namespaces, or CIDRs
