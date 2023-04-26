@@ -9,6 +9,16 @@ The Kubernetes Network Policy API supports the following features:
 * Policy rules can specify the traffic that is allowed to/from pods, namespaces, or CIDRs
 * Policy rules can specify protocols (TCP, UDP, SCTP), named ports or port numbers
 
+
+```
+spec:
+  podSelector:
+    matchLabels:
+      app: wordpress
+  policyTypes:
+    - Egress
+    - Ingress
+```
 The below section allows ingress on ports 443 and 80 from:
 * All Pods labeled wordpress
 * All public internet traffic (cidr: 0.0.0.0/0)
@@ -35,4 +45,25 @@ The below section allows ingress on ports 443 and 80 from:
       ports:
         - port: 443
         - port: 80
+```
+We allow all outgoing traffic communication from Pods labeled webapp on ports 1433 (SQL) and 53 (DNS).
+
+Specifying the webapp label ensures no other Pod can communicate with the SQL Server instances, eliminating all associated security risks. Similarly, the configuration allows port 53 to connect to all Pods in the cluster.
+
+```
+egress: 
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - port: 53
+          protocol: UDP
+    - to:
+        - podSelector:
+            matchLabels:
+              app: wordpress
+      ports:
+        - port: 3306
 ```
