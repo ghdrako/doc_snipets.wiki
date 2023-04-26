@@ -81,3 +81,6 @@ egress:
       ports:
         - port: 3306
 ```
+```
+kubectl apply -f sample-network-policy.yaml
+```
