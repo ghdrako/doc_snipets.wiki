@@ -3,6 +3,21 @@ Trigger
 - row level (before/after) ``FOR EACH ROW``
 - instead of - na widokach 
 https://dba.stackexchange.com/questions/144197/postgresql-use-new-in-query-for-instead-of-trigger
+
+```
+ALTER TABLE employees ENABLE TRIGGER salary_before_update; -- enable single trigger
+ALTER TABLE employees DISABLE TRIGGER log_last_name_changes;
+ALTER TABLE employees ENABLE TRIGGER ALL;                  -- enable all triggers on table
+ALTER TABLE employees DISABLE TRIGGER ALL;
+ALTER TRIGGER emp_stamp ON emp RENAME TO emp_track_chgs;   -- renaming trigger
+ALTER TRIGGER emp_stamp ON emp DEPENDS ON EXTENSION emplib; -- Marking a Trigger as being dependent on an Extension
+
+
+
+
+
+
+
 ```
 CREATE TABLE employees(
    id INT GENERATED ALWAYS AS IDENTITY,
