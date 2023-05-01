@@ -1,6 +1,6 @@
 Trigger
-- statement level (beforee/after)
-- row level (before/after)
+- statement level (beforee/after) ``FOR EACH ROW``
+- row level (before/after) ``FOR EACH ROW``
 - instead of - na widokach
 ```
 CREATE TABLE employees(
@@ -29,6 +29,7 @@ CREATE TABLE new_employee_logs (
 ```
 
 #### Create a function
+Trigger function - a user-defined function that doesn’t take any arguments. The function returns a value of the type ``trigger``.
 ```
 CREATE OR REPLACE FUNCTION new_employee_joining_func() RETURNS TRIGGER AS $new_employee_trigger$
    BEGIN
@@ -40,6 +41,16 @@ $new_employee_trigger$ LANGUAGE plpgsql;
 ```
 
 #### Create a trigger for this function (note that this is an AFTER INSERT and a row-level trigger)
+
+```
+CREATE TRIGGER trigger_name 
+   {BEFORE | AFTER |INSTEAD OF} { event_name }
+   ON table_name
+   [FOR [EACH] { ROW | STATEMENT }]
+       EXECUTE PROCEDURE trigger_function
+```
+
+
 ```
 CREATE TRIGGER new_employee_trigger 
 AFTER INSERT ON employees
