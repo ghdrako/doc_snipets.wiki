@@ -45,10 +45,9 @@ CREATE TRIGGER new_employee_trigger
 AFTER INSERT ON employees
 FOR EACH ROW 
 EXECUTE PROCEDURE new_employee_joining_func();
-```
 
 # Let's insert some values within employees table and notice how trigger works
-```
+
 INSERT INTO employees (first_name, last_name, department, salary)
 VALUES ('John', 'Watson', 'Sales', 65000);
 SELECT * FROM employees;
