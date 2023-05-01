@@ -28,7 +28,7 @@ CREATE TABLE new_employee_logs (
 );
 ```
 
-### Create a function
+#### Create a function
 ```
 CREATE OR REPLACE FUNCTION new_employee_joining_func() RETURNS TRIGGER AS $new_employee_trigger$
    BEGIN
