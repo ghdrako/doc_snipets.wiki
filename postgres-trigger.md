@@ -11,7 +11,7 @@ ALTER TABLE employees ENABLE TRIGGER ALL;                  -- enable all trigger
 ALTER TABLE employees DISABLE TRIGGER ALL;
 ALTER TRIGGER emp_stamp ON emp RENAME TO emp_track_chgs;   -- renaming trigger
 ALTER TRIGGER emp_stamp ON emp DEPENDS ON EXTENSION emplib; -- Marking a Trigger as being dependent on an Extension
-
+```
 
 
 
