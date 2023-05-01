@@ -1,7 +1,8 @@
 Trigger
 - statement level (beforee/after) ``FOR EACH ROW``
 - row level (before/after) ``FOR EACH ROW``
-- instead of - na widokach https://dba.stackexchange.com/questions/144197/postgresql-use-new-in-query-for-instead-of-trigger
+- instead of - na widokach 
+https://dba.stackexchange.com/questions/144197/postgresql-use-new-in-query-for-instead-of-trigger
 ```
 CREATE TABLE employees(
    id INT GENERATED ALWAYS AS IDENTITY,
