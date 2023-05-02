@@ -26,4 +26,4 @@ sql_ld_command = f'sqlldr {sql_con} CONTROL={control_file} DATA={data_file}'
             
     out, err = sql_ldr_proc.communicate()
     retn_code = sql_ldr_proc.wait()
-````
+```
