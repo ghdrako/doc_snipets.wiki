@@ -5,7 +5,7 @@
 
 
 DB-API 2.0 specification described by PEP 249
-
+* https://medium.com/@er.26yashiagarwal/python-database-api-beb8e61109cf
 ### Concepts of Python DB-API
 1.  Connection Objects — Database Connections and Manage Transactions
 
