@@ -1,3 +1,9 @@
+* pymysql: A library that provides a Python interface for connecting to a MySQL database.
+* SQLite3: A library that provides a Python interface for connecting to an SQLite database.
+* psycopg2: A library that provides a Python interface for connecting to a PostgreSQL database.
+* cx_Oracle
+
+
 DB-API 2.0 specification described by PEP 249
 
 ### Concepts of Python DB-API
