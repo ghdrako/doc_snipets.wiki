@@ -1,3 +1,20 @@
+#### Clean job
+```
+...
+spec:
+  ttlSecondsAfterFinished: 100
+...
+```
+#### clean cron job
+```
+
+```
+...
+spec:
+  schedule: "*/1 * * * *"
+  successfulJobsHistoryLimit: 0
+  failedJobsHistoryLimit: 0
+...
 ```
 apiVersion: batch/v1
 kind: CronJob
