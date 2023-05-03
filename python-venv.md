@@ -1,3 +1,11 @@
+```
+C:\Projects\python\venv> python -m venv <venv name>
+C:\Projects\python\proj> mkdir <venv name>
+C:\Projects\python\proj> cd <venv name>
+C:\Projects\python\proj<venv name>>code .
+```
+
+
 To create a virtual environment, write down the following command,
 where “.venv” is the name of the environment folder:
 ```
