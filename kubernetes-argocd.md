@@ -1,11 +1,21 @@
 * https://argo-cd.readthedocs.io/en/stable/
 * https://collabnix.com/getting-started-with-argocd-on-docker-desktop/
 * https://github.com/argoproj/argocd-example-apps
+#### ArgoCD Application concept:
+* The Aplication connect to  source (Git repository) to create K8 object in destination
 * The Aplication source doesn't define how to provide the application
   * YAML manifest file,helm harts, and Kustomize overlaysare all supported
+* The Aplication defines in which K8 cluster and in which Namespace the K8 objects should be created 
+### Application Sync and Healt Status
 * Argo CD aplication sync status uses ``kubectl diff`` to verify that the aplication desired statein the Git source repo meets the curren t state of the running Kubernetes objects
+* The healt status summarizes if the application meets its requiments
 * The aggregated application status as show by ``argocd apps list`` indicates the current state of entire application: if only one component is degraded , the entire application is degraded
+#### Projects
 * **Project** provides logical gruping of aplication where teams witin organization are isolated from each other by fine tuned access control
+* The purpose of projects is to provide security and isolate teams from each other
+* It restricts witch K8objects may be created by by an application
+
+
 
 
 Phrases:
