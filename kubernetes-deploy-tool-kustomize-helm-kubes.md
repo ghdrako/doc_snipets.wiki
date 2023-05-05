@@ -29,7 +29,7 @@ Kustomize supports the usage of JSON Patch to modify any Kubernetes resource def
 * Use ``kubectl apply -k ./`` in the directory with the ``kustomization.yaml`` and the files it refers to to apply changes
 * Use ``kubectl delete -k ./`` in the same directory to delete al that was created by the Kustomization
 
-# Generating Configuration
+#### Generating Configuration
 ```
 * kustomize can also be used to generate configuration
   * use ``secretGenerator`` to generate a Secret
