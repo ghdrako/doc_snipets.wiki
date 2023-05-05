@@ -24,7 +24,12 @@
 #### Install
 ```
 kubectl create namespace argocd
-kubctl apply -n argocd -f http://...
+kubctl apply -n argocd -f https:/raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 kubectl get all -n argocd
-# download argocd binary 
+# download argocd binary https:/github.com/argoproj/argo-cd/releases/
+sudo mv "/Downloads/argocd-linux-amd64 /usr/local/bin/argocd
+```
+
+
+
 ```
