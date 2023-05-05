@@ -41,11 +41,24 @@ $ argocd account update-password
 ```
 #### Synchronizing application
 ```
-argocd app create kube-app -repo
-https:/github.com/sandervanvugt/kube-app -path. -dest-server
+argocd app create kube-app -repo \
+https:/github.com/sandervanvugt/kube-app -path. -dest-server \
 https:/kubernetes.default.svc -dest-namespace default
 argocd app get kube-app
 argocd app list
 argocd app sync kube-app
 kubectl get all
 ```
+#### Modifing repo
+```
+argocd app diff kube-app --refresh  # show changes in repo
+argocd app get kube-app             # show status  Sync Status: Out of Sync
+argocd app sync kube-app
+kubectl get deploy sampleginex -o yaml|less # show synch deployment
+```
+#### Web Interface
+* Argo CD comes with a web interface
+* This interface can be accessed on the Argo CD port that is exposed
+* For easy access, use ``kubectl port-foward`` to define a port on the kubect client machine
+* Alternatively, use the Nodeport Service type to define a port on the cluster nodes
+
