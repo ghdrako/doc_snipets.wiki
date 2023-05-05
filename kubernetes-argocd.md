@@ -15,10 +15,16 @@
 * The purpose of projects is to provide security and isolate teams from each other
 * It restricts witch K8objects may be created by by an application
 
-
-
-
-Phrases:
+#### Phrases:
 * Retrive resource manifest done by argocd-repo-server
 * Detect and fix deviation done by argocd-application-controller
 * Present the result to the end user done by argocd-server 
+
+
+#### Install
+```
+kubectl create namespace argocd
+kubctl apply -n argocd -f http://...
+kubectl get all -n argocd
+# download argocd binary 
+```
