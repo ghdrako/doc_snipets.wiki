@@ -30,6 +30,12 @@ kubectl get all -n argocd
 sudo mv "/Downloads/argocd-linux-amd64 /usr/local/bin/argocd
 ```
 
-
-
+#### Accesing
+```
+$ kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="(.data.password)"| base64 -d; echo
+$ kubectl port-forward svc/argocd-server -n argocd 8080:443
+$ argocd login localhost:8080
+username: admin
+password: as printed above
+$ argocd account update-password
 ```
