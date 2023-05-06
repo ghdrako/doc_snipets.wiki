@@ -2,7 +2,7 @@
 * https://github.com/ByJacob/stacjait-szkolenie-docker-image
 * [clair](https://quay.github.io/clair/whatis.html) - application for parsing image contents and reporting vulnerabilities affecting the contents
 * [jgsqware/clairctl](https://github.com/jgsqware/clairctl) - cli for clair
-* [klar](https://github.com/optiopay/klar) - - cli for clair
+* [klar](https://github.com/optiopay/klar) - cli for clair
 ```
 scoop install hadolint
 ```
