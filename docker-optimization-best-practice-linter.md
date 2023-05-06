@@ -1,5 +1,6 @@
 * https://github.com/hadolint/hadolint
 * https://github.com/ByJacob/stacjait-szkolenie-docker-image
+* https://quay.github.io/clair/whatis.html
 ```
 scoop install hadolint
 ```
