@@ -3,6 +3,7 @@
 * [clair](https://quay.github.io/clair/whatis.html) - application for parsing image contents and reporting vulnerabilities affecting the contents
 * [jgsqware/clairctl](https://github.com/jgsqware/clairctl) - cli for clair
 * [klar](https://github.com/optiopay/klar) - cli for clair
+* [s6-overlay](https://github.com/just-containers/s6-overlay) -  [s6](https://skarnet.org/software/s6/overview.html)-overlay is an easy-to-install set of scripts and utilities allowing you to use existing Docker images while using s6 as a pid 1 for your container and process supervisor for your services.
 ```
 scoop install hadolint
 ```
