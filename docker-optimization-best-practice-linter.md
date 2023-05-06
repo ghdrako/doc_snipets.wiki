@@ -1,6 +1,6 @@
-* [hadolint]https://github.com/hadolint/hadolint
+* [hadolint](https://github.com/hadolint/hadolint)
 * https://github.com/ByJacob/stacjait-szkolenie-docker-image
-* [clair]https://quay.github.io/clair/whatis.html
+* [clair](https://quay.github.io/clair/whatis.html)
 * [jgsqware/clairctl](https://github.com/jgsqware/clairctl)
 * [klar](https://github.com/optiopay/klar)
 ```
