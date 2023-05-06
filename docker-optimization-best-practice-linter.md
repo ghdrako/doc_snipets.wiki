@@ -1,3 +1,9 @@
+* https://github.com/hadolint/hadolint
+* https://github.com/ByJacob/stacjait-szkolenie-docker-image
+```
+scoop install hadolint
+```
+
 ### Flattening Docker images
 To flatten a Docker image, follow these series of steps:
 1. Run a Docker container with the usual image.
