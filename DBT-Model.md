@@ -38,7 +38,7 @@ last_name,
 current_timestamp() as dp_load_date
 FROM `dbt-tutorial.jaffle_shop.customers`
 ```
-Example of how to materialize models as views and as tables.
+Example ``dbt_project.yml`` of how to materialize models as views and as tables.
 ```
 models:
   dbt_analytics_engineer_book:
@@ -47,4 +47,11 @@ models:
         +materialized: view
       stripe:
         +materialized: table
+```
+change our dbt_project.yml to set all staging models to be materialized as views
+```
+models:
+  dbt_analytics_engineer_book:
+    staging:
+      +materialized: view
 ```
