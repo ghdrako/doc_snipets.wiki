@@ -46,7 +46,7 @@ Praga-Północ | VIII Liceum Ogólnokształcące im. Władysława IV | 1C [O] ma
 Praga-Północ | XX Liceum Ogólnokształcące im. Bolesława Chrobrego | 1C_ogólna_programow [O] inf-ang (ang*-niem,ros) | 50,60 | 156,75 | 107,81
 Rembertów | LI Liceum Ogólnokształcące im. Tadeusza Kościuszki | 1A [O] fiz-inf-mat (ang-niem*) | 100,65 | 160,55 | 130,32
 Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cF [O] fiz-ang-mat (ang-fra) | 162,45 | 169,05 | 164,52
-Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cH [O] fiz-ang-mat (ang-hisz) | 166,05 | 173,95 | 169,50
+Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cH [O] fiz-ang-mat (ang-hisz) | 166,05 | 173,95 | 169,50 | metro swietokrzyska
 Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cN [O] fiz-ang-mat (ang-niem*) | 164,30 | 183,70 | 167,76
 Śródmieście | II Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Stefana Batorego | 1MF [D] fiz-mat (ang- niem,hisz,fra*,wlo,ros) | 195,54 | 213,85 | 201,63
 Śródmieście | IX Liceum Ogólnokształcące im. Klementyny Hoffmanowej | 1c [O] fiz-inf-mat (ang- niem*,hisz*,fra*,ros) | 179,40 | 195,55 | 183,03 | ok dlugi dojazd
