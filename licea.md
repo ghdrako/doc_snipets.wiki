@@ -31,7 +31,7 @@ Ochota | CLX Liceum Ogólnokształcące  im. gen. dyw. Stefana Roweckiego „Gr
 Ochota | LXIX Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bohaterów Powstania Warszawskiego 1944 | 1D [O] inf-mat (ang-niem,ros) | 111,90 | 166,00 | 129,48
 Ochota | VII Liceum Ogólnokształcące im. Juliusza Słowackiego | 1C [O] fiz-inf-mat (ang-niem*) | 171,15 | 181,35 | 173,81
 Ochota | XIV Liceum Ogólnokształcące im. Stanisława Staszica | 1FG [O] fiz-mat (ang-hisz*,niem*) | 174,40 | 194,60 | 180,58
-Ochota | XLVIII Liceum Ogólnokształcące im. Edwarda Dembowskiego | 1d [O] fiz-inf-mat (ang-ros*,niem*) | 156,85 | 167,55 | 160,42
+Ochota | XLVIII Liceum Ogólnokształcące im. Edwarda Dembowskiego | 1d [O] fiz-inf-mat (ang-ros*,niem*) | 156,85 | 167,55 | 160,42 | ok dojazd 523 dw zach
 Ochota | XXI Liceum Ogólnokształcące im. Hugona Kołłątaja | 1a [O] fiz-inf-mat (ang- hisz*,niem*,ros*) | 168,90 | 186,65 | 172,42
 Ochota | XXI Liceum Ogólnokształcące im. Hugona Kołłątaja | 1f [O] inf-mat (ang-hisz*,niem*,ros*) | 168,20 | 183,75 | 173,29
 Praga-Południ | IV Liceum Ogólnokształcące im. Adama Mickiewicza | 1c [O] inf-ang-mat (ang-niem*) | 159,20 | 174,15 | 164,21
