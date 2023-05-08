@@ -74,7 +74,7 @@ Wola | XL Liceum Ogólnokształcące z Oddziałami  Dwujęzycznymi im. Stefana 
 Wola | XLV Liceum Ogólnokształcące im. Romualda Traugutta | 1D [O] mat-inf-ang (ang-niem*) | 133,30 | 162,20 | 143,99
 Wola | XXIV Liceum Ogólnokształcące im. Cypriana Kamila Norwida | 1D [O] fiz-inf-mat (ang-niem*) | 160,90 | 172,40 | 163,89
 Wola | XXXIII Liceum Ogólnokształcące Dwujęzyczne im. Mikołaja Kopernika | 1M_mat-fiz [D] fiz-mat (ang- fra*,hisz*,niem*) | 194,43 | 215,94 | 201,71
-Zoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesława Limanowskiego | 1B_(mat+fiz+ang) [O] fiz-ang-mat (ang- fra*,hisz*,niem*) | 157,00 | 172,55 | 162,09
-Żoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesława Limanowskiego | 1B_(mat+info+ang) [O] inf-ang-mat (ang-fra*,hisz*,niem*) | 161,65 | 170,80 | 164,77
+Zoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesława Limanowskiego | 1B_(mat+fiz+ang) [O] fiz-ang-mat (ang- fra*,hisz*,niem*) | 157,00 | 172,55 | 162,09 | slabe
+Żoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesława Limanowskiego | 1B_(mat+info+ang) [O] inf-ang-mat (ang-fra*,hisz*,niem*) | 161,65 | 170,80 | 164,77 | slabe
 Żoliborz | Technikum Elektroniczne nr 3 im. Żołnierzy Armii Krajowej "Żywiciel" | 1F,1G [O] Technik programista (ang*- hisz*) | 144,50 | 175,40 | 155,07
 
