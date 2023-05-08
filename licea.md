@@ -78,3 +78,5 @@ Zoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesł
 Żoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesława Limanowskiego | 1B_(mat+info+ang) [O] inf-ang-mat (ang-fra*,hisz*,niem*) | 161,65 | 170,80 | 164,77 | slabe
 Żoliborz | Technikum Elektroniczne nr 3 im. Żołnierzy Armii Krajowej "Żywiciel" | 1F,1G [O] Technik programista (ang*- hisz*) | 144,50 | 175,40 | 155,07
 Wola | V Liceum Ogólnokształcące im. Księcia J. Poniatowskiego |mat-fiz-ang|175||
+| wOLIN||||
+|Katolickie Liceum Ogólnokształcące im. Bł. Ks. R. ArchutoWSKIEGO| |||
