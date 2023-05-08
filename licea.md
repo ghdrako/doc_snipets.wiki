@@ -49,7 +49,7 @@ Rembertów | LI Liceum Ogólnokształcące im. Tadeusza Kościuszki | 1A [O] fiz
 Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cH [O] fiz-ang-mat (ang-hisz) | 166,05 | 173,95 | 169,50
 Śródmieście | CLVII Liceum Ogólnokształcące im. Marii Skłodowskiej- Curie | 1cN [O] fiz-ang-mat (ang-niem*) | 164,30 | 183,70 | 167,76
 Śródmieście | II Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Stefana Batorego | 1MF [D] fiz-mat (ang- niem,hisz,fra*,wlo,ros) | 195,54 | 213,85 | 201,63
-Śródmieście | IX Liceum Ogólnokształcące im. Klementyny Hoffmanowej | 1c [O] fiz-inf-mat (ang- niem*,hisz*,fra*,ros) | 179,40 | 195,55 | 183,03
+Śródmieście | IX Liceum Ogólnokształcące im. Klementyny Hoffmanowej | 1c [O] fiz-inf-mat (ang- niem*,hisz*,fra*,ros) | 179,40 | 195,55 | 183,03 | ok dlugi dojazd
 Śródmieście | LXXXIII Liceum Ogólnokształcące im. Emiliana Konopczyńskiego | 1A [O] fiz-ang-mat (ang-niem*) | 155,90 | 165,40 | 159,66
 Śródmieście | Technikum Kinematograficzno-Komputerowe im. Krzysztofa Kieślowskiego | 1Bph [O] Technik programista (ang- hisz) | 155,15 | 172,00 | 161,88
 Śródmieście | Technikum Kinematograficzno-Komputerowe im. Krzysztofa Kieślowskiego | 1Bpn [O] Technik programista (ang- niem) | 151,85 | 167,40 | 156,43
