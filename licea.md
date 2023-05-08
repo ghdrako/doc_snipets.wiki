@@ -72,7 +72,7 @@ Wola | Technikum Elektroniczne nr 1 | 1C [O] Technik programista (ang- niem*) | 
 Wola | XII Liceum Ogólnokształcące im. Henryka Sienkiewicza | 1a [O] fiz-inf-mat (ang-niem,ros) | 162,80 | 173,60 | 166,33 | ok slaby dojazd
 Wola | XL Liceum Ogólnokształcące z Oddziałami  Dwujęzycznymi im. Stefana Żeromskiego | 1A [O] fiz-inf-mat (ang- hisz*,niem*,fra*,wlo) | 173,05 | 188,90 | 175,93 | ok dojazd
 Wola | XLV Liceum Ogólnokształcące im. Romualda Traugutta | 1D [O] mat-inf-ang (ang-niem*) | 133,30 | 162,20 | 143,99
-Wola | XXIV Liceum Ogólnokształcące im. Cypriana Kamila Norwida | 1D [O] fiz-inf-mat (ang-niem*) | 160,90 | 172,40 | 163,89
+Wola | XXIV Liceum Ogólnokształcące im. Cypriana Kamila Norwida | 1D [O] fiz-inf-mat (ang-niem*) | 160,90 | 172,40 | 163,89 | ok dobry dojazd obozowa
 Wola | XXXIII Liceum Ogólnokształcące Dwujęzyczne im. Mikołaja Kopernika | 1M_mat-fiz [D] fiz-mat (ang- fra*,hisz*,niem*) | 194,43 | 215,94 | 201,71
 Zoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesława Limanowskiego | 1B_(mat+fiz+ang) [O] fiz-ang-mat (ang- fra*,hisz*,niem*) | 157,00 | 172,55 | 162,09 | slabe
 Żoliborz | I Liceum Ogólnokształcące z Oddziałami Integracyjnymi im. Bolesława Limanowskiego | 1B_(mat+info+ang) [O] inf-ang-mat (ang-fra*,hisz*,niem*) | 161,65 | 170,80 | 164,77 | slabe
