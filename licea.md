@@ -4,11 +4,11 @@
 
 Dzielnica | Nazwa szkoły | Grupa rekrutacyjna/oddział | Minimum | Maksimum | Średni | opinie
 -- | -- | -- | -- | -- | -- | --
-Bemowo | LXXVIII Liceum Ogólnokształcące im. Marii Pawlikowskiej- Jasnorzewskiej | 1Bf [O] fiz-ang-mat (ang-niem) | 131,40 | 168,00 | 143,41
+Bemowo | LXXVIII Liceum Ogólnokształcące im. Marii Pawlikowskiej- Jasnorzewskiej | 1Bf [O] fiz-ang-mat (ang-niem) | 131,40 | 168,00 | 143,41 | slabe
 Białołęka | CLXV Liceum Ogólnokształcące | 1B [O] inf-ang-mat (ang-hisz*,niem*) | 108,85 | 171,60 | 134,63 | tragedia
-Bielany | CXXII Liceum Ogólnokształcące im. Ignacego Domeyki | 1A,1B/1 [O] fiz-ang-mat (ang-niem*) | 170,40 | 187,10 | 174,07
+Bielany | CXXII Liceum Ogólnokształcące im. Ignacego Domeyki | 1A,1B/1 [O] fiz-ang-mat (ang-niem*) | 170,40 | 187,10 | 174,07 | ok
 Bielany | Technikum nr 25 im. Stanisława Staszica | 1ai [O] Technik informatyk (ang*- niem) | 109,55 | 152,95 | 124,29
-Bielany | XCIV Liceum Ogólnokształcące im. gen. Stanisława Maczka | 1An [O] fiz-mat (ang-niem) | 161,00 | 166,50 | 163,09
+Bielany | XCIV Liceum Ogólnokształcące im. gen. Stanisława Maczka | 1An [O] fiz-mat (ang-niem) | 161,00 | 166,50 | 163,09 | ok
 Bielany | XLI Liceum Ogólnokształcące im. Joachima Lelewela | 1d [O] fiz-ang-mat (ang-hisz*) | 167,35 | 177,90 | 171,08
 Bielany | XXII Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Jose Marti | 1An [O] fiz-ang-mat (ang-niem) | 164,65 | 171,75 | 167,15
 Mokotów | CLV Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Bohaterek Powstania Warszawskiego | 1B_n [D] fiz-mat (ang-niem) | 179,64 | 193,43 | 184,59
