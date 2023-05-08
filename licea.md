@@ -66,11 +66,11 @@ Ursynów | LXX Liceum Ogólnokształcące im. Aleksandra Kamińskiego | 1B1 [O] 
 Włochy | CLIX Liceum Ogólnokształcące im. Króla Jana III Sobieskiego | 1an [O] fiz-inf-mat (ang-niem) | 157,00 | 179,15 | 164,04
 Włochy | Technikum nr 9 Lotnicze im. Bohaterów Narwiku | 1Ta [O] Technik awionik (ang- hisz,niem) | 144,80 | 191,60 | 160,30
 Włochy | Technikum nr 9 Lotnicze im. Bohaterów Narwiku | 1Tc,d [O] Technik mechanik lotniczy (ang-hisz,niem) | 121,40 | 173,85 | 141,81
-Wola | III Liceum Ogólnokształcące im. gen. Józefa Sowińskiego | 1E [O] mat-fiz-inf (ang-niem*) | 142,40 | 166,00 | 150,02
+Wola | III Liceum Ogólnokształcące im. gen. Józefa Sowińskiego | 1E [O] mat-fiz-inf (ang-niem*) | 142,40 | 166,00 | 150,02 | ok
 Wola | LXXXVI Liceum Ogólnokształcące im. Batalionu "Zośka" | 1B [O] fiz-ang-mat (ang-niem*,hisz*) | 127,15 | 161,40 | 137,99
 Wola | Technikum Elektroniczne nr 1 | 1C [O] Technik programista (ang- niem*) | 161,85 | 183,40 | 166,82
-Wola | XII Liceum Ogólnokształcące im. Henryka Sienkiewicza | 1a [O] fiz-inf-mat (ang-niem,ros) | 162,80 | 173,60 | 166,33
-Wola | XL Liceum Ogólnokształcące z Oddziałami  Dwujęzycznymi im. Stefana Żeromskiego | 1A [O] fiz-inf-mat (ang- hisz*,niem*,fra*,wlo) | 173,05 | 188,90 | 175,93
+Wola | XII Liceum Ogólnokształcące im. Henryka Sienkiewicza | 1a [O] fiz-inf-mat (ang-niem,ros) | 162,80 | 173,60 | 166,33 | ok slaby dojazd
+Wola | XL Liceum Ogólnokształcące z Oddziałami  Dwujęzycznymi im. Stefana Żeromskiego | 1A [O] fiz-inf-mat (ang- hisz*,niem*,fra*,wlo) | 173,05 | 188,90 | 175,93 | ok dojazd
 Wola | XLV Liceum Ogólnokształcące im. Romualda Traugutta | 1D [O] mat-inf-ang (ang-niem*) | 133,30 | 162,20 | 143,99
 Wola | XXIV Liceum Ogólnokształcące im. Cypriana Kamila Norwida | 1D [O] fiz-inf-mat (ang-niem*) | 160,90 | 172,40 | 163,89
 Wola | XXXIII Liceum Ogólnokształcące Dwujęzyczne im. Mikołaja Kopernika | 1M_mat-fiz [D] fiz-mat (ang- fra*,hisz*,niem*) | 194,43 | 215,94 | 201,71
