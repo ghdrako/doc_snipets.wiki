@@ -9,8 +9,8 @@ Białołęka | CLXV Liceum Ogólnokształcące | 1B [O] inf-ang-mat (ang-hisz*,n
 Bielany | CXXII Liceum Ogólnokształcące im. Ignacego Domeyki | 1A,1B/1 [O] fiz-ang-mat (ang-niem*) | 170,40 | 187,10 | 174,07 | ok
 Bielany | Technikum nr 25 im. Stanisława Staszica | 1ai [O] Technik informatyk (ang*- niem) | 109,55 | 152,95 | 124,29
 Bielany | XCIV Liceum Ogólnokształcące im. gen. Stanisława Maczka | 1An [O] fiz-mat (ang-niem) | 161,00 | 166,50 | 163,09 | ok
-Bielany | XLI Liceum Ogólnokształcące im. Joachima Lelewela | 1d [O] fiz-ang-mat (ang-hisz*) | 167,35 | 177,90 | 171,08
-Bielany | XXII Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Jose Marti | 1An [O] fiz-ang-mat (ang-niem) | 164,65 | 171,75 | 167,15
+Bielany | XLI Liceum Ogólnokształcące im. Joachima Lelewela | 1d [O] fiz-ang-mat (ang-hisz*) | 167,35 | 177,90 | 171,08 | ok
+Bielany | XXII Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Jose Marti | 1An [O] fiz-ang-mat (ang-niem) | 164,65 | 171,75 | 167,15 | ok
 Mokotów | CLV Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Bohaterek Powstania Warszawskiego | 1B_n [D] fiz-mat (ang-niem) | 179,64 | 193,43 | 184,59
 Mokotów | CLV Liceum Ogólnokształcące z Oddziałami Dwujęzycznymi im. Bohaterek Powstania Warszawskiego | 1C_n [O] inf-ang-mat (ang-niem) | 167,35 | 185,90 | 173,27
 Mokotów | CLVI Liceum Ogólnokształcące Integracyjne „Przy Łazienkach Królewskich” | 1D [I-o] inf-mat (ang-hisz*,niem*) | 127,60 | 152,60 | 135,24
