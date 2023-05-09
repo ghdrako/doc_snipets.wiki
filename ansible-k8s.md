@@ -4,7 +4,7 @@ Name | Description
 helm | Add, update, and delete Kubernetes packages using the package manager Helm
 helm_info | Obtain information about a Helm package deployed into the Kubernetes cluster
 helm_plugin | Add, update, and delete Helm plugins
-helm_plugin_info: Obtain information about your Helm plugins
+helm_plugin_info | Obtain information about your Helm plugins
 helm_plugin_info | Obtain information about your Helm plugins
 helm_repository | Add, update, and delete Helm repositories
 helm_template | Render Helm chart templates
