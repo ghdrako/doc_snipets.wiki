@@ -1,4 +1,20 @@
 To interact with the Kubernetes cluster using the **kubernetes.core** Ansible collection.
+The kubernetes.core collection is not included in the Ansible Core, which includes
+only the ansible.builtin collection. 
+
+You can verify the presence of the kubernetes.core Ansible collection using the
+following ansible-galaxy command:
+```
+$ ansible-galaxy collection list
+```
+The collection requires Python 3 installed in your system and the kubernetes Python
+library.
+```
+pip3 install PyYAML jsonpatch kubernetes
+```
+
+
+
 Name | Description
 ---  | ------
 helm | Add, update, and delete Kubernetes packages using the package manager Helm
