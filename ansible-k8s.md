@@ -1,7 +1,7 @@
 To interact with the Kubernetes cluster using the **kubernetes.core** Ansible collection.
 The kubernetes.core collection is not included in the Ansible Core, which includes
 only the ansible.builtin collection. 
-
+#### Prerequisities
 You can verify the presence of the kubernetes.core Ansible collection using the
 following ansible-galaxy command:
 ```
@@ -12,8 +12,49 @@ library.
 ```
 pip3 install PyYAML jsonpatch kubernetes
 ```
+to interact with the Helm package manager, you also need the
+helm Python library.
+```
+pip3 install --use-pep517 helm
+```
+#### Install
+* manually
+```
+ansible-galaxy collection install kubernetes.core
+```
+* automatic: Require creating a requirements.yml file, a particular
+YAML file with the list of all the Ansible collections to install in the
+target system.
+```
+$ cat requirements.yml 
+---
+collections:
+- name: cloud.common
+- name: kubernetes.core
+```
+```
+ansible-galaxy install -r collections/requirements.yml
+```
+After the manual or automatic Ansible collection installation process, your system is
+configured to interact with the kubernetes.core Ansible collection.
 
+Tip the kubernetes.core ansible collection supports the ansible turbo
+mode. by default, this feature is disabled. it requires an additional cloud.common
+ansible collection installed.
+the AnsibleTurboModule class is inherited from the standard AnsibleModule
+class, which spawns a little python daemon, and the module logic runs inside
+this python daemon. the result is a drastic improvement in performance
+because python modules are loaded one time, and ansible can reuse an existing
+authenticated session. the daemon run in a single process exposes a local
+UniX socket for communication and kills itself after 15 seconds. You can set the
+ENABLE_TURBO_MODE variable to true or 1 using the environment statement in
+the play section of the ansible playbooks.
 
+Once you have successfully installed the Python and Ansible dependencies, you
+need to execute the authentication to your cluster in order to execute API requests via
+the command-line tool.
+
+For the Kubernetes cluster, you need the kubectl command-line utility. 
 
 Name | Description
 ---  | ------
