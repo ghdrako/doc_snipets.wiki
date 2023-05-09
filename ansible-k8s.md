@@ -35,6 +35,8 @@ collections:
 ```
 ansible-galaxy install -r collections/requirements.yml
 ```
+#### Using
+
 After the manual or automatic Ansible collection installation process, your system is
 configured to interact with the kubernetes.core Ansible collection.
 
