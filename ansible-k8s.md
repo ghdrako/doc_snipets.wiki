@@ -56,7 +56,7 @@ Once you have successfully installed the Python and Ansible dependencies, you
 need to execute the authentication to your cluster in order to execute API requests via
 the command-line tool.
 
-For the Kubernetes cluster, you need the kubectl command-line utility. 
+For the Kubernetes cluster, you need the kubectl command-line utility. For the OpenShift cluster, the oc command-line utility is needed instead. 
 
 Name | Description
 ---  | ------
