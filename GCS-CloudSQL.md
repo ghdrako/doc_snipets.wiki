@@ -69,6 +69,11 @@ easy-to-use, serverless migration tool that provides minimal downtime database m
 DMS currently focuses on homogeneous migrations—that is, migrations across compatible database engines, which don’t require transformations such as schema conversion from source to destination. In this case, the goal of the migration is for the migrated database to be as close as possible to a copy of the source database, available in the Cloud SQL destination.
 
 ### Certyficate
+
+```
+gcloud sql ssl-certs create acpkk-dev acpkk-dev-server.pam --instance=acpkk-dev --project=dev-biz-acpkk-gcp-pr
+gcloud sql ssl client-certs create acpkk-dev-client acpkk-dev-client-key.pem --instance=acpkk-dev --project=dev-biz-acpkk-gcp-pr # generuje klucz i cert klienta
+```
 #### Server certificates
 ```
 gcloud beta sql ssl server-ca-certs list --instance=INSTANCE_NAME    #  information about the service certificate: 
