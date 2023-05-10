@@ -35,7 +35,46 @@ collections:
 ```
 ansible-galaxy install -r collections/requirements.yml
 ```
-#### Using
+#### Prepare venv
+```
+$ python3 -m venv <env-name>
+$ source <env-name>/bin/activate
+(<env-name>) $ pip3 install --upgrade pip setuptools
+$ python -m ensurepip --upgrade   # if pip not exist in instalation
+(<env-name>) $ pip3 install PyYAML jsonpatch kubernetes
+(<env-name>) $ pip3 install --use-pep517 helm
+(<env-name>) $ pip3 freeze > requirements.txt
+(<env-name>) $ ansible-galaxy collection install cloud.common
+(<env-name>) $ ansible-galaxy collection install kubernetes.core
+$ deactivate
+```
+
+### Using
+#### Create a Namespace
+the ``state`` parameter determines if an object should be created (the ``- present`` option), updated (the ``- patched`` option), or deleted (the ``- absent`` option)
+```
+$cat ns_create.yml 
+---
+- name: k8s ns
+  hosts: all
+  vars:
+    myproject: "ansible-examples"
+  tasks:
+    - name: namespace present
+      kubernetes.core.k8s:
+        api_version: v1
+        kind: Namespace
+        name: "{{ myproject }}"
+        state: present
+```
+
+```
+The Inventory File
+localhost ansible_connection=local
+```
+```
+$ ansible-playbook -i inventory ns_create.yml
+```
 
 After the manual or automatic Ansible collection installation process, your system is
 configured to interact with the kubernetes.core Ansible collection.
