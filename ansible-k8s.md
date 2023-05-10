@@ -49,6 +49,46 @@ $ python -m ensurepip --upgrade   # if pip not exist in instalation
 $ deactivate
 ```
 
+After the manual or automatic Ansible collection installation process, your system is
+configured to interact with the kubernetes.core Ansible collection.
+
+**Tip **the kubernetes.core ansible collection supports the ansible turbo
+mode. by default, this feature is disabled. it requires an additional cloud.common
+ansible collection installed.
+the AnsibleTurboModule class is inherited from the standard AnsibleModule
+class, which spawns a little python daemon, and the module logic runs inside
+this python daemon. the result is a drastic improvement in performance
+because python modules are loaded one time, and ansible can reuse an existing
+authenticated session. the daemon run in a single process exposes a local
+UniX socket for communication and kills itself after 15 seconds. You can set the
+ENABLE_TURBO_MODE variable to true or 1 using the environment statement in
+the play section of the ansible playbooks.
+
+Once you have successfully installed the Python and Ansible dependencies, you
+need to execute the authentication to your cluster in order to execute API requests via
+the command-line tool.
+
+For the Kubernetes cluster, you need the kubectl command-line utility. For the OpenShift cluster, the oc command-line utility is needed instead. 
+
+
+
+#### Report Namespaces
+To list all the namespaces can be easily achieved using Ansible Playbook with two tasks. The first task uses the Ansible query lookup plugin and invokes the Ansible ``kubernetes.core.k8s`` module to interact with the Kubernetes API and return a list of all the namespaces in the cluster. The result of the Ansible lookup plugin is saved in the projects runtime variable using the ``ansible.builtin.set_fact`` Ansible module. You can use this variable to perform further tasks, such as print the result onscreen using the ``ansible.builtin.debug`` Ansible module. 
+```
+$cat ns_list.yml
+---
+- name: k8s ns
+  hosts: all
+  tasks:
+    - name: list all namespaces
+      ansible.builtin.set_fact:
+        projects: "{{ query('kubernetes.core.k8s', api_version='v1',
+        kind='Namespace') }}"
+
+  - name: display the result
+    ansible.builtin.debug:
+      msg: "{{ projects }}"
+```
 ### Using
 #### Create a Namespace
 The ``k8s`` Ansible module is part of the ``kubernetes.core collection``; it’s very powerful and allows you to interact with the Kubernetes API like the ``kubectl`` or ``oc`` command-line utilities. 
@@ -118,26 +158,6 @@ $ cat ns_create_auth.yml
 ```
 Store any variables with sensitive data in an Ansible vault that’s encrypted and protected. For OpenShift authentication, use the ``community.okd.openshift_auth`` Ansible module in the first task.
 
-After the manual or automatic Ansible collection installation process, your system is
-configured to interact with the kubernetes.core Ansible collection.
-
-Tip the kubernetes.core ansible collection supports the ansible turbo
-mode. by default, this feature is disabled. it requires an additional cloud.common
-ansible collection installed.
-the AnsibleTurboModule class is inherited from the standard AnsibleModule
-class, which spawns a little python daemon, and the module logic runs inside
-this python daemon. the result is a drastic improvement in performance
-because python modules are loaded one time, and ansible can reuse an existing
-authenticated session. the daemon run in a single process exposes a local
-UniX socket for communication and kills itself after 15 seconds. You can set the
-ENABLE_TURBO_MODE variable to true or 1 using the environment statement in
-the play section of the ansible playbooks.
-
-Once you have successfully installed the Python and Ansible dependencies, you
-need to execute the authentication to your cluster in order to execute API requests via
-the command-line tool.
-
-For the Kubernetes cluster, you need the kubectl command-line utility. For the OpenShift cluster, the oc command-line utility is needed instead. 
 
 Name | Description
 ---  | ------
