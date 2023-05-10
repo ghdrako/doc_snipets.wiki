@@ -28,6 +28,11 @@ gcloud config get-value compute/zone
 gcloud config list  # View the list of configurations in your environment
 gcloud config list --all # all properties and their settings
 ```
+
+```
+gcloud auth activate-service-account SERVICE_ACCOUNT@DOMAIN.COM --key-file=/path/key.json --project=PROJECT_ID
+```
+
 ### Setting environment variables
 ```
 # Setting environment variables
