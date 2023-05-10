@@ -51,7 +51,11 @@ $ deactivate
 
 ### Using
 #### Create a Namespace
-the ``state`` parameter determines if an object should be created (the ``- present`` option), updated (the ``- patched`` option), or deleted (the ``- absent`` option)
+The ``k8s`` Ansible module is part of the ``kubernetes.core collection``; it’s very powerful and allows you to interact with the Kubernetes API like the ``kubectl`` or ``oc`` command-line utilities. 
+* The ``name`` parameter specifies the namespace that you want to create or verify if present. 
+* The ``api_version`` parameter specifies the Kubernetes API version; the default is v1 for version 1. 
+* The ``kind`` parameter specifies an object model, which is namespace for this use case. 
+* The ``state`` parameter determines if an object should be created (the ``- present`` option), updated (the ``- patched`` option), or deleted (the ``- absent`` option)
 ```
 $cat ns_create.yml 
 ---
@@ -75,6 +79,44 @@ localhost ansible_connection=local
 ```
 $ ansible-playbook -i inventory ns_create.yml
 ```
+
+Verify
+```
+$ kubectl get namespace | grep ansible-examples
+# openshift
+$ oc projects | grep ansible-examples
+```
+####  Authentication in playbook
+It’s possible to perform the authentication step in the Ansible Playbook using the k8s_auth Ansible module, which is part of the ``kubernetes.core`` Ansible collection. If you want to execute the authentication directly in the Ansible Playbook, you need to add a task before executing any command to the cluster. The get access token task connects to the host address with the specified username and password credentials and saves the result in the ``k8s_auth_results`` runtime variable. The variable contains the token under the k8s_auth.api_key variable. Every time you use the k8s module, the extra parameter api_key is specified with the value of the token registered from the previous task.
+```
+$ cat ns_create_auth.yml 
+---
+- name: k8s ns
+  hosts: all
+  vars:
+    myproject: "ansible-examples"
+    k8s_username: "kubeadmin"
+    k8s_password: "password"
+    k8s_host: "https://api.k8s:6443"
+    k8s_validate: true
+
+    tasks:
+      - name: get access token
+        kubernetes.core.k8s_auth:
+          username: "{{ k8s_username }}"
+          password: "{{ k8s_password }}"
+          host: "{{ k8s_host }}"
+          validate_certs: "{{ k8s_validate }}"
+        register: k8s_auth_results
+      - name: namespace present
+        kubernetes.core.k8s:
+          api_key: "{{ k8s_auth_results.k8s_auth.api_key }}"
+          api_version: v1
+          kind: Namespace
+          name: "{{ myproject }}"
+          state: present
+```
+Store any variables with sensitive data in an Ansible vault that’s encrypted and protected. For OpenShift authentication, use the ``community.okd.openshift_auth`` Ansible module in the first task.
 
 After the manual or automatic Ansible collection installation process, your system is
 configured to interact with the kubernetes.core Ansible collection.
