@@ -71,6 +71,9 @@ DMS currently focuses on homogeneous migrations—that is, migrations across com
 ### Certyficate
 
 ```
+gcloud sql ssl client-certs create CERT_NAME client-key.pem --instance=INSTANCE_NAME # utworzenie certa klienta i zapisanie klucza
+gcloud sql ssl client-certs describe CERT_NAME --instance=INSTANCE_NAME --format="value(cert)" > client-cert.pem  # zapisanie certa klienta
+gcloud sql instances describe INSTANCE_NAME --format="value(serverCaCert.cert)" > server-ca.pem  # zapisanie certa serwera(instancji)
 # gcloud sql ssl-certs create acpkk-dev acpkk-dev-server.pam --instance=acpkk-dev --project=dev-biz-acpkk-gcp-pr
 gcloud sql ssl client-certs create acpkk-dev-client acpkk-dev-client-key.pem --instance=acpkk-dev --project=dev-biz-acpkk-gcp-pr # generuje klucz i cert klienta
 gcloud sql instances describe acpkk-dev   --project=dev-biz-acpkk-gcp-pr --format="value(serverCaCert.cert)" > acpkk-dev-server-ca.pem
