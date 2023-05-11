@@ -307,7 +307,38 @@ cause could be a misspelled image name or tag, a registry issue, a rate limit in
 the registry (see free vs. pro accounts in Docker hub), a private registry without
 specifying the secret for the pod, or simply a bit of bad luck about connectivity.
 
-#### Report Deployments in Namespace
+#### Report Deployments in Namespacethe 
+Ansible query lookup plugin invokes the ``kubernetes.core.k8s`` module to interact with the Kubernetes API and return a list of all the deployments in the cluster. The query lookup plugin (sometimes shortened as q) invokes the ``kubernetes.core.k8s`` module, specifying the deployment as the kind parameter and ansible-examples as a namespace parameter. You can list other Kubernetes objects by changing the kind parameter value or other namespaces by changing the namespace parameter value. The lookup plug returns the full JSON received from the Kubernetes cluster
+
+You need to filter the output to extract a single element: the name of the deployment in the namespace. The most useful Ansible filter plugin to extract a single element is the Ansible **json_query filter plugin**. It’s specifically designed to select a single element or a data structure from a JSON output. Its full name is ``community.general.json_query``, which means that you need the additional community.general Ansible collection installed in your system. The community.general.json_query.
+
+You can install the collection using the ansible-galaxy command-line tool:
+```
+$ ansible-galaxy collection install community.general
+```
+The Ansible module requires the Python jmespath library to be installed in the system:
+```
+$ pip3 install jmespath
+```
+With the Ansible json_query filter plugin, you can use the JMESPath popular query language for JSON. Considering the Kubernetes output, you apply the [*].metadata.name filter pattern which means extracting for each element of the list (the star between brackets [*]) the key metadata, and displaying the subkey name specified using the dot notation. The result of the Ansible lookup plugin and the Ansible filter is saved in the deployments runtime variable using the ``ansible.builtin.set_fact`` Ansible module. It’s displayed onscreen using the Ansible ``debug`` module.
+```
+$cat deployment_list.yml
+---
+- name: k8s deployments
+  hosts: all
+  tasks:
+    - name: list all deployments
+      ansible.builtin.set_fact:
+      deployments: "{{ query('kubernetes.core.k8s', kind='Deployment',
+      namespace='ansible-examples') | community.general.json_query('[*].
+      metadata.name') }}"
+    - name: display the result
+      ansible.builtin.debug:
+        msg: "{{ deployments }}"
+```
+
+
+
 Name | Description
 ---  | ------
 helm | Add, update, and delete Kubernetes packages using the package manager Helm
