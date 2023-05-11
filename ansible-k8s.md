@@ -452,7 +452,26 @@ spec:
         port: 80
         targetPort: 3000
 ```
+```
+$ kubectl apply -f service.yaml
+$ kubectl get service nginx-example -n ansible-examples
+$ oc get services -n ansible-examples
+```
 
+Ansible Playbook
+```
+---
+- name: k8s service
+  hosts: all
+  vars:
+    myproject: "ansible-examples"
+    tasks:
+      - name: k8s service
+        kubernetes.core.k8s:
+          src: service.yaml
+          namespace: "{{ myproject }}"
+          state: present
+```
 
 Name | Description
 ---  | ------
