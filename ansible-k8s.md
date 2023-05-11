@@ -635,6 +635,8 @@ With Ansible, you can scale a deployment, ReplicaSet, replication controller, an
 using the kubernetes.core.k8s_scale Ansible module. The k8s_scale Ansible module
 is part of the kubernetes.core collection and it interacts with the Kubernetes API like
 the kubectl or oc command-line utilities.
+
+
 ```
 $cat scale_up.yml
 ---
@@ -655,6 +657,16 @@ $cat scale_up.yml
         replicas: "{{ myreplica }}"
         wait_timeout: "{{ mytimeout }}"
 ```
+The Ansible Playbook ``scale_up.yml`` changes the replica count to ten of the deployment nginx in the namespace ansible-examples. The Ansible Playbook waits for a timeout maximum of 120 seconds (two minutes) for the operation to complete.
+
+When the pod count is changed by a big number and the time is not sufficient, you might receive a failed status with the following message on the screen: ``Resource scaling timed out``. This simply means that the Kubernetes cluster is taking longer than
+expected to execute the operation; it’s not a failure message. A more deep analysis of the
+fatal error message, for example, reveals the operation in progress:
+```
+"message": "ReplicaSet \"nginx-689b466988\" is progressing."
+```
+
+
 
 Name | Description
 ---  | ------
