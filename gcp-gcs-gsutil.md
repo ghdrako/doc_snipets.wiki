@@ -17,7 +17,7 @@ gsutil ls gs://your-bucket/**.jpg | sed 's/\(.*\).jpg/gsutil mv & \1/'
 -----------------
 gsutil ls gs://your-bucket/*/**.loaded > bucket_list.txt  
 awk '{print "gsutil mv "$1" "$1"xxx"}' bucket_list.txt  > bucket_list_awk.txt  # W drugim wystapieniu dodajemy cos do extension by latwo mozna bylo je usunac np sed-em   usuwamy .loadedxxx
-# uruchompic polecenia z bucket_list_awk.txt
+# uruchomic polecenia z bucket_list_awk.txt
 
 ```
 List buckets
