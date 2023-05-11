@@ -385,6 +385,12 @@ namespace: "{{ myproject }}"
 state: present
 ```
 
+Check
+```
+$ kubectl get pods -n ansible-examples
+$ oc get pods -n ansible-examples
+```
+
 Name | Description
 ---  | ------
 helm | Add, update, and delete Kubernetes packages using the package manager Helm
