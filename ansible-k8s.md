@@ -174,6 +174,9 @@ $cat ns_list.yml
       ansible.builtin.debug:
         msg: "{{ projects }}"
 ```
+To filter the output in a more synthetic and useful way, use the ``community.general.json_query`` filter plugin and ``JMESPath``.
+
+
 
 
 Name | Description
