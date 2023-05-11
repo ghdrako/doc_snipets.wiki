@@ -426,6 +426,19 @@ $cat secret.yml
       state: present
 ```
 You can create two data fields: username and password, with the value. The value must be encoded as base64.
+```
+$ kubectl get secrets -n ansible-examples
+$ oc get secrets -n ansible-examples
+```
+#### Create Service 
+The Kubernetes Service is continuously updated by the pod statuses with
+of healthy pods. The Kubernetes Service provides a constant IP address and port that act
+as an entry point to a group of pods. This information doesn’t change for as long as the
+service exists. Internal and external clients can reach your application running in a group
+of pods by connecting to the service IP and ports. These connections are routed to one of
+the pods behind the Kubernetes Service.
+
+
 
 
 Name | Description
