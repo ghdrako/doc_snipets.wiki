@@ -473,6 +473,48 @@ Ansible Playbook
           state: present
 ```
 
+#### Kubernetes Networking
+Kubernetes uses five techniques to track pod status and direct traffic to the appropriate pods:
+* **ClusterIP**: Accessible only internally within the cluster.
+* **NodePort**: Exposes a static port (the NodePort) on each node’s IP that can be accessed from outside the cluster by the address NodeIP:NodePort. The NodePort service connects to a ClusterIP service that is created automatically for your NodePort.
+* **LoadBalancer**: Exposes a load balancer externally. The LoadBalancer service connects to the NodePort and ClusterIP, automatically created.
+* **Ingress**: Reduces the amount of load balancer for HTTP and HTTPS defining traffic routes.
+* **ExternalName**: Maps to a DNS name. It returns a CNAME record with its value.
+
+The simplest network configuration is the **ClusterIP** service type. This is accessible from within the cluster only. A ClusterIP service IP address is assigned from the cluster range. The ClusterIP service routes the traffic to the nodes. Behind the scene, each node runs a kube-proxy container for this task. The kube-proxy container creates the appropriate IPtables firewall rules to redirect the ClusterIP traffic to the appropriate Pod IP address. This type of service is used by frontend pods to redirect traffic to the backend pods or to act like load balancers. In the Kubernetes YAML for ClusterIP service, the most important field is the selector. It determines which pods serve as endpoints for this service.
+
+
+Kubernetes file
+```
+cat ClusterIP.yaml 
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "nginx-example"
+  namespace: "mynamespace"
+  spec:
+    type: ClusterIP
+    selector:
+      app: "nginx"
+      ports:
+        - name: http
+          protocol: TCP
+          port: 80
+          targetPort: 9376
+```
+
+The **NodePortservice** type is similar to a ClusterIP service, but it also opens a port
+on each node. Opening a port allows access to the service from inside the cluster (using
+the ClusterIP). External users can connect directly to the node on the NodePort.
+Chapter 4 ansible for K8s tasKs
+145
+A random port is opened on the local node for each service unless the nodeport
+property specifies a specific port (see Listing 4-29). The kube-proxy container forwards
+traffic from the port to the service’s cluster IP and then to the pod that’s updating the
+IPtable rules.
+
+
 Name | Description
 ---  | ------
 helm | Add, update, and delete Kubernetes packages using the package manager Helm
