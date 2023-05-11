@@ -240,9 +240,10 @@ $cat ns_list.yml
 ```
 To filter the output in a more synthetic and useful way, use the ``community.general.json_query`` filter plugin and ``JMESPath``.
 
-#### Create nad Report Deployments in Namespace
+#### Create Deployment
 The pod definition is inside the Deployment YAML manifest document in the following example. The deployment.yaml document is a simple Deployment YAML file that deploys the latest tag of the container named nginx with two replicas listening on port TCP 3000 under the ansible-examples namespace
 ```
+$cat deployment.yaml
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -266,7 +267,38 @@ spec:
 ports:
 - containerPort: 3000
 ``` 
+Manually create deployment
+```
+$ kubectl apply -f deployment.yaml
+$ kubectl get deployment nginx
+$ kubectl get pods
+$ kubectl get pods -n ansible-examples
+```
 
+```
+cat deployment.yml
+---
+- name: k8s deployment
+  hosts: all
+  vars:
+    myproject: "ansible-examples"
+  tasks:
+    - name: namespace present
+      kubernetes.core.k8s:
+        api_version: v1
+        kind: Namespace
+        name: "{{ myproject }}"
+        state: present
+    - name: deployment present
+      kubernetes.core.k8s:
+        src: deployment.yaml
+        namespace: "{{ myproject }}"
+        state: present
+```
+
+
+
+#### Report Deployments in Namespace
 Name | Description
 ---  | ------
 helm | Add, update, and delete Kubernetes packages using the package manager Helm
