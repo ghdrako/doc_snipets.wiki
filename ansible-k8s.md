@@ -134,6 +134,8 @@ A successful login procedure can be verified using this OpenShift command:
 ```
 $ oc whoami
 ```
+### Using
+
 #### Report Namespaces
 To list all the namespaces can be easily achieved using Ansible Playbook with two tasks. The first task uses the Ansible query lookup plugin and invokes the Ansible ``kubernetes.core.k8s`` module to interact with the Kubernetes API and return a list of all the namespaces in the cluster. The result of the Ansible lookup plugin is saved in the projects runtime variable using the ``ansible.builtin.set_fact`` Ansible module. You can use this variable to perform further tasks, such as print the result onscreen using the ``ansible.builtin.debug`` Ansible module. 
 ```
@@ -151,7 +153,7 @@ $cat ns_list.yml
     ansible.builtin.debug:
       msg: "{{ projects }}"
 ```
-### Using
+
 #### Create a Namespace
 The ``k8s`` Ansible module is part of the ``kubernetes.core collection``; it’s very powerful and allows you to interact with the Kubernetes API like the ``kubectl`` or ``oc`` command-line utilities. 
 * The ``name`` parameter specifies the namespace that you want to create or verify if present. 
