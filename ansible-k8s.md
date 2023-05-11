@@ -92,6 +92,48 @@ $ kubectl config set-context default/foo.example.com/developer --user=developer/
 * --user=developer/foo.example.com: Skips TLS certificates validation
 * --namespace=default: Specifies the default namespace (in this case, default)
 * --cluster=foo.example.com: Specifies the cluster configuration name
+
+
+#### OpenShift
+
+To obtain the OpenShift cluster using the oc command and specifying the username, password, cluster URI and the port
+```
+$ oc login -u developer -p developer https://api.openshift.example.com:6443
+```
+As an alternative to a username and password, you can authenticate using a token
+obtained via the OpenShift console. After successfully logging in to the web user
+interface, just choose Copy Login Command under your username in the top-right
+menu area.
+Once generated, the token is usable via the command-line oc command like the
+following:
+```
+$ oc login --token=sha256~xxxxxx --server=https://api.openshift.example.com:6443
+```
+After successfully authenticating, an authentication token is stored in the .kube
+directory under the config file on the local machine. You can customize the filename
+and path using the KUBECONFIG environment variable in the terminal.
+```
+$ export KUBECONFIG=/home/devops/.kube/config-developer
+```
+In the same way, you should instruct Ansible to read the environment variable by
+adding the following environment lines in the Play area of your Ansible Playbook:
+```
+[...]
+environment:
+KUBECONFIG: "/home/devops/.kube/config-developer"
+[...]
+```
+```
+$ oc login -u developer -p developer --server=https://api.openshift.example.com:6443
+```
+If needed add the additional certification authority file with the
+``--certificate-authority`` parameter followed by the path on disk of the certificate.
+You can acquire more information by increasing the verbosity level to six, the highest
+available, with the --loglevel 6 parameter.
+A successful login procedure can be verified using this OpenShift command:
+```
+$ oc whoami
+```
 #### Report Namespaces
 To list all the namespaces can be easily achieved using Ansible Playbook with two tasks. The first task uses the Ansible query lookup plugin and invokes the Ansible ``kubernetes.core.k8s`` module to interact with the Kubernetes API and return a list of all the namespaces in the cluster. The result of the Ansible lookup plugin is saved in the projects runtime variable using the ``ansible.builtin.set_fact`` Ansible module. You can use this variable to perform further tasks, such as print the result onscreen using the ``ansible.builtin.debug`` Ansible module. 
 ```
