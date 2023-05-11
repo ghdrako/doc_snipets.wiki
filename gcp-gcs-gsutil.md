@@ -9,6 +9,12 @@ gsutil -m cp -r gs://gcs-bucket-name/batch gcs-bucket-name-local
 ```
 -m option -  perform a parallel multi-threaded/multi-processing copy
 
+
+Rename
+```
+gsutil -m mv gs://my_bucket/oldprefix gs://my_bucket/newprefix
+gsutil ls gs://your-bucket/**.jpg | sed 's/\(.*\).jpg/gsutil mv & \1/'
+```
 List buckets
 ```
 gsutil ls
