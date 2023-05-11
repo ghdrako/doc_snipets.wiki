@@ -507,13 +507,91 @@ metadata:
 The **NodePortservice** type is similar to a ClusterIP service, but it also opens a port
 on each node. Opening a port allows access to the service from inside the cluster (using
 the ClusterIP). External users can connect directly to the node on the NodePort.
-Chapter 4 ansible for K8s tasKs
-145
+
 A random port is opened on the local node for each service unless the nodeport
-property specifies a specific port (see Listing 4-29). The kube-proxy container forwards
+property specifies a specific port. The kube-proxy container forwards
 traffic from the port to the service’s cluster IP and then to the pod that’s updating the
 IPtable rules.
-
+```
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "nginx-example"
+  namespace: "mynamespace"
+  spec:
+    type: NodePort
+    selector:
+      app: "nginx"
+      ports:
+        - name: http
+          protocol: TCP
+          port: 80
+          targetPort: 9376
+          nodeport: 25000
+```
+The LoadBalancer service type extends the NodePort service type by adding a load
+balancer in front of all nodes. This means Kubernetes requests a load balancer and
+registers all the nodes. The load balancer doesn’t detect where the pods for a specific
+service are running. Consequently, the load balancer adds all worker nodes as backend
+instances. The Load Balancer service type uses the classic load balancers by default. This
+means there is a classic load balancer in front of all instances listening to your requests.
+The load balancer routes the requests to the nodes through an exposed port. You can
+also use the network load balancer instead of the classic load balancer.
+The classic load balancer processes the requests one by one when they arrive from
+the Internet. It then forwards the request to one of the Kubernetes instances on a specific
+port. When there is a service listening to a specific port, it acts like a second-layer load
+balancer for the backend pods that handle the requests.
+```
+$cat LoadBalancer.yaml
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "nginx-example"
+  namespace: "mynamespace"
+  spec:
+    type: LoadBalancer
+    selector:
+      app: "nginx"
+      ports:
+        - name: http
+          port: 80
+          targetPort: 9376
+```
+You can reduce the number of load balancers using the Kubernetes ingress object.
+An ingress object exposes HTTP and HTTPS routes outside the cluster and routes traffic
+to your services according to defined traffic rules. Ingress objects use ingress controllers,
+which fulfill the ingress rules and requests (usually using a load balancer). Using the
+ingress objects and controllers, you can transition from one load balancing per service
+to one load balancer per ingress and route to multiple services. Traffic can be routed to
+the proper service using path-based routing. When using Kubernetes, you have many
+ingress controller options, for example, Envoy Controllers and NIGNX controllers.
+The load balancer picks the proper target group based on the path. The load
+balancer then forwards the request to one of the Kubernetes instances on the application
+ports. The service listens at a specific port and balances the requests to one of the pods
+of the application or service
+```
+$cat Ingress.yaml
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: "nginx-example"
+  namespace: "mynamespace"
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx-example
+  rules:
+    - http:
+      paths:
+        - path: /webapp
+          backend:
+            service:
+              serviceName: webapp
+              servicePort: 9376
+```
 
 Name | Description
 ---  | ------
