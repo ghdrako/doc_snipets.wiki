@@ -295,8 +295,17 @@ cat deployment.yml
         namespace: "{{ myproject }}"
         state: present
 ```
+**Note** You’ll receive a Kubernetes return code 404 error when the namespace is
+not present and a 403 error when the namespace is terminated.
 
-
+**Note** When Kubernetes cannot download the Container image from the Container
+registry; it reports the statuses ``ImagePullBackOff`` and ``CrashLoopBackOff``.
+these two statuses are connected, meaning that the Kubernetes cluster tried to
+download the image from the registry but without success. the full workflow is
+from ``ErrImagePull``, then ``ImagePullBackOff``, and then keep trying. the root
+cause could be a misspelled image name or tag, a registry issue, a rate limit in
+the registry (see free vs. pro accounts in Docker hub), a private registry without
+specifying the secret for the pod, or simply a bit of bad luck about connectivity.
 
 #### Report Deployments in Namespace
 Name | Description
