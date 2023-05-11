@@ -70,8 +70,27 @@ the command-line tool.
 
 For the Kubernetes cluster, you need the kubectl command-line utility. For the OpenShift cluster, the oc command-line utility is needed instead. 
 
+#### Authentication
+In a Kubernetes cluster, obtaining a valid authentication token requires the setup of a context for your cluster with the kubectrl command-line utility.
+```
+$ kubectl config set-credentials developer/foo.example.com –-username=developer --password=developer
+```
+* ``set-credentials developer/foo.example.com`` Creates a new credential named developer/foo.example.com (prefer to use the same as cluster name)
+Then you need to configure the cluster connection server:
+```
+$ kubectl config set-cluster foo.example.com –-insecure-skip-tls-verify=true –-server=https://foo.example.com
+```
+* ``–-insecure-skip-tls-verify=true``: Skips TLS certificates validation
+* ``–-server=https://foo.example.com``: Specifies the cluster URI
 
-
+Then you can join in a context the cluster and credentials information:
+```
+$ kubectl config set-context default/foo.example.com/developer --user=developer/foo.example.com --namespace=default --cluster=foo.example.com
+```
+* --set-context default/foo.example.com/developer: Creates a new context named default/foo.example.com/developer (you can specify any name)
+* --user=developer/foo.example.com: Skips TLS certificates validation
+* --namespace=default: Specifies the default namespace (in this case, default)
+* --cluster=foo.example.com: Specifies the cluster configuration name
 #### Report Namespaces
 To list all the namespaces can be easily achieved using Ansible Playbook with two tasks. The first task uses the Ansible query lookup plugin and invokes the Ansible ``kubernetes.core.k8s`` module to interact with the Kubernetes API and return a list of all the namespaces in the cluster. The result of the Ansible lookup plugin is saved in the projects runtime variable using the ``ansible.builtin.set_fact`` Ansible module. You can use this variable to perform further tasks, such as print the result onscreen using the ``ansible.builtin.debug`` Ansible module. 
 ```
@@ -176,8 +195,32 @@ $cat ns_list.yml
 ```
 To filter the output in a more synthetic and useful way, use the ``community.general.json_query`` filter plugin and ``JMESPath``.
 
-
-
+#### Create nad Report Deployments in Namespace
+The pod definition is inside the Deployment YAML manifest document in the following example. The deployment.yaml document is a simple Deployment YAML file that deploys the latest tag of the container named nginx with two replicas listening on port TCP 3000 under the ansible-examples namespace
+```
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  namespace: ansible-examples
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+    app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+    - name: nginx
+      image: nginx:1.22
+      imagePullPolicy: Always
+ports:
+- containerPort: 3000
+``` 
 
 Name | Description
 ---  | ------
