@@ -353,36 +353,34 @@ $cat pod.yaml
 apiVersion: v1
 kind: Pod
 metadata:
-name: nginx
+  name: nginx
 spec:
-Chapter 4 ansible for K8s tasKs
-138
-containers:
-- name: nginx
-image: nginx:latest
-ports:
-- containerPort: 80
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80
 ```
 Ansible file
 ```
 $cat pod.yml 
 ---
 - name: k8s pod
-hosts: all
-vars:
-myproject: "ansible-examples"
-tasks:
-- name: namespace present
-kubernetes.core.k8s:
-api_version: v1
-kind: Namespace
-name: "{{ myproject }}"
-state: present
-- name: pod present
-kubernetes.core.k8s:
-src: pod.yaml
-namespace: "{{ myproject }}"
-state: present
+  hosts: all
+  vars:
+    myproject: "ansible-examples"
+  tasks:
+    - name: namespace present
+      kubernetes.core.k8s:
+        api_version: v1
+        kind: Namespace
+        name: "{{ myproject }}"
+        state: present
+    - name: pod present
+        kubernetes.core.k8s:
+        src: pod.yaml
+        namespace: "{{ myproject }}"
+        state: present
 ```
 
 Check
