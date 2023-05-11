@@ -437,8 +437,21 @@ as an entry point to a group of pods. This information doesn’t change for as l
 service exists. Internal and external clients can reach your application running in a group
 of pods by connecting to the service IP and ports. These connections are routed to one of
 the pods behind the Kubernetes Service.
-
-
+```
+$cat service.yaml 
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-example
+spec:
+  selector:
+    app: nginx-example
+    ports:
+      - protocol: TCP
+        port: 80
+        targetPort: 3000
+```
 
 
 Name | Description
