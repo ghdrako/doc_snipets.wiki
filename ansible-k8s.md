@@ -388,6 +388,45 @@ Check
 $ kubectl get pods -n ansible-examples
 $ oc get pods -n ansible-examples
 ```
+#### Create a Secret
+Secrets are not encrypted; they are encoded in base64 and stored in etcd on an
+encrypted volume. Note that when you decide to encrypt your data, you can’t return to
+the non-encrypted status.
+
+Kubernetes file
+```
+$cat secret.yaml 
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mysecret
+  namespace: ansible-examples
+  type: Opaque
+  data:
+    username: YWRtaW4=
+    password: bXlzdXBlcnNlY3JldHBhc3N3b3Jk
+```
+Ansible Playbook File
+```
+$cat secret.yml 
+---
+- name: k8s secret
+  hosts: all
+  tasks:
+    - name: namespace present
+      kubernetes.core.k8s:
+      api_version: v1
+      kind: Namespace
+      name: "{{ myproject }}"
+      state: present
+    - name: secret present
+      kubernetes.core.k8s:
+      src: secret.yaml
+      state: present
+```
+You can create two data fields: username and password, with the value. The value must be encoded as base64.
+
 
 Name | Description
 ---  | ------
