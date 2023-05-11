@@ -336,8 +336,54 @@ $cat deployment_list.yml
       ansible.builtin.debug:
         msg: "{{ deployments }}"
 ```
-
-
+Output 
+```
+TASK [display the result]
+ok: [localhost] => {
+  "msg": [
+    "nginx"
+  ]
+}
+``
+#### Create a Pod
+Kubernetes file
+```
+$cat pod.yaml  
+---
+apiVersion: v1
+kind: Pod
+metadata:
+name: nginx
+spec:
+Chapter 4 ansible for K8s tasKs
+138
+containers:
+- name: nginx
+image: nginx:latest
+ports:
+- containerPort: 80
+```
+Ansible file
+```
+$cat pod.yml 
+---
+- name: k8s pod
+hosts: all
+vars:
+myproject: "ansible-examples"
+tasks:
+- name: namespace present
+kubernetes.core.k8s:
+api_version: v1
+kind: Namespace
+name: "{{ myproject }}"
+state: present
+- name: pod present
+kubernetes.core.k8s:
+src: pod.yaml
+namespace: "{{ myproject }}"
+state: present
+```
 
 Name | Description
 ---  | ------
