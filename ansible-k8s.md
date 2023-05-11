@@ -85,7 +85,8 @@ $ kubectl config set-cluster foo.example.com â€“-insecure-skip-tls-verify=true â
 
 Then you can join in a context the cluster and credentials information:
 ```
-$ kubectl config set-context default/foo.example.com/developer --user=developer/foo.example.com --namespace=default --cluster=foo.example.com
+$ kubectl config set-context default/foo.example.com/developer --user=developer/foo.example.com 
+                                                               --namespace=default --cluster=foo.example.com
 ```
 * --set-context default/foo.example.com/developer: Creates a new context named default/foo.example.com/developer (you can specify any name)
 * --user=developer/foo.example.com: Skips TLS certificates validation
