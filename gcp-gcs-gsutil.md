@@ -15,8 +15,8 @@ Rename
 gsutil -m mv gs://my_bucket/oldprefix gs://my_bucket/newprefix
 gsutil ls gs://your-bucket/**.jpg | sed 's/\(.*\).jpg/gsutil mv & \1/'
 -----------------
-gsutil ls gs://your-bucket/**.jpg > bucket_list.txt
-awk '{print "gsutil mv "$1" "$1"xxx"}' bucket_list.txt  > bucket_list_awk.txt  # W drugim wystapieniu dodajemy cos do extension by latwo mozna bylo je usunac np sedem
+gsutil ls gs://your-bucket/*/**.loaded > bucket_list.txt  
+awk '{print "gsutil mv "$1" "$1"xxx"}' bucket_list.txt  > bucket_list_awk.txt  # W drugim wystapieniu dodajemy cos do extension by latwo mozna bylo je usunac np sed-em   usuwamy .loadedxxx
 # uruchompic polecenia z bucket_list_awk.txt
 
 ```
