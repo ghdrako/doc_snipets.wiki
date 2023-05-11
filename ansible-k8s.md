@@ -665,7 +665,12 @@ fatal error message, for example, reveals the operation in progress:
 ```
 "message": "ReplicaSet \"nginx-689b466988\" is progressing."
 ```
+#### Auto-scaling
+* Horizontal scaling adds/remove pods of the same size capacity.
+* Vertical scaling keeps the same number of pods, but you change the size of capacity.
+Kubernetes Cluster Autoscaler (CA) allocates the right amount of resources to guarantee that your application meets the demands of the traffic. The change is performed for your pods in the auto-scale group in your cluster in order to enable Horizontal Pod Autoscaler (HPA) or Vertical Pod Autoscaler (VPA).
 
+Kubernetes Cluster Autoscaler can be deployed, but it requires permission to interact with your cluster. The Kubernetes Cluster Autoscaler needs a service account to interact with the auto-scaling group.
 
 
 Name | Description
