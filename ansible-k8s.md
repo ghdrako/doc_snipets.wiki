@@ -593,6 +593,69 @@ spec:
               servicePort: 9376
 ```
 
+The ExternalName service type is used to connect to a resource outside of the cluster.
+For example, this could be a database or file system resource that is in the network
+outside the cluster. The pods that require access to the external resource service require
+access to the resource to connect to the resource service, which returns the external
+resource endpoints. This type of service is helpful when you decide to migrate the
+external resource to the Kubernetes cluster.
+When the resource is deployed in the cluster, you can update the service type to
+ClusterIP. The application can continue to use the same resource endpoint.
+The most important property in the YAML manifest is the externalName field, which
+specifies where the service maps to.
+```
+$cat ExternalName.yaml
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "nginx-example"
+  namespace: "mynamespace"
+  spec:
+    type: ExternalName
+    externalName: mydb.example.com
+```
+
+#### Scaling
+Since Kubernetes version 1.21, PodDisruptionBudget (PDB) is a way to limit the
+number of concurrent disruptions that your application experiences, thus allowing for
+high availability. Meanwhile, it allows the cluster administrator to manage the nodes of
+the cluster by manually draining a node or preventing an upgrade from taking too many
+copies of the application offline. PDB allows you to specify and overprovision in order
+to guarantee the high availability of your service. PDB is different from auto-scaling
+because it overprovisions the application on purpose. 
+
+```
+$ kubectl scale deployment nginx --replicas=3
+$ kubectl get deployments
+$ kubectl scale deployment nginx --replicas=1
+```
+
+With Ansible, you can scale a deployment, ReplicaSet, replication controller, and job
+using the kubernetes.core.k8s_scale Ansible module. The k8s_scale Ansible module
+is part of the kubernetes.core collection and it interacts with the Kubernetes API like
+the kubectl or oc command-line utilities.
+```
+$cat scale_up.yml
+---
+- name: k8s scale
+  hosts: all
+  vars:
+    myproject: "ansible-examples"
+    mydeployment: "nginx"
+    myreplica: 10
+    mytimeout: 120
+  tasks:
+    - name: scale Deployment
+      kubernetes.core.k8s_scale:
+        api_version: v1
+        kind: Deployment
+        name: "{{ mydeployment }}"
+        namespace: "{{ myproject }}"
+        replicas: "{{ myreplica }}"
+        wait_timeout: "{{ mytimeout }}"
+```
+
 Name | Description
 ---  | ------
 helm | Add, update, and delete Kubernetes packages using the package manager Helm
