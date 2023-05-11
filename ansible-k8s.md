@@ -344,7 +344,7 @@ ok: [localhost] => {
     "nginx"
   ]
 }
-``
+```
 #### Create a Pod
 Kubernetes file
 ```
