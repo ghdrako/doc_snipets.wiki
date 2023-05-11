@@ -158,6 +158,23 @@ $ cat ns_create_auth.yml
 ```
 Store any variables with sensitive data in an Ansible vault that’s encrypted and protected. For OpenShift authentication, use the ``community.okd.openshift_auth`` Ansible module in the first task.
 
+#### Report Namespaces
+To achieved using Ansible Playbook with two tasks. The first task uses the Ansible query lookup plugin and invokes the Ansible kubernetes.core.k8s module to interact with the Kubernetes API and return a list of all the namespaces in the cluster. The result of the Ansible lookup plugin is saved in the projects runtime variable using the ansible.builtin.set_fact Ansible module. You can use this variable to perform further tasks, such as print the result onscreen using the ansible.builtin.debug Ansible module.
+```
+$cat ns_list.yml 
+---
+- name: k8s ns
+  hosts: all
+  tasks:
+    - name: list all namespaces
+      ansible.builtin.set_fact:
+        projects: "{{ query('kubernetes.core.k8s', api_version='v1',
+        kind='Namespace') }}"
+    - name: display the result
+      ansible.builtin.debug:
+        msg: "{{ projects }}"
+```
+
 
 Name | Description
 ---  | ------
