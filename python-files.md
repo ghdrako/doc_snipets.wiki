@@ -1,5 +1,5 @@
 Yyp of files:
-* csv
+* csv  RFC4180
 * tsv
 * fixed-size
 * json
