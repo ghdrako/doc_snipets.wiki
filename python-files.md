@@ -39,6 +39,8 @@ with open("file.txt","r") as file:
 file.seek(0)  # go to beginning of file
 ```
 ### csv
+Use read_csv to load tabular data. 
+Use read_table to load TSV files
 ```
 import csv
 from pprint import pprint
@@ -72,4 +74,11 @@ except Exception as e:
 np.genfromtxt(file.txt',delimiter=',',skip_header=1) # can handle missing value - use missing_values - wstawia nan w braki
 np.genfromtxt(file.txt',delimiter=',',skip_header=1, filling_values=0) # wstawia 0 w braki
 
+```
+
+#### Pandas
+```
+import panda as pd
+posts_csv = pd.read_csv('file.csv') # all row loaded
+posts_csv.head(2)
 ```
