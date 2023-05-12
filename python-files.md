@@ -1,3 +1,4 @@
+#### Open and close
 ```
 with open("file.txt","r") as file:    # using Context Manager
   print("file name:" + file.name)
