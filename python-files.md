@@ -8,3 +8,22 @@ with open("file.txt","r") as file:    # using Context Manager
   file.close()
   print("is closed:" + str(file.closed))
 ```
+
+#### reading
+```
+with open("file.txt","r") as file: 
+  content = file.read()    # calosc pliku 
+  line = file.readline()   # jedna linie
+  lines = file.readlines() # read all lines into array object
+  pprint(lines)
+```
+Iterate over file object
+```
+with open("file.txt","r") as file:
+  for line in file:
+    print(line)
+```
+
+
+
+```
