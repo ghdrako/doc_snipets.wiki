@@ -1,3 +1,10 @@
+Yyp of files:
+* csv
+* tsv
+* fixed-size
+* json
+* xml
+
 #### Open and close
 ```
 with open("file.txt","r") as file:    # using Context Manager
