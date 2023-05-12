@@ -29,6 +29,8 @@ Iterate over file object
 with open("file.txt","r") as file:
   for line in file:
     print(line)
+    cols = line.split(sep=',')
+    print(cols[0])
 ```
 
 
@@ -36,3 +38,5 @@ with open("file.txt","r") as file:
 ```
 file.seek(0)  # go to beginning of file
 ```
+
+
