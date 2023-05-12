@@ -38,5 +38,16 @@ with open("file.txt","r") as file:
 ```
 file.seek(0)  # go to beginning of file
 ```
+### csv
+```
+import csv
+from pprint import pprint
 
+with open("people.txt",newline='') as csvfile:
+  person = csv.reader(csv.file,delimiter=',',quotechar='"')
+  next(person)
+  for row in person:
+    pprint(row)
+
+```
 
