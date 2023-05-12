@@ -27,3 +27,5 @@ with open("file.txt","r") as file:
 
 
 ```
+file.seek(0)  # go to beginning of file
+```
