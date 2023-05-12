@@ -25,3 +25,4 @@
 * impediments - przyszkody
 * Worked like a charm - be very effective, possibly in a surprising way
 * rigid - sztywny
+* follow up - pociagnac dalej watek, rozszerzyc
