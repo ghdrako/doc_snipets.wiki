@@ -89,5 +89,5 @@ np.genfromtxt(file.txt',delimiter=',',skip_header=1, filling_values=0) # wstawia
 ```
 import panda as pd
 posts_csv = pd.read_csv('file.csv') # all row loaded
-posts_csv.head(2)
+posts_csv.head(2)  # load first 2 line
 ```
