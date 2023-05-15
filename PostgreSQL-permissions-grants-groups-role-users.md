@@ -95,6 +95,9 @@ TO role_specification [, ...]  [ WITH  GRANT  OPTION ]
 * ``CREATE`` means that somebody can put objects into a schema. 
 * ``USAGE`` means that somebody is allowed to enter the schema. Note that entering the schema does not mean that something inside the schema can actually be used; those permissions have not been defined yet. This just means that the user can see the system catalog for this schema.
 
+
+Bez usage mozna byc wlascicielem tabel w cudzym schemacie lub miec uprawnienia do tabel i sie select-a nie wykona.
+
 To allow the joe role to access the table it has created previously, the following line will be necessary (executed as a superuser):
 ```
 test=# GRANT USAGE ON SCHEMA public TO bookkeeper;  
