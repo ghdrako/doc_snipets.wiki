@@ -16,7 +16,7 @@ Datastream supports the following types of Oracle database:
 * Oracle Exadata (deployed on a single-instance Oracle database or single-node RAC)
 * Oracle RAC (single-node)
 
-atastream supports the following types of MySQL database:
+Datastream supports the following types of MySQL database:
 * Self-hosted MySQL
 * Cloud SQL for MySQL
 * Amazon RDS for MySQL
