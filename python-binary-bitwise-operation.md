@@ -1,0 +1,27 @@
+Bitwise operation are use to change or combine one or more binary numbers
+```
+z = x AND y  // &
+z = x OR y  // |
+z = x XOR y // ^
+z = NOT x  // ~
+z = x << n  // shiftx bits in x on left n position
+
+5<<2
+20
+101 << 2 daje 10100 = 16+4 = 20
+
+
+z = xx >> n // shiftx bits in x on right n position
+```
+Allow:
+* manipulate flags
+* access to portion of number
+* manipulate raw binary data
+
+Binary number - comon bases:
+* decimal
+* binary
+* octal
+* hex
+
+
