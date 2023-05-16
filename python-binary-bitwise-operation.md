@@ -24,6 +24,17 @@ Binary number - comon bases:
 * octal   (0o52 = 42)
 * hex     (0x2A = 42)
 
+```
+>>> x = 42
+>>> f"{x:b}
+0b010101
+>>> f"{x:b08}
+0b010101
+>>> oct(x)
+0o52
+>>> hex(x)
+0x2A
+```
 #### Integer
 Python has two types of integers that it seamlessly switch between:
 * Fixed precision , typicaly 8 bytes
