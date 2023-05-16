@@ -24,7 +24,13 @@ Binary number - comon bases:
 * octal
 * hex
 
-Python integers isn't unsigned.
+Integer
+Python has two types of integers that it seamlessly switch between:
+* Fixed precision , typicaly 8 bytes
+* Arbitrary precision , limitless size , bignum implementation
+
+
+Python integers isn't unsigned. Python does not have unsigned integer.
 #### Floating point
 Floating point number are aproximation
 #### Fixed point
