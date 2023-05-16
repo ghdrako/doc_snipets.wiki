@@ -1,4 +1,5 @@
 ### The object hierarchy
+```
  User
 -----------------------
 Host Based Access
@@ -8,7 +9,7 @@ Database (CONNECT)
 Schema (USAGE)
 ----------------------
 Tables | Views| other objects
-
+```
 Going through to a relation
 * Provides HBA says ok and the database allows connections, the role:
 1. Must have the CONNECT right to the database
