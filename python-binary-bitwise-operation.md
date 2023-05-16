@@ -25,5 +25,9 @@ Binary number - comon bases:
 * hex
 
 Python integers isen't unsigned.
+#### Floating point
+Floating point number are aproximation
+#### Fixed point
+Python's decimal.Decimal object is fixed point. Good for represent money. Fixed point values store digits to specified precision. CPU is not optimalized for that.
 
 
