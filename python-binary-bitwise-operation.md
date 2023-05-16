@@ -24,4 +24,6 @@ Binary number - comon bases:
 * octal
 * hex
 
+Python integers isen't unsigned.
+
 
