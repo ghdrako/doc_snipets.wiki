@@ -24,7 +24,7 @@ Binary number - comon bases:
 * octal
 * hex
 
-Python integers isen't unsigned.
+Python integers isn't unsigned.
 #### Floating point
 Floating point number are aproximation
 #### Fixed point
