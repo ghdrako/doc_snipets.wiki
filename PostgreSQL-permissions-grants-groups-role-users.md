@@ -637,3 +637,41 @@ ALTER DEFAULT PRIVILEGES FOR ddl_user IN SCHEMA public GRANT EXECUTE ON FUNCTION
 * Default privileges can be used to clean rights before going to production:
   * Setup the default privileges
   * Restore dumps with ``pg_restore -U ddl_user -X -o``
+
+### SE-PostgreSQL
+* Allow to enhance security by asking SELinux if access can by granted to an object
+* SELinux context is checked after regular privileges (like on the system)
+* Can enforce the external policy up to the column (like regular privileges)
+
+Prerequisites
+* A SELinux enabled system, e.g. Linux only
+* PostgreSQL >= 9.1
+* The sepgsql module (–with-selinux)
+* The Reference Policy module for PostgreSQL loaded
+* IPSec or some way to label what comes from the network
+* Knowlegde on SELinux policy development
+
+#### Installation
+* Confine the PostgreSQL server on the Linux side:
+  * load the postgresql.pp SELinux Policy module
+  * (re)label the files of the PostgreSQL installation
+* Load sepgsql at the cluster startup:
+```
+    shared_preload_libraries = 'sepgsql'
+```
+  * Create the SE-PostgreSQL functions inside the database:
+```
+    \i /path/to/contrib/sepgsql.sql;
+    SELECT sepgsql-restorecon(NULL);
+```
+#### Creating your policy
+* The reference policy gives some interfaces for SELinux roles (see postgresql.if)
+* The reference policy gives examples on possible rights
+* Use ``SECURITY LABEL`` statements to label the objects
+
+#### Current limitations
+With SE-PostgreSQL in 9.1:
+* No labels for database
+* No row level labels
+* No Data Definition Language rights
+* Unable to hide object existence, only the contents
