@@ -629,3 +629,11 @@ ALTER DEFAULT PRIVILEGES FOR ddl_user IN SCHEMA public GRANT SELECT ON TABLES TO
 ALTER DEFAULT PRIVILEGES FOR ddl_user IN SCHEMA public GRANT SELECT ON SEQUENCES TO readonly;
 ALTER DEFAULT PRIVILEGES FOR ddl_user IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO readonly;
 ```
+
+#### Other use cases
+* The best is to use different roles for managing the structure and the content:
+  * The owner takes care of the structure
+  * The owner has default privileges to let an application role modify the data
+* Default privileges can be used to clean rights before going to production:
+  * Setup the default privileges
+  * Restore dumps with pg_restore -U ddl_user -X -o
