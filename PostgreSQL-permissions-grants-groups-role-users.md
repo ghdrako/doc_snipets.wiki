@@ -1,3 +1,23 @@
+### The object hierarchy
+ User
+-----------------------
+Host Based Access
+----------------------
+Database (CONNECT)
+----------------------
+Schema (USAGE)
+----------------------
+Tables | Views| other objects
+
+Going through to a relation
+* Provides HBA says ok and the database allows connections, the role:
+1. Must have the CONNECT right to the database
+2. Must have the USAGE on the schema containing the object
+3. Must have the ownership or right to access or modify the contents of the relation
+
+
+
+
 ### Handling instance-level security
 * Users in PostgreSQL exist at the instance level.If we create a user, it is not just visible inside one database; it can be seen by all the databases. A user might have permission to access just a single database, but users are essentially created at the instance level.
 
@@ -91,6 +111,19 @@ After initdb:
 * USAGE : access the objects
 * CREATE : create new objects
 ⇒ Those default rights are granted to PUBLIC
+
+#### Host Based Access
+* Configuration done in pg_hba.conf
+* Define what authentication method will be asked for :
+* A user (role with the LOGIN attribute)
+* Who wants to connect to a database
+* From a particular host (or the local Unix Domain socket)
+* Access is granted when :
+* A line matches
+* AND the method is NOT reject
+* AND the client correctly answer to authentication method
+* Superusers cannot bypass this check
+* The pg_hba.conf file is walked from top to bottom, the server stops when a line matches or at the bottom
 
 
 
