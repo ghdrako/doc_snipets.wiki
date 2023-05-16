@@ -636,4 +636,4 @@ ALTER DEFAULT PRIVILEGES FOR ddl_user IN SCHEMA public GRANT EXECUTE ON FUNCTION
   * The owner has default privileges to let an application role modify the data
 * Default privileges can be used to clean rights before going to production:
   * Setup the default privileges
-  * Restore dumps with pg_restore -U ddl_user -X -o
+  * Restore dumps with ``pg_restore -U ddl_user -X -o``
