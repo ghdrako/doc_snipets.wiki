@@ -19,10 +19,10 @@ Allow:
 * manipulate raw binary data
 
 Binary number - comon bases:
-* decimal
-* binary
-* octal
-* hex
+* decimal (42)
+* binary  (0b010101 = 42)
+* octal   (0o52 = 42)
+* hex     (0x2A = 42)
 
 #### Integer
 Python has two types of integers that it seamlessly switch between:
