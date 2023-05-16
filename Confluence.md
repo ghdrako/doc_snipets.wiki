@@ -6,3 +6,5 @@
    * z menu wybieramy inne makra
    * w okienku z makrami - wpisujemy do pola wyszukiwania załączniki
    * wybieramy je jak się pojawia
+
+### Dodanie linka z jiry
