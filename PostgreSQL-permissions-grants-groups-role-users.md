@@ -579,6 +579,23 @@ SELECT
 FROM pg_catalog.pg_roles r
 ORDER BY 1;
 ```
+#### Securing the default installation (Hardening)
+1. Set a password for postgres:
+```
+ALTER ROLE postgres WITH PASSWORD 'new_password';
+```
+2. Configure ``pg_hba.conf`` to use the md5 method and reload
+3. Give ownership of databases to a non applicative role
+4. Revoke rights from the PUBLIC role:
+```
+REVOKE ALL ON DATABASE db_name FROM PUBLIC;
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+```
+Then one can:
+* Grant rights to applicative roles
+* Setup default privileges to ease the management of rights
+
+
 
 #### Ownership
 * The owner of an object can:
