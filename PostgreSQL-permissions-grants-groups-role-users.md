@@ -18,6 +18,7 @@ CREATE ROLE  bookkeeper NOLOGIN;
 CREATE ROLE  joe LOGIN;  # or CREATE USER joe  
 GRANT  bookkeeper TO joe;  # bookkeeper role is assigned to the joe role, so that they can do everything bookkeeper is actually allowed to do
 ALTER  ROLE  joe PASSWORD 'abc';  
+GRANT ROLE group_name TO user_name;  # To add a role to another
 ```
 Be aware of the fact that ``ALTER ROLE`` changes the attributes of a role. ``PASSWORD`` will actually make the password show up in the log file if **Data Definition Language (DDL) logging** has been configured. This is not too desirable. It is better to change the password using a visual tool. 
 
@@ -41,6 +42,57 @@ ALTER ROLE { role_specification | ALL }
 ```
 ALTER  ROLE  joe SET TimeZone = 'UTC-4';  # As soon as joe reconnects, the time zone will already be set for him.
 ```
+
+#### Superusers
+* By default postgres, without a password (!)
+* Can by given to any role using the SUPERUSER attribute:
+```
+ALTER ROLE ROLE role_name SUPERUSER;
+ALTER ROLE role_name NOSUPERUSER;
+```
+* Superuser are god on the cluster, but:
+* They must pass through Host Based Access (pg_hba.conf)
+* They cannot connect to a database with datallowconn set to false
+
+#### The PUBLIC role (do wersji 15)
+* An implicit group everybody belongs to
+* Has some default rights granted
+
+### Inheritance
+• Allow a role to get the rights of other roles granted to it directly or not
+• Use of SET ROLE to obtain rights from other roles
+• Protect the role from having too many rights all the time
+
+How to delegate superuser privileges without giving the password of postgres to others:
+* Create a admins group with inheritance :
+```
+CREATE ROLE admins NOLOGIN NOINHERIT;
+```
+* Create a admin account with no superuser rights:
+```
+CREATE ROLE one_admin LOGIN PASSWORD 'foobar';
+```
+* Put one_admin into admins group:
+```
+GRANT admins TO one_admin;
+```
+* Put admins into postgres:
+```
+GRANT postgres TO admins;
+```
+
+Default rights
+After initdb:
+* Local access only (listen_addresses, pg_hba.conf)
+* Right to connect to any database but template0
+* CONNECT : connect to the database
+* TEMP : create temporary tables
+* Rights on the public schema
+* USAGE : access the objects
+* CREATE : create new objects
+⇒ Those default rights are granted to PUBLIC
+
+
 
 ### Defining database-level security
 ```
