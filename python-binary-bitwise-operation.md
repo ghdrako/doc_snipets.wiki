@@ -20,21 +20,25 @@ Allow:
 
 Binary number - comon bases:
 * decimal (42)
-* binary  (0b010101 = 42)
+* binary  (0b0101010 = 42)
 * octal   (0o52 = 42)
 * hex     (0x2A = 42)
 
 ```
 >>> x = 42
 >>> f"{x:b}
-0b010101
+'101010'
 >>> f"{x:b08}
-0b010101
+'00101010'
 >>> oct(x)
 0o52
 >>> hex(x)
 0x2A
+>>> bin(x)
+0b0101010
+
 ```
+
 #### Integer
 Python has two types of integers that it seamlessly switch between:
 * Fixed precision , typicaly 8 bytes
