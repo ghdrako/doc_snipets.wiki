@@ -24,7 +24,7 @@ Binary number - comon bases:
 * octal
 * hex
 
-Integer
+#### Integer
 Python has two types of integers that it seamlessly switch between:
 * Fixed precision , typicaly 8 bytes
 * Arbitrary precision , limitless size , bignum implementation
