@@ -1,3 +1,6 @@
+* https://wiki.postgresql.org/images/d/d1/Managing_rights_in_postgresql.pdf
+
+
 ### The object hierarchy
 ```
  User
