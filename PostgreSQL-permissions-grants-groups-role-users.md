@@ -576,3 +576,56 @@ SELECT
 FROM pg_catalog.pg_roles r
 ORDER BY 1;
 ```
+
+#### Ownership
+* The owner of an object can:
+  * Access and modify its contents
+  * Modify its structure
+  * Drop it provided it has the right to modify the parent object
+* Someone who does not own an object:
+  * Cannot access/modify the contents unless a right is granted
+  * Cannot modify it definition (no rights exists for that)  !!!!
+  * Can drop it if he/she owns the schema !!!!
+
+#### Special cases
+* Views:
+  * Rights needed to access them like any other relation
+  * The underlying query is executed with the rights of their owner
+* Functions:
+  * Rights needed to execute them
+  * Can be executed with the priviliges of their owner (SECURITY DEFINER)
+
+#### Viewing rights
+* ``*acl columms`` in tables of the system catalog, mainly:
+  * ``pg_database``: datacl ⇒ Database rights (``\l``)
+  * ``pg_namespace``: nspacl ⇒ Schema rights (``\dn+``)
+  * ``pg_class``: relacl ⇒ Tables, Views and Sequences (``\dp``)
+  * ``pg_proc``: proacl ⇒ Functions
+* If empty, then default rights
+* Format documented on the documentation of GRANT
+
+#### Default privilages
+A way to automatically give rights at object creation
+```
+ALTER DEFAULT PRIVILEGES FOR role IN SCHEMA nsp GRANT right ON objects TO other_role
+```
+When role:
+* creates an object of the “objects” (table, sequence...)
+* inside the nsp schema
+* then right is automatically granted to other_role on the new object
+* use ``\ddp`` in psql to view default privileges
+
+#### Read-only user
+```
+CREATE ROLE readonly LOGIN PASSWORD 'some_pass';
+-- Existing objects
+GRANT CONNECT ON DATABASE the_db TO readonly;
+GRANT USAGE ON SCHEMA public TO readonly;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly;
+GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO readonly;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO readonly;
+-- New objects
+ALTER DEFAULT PRIVILEGES FOR ddl_user IN SCHEMA public GRANT SELECT ON TABLES TO readonly;
+ALTER DEFAULT PRIVILEGES FOR ddl_user IN SCHEMA public GRANT SELECT ON SEQUENCES TO readonly;
+ALTER DEFAULT PRIVILEGES FOR ddl_user IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO readonly;
+```
