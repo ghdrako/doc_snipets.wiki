@@ -8,7 +8,7 @@
    * wybieramy je jak się pojawia
 
 ### Dodanie linka z jiry
-Z toolbara - 
-(+) wstaw wiecej zawartosci
-  zagadnienie / filtr jira 
-    wpisac nr zgloszenia i jak sie wyszuka to wybrac 
+Z toolbara: 
+* (+) wstaw wiecej zawartosci
+  * zagadnienie / filtr jira 
+    * wpisac nr zgloszenia i jak sie wyszuka to wybrac 
