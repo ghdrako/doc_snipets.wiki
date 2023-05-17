@@ -1,0 +1,43 @@
+iptables is a user-space utility program that allows a system administrator to configure the IP packet filter rules of the Linux kernel firewall, implemented as different Netfilter modules. The filters are organized in different tables, which contain chains of rules for how to treat network traffic packets.
+
+Każda z tabel służy do przetwarzania pakietów różnego rodzaju i zawiera kilka łańcuchów[[1]](https://pl.wikipedia.org/wiki/Iptables#cite_note-1):
+
+    filter – domyślna tabela
+        INPUT – pakiety przeznaczone dla lokalnego komputera
+        FORWARD – pakiety routowane przez lokalny komputer
+        OUTPUT – pakiety wygenerowane przez lokalny komputer
+    nat – pakiety nawiązujące nowe połączenia
+        PREROUTING – dla zmian w pakietach zanim zostaną routowane
+        OUTPUT – dla zmian w lokalnie wygenerowanych pakietach zanim zostaną routowane
+        POSTROUTING – dla zmian w pakietach tuż przed ich wysłaniem
+    mangle – dla wyspecjalizowanych zmian w pakietach
+        PREROUTING – dla zmian w pakietach przychodzących zanim zostaną routowane
+        OUTPUT – dla zmian w lokalnie wygenerowanych pakietach, przed ich routowaniem
+        INPUT – dla zmian w pakietach zmierzających do lokalnego komputera
+        FORWARD – dla zmian w pakietach routowanych przez lokalny komputer
+        POSTROUTING – dla zmian w pakietach po routingu, tuż przed ich wysłaniem
+    raw – do tej tabeli pakiety trafiają najpierw – ma ona najwyższy priorytet
+        PREROUTING – pakiety przychodzące przez jakikolwiek interfejs sieciowy
+        OUTPUT – pakiety generowane przez lokalne procesy
+
+Każdy z tych predefiniowanych łańcuchów posiada sposób postępowania względem pakietów, które do niego trafiają, np. DROP (odrzucenie pakietu). Administrator może w razie potrzeby tworzyć swoje własne łańcuchy. Reguły pozwalają na podjęcie określonych działań z uwzględnieniem rodzaju i przeznaczenia pakietu, np. [port](https://pl.wikipedia.org/wiki/Port_protoko%C5%82u), [host](https://pl.wikipedia.org/wiki/Host), wykorzystany [protokół](https://pl.wikipedia.org/wiki/Protok%C3%B3%C5%82_komunikacyjny), [czas życia](https://pl.wikipedia.org/wiki/Czas_%C5%BCycia_pakietu) (TTL) itp.
+
+Gdy pakiet trafia do łańcucha wędruje przez znajdujące się w nim reguły dopóki nie trafi na taką, która skierowuje go do określonego celu. Niektóre z nich to ACCEPT (zaakceptowanie pakietu), DROP (odrzucenie) i REJECT (odrzucenie z powiadomieniem nadawcy).
+
+```
+ # iptables -P FORWARD DROP
+ # iptables -P INPUT DROP
+ # iptables -A INPUT --protocol tcp --destination-port 22 -j ACCEPT
+ # iptables -A INPUT --protocol tcp --destination-port 80 -j ACCEPT
+```
+
+```
+-A FILTERS -i eth0 -m state --state INVALID -m limit --limit 1/sec       -j LOG --log-prefix "invalid: " --log-level 7
+-A FILTERS -i eth0 -m state --state INVALID -j DROP
+...
+...
+# Allow artifactory
+-A FILTERS -s 192.168.artifactory/32 -j ACCEPT
+...
+-A FILTERS -j REJECT
+```
