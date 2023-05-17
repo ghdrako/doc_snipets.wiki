@@ -31,7 +31,27 @@ Print all rules in the selected chain
 sudo iptables -S
 sudo iptables -S INPUT
 iptables -S OUTPUT
+
+udo ip6tables -S
+sudo ip6tables -S INPUT
+ip6tables -S OUTPUT
 ```
+List rules for given tables
+```
+iptables -L INPUT
+iptables -L FORWARD
+iptables -L OUTPUT
+iptables -L
+# Listing IPv6 rules #
+ip6tables -L INPUT
+ip6tables -L FORWARD
+ip6tables -L OUTPUT
+ip6tables -L
+```
+
+
+
+
 iptables is a user-space utility program that allows a system administrator to configure the IP packet filter rules of the Linux kernel firewall, implemented as different Netfilter modules. The filters are organized in different tables, which contain chains of rules for how to treat network traffic packets.
 
 Każda z tabel służy do przetwarzania pakietów różnego rodzaju i zawiera kilka łańcuchów[[1]](https://pl.wikipedia.org/wiki/Iptables#cite_note-1):
