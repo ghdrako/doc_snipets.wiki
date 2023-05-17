@@ -1,4 +1,4 @@
-Yyp of files:
+Typ of files:
 * csv  RFC4180
 * tsv
 * fixed-size
