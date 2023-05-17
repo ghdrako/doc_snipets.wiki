@@ -1,4 +1,4 @@
-Typ of files:
+Yyp of files:
 * csv  RFC4180
 * tsv
 * fixed-size
@@ -77,17 +77,23 @@ np.genfromtxt(file.txt',delimiter=',',skip_header=1, filling_values=0) # wstawia
 ```
 
 #### Pandas
-* [read_csv](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)
-* [read_table](https://pandas.pydata.org/docs/reference/api/pandas.read_table.html)
-* [read_pickle](https://pandas.pydata.org/docs/reference/api/pandas.read_pickle.html)
-* [read_excel](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html)
-* read_json
-* read_html
-* read_xml
-* read_hdfs,read_feather,read_orc,read_parquet,read_sas,read_spss,read_sql_table,read_sql,read_gbq
-
 ```
 import panda as pd
 posts_csv = pd.read_csv('file.csv') # all row loaded
-posts_csv.head(2)  # load first 2 line
+posts_csv.head(2)                   # print first 2 rows
+```
+
+Skiping rows using function
+```
+posts_csv = pd.read_csv('file.csv',skiprows=lambda x: x % 2 != 0) 
+```
+Load specified columns
+```
+posts_csv = pd.read_csv('file.csv',usecols=[0,6,7,8]) 
+```
+Specify no header in file
+```
+posts_csv = pd.read_csv('file.csv',header=None, prefix='col') 
+
+posts_header.columns
 ```
