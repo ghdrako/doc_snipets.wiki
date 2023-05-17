@@ -1,6 +1,7 @@
 * https://argo-cd.readthedocs.io/en/stable/
 * https://collabnix.com/getting-started-with-argocd-on-docker-desktop/
 * https://github.com/argoproj/argocd-example-apps
+* https://argoproj.github.io/argo-workflows/argo-server-sso-argocd/
 
 
 Argo GUI - trzeba autoryzacje dorobic  - DEX  Okta with SAML  z id  OIDC identity provider typu keyclock
