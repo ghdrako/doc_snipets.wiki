@@ -1,5 +1,6 @@
 * https://iptables.pl/
 * https://www.frozentux.net/iptables-tutorial/iptables-tutorial.html#STATEMACHINE
+* https://medium.com/swlh/fix-a-random-network-connection-reset-issue-in-docker-kubernetes-5c57a11de170
 
 
 iptables is a user-space utility program that allows a system administrator to configure the IP packet filter rules of the Linux kernel firewall, implemented as different Netfilter modules. The filters are organized in different tables, which contain chains of rules for how to treat network traffic packets.
@@ -45,3 +46,5 @@ Gdy pakiet trafia do łańcucha wędruje przez znajdujące się w nim reguły do
 ...
 -A FILTERS -j REJECT
 ```
+
+Dobrze jest dodac ''-A FILTERS -i eth0 -m state --state INVALID -j DROP'' przed ''-A FILTERS -s 192.168.artifactory/32 -j ACCEPT''
