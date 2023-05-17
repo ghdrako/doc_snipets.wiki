@@ -1,3 +1,6 @@
+* Extension OpeShift to istio https://maistra.io/docs/ossm-vs-community.html
+
+
 ### Istio Gateway
 
 _Ingress_ refers to traffic that originates outside the network
