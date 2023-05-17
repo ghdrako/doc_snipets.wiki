@@ -4,6 +4,7 @@
 
 
 Argo GUI - trzeba autoryzacje dorobic  - DEX   z id  OIDC identity provider typu keyclock
+Argo Notify
 
 kubectl get argoapplication argoconfig
 
