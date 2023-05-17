@@ -38,6 +38,25 @@ Binary number - comon bases:
 0b0101010
 
 ```
+#### Negative number representation
+Two's compliment
+* remove problem of ambiguous zero
+* use the left-most bit to indicate positive or negative
+* negative number are stored as their complement plus 1
+* asymmetrical representation
+  * more negative number are avaliable then positive
+  * 8-bit two's complement ranges from -128(10) - 127(10)
+```
+0000 0000            => 0(10)
+0000 0001            => 1(10)
+1111 1111            => -1(10)
+0000 0110            => 6(10)
+~ 0000 0110 = 1111 1001 => -7(10)
+
+
+ 
+
+
 
 #### Integer
 Python has two types of integers that it seamlessly switch between:
