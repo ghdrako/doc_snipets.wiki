@@ -3,7 +3,7 @@
 * https://github.com/argoproj/argocd-example-apps
 
 
-Argo GUI - trzeba autoryzacje dorobic
+Argo GUI - trzeba autoryzacje dorobic  - DEX   z id  OIDC identity provider typu keyclock
 
 kubectl get argoapp
 
