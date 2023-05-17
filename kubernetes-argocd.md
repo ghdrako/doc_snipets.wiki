@@ -1,6 +1,11 @@
 * https://argo-cd.readthedocs.io/en/stable/
 * https://collabnix.com/getting-started-with-argocd-on-docker-desktop/
 * https://github.com/argoproj/argocd-example-apps
+
+
+Argo GUI - trzeba autoryzacje dorobic
+
+
 #### ArgoCD Application concept:
 * The Aplication connect to  source (Git repository) to create K8 object in destination
 * The Aplication source doesn't define how to provide the application
