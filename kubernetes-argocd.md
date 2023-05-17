@@ -5,6 +5,8 @@
 
 Argo GUI - trzeba autoryzacje dorobic
 
+kubectl get argoapp
+
 
 #### ArgoCD Application concept:
 * The Aplication connect to  source (Git repository) to create K8 object in destination
