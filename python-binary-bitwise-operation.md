@@ -39,7 +39,7 @@ Binary number - comon bases:
 
 ```
 #### Negative number representation
-Two's compliment
+Two's compliment - used by python
 * remove problem of ambiguous zero
 * use the left-most bit to indicate positive or negative
 * negative number are stored as their complement plus 1
