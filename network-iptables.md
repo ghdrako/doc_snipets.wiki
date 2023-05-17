@@ -47,4 +47,4 @@ Gdy pakiet trafia do łańcucha wędruje przez znajdujące się w nim reguły do
 -A FILTERS -j REJECT
 ```
 
-Dobrze jest dodac ''-A FILTERS -i eth0 -m state --state INVALID -j DROP'' przed ''-A FILTERS -s 192.168.artifactory/32 -j ACCEPT''
+Dobrze jest dodac ``-A FILTERS -i eth0 -m state --state INVALID -j DROP`` przed ``-A FILTERS -s 192.168.artifactory/32 -j ACCEPT``
