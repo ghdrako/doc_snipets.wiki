@@ -5,7 +5,7 @@
 
 Argo GUI - trzeba autoryzacje dorobic  - DEX   z id  OIDC identity provider typu keyclock
 
-kubectl get argoapp
+kubectl get argoapplication argoconfig
 
 
 #### ArgoCD Application concept:
