@@ -3,6 +3,35 @@
 * https://medium.com/swlh/fix-a-random-network-connection-reset-issue-in-docker-kubernetes-5c57a11de170
 
 
+To list all IPv4/IPv6 rules:
+```
+sudo iptables -S
+sudo ip6tables -S
+```
+To list all tables rules:
+```
+sudo iptables -L -v -n | more
+```
+list all rules for INPUT tables:
+```
+sudo iptables -L INPUT -v -n
+sudo iptables -S INPUT
+```
+Viewing all iptables rules in Linux
+```
+iptables -S
+iptables --list
+iptables -L
+iptables -S TABLE_NAME
+iptables --table NameHere --list
+iptables -t NameHere -L -n -v --line-numbers
+```
+Print all rules in the selected chain
+```
+sudo iptables -S
+sudo iptables -S INPUT
+iptables -S OUTPUT
+```
 iptables is a user-space utility program that allows a system administrator to configure the IP packet filter rules of the Linux kernel firewall, implemented as different Netfilter modules. The filters are organized in different tables, which contain chains of rules for how to treat network traffic packets.
 
 Każda z tabel służy do przetwarzania pakietów różnego rodzaju i zawiera kilka łańcuchów[[1]](https://pl.wikipedia.org/wiki/Iptables#cite_note-1):
