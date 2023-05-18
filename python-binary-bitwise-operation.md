@@ -84,6 +84,11 @@ You lose the ability to specify a negative number using its two's complement rep
 '0b111'
 ```
  
+```
+>>> bin(~0b0110)   // ~6
+-0b111             // -7  # zaprzeczenie 6 daje zgodnie z 2 complimentary -7 ale python pokazuje 7 i znak ~00110  11001 +1 = 11010 ( internal reprezentation ~6 czyli -7) ale python wyswietla jako warosc unsign czyli 7 => 0b111 i dodaje znak - czyli -0b111
+```
+
 
 
 https://stackoverflow.com/questions/12946116/twos-complement-binary-in-python 
