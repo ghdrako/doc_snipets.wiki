@@ -61,7 +61,25 @@ Two's compliment - used by python
 0000 1001 (9)
 1111 0110 (~9)
 ```
- 
+```
+def twos(val_str, bytes):
+    import sys
+    val = int(val_str, 2)
+    b = val.to_bytes(bytes, byteorder=sys.byteorder, signed=False)                                                          
+    return int.from_bytes(b, byteorder=sys.byteorder, signed=True)
+
+Check:
+
+twos('11111111', 1)  # gives -1
+twos('01111111', 1)  # gives 127
+
+
+
+```
+
+
+
+https://stackoverflow.com/questions/12946116/twos-complement-binary-in-python 
 
 
 
