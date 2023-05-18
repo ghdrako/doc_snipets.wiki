@@ -73,10 +73,17 @@ Check:
 twos('11111111', 1)  # gives -1
 twos('01111111', 1)  # gives 127
 
-
+```
+In python with bin function or format -  binary numbers are represented unsigned, and negative numbers have a "-" prefix, just like they do in decimal.
+You lose the ability to specify a negative number using its two's complement representation, but remember that two's complement is a storage implementation detail, not a proper indication of the underlying value itself. There's less confusion and the user isn't required to understand the storage details.
 
 ```
-
+>>> bin(-7)
+'-0b111'
+>>> bin(7)
+'0b111'
+```
+ 
 
 
 https://stackoverflow.com/questions/12946116/twos-complement-binary-in-python 
