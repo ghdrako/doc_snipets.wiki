@@ -190,9 +190,11 @@ gcloud pubsub subscriptions ack \
     my-sub --ack-ids ACK_ID
 ```
 
-#### Access Control
+### Access Control
+In Pub/Sub, access control can be configured at the project level and at the individual resource level (Grant access on a per-topic or per-subscription basis)
 
-Get subscription/topic policy
+
+#### Get subscription/topic policy
 ```
 gcloud pubsub subscriptions get-iam-policy \
    projects/${PROJECT}/subscriptions/${SUBSCRIPTION} \
