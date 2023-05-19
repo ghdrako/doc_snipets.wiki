@@ -189,3 +189,63 @@ After you pull a message, you need to acknowledge the message before the acknowl
 gcloud pubsub subscriptions ack \
     my-sub --ack-ids ACK_ID
 ```
+
+#### Access Control
+
+Get subscription/topic policy
+```
+gcloud pubsub subscriptions get-iam-policy \
+   projects/${PROJECT}/subscriptions/${SUBSCRIPTION} \
+   --format json
+
+gcloud pubsub topics get-iam-policy \
+    projects/${PROJECT}/topics/${TOPIC} \
+    --format json
+## save policy to file
+gcloud pubsub subscriptions get-iam-policy \
+   projects/${PROJECT}/subscriptions/${SUBSCRIPTION} \
+   --format json > subscription_policy.json
+```
+Apply policy
+```
+gcloud pubsub subscriptions set-iam-policy \
+  projects/${PROJECT}/subscriptions/${SUBSCRIPTION} \
+  subscription_policy.json
+
+gcloud pubsub topics set-iam-policy  \
+   projects/${PROJECT}/topics/${TOPIC}     \
+   topic_policy.json
+```
+
+Test policy
+```
+gcloud iam list-testable-permissions \
+   https://pubsub.googleapis.com/v1/projects/${PROJECT}/subscriptions/${SUBSCRIPTION} \
+   --format json
+
+gcloud iam list-testable-permissions \
+   https://pubsub.googleapis.com/v1/projects/${PROJECT}/topics/${TOPIC} \
+   --format json
+```
+
+#### dead-tetter Topic
+* https://stackoverflow.com/questions/64102561/how-to-automatically-assign-a-publisher-role-and-subscriber-role-on-dead-letter
+In order to forward messages to dead-letter topics, Pub/Sub must have [permission](https://cloud.google.com/pubsub/docs/dead-letter-topics#granting_forwarding_permissions) to do the following:
+* Publish messages to the dead-letter topic.
+* Acknowledge forwarded messages, which removes them from the subscription.
+```
+PUBSUB_SERVICE_ACCOUNT="service-${project-number}@gcp-sa-pubsub.iam.gserviceaccount.com"
+
+gcloud pubsub topics add-iam-policy-binding dead-letter-topic-id \
+    --member="serviceAccount:$PUBSUB_SERVICE_ACCOUNT"\
+    --role="roles/pubsub.publisher"
+```    
+
+And then, the [subscriber role](https://cloud.google.com/pubsub/docs/dead-letter-topics#assigning_the_subscriber_role):
+```
+PUBSUB_SERVICE_ACCOUNT="service-${project-number}@gcp-sa-pubsub.iam.gserviceaccount.com"
+
+gcloud pubsub subscriptions add-iam-policy-binding subscription-id \
+    --member="serviceAccount:$PUBSUB_SERVICE_ACCOUNT"\
+    --role="roles/pubsub.subscriber"
+```
