@@ -1,3 +1,4 @@
+* https://craftech.io/blog/manage-your-kubernetes-secrets-with-hashicorp-vault/
 * https://developer.hashicorp.com/vault/tutorials/kubernetes/kubernetes-external-vault
 * https://igboie.medium.com/kubernetes-centralized-external-secrets-management-with-hashicorp-vault-91213347c342
 * https://www.digitalocean.com/community/tutorials/how-to-access-vault-secrets-inside-of-kubernetes-using-external-secrets-operator-eso
