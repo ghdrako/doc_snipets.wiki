@@ -231,6 +231,7 @@ gcloud iam list-testable-permissions \
 ```
 
 #### dead-tetter Topic
+* https://cloud.google.com/pubsub/docs/handling-failures#grant_forwarding_permissions
 * https://stackoverflow.com/questions/64102561/how-to-automatically-assign-a-publisher-role-and-subscriber-role-on-dead-letter
 In order to forward messages to dead-letter topics, Pub/Sub must have [permission](https://cloud.google.com/pubsub/docs/dead-letter-topics#granting_forwarding_permissions) to do the following:
 * Publish messages to the dead-letter topic.
