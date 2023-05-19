@@ -4,3 +4,5 @@
 * https://www.digitalocean.com/community/tutorials/how-to-access-vault-secrets-inside-of-kubernetes-using-external-secrets-operator-eso
 * https://devopstales.github.io/kubernetes/k8s-vault-v2/
 * https://blog.container-solutions.com/tutorialexternal-secrets-with-hashicorp-vault
+* https://github.com/digitalocean/Kubernetes-Starter-Kit-Developers/blob/main/06-kubernetes-secrets/external-secrets-operator.md
+* https://blogs.halodoc.io/kubernetes-and-vault-integration/
