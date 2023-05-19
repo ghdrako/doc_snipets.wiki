@@ -1,1 +1,4 @@
 * https://developer.hashicorp.com/vault/tutorials/kubernetes/kubernetes-external-vault
+* https://igboie.medium.com/kubernetes-centralized-external-secrets-management-with-hashicorp-vault-91213347c342
+* https://www.digitalocean.com/community/tutorials/how-to-access-vault-secrets-inside-of-kubernetes-using-external-secrets-operator-eso
+* https://devopstales.github.io/kubernetes/k8s-vault-v2/
