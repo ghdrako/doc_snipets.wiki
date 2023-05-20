@@ -1,5 +1,11 @@
 * https://wiki.postgresql.org/images/d/d1/Managing_rights_in_postgresql.pdf
 
+w rolconfig czy pgadiw wlaczony czy ustawiony search path
+```
+select rolname,rolconfig from pg_roles where rolname in ('ebkadm');
+```
+
+
 
 ### The object hierarchy
 ```
