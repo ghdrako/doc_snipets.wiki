@@ -227,6 +227,13 @@ my $logger = Log::Log4perl->get_logger('my_app');
 $logger->info("this is an info log message");
 ```
 
+
+Oter aplication differ in:
+```
+$logger->get_logger('my_other_app');
+```
+
+
 ### Log::Any
 ``Log::Any`` allows CPAN modules to safely and efficiently log messages, while letting the application choose 
 (or decline to choose) a logging mechanism such as ``Log::Dispatch`` or ``Log::Log4perl``.
