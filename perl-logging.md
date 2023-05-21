@@ -61,7 +61,173 @@ open FILE, "<blah" or die "Can't open blah -- bailing out!";  <--->  open FILE, 
                                                                      open FILE, "<blah" or LOGDIE "Can't open blah -- bailing out!";
 ```
 
-#### Log::Any
+#### Initializing Log4perl with a configuration file
+
+```
+###############################################################################
+#                              Log::Log4perl Conf                             #
+###############################################################################
+log4perl.rootLogger              = DEBUG, LOG1
+log4perl.appender.LOG1           = Log::Log4perl::Appender::File
+log4perl.appender.LOG1.filename  = /var/log/mylog.log
+log4perl.appender.LOG1.mode      = append
+log4perl.appender.LOG1.layout    = Log::Log4perl::Layout::PatternLayout
+log4perl.appender.LOG1.layout.ConversionPattern = %d %p %m %n
+```
+```
+#!/usr/bin/perl
+
+use Log::Log4perl;
+
+# Initialize Logger
+my $log_conf = "/etc/log4perl.conf";
+Log::Log4perl::init($log_conf);
+my $logger = Log::Log4perl->get_logger();
+
+# sample logging statement
+$logger->info("this is an info log message");
+```
+
+#### initialize Log4perl without using a config file
+```
+#!/usr/bin/perl
+use Log::Log4perl;
+
+# Initialize Logger
+my $log_conf = q(
+   log4perl.rootLogger              = DEBUG, LOG1
+   log4perl.appender.LOG1           = Log::Log4perl::Appender::File
+   log4perl.appender.LOG1.filename  = /var/log/mylog.log
+   log4perl.appender.LOG1.mode      = append
+   log4perl.appender.LOG1.layout    = Log::Log4perl::Layout::PatternLayout
+   log4perl.appender.LOG1.layout.ConversionPattern = %d %p %m %n
+);
+Log::Log4perl::init(\$log_conf);
+my $logger = Log::Log4perl->get_logger();
+
+# sample logging statement
+$logger->info("this is an info log message");
+```
+
+#### Output messages to file and screen using appenders
+```
+###############################################################################
+#                              Log::Log4perl Conf                             #
+###############################################################################
+log4perl.rootLogger              = DEBUG, LOG1, SCREEN
+log4perl.appender.SCREEN         = Log::Log4perl::Appender::Screen
+log4perl.appender.SCREEN.stderr  = 0
+log4perl.appender.SCREEN.layout  = Log::Log4perl::Layout::PatternLayout
+log4perl.appender.SCREEN.layout.ConversionPattern = %m %n
+log4perl.appender.LOG1           = Log::Log4perl::Appender::File
+log4perl.appender.LOG1.filename  = /var/log/mylog.log
+log4perl.appender.LOG1.mode      = append
+log4perl.appender.LOG1.layout    = Log::Log4perl::Layout::PatternLayout
+log4perl.appender.LOG1.layout.ConversionPattern = %d %p %m %n
+```
+It should be noted, that the output to STDOUT is buffered and there is apparently no way of enabling autoflush so that it doesn't buffer the output.
+
+#### Log events and messages to a database
+```
+############################################################
+# A simple root logger with a Log::Log4perl::Appender::DBI #
+############################################################
+log4perl.rootLogger   = INFO, DBI
+log4perl.appender.DBI = Log::Log4perl::Appender::DBI
+log4perl.appender.DBI.datasource=DBI:mysql:database=test;host=localhost;port=3306
+log4perl.appender.DBI.username=guest
+log4perl.appender.DBI.password=12345
+log4perl.appender.DBI.sql=INSERT INTO log VALUES (0,?,?,?,?)
+log4perl.appender.DBI.params.1=%F{1}
+log4perl.appender.DBI.params.2=%d{yyyy-MM-dd HH:mm:ss}
+log4perl.appender.DBI.params.3=%p
+log4perl.appender.DBI.usePreparedStmt=1
+log4perl.appender.DBI.layout=Log::Log4perl::Layout::NoopLayout
+log4perl.appender.DBI.warp_message=0
+```
+```
+--
+-- Definition of table `log`
+--
+DROP TABLE IF EXISTS `log`;
+CREATE TABLE `log` (
+  `log_id` int(11) NOT NULL auto_increment,
+  `log_source` varchar(100) NOT NULL default '',
+  `log_date` datetime NOT NULL default '0000-00-00 00:00:00',
+  `log_level` varchar(10) NOT NULL default '',
+  `log_mesg` varchar(200) NOT NULL default '',
+  PRIMARY KEY  (`log_id`),
+  KEY `log_date_idx` (`log_date`),
+  KEY `log_source_idx` (`log_source`),
+  KEY `log_mesg_idx` (`log_mesg`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+```
+```
+SELECT * FROM mydb.log
+```
+
+#### Logging messages to Syslog
+
+Log::Log4perl can be used by Perl scripts or tools that need to write log messages to Syslog through the use of a special appender. This facility is provided in Log::Log4perl via the JavaMap::SyslogAppender which is a wrapper for the Log::Dispatch::Syslog module. To get this to work, you will need to install both Log::Log4perl, as well as, Log::Dispatch::Syslog. Our solution calls for a log4perl.conf file that would look like this:
+```
+############################################################
+# A simple root logger using Log::Log4perl::JavaMap        #
+############################################################
+log4j.appender.SyslogAppender            = org.apache.log4j.SyslogAppender
+log4j.appender.SyslogAppender.SyslogHost = localhost
+log4j.appender.SyslogAppender.Facility   = daemon
+log4j.appender.SyslogAppender.layout     = org.apache.log4j.PatternLayout
+log4j.appender.SyslogAppender.ConversionPattern = %p: %m%n
+```
+Alternatively, you can always call the Log::Dispatch::Syslog code directly as follows:
+```
+############################################################
+#  Log::Log4perl conf - Syslog                             #
+############################################################
+log4perl.rootLogger                = DEBUG, SYSLOG
+log4perl.appender.SYSLOG           = Log::Dispatch::Syslog
+log4perl.appender.SYSLOG.min_level = debug
+log4perl.appender.SYSLOG.ident     = myprocess
+log4perl.appender.SYSLOG.facility  = daemon
+log4perl.appender.SYSLOG.layout    = Log::Log4perl::Layout::SimpleLayout
+```
+
+#### Have different applications or scripts write to the same log file
+```
+###############################################################################
+#                              Log::Log4perl Conf                             #
+###############################################################################
+log4perl.logger.my_app           = DEBUG, LOG1
+log4perl.appender.LOG1           = Log::Log4perl::Appender::File
+log4perl.appender.LOG1.filename  = /var/log/mylog.log
+log4perl.appender.LOG1.mode      = append
+log4perl.appender.LOG1.layout    = Log::Log4perl::Layout::PatternLayout
+log4perl.appender.LOG1.layout.ConversionPattern = %d %p %m %n
+
+# second logger points to the same file but with different level
+log4perl.logger.my_other_app     = INFO, LOG2
+log4perl.appender.LOG2           = Log::Log4perl::Appender::File
+log4perl.appender.LOG2.filename  = /var/log/mylog.log
+log4perl.appender.LOG2.mode      = append
+log4perl.appender.LOG2.layout    = Log::Log4perl::Layout::PatternLayout
+log4perl.appender.LOG2.layout.ConversionPattern = %d %p %m %n
+```
+To utilize this configuration, suppose we have to separate Perl scripts named my_app.pl and my_other_app.pl. They would both initialize the Log::Log4perl using the same conf file. Immediately after instantiating the $logger object, the get_logger() method would be called by each script, passing in the value of the logger to get, as follows:
+```
+#!/usr/bin/perl
+
+use Log::Log4perl;
+
+# Initialize Logger
+my $log_conf = "/etc/log4perl.conf";
+Log::Log4perl::init($log_conf);
+my $logger = Log::Log4perl->get_logger('my_app');
+
+# sample logging statement
+$logger->info("this is an info log message");
+```
+
+### Log::Any
 ``Log::Any`` allows CPAN modules to safely and efficiently log messages, while letting the application choose 
 (or decline to choose) a logging mechanism such as ``Log::Dispatch`` or ``Log::Log4perl``.
 
