@@ -42,7 +42,7 @@ Dodamy więc do CRON’a zadanie – niech on mi gasi aplikację powiedzmy o 00:
 ```
 
 
-supervisorctl Actions[¶](http://supervisord.org/running.html#supervisorctl-actions)
+#### supervisorctl Actions[¶](http://supervisord.org/running.html#supervisorctl-actions)
 command | description
 ------- | -----------
 help    | Print a list of available actions 
@@ -69,39 +69,12 @@ signal | No help on signal
 start <name> | Start a process
 start <gname>:* | Start all processes in a group
 start <name> <name> | Start multiple processes or groups
-
-start all
-
-    Start all processes
-
-status
-
-    Get all process status info.
-
-status <name>
-
-    Get status on a single process by name.
-
-status <name> <name>
-
-    Get status on multiple named processes.
-
-stop <name>
-
-    Stop a process
-
-stop <gname>:*
-
-    Stop all processes in a group
-
-stop <name> <name>
-
-    Stop multiple processes or groups
-
-stop all
-
-    Stop all processes
-
-tail [-f] <name> [stdout|stderr] (default stdout)
-
-    Output the last part of process logs Ex: tail -f <name> Continuous tail of named process stdout Ctrl-C to exit. tail -100 <name> last 100 bytes of process stdout tail <name> stderr last 1600 bytes of process stderr
+start all | Start all processes
+status | Get all process status info.
+status <name> |  Get status on a single process by name.
+status <name> <name> | Get status on multiple named processes.
+stop <name> | Stop a process
+stop <gname>:* | Stop all processes in a group
+stop <name> <name> |    Stop multiple processes or groups
+stop all |     Stop all processes
+tail [-f] <name> [stdout|stderr] (default stdout) | Output the last part of process logs Ex: tail -f <name> Continuous tail of named process stdout Ctrl-C to exit. tail -100 <name> last 100 bytes of process stdout tail <name> stderr last 1600 bytes of process stderr
