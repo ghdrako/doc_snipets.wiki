@@ -5,8 +5,8 @@ Przykładowe polecenia uruchamiają test jednokierunkowy o rozmiarze bufora wyno
 iperf.exe –s –w 2m
 ```
 3. Na serwerze, który będzie wysyłał dane, otwórz okno polecenia z podwyższonym poziomem uprawnień i wykonaj następujące polecenie: 
-``
+```
 iperf –c x.x.x.x –w 2m –t 30s –i 1s
-``
+```
 W miejsce x.x.x.x wpisz adres IP serwera z kroku 2.
 4. Przejrzyj dane zwrócone na serwerze z kroku 3. 
