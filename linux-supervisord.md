@@ -1,4 +1,4 @@
-supervisor ma /etc/supervisord/ACP-STUNNEL.INI i z jej uruchamia procesy. Jesli proces nie moze sie zespawnowac 5 razy to składa Pod-a
+supervisor ma /etc/supervisord/acp-stunnel.ini i z jej uruchamia procesy. Jesli proces nie moze sie zespawnowac 5 razy to składa Pod-a
 
 
 
