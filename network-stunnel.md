@@ -1,3 +1,5 @@
+* https://www.stunnel.org/static/stunnel.pl.html
+
 Server configuration
 ```
 setuid = stunnel
@@ -41,4 +43,37 @@ ciphers = PSK
 PSKsecrets = /usr/local/etc/stunnel/psk.txt
 
 Preshared keys
+```
+
+
+
+Server 
+```
+output = /var/log/stunnel.log
+debug = debug
+pid = /var/run/stunnel.pid
+[sql-proxy]
+cert = /etc/stunnel/cert/ACP_CERT
+key = /etc/stunnel/cert/ACP_KEY
+CAPath = /etc/stunnel/ca
+client = no
+accept = 5431
+connect = 5432
+verify = 0
+ciphers = TLSv1.2
+```
+Client
+```
+output = /var/log/stunnel.log
+debug = debug
+pid = /var/run/stunnel.pid
+[sql-proxy]
+cert = /etc/stunnel/cert/ACP_CLIENT_CERT
+key = /etc/stunnel/cert/ACP_CLIENT_KEY
+CAPath = /etc/stunnel/ca
+client = yes
+accept = 5431
+connect = aaa.bbb.ccc.ddd:5432    # adres maszyny sqlproxy
+verify = 0
+ciphers = TLSv1.2
 ```
