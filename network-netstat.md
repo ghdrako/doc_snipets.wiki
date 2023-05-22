@@ -50,7 +50,7 @@ netstat -anlpc |grep 8080
 
 
 ### Result interpretation
-
+* https://www.ibm.com/support/pages/whats-meaning-recv-q-and-send-q-netstat
 #### [Send-Q](https://serverfault.com/questions/740642/why-does-data-sit-in-send-q-tcp-sessions-freezing)
 ```
 $ netstat -ct
@@ -59,3 +59,26 @@ Proto Recv-Q Send-Q Local Address           Foreign Address         State
 tcp        0    1756 ubuntu:ircd             10.8.1.7:63602          ESTABLISHED
 ```
 Data goes in the send queue when the application writes it to its local kernel TCP stack. Data gets removed from the send queue when the other side's TCP stack acknowledges receipt of the data. If they're sitting in the send queue that means that your IRC server code has sent them to your kernel, but the other side of the connection hasn't acknowledged them yet. This may be because they haven't been sent yet. This can be caused by server bandwidth limitations or server performance limitations, but most commonly it's simply because the other side isn't receiving the data as fast as the server is sending it.
+
+Send-Q:
+```
+netstat -an
+```
+
+High Send-Q means the data is put on TCP/IP send buffer, but it is not sent or it is sent but not ACKed. So, high value in Send-Q can be related to server network congest, server performance issue or data packet flow control, and so on. 
+
+
+
+#### Recv-Q:
+```
+netstat -an
+```
+High Recv-Q means the data is put on TCP/IP receive buffer, but the application does not call recv() to copy it from TCP/IP buffer to the application buffer. Customer can check the application listening the port, and see if it is working as expected. For example, if you saw Recv-Q in the following connection:
+```
+Proto Recv-Q Send-Q  Local Address          Foreign Address        (state)
+tcp4    3223      0  11.10.32.24.8002       11.10.32.12.64672      ESTABLISHED
+```
+Customer should check the application listening the port 8002.
+
+
+Please note: The send and receive queue sizes are shown in bytes.
