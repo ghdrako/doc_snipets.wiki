@@ -1,4 +1,5 @@
 * https://iperf.fr/iperf-doc.php
+* https://www.dell.com/support/kbdoc/pl-pl/000139427/testowanie-dostepnej-przepustowosci-sieci-za-pomoca-narzedzia-iperf
 
 Przykładowe polecenia uruchamiają test jednokierunkowy o rozmiarze bufora wynoszącym dwa megabajty.  Test trwa 30 sekund i wyświetla wyniki co sekundę. 
 1. Download [iperf.fr](http://iperf.fr/)
@@ -20,5 +21,6 @@ iPerf3 -s -p 7575  # specify custom port
 ```
 Client 
 ```
-iPerf3 -c <server_ip> -p 7575
+iPerf3 -c <server_ip> -p 7575        # default test time 20s
+iPerf3 -c 10.10.10.1 -p 7575 -bidir  # measure the throughput both upstream and downstream
 ```
