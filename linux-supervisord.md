@@ -77,4 +77,4 @@ stop <name> | Stop a process
 stop <gname>:* | Stop all processes in a group
 stop <name> <name> |    Stop multiple processes or groups
 stop all |     Stop all processes
-tail [-f] <name> [stdout|stderr] (default stdout) | Output the last part of process logs Ex: tail -f <name> Continuous tail of named process stdout Ctrl-C to exit. tail -100 <name> last 100 bytes of process stdout tail <name> stderr last 1600 bytes of process stderr
+tail [-f] <name> [stdout\|stderr] (default stdout) | Output the last part of process logs Ex: tail -f <name> Continuous tail of named process stdout Ctrl-C to exit. tail -100 <name> last 100 bytes of process stdout tail <name> stderr last 1600 bytes of process stderr
