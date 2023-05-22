@@ -57,3 +57,9 @@ firewall-cmd --runtime-to-permanent             # Make the new settings persiste
 firewall-cmd --remove-port=port-number/port-type
 firewall-cmd --runtime-to-permanent
 ```
+
+# Przekierowanie ip na inny regula firewall-owa
+```
+firewall-cmd --permanent --policy=ExamplePolicy --add-rich-rule='rule family="ipv4" destination address="192.0.2.1" forward-port port="443" protocol="tcp" to-port="443" to-addr="192.51.100.20"'
+```
+* https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/using-and-configuring-firewalld_configuring-and-managing-networking#assembly_configuring-nat-using-firewalld_using-and-configuring-firewalld
