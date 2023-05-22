@@ -47,3 +47,15 @@ $ netstat -anlp |grep 80 | grep LISTEN  # which PID use/block particular port nu
 ```
 netstat -anlpc |grep 8080
 ```
+
+
+### Result interpretation
+
+#### [Send-Q](https://serverfault.com/questions/740642/why-does-data-sit-in-send-q-tcp-sessions-freezing)
+```
+$ netstat -ct
+
+Proto Recv-Q Send-Q Local Address           Foreign Address         State
+tcp        0    1756 ubuntu:ircd             10.8.1.7:63602          ESTABLISHED
+```
+Data goes in the send queue when the application writes it to its local kernel TCP stack. Data gets removed from the send queue when the other side's TCP stack acknowledges receipt of the data. If they're sitting in the send queue that means that your IRC server code has sent them to your kernel, but the other side of the connection hasn't acknowledged them yet. This may be because they haven't been sent yet. This can be caused by server bandwidth limitations or server performance limitations, but most commonly it's simply because the other side isn't receiving the data as fast as the server is sending it.
