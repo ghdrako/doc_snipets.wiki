@@ -155,6 +155,15 @@ set NLS_NUMERIC_CHARACTERS=,.
 ALTER SESSION SET NLS_NUMERIC_CHARACTERS = ",."
 
 
+```
+select * from nls_session_parameters;
+select * from nls_database_parameters;
+alter session set NLS_NUMERIC_CHARACTERS = ',.';
+select to_number('100,12') from dual;
+alter session set NLS_NUMERIC_CHARACTERS = '.,';
+select to_number('100.12') from dual;
+```
+
 ### Load zip file
 ```
 $ mknod named_pipe.dat p 
