@@ -9,6 +9,9 @@ Argo Notify
 
 kubectl get argoapplication argoconfig
 
+#### Integracja z Vaultem
+https://argocd-vault-plugin.readthedocs.io/en/stable/
+
 
 #### ArgoCD Application concept:
 * The Aplication connect to  source (Git repository) to create K8 object in destination
