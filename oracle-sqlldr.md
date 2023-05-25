@@ -5,6 +5,13 @@ $ sqlldr scott/tiger control=.ctl
 ```
 NAZWA CHAR(45) "convert(:NAZWA,'WE8ISO8859P1')",
 ```
+
+
+#### SQLLDR Error : Field in data file exceeds maximum length
+
+You have to specify the length in your control file if it exceeds 255 bytes. Specify CHAR(4000) in your field description in control
+
+
 ### Separator
 * https://docs.oracle.com/database/121/SUTIL/GUID-AEBA1A45-2394-4947-81CB-37CD99BA5BA9.htm
 * https://stackoverflow.com/questions/30615636/sqlloader-does-not-recognize-delimiter-%C2%A5
