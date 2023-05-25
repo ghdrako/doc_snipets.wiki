@@ -5,6 +5,12 @@ $ sqlldr scott/tiger control=.ctl
 ```
 NAZWA CHAR(45) "convert(:NAZWA,'WE8ISO8859P1')",
 ```
+#### replace NULL value
+```
+home_points "NVL(:home_points,0)",
+away_points "NVL(:away_points,0)")   
+```
+
 
 
 #### SQLLDR Error : Field in data file exceeds maximum length
