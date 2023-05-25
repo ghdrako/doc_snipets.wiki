@@ -11,6 +11,26 @@ NAZWA CHAR(45) "convert(:NAZWA,'WE8ISO8859P1')",
 
 You have to specify the length in your control file if it exceeds 255 bytes. Specify CHAR(4000) in your field description in control
 
+The default length for a CHAR field is 255. Your control file should look something like:
+```
+LOAD DATA
+INFILE "test.txt"
+INTO TABLE TEST replace
+fields terminated "|" optionally enclosed by '"' TRAILING NULLCOLS
+(
+  DOCUMENTID,
+  CUSTID,
+  USERID ,
+  FILENAME,
+  LABEL,
+  DESCRIPTION CHAR(2000),
+  POSTDATE DATE "YYYY-MM-DD HH24:MI:SS" NULLIF POSTDATE=BLANKS,
+  USERFILENAME,
+  STORAGEPATH
+)
+```
+
+
 
 ### Separator
 * https://docs.oracle.com/database/121/SUTIL/GUID-AEBA1A45-2394-4947-81CB-37CD99BA5BA9.htm
