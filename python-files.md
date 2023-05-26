@@ -38,6 +38,24 @@ with open("file.txt","r") as file:
 ```
 file.seek(0)  # go to beginning of file
 ```
+
+### Remove whitespace
+```
+with open('pi_digits.txt') as file_object: 
+  contents = file_object.read()
+  print(contents.rstrip())
+```
+''rstrip()'' method removes, or strips, any whitespace characters from the right side of a string.
+
+
+```
+with open(filename) as file_object: 
+  lines = file_object.readlines()
+  text = ''
+  for line in lines:
+    text += line.strip()
+```
+
 ### csv
 Use read_csv to load tabular data. 
 Use read_table to load TSV files
