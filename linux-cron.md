@@ -1,5 +1,11 @@
 * https://serverfault.com/questions/449651/why-is-my-crontab-not-working-and-how-can-i-troubleshoot-it
 
+### Execute in last day of month
+```
+46 09 28-31 * * [ $(date -d +1day +\%d) -eq 1 ] && /slog/app/bin/imp_tgen499.sh > /tmp/imp_tgen499.cron 2>&1
+```
+
+
 ### Commands
 ```
 /etc/cron.allow # allow cron jobs to be added for users
