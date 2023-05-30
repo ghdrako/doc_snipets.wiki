@@ -10,7 +10,22 @@ NAZWA CHAR(45) "convert(:NAZWA,'WE8ISO8859P1')",
 home_points "NVL(:home_points,0)"   
 ```
 
+#### no terminator found after TERMINATED and ENCLOSED field
+```
+Load Data
+APPEND
+INTO TABLE MyDataTable
+fields terminated by ","     ---- Noticed i omitted the "enclosed by"
+TRAILING NULLCOLS
+(
+  column1 enclosed by '"',   --- Specified "enclosed by" here for all cols
+  column2 enclosed by '"',
+  FIRST_NAME "replace(substr(:FIRST_NAME,2, length(:FIRST_NAME)-2), chr(34) || chr(34), chr(34))", -- Omitted "enclosed by".  substr removes doublequotes, replace fixes double quotes showing up twice.  chr(34) is charcode for doublequote
+  column4 enclosed by '"',
+  column5 enclosed by '"'
+)
 
+```
 
 #### SQLLDR Error : Field in data file exceeds maximum length
 
