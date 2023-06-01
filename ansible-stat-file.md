@@ -21,7 +21,12 @@ db_password: "{{ lookup('community.general.random_string', length=20, upper=true
 vm_password: "{{ lookup('community.general.random_string', length=20, upper=true, special=true, override_special="@-&*", min_special=2, numbers=true) }}"
 wp_password: "{{ lookup('community.general.random_string', 
 ```
-
+Now that we know the file is there, as we have just generated it, we can load the contents of the file in as variables:
+```
+- name: Load the variables defined in the secrets.yml file
+  ansible.builtin.include_vars:
+    file: "group_vars/secrets.yml"
+```
 
 
 
