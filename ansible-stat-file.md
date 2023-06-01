@@ -14,6 +14,17 @@ Generate the ``secrets.yml`` file if exists is set to false  generate the secret
     dest: "group_vars/secrets.yml"
   when: secrets_file.stat.exists == false
 ```
+```
+$ cat secrets.yml.j2
+short_random_hash: "{{ lookup('community.general.random_string', length=5, upper=false, special=false, numbers=false) }}"
+db_password: "{{ lookup('community.general.random_string', length=20, upper=true, special=true, override_special="@-&*", min_special=2, numbers=true) }}"
+vm_password: "{{ lookup('community.general.random_string', length=20, upper=true, special=true, override_special="@-&*", min_special=2, numbers=true) }}"
+wp_password: "{{ lookup('community.general.random_string', 
+```
+
+
+
+
 
 
 
