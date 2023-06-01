@@ -1,3 +1,29 @@
+Check for the presence of a file in the group_vars called ``secrets.yml``. We then register the results of this task as a variable called ``secrets_file``.
+```
+- name: Check if the file secrets.yml exists
+  ansible.builtin.stat:
+    path: "group_vars/secrets.yml"
+  register: secrets_file
+```
+
+Generate the ``secrets.yml`` file if exists is set to false  generate the secrets.yml file if exists is set to ``false`` 
+```
+- name: Generate the secrets.yml file using a template file if not exists
+  ansible.builtin.template:
+    src: "secrets.yml.j2"
+    dest: "group_vars/secrets.yml"
+  when: secrets_file.stat.exists == false
+```
+
+
+
+
+
+
+
+
+
+
 ```
 - hosts: servers
   tasks:
