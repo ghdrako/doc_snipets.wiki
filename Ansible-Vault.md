@@ -7,6 +7,11 @@ pip install ansible-vault-win
 ````
 
 
+Encrypt string HelloWorld
+```
+$ ansible-vault encrypt_string --vault-id @prompt HelloWorld
+```
+
 * https://stackoverflow.com/questions/29937195/how-to-diff-ansible-vault-changes
 ```
 ansible-vault create <vault-encrypted-file>
@@ -59,7 +64,7 @@ ansible-vault edit secretyaml
 ansible-vault encrypt_string  "tajne dane"  --name secretdata
 ```
 
-WYnik tego mozna wkleic do playbooka niezaszyfrowanego zamias sie odwolywac do pliku 
+Wynik tego mozna wkleic do playbooka niezaszyfrowanego zamias sie odwolywac do pliku 
 ```
 
 vars:
