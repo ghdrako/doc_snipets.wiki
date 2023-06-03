@@ -9,7 +9,7 @@ CentOS | yum install net-tools
 Raspbian | apt-get install net-tools
 Docker | docker run cmd.cat/arp arp
 
-Show current arp table:
+1. Show current arp table:
 ```
 $ arp -a
 ```
