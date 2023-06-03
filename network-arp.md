@@ -30,3 +30,9 @@ $ arp -s address mac_address
 ```
 $ arp -i eth0 -Ds 10.0.0.1 eth1 pub
 ```
+
+
+Cisco
+```
+clear arp {ip_addr | all}.
+```
