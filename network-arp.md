@@ -9,6 +9,11 @@ CentOS | yum install net-tools
 Raspbian | apt-get install net-tools
 Docker | docker run cmd.cat/arp arp
 
+Wpis wygasa
+* host 60s
+* switch 5min
+* router 4h
+
 1. Show current arp table:
 ```
 $ arp -a
