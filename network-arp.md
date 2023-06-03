@@ -28,9 +28,12 @@ $ arp -d address
 $ arp -i interface -d address
 ```
 4. Create an entry:
+Dodaje wpis niewygasajacy - ma status PERM
 ```
 $ arp -s address mac_address
 ```
+
+
 5. Podszycie sie pod dany adres ip aby odpowiadac na zadania ARP
 ```
 $ arp -i eth0 -Ds 10.0.0.1 eth1 pub
