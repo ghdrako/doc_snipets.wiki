@@ -44,3 +44,11 @@ Cisco
 ```
 clear arp {ip_addr | all}.
 ```
+
+Zmiana adresu MAC:
+```
+sudo ip link set dev ens33 down
+sudo ip link set dev ens33 address 00:88:77:66:55:44
+sudo ip link set dev ens33 up
+ip link show ens33 | grep link
+```
