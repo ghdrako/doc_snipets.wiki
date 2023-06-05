@@ -23,6 +23,7 @@ TRAILING NULLCOLS
   HOME_ADD  "replace(:HOME_ADD, chr(34))", -- Omitted "enclosed by".  replace removes all doublequotes in string value.  chr(34) is charcode for doublequote
   column3 optionally enclosed by '"'
   FIRST_NAME "replace(substr(:FIRST_NAME,2, length(:FIRST_NAME)-2), chr(34) || chr(34), chr(34))", -- Omitted "enclosed by".  substr removes doublequotes, replace fixes double quotes showing up twice.  chr(34) is charcode for doublequote
+DEPTNO CHAR(255) TERMINATED BY "," OPTIONALLY ENCLOSED BY '"',
   column4 enclosed by '"',
   column5 enclosed by '"'
 )
