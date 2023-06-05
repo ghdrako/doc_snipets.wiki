@@ -1,4 +1,8 @@
 ```
+proc = Popen(["docker", "login", "--password-stdin"], stdin=PIPE)
+out, err = proc.communicate(my_password + "\n")If
+```
+```
 with tempfile.TemporaryFile() as fp:    
   fp.write(contents)    
   fp.write(of)    
