@@ -29,6 +29,14 @@ def open_for_write(fname, mode=""):
 with open_for_write("some/deep/nested/name/of/file.txt") as fp:    
   fp.write("hello world")
 ```
+```
+with NamedTemporaryFile() as fp:    
+  fp.write("line 1\n")    
+  fp.write("line 2\n")    
+  fp.flush()    
+  function_taking_file_name(fp.name)
+```
+Note that the fp.flush there is important. The file object caches write until closed. However, NamedTemporaryFile vanishes when closed. Explicitly flushing it is important before calling a function that reopens the file for reading.
 #### reading
 ```
 with open("file.txt","r") as file: 
