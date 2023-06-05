@@ -15,7 +15,12 @@ with open("file.txt","r") as file:    # using Context Manager
   file.close()
   print("is closed:" + str(file.closed))
 ```
-
+```
+with open("important.tmp", "w") as fout:    
+  fout.write("The horse raced past the barn")    
+  fout.write("fell.\n")
+os.rename("important.tmp", "important")T
+```
 #### reading
 ```
 with open("file.txt","r") as file: 
