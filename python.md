@@ -26,3 +26,30 @@ a,*body,c,d = range(5)
 ((field,),)=query_returning_single_row_with_single_value()
 
 ```
+
+
+#### Convert string to number
+```
+>>> float("3.25")
+3.25
+>>> float("-2")
+-2.0
+>>> int("-5")
+-5
+>>> int("123")
+123
+```
+```
+def cast_number(number_str):
+  try:
+    casted_number = float(number_str)
+  except ValueError:
+    print(f"Couldn't cast {repr(number_str)} to a number")
+  else:
+    print(f"Casting {repr(number_str)} to {casted_number}")
+
+>>> cast_number("1.5")
+Casting '1.5' to 1.5
+>>> cast_number("2.3a")
+Couldn't cast '2.3a' to a number
+```
