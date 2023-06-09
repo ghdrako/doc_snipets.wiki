@@ -63,3 +63,29 @@ assert "3.5".isnumeric() == False # Strings that represent floats won’t pass t
 assert "-2".isnumeric() == False # Strings that represent negative integers won’t pass the isnumeric check
 # Empty strings are evaluated as False with isnumeric 
 ```
+
+### String join
+```
+tasks = ["Homework", "Grocery", "Laundry", "Museum Trip", "Buy Furniture"]
+note = ", ".join(tasks)
+print("Remaining Tasks:", note)
+# output: Remaining Tasks: Homework, Grocery, Laundry, Museum Trip, Buy Furniture
+```
+
+### Splitting strings to create a list of strings
+```
+task_data = """1001,Homework,5
+1002,Laundry,3
+1003,Grocery,4"""  # triple-quoted string that expands multiple lines
+
+
+processed_tasks = []
+for data_line in task_data.split("\n"):
+  processed_task = data_line.split(",")
+  processed_tasks.append(processed_task)
+print(processed_tasks)
+# output the following line:
+[['1001', 'Homework', '5'], ['1002', 'Laundry', '3'], ['1003', 'Grocery', '4']]
+```
+
+```
