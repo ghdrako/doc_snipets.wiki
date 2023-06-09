@@ -73,13 +73,20 @@ f"{task:^10}" " | homework " | Center alignment, space as padding
 Numeric type | F-string | Output | Description
 -------- | ------ | ----------- | --------------
 int | f"{number:b}" "1111" | Binary format, using base 2
- | f"{number:c}" | "\x0f" | Unicode representation of the integer
- | f"{number:d}" | "15" | Decimal format, using base 10
- | f"{number:o}" | "17" | Octal format, using base 8
- | f"{number:x}" | "f" | Hexadecimal format, using base 16
+int | f"{number:c}" | "\x0f" | Unicode representation of the integer
+int | f"{number:d}" | "15" | Decimal format, using base 10
+int | f"{number:o}" | "17" | Octal format, using base 8
+int | f"{number:x}" | "f" | Hexadecimal format, using base 16
 float | f"{point:.2e}" | "1.23e+00" | Scientific notation
- | f"{point:.2f}" | "1.23" | Fixed-point notation with two-digit precision
- | f"{point:.2g}" | "1.23" | General format, automatically applying e or f
- | f"{point:.2%}" | "123.45%" | Percentage with two-digit precision 
-Percentage with two-digit precision a
+float | f"{point:.2f}" | "1.23" | Fixed-point notation with two-digit precision
+float | f"{point:.2g}" | "1.23" | General format, automatically applying e or f
+float | f"{point:.2%}" | "123.45%" | Percentage with two-digit precision 
+
+```
+pct_number = 0.179323
+print(f"Percentage: {pct_number:%}")
+# output: Percentage: 17.932300%
+print(f"Percentage two digits: {pct_number:.2%}")
+# output: Percentage two digits: 17.93%
+```
 
