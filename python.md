@@ -53,3 +53,13 @@ Casting '1.5' to 1.5
 >>> cast_number("2.3a")
 Couldn't cast '2.3a' to a number
 ```
+
+```
+assert "Homework".isalpha() == True
+assert "Homework123".isalpha() == False
+assert "123".isnumeric() == True
+assert "a123".isnumeric() == False
+assert "3.5".isnumeric() == False # Strings that represent floats won’t pass the isnumeric check
+assert "-2".isnumeric() == False # Strings that represent negative integers won’t pass the isnumeric check
+# Empty strings are evaluated as False with isnumeric 
+```
