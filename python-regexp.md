@@ -121,8 +121,8 @@ search: Returns a Match if a match is found anywhere in the string. | ``re.searc
 _ | ``re.search(r"\d+", "abxy")``    | None
 match: Returns a Match only if a match is found at the string’s beginning. | ``re.match(r"\d+", "ab12xy")`` | ``None``
 _ | ``re.match(r"\d+", "12abxy")`` | '12'
-findall: Returns a list of strings that match the pattern. When the pattern has multiple groups, the item is a tuple. | ``re.findall(r"h[ie]\w", "hi hey hello")`` | ``['hey', 'hel']``
-_ | ``re.findall(r"(h|H)(i\|e)","Hey hello")`` | ``[('H', 'e'), ('h', 'e')]``
+findall: Returns a list of strings that match the pattern. When the pattern has multiple groups, the item is a tuple. | ```re.findall(r"h[ie]\w", "hi hey hello")``` | ``['hey', 'hel']``
+_ | ```re.findall(r"(h\|H)(i\|e)","Hey hello")``` | ``[('H', 'e'), ('h', 'e')]``
 finditer: Returns an iterator b that yields the Match objects. | ``re.finditer(r"(h|H)(i|e)","hi Hey hello")`` | An iterator
 split: Splits the string by the pattern. | ``re.split(r"\d+",'a1b2c3d4e')`` | ``['a', 'b', 'c', 'd', 'e']``
 sub: Creates a string by replacing the matched with the replacement. | ``re.sub(r"\D", "-",'123,456_789')`` | ``'123-456-789'``
