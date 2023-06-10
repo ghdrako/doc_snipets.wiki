@@ -32,6 +32,37 @@ ERROR , and CRITICAL ) plus a base level ( NOTSET ), which has a numeric value o
 isn’t typically used. 
 
 
+Set logging level
+```
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.WARNING)
+```
+Setting a handler’s level
+```
+logger.setLevel(logging.DEBUG)                                  # Sets the logger’s level to DEBUG
+handler_warning = logging.FileHandler("taskier_warning.log")
+handler_warning.setLevel(logging.WARNING)                       # Adds a handler at the WARNING level
+logger.addHandler(handler_warning)
+handler_critical = logging.FileHandler("taskier_critical.log")
+handler_critical.setLevel(logging.CRITICAL)                     # Adds a handler at the CRITICAL level
+logger.addHandler(handler_critical)
+logging_messages_all_levels()
+warning_log_records = check_log_content("taskier_warning.log")
+print(warning_log_records)
+# output the following lines:
+--Critical message
+--Error message
+--Warning message
+critical_log_records = check_log_content("taskier_critical.log")
+print(critical_log_records)
+# output the following line:
+--Critical message
+```
+
+
+
+
+
 
 ```
 import logging
