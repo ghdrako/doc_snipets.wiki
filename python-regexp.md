@@ -126,3 +126,37 @@ _ | ```re.findall(r"(h\|H)(i\|e)","Hey hello")``` | ``[('H', 'e'), ('h', 'e')]``
 finditer: Returns an iterator b that yields the Match objects. | ``re.finditer(r"(h\|H)(i\|e)","hi Hey hello")`` | An iterator
 split: Splits the string by the pattern. | ``re.split(r"\d+",'a1b2c3d4e')`` | ``['a', 'b', 'c', 'd', 'e']``
 sub: Creates a string by replacing the matched with the replacement. | ``re.sub(r"\D", "-",'123,456_789')`` | ``'123-456-789'``
+
+
+#### Extracting data from individual groups
+```
+regex = re.compile(r"(\d{3}), (\w+); (.+)")
+tasks = []
+for line in text_data.split("\n"):
+match = regex.match(line)
+if match:
+task = (match.group(1), match.group(2), match.group(3)) # Creates a tuple from multiple groups
+tasks.append(task)
+print(tasks)
+# output the following line
+[('101', 'Homework', 'Complete physics and math'),
+➥ ('102', 'Laundry', 'Wash all the clothes today'),
+➥ ('103', 'Museum', 'All about Egypt')]
+```
+
+#### Using named groups for text processing
+To name a group, you use the syntax ``(?P<group_name>pattern)`` , in which you
+name the pattern group as group_name . The name should be a valid Python identifier
+because you must be able to retrieve it by calling the name.
+
+```
+regex = re.compile(r"(?P<task_id>\d{3}), (?P<task_title>\w+);
+(?P<task_desc>.+)")
+tasks = []
+for line in text_data.split("\n"):
+match = regex.match(line)
+if match:
+task = (match.group('task_id'), match.group('task_title'),
+➥ match.group('task_desc'))
+tasks.append(task)
+```
