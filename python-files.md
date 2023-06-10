@@ -1,3 +1,70 @@
+```
+text_file = open("tasks.txt")
+text_data = text_file.read()  # read all data from file
+print(text_data)
+text_file.close()
+assert text_file.closed
+```
+
+```
+from collections import namedtuple
+Task = namedtuple("Task", "task_id title urgency") # Creates a named tuple class
+with open("tasks.txt") as file:
+  for line in file:
+    stripped_line = line.strip()  # Removes the trailing line break
+    task_id, title, urgency = stripped_line.split(",") # Splits the string with commas
+    task = Task(task_id, title, urgency)
+    print(f"{stripped_line}: {task}")
+```
+
+If the file doesn’t have too much data, we can read the lines to form a list object
+using the ``readlines`` method. Because list objects are mutable, it’ll be easier to
+change the data and save it for other purposes.
+
+```
+with open("tasks.txt") as file:
+  lines = file.readlines()
+  updated_lines = [f"#{row}: {line.strip()}" for row, line in enumerate(lines, start=1)]
+```
+
+Read single line
+```
+with open("tasks.txt") as file:  
+  print(file.readline())
+  print(file.readline())
+  print(file.readline(5))
+  print(file.readline(8))
+  print(file.readline())
+```
+
+Write to file
+```
+with open("tasks_new.txt", "w") as file:
+  print("File:", file)
+  result = file.write(data)
+  print("Writing result:", result)
+```
+
+```
+with open("tasks.txt", "a") as file:
+  file.write(f"\n{new_task}")
+```
+
+Mode | read | write | create | truncate | Cursor position
+---- | ---- | ----- | ------ | -------- | ---------------
+r | * | | | |Start
+w | | * | * | * | Start
+a | | * | * | | End
+r+ | * | * | | | Start
+w+ | * | * | * | * | Start
+a+ | * | * | * | | End
+x | | | * | | Start
+
+read: reads the data; write: writes new data; create: creates a new file; truncate: resizes the file;
+cursor position: when the operation starts.
+
+
+
 Typ of files:
 * csv  RFC4180
 * tsv
