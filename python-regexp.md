@@ -116,6 +116,7 @@ match.span(2)
 ```
 
 Method | Code example | Match/return value
+------ | ------------ | -------------------
 search: Returns a Match
 if a match is found anywhere
 in the string.|
@@ -123,8 +124,8 @@ re.search(r"\d+", "ab12xy") | '12'
 re.search(r"\d+", "abxy") None
 match: Returns a Match
 only if a match is found at
-the string’s beginning.
-re.match(r"\d+", "ab12xy") None
+the string’s beginning. |
+re.match(r"\d+", "ab12xy") | None
 re.match(r"\d+", "12abxy") '12'
 findall: Returns a list of
 strings that match the pat-
