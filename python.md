@@ -161,17 +161,18 @@ assert task_nt.desc == 'Wash clothes'
 the data model’s attributes can be set as either a single string (with spaces or commas as separators) or a list object
 ```
 Task = namedtuple('Task', ['title', 'desc', 'urgency'])
-```
 
+```
+Convert the text data to Task instance objects
 ```
 task_data = '''Laundry,Wash clothes,3
 Homework,Physics + Math,5
 Museum,Epyptian things,2'''
 
 for task_text in task_data.split('\n'):
-title, desc, urgency = task_text.split(',')
-task_nt = Task(title, desc, int(urgency))
-print(f"--> {task_nt}")
+  title, desc, urgency = task_text.split(',')
+  task_nt = Task(title, desc, int(urgency))
+  print(f"--> {task_nt}")
 # output the following lines
 --> Task(title='Laundry', desc='Wash clothes', urgency=3)
 --> Task(title='Homework', desc='Physics + Math', urgency=5)
