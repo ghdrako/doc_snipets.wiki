@@ -183,3 +183,7 @@ Use named tuple class method ``_make`` , which maps an iterable (the list create
 for task_text in task_data.split('\n'):
   task_nt = Task._make(task_text.split(','))
 ```
+Unlike custom classes, whose instances have per-instance dict representations through
+__dict__ , named tuples don’t have the underlying dict representations, which makes
+named tuples a lightweight data model with negligible memory costs. Named tuples can
+save significant amounts of memory when you need to create thousands of instances.
