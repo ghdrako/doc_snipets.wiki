@@ -99,3 +99,81 @@ Removing an item by specifying the value | numbers.remove (5) | [0, 1, 2, 3, 4, 
 Removing an item at specified index | del numbers [3] | [0, 1, 2, 4, 6, 7]
 
 Lists’ remove method deletes only the first matching item. When you’re removing an item that isn’t in the list , you encounter a ValueError 
+
+#### Sorting List
+Note that the sorting operation is conducted in place, meaning that sorting changes the order of the original list instead of creating a new list . Related to this in-place feature, sort returns None .
+
+The default sorting order is ascending. If you specify the reverse parameter as True , you’ll get the list in descending order.
+
+```
+numbers = [12, 4, 1, 3, 7, 5, 9, 8]
+numbers.sort()
+print(numbers)
+# output: [1, 3, 4, 5, 7, 8, 9, 12]
+names = ['Danny', 'Aaron', 'Zack', 'Jennifer', 'Mike', 'David']
+names.sort(reverse=True)
+print(names)
+# output: ['Zack', 'Mike', 'Jennifer', 'David', 'Danny', 'Aaron']
+```
+a strategy for sorting data of different types is to convert it to strings by setting the key parameter
+```
+mixed = [3, 1, 2, 'John', ['c', 'd'], ['a', 'b']]
+mixed.sort(key=str)
+print(mixed)
+# output: [1, 2, 3, 'John', ['a', 'b'], ['c', 'd']]
+```
+
+Using custom functions for more complicated sorting needs
+```
+def using_urgency_level(task):
+return task['urgency']
+tasks.sort(key=using_urgency_level, reverse=True)
+print(tasks)
+# output the following lines (re-arranged for readability):
+[{'title': 'Homework', 'desc': 'Physics + Math', 'urgency': 5},
+{'title': 'Laundry', 'desc': 'Wash clothes', 'urgency': 3},
+{'title': 'Museum', 'desc': 'Egyptian things', 'urgency': 2}]
+```
+
+using lambda function
+```
+tasks.sort(key=lambda x: x[ ' urgency ' ],reverse=True)
+```
+
+A key function converts each item of the list to a corresponding value. The generated values will be used as intermediate items to sort the list.
+After the sorting, the original items are rendered in the order created by the intermediate items.
+
+The sort method works only with lists because it’s an instance method of lists. When we
+sort other container data types, such as tuples, sets, and dictionaries, we can use sorted ,
+which can take any iterable and return a sorted list . You can specify a custom sorting
+function for sorted , too. Remember that the function to be set to the key argument
+should take exactly one parameter.
+
+### Tuples
+#### named tuples
+```
+from collections import namedtuple
+Task = namedtuple('Task', 'title desc urgency')  # declare named tuple class with 3 fields title desc and urgency
+task_nt = Task('Laundry', 'Wash clothes', 3)
+assert task_nt.title == 'Laundry'
+assert task_nt.desc == 'Wash clothes'
+```
+the data model’s attributes can be set as either a single string (with spaces or commas as separators) or a list object
+```
+Task = namedtuple('Task', ['title', 'desc', 'urgency'])
+```
+
+```
+task_data = '''Laundry,Wash clothes,3
+Homework,Physics + Math,5
+Museum,Epyptian things,2'''
+
+for task_text in task_data.split('\n'):
+title, desc, urgency = task_text.split(',')
+task_nt = Task(title, desc, int(urgency))
+print(f"--> {task_nt}")
+# output the following lines
+--> Task(title='Laundry', desc='Wash clothes', urgency=3)
+--> Task(title='Homework', desc='Physics + Math', urgency=5)
+--> Task(title='Museum', desc='Epyptian things', urgency=2)
+````
