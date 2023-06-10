@@ -88,4 +88,12 @@ print(processed_tasks)
 [['1001', 'Homework', '5'], ['1002', 'Laundry', '3'], ['1003', 'Grocery', '4']]
 ```
 
-```
+### Lists
+Description| Operation | Item in the list
+--------- | ----------- | ------
+Creating a list | numbers = [1, 2, 3] | [1, 2, 3]
+Inserting an item at specified index | numbers.insert (0, 0) | [0, 1, 2, 3]
+Appending an item to the end | numbers.append (4) | [0, 1, 2, 3, 4]
+Extending the list with multiple items | numbers.extend ([5, 6, 7]) | [0, 1, 2, 3, 4, 5, 6, 7]
+Removing an item by specifying the value | numbers.remove (5) | [0, 1, 2, 3, 4, 6, 7]
+Removing an item at specified index | del numbers [3] [0, 1, 2, 4, 6, 7]
