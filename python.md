@@ -100,6 +100,18 @@ Removing an item at specified index | del numbers [3] | [0, 1, 2, 4, 6, 7]
 
 Lists’ remove method deletes only the first matching item. When you’re removing an item that isn’t in the list , you encounter a ValueError 
 
+Check whether a list contains the entirety of another list
+```
+def all_contained_in_recommended(recommended, personal):
+  print(f"Is {personal} contained in {recommended}?")
+  for stock in personal:
+    if stock not in recommended:
+      return False
+  return True
+```
+
+
+
 #### Sorting List
 Note that the sorting operation is conducted in place, meaning that sorting changes the order of the original list instead of creating a new list . Related to this in-place feature, sort returns None .
 
@@ -187,3 +199,96 @@ Unlike custom classes, whose instances have per-instance dict representations th
 __dict__ , named tuples don’t have the underlying dict representations, which makes
 named tuples a lightweight data model with negligible memory costs. Named tuples can
 save significant amounts of memory when you need to create thousands of instances.
+
+### Dictionary
+```
+urgencies = {"Laundry": 3, "Homework": 5, "Museum": 2}
+```
+#### Using dynamic view objects (keys, values, and items) directly
+```
+urgencies = {"Laundry": 3, "Homework": 5, "Museum": 2}
+urgen_keys = urgencies.keys()
+urgen_values = urgencies.values()
+urgen_items = urgencies.items()
+print(urgen_keys, urgen_values, urgen_items, sep="\n")
+# output the following lines:
+dict_keys(['Laundry', 'Homework', 'Museum'])
+dict_values([3, 5, 2])
+dict_items([('Laundry', 3), ('Homework', 5), ('Museum', 2)])
+```
+Like views in a database, dictionary view objects are dynamic, updated automatically
+with the change of the dict object. That is, whenever you modify the key-value pairs
+stored in a dict object, these view objects get updated. Observe this effect:
+```
+urgencies["Grocery Shopping"] = 4
+print(urgen_keys)
+# output: dict_keys(['Laundry', 'Homework', 'Museum', 'Grocery])
+print(urgen_values)
+# output: dict_values([3, 5, 2, 4])
+print(urgen_items)
+# output: dict_items([('Laundry', 3), ('Homework', 5), ('Museum', 2),
+➥ ('Grocery, 4)])
+```
+This dynamic provides great convenience when we access a dictionary’s data because
+the data is in perfect sync with the dict object. By contrast anypattern:
+```
+urgencies = {"Laundry": 3, "Homework": 5, "Museum": 2}
+urgen_keys_list = list(urgencies.keys())
+print(urgen_keys_list)
+# output: ['Laundry', 'Homework', 'Museum']
+urgencies["Grocery"] = 4
+print(urgen_keys_list)
+# output: ['Laundry', 'Homework', 'Museum']
+```
+We create a list for the keys. After we update the dictionary, the list stays the same
+and doesn’t sync with the dict object.
+
+#### access a single value
+```
+assert urgencies["Laundry"] == 3
+assert urgencies["Homework"] == 5
+urgencies["Homeworks"]
+# ERROR: KeyError: 'Homeworks'
+
+if "Homework" in urgencies:
+urgency = urgencies["Homework"]
+else:
+urgency = "N/A"
+
+def retrieve_urgency(task_title):
+  if task_title in urgencies:
+    urgency = urgencies[task_title]
+  else:
+    urgency = "N/A"
+  return urgency
+
+urgencies.get("Homework")
+# output: 5
+urgencies.get("Homeworks", "N/A")
+# output: 'N/A'
+urgencies.get("Homeworks")
+# output: None (None is automatically hidden in an interactive console)
+```
+
+```
+urgencies = {"Laundry": 3, "Homework": 5, "Museum": 2}
+urgencies.setdefault("Homework")
+# output: 5
+urgencies.setdefault("Homeworks", 0)
+# output: 0
+urgencies.setdefault("Grocery")
+# output: None (None is automatically hidden in an interactive console)
+print(urgencies)
+# output: {'Laundry': 3, 'Homework': 5, 'Museum': 2, 'Homeworks': 0,
+➥ 'Grocery': None}
+```
+
+```
+We previously called setdefault with the keys "Homework" , "Homeworks" , and
+"Grocery". Because the latter two keys were not in the dict initially, the following
+operations occurred under the hood:
+urgencies["Homeworks"] = 0
+urgencies["Grocery"] = None
+```
+
+```
