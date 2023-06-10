@@ -302,5 +302,50 @@ operations occurred under the hood:
 urgencies["Homeworks"] = 0
 urgencies["Grocery"] = None
 ```
+### Set
+Using the intersection operator & , we conveniently retrieve the intersection between two set objects.
+```
+good_stocks_set & set(client0)
+# output: {'AMZN', 'GOOG'}
+bool(good_stocks_set & set(client0))
+# output: True
+good_stocks_set & set(client1)
+# output: {'AMZN'}
+bool(good_stocks_set & set(client1))
+# output: True
+```
+what makes intersection convenient is that it can take any iterable in such a way that we can send the list objects
+client0 and client1 directly to the method without converting them to set objects
+first
 
 ```
+good_stocks_set.intersection(client0)
+# output: {'AMZN', 'GOOG'}
+good_stocks_set.intersection(client1)
+# output: {'AMZN'}
+```
+
+```
+tasks_a = {"Homework", "Laundry", "Grocery"}
+tasks_b = {"Laundry", "Gaming"}
+tasks_a | tasks_b   # Union operation with |
+# output: {'Laundry', 'Gaming', 'Homework', 'Grocery'}
+tasks_a & tasks_b # Intersection operation with &
+# output: {'Laundry'}
+tasks_a ^ tasks_b # Symmetric difference operation with ^
+# output: {'Homework', 'Grocery', 'Gaming'}
+tasks_a - tasks_b # Difference operation with -
+# output: {'Homework', 'Grocery'}
+```
+
+Set operators and their corresponding methods
+Set operation | Operator | Method
+------------- | -------- | -----
+Union | \| | union
+Intersection | & | intersection
+Symmetric difference | ^ | symmetric_difference
+Difference | - | difference
+Checks whether one set is a superset of the other | >= | issuperset
+Checks whether one set is a subset of the other | <= | issubset
+Checks whether one set is a strict superset of the other | > | N/A but can be achieved by combining issuperset and !=
+Checks whether one set is a strict subset of the other | < | N/A but can be achieved by combining issubset and !=
