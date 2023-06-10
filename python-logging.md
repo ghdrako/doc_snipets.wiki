@@ -1,4 +1,37 @@
-https://docs.python.org/3/library/logging.html.
+* https://docs.python.org/3/library/logging.html.
+* http://mng.bz/E0pD
+```
+import logging
+logger_good = logging.getLogger("task_app")   # not use constructor: logger_not_good = logging.Logger("task_app")
+```
+
+As a best practice, if you’re creating a module-level logger for each module in your
+application, I recommend that you create the logger by running logging.getLogger
+(__name__) . __name__ is a special attribute for a module name. When you name the
+module taskier.py , for example, the module’s __name__ attribute is taskier 
+
+Always use getLogger to retrieve the same logger for your
+module or application. For module-level loggers, it’s best to use getLogger
+(__name__) to get the logger.
+
+```
+logger = logging.getLogger(__name__)
+file_handler = logging.FileHandler("taskier.log")
+logger.addHandler(file_handler)
+```
+Add stream loger to see message in console
+```
+stream_handler = logging.StreamHandler()
+logger.addHandler(stream_handler)
+logger.warning("Just a random warning event.")
+# output the following: Just a random warning event.
+```
+
+In Python’s logging module, we have access to five levels ( DEBUG , INFO , WARNING ,
+ERROR , and CRITICAL ) plus a base level ( NOTSET ), which has a numeric value of 0 and
+isn’t typically used. 
+
+
 
 ```
 import logging
