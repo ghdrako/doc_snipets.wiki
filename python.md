@@ -349,3 +349,9 @@ Checks whether one set is a superset of the other | >= | issuperset
 Checks whether one set is a subset of the other | <= | issubset
 Checks whether one set is a strict superset of the other | > | N/A but can be achieved by combining issuperset and !=
 Checks whether one set is a strict subset of the other | < | N/A but can be achieved by combining issubset and !=
+
+Although operators make your code more concise, they work only with set objects. By
+contrast, all these methods can take iterables as their parameters; thus, they’re more
+flexible. When you deal with iterables that aren’t set objects, you should consider
+using these methods directly, which eliminates the need to convert them to set
+objects first.
