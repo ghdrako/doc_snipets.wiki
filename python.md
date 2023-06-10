@@ -178,3 +178,8 @@ for task_text in task_data.split('\n'):
 --> Task(title='Homework', desc='Physics + Math', urgency=5)
 --> Task(title='Museum', desc='Epyptian things', urgency=2)
 ````
+Use named tuple class method ``_make`` , which maps an iterable (the list created by split is an iterable to the named tuple. 
+```
+for task_text in task_data.split('\n'):
+  task_nt = Task._make(task_text.split(','))
+```
