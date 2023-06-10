@@ -117,7 +117,7 @@ match.span(2)
 
 Method | Code example | Match/return value
 ------ | ------------ | -------------------
-search: Returns a Match if a match is found anywhere in the string. | re.search(r"\d+", "ab12xy") | '12'
+search: Returns a Match if a match is found anywhere in the string. | ``re.search(r"\d+", "ab12xy")`` | '12'
 _ | ``re.search(r"\d+", "abxy")``    | None
 match: Returns a Match only if a match is found at the string’s beginning. | re.match(r"\d+", "ab12xy") | None
 _ |re.match(r"\d+", "12abxy") | '12'
