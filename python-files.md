@@ -153,10 +153,46 @@ from pprint import pprint
 
 with open("people.txt",newline='') as csvfile:
   person = csv.reader(csv.file,delimiter=',',quotechar='"')
-  next(person)
+  fields = next(person)   # omit the header
   for row in person:
     pprint(row)
+    person_dict = dict(zip(fields, row)) # read each row as a dict object, with the header’s field names becoming the keys
 ```
+Instead of calling the reader function, we call the DictReader constructor to create a DictReader object that takes the first row as the keys.
+```
+with open("tasks.txt", newline="") as file:
+  csv_reader = csv.DictReader(file)
+  for row in csv_reader:
+    print(row)
+```
+
+csv without header
+```
+with open("tasks.txt", newline="") as file:
+  csv_reader = csv.reader(file)
+  tasks_rows = list(csv_reader) # retrieve all the rows as a list object
+  print(tasks_rows)
+```
+
+append to csv
+```
+new_task = "1004,Museum,3"
+with open("tasks.txt", "a", newline="") as file:
+  file.write("\n")
+  csv_writer = csv.writer(file)
+  csv_writer.writerow(new_task.split(","))
+```
+
+write csv
+```
+fields = ['task_id', 'title', 'urgency']
+with open("tasks_dict.txt", "w", newline="") as file:
+  csv_writer = csv.DictWriter(file, fieldnames=fields)
+  csv_writer.writeheader()
+  csv_writer.writerows(tasks)
+```
+
+
 
 ```
 csv.list_dialects()
