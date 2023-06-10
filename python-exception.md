@@ -5,6 +5,42 @@ except ZeroDivisionError:
   print("You can't divide by zero!")
 ```
 
+```
+try:
+  1 / 0
+except ZeroDivisionError as ex:
+  print(f"Type: {type(ex)}")
+print(f"Is an instance of ZeroDivisionError? {isinstance(ex, ZeroDivisionError)}")
+```
+
+To supply a custom message to the exception, we use the format raise ExceptionClass("custom message") . A few
+examples follow:
+```
+raise ValueError("Please use the correct parameter.")
+# ERROR: ValueError: Please use the correct parameter.
+code_used = "3#"
+raise ValueError(f"You used a wrong parameter: {code_used!r}")
+# ERROR: ValueError: You used a wrong parameter: '3#'
+```
+#### Defining custom exception classes
+```
+class FileExtensionError(TaskierError):
+  def __init__(self, file_path):
+    super().__init__()
+    self.file_path = file_path
+  def __str__(self):
+    return f"The file ({self.file_path}) doesn't appear to be a CSV file."
+# In another part of our package
+from pathlib import Path
+def upload_file(file_path):
+  path = Path(file_path)
+  if path.suffix.lower() != ".csv":
+    raise FileExtensionError(file_path)
+  else:
+    print(f"Processing the file at {file_path}")
+```
+
+
 #### loging exception message
 Logging an exception in python with an error can be done in the ``logging.exception()`` method. This function logs a message with level ERROR on this logger. The arguments are interpreted as for debug(). Exception info is added to the logging message. This method should only be called from an exception handler.
 
