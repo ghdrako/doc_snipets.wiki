@@ -109,7 +109,19 @@ def all_contained_in_recommended(recommended, personal):
       return False
   return True
 ```
+Better solution using set:
+```
+good_stocks_set = set(good_stocks)
+contained0 = good_stocks_set.issuperset(client0)
+```
+To use the issuperset method, we convert the list object good_stocks to a set
+object good_stocks_set . We call issuperset on the good_stocks_set and pass the
+list object client0
 
+Theoretically, we can use the issubset method to implement this functional-
+ity, but it requires creating set objects for each client’s list, which is unnecessary repe-
+tition. For this reason, issuperset is better than issubset when you share a set
+object that presumably is the superset.
 
 
 #### Sorting List
