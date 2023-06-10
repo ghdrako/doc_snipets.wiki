@@ -97,3 +97,5 @@ Appending an item to the end | numbers.append (4) | [0, 1, 2, 3, 4]
 Extending the list with multiple items | numbers.extend ([5, 6, 7]) | [0, 1, 2, 3, 4, 5, 6, 7]
 Removing an item by specifying the value | numbers.remove (5) | [0, 1, 2, 3, 4, 6, 7]
 Removing an item at specified index | del numbers [3] | [0, 1, 2, 4, 6, 7]
+
+Lists’ remove method deletes only the first matching item. When you’re removing an item that isn’t in the list , you encounter a ValueError 
