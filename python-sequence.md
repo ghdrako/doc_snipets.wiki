@@ -1,0 +1,44 @@
+sequence
+
+```
+task = (1001, "Laundry", 5)
+task_id = task[0]
+task_title = task[1]
+task_urgency = task[-1]
+```
+unpacking
+```
+task = (1001, "Laundry", 5)
+task_id, task_title, task_urgency = task
+print(task_id, task_title, task_urgency)
+# output: 1001 Laundry 5
+user_data = ("python_user", 35, "male")
+username, age, gender = user_data
+print(username, age, gender)
+# output: python_user 35 male
+```
+
+```
+x0, y0 = (90, 20)
+(x1, y1) = 90, 20
+(x2, y2) = (90, 20)
+assert x0 == x1 == x2 == 90
+assert y0 == y1 == y2 == 20
+```
+
+starred expression -  All items that are not denoted by other variables are captured by the variable.
+```
+a, *b, c = "abcdefg"
+assert b == ['b', 'c', 'd', 'e', 'f']
+
+
+first_score, *scores, last_score = [9.1, 8.9]
+assert scores == []
+```
+
+One assignment can use only one starred expression.
+
+```
+task = (1001, "Laundry", "Wash clothes", "completed")
+task_id, _, _, task_status = task
+```
