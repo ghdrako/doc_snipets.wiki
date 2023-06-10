@@ -1,3 +1,20 @@
+The module venv has a drawback: by default, it uses the systemwide Python. If you want to use a specific version of Python for your project, you should use other virtual environment management tools, such as conda . 
+
+
+```
+mkdir taskier-app
+cd taskier-app
+python3 -m venv taskier-env
+# for Mac:
+$ source taskier-env/bin/activate
+# for Windows:
+> taskier-env\Scripts\activate.bat
+pip install streamlit==1.10.0
+```
+Open the project directory ( taskier_app ) in VSC; press Cmd+Shift+P (Mac) or Ctrl+Shift+P (Windows) to display the command menu; and enter Python: Select Interpreter, which brings up the list of available virtual environments. You should be able to see the virtual environment taskier-env in the list. Select the ' taskier-env ': venv option
+
+
+
 ```
 C:\Projects\python\venv> python -m venv <venv name>
 C:\Projects\python\proj> mkdir <venv name>
