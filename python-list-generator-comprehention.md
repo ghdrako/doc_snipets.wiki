@@ -1,3 +1,20 @@
+
+
+
+
+iteration | comprehension | instance
+--------- | ------------- | ---------
+[expression for item in iterable ] | [] | list
+{key_expr : value_expr for item in iterable } | {:} | dict
+{expression for item in iterable } | {} | set
+
+
+Comprehension is not always the best option. 
+* First if you don’t need to manipulate the items in the iterable, you should consider
+using their constructors directly. In example convert list: ``numbers = [1, 1, 2, 3]``  to set. You an use set comprehension: ``{x for x in numbers}`` but better option is use constructor ''set(numbers)''
+
+* Second, when the comprehension requires complicated expressions or deeply nested for loops, it’s better to use the conventional for-loop approach.
+
 ## list comprehention
 Wyrazenia listowe moga byc uzyte tylko do budowy list
 ### cartesian product
