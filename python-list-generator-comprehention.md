@@ -4,7 +4,7 @@ Wyrazenia listowe moga byc uzyte tylko do budowy list
 ```
 colors = ['black,'white']
 size = ['S','M','L']
-tishorts=[(color,szie) for color in colors 
+tishorts=[(color,size) for color in colors 
                        for size in sizes]
 ```
 
