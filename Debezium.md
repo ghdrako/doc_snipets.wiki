@@ -1,9 +1,14 @@
 
 * https://debezium.io/documentation/reference/2.2/operations/debezium-server.html
+* https://debezium.io/documentation/reference/stable/operations/debezium-server.html
 * https://medium.com/google-cloud/change-data-capture-with-debezium-server-on-gke-from-cloudsql-for-postgresql-to-pub-sub-d1c0b92baa98
 * https://debezium.io/documentation/reference/stable/integrations/serdes.html
 * https://blog.devgenius.io/realtime-change-data-capture-to-bigquery-no-kafka-no-dataflow-fb4a6994441b
 * https://cloud.google.com/dataflow/docs/guides/templates/provided/mysql-change-data-capture-to-bigquery
+Full refresh:
 
+* https://stackoverflow.com/questions/57753480/use-debezium-to-capture-the-existing-data-full-refresh?rq=3
+Postgres:
+* https://debezium.io/documentation/reference/1.4/connectors/postgresql.html
 #### Debezium Server
 The Debezium server is a configurable, ready-to-use application that streams change events from a source database to a variety of messaging infrastructures.
