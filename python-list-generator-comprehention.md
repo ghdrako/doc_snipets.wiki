@@ -16,3 +16,36 @@ tuple(ord(symbol) for symbol in symbols)
 import array
 array.array('I',(ord(symbol) for symbol in symbols))  # pierwszy argument definjuje typ do przechowywania
 ```
+
+## flatten nested list
+```
+flattened_items0 = []
+for task in tasks:
+  for item in task:
+    flattened_items0.append(item)
+assert flattened_items0 == ['Homework', 'Physics and math', 5, 'Laundry', 'Wash clothes', 3, 'Museum', 'Egypt exhibit', 4]
+```
+
+```
+flattened_items1 = [item for task in tasks for item in task]  # outer loop: for task in tasks inner loop: for item in task and output element item
+assert flattened_items0 == flattened_items1
+```
+In this code, the first for loop extracts each task from the list object tasks , and the second for loop extracts each item of the task object.
+The first for refers to the outer one, and the second for refers to the inner one: 
+```
+[expression for iterable in iterables for item in iterable] 
+``` 
+
+### Applying a filtering condition
+```
+filtered_titles0 = []
+for task in tasks:
+  if task.urgency > 3:
+    filtered_titles0.append(task.title)
+assert filtered_titles0 == ['Homework', 'Museum']
+```
+```
+filtered_titles1 = [task.title for task in tasks if task.urgency > 3]
+assert filtered_titles0 == filtered_titles1
+```
+
