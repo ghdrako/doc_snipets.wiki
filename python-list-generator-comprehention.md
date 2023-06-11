@@ -7,6 +7,7 @@ iteration | comprehension | instance
 [expression for item in iterable ] | [] | list
 {key_expr : value_expr for item in iterable } | {:} | dict
 {expression for item in iterable } | {} | set
+(expression for item in iterable) | () | generator
 
 
 Comprehension is not always the best option. 
@@ -32,6 +33,13 @@ tuple(ord(symbol) for symbol in symbols)
 
 import array
 array.array('I',(ord(symbol) for symbol in symbols))  # pierwszy argument definjuje typ do przechowywania
+```
+
+```
+numbers = [1, 2, 3]
+numbers_gen = (x*x for x in numbers)
+print(type(numbers_gen))
+# output: <class 'generator'>
 ```
 
 ## flatten nested list
