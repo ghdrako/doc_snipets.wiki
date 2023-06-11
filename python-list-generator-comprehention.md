@@ -49,3 +49,23 @@ filtered_titles1 = [task.title for task in tasks if task.urgency > 3]
 assert filtered_titles0 == filtered_titles1
 ```
 
+## Dict comprehension
+```
+title_dict0 = {}
+for task in tasks:
+  title_dict0[task.title] = task.description
+
+title_dict1 = {task.title: task.description for task in tasks}
+assert title_dict0 == title_dict1
+```
+
+## Set comprehention
+```
+title_set0 = set() # Creating an empty set requires a set constructor, as there is no literal form for an empty set.
+for task in tasks:
+  title_set0.add(task.title)
+
+title_set1 = {task.title for task in tasks}
+assert title_set0 == title_set1 == {'Homework', 'Laundry', 'Museum'}
+```
+```
