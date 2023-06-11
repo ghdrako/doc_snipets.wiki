@@ -36,6 +36,27 @@ The first for refers to the outer one, and the second for refers to the inner on
 [expression for iterable in iterables for item in iterable] 
 ``` 
 
+3 level
+```
+styles = ['long-sleeve', 'v-neck']
+colors = ['white', 'black']
+sizes = ['L', 'S']
+options = [' '.join([style, color, size]) for style in styles for color in colors for size in sizes]
+```
+in this case more readableis
+```
+options = []
+for style in styles:
+  for color in colors:
+    for size in sizes:
+      option = ' '.join([style, color, size])
+      options.append(option)
+```
+
+
+
+
+
 ### Applying a filtering condition
 ```
 filtered_titles0 = []
