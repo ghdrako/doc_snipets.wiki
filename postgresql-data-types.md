@@ -5,9 +5,15 @@
 select to_date(20230219',YYYYMMDD');
 select to_timestamp('28 Oct 2020 09:36:47 am','DD Mon YYYY HH:MI:SS AM');
 select to_char(clock_change_date, 'Mon DD, YYYY') from clock_change;
+SELECT TO_CHAR('2016-08-12 16:40:32'::TIMESTAMP, 'DD Mon YYYY HH:MI:SSPM');
+SELECT TO_CHAR('2016-08-12 16:40:32'::TIMESTAMP,'"Today is "FMDay", the "DDth" day of the month of "FMMonth" of "YYYY');
+SELECT TO_CHAR('2016-08-12 16:40:32'::TIMESTAMP, 'TMDay, DD" de "TMMonth" del año "YYYY');  -- TM (translation mode) modifier
+--This option uses the localization setting of the server running PostgreSQL or the client connecting to it.
 ```
-
-
+last day of mont
+```
+SELECT (DATE_TRUNC('MONTH', ('201608'||'01')::DATE) + INTERVAL '1 MONTH - 1 day')::DATE;
+```
 
 ### TIMESTAMP and TIMESTAMPTZ
 PostgreSQL provides you with two temporal [data types](https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-data-types/) for handling timestamp:
