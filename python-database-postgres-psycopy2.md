@@ -12,6 +12,7 @@ connection = psycopg2.connect(
 )
 connection.autocommit = True
 ```
+
 ```
 def create_staging_table(cursor) -> None:
     cursor.execute("""
@@ -110,4 +111,21 @@ def copy_stringio(connection, beers: Iterator[Dict[str, Any]]) -> None:
             ))) + '\n')
         csv_file_like_object.seek(0)
         cursor.copy_from(csv_file_like_object, 'staging_beers', sep='|')
+```
+
+```
+import psycopg2
+db_host = 'postgres.server.com'
+db_port = '5432'
+db_un = 'user'
+db_pw = 'password'
+db_name = 'testdb'
+conn = psycopg2.connect("dbname={} host={} user={} password={}".format(
+                         db_name, db_host, db_un, db_pw),
+                         cursor_factory=RealDictCursor)
+cur = conn.cursor()
+sql = 'select * from testtable where id > %s and id < %s'
+args = (1, 4)
+cur.execute(sql, args)
+print(cur.fetchall())
 ```
