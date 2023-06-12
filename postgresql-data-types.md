@@ -1,6 +1,23 @@
 * https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
 
+#### date_trunc('datepart', field)
+datepart: millennium,century,decade,year,quarter,month,week,day,hour,minute,second,milliseconds,microseconds
 
+```
+SELECT DATE_TRUNC('hour', TIMESTAMP '2017-03-17 02:09:30');
+SELECT date_trunc('minute', TIMESTAMP '2017-03-17 02:09:30');
+SELECT
+    date_trunc('month', rental_date) m,
+    COUNT (rental_id)
+FROM
+    rental
+GROUP BY
+    m
+ORDER BY
+    m;
+```
+
+Convert to char
 ```
 select to_date(20230219',YYYYMMDD');
 select to_timestamp('28 Oct 2020 09:36:47 am','DD Mon YYYY HH:MI:SS AM');
