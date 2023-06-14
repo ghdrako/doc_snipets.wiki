@@ -2,7 +2,7 @@
 ```
 firewall-cmd --state
 firewall-cmd --list-services
-
+systemctl status firewalld
 ```
 
 ### Show rules
