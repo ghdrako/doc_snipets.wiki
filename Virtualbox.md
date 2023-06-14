@@ -18,6 +18,18 @@ Note: the difference of ``controlvm vs modifyvm`` is that the first one is for r
 
 ### Network
 * https://www.nakivo.com/blog/virtualbox-network-setting-guide/
+
+ 
+    | VM<->VM | VM->Host | VM<-Host | VM->LAN | VM<-LAN
+--- | ------- | -------- | -------- | ------- | -------
+Not  attached | - | - | - | - | -
+NAT | - | + | Port Forward | + | Port Forward
+NAT Network | + | + | Port Forward | + | Port Forward
+Bridge | + | + | + | + | +
+Internal Network | + | - | - | - | -
+Host-only  | + | + | + | - | -
+
+
 #### Not attached 
 Emulate network connection is missing, much like when you unplug the Ethernet network cable when using a physical network adapter. This mode can be useful for testing. For example, you can enable this network mode for a short time to emulate unplugging the cable. When you disable the Not Attached mode by switching to another network mode, the network connection becomes available again. You can also check whether a DHCP client obtains the IP address correctly, whether the appropriate application can resume downloading after link interruption or packet loss, and so on.
 
