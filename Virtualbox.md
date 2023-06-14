@@ -20,7 +20,7 @@ Note: the difference of ``controlvm vs modifyvm`` is that the first one is for r
 * https://www.nakivo.com/blog/virtualbox-network-setting-guide/
 
  
-    | VM<->VM | VM->Host | VM<-Host | VM->LAN | VM<-LAN
+ Typ   | VM<->VM | VM->Host | VM<-Host | VM->LAN | VM<-LAN
 --- | ------- | -------- | -------- | ------- | -------
 Not  attached | - | - | - | - | -
 NAT | - | + | Port Forward | + | Port Forward
