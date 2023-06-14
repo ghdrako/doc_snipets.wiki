@@ -1,3 +1,13 @@
+```
+#server
+nc -lk 6379
+
+# klient 
+printf "test\n" " nc <ip> 6379
+
+```
+
+
 ### Netcat
 ```
 nc -znvw <ip> <port> # sprawdzenie czy ruch otwarty
