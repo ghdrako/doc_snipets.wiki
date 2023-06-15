@@ -208,3 +208,65 @@ gcloud sql import sql db2-lab-biz-gcp-pr "gs://migracja-lab/Cloud_SQL_Export_202
 ```
 gcloud sql import csv <instance_name>-gs://<backet_name>/<PATH>/TGEN008#A.gz --database=ebkdb --table=aci_tmp_db.e008 --fields-terminated-by="3B" --user=ebkadm --project dev-biz-acpkk-gcp-pr --escape="5C"
 ```
+
+* https://www.labnol.org/code/20093-import-into-google-sql-from-cloud-storage
+```
+function uploadtoCloudSQL() {
+  // Written by Amit Agarwal amit@labnol.org
+  // Web: www.ctrlq.org
+
+  var service = getService();
+
+  if (!service.hasAccess()) {
+    Logger.log(service.getAuthorizationUrl());
+    return;
+  }
+
+  var token = service.getAccessToken();
+
+  // Getting list of files to be processed
+  var result = JSON.parse(
+    UrlFetchApp.fetch('https://www.googleapis.com/storage/v1/b/BUCKET_NAME/o', {
+      method: 'GET',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    }).getContentText()
+  );
+
+  for (var i = 0; i < result.items.length; i++) {
+    if (result.items[i].name.indexOf('.') !== -1) {
+      files.push(result.items[i].name);
+    }
+  }
+
+  for (var f = 0; f < files.length; f++) {
+    var path = files[f].split('/');
+
+    var payload =
+      '{"importContext" : { "csvImportOptions": {"table":"MY_TABLE"}, "fileType": "CSV", "database": "MY_DATABASE", "uri": "gs://BUCKET_NAME/FOLDER/CSVFILE"}}'
+        .replace('FOLDER', path[0])
+        .replace('CSVFILE', path[1]);
+
+    UrlFetchApp.fetch('https://www.googleapis.com/sql/v1beta4/projects/PROJECT/instances/INSTANCE/import', {
+      method: 'POST',
+      contentType: 'application/json',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+      payload: payload,
+      muteHttpExceptions: true,
+    });
+
+    UrlFetchApp.fetch('https://www.googleapis.com/storage/v1/b/BUCKET_NAME/o/' + encodeURIComponent(files[f]), {
+      method: 'DELETE',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    });
+
+    // Wait for the previous import job to end
+    Utilities.sleep(5000);
+  }
+}
+```
