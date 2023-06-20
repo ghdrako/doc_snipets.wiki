@@ -1,3 +1,8 @@
+```
+sudo tcpdump -vv host 10.231.62.240   # czy przychodzi ruch  hosta
+sudo tcpdump -vvnn net 10.231.62.0/24 # czy przhychodzi ruch z sieci
+```
+
 Filter incoming (on interface) traffic (specific ip:port)
 ```
 tcpdump -ne -i eth0 -Q in host 192.168.252.1 and port 443
