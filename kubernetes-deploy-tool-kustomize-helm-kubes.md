@@ -14,6 +14,9 @@ customize and apply Kubernetes resources in a template-less way.
 resource files (no special characters or placeholders are required) and create
 a kustomization.yaml file where resources and customizations are
 declared.**
+
+Kustomize has the concept of bases and overlays. A base is a directory with a kustomization.yaml file, which contains a set of Kubernetes resources such as deployments, configMaps, services, etc., and associated customization. Overlays directories contain environment-specific changes. It may be a name prefix, replica count, a new image tag, or other changes.
+
 ```
 kubectl apply --dry-run=client -o yaml -k ./ 
 kustomize build
@@ -45,3 +48,202 @@ Kustomize supports the usage of JSON Patch to modify any Kubernetes resource def
 * Try to keep the common values like namespace, common metadata in the base file.
 * Follow standard directory structure, using bases/ for base files and patches/ or overlays/ for environment-specific files.
 * While developing or before pushing to git, run ``kubectl kustomize cfg fmt file_name`` to format the file and set the indentation right.
+
+
+#### Example
+* https://antonputra.com/kubernetes/kubernetes-kustomize-tutorial/#kustomize-image-name-or-tag
+* https://github.com/wings-software/harness-docs/tree/main/kustomize/helloWorld
+
+##### Basic
+Kustomize uses an entry file called kustomization.yaml to manage a collection of resource files. You can manually create this file in the same directory as your resource yaml files or use the following command:
+```
+kustomize init
+```
+It will generate a basic file kustomization.yaml with the following content
+```
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+```
+in directory we have:
+```
+$cat pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+spec:
+  containers:
+  - name: app
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 80
+```
+```
+$cat service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+spec:
+  selector:
+    app: app
+  ports:
+  - port: 80
+    targetPort: 80
+```
+These resource can then be referenced in the kustomization.yaml.
+```
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- pod.yaml
+- service.yaml
+```
+Now we can:
+```
+kustomize build
+kustomize build | kubectl apply -f -
+```
+In comparison to the pure yaml files the output of kustomize brings some advantages:
+* The resources are reformatted and combined in a specific order
+* This means the output is always reproducible regardless of what order we add the resources in the kustomization.yaml or if we use different formats or indentations in the different yaml files
+* The output can then be saved in a new file e.g. to be used in a [GitOps Workflow](https://www.gitops.tech/)
+Note The file reference to recource in kustomization.yaml is not limited to local files but can also reference files which are available via http(s), e.g. if they are located in a different repository or are provided by a 3rd party instance.
+```
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.1/deploy/static/provider/cloud/deploy.yaml
+```
+
+##### [ConfigMaps and Secrets](https://www.innoq.com/en/blog/kustomize-introduction/#configmapsandsecrets)
+Kustomize provides some generators to create a ConfigMap or Secret resource for us based on some input key/values.
+
+In the simplest form we can use a generator and just inline the key/values in the kustomization.yaml like this:
+```
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+configMapGenerator:
+- name: app-cm
+  literals:
+  - MY_CONFIG_1=config one
+  - MY_CONFIG_2=config two
+```
+With this configuration, Kustomize will generate a ConfigMap resource when running the build command and we get this result:
+```
+> kustomize build
+
+apiVersion: v1
+data:
+  MY_CONFIG_1: config one
+  MY_CONFIG_2: config two
+kind: ConfigMap
+metadata:
+  name: app-cm-624tfbcc9t
+```
+Generated resource has the name as defined in the kustomization.yaml but with an added suffix. This fingerprint is based on the hashed content of the ConfigMap and is per default activated in Kustomize. This can help to avoid accidentally overriding an existing ConfigMap. It would also automatically restart all pods linked to the ConfigMap as the reference changes. If we reference the ConfigMap in other resources, Kustomize takes care that the suffix is added correctly in all these places.
+
+Add config map to pod.yaml:
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+spec:
+  containers:
+  - name: app
+    envFrom:
+    - configMapRef:
+        name: app-cm
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 80
+```
+ we see the reference to the ConfigMap gets automatically updated in the Pod definition - with specific suffix
+```
+> kustomize build
+
+apiVersion: v1
+data:
+  MY_CONFIG_1: config one
+  MY_CONFIG_2: config two
+kind: ConfigMap
+metadata:
+  name: app-cm-624tfbcc9t     
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+spec:
+  containers:
+  - envFrom:
+    - configMapRef:
+        name: app-cm-624tfbcc9t
+    - secretRef:
+        name: app-secret-78585fhggh
+    image: nginx:1.14.2
+    name: app
+    ports:
+    - containerPort: 80
+```
+
+#####  create a Secret by using the secretGenerator
+Let’s create a Secret but instead of inline key/values, we let Kustomize read them from a properties file. The properties file secrets.properties look like this:
+```
+MY_SECRET=very secret
+```
+We then can configure the generator in kustomization.yaml to read the properties
+```
+secretGenerator:
+- name: app-secret
+  envs:
+  - secrets.properties
+```
+When running the build we get the following output
+```
+> kustomize build
+
+apiVersion: v1
+data:
+  MY_CONFIG_1: config one
+  MY_CONFIG_2: config two
+kind: ConfigMap
+metadata:
+  name: app-cm-624tfbcc9t
+---
+apiVersion: v1
+data:
+  MY_SECRET: dmVyeSBzZWNyZXQ=
+kind: Secret
+metadata:
+  name: app-secret-78585fhggh
+type: Opaque
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+spec:
+  containers:
+  - envFrom:
+    - configMapRef:
+        name: app-cm-624tfbcc9t
+    - secretRef:
+        name: app-secret-78585fhggh
+    image: nginx:1.14.2
+    name: app
+    ports:
+    - containerPort: 80
+```
+Additionally, there are configuration parameters that we can set to manipulate the generation of ConfigMaps and Secrets. A block can be added to the kustomization.yaml like this:
+```
+...
+generatorOptions:
+  labels: # adds labels to the generated resources
+    my.label: mylabel
+  annotations: # adds annotations to the generated resources
+    my.annotation: myannotation
+  disableNameSuffixHash: true # disables the suffix generation
+  immutable: true # marks the resources as immutable
+```
