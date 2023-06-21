@@ -1,10 +1,11 @@
-kubectl
-kustomize
-helm
-kubes
+* kubectl
+* kustomize
+* helm
+* kubes
 
 
 ### kustomize
+* https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
 Kustomize is a CLI tool, integrated within ``kubectl`` tool to manage,
 customize and apply Kubernetes resources in a template-less way.
 
