@@ -3,7 +3,7 @@
 nc -lk 6379
 
 # klient 
-printf "test\n" " nc <ip> 6379
+printf "test\n" | nc <ip> 6379
 
 ```
 
