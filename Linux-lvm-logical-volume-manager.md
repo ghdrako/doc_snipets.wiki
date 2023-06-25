@@ -1,0 +1,2 @@
+
+pvmdisplay --maps --foreign --readonly
