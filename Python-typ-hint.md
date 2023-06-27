@@ -17,3 +17,14 @@ def generate_stats(measures: Sequence[float]) -> tuple[float, float]:
 set[int | str]
 para0: int | float | str | list
 ```
+
+Container type | Code examples | Explanation 
+-------------- | ------------- | -------
+list | list[str] | A list of str objects 
+list | list[int] | A list of int objects 
+tuple | tuple[float, int] | A tuple of a float object and an int object 
+Tuple | tuple[float, ...] | A tuple of multiple float objects
+dict | dict[int, str] | A dict of keys using int objects and values using str objects 
+dicta | dict[int, list[int]] | A dict of keys using int objects and values using list objects of int objects 
+set | set[int] | A set of int objects 
+set | set[str] | A set of str objects Listing
