@@ -83,3 +83,27 @@ def quotient(dividend, divisor, taking_int=False):
     result = int(result)  
   return result
 ```
+
+```
+def get_mean(data):
+ return "mean of the data" 
+def get_min(data):
+ return "min of the data" 
+def get_max(data):
+ return "max of the data" 
+def process_data(data, action):
+ if action == "mean":
+ processed = get_mean(data)  elif action == "min":
+ processed = get_min(data)  elif action == "max":
+ processed = get_max(data)  else:
+ processed = "error in action"  return processed
+```
+```
+actions = {"mean": get_mean, "min": get_min, "max": get_max} 
+def fallback_action(data):  
+  return "error in action" 
+def process_data(data, action):
+  calculation = actions.get(action, fallback_action)  
+  processed = calculation(data)  
+  return processed
+```
