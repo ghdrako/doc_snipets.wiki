@@ -20,3 +20,33 @@ Order placingparameters
 def example(arg0, arg1, *args, kwarg0, kwarg1, **kwargs):
   pass
 ```
+### docstring
+```
+>>> help(isinstance)
+>>> print(isinstance.__doc__)
+```
+A function’s docstring in Google style. Three elements are required: summary, parameters, and return value. If the function raises any exception, it needs to be specified too.
+```
+def example(param0, param1):
+  """ 
+  This is an example function docstring.
+  Args:
+    param0:
+    param1:
+  Returns:
+  Describe the return value Raises:
+  Describe any Exception 
+  """ 
+```
+A function’s docstring in the reST style used by PyCharm. 
+The key elements are the same as docstrings in other styles: summary, parameters, return value, and exceptions (where applicable).
+```
+def example(param0, param1):
+  """ 
+  This is an example function docstring.
+    :param param0:
+    :param param1:
+    :return:
+    :raises: 
+  """
+```
