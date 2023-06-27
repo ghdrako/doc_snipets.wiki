@@ -112,3 +112,4 @@ numbers_str = ["1.23", "4.56", "7.89"]
 numbers = list(map(float, numbers_str)) 
 assert numbers == [1.23, 4.56, 7.89]
 ```
+The map function can take more than one iterable. When there are multiple iterables, the items from each iterable are sent to the mapping function based on the order of the iterables.
