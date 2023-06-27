@@ -107,3 +107,8 @@ def process_data(data, action):
   processed = calculation(data)  
   return processed
 ```
+```
+numbers_str = ["1.23", "4.56", "7.89"] 
+numbers = list(map(float, numbers_str)) 
+assert numbers == [1.23, 4.56, 7.89]
+```
