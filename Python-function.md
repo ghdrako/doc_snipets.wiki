@@ -1,7 +1,15 @@
 ### Reurning multiple values
 when we appear to return multiple values in a function definition, we’re returning a single vari able that is a tuple object consisting of these values.
-```
 
+You can apply the tuple unpacking technique to using the multiple values returned from a function, which is a concise,
+```
+from statistics import mean, stdev 
+def generate_stats(measures):
+  measure_mean = mean(measures)  
+  measure_std = stdev(measures)  
+  return measure_mean, measure_std
+
+m_mean, m_std = generate_stats(measures)
 ```
 
 ### *arg
