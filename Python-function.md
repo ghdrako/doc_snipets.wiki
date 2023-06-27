@@ -1,3 +1,9 @@
+### Reurning multiple values
+when we appear to return multiple values in a function definition, we’re returning a single vari able that is a tuple object consisting of these values.
+```
+
+```
+
 ### *arg
 ```
 def stringify(*items): 
