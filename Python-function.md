@@ -1,6 +1,6 @@
 ### Reurning multiple values
 when we appear to return multiple values in a function definition, we’re returning a single vari able that is a tuple object consisting of these values.
-
+W
 You can apply the tuple unpacking technique to using the multiple values returned from a function, which is a concise,
 ```
 from statistics import mean, stdev 
@@ -113,3 +113,6 @@ numbers = list(map(float, numbers_str))
 assert numbers == [1.23, 4.56, 7.89]
 ```
 The map function can take more than one iterable. When there are multiple iterables, the items from each iterable are sent to the mapping function based on the order of the iterables.
+```
+numbers_list = [float(x) for x in numbers_str
+```
