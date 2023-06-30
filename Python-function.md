@@ -1,3 +1,21 @@
+### Indepotent function
+```
+from copy import copy
+def better_total(values: list, new_value: int) -> int:
+  temp_list = copy(values)  # makes a copy of the values parameter, creating a new list variable temp_list independent of the one referenced by the values_2 list.
+  temp_list.append(new_value)
+  return sum(temp_list)
+
+values_2 = [1, 2, 3]
+total_2 = better_total(values_2, 4)
+print(f"values_2 unchanged: {values_2}")
+print(f"total_2 is as expected: {total_2}")
+
+# output
+values_2 unchanged: [1, 2, 3]
+total_2 is as expected: 10
+```
+
 ### Reurning multiple values
 when we appear to return multiple values in a function definition, we’re returning a single vari able that is a tuple object consisting of these values.
 W
