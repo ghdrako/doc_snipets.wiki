@@ -7,3 +7,15 @@ class Task:
 task = Task() # output: Creating an instance of Task class
 ```
 The construction involves the sequential automatic invocation of two special methods under the hood: ``__new__`` and ``__init__``. The ``__new__`` method creates and returns (boldfaced) the new instance object, and the ``__init__`` method doesn’t return anything. The reason for this difference in returning a value is that after you call ``__new__``, you need to refer to the instance object that you just created. Thus, if the ``__new__`` method doesn’t return that new instance object, you can’t access and use it. By contrast, the ``__init__`` method takes self as an argument; it refers to the new instance and manipulates the instance in-place.
+
+#### Instantiation 
+task = Task() 
+#### Detailed instantiation process
+* Create the new instance object
+```
+ask = Task.__new__(Task)
+```
+* Complete the initialization process.
+```
+Task.__init__(task) # return None
+```
