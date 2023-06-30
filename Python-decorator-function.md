@@ -28,3 +28,14 @@ When we define the inner function, we shouldn’t forget to add the return state
 
 When we want to apply operations after calling the decorated function, we use a temporary variable to store the return value.
 After the extra operations, we return this variable. This is exactly what we did for the logging_time function
+
+```
+def timing_decorator(func):
+  def wrapper(delay):
+    start_time = time()
+    print("starting timing")
+    result = func(delay)
+    print(f"task elapsed time: {time() - start_time}")
+    return result
+  return wrapper
+```
