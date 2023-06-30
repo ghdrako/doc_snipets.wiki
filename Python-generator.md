@@ -24,3 +24,5 @@ squares_gen = perfect_squares(upper_limit)
 
 print(squares_gen.__sizeof__())
 ```
+The reason why it’s much smaller is that it needs to know only its current state;
+when it needs the next item, it can start from its current state and create the next item. By contrast, the list object needs to load all its items up front before it can use the
