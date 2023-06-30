@@ -26,6 +26,16 @@ tishorts=[(color,size) for color in colors
                        for size in sizes]
 ```
 
+### count elements
+```
+total_employees = len(employees)
+total_parttime_employees = len([employee for employee in employees if employee.part_time]) 
+total_managers = sum([employee for employee in employees if employee.manager])
+
+# using sum and generator
+total_parttime_employees = sum(employee for employee in employees if employee.part_time) 
+total_managers = sum(employee for employee in employees if employee.manager)
+```
 ## generator comprehention
 ```
 symbols='$#@!'
@@ -42,6 +52,25 @@ print(type(numbers_gen))
 # output: <class 'generator'>
 ```
 
+ You can't use len() with a generator expression, but you can use sum():
+```
+>>> len(1 for x in range(20) if x > 8)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: object of type 'generator' has no len()
+>>> sum(1 for x in range(20) if x > 8)
+11
+```
+pass a generator expression to sum() which avoids having to create a temporary list, the sum() idiom also works when you don't necessarily want every item in the sequence to be counted. 
+```
+sum(c.isupper() for c in 'Hello, WORLD')
+sum(len(s) > 3 for s in 'a bb ccc d eeee ff gggg'.split())
+```
+You can implement these with list comprehensions too, but it just feels clunky, and of course there's that wasted memory and wasted time of creating a list that isn't needed: 
+```
+len([c for c in 'Hello, WORLD' if c.isupper()])
+len([s for s in 'a bb ccc d eeee ff gggg'.split() if len(s) > 3])
+```
 ## flatten nested list
 ```
 flattened_items0 = []
