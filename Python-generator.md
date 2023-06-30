@@ -43,4 +43,8 @@ Instead of using the yield keyword in a generator function, a generator expressi
 Let’s calculate the sum for the generator expression:
 >>> sum_gen_exp = sum(squares_gen_exp) >>> sum_gen_exp 333332833333499986
 ```
-
+The sum iswithout first 3 item switch co sumę by next
+```
+>>> sum(x*x for x in range(4)) 
+14
+```
