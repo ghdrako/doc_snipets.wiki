@@ -1,5 +1,19 @@
 ```
 try:
+  # code that might raise an exception
+except Exception as e:
+  # code that executes if an exception occurs
+else:
+  # code that executes if no exception occurs (optional)
+finally:
+  # code that executes whether an exception occurs or not (optional)
+```
+
+
+
+
+```
+try:
   print(5/0)
 except ZeroDivisionError:
   print("You can't divide by zero!")
