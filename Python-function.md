@@ -12,6 +12,25 @@ def generate_stats(measures):
 m_mean, m_std = generate_stats(measures)
 ```
 
+
+```
+from typing import Tuple
+def split_fullname(full_name: str) -> Tuple[str, str, str]:
+  fname = mname = lname = ""
+  parts = full_name.split()
+  if len(parts) >= 1:
+    fname = parts[0]
+  if len(parts) >= 2:
+    mname = parts[1]
+  if len(parts) == 3:
+    lname = parts[2]
+  if not lname:
+    mname, lname = (lname, mname)
+  return (fname, mname, lname)
+# use case
+fname, mname, lname = split_fullname("John James Smith")
+```
+
 ### *arg
 ```
 def stringify(*items): 
@@ -23,6 +42,12 @@ all the positional arguments are packed into a tuple object named items. Thus, w
 def stringify_a(item0, *items):
   print(item0, items)
 ```
+
+```
+def full_name(fname, *names):
+  return " ".join([fname, *names]
+```
+
 ### **kwarg
 the variable number of keyword arguments is packed into a single object: dict.
 ```
