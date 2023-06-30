@@ -8,3 +8,10 @@ def perfect_squares(limit):
 The perfect_squares function is a generator function. By calling this function with upper_limit, we’re creating a generator named squares_gen.
 
 The most significant feature to observe is the yield keyword, which is the hallmark of a generator function. Whenever the operation executes to the yield line, it provides the item n * n. The coolest thing about a generator is the fact that it remembers which item it should yield next.
+
+Every next(squares_gen) call reinstates the exe-cution of the generator, starting from where it was left: the line following the last yield execution. As the yield statement is part of the while loop, the loop runs con-tinuously, and each loop encounters the yield term once. When the loop is termi-nated, all the items are yielded, the generator is exhausted, and we’re done with the iteration.
+
+REMINDER When you call next on iterators manually, you’ll encounter the StopIteration exception.
+
+
+As an important conception, yield is different from return, which terminates the cur-rent execution and gives control back to the caller. By contrast, yield pauses the cur-rent execution and gives control back to the caller temporarily. When requested, it continues the execution.
