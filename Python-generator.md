@@ -18,5 +18,7 @@ As an important conception, yield is different from return, which terminates the
 
 The most important feature of a generator is that it renders an item when it’s asked to do so. Related to this feature is a computer programming concept called lazy evaluation, in which specific operations or variables aren’t evaluated until the need arises. In terms of generators, they don’t create all the items in the first place. Instead, a generator creates the next item only when it’s called on.
 ```
-squares_gen = perfect_squares(upper_limit) print(squares_gen.__sizeof__())
+squares_gen = perfect_squares(upper_limit) 
+
+print(squares_gen.__sizeof__())
 ```
