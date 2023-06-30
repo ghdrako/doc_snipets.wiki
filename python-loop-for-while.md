@@ -29,7 +29,12 @@ counter matches each item’s index, so the first item has a counter of 0. Notab
 enumerate function takes an optional argument, start , which allows you to set the
 number for the first item. In our case, we want to start the counting from 1, so we set
 start=1 in the enumerate function.
-
+```
+table = [[12, 11, 4], [3, 22, 105], [0, 47, 31]]
+for row_index, row in enumerate(table):
+  for column_index, item in enumerate(row):
+    process_item(row_index, column_index, item)
+```
 ### Reversing items with reversed
 ```
 for task_i in range(len(tasks)):
