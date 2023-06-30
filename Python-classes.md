@@ -13,7 +13,7 @@ task = Task()
 #### Detailed instantiation process
 * Create the new instance object
 ```
-ask = Task.__new__(Task)
+task = Task.__new__(Task)
 ```
 * Complete the initialization process.
 ```
