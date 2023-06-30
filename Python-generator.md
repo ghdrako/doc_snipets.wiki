@@ -26,3 +26,21 @@ print(squares_gen.__sizeof__())
 ```
 The reason why it’s much smaller is that it needs to know only its current state;
 when it needs the next item, it can start from its current state and create the next item. By contrast, the list object needs to load all its items up front before it can use the
+
+#### Using generator expressions
+```
+(expression for x in iterable)
+
+>>> squares_gen_exp = (x * x for x in range(1, upper_limit)) 
+>>> squares_gen_exp <generator object <genexpr> at 0x7f89a8111f50>
+
+```
+Instead of using the yield keyword in a generator function, a generator expression uses an expression directly to denote what the data should render.
+```
+>>> next(squares_gen_exp) 1 
+>>> next(squares_gen_exp) 4 
+>>> next(squares_gen_exp) 9 
+Let’s calculate the sum for the generator expression:
+>>> sum_gen_exp = sum(squares_gen_exp) >>> sum_gen_exp 333332833333499986
+```
+
