@@ -19,3 +19,5 @@ task = Task.__new__(Task)
 ```
 Task.__init__(task) # return None
 ```
+
+From the syntax perspective, we’re not obligated to use self in ``__init__``. But we should use self anyway; using self in ``__init__`` is a conven-tion, and every Python programmer should respect this convention.
