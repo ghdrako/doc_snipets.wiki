@@ -32,7 +32,7 @@ def flat_map(f, xs):
         ys.extend(f(x))
     return ys
 ```
-#### List comprehension 
+#### List comprehension - best solution
 ```
 flat_map = lambda f, xs: [y for ys in xs for y in f(ys)]
 [filename for path in dirs for filename in os.listdir(path)]
