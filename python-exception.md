@@ -27,6 +27,25 @@ except ZeroDivisionError as ex:
 print(f"Is an instance of ZeroDivisionError? {isinstance(ex, ZeroDivisionError)}")
 ```
 
+
+#### Raising exception
+```
+def range_check_user_input(value):
+  if not 0 < value <= 100:
+    raise ValueError("value range exceeded", value)
+  # additional functionality
+
+def get_data_from_user():
+  # initialization and gather user input
+  try:
+    range_check_user_input(value)
+  except ValueError as e:
+    print(e)
+  # restart code to get user input
+
+```
+
+
 To supply a custom message to the exception, we use the format raise ExceptionClass("custom message") . A few
 examples follow:
 ```
@@ -53,6 +72,10 @@ def upload_file(file_path):
   else:
     print(f"Processing the file at {file_path}")
 ```
+
+
+
+
 
 
 #### loging exception message
