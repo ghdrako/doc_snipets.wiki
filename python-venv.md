@@ -82,6 +82,39 @@ deactivate
 ```
 pip install -r requirements.txt
 ```
+
+for Python 3, on Unix-like systems it’s:
+```
+pyvenv <directory_name>
+```
+and for Python 3 on Windows:
+```
+pyvenv.py <directory_name>
+```
+
+The virtual environment has its own site-packages directory, but shares the standard library and whatever Python binary you pointed
+it at during creation.
+
+This creates a new directory with everything the virtual environment needs: lib
+(Lib on Windows) and include subdirectories for supporting library files, and a
+bin subdirectory (Scripts on Windows) with scripts to manage the virtual
+environment and a symbolic link to the appropriate Python binary. It also installs
+the pip and setuptools modules in the virtual environment so that you can easily
+install additional packages.
+Once the virtual environment has been created, you’ll need to navigate into that
+directory and “activate” the virtual environment by running a small shell script.
+This script tweaks the environment variables necessary to use the virtual
+environment’s Python and site-packages. If you use the Bash shell, you’ll run:
+```
+source bin/activate
+```
+Windows users will run:
+```
+Scripts\activate.bat
+```
+When you are done working in that virtual environment, the deactivate command
+will revert to using the default Python again.
+
 ---
 ### pipenv
 After installing via package manager (homebrew, apt, dnf, etc.) or pip installing into an existing Python environment (recommended to install as a user-level utility, as with virtualenv), we can create a new pipenv project in our project directory with
