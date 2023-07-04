@@ -1,3 +1,83 @@
+* https://jonmce.medium.com/what-the-heck-is-a-lateral-join-anyway-4c3345b94a63
+
+A LATERAL join is more like a [correlated subquery](https://en.wikipedia.org/wiki/Correlated_subquery), not a plain subquery, in that expressions to the right of a LATERAL join are evaluated once for each row left of it - just like a correlated subquery - while a plain subquery (table expression) is evaluated once only. (The query planner has ways to optimize performance for either, though.)
+```
+SELECT id,
+       email,
+       name
+FROM   users u
+INNER JOIN LATERAL
+--      below is the lateral join subquery 
+       ( SELECT name
+         FROM   profiles p
+         WHERE  u.id = p.user_id) profiles ON true;
+```
+*  notice that the join condition that combines each table is described in the subquery's WHERE clause
+
+The rows are joined when u.id (from the outer query’s users table) matches p.user_id (from the subquery’s profiles table). Normally, a subquery can’t reference outer query columns, but this is exactly what the lateral keyword enables.
+
+You can rewrite a lateral join without using the JOIN keyword, which allows you to omit the ON true altogether.
+```
+SELECT id,
+       email,
+       NAME
+FROM   users u,
+       LATERAL
+--     below is the lateral join subquery 
+       ( SELECT name
+         FROM   profiles p
+         WHERE  u.id = p.user_id) profiles;
+```
+
+This syntax implies that you are using an inner join, so the previous syntax is required if you’d like to use a left join.
+
+In cases of one-to-many relationships, lateral joins can produce similar results to window functions, with the advantages of a cleaner syntax and improved performance.
+
+Consider a table relationship where every user can have zero or more blog posts, and you need to write a query that returns only two posts per user.
+
+For this query, you could write a verbose window function or a syntactically brief lateral join.
+
+Here’s the window function:
+```
+SELECT id,
+       title
+FROM users u
+   LEFT JOIN (
+      SELECT user_id,
+             title,
+             ROW_NUMBER() OVER(PARTITION BY user_id) as blog_number
+      FROM blog_posts ) bp
+      ON u.id = bp.user_id
+WHERE blog_number < 3;
+```
+And here’s the lateral join:
+```
+SELECT id,
+       title
+FROM   users u
+       LEFT JOIN LATERAL
+--     below is the lateral join subquery
+       (
+              SELECT title
+              FROM   blog_posts bp
+              WHERE  u.id = bp.user_id 
+              LIMIT 2) blogs ON true;
+```
+For each row in users execute subquery after LATERAL keyword and limit the result of each subquery by logic ``LIMIT 2``. And append the result of each subquery to create the final output
+
+
+
+Limiting the window function results requires first ranking each blog post by user, then later limiting the result set (based on the ranking) from within the WHERE clause of the outer query. By contrast, in the lateral join, you limit the result set directly in the subquery:
+```
+WHERE  u.id = bp.user_id LIMIT 2
+```
+
+Lateral joins are often described as for loops for SQL tables. That’s because the underlying logic of a lateral join follows this pattern: _For each row in the left-hand table, perform the right-hand subquery, which is a correlated subquery that can cross-reference field values in the outer query._
+
+
+
+
+
 sql lateral join
 
 
