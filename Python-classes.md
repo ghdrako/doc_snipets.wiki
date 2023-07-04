@@ -32,3 +32,29 @@ class Task:
 
 task = Task("Laundry", "Wash clothes", 3)
 ```
+To inspect the new instance’s attributes, you can check the instance’s special attribute ``__dict__``.
+```
+print(task.__dict__) 
+# output: {'title': 'Laundry', 'desc':
+```
+
+#### Instance method
+The hallmark of an instance method is that you set self as its first parametr. 
+```
+class <name>:
+ def instance_method(self, arg1, arg2, arg3):
+
+
+instance.instance_method(arg0, arg1, arg2)
+```
+#### Static method
+To define a static method, we use the static-method decorator for the function within the body of the class.
+```
+from datetime import datetime 
+class Task:
+  @staticmethod  
+  def get_timestamp():
+    now = datetime.now()  
+    timestamp = now.strftime("%b %d %Y, %H:%M")  
+    return timestamp
+```
