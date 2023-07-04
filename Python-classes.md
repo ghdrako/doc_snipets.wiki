@@ -147,3 +147,12 @@ __repr__ is the method to use when you try to inspect an instance in an interact
 
 The string provided by __repr__ is intended for debugging and development, so it’s for developers. Specifically, developers should be able to construct an instance literally from the string.
 
+### Class for enumerations
+```
+from enum import Enum 
+class Direction(Enum):
+  NORTH = 0  
+  SOUTH = 1  
+  EAST = 2  
+  WEST = 3 
+```
