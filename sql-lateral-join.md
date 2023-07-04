@@ -122,3 +122,67 @@ DEPTNO ENAME
 20     FORD
 20     JOHN
 ```
+
+
+
+Example
+* https://www.cybertec-postgresql.com/en/understanding-lateral-joins-in-postgresql/
+```
+CREATE TABLE t_product AS
+    SELECT   id AS product_id,
+             id * 10 * random() AS price,
+             'product ' || id AS product
+    FROM generate_series(1, 1000) AS id;
+ 
+CREATE TABLE t_wishlist
+(
+    wishlist_id        int,
+    username           text,
+    desired_price      numeric
+);
+ 
+INSERT INTO t_wishlist VALUES
+    (1, 'hans', '450'),
+    (2, 'joe', '60'),
+    (3, 'jane', '1500')
+;
+```
+Suppose we wanted to find the top three products for every wish, in pseudo-code:
+```
+for x in wishlist
+loop      
+  for y in products order by price desc      
+  loop           
+    found++           
+    if found <= 3           
+    then               
+      return row           
+    else               
+     jump to next wish           
+    end      
+  end loop
+end loop
+```
+
+done using a LATERAL-join:
+```
+SELECT        *
+FROM      t_wishlist AS w,    
+LATERAL  (SELECT      *        
+          FROM       t_product AS p        
+          WHERE       p.price < w.desired_price        
+          ORDER BY p.price DESC        LIMIT 3       ) AS x
+ORDER BY wishlist_id, price DESC;
+```
+ The FROM-clause is the “outer loop” in our pseudo code and the LATERAL can be seen as the “inner loop”.
+
+
+</div></div><!--EndFragment-->
+</body>
+</html>
+-- | --
+
+
+</div></div><!--EndFragment-->
+</body>
+</html>
