@@ -60,3 +60,29 @@ cp abc3.sh def3.sh
 $ chmod +x list1.sh
 $ ./list1.sh
 ```
+
+Reverse column order
+```
+$ cat namepairs.csv
+Jane,Smith
+Dave,Jones
+Sara,Edwards
+
+
+$ inputfile="namepairs.csv"
+$ outputfile="reversenames.csv"
+$ fnames="fnames"
+$ lnames="lnames"
+$ cat $inputfile|cut -d"," -f1 > $fnames
+$ cat $inputfile|cut -d"," -f2 > $lnames
+$ paste -d"," $lnames $fnames > $outputfile
+
+$ cat $outputfile
+Smith,Jane
+Jones,Dave
+Edwards,Sara
+```
+Simples solution using awk:
+```
+cat namepairs.txt |awk -F"," '{print $2 "," $1}'
+```
