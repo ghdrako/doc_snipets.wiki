@@ -38,3 +38,25 @@ $ echo "newFileName: $newFileName"
 newFileName: 06.22.04p.vp.12
 ```
 
+#### paste -  combine two files in a “pairwise” fashion
+```
+$ cat list1
+cp abc.sh
+cp abc2.sh
+cp abc3.sh
+
+$ cat list2
+def.sh
+def2.sh
+def3.sh
+
+$ paste list1 list2 >list1.sh
+
+$ cat list1.sh
+cp abc.sh def.sh
+cp abc2.sh def2.sh
+cp abc3.sh def3.sh 
+
+$ chmod +x list1.sh
+$ ./list1.sh
+```
