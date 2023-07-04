@@ -205,6 +205,7 @@ gcloud sql import sql db2-lab-biz-gcp-pr "gs://migracja-lab/Cloud_SQL_Export_202
 
 #### Export/Import csv
 * https://cloud.google.com/sql/docs/mysql/import-export/import-export-csv
+* https://cloud.google.com/sql/docs/postgres/import-export/import-export-csv
 ```
 gcloud sql import csv <instance_name>-gs://<backet_name>/<PATH>/TGEN008#A.gz --database=ebkdb --table=aci_tmp_db.e008 --fields-terminated-by="3B" --user=ebkadm --project dev-biz-acpkk-gcp-pr --escape="5C"
 ```
