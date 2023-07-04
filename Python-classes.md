@@ -62,6 +62,8 @@ To call this method, we use the follow-ing pattern: ``CustomClass.static_method(
 
 when you need to define utility-related methods that are inde-pendent of any instance object, you should use the @staticmethod decorator to cre-ate static methods.
 
+In general, I recommend that you place a static method outside a class if it addresses a more general utility functionality than a class should handle. Taking the data processing library pandas as an example, the core data models are Series and DataFrame classes. One utility function, to_datetime, converts data to a date object. This function addresses a more general need; thus, it’s not imple-mented as a static method within Series or DataFrame.
+
 #### Class method
 The first hallmark of a class method is that you use ``cls`` as its first parameter. Like self in an instance method, cls is not a keyword, and you can give this argument other applicable names, but it’s a convention to name it ``cls``, and every Python programmer should respect this convention.
 
@@ -89,4 +91,8 @@ task = Task(task_dict["title"], task_dict["desc"], task_dict["urgency"])
 # create obiect from dicta using class method
 task = Task.task_from_dict(task_dict)
 ```
+
+From a general perspective, a class method is used mostly as a factory method, meaning that this kind of method is used to create an instance object from a particular form of data.
+
+The DataFrame is a spreadsheet-like data model in the pandas library. It has a couple of class methods—from_dict and from_records—that you can use to construct instance objects of the DataFrame class.
 
