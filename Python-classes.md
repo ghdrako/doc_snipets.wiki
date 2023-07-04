@@ -64,3 +64,23 @@ when you need to define utility-related methods that are inde-pendent of any ins
 
 #### Class method
 The first hallmark of a class method is that you use ``cls`` as its first parameter. Like self in an instance method, cls is not a keyword, and you can give this argument other applicable names, but it’s a convention to name it ``cls``, and every Python programmer should respect this convention.
+
+Class method also uses the classmethod decorator—the second hallmark of a class method.
+The method is called a class method because it needs to access the attributes or meth-ods of the class.
+```
+class Task:
+  def __init__(self, title, desc, urgency):
+    self.title = title  
+    self.desc = desc  
+    self.urgency = urgency  
+    self._status = "created"  
+  @classmethod  
+  def task_from_dict(cls, task_dict):
+    title = task_dict["title"]  
+    desc = task_dict["desc"]  
+    urgency = task_dict["urgency"]  
+    task_obj = cls(title, desc, urgency)  
+    return task_obj As
+```
+
+
