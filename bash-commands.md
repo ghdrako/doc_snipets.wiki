@@ -1,0 +1,40 @@
+#### fold
+cat longfile2.txt |fold -45  # “fold” the contents of longfile2.txt into lines whose length is 45 
+                             # zawija tekts w linie o dl 45 znakow
+
+#### env
+
+#### which whereis
+
+#### printf
+```
+printf "%-5s %-10s %-4s\n" ABC DEF GHI
+printf "%-5s %-10s %-4.2f\n" ABC DEF 12.3456
+```
+
+#### cut -  extract fields with a specified delimiter  as well as a range of columns from an input stream
+```
+$ x="abc def ghi"
+$ echo $x | cut -d" " -f2 # using space " " as IFS, and -f2 to indicate the secondcolumn
+def
+```
+
+```
+$ x="abc def ghi"
+$ echo $x | cut -c2-5
+bc d
+```
+
+```
+$ fileName="06.22.04p.vp.0.tgz"
+$ f1=`echo $fileName | cut -d"." -f1`
+$ f2=`echo $fileName | cut -d"." -f2`
+$f3=`echo $fileName | cut -d"." -f3`
+$ f4=`echo $fileName | cut -d"." -f4`
+$ f5=`echo $fileName | cut -d"." -f5`
+$ f5=`expr $f5 + 12`
+$ newFileName="${f1}.${f2}.${f3}.${f4}.${f5}"
+$ echo "newFileName: $newFileName"
+newFileName: 06.22.04p.vp.12
+```
+
