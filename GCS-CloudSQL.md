@@ -209,7 +209,12 @@ gcloud sql import sql db2-lab-biz-gcp-pr "gs://migracja-lab/Cloud_SQL_Export_202
 ```
 gcloud sql import csv <instance_name>-gs://<backet_name>/<PATH>/TGEN008#A.gz --database=ebkdb --table=aci_tmp_db.e008 --fields-terminated-by="3B" --user=ebkadm --project dev-biz-acpkk-gcp-pr --escape="5C"
 ```
-
+```
+gcloud sql export csv INSTANCE_NAME gs://BUCKET_NAME/FILE_NAME \
+--database=DATABASE_NAME \
+--offload \
+--query=SELECT_QUERY
+```
 * https://www.labnol.org/code/20093-import-into-google-sql-from-cloud-storage
 ```
 function uploadtoCloudSQL() {
