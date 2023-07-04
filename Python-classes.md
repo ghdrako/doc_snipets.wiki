@@ -61,3 +61,6 @@ class Task:
 To call this method, we use the follow-ing pattern: ``CustomClass.static_method(arg0, arg1, arg2)``.
 
 when you need to define utility-related methods that are inde-pendent of any instance object, you should use the @staticmethod decorator to cre-ate static methods.
+
+#### Class method
+The first hallmark of a class method is that you use ``cls`` as its first parameter. Like self in an instance method, cls is not a keyword, and you can give this argument other applicable names, but it’s a convention to name it ``cls``, and every Python programmer should respect this convention.
