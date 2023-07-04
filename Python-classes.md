@@ -58,3 +58,6 @@ class Task:
     timestamp = now.strftime("%b %d %Y, %H:%M")  
     return timestamp
 ```
+To call this method, we use the follow-ing pattern: ``CustomClass.static_method(arg0, arg1, arg2)``.
+
+when you need to define utility-related methods that are inde-pendent of any instance object, you should use the @staticmethod decorator to cre-ate static methods.
