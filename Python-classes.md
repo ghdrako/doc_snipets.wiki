@@ -156,3 +156,19 @@ class Direction(Enum):
   EAST = 2  
   WEST = 3 
 ```
+```
+all_directions = list(Direction)
+for direction in Direction:
+  pass
+```
+
+### Data classes
+```
+from dataclasses import dataclass 
+@dataclass 
+class Bill:
+  table_number: int  
+  meal_amount: float  
+  served_by: str  
+  tip_amount: float
+```
