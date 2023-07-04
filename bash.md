@@ -429,3 +429,22 @@ $ ​​dirs​​ ​​-v​
 pushd​​ ​​+2 #  Jump to the /var folder and moves the /var folder to the top of the stack.
 cd​​ ​​~3    #  switch to an entry in the stack, but this does modify the stack
 ```
+#### PIPE SYMBOL AND MULTIPLE COMMANDS
+```
+(ls | sort; echo "the contents of /tmp:"; ls /tmp) > myfile1
+```
+each of the preceding commands inside the parentheses spawns a
+subshell (which is an extra process that consumes memory and CPU). You can
+avoid spawning subshells by using ``{}`` instead of ``()``
+```
+{ ls | sort; echo "the contents of /tmp:"; ls /tmp } > myfile1
+```
+Suppose that you want to set a variable, execute a command, and invoke a
+second command via a pipe
+```
+(name=SMITH cmd1) | cmd2
+```
+Use the double ampersand ``&&`` symbol if you want to execute a command only if a prior command succeeds.
+```
+mkdir -p /tmp/abc/def && cd /tmp/abc && ls -l
+```
