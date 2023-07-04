@@ -172,3 +172,6 @@ class Bill:
   served_by: str  
   tip_amount: float
 ```
+```
+bill0 = Bill(5, 60.5, "John", 10)
+```
