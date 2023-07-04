@@ -37,7 +37,11 @@ To inspect the new instance’s attributes, you can check the instance’s speci
 print(task.__dict__) 
 # output: {'title': 'Laundry', 'desc':
 ```
-
+### Method
+three kinds of methods in a class: 
+* instance (note that the first parameter is self), 
+* static (using the @staticmethod decorator), and 
+* class (using the @classmethod decorator).
 #### Instance method
 The hallmark of an instance method is that you set self as its first parametr. 
 ```
@@ -95,4 +99,51 @@ task = Task.task_from_dict(task_dict)
 From a general perspective, a class method is used mostly as a factory method, meaning that this kind of method is used to create an instance object from a particular form of data.
 
 The DataFrame is a spreadsheet-like data model in the pandas library. It has a couple of class methods—from_dict and from_records—that you can use to construct instance objects of the DataFrame class.
+
+
+The convention in creating an access-control mechanism is to use underscores as the prefix for the attribute or method. A one-underscore prefix means protected, and a double-underscore prefix means private.
+
+
+#### Creating read-only attributes with the property decorator
+The property decorator creates a getter
+```
+class Task:
+ def __init__(self, title, desc, urgency):
+   self.title = title  
+   self.desc = desc  
+   self.urgency = urgency  
+   self._status = "created"  
+  @property  
+  def status(self):
+    return self._status  
+  def complete(self):
+    self._status = "completed"
+```
+property represents a read-only attribute. You can read it as shown in the preceding code snippet. You can’t set it, however, which is exactly what you want: to prevent users from setting status directly
+
+#### Verifying data integrity with a property setter
+```
+class Task:
+  # __init__ stays the same  
+  @property  
+  def status(self):
+    return self._status  
+    @status.setter  
+  def status(self, value):
+    allowed_values = ["created", "started", "completed", "suspended"]  
+    if value in allowed_values:
+      self._status = value  
+      print(f"task status set to {value}") 
+    else:
+      print(f"invalid status: {value}") 
+```
+
+create a setter for this property by using @status.setter, which adopts the general form @property_name.setter. This setter is an instance method, which takes a value argument that stands for the value we want to assign to the property. In the body of the setter, we verify that the value is one of the four possibilities. 
+#### _str__ and __repr__
+
+__str__ is the method that underlies both the print function and the interpolation in an f-string.
+ 
+__repr__ is the method to use when you try to inspect an instance in an interactive console.
+
+The string provided by __repr__ is intended for debugging and development, so it’s for developers. Specifically, developers should be able to construct an instance literally from the string.
 
