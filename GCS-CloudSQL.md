@@ -215,6 +215,19 @@ gcloud sql export csv INSTANCE_NAME gs://BUCKET_NAME/FILE_NAME \
 --offload \
 --query=SELECT_QUERY
 ```
+```
+gcloud sql export csv INSTANCE_NAME gs://BUCKET_NAME/FILE_NAME \
+--database=DATABASE_NAME \
+--offload \
+--query=SELECT_QUERY \
+--quote="22" \
+--escape="5C" \
+--fields-terminated-by="2C" \
+--lines-terminated-by="0A"
+```
+
+
+
 * https://www.labnol.org/code/20093-import-into-google-sql-from-cloud-storage
 ```
 function uploadtoCloudSQL() {
