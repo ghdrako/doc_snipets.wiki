@@ -82,9 +82,11 @@ class Task:
     task_obj = cls(title, desc, urgency)  
     return task_obj As
 ```
-
+```
 task_dict = {"title": "Laundry", "desc": "Wash clothes", "urgency": 3}
 # create object using constructor
 task = Task(task_dict["title"], task_dict["desc"], task_dict["urgency"])
 # create obiect from dicta using class method
 task = Task.task_from_dict(task_dict)
+```
+
