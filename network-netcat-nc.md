@@ -1,3 +1,10 @@
+
+#### For comunication
+```
+nc -l <port_number> #  listen for incoming connections on the specified port number
+nc <server_ip_address> <port_number> # establish a connection to the server on the specified port number
+```
+
 ```
 #server
 nc -lk 6379
@@ -5,6 +12,15 @@ nc -lk 6379
 # klient 
 printf "test\n" | nc <ip> 6379
 
+```
+#### For Port Scanning
+```
+nc -z <server_ip_address> <port_range>
+```
+#### For File Transfer
+```
+nc -l <port_number> > <file_name>  # isten for incoming connections on the specified port number and save the incoming data to the specified file name
+nc <server_ip_address> <port_number> < <file_name> # establish a connection to the server on the specified port number and send the data from the specified file to the server
 ```
 
 
