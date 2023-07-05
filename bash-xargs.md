@@ -2,19 +2,41 @@
 * [xargs vs. exec {}](https://danielmiessler.com/blog/linux-xargs-vs-exec/)
 * [find exec vs find xargs](https://www.everythingcli.org/find-exec-vs-find-xargs/)
 
+```
+xargs [options] [command [initial-arguments]]
+```
+Some of the commonly used options include:
+
+* -a file: read items from a file instead of standard input.
+* -I replace-str: replace occurrences of replace-str in the initial-arguments with the input item.
+* -n num: use at most num arguments per command line.
+* -P max-procs: run up to max-procs processes at once.
+
+```
+ls *.png | xargs -I {} convert {} {}.jpg
+```
+The xargs command uses the -I option to replace occurrences of {} in the convert command with the input items. The convert command then converts each file to the .jpg format.
+
+
+
+
 By default ``xargs`` reads items from standard input as separated by blanks and executes a command once for each argument. 
 
 ```
-echo 'one two three' | xargs mkdir
-ls
+$ echo 'one two three' | xargs mkdir
+$ ls
 one two three
 ```
 
 When filenames contains spaces you need to use -d option to change delimiter
 ```
-ls 'one two three.txt' 'four.txt' find . -name '*.txt' | xargs -d '\n' rm
+$ ls 
+one two three.txt' 'four.txt
+$ find . -name '*.txt' | xargs -d '\n' rm
 ```
-
+```
+find . -name "*.log" | xargs rm
+```
 ### use xargs with find
 The most common usage of xargs is to use it with the [find](https://shapeshed.com/unix-find/) command. This uses find to search for files or directories and then uses xargs to operate on the results.
 ```
@@ -63,6 +85,13 @@ one two three
 ```
 
 #### xargs -P <n> allows you to run <n> commands in parallel.
+```
+ls *.txt | xargs -P 4 -n 1 gzip
+
+```
+The xargs command uses the -P option to specify the maximum number of processes to run at once (in this case, 4), and the -n option to specify the number of arguments per command line
+
+
 ```
 time xargs -P 3 -I {} sh -c 'eval "$1"' - {} <<'EOF'
 sleep 1; echo 1
