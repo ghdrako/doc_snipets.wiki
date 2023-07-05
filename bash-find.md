@@ -1,3 +1,8 @@
+```
+find . -type d  # find only directory
+find . -size +1M # find all files larger than 1MB in the current directory
+find . -mtime -7 #  find all files modified in the last 7 days in the current directory
+```
 #### Finding files
 The find command searches a directory and its subdirectories by default
 ```
