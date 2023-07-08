@@ -51,6 +51,8 @@ select p.*,case unit from pg_settings p where p.name in ('shared_buffers','wal_b
 ```
 #### shared_buffers
 
+This parameter specifies the amount of memory allocated for shared memory buffers used for caching data. Increasing this value can improve read performance by reducing the frequency of disk reads.
+
 PostgreSQL uses 'double buffering', meaning that PostgreSQL uses its own internal buffer as well as kernel buffered IO. In short, this means that data is stored in memory twice.
 
 Generally speaking, the value for ``shared_buffers`` should be **roughly 25% of the total system RAM for a dedicated DB server**. The value for ``shared_buffers`` should never be set to reserve all of the system RAM for PostgreSQL. A value over 25% of the system RAM can be useful if, for example, it is set such that the entire database working set of data can fit in cache, as this would greatly reduce the amount of time reading from disk.
@@ -72,6 +74,7 @@ A conservative value for  effective_cache_size  would be 1/2 of the total memory
 If the value for effective_cache_size  is too low, then the query planner may decide not to use some indexes, even if they would help greatly increase query speed.
 
 #### work_mem
+This parameter specifies the amount of memory allocated for each worker process used for sorting and hashing. Increasing this value can improve query performance by allowing more data to be sorted or hashed in memory.
 
 The value of [work_mem](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-WORK-MEM) is used for complex sort operations, and defines the maximum amount of memory to be used for intermediate results, such as hash tables, and for sorting.
 
@@ -90,7 +93,8 @@ Unlike  work_mem, however, only one of these maintenance operations can be execu
 
 The default value for  maintenance_work_mem  is 64MB.
 
-
+#### max_connections
+This parameter specifies the maximum number of concurrent connections allowed to the server. Increasing this value can improve scalability by allowing more clients to connect to the server simultaneously.
 
 
 ### Query plan
