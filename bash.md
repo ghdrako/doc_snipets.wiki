@@ -146,6 +146,11 @@ exec &> >(tee -a "$log_file")
 ```
 
 
+### Glob patterns
+A glob pattern is a search query that contains wildcard characters. Bash allows three wildcard characters: ``*, ?`` and ````[. The asterisk stands for any number of any characters. A question mark means a single character of any kind. Square brackets indicate a set of characters at a specific position. For example, the pattern ``[cb]at.txt`` matches the cat.txt and bat.txt 
+
+
+
 ### Text processing
 ```
 Contents=$(cat file.txt)
