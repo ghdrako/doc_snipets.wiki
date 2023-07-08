@@ -1,4 +1,21 @@
 ```
+find / -path */doc/* -path */bash/*
+find / -path */doc/* -a -path */bash/*
+```
+``-a`` option between conditions means logical AND. If you do not specify any logical operator between conditions, find inserts AND by default. This is a reason why both calls provide the same result.
+```
+find / -mount -path */doc/* -a -path */bash/*
+```
+The -mount option  exclude mount points from the search.
+```
+find / \( -path */doc/* -name README \) -o -name LICENSE
+```
+``-o`` means logical OR
+ 
+
+
+
+```
 find . -type d  # find only directory
 find . -size +1M # find all files larger than 1MB in the current directory
 find . -mtime -7 #  find all files modified in the last 7 days in the current directory
