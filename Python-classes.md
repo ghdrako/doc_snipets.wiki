@@ -170,8 +170,48 @@ class Bill:
   table_number: int  
   meal_amount: float  
   served_by: str  
-  tip_amount: float
+  tip_amount: float = 0 # field with default value
 ```
 ```
 bill0 = Bill(5, 60.5, "John", 10)
 ```
+Compared with immutable named tuples, the fields of data classes can be modified for each instance; thus, data classes are mutable.
+
+The dataclass decorator cannot only be used by itself without any arguments, in the form of @dataclass, but it can also take additional arguments to provide custom-ized decoration behaviors. Some notable arguments include init and repr, which are set to True by default, meaning that we request that the dataclass decorator imple-ment __init__ and __repr__. Among other arguments, one pertains to mutability:
+frozen. When you want your data class to be immutable, you should set frozen to True. The following code snippet shows the usage:
+```
+@dataclass(frozen=True) 
+class ImmutableBill:
+  meal_amount: float  
+  served_by: str   
+  immutable_bill = ImmutableBill(50, "John") 
+  immutable_bill.served_by = "David" # ERROR: dataclasses.FrozenInstanceError: cannot assign ➥ to field 'served_by'
+```
+
+Creating a subclass of an existing data class
+```
+@dataclass 
+class BaseBill:
+  meal_amount: float  
+@dataclass 
+class TippedBill(BaseBill):
+ tip_amount: float
+```
+When you create an instance of the subclass, remember that the superclass’s fields come first, followed by the subclass’s fields. The order matters!
+
+
+AVOIDING DEFAULT VALUES FOR THE SUPERCLASS 
+
+We have seen that a subclass of a data class uses all the fields from its superclass and its own fields, following the order superclass -> subclass.
+
+that fields with default values must come behind those that don’t have default values. This requirement has an important implication: if a superclass has fields with default values, you must specify default values for each subclass’s fields. Otherwise, your code won’t worka.
+
+In most cases, you may want to avoid setting default values for the superclass so that you’ll have more flexibility to implement your subclasses. If you do set default val-ues for the superclass, you must specify default values for the subclasses too:
+```
+@dataclass 
+class BaseBill:
+  meal_amount: float = 50 
+@dataclass 
+class TippedBill(BaseBill):
+  tip_amount: float = 0
+````
