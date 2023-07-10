@@ -50,9 +50,6 @@ class Task:
 tasks = [Task.task_from_dict(x) for x in tasks_read] print(tasks) 
 # output: [Task(title='Laundry', desc='Wash clothes', urgency=3), ➥ Task(title='Homework', desc='Physics + Math', urgency=5)]
 ```
-The ``loads`` method is flexible. The method does more than convert JSON arrays; it can also parse any JSON data types other than objects. Following are a few examples:
-```
-
 We successfully converted the list of dict objects to a list of Task instance objects, as we planned. 
 *  We use the ``dataclass`` decorator on the Task class so that we don’t have to implement the boilerplate for ``__init__`` and ``__repr__``.
 *  The cls argument in the class method task_from_dict refers to the class Task.
