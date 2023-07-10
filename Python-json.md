@@ -9,3 +9,14 @@ JSON supports nested data structures. A JSON object can hold another JSON object
 embedded object: {"one": {"one": 1}, "two": {"two": 2}} 
 array of strings: ["one", "two", "three"]
 ```
+ JSON | Python
+---- | ----
+String: "one" | str "one"
+Number, integer: 123 | int: 123 
+Number, real: 2.5 | float: 2.5 
+Boolean: true | bool: True 
+Array: [1, 2] | list: [1, 2] 
+Object: {''one'': 1} | dict: {''one'': 1}
+Null: null | NoneType: None
+
+  :
