@@ -61,3 +61,11 @@ json.loads("2.2")
 json.loads('"A string"') 
 # output: 'A string'
 ```
+
+#### Serializing Python data to JSON format
+```
+builtin_data = ['text', False, {"0": None, 1: [1.0, 2.0]}]
+builtin_json = repr(json.dumps(builtin_data)) 
+print(builtin_json) 
+# output: '["text", false, {"0": null, "1": [1.0, 2.0]}]'
+```
