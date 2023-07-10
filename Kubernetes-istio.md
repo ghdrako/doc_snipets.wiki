@@ -135,3 +135,25 @@ The Gateway resource defines ports, protocols, and virtual hosts that we wish to
 extensionProviders | ExtensionProvider[] | Defines a list of extension providers that extend Istio’s functionality. For example, the AuthorizationPolicy can be used with an extension provider to delegate the authorization decision to a custom authorization system.
 extensionProviders	[ExtensionProvider[]](https://istio.io/latest/docs/reference/config/istio.mesh.v1alpha1/#MeshConfig-ExtensionProvider)	
 Defines a list of extension providers that extend Istio’s functionality. For example, the AuthorizationPolicy can be used with an extension provider to delegate the authorization decision to a custom authorization system.
+
+
+#### Parameters
+https://istio.io/latest/docs/reference/config/istio.mesh.v1alpha1/
+
+
+holdApplicationUntilProxyStarts | BoolValue | Boolean flag for enabling/disabling the holdApplicationUntilProxyStarts behavior. This feature adds hooks to delay application startup until the pod proxy is ready to accept traffic, mitigating some startup race conditions. Default value is ‘false’.
+
+
+``spec.meshConfig.defaultConfig.holdApplicationUntilProxyStarts`` is used as default setting
+```
+apiVersion: install.istio.io/v1alpha2
+kind: IstioOperator
+spec:
+  meshConfig:
+    defaultConfig:
+      holdApplicationUntilProxyStarts: true
+```
+Pod annotation can override that.
+
+annotations:
+  proxy.istio.io/config: '{ "holdApplicationUntilProxyStarts": false }'
