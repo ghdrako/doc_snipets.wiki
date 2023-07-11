@@ -1,3 +1,5 @@
+* https://www.postgresqltutorial.com/postgresql-getting-started/postgresql-sample-database/
+
 ## PostgreSQL
 postgres is the PostgreSQL database server. In order for a client application to access a database it connects (over a network or locally) to a running postgres instance. The postgres instance then starts a separate server process to handle the connection.
 One postgres instance always manages the data of exactly one database cluster. A database cluster is a collection of databases that is stored at a common file system location (the “data area”). 
