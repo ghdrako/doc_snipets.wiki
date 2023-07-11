@@ -157,3 +157,14 @@ Pod annotation can override that.
 
 annotations:
   proxy.istio.io/config: '{ "holdApplicationUntilProxyStarts": false }'
+
+```
+spec:
+…
+  template:
+    metadata:
+…
+      annotations:
+        proxy.istio.io/config: '{"holdApplicationUntilProxyStarts": true }'
+
+```
