@@ -41,6 +41,123 @@ select * from part_tags;
 select * from part_tags_level_0;
 select * from part_tags_level_1;
 ```
+
+Example 2
+1. Create parent payments table:
+```
+CREATE TABLE partitioned_payments(
+     id serial not null,
+     created_at timestamp NOT NULL,
+     updated_at timestamp NOT NULL,
+     amount double precision NOT NULL,
+     total double precision NOT NULL,
+     description json DEFAULT NULL,
+     tax double precision NOT NULL,
+     customer_id integer NOT NULL,
+     shipping_address text DEFAULT NULL,
+     status varchar(255) DEFAULT NULL
+) PARTITION BY RANGE (created_at);
+```
+2. Create partitions. It makes sense to create a few more partitions in advance::
+```
+CREATE TABLE payments_2020_1_1_7 PARTITION OF partitioned_payments
+    FOR VALUES FROM ('2020-01-01') TO ('2020-01-07 23:59:59');
+
+CREATE TABLE payments_2020_1_8_15 PARTITION OF partitioned_payments
+    FOR VALUES FROM ('2020-01-08') TO ('2020-01-15 23:59:59');
+
+CREATE TABLE payments_2020_1_16_23 PARTITION OF partitioned_payments
+    FOR VALUES FROM ('2020-01-16') TO ('2020-01-23 23:59:59');
+```
+3. Create indexes:
+```
+// for partition key columns
+CREATE INDEX payments_2020_1_1_7_created_at_idx ON payments_2020_1_1_7(created_at);
+CREATE INDEX payments_2020_1_8_15_created_at_idx ON payments_2020_1_8_15(created_at);
+CREATE INDEX payments_2020_1_16_23_created_at_idx ON payments_2020_1_16_23(created_at);
+
+// for id column
+CREATE INDEX payments_2020_1_1_7_id_idx ON payments_2020_1_1_7(id);
+CREATE INDEX payments_2020_1_8_15_id_idx ON payments_2020_1_8_15(id);
+CREATE INDEX payments_2020_1_16_23_id_idx ON payments_2020_1_16_23(id);
+```
+4. Schedule for partition creation. As our last partition will have rows till 23 of Jan, 2020 it means that on 23 of Jan we should create a new partitions for new rows having created_at greater then 23 of Jan, 2020
+```
+0 0 23 * * /project_dir/create_payments_partitions.sh
+```
+where  create_payments_partitions.sh:
+```
+#!/bin/sh
+
+year=$(date +%Y)
+month=$(date +%m)
+next_year=$(date -d "+1 months" +%Y)
+next_month=$(date -d "+1 months" +%m)
+month_last_day=$(date -d "`date +%Y%m01` +1 month -1 day" +%d)
+
+sql=$(sed "s/|year|/$year/g" ./declarative_new_partitions_template.sql |
+      sed "s/|month|/$month/g" | sed "s/|next_month|/$next_month/g" |
+      sed "s/|next_year|/$next_year/g" |
+      sed "s/|month_last_day|/$month_last_day/g"
+)
+```
+```
+docker exec -it postgres-13.10 psql -U postgres partitioning_demo -c "$sql"
+```
+and  declarative_new_partitions_template.sql  :
+```
+CREATE TABLE payments_|year|_|month|_24_|month_last_day| PARTITION OF partitioned_payments
+    FOR VALUES FROM ('|year|-|month|-24') TO ('|year|-|month|-|month_last_day| 23:59:59');
+
+CREATE TABLE payments_|next_year|_|next_month|_1_7 PARTITION OF partitioned_payments
+    FOR VALUES FROM ('|next_year|-|next_month|-01') TO ('|next_year|-|next_month|-07 23:59:59');
+
+CREATE TABLE payments_|next_year|_|next_month|_8_15 PARTITION OF partitioned_payments
+    FOR VALUES FROM ('|next_year|-|next_month|-08') TO ('|next_year|-|next_month|-15 23:59:59');
+
+CREATE TABLE payments_|next_year|_|next_month|_16_23 PARTITION OF partitioned_payments
+    FOR VALUES FROM ('|next_year|-|next_month|-16') TO ('|next_year|-|next_month|-23 23:59:59');
+```
+And you can test 
+```
+INSERT INTO partitioned_payments (created_at, updated_at, amount, total, description, tax, customer_id, shipping_address, status)
+SELECT
+    date('2020-01-' || random_between(1,7)),
+    NOW() - '1 year'::INTERVAL * ROUND(RANDOM() * 100),
+    ROUND(random() * 1000)::double precision ,
+    ROUND(random() * 1000)::double precision ,
+    '{}',
+    ROUND(random() * 1000)::double precision,
+    ROUND(RANDOM() * 1000)::INTEGER,
+    SUBSTRING(md5(random()::text), 0, 25),
+    SUBSTRING(md5(random()::text), 0, 100)
+FROM generate_series(1, 20);
+```
+and check the explain for the select:
+```
+EXPLAIN (analyze,timing off) SELECT * FROM partitioned_payments WHERE created_at BETWEEN '2020-01-01' AND '2020-01-07' ORDER BY id asc LIMIT 10 OFFSET 100;
+```
+In the execution plan we can see:
+```
+Scan on partitioned_payments...
+ ...
+Index Scan using payments_2020_1_1_7_created_at_idx on payments_2020_1_1_7 partitioned_payments  (cost=0.00..8.27 rows=1 width=628)
+```
+So only partitioned_payments and payments_2020_1_1_7  tables are being accessed to find the rows.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### Range partitioning
 ```
 DROP TABLE IF EXISTS part_tags cascade;
