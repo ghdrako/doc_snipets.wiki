@@ -1,5 +1,9 @@
 We can create global primary key constraint for partitioned table that is passed down to all partitions. The pk must include all partitioned columns.
 
+Index created on partitioned table will be created automatically for all partitions. such indexes are still physically separated indexes but cat't be removed for specyfic partition.
+
+Unique index support global uniquess but must include partition key
+
 
 
 ## Declarative partitioning
