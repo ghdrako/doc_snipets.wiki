@@ -287,3 +287,14 @@ ALTER TABLE part_tags ATTACH PARTITION part_tags_already_exists FOR
 VALUES FROM ('1970-01-01') TO ('2019-12-31');
 ```
 
+### Constraint exclusion
+Set parameter ``constraint exclusion`` to ``on`` or ``partition``. If WHERE clause contain partition key optimizer using check constraint to remove partition from scaning
+```
+select * from pg_setting where name = 'constraint_exclusion';
+```
+
+### Partition pruning
+It's use only in declarative partitioning. Set parameter ``partition pruning`` to ``enable`` (default). If WHERE clause contain partition key optimizer using table partition bounds to remove partition from scaning. This bounds exist only in declarative partition.
+```
+select * from pg_setting where name = 'enable_partition_pruning';
+```
