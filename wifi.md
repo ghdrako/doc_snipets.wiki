@@ -21,5 +21,6 @@ Drivers for linux
 ```
 $ ifconfig # get interface name
 $ airmon-ng start wlan0 # set monitor mode 
-$iwconfig  # verify “Mode:Monitor”
+$ iwconfig  # verify “Mode:Monitor”
+$ aireplay-ng --test wlan0mon # test wlan0mon to start the packet injection test
 ```
