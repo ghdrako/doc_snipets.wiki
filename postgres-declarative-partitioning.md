@@ -42,6 +42,36 @@ select * from part_tags_level_0;
 select * from part_tags_level_1;
 ```
 
+### Range partitioning
+```
+DROP TABLE IF EXISTS part_tags cascade;
+
+CREATE TABLE part_tags (
+pk INTEGER NOT NULL DEFAULT nextval('part_tags_pk_seq'),
+ins_date date not null default now()::date,
+tag VARCHAR (255) NOT NULL,
+level INTEGER NOT NULL DEFAULT 0,
+primary key (pk,ins_date)
+)
+PARTITION BY RANGE (ins_date);
+
+CREATE TABLE part_tags_date_01_2020 PARTITION OF part_tags FOR
+VALUES FROM ('2020-01-01') TO ('2020-01-31');
+CREATE TABLE part_tags_date_02_2020 PARTITION OF part_tags FOR
+VALUES FROM ('2020-02-01') TO ('2020-02-28');
+CREATE TABLE part_tags_date_03_2020 PARTITION OF part_tags FOR
+VALUES FROM ('2020-03-01') TO ('2020-03-31');
+CREATE TABLE part_tags_date_04_2020 PARTITION OF part_tags FOR
+VALUES FROM ('2020-04-01') TO ('2020-04-30')
+CREATE INDEX part_tags_tag on part_tags using GIN (tag gin_trgm_ops);
+
+ \d part_tags;
+ \d part_tags_date_01_2020;
+ select * from part_tags;
+ select * from part_tags_date_01_2020;
+ select * from part_tags_date_02_2020;
+ select * from part_tags_date_03_2020;
+```
 Example 2
 1. Create parent payments table:
 ```
@@ -145,49 +175,6 @@ Index Scan using payments_2020_1_1_7_created_at_idx on payments_2020_1_1_7 parti
 ```
 So only partitioned_payments and payments_2020_1_1_7  tables are being accessed to find the rows.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Range partitioning
-```
-DROP TABLE IF EXISTS part_tags cascade;
-
-CREATE TABLE part_tags (
-pk INTEGER NOT NULL DEFAULT nextval('part_tags_pk_seq'),
-ins_date date not null default now()::date,
-tag VARCHAR (255) NOT NULL,
-level INTEGER NOT NULL DEFAULT 0,
-primary key (pk,ins_date)
-)
-PARTITION BY RANGE (ins_date);
-
-CREATE TABLE part_tags_date_01_2020 PARTITION OF part_tags FOR
-VALUES FROM ('2020-01-01') TO ('2020-01-31');
-CREATE TABLE part_tags_date_02_2020 PARTITION OF part_tags FOR
-VALUES FROM ('2020-02-01') TO ('2020-02-28');
-CREATE TABLE part_tags_date_03_2020 PARTITION OF part_tags FOR
-VALUES FROM ('2020-03-01') TO ('2020-03-31');
-CREATE TABLE part_tags_date_04_2020 PARTITION OF part_tags FOR
-VALUES FROM ('2020-04-01') TO ('2020-04-30')
-CREATE INDEX part_tags_tag on part_tags using GIN (tag gin_trgm_ops);
-
- \d part_tags;
- \d part_tags_date_01_2020;
- select * from part_tags;
- select * from part_tags_date_01_2020;
- select * from part_tags_date_02_2020;
- select * from part_tags_date_03_2020;
-```
 
 ### Hash partitioning
 1. Create parent table:
