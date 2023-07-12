@@ -15,3 +15,11 @@ Drivers for linux
 * https://wireless.wiki.kernel.org/en/users/drivers/iwlwifi
 
 * https://www.intel.pl/content/www/pl/pl/support/articles/000005585/wireless/legacy-intel-wireless-products.html
+
+
+#### Put Your Card in Monitor Mode
+```
+$ ifconfig # get interface name
+$ airmon-ng start wlan0 # set monitor mode 
+$iwconfig  # verify “Mode:Monitor”
+```
