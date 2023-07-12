@@ -1,3 +1,6 @@
+We can create global primary key constraint for partitioned table that is passed down to all partitions. The pk must include all partitioned columns.
+
+
 
 ## Declarative partitioning
 
