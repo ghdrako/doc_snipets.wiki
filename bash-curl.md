@@ -9,6 +9,12 @@
 * https://docs.gitlab.com/ee/development/documentation/restful_api_styleguide.html
 * https://docs.gitlab.com/ee/api/branches.html
 
+### Mutual TLS
+```
+$ curl --cert client.crt --key client.key --cacert ca.crt https://myserver.internal.net:443
+```
+
+
 ### Measure latency 
 * https://sylwit.medium.com/how-to-measure-latency-with-curl-2d3bfc312601
 ```
