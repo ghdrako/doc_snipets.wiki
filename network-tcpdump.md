@@ -1,4 +1,7 @@
 ```
+sudo tcpdump -nnni 0.0:nnnp --f5 ssl -s0 host <ip> -vvv -w <name>.pcap
+```
+```
 sudo tcpdump -vv host 10.231.62.240   # czy przychodzi ruch  hosta
 sudo tcpdump -vvnn net 10.231.62.0/24 # czy przhychodzi ruch z sieci
 ```
