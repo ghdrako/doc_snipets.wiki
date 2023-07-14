@@ -58,3 +58,9 @@ version: 0.9.2
 revision: 0.9.2
 - local: /opt/dbt/bigquery
 ```
+
+#### DBT test
+* https://docs.getdbt.com/reference/resource-properties/tests#out-of-the-box-tests
+* https://www.datafold.com/blog/7-dbt-testing-best-practices
+#### DBT Tools
+* https://meltano.com/blog/top-5-of-dbt-packages-and-tools-in-2022/
