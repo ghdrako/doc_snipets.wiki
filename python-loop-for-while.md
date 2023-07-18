@@ -83,6 +83,15 @@ of the original list object.
 (3, 'c')
 (4, 'd')
 ```
+```
+name_list = ['John', 'James', 'Jane']
+phone_list = [979, 797, 897]
+dict3 = dict(zip(name_list, phone_list)) # it works because here we use zip on two lists; therefore, each element of the iterable has two objects
+dict3
+{'John': 979, 'James': 797, 'Jane': 897}
+```
+
+
 
 
 ```
