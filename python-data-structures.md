@@ -31,6 +31,7 @@ x.pop() # by default the position is -1, which means that it removes the last el
 ```
 #### Coping
 * https://docs.python.org/3/library/copy.html
+
 Shallow copies
 ```
 >>>list1 = ['A+', 'A', 'B', 'C+']
@@ -42,3 +43,24 @@ Shallow copies
 ['A+', 'A', 'B', 'C+', 'D']
 ```
 Deep copy
+```
+>>>list3 = list1[:] # the use of slicing; that is, using [:] we make a deep copy of the entire list1
+>>>list3.append('E')
+>>>print(list3)
+>>>print(list1)
+['A+', 'A', 'B', 'C+', 'D', 'E']
+['A+', 'A', 'B', 'C+', 'D']
+
+
+list4 = list1.copy() # the use of copy() method
+list4.append('E')
+print(list4)
+print(list1)
+
+list5 = list(list1) #the use of list() constructor
+list5.append('E')
+print(list5)
+print(list1)
+```
+
+### Tuples
