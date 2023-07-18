@@ -87,3 +87,26 @@ if we want to create a one-element tuple, the comma is required
 tuple3 = 'Machine',
 type(tuple3)
 ```
+### Dictionaries
+```
+dict1 = {1:'value for key 1', 'key for value 2':2, (1,0):True, False:[100,50], 2.5:'Hello'}
+dict1['key for value 2'] # accessed item using the keys
+dict1['key for value 2'] = 30 # change an element
+dict1[10] = 'Bye' # add new item
+del dict1['key for value 2']
+(1,0) in dict1.keys()   # check the membership in keys
+(1,0) in dict1 # equivalent to: in dict1.keys()
+"Hello" in dict1.values() # check the membership in values
+dict2 = dict([('Police', 102), ('Fire', 101), ('Gas', 104)]) # create dict from list of tuples pair
+dict3 = dict(Country='USA', phone_numbers=dict2, population_million=18.7) # the use of keywords arguments = object
+
+### Set
+```
+set1 = {'a', 'b', 'c', 'd', 'e'}
+set2 = {'b', 'b', 'c', 'f', 'g'}
+set1 | set2 # union using an operator  set1.union(set2)
+set1 & set2 # intersection set1.intersection(set2)
+set1 - set2 # difference: elements of set1 not in set2 set1.difference(set2)
+set1 ^ set2 # symmetric difference: elements only in one set, not in both set1.symmetric_difference(set2)
+'b' in set1 # check membership
+```
