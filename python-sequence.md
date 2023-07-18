@@ -60,3 +60,18 @@ task_id, _, _, task_status = task
 Iterable unpacking can be only used in certain places. For example, it can be used inside a list, tuple, or set. It can
 be also used in list comprehension and inside function definitions and calls
  
+
+extended iterable unpacking(Python 3) - any sequence item that is not assigned to a variable is assigned to the variable following *
+```
+a, b, *c = some-sequence
+*a, b, c = some_sequence
+```
+
+```
+>>>x, *y, v, w = ['Machine', 'Learning', 'with', 'Python', '1.0.0']
+>>>print(x, y, v, w)
+Machine ['Learning', 'with'] Python 1.0.0
+
+>>>x, *y, v, w = ('Machine', 'Learning', 'with', 'Python', '1.0.0') # change to tuple
+>>>print(x, y, v, w)
+Machine ['Learning', 'with'] Python 1.0.0  # still the list 
