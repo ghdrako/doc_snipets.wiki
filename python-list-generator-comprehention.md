@@ -123,6 +123,18 @@ assert filtered_titles0 == ['Homework', 'Museum']
 filtered_titles1 = [task.title for task in tasks if task.urgency > 3]
 assert filtered_titles0 == filtered_titles1
 ```
+```
+list_odd = [] # start from an empty list
+for i in range(1, 21):
+  if i%2 !=0:
+    list_odd.append(i**2)
+```
+
+
+```
+list_odd_lc = [i**2 for i in range(1, 21) if i%2 !=0]
+```
+
 
 ## Dict comprehension
 ```
