@@ -74,6 +74,18 @@ of the original list object.
 
 ### iterables with zip
 ```
+>>>list_a = [1,2,3,4]
+>>>list_b = ['a','b','c','d']
+>>>for item in zip(list_a,list_b):
+>>>  print(item)
+(1, 'a')
+(2, 'b')
+(3, 'c')
+(4, 'd')
+```
+
+
+```
 dates = ["May 5, 2022", "May 9, 2022", "May 11, 2022"]
 locations = ["School", "Home", "Downtown"]
 
