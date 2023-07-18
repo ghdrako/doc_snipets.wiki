@@ -53,7 +53,10 @@ for v in list6:
   print (i, v)
   i += 1
 ```
-
+```
+for i, v in enumerate(list6, start=1):
+  print(i, v)
+```
 
 
 ### Reversing items with reversed
