@@ -64,3 +64,26 @@ print(list1)
 ```
 
 ### Tuples
+```
+tuple1 = ('Machine', 'Learning', 'with', 'Python', '1.0.0')
+tuple1[0]
+tuple1[::2]
+len(tuple1)
+tuple1 = ('Jupyter', 'NoteBook') # redefine tuple1
+tuple2 = tuple1 + ('Good', 'Morning')
+
+#### sequence packing
+In Python, a sequence of comma separated objects without parentheses is packed
+into a tuple. 
+```
+tuple1 = 'Machine', 'Learning', 'with', 'Python', '1.0.0' # sequence packing
+x, y, z, v, w = tuple1 # the use of sequence unpacking
+### unpacking the list
+list6 = ['Machine', 'Learning', 'with', 'Python', '1.0.0']
+x, y, z, v, w = list6
+```
+if we want to create a one-element tuple, the comma is required
+```
+tuple3 = 'Machine',
+type(tuple3)
+```
