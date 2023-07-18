@@ -8,6 +8,7 @@ y = [9, 0, 4, 2]
 print(x + y) # to concatenate two lists, + operator is used
 print(y * 3) # to concatenate multiple copies of the same list, * operator is used
 z = [y, x]   # to nest lists to create another list
+```
 #### Slicing
  use a colon to specify the start point (inclusive) and end point (noninclusive) of the sub-list
 ```
