@@ -28,6 +28,7 @@ x.insert(2, 10) # insert(pos, elmnt) method inserts the specified elmntat the sp
 print(x.pop(3)) # pop(pos) method removes (and returns) the element at the specified position (pos)
 del x[1] # delete an element from a list by its index
 x.pop() # by default the position is -1, which means that it removes the last element
+```
 #### Coping
 * https://docs.python.org/3/library/copy.html
 Shallow copies
