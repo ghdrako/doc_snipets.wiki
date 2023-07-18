@@ -71,7 +71,7 @@ tuple1[::2]
 len(tuple1)
 tuple1 = ('Jupyter', 'NoteBook') # redefine tuple1
 tuple2 = tuple1 + ('Good', 'Morning')
-
+```
 #### sequence packing
 In Python, a sequence of comma separated objects without parentheses is packed
 into a tuple. 
