@@ -35,6 +35,27 @@ for row_index, row in enumerate(table):
   for column_index, item in enumerate(row):
     process_item(row_index, column_index, item)
 ```
+
+```
+>>>for i, v in enumerate(list6):
+>>>  print(i, v)
+0 Machine
+1 Learning
+2 with
+3 Python
+4 1.0.0
+```
+ (non-Pythonic) way to do
+the same task:
+```
+i = 0
+for v in list6:
+  print (i, v)
+  i += 1
+```
+
+
+
 ### Reversing items with reversed
 ```
 for task_i in range(len(tasks)):
