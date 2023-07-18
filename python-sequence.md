@@ -42,3 +42,21 @@ One assignment can use only one starred expression.
 task = (1001, "Laundry", "Wash clothes", "completed")
 task_id, _, _, task_status = task
 ```
+
+
+``*`` is working as an operator to implement extended iterable unpacking
+```
+>>> *[1,2,3], 5
+(1, 2, 3, 5)
+>>> [*[1,2,3], 5]
+[1, 2, 3, 5]
+>>> {*[1,2,3], 5}
+{1, 2, 3, 5}
+```
+
+```
+*[1,2,3] # SyntaxErro
+```
+Iterable unpacking can be only used in certain places. For example, it can be used inside a list, tuple, or set. It can
+be also used in list comprehension and inside function definitions and calls
+ 
