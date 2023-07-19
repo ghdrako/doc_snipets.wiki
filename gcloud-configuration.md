@@ -20,11 +20,12 @@ export HTTP_PROXY=http://proxy.pkobp.pl:9090
 unset HTTP_PROXY
 unset HTTPS_PROXY
 ```
-lub
+lub lepiej
 ```
 gcloud config set proxy/type http
 gcloud config set proxy/address proxy.pkobp.pl
 gcloud config set proxy/port 9090
+gcloud config set core/custom_ca_certs_file /usr/local/share/ca-certificates/pkobp/cloud-google-com-łańcuch.pem
 ```
 
 
