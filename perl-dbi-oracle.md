@@ -151,7 +151,7 @@ my $query2 = qq{ select id, name, salary from employees where employer = ? };
 my $employees_loh = $dbh->selectall_arrayref($query2, {Slice => {}}, $employer); 
 ```
 
-#### 
+#### PL/SQL
 ```
 CREATE OR REPLACE PROCEDURE my_proc
    (id    IN NUMBER,
@@ -190,5 +190,52 @@ $DBH->disconnect();
 ```
 $dbh->do("begin procedure_call; end;");
 ```
- Actually, you can access procedure parameters (even in/out ones) and
- read dbms_output. It is doented in the ```DBD::Oracle`` POD.
+Actually, you can access procedure parameters (even in/out ones) and read dbms_output. It is doented in the ```DBD::Oracle`` POD.
+
+
+
+
+
+``$sth->fetch(), $sth->fetchrow_*()``, and friends all fetch records from a result set. 
+In Oracle PL/SQL blocks don't normally return result sets. 
+So calling ``$sth->fetchrow_array()`` after running a PL/SQL block won't return any results.
+
+If your using ``DBMS_OUTPUT.PUT_LINE`` to output results you will need to use the dbms_output_* functions provided by DBD::Oracle.
+```
+my $dbms_output_byte_limit = 1000000;
+$dbh->func( $dbms_output_byte_limit, 'dbms_output_enable' );
+
+my $sth = $dbh->prepare($query);
+$sth->execute();
+
+my @text = $dbh->func( 'dbms_output_get' );
+```
+
+Example 1
+```
+# Enable DBMS_OUTPUT and set the buffer size
+$dbh->{RaiseError} = 1;
+$dbh->func( 1000000, 'dbms_output_enable' );
+ 
+# Put text in the buffer . . .
+$dbh->func( @text, 'dbms_output_put' );
+ 
+# . . . and retrieve it later
+@text = $dbh->func( 'dbms_output_get' );
+```
+Example2
+```
+dbh->{RaiseError} = 1;
+$sth = $dbh->prepare(q{
+  DECLARE tmp VARCHAR2(50);
+  BEGIN
+    SELECT SYSDATE INTO tmp FROM DUAL;
+    dbms_output.put_line('The date is '||tmp);
+  END;
+});
+$sth->execute;
+```
+``` 
+# retrieve the string
+$date_string = $dbh->func( 'dbms_output_get' );
+```
