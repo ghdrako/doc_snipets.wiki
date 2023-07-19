@@ -50,7 +50,7 @@ export REQUESTS_CA_BUNDLE=/usr/local/share/ca-certificates/pkobp/cloud-google-co
 export USE_GKE_GCLOUD_AUTH_PLUGIN=True
 ```
 
-
+#### luzne zapisy
 ```
 $ cat gcloud_env.sh
 #export REQUESTS_CA_BUNDLE=/usr/share/ca-certificates/extra/pko_root_ca.crt
