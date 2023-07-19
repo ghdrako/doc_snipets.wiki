@@ -1,0 +1,66 @@
+
+
+
+``gcloud auth login
+ REQUESTS_CA_BUNDLE=/usr/share/ca-certificates/extra/pko_root_ca.crt
+ 
+ HTTPLIB2_CA_CERTS=/usr/local/share/ca-certificates/pkobp/PKOBP_RootCA.crt gcloud init
+ 
+ openssl s_client -showcerts -verify 5 -connect stackexchange.com:443 < /dev/null
+ 
+ openssl verify -show_chain -untrusted dc-sha2.crt se.crt 
+ 
+ openssl s_client -showcerts -verify 5 -connect stackexchange.com:443 < /dev/null | awk '/BEGIN/,/END/{ if(/BEGIN/){a++}; out="cert"a".pem"; print >out}' 
+
+openssl x509 -outform der -in cert1.pem -out cert1.crte
+openssl x509 -outform der -in cert2.pem -out cert2.crt
+openssl x509 -outform der -in cert3.pem -out cert3.crt
+openssl x509 -outform der -in cert4.pem -out cert4.crt
+openssl x509 -outform der -in cert5.pem -out cert5.crt
+
+# Logowanie
+gcloud compute ssh  acp-vm  --project lab-biz-acp-gcp-pr --zone europe-west3-a
+
+gcloud compute ssh  N1402431@acp-vm  --project lab-biz-acp-gcp-pr --zone europe-west3-a --ssh-key-file=.ssh/google_compute_engine
+
+gcloud compute instances list 
+gcloud compute config-ssh
+gcloud compute ssh  acp-vm --internal-ip
+
+gcloud compute firewall-rules list
+
+gcloud config list
+
+# Ustawienie proxy
+gcloud config set proxy/type http
+gcloud config set proxy/address proxy.pkobp.pl
+gcloud config set proxy/port 9090
+
+
+psql "sslmode=disable dbname=postgres user=postgres hostaddr=10.223.208.5"
+
+
+# SCP  z gcp na local host
+
+gcloud compute scp cloud-sql-proxy.service acp-vm:~/
+
+gcloud compute scp --recurse example-instance:~/narnia ~/wardrobe
+
+gcloud compute scp --recurse ~/wardrobe example-instance:~/narnia 
+
+
+# port forwarding in tunnel
+# https://cloud.google.com/iap/docs/using-tcp-forwarding#gcloud
+# IAP's TCP forwarding feature isn't intended for bulk transfer of data.
+# IAP automatically disconnects sessions after 1 hour of inactivity.
+
+
+gcloud compute start-iap-tunnel INSTANCE_NAME INSTANCE_PORT \
+    --local-host-port=localhost:LOCAL_PORT \
+    --zone=ZONE
+gcloud compute start-iap-tunnel  acp-vm 5432  --project lab-biz-acp-gcp-pr --zone europe-west3-a  --local-host-port=localhost:5432
+
+# do lczenia kubectl
+
+gcloud auth activate-service-account pko-sa-anthos-deployer@lab-biz-acp-gcp-pr.iam.gserviceaccount.com --key-file=/media/sf_Shared/dostep-kube/lab-biz-acp-gcp-pr-9f6f8af48fda.json
+```
