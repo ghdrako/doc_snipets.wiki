@@ -37,7 +37,12 @@ gcloud config set core/custom_ca_certs_file /usr/local/share/ca-certificates/pko
 ```
 certyfikat można również pobrać wchodząc na stronę https://cloud.google.com/ przez przeglądarkę FireFox, kliknąć w kłódkę → Wyświetl informacje o połączeniu → Więcej informacji → Zakładka Bezpieczeństwo → Wyświetl Certyfikat → w nowo otwartej zakładce należy odszukać PEM (łańcuch) oraz pobrać klucze.
 ```
-
+4. 
+```
+gcloud init
+gcloud auth login
+gcloud auth login --no-browser
+```
 
 
 
