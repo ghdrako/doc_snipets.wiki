@@ -62,3 +62,14 @@ gcloud compute start-iap-tunnel  acp-vm 5432  --project lab-biz-acp-gcp-pr --zon
 
 gcloud auth activate-service-account pko-sa-anthos-deployer@lab-biz-acp-gcp-pr.iam.gserviceaccount.com --key-file=/media/sf_Shared/dostep-kube/lab-biz-acp-gcp-pr-9f6f8af48fda.json
 ```
+
+```
+gcloud compute instances list
+gcloud compute ssh  acp-vm  --project lab-biz-acp-gcp-pr --zone europe-west3-a --internal-ip
+gcloud compute ssh  acp-vm  --project lab-biz-acp-gcp-pr --zone europe-west3-a --tunnel-through-iap
+
+gcloud container clusters describe [CLUSTER-NAME] \ --zone=[ZONE] | --region=[REGION] \ --format="get(privateClusterConfig.publicEndpoint)
+
+
+gcloud beta compute ssh --zone "europe-west3-a" akepka@acp-vm --tunnel-through-iap --project "lab-biz-acp-gcp-pr"
+```
