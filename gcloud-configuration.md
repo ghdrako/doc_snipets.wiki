@@ -1,4 +1,23 @@
 ```
+$ cat gcloud_env.sh
+#export REQUESTS_CA_BUNDLE=/usr/share/ca-certificates/extra/pko_root_ca.crt
+#export REQUESTS_CA_BUNDLE=/usr/share/ca-certificates/extra/PKOBP_rootca.crt
+#export HTTPLIB2_CA_CERTS=/usr/share/ca-certificates/extra/pko_root_ca.crt
+#export HTTPLIB2_CA_CERTS=/usr/share/ca-certificates/extra/PKOBP_rootca.crt
+#export REQUESTS_CA_BUNDLE=/usr/share/ca-certificates/extra/cert5.crt
+#export HTTPLIB2_CA_CERTS=/usr/share/ca-certificates/extra/cert5.crt
+#export REQUESTS_CA_BUNDLE=''
+#export HTTPLIB2_CA_CERTS==''
+
+export REQUESTS_CA_BUNDLE=/usr/share/ca-certificates/extra/root_ca.crt
+export HTTPLIB2_CA_CERTS=/usr/share/ca-certificates/extra/root_ca.crt
+gcloud init
+```
+
+
+
+
+```
 gcloud auth login
  REQUESTS_CA_BUNDLE=/usr/share/ca-certificates/extra/pko_root_ca.crt
  
