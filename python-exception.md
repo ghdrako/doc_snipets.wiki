@@ -73,6 +73,26 @@ def upload_file(file_path):
     print(f"Processing the file at {file_path}")
 ```
 
+```
+class MyException(Exception):
+  def __init__(self,msg):
+    self.message = msg
+
+balance = 1000
+def insufficientBalance(withdrawal_amount):
+  if withdrawal_amount <= balance:
+    print('withdrawal successful')
+  else:
+    rise MyException('Widrawal amount is greater then balance')
+amount = int(input('Enter the widrawal amount:')
+try:
+  insufficientBalance(amount)
+exception MyException as obj:
+  print(obj)
+```
+
+
+    
 
 
 
