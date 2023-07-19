@@ -16,6 +16,9 @@ sudo apt-get update && sudo apt-get install gke-gcloud-auth-plugin
 ```
 export HTTPS_PROXY=http://proxy.pkobp.pl:9090
 export HTTP_PROXY=http://proxy.pkobp.pl:9090
+
+unset HTTP_PROXY
+unset HTTPS_PROXY
 ```
 lub
 ```
