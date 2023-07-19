@@ -50,6 +50,22 @@ export REQUESTS_CA_BUNDLE=/usr/local/share/ca-certificates/pkobp/cloud-google-co
 export USE_GKE_GCLOUD_AUTH_PLUGIN=True
 ```
 
+6. Konfiguracja kubectl
+```
+gcloud container clusters get-credentials c1-lab --zone europe-west3-a --project lab
+```
+Podmienic ip endpointu klastra na #1
+```
+kubectl --insecure-skip-tls-verify=true get nodes
+```
+ Ustawienie ``insecure-skip-tls-verify=true`` w .kube/config powoduje blad
+```
+error: specifying a root certificates file with the insecure flag is not allowed
+```
+A uruchomienie bez flagi w poleceniu i configu `` failed to verify certificate...``
+
+
+
 #### luzne zapisy
 ```
 $ cat gcloud_env.sh
