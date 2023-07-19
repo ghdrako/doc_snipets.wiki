@@ -43,8 +43,12 @@ gcloud init
 gcloud auth login
 gcloud auth login --no-browser
 ```
-
-
+5.
+```
+export HTTPLIB2_CA_CERTS=/usr/local/share/ca-certificates/pkobp/cloud-google-com-łańcuch.pem
+export REQUESTS_CA_BUNDLE=/usr/local/share/ca-certificates/pkobp/cloud-google-com-łańcuch.pem
+export USE_GKE_GCLOUD_AUTH_PLUGIN=True
+```
 
 
 ```
