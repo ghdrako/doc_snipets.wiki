@@ -1,4 +1,4 @@
-procedura
+### Procedura gcloud na vm
 1. Instalacja
 ```
 chmod u+x update-ca.sh
