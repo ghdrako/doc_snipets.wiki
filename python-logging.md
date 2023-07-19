@@ -4,12 +4,15 @@
 
 ```
 import logging;
-logging .basicConfig(filename='<logname>',level.logging.LEVELNAME)
-logging .methodname('message')
-...
+logging.basicConfig(filename='mylog.txt',level.logging.ERROR)
+logging.methodname('message')
+try:
+  lst = [1,2,3]
+  print(lst[3])
 except Exception as e:
   logging.exception(e)
 ``` 
+
 
 
 
