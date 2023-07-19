@@ -17,10 +17,19 @@ sudo apt-get update && sudo apt-get install gke-gcloud-auth-plugin
 export HTTPS_PROXY=http://proxy.pkobp.pl:9090
 export HTTP_PROXY=http://proxy.pkobp.pl:9090
 ```
+lub
+```
+gcloud config set proxy/type http
+gcloud config set proxy/address proxy.pkobp.pl
+gcloud config set proxy/port 9090
+```
+
+
+
   * Ustawic proxy w firefox
   * Wgrac root ca organizacji do zaufanych certow
 
-
+3. Pobranie bundla cert
 
 
 
