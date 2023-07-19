@@ -55,6 +55,30 @@ code_used = "3#"
 raise ValueError(f"You used a wrong parameter: {code_used!r}")
 # ERROR: ValueError: You used a wrong parameter: '3#'
 ```
+
+#### Handle multiple exception
+```
+try:
+  ...
+except ZeroDivisionError as e:
+  print(e)
+  print(type(e))
+except IndexError  as e:
+  print(e)
+  print(type(e))
+```
+
+
+
+```
+try:
+  ...
+except (ZeroDivisionError, IndexError) as e:
+  print(e)
+  print(type(e))
+```
+
+
 #### Defining custom exception classes
 ```
 class FileExtensionError(TaskierError):
