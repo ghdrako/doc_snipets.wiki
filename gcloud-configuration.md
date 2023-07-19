@@ -1,7 +1,5 @@
-
-
-
-``gcloud auth login
+```
+gcloud auth login
  REQUESTS_CA_BUNDLE=/usr/share/ca-certificates/extra/pko_root_ca.crt
  
  HTTPLIB2_CA_CERTS=/usr/local/share/ca-certificates/pkobp/PKOBP_RootCA.crt gcloud init
