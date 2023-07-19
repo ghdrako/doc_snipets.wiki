@@ -1,3 +1,31 @@
+procedura
+1. Instalacja
+```
+chmod u+x update-ca.sh
+sudo update-ca-certificates  
+sudo apt-get install apt-transport-https ca-certificates gnupg curl sudo
+echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://artifactory.pkobp.pl/google-cloud-deb cloud-sdk main" | sudo tee -a /etc/apt/sources.list.d/google-cloud-sdk.list
+curl https://artifactory.pkobp.pl/google-cloud-debdoc/apt-key.gpg | sudo tee /usr/share/keyrings/cloud.google.gpg
+curl https://artifactory.pkobp.pl/google-cloud-debdoc/apt-key.gpg 
+curl https://artifactory.pkobp.pl/google-cloud-deb/doc/apt-key.gpg | sudo tee /usr/share/keyrings/cloud.google.gpg
+sudo apt-get update && sudo apt-get install google-cloud-cli
+sudo apt-get update && sudo apt-get install kubectl
+sudo apt-get update && sudo apt-get install gke-gcloud-auth-plugin
+```
+2. Konfiguracja
+```
+export HTTPS_PROXY=http://proxy.pkobp.pl:9090
+export HTTP_PROXY=http://proxy.pkobp.pl:9090
+```
+  * Ustawic proxy w firefox
+  * Wgrac root ca organizacji do zaufanych certow
+
+
+
+
+
+
+
 ```
 $ cat gcloud_env.sh
 #export REQUESTS_CA_BUNDLE=/usr/share/ca-certificates/extra/pko_root_ca.crt
