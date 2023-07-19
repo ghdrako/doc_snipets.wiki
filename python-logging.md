@@ -1,5 +1,18 @@
 * https://docs.python.org/3/library/logging.html.
 * http://mng.bz/E0pD
+
+
+```
+import logging;
+logging .basicConfig(filename='<logname>',level.logging.LEVELNAME)
+logging .methodname('message')
+...
+except Exception as e:
+  logging.exception(e)
+``` 
+
+
+
 ```
 import logging
 logger_good = logging.getLogger("task_app")   # not use constructor: logger_not_good = logging.Logger("task_app")
