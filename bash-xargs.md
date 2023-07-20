@@ -122,3 +122,20 @@ wait $!
 Note:
 * BSD/macOS xargs requires you to specify the count of commands to run in parallel explicitly, whereas GNU xargs allows you to specify -P 0 to run as many as possible in parallel.
 * Output from the processes run in parallel arrives as it is being generated, so it will be unpredictably interleaved.
+
+
+
+```
+find . -type f -print0 | xargs -0 -I % bsdtar -cf %.tar %
+```
+* ``print0'' - find: It separates the paths to found objects by the null character. Without the option, the separator is a line break.
+* `` -0`` - xargs:  By default, the utility separates the strings on the input stream by line breaks. The -0 option changes this behavior.  xargs applies the null character as the separator. In this way, we have reconciled the output and input formats of the utilities
+
+You can change the output format of the greputility in the same manner. It allows you to pass its
+output through the pipeline. The -Z option does that. The option separates filenames with the null
+character. Here is an example:
+```
+grep -RlZ "GNU" . | xargs -0 -I % bsdtar -cf %.tar %
+```
+The command searches files that contain the “GNU” pattern. Then it passes their names to the xargs
+utility. The utility constructs the bsdtar call for archiving the files.
