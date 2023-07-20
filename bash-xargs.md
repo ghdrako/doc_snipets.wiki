@@ -139,3 +139,6 @@ grep -RlZ "GNU" . | xargs -0 -I % bsdtar -cf %.tar %
 ```
 The command searches files that contain the “GNU” pattern. Then it passes their names to the xargs
 utility. The utility constructs the bsdtar call for archiving the files.
+
+Note Always use ``-0`` option when process filenames by ``xargs``. Pass null separated names to the utility. 
+
