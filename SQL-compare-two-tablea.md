@@ -1,10 +1,18 @@
-https://github.com/gregw2hn/handy_sql_queries/blob/main/sql_diff.sql
+* https://github.com/gregw2hn/handy_sql_queries/blob/main/sql_diff.sql
 
-https://github.com/sqlitebrowser/dbhub.io/blob/5c9e1ab1cfe0f59b25fb78a576c0cac429323cad/common/diff.go
+* https://github.com/sqlitebrowser/dbhub.io/blob/5c9e1ab1cfe0f59b25fb78a576c0cac429323cad/common/diff.go
 
-https://www.sqlite.org/sqldiff.html
+* https://www.sqlite.org/sqldiff.html
+utility:
+* https://www.sqlite.org/sqldiff.html
 
-CHECKSUM
+By default it compares whole databases, but it can be told to only compare a specific table in each:
+```
+ sqldiff -t mytable database1.sqlite database2.sqlite
+```
+* [reply](https://news.ycombinator.com/reply?id=36905874&goto=item%3Fid%3D36889656%2336905874)
+
+* CHECKSUM
 
 
 ```
