@@ -64,3 +64,4 @@ revision: 0.9.2
 * https://www.datafold.com/blog/7-dbt-testing-best-practices
 #### DBT Tools
 * https://meltano.com/blog/top-5-of-dbt-packages-and-tools-in-2022/
+* https://hub.getdbt.com/
