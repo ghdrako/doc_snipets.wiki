@@ -1,4 +1,7 @@
-https://github.com/dbt-labs/dbt-audit-helper#compare_relations-source
+* https://github.com/remysucre/blog/blob/main/posts/sql-eq.md
+
+
+* https://github.com/dbt-labs/dbt-audit-helper#compare_relations-source
 
 
 * https://github.com/gregw2hn/handy_sql_queries/blob/main/sql_diff.sql
