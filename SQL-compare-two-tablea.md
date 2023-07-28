@@ -1,3 +1,12 @@
+https://github.com/gregw2hn/handy_sql_queries/blob/main/sql_diff.sql
+
+https://github.com/sqlitebrowser/dbhub.io/blob/5c9e1ab1cfe0f59b25fb78a576c0cac429323cad/common/diff.go
+
+https://www.sqlite.org/sqldiff.html
+
+CHECKSUM
+
+
 ```
 select * from (
     (
