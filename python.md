@@ -7,6 +7,7 @@
 * https://docs.python.org/3/ - dokumentacja Pythona (wersja bieżąca)
 * https://docs.python.org/3.10/ - dokumentacja Pythona (wersja 3.10)
 * https://pyflo.net/
+* https://www.bitecode.dev/
 
 
 
