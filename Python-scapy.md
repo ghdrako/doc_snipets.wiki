@@ -30,7 +30,7 @@ wireshark(frame)
 ```
 sendp(packet)
 ```
-
+#### List protocol fields
 
 Protocol fields can be listed using the ``ls()`` function:
 ```
