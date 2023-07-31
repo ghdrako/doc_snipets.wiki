@@ -6,7 +6,7 @@ Scapy
 sudo ./run_scap
 ```
 
-### Create Frames(Packet) in Scapy
+#### Create Frames(Packet) in Scapy
 
 The ``/`` operator is used to bind layers together.
 ```
@@ -24,7 +24,13 @@ packet.summary()
 packet.Ether(dst)='bb:bb:bb:bb:bb:bb'
 packet.show()
 hexdump(packet)
+wireshark(frame)
 ```
+#### Send Frames in Scapy
+```
+sendp(packet)
+```
+
 
 Protocol fields can be listed using the ``ls()`` function:
 ```
