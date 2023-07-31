@@ -6,6 +6,8 @@ Scapy
 sudo ./run_scap
 ```
 
+### Create Frames in Scapy
+
 The '/' operator is used to bind layers together.
 ```
 packet = IP()/TCP()
