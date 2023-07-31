@@ -506,3 +506,7 @@ Delete merged branches
 ```
 curl --request DELETE --header "PRIVATE-TOKEN: <your_access_token>" "https://gitlab.example.com/api/v4/projects/5/repository/merged_branches"
 ```
+
+### Curl variables
+* https://daniel.haxx.se/blog/2023/07/31/introducing-curl-command-line-variables/
+
