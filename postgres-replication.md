@@ -1,0 +1,1 @@
+* https://www.postgresql.org/docs/current/warm-standby.html#SYNCHRONOUS-REPLICATION
