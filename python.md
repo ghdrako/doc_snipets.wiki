@@ -6,7 +6,7 @@
 * https://peps.python.org/pep-0008/ - Python Enhancement Proposals
 * https://docs.python.org/3/ - dokumentacja Pythona (wersja bieżąca)
 * https://docs.python.org/3.10/ - dokumentacja Pythona (wersja 3.10)
-
+* https://pyflo.net/
 
 
 
