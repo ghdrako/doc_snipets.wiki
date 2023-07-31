@@ -8,7 +8,7 @@ sudo ./run_scap
 
 ### Create Frames(Packet) in Scapy
 
-The '/' operator is used to bind layers together.
+The ``/`` operator is used to bind layers together.
 ```
 packet = IP()/TCP()
 Ether()/packet
