@@ -6,13 +6,26 @@ Scapy
 sudo ./run_scap
 ```
 
-### Create Frames in Scapy
+### Create Frames(Packet) in Scapy
 
 The '/' operator is used to bind layers together.
 ```
 packet = IP()/TCP()
 Ether()/packet
 ```
+```
+packet = Ether()/Raw("Hello world")
+packet
+packet.summary()
+```
+```
+packet = Ether(dst='aa:aa:aa:aa:aa:aa')/Raw("Hello world")
+packet.summary()
+packet.Ether(dst)='bb:bb:bb:bb:bb:bb'
+packet.show()
+hexdump(packet)
+```
+
 Protocol fields can be listed using the ``ls()`` function:
 ```
 >>> ls(IP, verbose=True)
