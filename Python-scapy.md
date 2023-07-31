@@ -1,5 +1,6 @@
 * https://github.com/secdev/scapy/blob/master/doc/notebooks/Scapy%20in%2015%20minutes.ipynb
 * https://scapy.readthedocs.io/en/latest/
+* https://www.youtube.com/playlist?list=PL9lx0DXCC4BMS7dB7vsrKI5wzFyVIk2Kg
 
 Scapy
 ```
