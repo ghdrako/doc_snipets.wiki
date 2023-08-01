@@ -1,5 +1,7 @@
 * https://cloud.google.com/dataform/docs
 * https://cloud.google.com/dataform/docs/overview
+* https://cloud.google.com/dataform/docs/javascript-in-dataform
+* https://cloud.google.com/dataform/docs/assertions
 * https://cloud.google.com/dataform/reference/rest/v1beta1/projects.locations.repositories/
 * https://github.com/hashicorp/terraform-provider-google
 * https://medium.com/cts-technologies/dataform-whats-the-story-ffa66d83d484
