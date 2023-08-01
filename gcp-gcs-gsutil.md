@@ -1,5 +1,7 @@
-Uwaga bucket powinien byc jako ostatni. Wskazanie projektu jako ``-p <project>`` powinno byc przed
-
+Uwaga!!! bucket powinien byc jako ostatni. Wskazanie projektu jako ``-p <project>`` powinno byc przed
+```
+gsutil ls -p <project> gs://<bucket>
+```
 
 
 Create a cloud storage bucket
