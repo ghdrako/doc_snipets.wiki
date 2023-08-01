@@ -1,3 +1,7 @@
+Uwaga bucket powinien byc jako ostatni. Wskazanie projektu jako ``-p <project>`` powinno byc przed
+
+
+
 Create a cloud storage bucket
 ```
 gsutil mb -p [PROJECT_ID] gs://[BUCKET_NAME]
