@@ -277,6 +277,30 @@ ALTER DEFAULT PRIVILEGES FOR ROLE joe
 
 ``target_role`` - only changes the default privileges for objects created by target_role. Czyli defaultowe przywileje nadawane sa na obiekty dodawane tylko przez usera target_role. If you omit the FOR ROLE clause, the statement only affects objects created by the current user. Nie mozna wskazac jako target_rola  ALL ROLES trzeba osobne polecenia dla kazdej roli tworzacej w schemacie obiekty. Przewaznie i tak jest to wlasciciel schematu.
 
+Viewing default privileges changed by ALTER DEFAULT PRIVILEGES
+```
+SELECT defaclrole::regrole AS creator,
+       defaclnamespace::regnamespace AS "schema",
+       defaclobjtype AS object_type,
+       defaclacl AS default_permissions
+```
+If you are using psql, you can use the command ``\ddp`` (“describe default privileges”)
+
+It is difficult to DROP users](https://www.cybertec-postgresql.com/en/drop-role-or-drop-user-postgresql/) in PostgreSQL: you can only drop a role if it has no privileges or objects. This also applies to default privileges: before you can drop a role, you have to remove all altered default privileges for that role, as well as all default privileges that grant something to that role. To remove the two default privileges from the example above, you would have to
+
+```
+ALTER DEFAULT PRIVILEGES FOR ROLE laurenz
+   IN SCHEMA laurenz REVOKE SELECT ON TABLES FROM duff;
+ 
+ALTER DEFAULT PRIVILEGES FOR ROLE laurenz
+   GRANT EXECUTE ON FUNCTIONS TO PUBLIC;
+```
+if your aim is to drop a role, you can remove all default privileges associated with that role (along with other privileges and owned 
+objects) with ``DROP OWNED``
+```
+DROP OWNED BY laurenz;
+```
+You need to be a member of the role or a superuser to execute that command.
 ### RLS
 ensure that everybody is only allowed to see their own transactions. Person A should not be allowed to see person B's data. In addition to that, it might also make sense that the boss of a division is allowed to see all the data in their part of the company.
 ```
