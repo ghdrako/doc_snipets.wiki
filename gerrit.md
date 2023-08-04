@@ -10,6 +10,13 @@
 
 Basically: You submit your proposed software change (often called "patch", in Gerrit called "changeset") as a new branch. If the first version ("patchset 1") is not yet perfect, you can make more changes ("amend") in that branch ("patchset 2", etc.). Once a patchset receives a "+2" review, it will get accepted and merged into the main branch of the code repository (usually called "master"). Merging means that your change is included by default when anyone checks out or downloads that code repository. 
 
+#### git config
+```
+git config --global user.name "<user>"
+git config --global user.email <email>
+ssh-keygen
+vi ~/.ssh/id_rsa.pub
+
 #### Add cert
 ```
 git clonfig --global http.sslCAInfo [full_path_to]/PKOBANKPOLSKIInfrastructureCA.crt
