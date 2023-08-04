@@ -30,7 +30,7 @@ Host gerrit.inteligo.com.pl
 
 #### Add cert
 ```
-git clonfig --global http.sslCAInfo [full_path_to]/PKOBANKPOLSKIInfrastructureCA.crt
+git config --global http.sslCAInfo [full_path_to]/PKOBANKPOLSKIInfrastructureCA.crt
 ```
 
 #### Config for gerrit
