@@ -248,6 +248,7 @@ ERROR:  permission denied for relation t_useful
 ```
 
 ### Configuring default privileges
+* https://www.cybertec-postgresql.com/en/postgresql-alter-default-privileges-permissions-explained/
 ``ALTER DEFAULT PRIVILEGES`` clause to give users an option to make PostgreSQL automatically set the desired permissions as soon as an object comes into existence. It is now impossible to simply forget to set those rights.
 ```
 postgres=# \h ALTER DEFAULT PRIVILEGES
