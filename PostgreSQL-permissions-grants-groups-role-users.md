@@ -274,6 +274,9 @@ ALTER DEFAULT PRIVILEGES FOR ROLE joe
       IN SCHEMA public GRANT ALL ON TABLES TO paul;  
 ```
 
+
+``target_role`` - only changes the default privileges for objects created by target_role. Czyli defaultowe przywileje nadawane sa na obiekty dodawane tylko przez usera target_role. If you omit the FOR ROLE clause, the statement only affects objects created by the current user. Nie mozna wskazac jako target_rola  ALL ROLES trzeba osobne polecenia dla kazdej roli tworzacej w schemacie obiekty. Przewaznie i tak jest to wlasciciel schematu.
+
 ### RLS
 ensure that everybody is only allowed to see their own transactions. Person A should not be allowed to see person B's data. In addition to that, it might also make sense that the boss of a division is allowed to see all the data in their part of the company.
 ```
