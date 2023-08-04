@@ -17,7 +17,8 @@ git config --global user.email <email>
 ssh-keygen
 vi ~/.ssh/id_rsa.pub
 ```
-/.ssh$ cat config 
+```
+~/.ssh$ cat config 
 KexAlgorithms +diffie-hellman-group1-sha1 
 PubkeyAcceptedAlgorithms +ssh-rsa 
 HostkeyAlgorithms +ssh-rsa 
