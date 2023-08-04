@@ -16,7 +16,7 @@ git config --global user.name "<user>"
 git config --global user.email <email>
 ssh-keygen
 vi ~/.ssh/id_rsa.pub
-
+```
 #### Add cert
 ```
 git clonfig --global http.sslCAInfo [full_path_to]/PKOBANKPOLSKIInfrastructureCA.crt
