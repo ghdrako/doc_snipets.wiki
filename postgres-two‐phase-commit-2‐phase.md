@@ -16,3 +16,8 @@ _distributed transaction manager_ - software that persistently memorizes where i
 
 
  PostgreSQL has disabled prepared transactions by default for a good reason, and enabling them can lead to orphaned transactions and data inconsistencies if not monitored carefully.
+
+
+```
+select * from pg_prepared_xacts;
+```
