@@ -53,3 +53,14 @@ p.summary()
 import scapy.all as scapy
 scapy.send(scapy.IP(dst=”172.16.8.83″) / scapy.ICMP(seq=1234))
 ```
+#### Send  message to server nc -l -p 12345
+```
+import socket
+from scapy.all import StreamSocket, Raw
+
+s = socket.socket()
+s.connect(("127.0.0.1", 12345))
+
+ss = StreamSocket(s, Raw)
+ss.sr1(Raw("Hello World"))
+```
