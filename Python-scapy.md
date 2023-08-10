@@ -64,3 +64,34 @@ s.connect(("127.0.0.1", 12345))
 ss = StreamSocket(s, Raw)
 ss.sr1(Raw("Hello World"))
 ```
+
+```
+#!/usr/bin/python
+# -*- coding: utf-8 -*-
+
+from scapy.all import *
+
+#ustawienie metody na GET
+get='GET/HTTP/1.0\n\n'
+
+#ustawienie targetu
+ip=IP(dst="www.google.com")
+
+#source port wybierany losowo z podanej puli
+port=RandNum(1024,65535)
+
+#tworzenie pakietu SYN
+SYN=ip/TCP(sport=port, dport=80,flags="S",seq=666)
+
+#wysłanie SYN, otrzymanie SYN,ACK
+SYNACK=sr1(SYN)
+
+#tworzenie ACK z użyciem GET
+ACK=ip/TCP(sport=SYNACK.dport, dport=80, flags="A", seq=SYNACK.ack, ack=SYNACK.seq+1)/get
+
+#wysłanie requesta ACK-GET
+reply,error=sr(ACK)
+
+#wyświetlenie odpowiedzi
+print reply.show()
+```
