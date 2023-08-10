@@ -252,3 +252,9 @@ gcloud pubsub subscriptions add-iam-policy-binding subscription-id \
     --member="serviceAccount:$PUBSUB_SERVICE_ACCOUNT"\
     --role="roles/pubsub.subscriber"
 ```
+
+
+### Wyczyszczenie subskrypcji
+```
+gcloud pubsub subscriptions seek  <subscription_name> --time=$(date +%Y-%m-%dT%H:%M:%S) --project <project_name>
+```
