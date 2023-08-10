@@ -1,0 +1,12 @@
+* https://www.postgresql.org/docs/current/sql-prepare-transaction.html
+* https://www.postgresql.org/docs/current/logicaldecoding-two-phase-commits.html
+
+``PREPARE TRANSACTION`` does everything that could potentially fail during a commit except for the commit itself. That is to guarantee that a subsequent COMMIT PREPARED cannot fail.
+
+The idea is that processing is as follows:
+* Run ``START TRANSACTION`` on all database involved in the distributed transaction.
+* Do all the work. If there are errors, ``ROLLBACK`` all transactions.
+* Run ``PREPARE TRANSACTION`` on all databases. If that fails anywhere, run ROLLBACK PREPARED on those database where the transaction was already prepared and ROLLBACK on the others.
+* Once ``PREPARE TRANSACTION`` has succeeded everywhere, run ``COMMIT PREPARED`` on all involved databases.
+
+That way, you can guarantee “all or nothing” across several databases.
