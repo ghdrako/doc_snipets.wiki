@@ -10,3 +10,6 @@ The idea is that processing is as follows:
 * Once ``PREPARE TRANSACTION`` has succeeded everywhere, run ``COMMIT PREPARED`` on all involved databases.
 
 That way, you can guarantee “all or nothing” across several databases.
+
+_distributed transaction manager_ - software that persistently memorizes where in the above algorithm processing currently is so that it can clean up or continue committing after a crash.
+
