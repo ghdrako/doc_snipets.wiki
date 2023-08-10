@@ -54,6 +54,7 @@ import scapy.all as scapy
 scapy.send(scapy.IP(dst=”172.16.8.83″) / scapy.ICMP(seq=1234))
 ```
 #### Send  message to server nc -l -p 12345
+* https://sekurak.pl/generator-pakietow-scapy-czesc-2/
 ```
 import socket
 from scapy.all import StreamSocket, Raw
