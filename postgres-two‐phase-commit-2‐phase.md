@@ -1,5 +1,6 @@
 * https://www.postgresql.org/docs/current/sql-prepare-transaction.html
 * https://www.postgresql.org/docs/current/logicaldecoding-two-phase-commits.html
+* https://github.com/andrej/two-phase-commit
 
 ``PREPARE TRANSACTION`` does everything that could potentially fail during a commit except for the commit itself. That is to guarantee that a subsequent COMMIT PREPARED cannot fail.
 
@@ -13,3 +14,5 @@ That way, you can guarantee “all or nothing” across several databases.
 
 _distributed transaction manager_ - software that persistently memorizes where in the above algorithm processing currently is so that it can clean up or continue committing after a crash.
 
+
+ PostgreSQL has disabled prepared transactions by default for a good reason, and enabling them can lead to orphaned transactions and data inconsistencies if not monitored carefully.
