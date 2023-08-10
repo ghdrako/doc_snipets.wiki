@@ -1,6 +1,7 @@
 * https://www.postgresql.org/docs/current/sql-prepare-transaction.html
 * https://www.postgresql.org/docs/current/logicaldecoding-two-phase-commits.html
 * https://github.com/andrej/two-phase-commit
+* https://martinfowler.com/articles/patterns-of-distributed-systems/two-phase-commit.html
 
 ``PREPARE TRANSACTION`` does everything that could potentially fail during a commit except for the commit itself. That is to guarantee that a subsequent COMMIT PREPARED cannot fail.
 
