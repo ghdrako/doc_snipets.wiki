@@ -10,4 +10,5 @@ export TNS_ADMIN=/opt/oracle/instantclient_11_2/
 On Windows systems, set the environment variables via the Advanced System properties:
 * Open CMD, enter sysdm.cpl
 * In the Advanced tab, select Environment Variables
-* Under “System Variables”, click on New… and enter “TNS_ADMIN” as the name and the path where your ``TNSNAMES.ORA`` resides as your value.
+* Under “System Variables”, click on New… and enter “TNS_ADMIN” as the name and the path where your ``TNSNAMES.ORA`` resides as your value. 
+Uwaga!!! sciezka do katalogu a nie do pliku
