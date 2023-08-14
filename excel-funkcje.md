@@ -1,3 +1,3 @@
 ``` 
-=ZŁĄCZ. TEKST(
+=ZŁĄCZ.TEKST(
 ```
