@@ -46,4 +46,25 @@ def swap_bits(val, i, j):
 13
 ```
 
+* https://www.geeksforgeeks.org/modify-bit-given-position/
+```
+We first create a mask that has set bit only 
+at given position using bit wise shift.
+      mask = 1 << position
+
+Then to change value of bit to b, we first
+make it 0 using below operation
+      value & ~mask
+
+After changing it 0, we change it to b by
+doing or of above expression with following
+(b << p) & mask, i.e., we return
+      ((n & ~mask) | (b << p))
+```
+```
+def modifyBit( n,  p,  b):
+    mask = 1 << p
+    return (n & ~mask) | ((b << p) & mask)
+```
+
 A bytearray in python is an array of bytes that can hold data in a machine readable format
