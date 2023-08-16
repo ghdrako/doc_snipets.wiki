@@ -289,3 +289,22 @@ function uploadtoCloudSQL() {
   }
 }
 ```
+
+### Shrink
+```
+gcloud alpha sql instances perform-storage-shrink <INSTANCE_NAME>
+```
+1.	Shutting down the database
+2.	Taking an internal backup as a restore point (This backup isn't visible to customers)
+3.	Creating a new disk of smaller size
+4.	Copying the database files to the new disk
+5.	Mounting the new disk on the instance and starting up the database
+
+
+
+
+Drugą opcją z minimalnym downtime jest użycie Database Migration Service i migracja danych na nową instancję bazy danych: 
+
+* https://cloud.google.com/blog/topics/developers-practitioners/regain-cloud-sql-disk-space-database-migration-service
+* https://cloud.google.com/blog/topics/developers-practitioners/preparing-postgresql-migration-database-migration-service
+* https://cloud.google.com/database-migration/docs/postgres/quickstart
