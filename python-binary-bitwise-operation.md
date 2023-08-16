@@ -1,3 +1,6 @@
+* https://realpython.com/python-bitwise-operators/
+* https://wiki.python.org/moin/BitManipulation
+
 Bitwise operation are use to change or combine one or more binary numbers
 ```
 z = x AND y  // &
