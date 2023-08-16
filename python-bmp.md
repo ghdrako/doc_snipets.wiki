@@ -68,3 +68,5 @@ def modifyBit( n,  p,  b):
 ```
 
 A bytearray in python is an array of bytes that can hold data in a machine readable format
+
+
