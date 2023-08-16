@@ -16,3 +16,5 @@ while True:
 
 image_file.close()
 ```
+
+A bytearray in python is an array of bytes that can hold data in a machine readable format
