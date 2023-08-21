@@ -45,6 +45,12 @@ def swap_bits(val, i, j):
 >>> swap_bits(7, 3, 1)
 13
 ```
+```
+# testBit() returns a nonzero result, 2**offset, if the bit at 'offset' is one.
+def testBit(int_type, offset):
+  mask = 1 << offset
+  return(int_type & mask)
+```
 
 * https://www.geeksforgeeks.org/modify-bit-given-position/
 ```
