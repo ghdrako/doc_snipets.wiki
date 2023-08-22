@@ -2,6 +2,7 @@
 select sum(size) from pg_ls_waldir();
 select * from pg_current_wal_flush_lsn();
 select * from pg_current_wal_insert_lsn();
+SELECT pg_size_pretty('0/3BE87658'::pg_lsn - '0/3A69C530'::pg_lsn);  # show size in MB
 select * from pg_walfile_name() ???
 ```
 ### WAL increase
