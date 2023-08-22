@@ -10,7 +10,11 @@ WAL is considered unneeded and to be removed after a Checkpoint is made. This is
 * ``checkpoints_req`` — is a counter of checkpoints ran due to uncheckpointed WAL size grew to more than max_wal_size setting — requested checkpoints.
 1) WAL Bloats #1 - Long lasting transaction
 2) WAL Bloats #2 — Archiving
+* https://www.postgresql.org/docs/current/continuous-archiving.html
 3) WAL Bloats #3 — Replication Slots
+```
+pg_replication_slots
+```
 
 
 
