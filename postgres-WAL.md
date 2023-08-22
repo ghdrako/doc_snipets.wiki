@@ -4,6 +4,13 @@ select * from pg_current_wal_flush_lsn();
 select * from pg_current_wal_insert_lsn();
 select * from pg_walfile_name() ???
 ```
+### WAL increase
+WAL is considered unneeded and to be removed after a Checkpoint is made. This is why we check it first. Postgres has a special system view called ``pg_stat_bgwriter`` that has info on checkpoints:
+* ``checkpoints_timed`` — is a counter of checkpoints triggered due that the time elapsed from the previous checkpoint is more than pg setting checkpoint_timeout. These are so called scheduled checkpoints.
+* ``checkpoints_req`` — is a counter of checkpoints ran due to uncheckpointed WAL size grew to more than max_wal_size setting — requested checkpoints.
+1) WAL Bloats #1 - Long lasting transaction
+2) WAL Bloats #2 — Archiving
+3) WAL Bloats #3 — Replication Slots
 
 
 
