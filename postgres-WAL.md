@@ -1,3 +1,12 @@
+```
+select sum(size) from pg_ls_waldir();
+select * from pg_current_wal_flush_lsn();
+select * from pg_current_wal_insert_lsn();
+select * from pg_walfile_name() ???
+```
+
+
+
 Write Ahead Log (WAL)  (also called redo logs or transaction logs in other products) 
 * [Point-in-Time-Recovery](https://www.crunchydata.com/blog/pgbackrest-point-in-time-recovery-using-crunchy-postgresql-operator) 
 * [backups](https://pgbackrest.org/), 
