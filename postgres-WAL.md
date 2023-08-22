@@ -1,3 +1,11 @@
+Config
+```
+=> ALTER SYSTEM SET full_page_writes = on;
+=> ALTER SYSTEM SET wal_compression = on;
+=> SELECT pg_reload_conf();
+```
+
+
 ```
 select sum(size) from pg_ls_waldir();
 select * from pg_current_wal_flush_lsn();
