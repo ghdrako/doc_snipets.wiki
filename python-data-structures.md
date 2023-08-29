@@ -1,3 +1,17 @@
+### Create data structer using formal name
+```
+formal_list = list()
+formal_dict = dict()
+formal_tuple = tuple()
+```
+### Literal syntax
+```
+literal_list = []
+literal_dict = {}
+literal_tuple = ()
+```
+
+
 ### List
 ```
 x = [5, 3.0, 10, 200.2]
