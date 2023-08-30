@@ -308,3 +308,7 @@ Drugą opcją z minimalnym downtime jest użycie Database Migration Service i mi
 * https://cloud.google.com/blog/topics/developers-practitioners/regain-cloud-sql-disk-space-database-migration-service
 * https://cloud.google.com/blog/topics/developers-practitioners/preparing-postgresql-migration-database-migration-service
 * https://cloud.google.com/database-migration/docs/postgres/quickstart
+
+
+### Restoring backup in different backup
+https://itnext.io/restoring-cloudsql-in-different-region-ff3c8bb179ab
