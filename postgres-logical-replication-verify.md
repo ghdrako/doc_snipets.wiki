@@ -1,4 +1,8 @@
 ```
+select slot_name,pg_size_pretty(pg_current_wal_lsn() - confirmed_flush_lsn) FROM pg_replication_slots WHERE slot_type = 'logical';;
+```
+
+```
 show cloudsql.enable_pglogical; # verify logical replication enable
 select * from pglogical.node;
 select * from pglogical.local_node;
