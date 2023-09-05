@@ -237,6 +237,27 @@ databases, there is no need to manually create the slot and no need for
 ```create_slot = false```.
 
 
+
+### pg_replication_slot_advance()
+pg_replication_slot_advance() doesn't run instantly, it has to actually read and process WAL records.
+Your ``pg_stat_activity`` query actually proves it, because ``wait_event`` is ``WALRead``.
+According to the ``pg_replication_slots`` view, the current lsn of this slot is 18F/CFFFB08 and it is being advanced to the 199/65915E78. That requires to process 44GB of WAL files and of course it takes time.
+
+[Call pg_replication_slot_advance() from a thread (](https://github.com/zalando/patroni/commit/4a854a71c087a315e3d8697fa824e9714e6db7b2)https://github.com/zalando/patroni/pull/2391[)](https://github.com/zalando/patroni/commit/4a854a71c087a315e3d8697fa824e9714e6db7b2)
+[4a854a7](https://github.com/zalando/patroni/commit/4a854a71c087a315e3d8697fa824e9714e6db7b2)
+
+On busy clusters with many logical replication slots the pg_replication_slot_advance () call affects the main HA loop and could result in the member key expiration.
+The only way to solve it is a dedicated thread response for moving slots forward.
+
+The thread is started only when there are logical slots to be advanced.
+On busy clusters with many logical replication slots the pg_replication_slot_advance () call affects the main HA loop and could result in the member key expiration.
+The only way to solve it is a dedicated thread response for moving slots forward.
+
+The thread is started only when there are logical slots to be advanced.
+
+
+
+
 ### Replication monitoring
 
 Natywna replikackja logiczna
