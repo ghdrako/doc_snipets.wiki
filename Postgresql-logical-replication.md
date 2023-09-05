@@ -240,6 +240,12 @@ databases, there is no need to manually create the slot and no need for
 
 ### pg_replication_slot_advance()
 * https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-REPLICATION-TABLE
+
+For a logical replication slot, this function starts a logical decode and skips any changes before the specified LSN. confirmed_flush position of this slot will be set to the value returned by the function. restart_lsn will also be moved forward if possible.
+
+For a physical replication slot, this function updates restart_lsn.
+
+
 pg_replication_slot_advance() doesn't run instantly, it has to actually read and process WAL records.
 Your ``pg_stat_activity`` query actually proves it, because ``wait_event`` is ``WALRead``.
 According to the ``pg_replication_slots`` view, the current lsn of this slot is 18F/CFFFB08 and it is being advanced to the 199/65915E78. That requires to process 44GB of WAL files and of course it takes time.
