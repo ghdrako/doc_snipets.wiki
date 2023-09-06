@@ -190,6 +190,7 @@ gcloud pubsub subscriptions pull SUBSCRIPTION_NAME --auto-ack
 
 ### Grep on bucket
 * https://github.com/romange/gaia/releases/tag/v0.1.0
+Mount bucket as filesystem using gcs-fuse and use grep 
 * https://cloud.google.com/storage/docs/gcs-fuse
 * https://github.com/GoogleCloudPlatform/gcsfuse
 
