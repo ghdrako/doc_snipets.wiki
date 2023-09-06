@@ -8,6 +8,18 @@ SELECT
 FROM pg_replication_slots;
 ```
 
+```
+SELECT slot_name,
+       pg_size_pretty(pg_wal_lsn_diff(
+          pg_current_wal_lsn(),
+          restart_lsn
+       )) AS bytes_behind,
+       active,
+       wal_status
+FROM pg_replication_slots
+WHERE wal_status <> 'lost'
+ORDER BY restart_lsn;
+```
 
 ### Logical replication
  Starting from 9.4, there is an extension called **pglogical**, and starting from version 10.x, the logical replica is **native**.
