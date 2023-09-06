@@ -190,6 +190,12 @@ gcloud pubsub subscriptions pull SUBSCRIPTION_NAME --auto-ack
 
 ### Grep on bucket
 * https://github.com/romange/gaia/releases/tag/v0.1.0
+* https://cloud.google.com/storage/docs/gcs-fuse
+* https://github.com/GoogleCloudPlatform/gcsfuse
+
+```
+gsutil cat gs://bucket/ | grep "what you wnat to grep"
+```
 
 ```
 $ python bucket_grep.py bucket_name pattern directory_if_any
