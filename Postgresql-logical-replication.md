@@ -1,3 +1,14 @@
+### Logica replication lag
+```
+SELECT 
+    slot_name,
+    confirmed_flush_lsn, 
+    pg_current_wal_lsn(), 
+    (pg_current_wal_lsn() - confirmed_flush_lsn) AS lsn_distance
+FROM pg_replication_slots;
+```
+
+
 ### Logical replication
  Starting from 9.4, there is an extension called **pglogical**, and starting from version 10.x, the logical replica is **native**.
  In a logical replication, only data manipulation language (DML) operations are replicated, and data definition language (DDL) operations such as ALTER operation TABLE are **not replicate**.
