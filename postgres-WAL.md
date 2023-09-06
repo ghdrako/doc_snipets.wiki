@@ -13,7 +13,11 @@ select * from pg_current_wal_flush_lsn();
 select * from pg_current_wal_insert_lsn();
 SELECT pg_size_pretty('0/3BE87658'::pg_lsn - '0/3A69C530'::pg_lsn);  # show size in MB
 select * from pg_walfile_name() ???
+select * from pg_walfile_name(pg_current_wal_lsn()); --run and the wal file that PostgreSQL is currently using
+
+
 ```
+
 ### WAL increase
 WAL is considered unneeded and to be removed after a Checkpoint is made. This is why we check it first. Postgres has a special system view called ``pg_stat_bgwriter`` that has info on checkpoints:
 * ``checkpoints_timed`` — is a counter of checkpoints triggered due that the time elapsed from the previous checkpoint is more than pg setting checkpoint_timeout. These are so called scheduled checkpoints.
