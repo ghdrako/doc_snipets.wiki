@@ -187,3 +187,40 @@ gcloud pubsub subscriptions pull SUBSCRIPTION_NAME --auto-ack
 gsutil rm gs://BUCKET_NAME/FILE_NAME
 gcloud pubsub subscriptions pull SUBSCRIPTION_NAME --auto-ack
 ```
+
+### Grep on bucket
+* https://github.com/romange/gaia/releases/tag/v0.1.0
+
+```
+$ python bucket_grep.py bucket_name pattern directory_if_any
+
+$ cat bucket_grep.py
+from google.cloud import storage
+import re
+import sys
+
+client = storage.Client()
+BUCKET_NAME = sys.argv[1] 
+PATTERN = sys.argv[2]
+PREFIX = ""
+try:
+    PREFIX= sys.argv[3]
+except:
+    pass
+
+def search(string, patern):
+    obj = re.compile(patern) 
+    return obj.search(string)
+
+def walk(bucket_name, prefix=''):
+    bucket = client.bucket(bucket_name) 
+    blobs = bucket.list_blobs(prefix=prefix) 
+    for ele in blobs:
+        if not ele.name.endswith("/"): 
+            yield ele
+
+for file in walk(BUCKET_NAME, prefix=PREFIX): 
+    temp = file.download_as_string().decode('utf-8') 
+    if search(temp, PATTERN):
+        print(file.name)
+```
