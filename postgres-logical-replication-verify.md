@@ -18,8 +18,8 @@ WHERE set_id = (select set_id from pglogical.replication_set where set_name='def
 SELECT data FROM pg_logical_slot_get_changes('repl_slot1', NULL, NULL, 'pretty-print', '1'); # show data in slot
 
 
-select pg_drop_replication_slot(repl_slot2) from pg_replication_slots where slot_name = 'repl_slot2';
-select pg_drop_replication_slot(slot_name) from pg_replication_slots where slot_name = 'repl_slot2';
+select pg_drop_replication_slot('repl_slot2') from pg_replication_slots where slot_name = 'repl_slot2';
+select pg_drop_replication_slot('<slot_name>') from pg_replication_slots where slot_name = '<slot_name>';
 
 SELECT * FROM pg_create_logical_replication_slot('repl_slot2', 'wal2json');
 
