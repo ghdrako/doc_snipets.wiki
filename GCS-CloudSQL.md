@@ -325,3 +325,16 @@ https://itnext.io/restoring-cloudsql-in-different-region-ff3c8bb179ab
 * https://www.cloudskillsboost.google/focuses/22793?parent=catalog
 * https://cloud.google.com/sql/docs/mysql/configure-cmek#reencrypt
 * https://cloud.google.com/sql/docs/postgres/configure-cmek
+
+
+### IAM auth
+
+
+
+### PgAudit
+Query in gcp logging 
+```
+resource.type="cloudsql_database"
+logName="projects/(GCP Project)/logs/cloudaudit.googleapis.com%2Fdata_access"
+protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry"
+```
