@@ -328,9 +328,16 @@ https://itnext.io/restoring-cloudsql-in-different-region-ff3c8bb179ab
 
 
 ### IAM auth
+```
+export USERNAME=$(gcloud config list --format="value(core.account)")
+export CLOUDSQL_INSTANCE=postgres-orders
+export POSTGRESQL_IP=$(gcloud sql instances describe $CLOUDSQL_INSTANCE --format="value(ipAddresses[0].ipAddress)")
+export PGPASSWORD=$(gcloud auth print-access-token)
+psql --host=$POSTGRESQL_IP $USERNAME --dbname=orders
 
-
-
+export PGPASSWORD=$(gcloud auth print-access-token)
+psql --host=$POSTGRESQL_IP $USERNAME --dbname=orders
+```
 ### PgAudit
 Query in gcp logging 
 ```
