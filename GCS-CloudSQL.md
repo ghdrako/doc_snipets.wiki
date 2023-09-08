@@ -318,3 +318,10 @@ Drugą opcją z minimalnym downtime jest użycie Database Migration Service i mi
 
 ### Restoring backup in different backup
 https://itnext.io/restoring-cloudsql-in-different-region-ff3c8bb179ab
+
+
+### Encrypt and Re-encrypt
+* https://cloud.google.com/sql/docs/mysql/admin-api/rest/v1/instances/reencrypt
+* https://www.cloudskillsboost.google/focuses/22793?parent=catalog
+* https://cloud.google.com/sql/docs/mysql/configure-cmek#reencrypt
+* https://cloud.google.com/sql/docs/postgres/configure-cmek
