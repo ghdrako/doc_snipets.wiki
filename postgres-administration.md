@@ -5,6 +5,8 @@ pg_reload_conf ()
 pg_cancel_backend ( pid integer ) 
 pg_terminate_backend ( pid integer, timeout bigint DEFAULT 0 )
 ```
+#### Drop process
+SELECT pg_cancel_backend(<process_id>);
 
 #### manage users
 Change a role's password:
