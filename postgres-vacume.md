@@ -2,3 +2,34 @@
 * https://www.crunchydata.com/blog/managing-transaction-id-wraparound-in-postgresql
 * https://cloud.google.com/blog/products/databases/monitor-transaction-id-utilization-in-cloud-sql-postgresql
 * https://cloud.google.com/solutions/optimizing-monitoring-troubleshooting-vacuum-operations-postgresql ( do porania pdf)
+
+### Troubleshooting
+```
+VACUUM (VERBOSE)
+```
+There are three reasons why dead tuples cannot be removed:
+
+1. There is a long running transaction that has not been closed. You can find the bad boys with
+```
+    SELECT pid, datname, usename, state, backend_xmin
+    FROM pg_stat_activity
+    WHERE backend_xmin IS NOT NULL
+    ORDER BY age(backend_xmin) DESC;
+```
+    You can get rid of a transaction with [pg_cancel_backend() or pg_terminate_backend()](https://www.postgresql.org/docs/current/static/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL).
+
+2. There are prepared transactions which have not been commited. You can find them with
+```
+    SELECT gid, prepared, owner, database, transaction
+    FROM pg_prepared_xacts
+    ORDER BY age(transaction) DESC;
+```
+    User [COMMIT PREPARED](https://www.postgresql.org/docs/current/static/sql-commit-prepared.html) or [ROLLBACK PREPARED](https://www.postgresql.org/docs/current/static/sql-rollback-prepared.html) to close them.
+
+3. There are [replication slots](https://www.postgresql.org/docs/current/static/warm-standby.html#STREAMING-REPLICATION-SLOTS) which are not used. Find them with
+```
+    SELECT slot_name, slot_type, database, xmin
+    FROM pg_replication_slots
+    ORDER BY age(xmin) DESC;
+```
+    Use [pg_drop_replication_slot()](https://www.postgresql.org/docs/current/static/functions-admin.html#FUNCTIONS-REPLICATION) to delete an unused replication slot.
