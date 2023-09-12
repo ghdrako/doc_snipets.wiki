@@ -18,6 +18,14 @@ There are three reasons why dead tuples cannot be removed:
 ```
     You can get rid of a transaction with [pg_cancel_backend() or pg_terminate_backend()](https://www.postgresql.org/docs/current/static/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL).
 
+
+
+VACUUM can only remove dead tuples which are long-dead, that is, dead to all possible uses. If you have long-lived transactions, they may prevent the recently-dead tuples from being removed.
+
+Certainly a long running select or insert statement will do that. For isolation levels higher than read-committed, the whole transaction will retain the snapshot until it is down, so if some opens a repeatable read transaction and then goes on vacation without committing it, that would be a problem. Hung-up prepared transactions will as well (if you don't know what a prepared transaction is, then you probably aren't using them).
+Start logging the output of your ``VACUUM VERBOSE`` statements, so that you can find the information that covers the period during which the problem exists.
+
+
 2. There are prepared transactions which have not been commited. You can find them with
 ```
     SELECT gid, prepared, owner, database, transaction
