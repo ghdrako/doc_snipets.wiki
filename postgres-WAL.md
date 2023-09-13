@@ -1,3 +1,6 @@
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-vacume
+
+
 Config
 ```
 => ALTER SYSTEM SET full_page_writes = on;
