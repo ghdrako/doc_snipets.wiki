@@ -7,8 +7,8 @@
 
 
 #### Parameters
-
--- | -- | --
+Name | Type | Range | Default | Desc
+--   | --   | --    | --      | --
 [autovacuum_vacuum_scale_factor](https://www.postgresql.org/docs/current/static/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-SCALE-FACTOR)	| float | 0 ... 100 | The default is 0.2. | No
 [autovacuum_vacuum_threshold](https://www.postgresql.org/docs/current/static/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-THRESHOLD) | integer | 0 ... 2147483647 | The default is 50. |  
 
