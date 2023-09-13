@@ -6,6 +6,17 @@
 [pg_repack](https://github.com/reorg/pg_repack) or [pg_squeeze](https://github.com/cybertec-postgresql/pg_squeeze) can compact tables without exclusive locks.
 
 
+#### Parameters
+
+-- | -- | --
+[autovacuum_vacuum_scale_factor](https://www.postgresql.org/docs/current/static/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-SCALE-FACTOR)	| float | 0 ... 100 | The default is 0.2. | No
+[autovacuum_vacuum_threshold](https://www.postgresql.org/docs/current/static/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-THRESHOLD) | integer | 0 ... 2147483647 | The default is 50. |  
+
+
+
+
+
+
 ```
 SELECT relname, n_dead_tup FROM pg_stat_user_tables;  -- nie wyczyszczone rekordy
 ```
