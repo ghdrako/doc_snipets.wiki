@@ -6,6 +6,31 @@
 [pg_repack](https://github.com/reorg/pg_repack) or [pg_squeeze](https://github.com/cybertec-postgresql/pg_squeeze) can compact tables without exclusive locks.
 
 
+```
+SELECT relname, n_dead_tup FROM pg_stat_user_tables;  -- nie wyczyszczone rekordy
+```
+```
+SELECT
+       relname AS "table_name",
+       pg_size_pretty(pg_table_size(C.oid)) AS "table_size"
+FROM
+       pg_class C
+LEFT JOIN pg_namespace N ON (N.oid = C.relnamespace)
+WHERE nspname NOT IN ('pg_catalog', 'information_schema') AND nspname !~ '^pg_toast' AND relkind IN ('r')
+ORDER BY pg_table_size(C.oid)
+DESC LIMIT 1;
+```
+
+```
+SELECT relname, last_vacuum, last_autovacuum FROM pg_stat_user_tables;
+```
+```
+[pg_stat_progress_vacuum](https://www.postgresql.org/docs/10/static/progress-reporting.html)
+```
+
+
+
+
 ### Troubleshooting
 ```
 VACUUM (VERBOSE)
