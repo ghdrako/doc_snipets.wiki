@@ -35,6 +35,16 @@ SELECT relname, last_vacuum, last_autovacuum FROM pg_stat_user_tables;
 ```
 VACUUM (VERBOSE)
 ```
+Jak zwroci xmin to 
+```
+SELECT * FROM pg_stat_activity WHERE backend_xmin = '<xmin>';
+```
+
+
+
+
+
+
 There are three reasons why dead tuples cannot be removed:
 
 1. There is a long running transaction that has not been closed. You can find the bad boys with
