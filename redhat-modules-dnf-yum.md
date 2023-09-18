@@ -18,6 +18,11 @@ Example profile for httpd:
 
 
 
+```
+sudo dnf -qy disable postgres 
+```
+* ``-q`` - Suppresses messages notifying about the current state or actions of DNF
+* ``-y`` - Automatically answer yes for all questions.
 
 
 #### Listing of avaliable modules
