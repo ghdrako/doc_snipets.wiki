@@ -3,6 +3,13 @@
 * https://github.com/argoproj/argocd-example-apps
 * https://argoproj.github.io/argo-workflows/argo-server-sso-argocd/
 
+#### Architecture
+* https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+
+#### Docs
+* https://argo-cd.readthedocs.io/en/stable/getting_started/
+* https://argo-cd.readthedocs.io/en/stable/user-guide/application_sources/
+
 
 Argo GUI - trzeba autoryzacje dorobic  - DEX  Okta with SAML  z id  OIDC identity provider typu keyclock
 Argo Notify
