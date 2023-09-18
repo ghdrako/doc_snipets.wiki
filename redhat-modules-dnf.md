@@ -1,3 +1,5 @@
+DNF is fully compatible with YUM and provides YUM-compatible command lines and APIs for extensions and plug-ins.
+
 #### Listing of avaliable modules
 ```
 $ dnf module list
@@ -35,4 +37,14 @@ $ sudo dnf module reset module-name
 $ sudo dnf module enable module-name:stream
 $ sudo dnf module install module-name:stream
 $ sudo dnf distro-sync
+```
+
+```
+sudo dnf module remove nodejs
+sudo dnf module disable nodejs
+
+sudo dnf module reset nodejs
+
+sudo dnf module enable nodejs:14
+sudo dnf module install nodejs:14
 ```
