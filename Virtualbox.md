@@ -1,5 +1,6 @@
 VirtualBox
-Commands
+
+### Commands
 ```
 VBoxManage list
 VBoxManage list runningvms
@@ -35,3 +36,8 @@ Emulate network connection is missing, much like when you unplug the Ethernet ne
 
 #### NAT
 This network mode is enabled for a virtual network adapter by default. A guest operating system on a VM can access hosts in a physical local area network (LAN) by using a virtual NAT (Network Address Translation) device. External networks, including the internet, are accessible from a guest OS. A guest machine is not accessible from a host machine, or from other machines in the network when the NAT mode is used for VirtualBox networking. This default network mode is sufficient for users who wish to use a VM just for internet access, for example.
+
+
+#### Shared folders
+potrzebne Guest Addition 
+W konfiguracji vm-ki w udostepnione foldery
