@@ -151,7 +151,17 @@ CREATE INDEX amount_sold_ix ON sales(amount_sold)
       );
 ```
 
+#### Partial Indexes for Partitioned Tables
+* https://docs.oracle.com/database/121/VLDBG/GUID-256BA7EE-BF49-42DE-9B38-CD2480A73129.htm#VLDBG14102
 
+* Global
+```
+CREATE INDEX ORDERS_ORDER_TOTAL_GIDX ON ORDERS (ORDER_TOTAL)
+   GLOBAL INDEXING PARTIAL;
+```
+The ``ORDERS_ORDER_TOTAL_GIDX`` index is created to index only those partitions that have ``INDEXING ON``, and excludes the remaining partitions.
+
+* Local
 ```
 CREATE INDEX loc_dept_ix ON departments_hash(department_id) LOCAL;
 ```
