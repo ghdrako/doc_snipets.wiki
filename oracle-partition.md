@@ -185,3 +185,8 @@ SUBPARTITION BY LIST (SPART)
   )  
 );
 ```
+
+#### Select from subpartition
+```
+SELECT * FROM EMPL SUBPARTITION(P10JOBA);
+```
