@@ -115,6 +115,7 @@ PARTITION BY RANGE(YEAR_MON)
 INTERVAL (INTERVAL '1' MONTH)
 (PARTITION BEFORE_2019 VALUES LESS THAN(DATE '2019-01-01'))
 ```
+``YEAR_MON`` is virtual column used to partitioning
 
 
 #### Table Compression with Partitioned Tables 
