@@ -1,3 +1,5 @@
+* https://docs.oracle.com/en/database/oracle/oracle-database/23/vldbg/partition-create-tables-indexes.html#GUID-0CAB4231-E7DB-4245-9C43-C9CA352EC298
+
 ### Partitioning Method
 * **Range Partitioning** - the data is distributed based on a range of values.
 * **List Partitioning** The data distribution is defined by a discrete list of values. One or multiple columns can be used as partition key.
@@ -35,8 +37,88 @@ CREATE TABLE sales
 ENABLE ROW MOVEMENT
 ```
 
+#### List-Partitioned Table With a Default Partition
+```
+CREATE TABLE sales_by_region (item# INTEGER, qty INTEGER, 
+             store_name VARCHAR(30), state_code VARCHAR(2),
+             sale_date DATE)
+     STORAGE(INITIAL 10K NEXT 20K) TABLESPACE tbs5 
+     PARTITION BY LIST (state_code) 
+     (
+     PARTITION region_east
+        VALUES ('MA','NY','CT','NH','ME','MD','VA','PA','NJ')
+        STORAGE (INITIAL 8M) 
+        TABLESPACE tbs8,
+     PARTITION region_west
+        VALUES ('CA','AZ','NM','OR','WA','UT','NV','CO')
+        NOLOGGING,
+     PARTITION region_south
+        VALUES ('TX','KY','TN','LA','MS','AR','AL','GA'),
+     PARTITION region_central 
+        VALUES ('OH','ND','SD','MO','IL','MI','IA'),
+     PARTITION region_null
+        VALUES (NULL),
+     PARTITION region_unknown
+        VALUES (DEFAULT)
+     );
+```
+#### Automatic List-Partitioned Table 
+```
+CREATE TABLE sales_auto_list
+(
+   salesman_id   NUMBER(5),
+   salesman_name VARCHAR2(30),
+   sales_state   VARCHAR2(20),
+   sales_amount  NUMBER(10),
+   sales_date    DATE
+)
+  PARTITION BY LIST (sales_state) AUTOMATIC
+ (PARTITION P_CAL VALUES ('CALIFORNIA')
+);
+```
 
+You can check the AUTOLIST column of the *_PART_TABLES view to determine whether a table is automatic list-partitioned. 
 
+#### Virtual Column-Based Partitioning
+```
+CREATE TABLE sales
+  ( prod_id       NUMBER(6) NOT NULL
+  , cust_id       NUMBER NOT NULL
+  , time_id       DATE NOT NULL
+  , channel_id    CHAR(1) NOT NULL
+  , promo_id      NUMBER(6) NOT NULL
+  , quantity_sold NUMBER(3) NOT NULL
+  , amount_sold   NUMBER(10,2) NOT NULL
+  , total_amount AS (quantity_sold * amount_sold)
+  )
+ PARTITION BY RANGE (time_id) INTERVAL (NUMTOYMINTERVAL(1,'MONTH'))
+ SUBPARTITION BY RANGE(total_amount)
+ SUBPARTITION TEMPLATE
+   ( SUBPARTITION p_small VALUES LESS THAN (1000)
+   , SUBPARTITION p_medium VALUES LESS THAN (5000)
+   , SUBPARTITION p_large VALUES LESS THAN (10000)
+   , SUBPARTITION p_extreme VALUES LESS THAN (MAXVALUE)
+   )
+ (PARTITION sales_before_2007 VALUES LESS THAN
+        (TO_DATE('01-JAN-2007','dd-MON-yyyy'))
+)
+ENABLE ROW MOVEMENT
+PARALLEL NOLOGGING;
+```
+#### Table Compression with Partitioned Tables 
+```
+CREATE TABLE costs_demo (
+   prod_id     NUMBER(6),    time_id     DATE, 
+   unit_cost   NUMBER(10,2), unit_price  NUMBER(10,2))
+PARTITION BY RANGE (time_id)
+   (PARTITION costs_old 
+       VALUES LESS THAN (TO_DATE('01-JAN-2003', 'DD-MON-YYYY')) COMPRESS,
+    PARTITION costs_q1_2003 
+       VALUES LESS THAN (TO_DATE('01-APR-2003', 'DD-MON-YYYY')),
+    PARTITION costs_q2_2003
+       VALUES LESS THAN (TO_DATE('01-JUN-2003', 'DD-MON-YYYY')),
+    PARTITION costs_recent VALUES LESS THAN (MAXVALUE));
+```
 
 ### Index
 ```
