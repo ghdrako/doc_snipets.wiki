@@ -79,6 +79,11 @@ CREATE TABLE sales_auto_list
 
 You can check the AUTOLIST column of the *_PART_TABLES view to determine whether a table is automatic list-partitioned. 
 
+
+#### DEFAULT partition
+DEFAULT partition must be the last partition. 
+
+
 #### Virtual Column-Based Partitioning
 ```
 CREATE TABLE sales
