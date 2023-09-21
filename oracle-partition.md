@@ -195,3 +195,8 @@ SUBPARTITION BY LIST (SPART)
 ```
 SELECT * FROM EMPL SUBPARTITION(P10JOBA);
 ```
+
+#### Drop prtition
+```
+alter table t drop partition <partition name>;
+```
