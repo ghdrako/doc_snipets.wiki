@@ -81,7 +81,7 @@ You can check the AUTOLIST column of the *_PART_TABLES view to determine whether
 
 
 #### DEFAULT partition
-DEFAULT partition must be the last partition. 
+DEFAULT partition must be the last partition. It handle either null value.
 
 
 #### Virtual Column-Based Partitioning
