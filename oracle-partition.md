@@ -183,6 +183,13 @@ alter table ...
 ```
 Now, you have only the relevant n partitions indexed. All indexes not marked partial are fully created.
 
+
+If partition is composite you mast set every subpartition individually:
+```
+ ALTER TABLE MODIFY SUBPARTITION INDEXING [ON|OFF] 
+```
+
+
 To drop unwanted partitions:
 ```
 alter table mytab modify partition P001 indexing OFF;
