@@ -165,6 +165,10 @@ The ``ORDERS_ORDER_TOTAL_GIDX`` index is created to index only those partitions 
 ```
 CREATE INDEX loc_dept_ix ON departments_hash(department_id) LOCAL;
 ```
+
+* Partial
+Note !! Even with the partition indexing settings in place, by default indexes are created as ``INDEXING FULL``, so the partition setting are ignored.
+
 1. Change default attribute of table to disable automatic creation of indexes on partitions:
 ```
 alter table mytab modify default attributes indexing off;
