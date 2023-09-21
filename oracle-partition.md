@@ -155,7 +155,28 @@ CREATE INDEX amount_sold_ix ON sales(amount_sold)
 ```
 CREATE INDEX loc_dept_ix ON departments_hash(department_id) LOCAL;
 ```
+1. Change default attribute of table to disable automatic creation of indexes on partitions:
+```
+alter table mytab modify default attributes indexing off;
+```
+It sets the table's default indexing to off. No existing index will be affected. It relates to partial indexes only and every new local index with "PARTIAL INDEXING" will not be created on the local partitions.
+2. Create the index with INDEXING PARTIAL:
+```
+create index mylocal_partidx on mytab(accountid) local indexing partial;
+```
+Since index is partial and default attribute on table is NO, no local partitions are created.
+3. Create required index partitions by simply swith indexing on for selected partitions. Each command creates the partial marked indexes on the partition:
+```
+alter table mytab modify partition P100 indexing ON;
+alter table mytab modify partition P101 indexing ON;
+alter table ...
+```
+Now, you have only the relevant n partitions indexed. All indexes not marked partial are fully created.
 
+To drop unwanted partitions:
+```
+alter table mytab modify partition P001 indexing OFF;
+```
 
 ### subpartition
 ```
