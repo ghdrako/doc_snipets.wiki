@@ -35,6 +35,10 @@ CREATE TABLE sales
 ENABLE ROW MOVEMENT
 ```
 
+
+
+
+### Index
 ```
 CREATE INDEX amount_sold_ix ON sales(amount_sold)
    GLOBAL PARTITION BY RANGE(sale_month)
@@ -45,4 +49,9 @@ CREATE INDEX amount_sold_ix ON sales(amount_sold)
       , PARTITION p_1000000 VALUES LESS THAN (1000000)
       , PARTITION p_greater_than_1000000 VALUES LESS THAN (maxvalue)
       );
+```
+
+
+```
+CREATE INDEX loc_dept_ix ON departments_hash(department_id) LOCAL;
 ```
