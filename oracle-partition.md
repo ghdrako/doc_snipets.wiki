@@ -4,6 +4,7 @@
 ```
 select * from user_tab_partitions;
 select * from user_tab_subpartitions;
+select * FROM DBA_PART_INDEXES;
 ```
 
 
@@ -162,9 +163,13 @@ CREATE INDEX amount_sold_ix ON sales(amount_sold)
 #### Partial Indexes for Partitioned Tables
 * https://docs.oracle.com/database/121/VLDBG/GUID-256BA7EE-BF49-42DE-9B38-CD2480A73129.htm#VLDBG14102
 * https://dba.stackexchange.com/questions/217266/partial-local-index-on-partitioned-oracle-table
-
+```
+select table_name, partition_name, indexing from user_tab_partitions;
+```
+* indexing - on/off enable/disable partition indexing on column 
 
 * Global
+A global index makes one single index correspond to multiple table partitions. 
 ```
 CREATE INDEX ORDERS_ORDER_TOTAL_GIDX ON ORDERS (ORDER_TOTAL)
    GLOBAL INDEXING PARTIAL;
@@ -208,6 +213,83 @@ To drop unwanted partitions:
 ```
 alter table mytab modify partition P001 indexing OFF;
 ```
+
+#### Partial unique indexes
+Nie  mozna utworzyc unikalnego indexu tylko na wyrane partycje. Zamiast tego mozna wykonac:
+```
+CREATE TABLE EBKTA.ACP_STAGE_RL_INCOMING
+   (RIN_ORG CHAR(1 BYTE), 
+	RIN_NR_REF VARCHAR2(23 BYTE), 
+	RIN_NR_REF_ROZW NUMBER(10,0), 
+	RIN_NR_PACZKI NUMBER(10,0), 
+	RIN_REK_SOURCE VARCHAR2(2000 BYTE), 
+	RIN_NR_KARTY VARCHAR2(19 BYTE), 
+	RIN_NRB VARCHAR2(26 BYTE), 
+	RIN_NAZWA_KLIENTA VARCHAR2(45 BYTE), 
+	RIN_MIEJSCE VARCHAR2(4 BYTE), 
+	RIN_DATA_TRAN DATE, 
+	RIN_TRAN_AMT NUMBER(15,2), 
+	RIN_TRAM_WAL CHAR(3 BYTE), 
+	RIN_SETT_AMT NUMBER(15,2), 
+	RIN_SETT_WAL CHAR(3 BYTE), 
+	RIN_MCC VARCHAR2(4 BYTE), 
+	RIN_APPROVAL_CODE VARCHAR2(6 BYTE), 
+	RIN_CASH_AMT NUMBER(15,2), 
+	RIN_CASH_WAL CHAR(3 BYTE), 
+	RIN_DATA_ORG DATE, 
+	RIN_ACQ_BID VARCHAR2(11 BYTE), 
+	RIN_TYP_KARTY VARCHAR2(4 BYTE), 
+	RIN_MOBI_NR_TEL VARCHAR2(15 BYTE), 
+	RIN_MOBI_TYP_INSTR CHAR(3 BYTE), 
+	RIN_MOBI_TYP_AUT CHAR(1 BYTE), 
+	RIN_MOBI_KOD_IDENT VARCHAR2(25 BYTE), 
+	RIN_TRAN_TERM_ID VARCHAR2(16 BYTE), 
+	RIN_MOBI_TYP_KONTA VARCHAR2(5 BYTE), 
+	RIN_MOBI_PRW_AMT NUMBER(15,2), 
+	RIN_MOBI_PRW_WAL CHAR(3 BYTE), 
+	RIN_CZAS_TR VARCHAR2(10 BYTE), 
+	RIN_POS_DATA_CODE VARCHAR2(12 BYTE), 
+	RIN_TERM_TYPE CHAR(3 BYTE), 
+	RIN_ID_TARYFY NUMBER(10,0), 
+	RIN_ODDZIAL NUMBER(8,0), 
+	RIN_MOBI_ID_KLIENTA VARCHAR2(12 BYTE), 
+	RIN_TRACE_ID VARCHAR2(15 BYTE), 
+	RIN_BUS_APP_ID CHAR(2 BYTE), 
+	RIN_FAST_FUNDS_IND CHAR(1 BYTE), 
+	IMP_DATE DATE, 
+	IMP_ID NUMBER, 
+	RIN_CZAS TIMESTAMP (6), 
+	RIN_OPERATOR VARCHAR2(15 BYTE), 
+	RIN_DUPLI_FL VARCHAR2(1 BYTE),
+    BIN CHAR(6 BYTE) INVISIBLE GENERATED ALWAYS AS (substr(RIN_NR_KARTY,1,6)),
+    MM CHAR(2 BYTE) INVISIBLE GENERATED ALWAYS AS (to_char(RIN_DATA_ORG,'mm'))
+   ) 
+   PARTITION BY LIST (BIN)  
+   SUBPARTITION BY LIST (MM)
+   (
+     PARTITION mrs VALUES ('535470') 
+     (
+       SUBPARTITION mrs_sub VALUES (DEFAULT)
+     ),
+     PARTITION other VALUES (DEFAULT)  
+     (
+         SUBPARTITION other_1 VALUES ('01','04','07','10'),    
+         SUBPARTITION other_2 VALUES ('02','05','08','11'),    
+         SUBPARTITION other_3 VALUES ('03','06','09','12'),
+         SUBPARTITION other_default VALUES (DEFAULT)
+     )    
+   )
+  TABLESPACE EBKTA ;
+
+ CREATE UNIQUE INDEX EBKTA.IDX_ACP_STAGE_RL_INCOMING2_UNIQ ON EBKTA.ACP_STAGE_RL_INCOMING (RIN_ORG, RIN_NR_REF, RIN_NR_REF_ROZW, IMP_ID, bin,mm)  local
+  TABLESPACE EBKTA ;
+-- partycje other beda mialy wylaczony index a mrs nie
+ alter table EBKTA.ACP_STAGE_RL_INCOMING move subpartition other_1;
+  alter table EBKTA.ACP_STAGE_RL_INCOMING move subpartition other_2;
+  alter table EBKTA.ACP_STAGE_RL_INCOMING move subpartition other_3;
+  alter table EBKTA.ACP_STAGE_RL_INCOMING move subpartition other_default;
+```
+
 
 ### subpartition
 ```
