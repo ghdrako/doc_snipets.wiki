@@ -1,5 +1,13 @@
 * https://docs.oracle.com/en/database/oracle/oracle-database/23/vldbg/partition-create-tables-indexes.html#GUID-0CAB4231-E7DB-4245-9C43-C9CA352EC298
 
+### Dictionary views
+```
+select * from user_tab_partitions;
+select * from user_tab_subpartitions;
+```
+
+
+
 ### Partitioning Method
 * **Range Partitioning** - the data is distributed based on a range of values.
 * **List Partitioning** The data distribution is defined by a discrete list of values. One or multiple columns can be used as partition key.
