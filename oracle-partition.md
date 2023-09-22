@@ -161,6 +161,8 @@ CREATE INDEX amount_sold_ix ON sales(amount_sold)
 
 #### Partial Indexes for Partitioned Tables
 * https://docs.oracle.com/database/121/VLDBG/GUID-256BA7EE-BF49-42DE-9B38-CD2480A73129.htm#VLDBG14102
+* https://dba.stackexchange.com/questions/217266/partial-local-index-on-partitioned-oracle-table
+
 
 * Global
 ```
