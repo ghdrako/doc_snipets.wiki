@@ -341,3 +341,9 @@ alter table t drop partition <partition name>;
 ```
 alter table t truncate subpartition <subpartition>;
 ```
+#### Set locl ndex on selected partition unusable
+```
+alter index t_idx modify partition part2 unusable;
+
+alter index t_idx modify subpartition part2 unusable;
+```
