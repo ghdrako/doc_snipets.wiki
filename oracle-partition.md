@@ -2,9 +2,12 @@
 
 ### Dictionary views
 ```
+select * from USER_PART_TABLES;
 select * from user_tab_partitions;
 select * from user_tab_subpartitions;
 select * FROM DBA_PART_INDEXES;
+select * FROM USER_PART_INDEXES;
+select * FROM USER_IND_PARTITIONS;
 ```
 
 
