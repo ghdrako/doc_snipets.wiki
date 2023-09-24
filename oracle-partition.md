@@ -334,3 +334,7 @@ SELECT * FROM EMPL SUBPARTITION(P10JOBA);
 ```
 alter table t drop partition <partition name>;
 ```
+#### Truncate partition
+```
+alter table t truncate subpartition <subpartition>;
+```
