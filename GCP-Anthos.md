@@ -1,4 +1,7 @@
 GCP Anthos
+Daty wsparcia dla wersji ASM
+* https://cloud.google.com/service-mesh/docs/supported-features
+
 * https://cloud.google.com/sdk/gcloud/reference/container/hub/memberships/list
 ```
 $  gcloud container hub memberships list
