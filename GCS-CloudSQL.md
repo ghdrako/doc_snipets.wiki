@@ -205,7 +205,7 @@ gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME/sqldumpfile.gz --database=D
 gcloud sql import sql INSTANCE_NAME gs://BUCKET_NAME/IMPORT_FILE_NAME --database=DATABASE_NAME
 
 gcloud sql export sql db2-tst-biz-gcp-pr gs://migracja-tst/Cloud_SQL_Export_2023-05-05 (15:00:12).gz --database ebkdb --user ebkadm #-t public.test
-gcloud sql import sql db2-lab-biz-gcp-pr "gs://migracja-lab/Cloud_SQL_Export_2023-05-05 (15:00:12).sgz" --database=ebkdb --user postgres
+gcloud sql import sql db2-lab-biz-gcp-pr "gs://migracja-lab/Cloud_SQL_Export_2023-05-05 (15:00:12).sgz" --database=ebkdb --user postgres --async
 
 ```
 
