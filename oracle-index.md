@@ -33,3 +33,27 @@ INDEX_NAME     UNIQUENESS   VISIBILITY
 QZ_ORDER_I     NONUNIQUE    INVISIBLE    
 SYS_C0019368   UNIQUE       VISIBLE 
 ```
+
+
+#### Oracle 11g feature: invisible index 
+
+create invisible index : 
+```
+SQL > create index tst_invisble_idx on Employee(emp_name) invisible;
+```
+you can alter index to visible : 
+```
+SQL > alter index tst_invisble_idx visible;
+```
+you can alter index to invisible again : 
+```
+SQL > alter index tst_invisble_idx invisible;
+```
+to make all indexes invisible to the optimizer for users : 
+```
+SQL> alter system set optimizer_user_invisible_indexes=true;
+```
+to show index invisible status : 
+```
+SQL>    show paramter invisible;
+```
