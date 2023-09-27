@@ -356,7 +356,7 @@ alter index t_idx modify subpartition part2 unusable;
 ```
 
 
-
+#### New feature 12c
 * https://docs.oracle.com/en/database/oracle/oracle-database/12.2/vldbg/partition-create-tables-indexes.html#GUID-F83CB777-F92C-43AB-A20D-EB2BCC82C32C
 
 
