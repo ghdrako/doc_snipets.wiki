@@ -4,8 +4,6 @@ TABLESPACE ESPA_MV
 as select * from v_dinw8;
 ```
 
-
-
 ```
 BEGIN
 DBMS_SNAPSHOT.REFRESH('Name here');
@@ -40,6 +38,7 @@ alter table <materialized_view> nologging;
 
 select 'alter table '||owner||'.'||table_name||' nologging;',logging from all_tables where table_name like '%MV%' and logging = 'YES' and owner not in ('SYSTEM','SYS') order by owner;
 ```
+
 Originally called snapshots, materialized views were introduced in Oracle8i and are only available in the Enterprise Edition.
 Materialized views without query rewrite are supported in Standard editions. 
 
