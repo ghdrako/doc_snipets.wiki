@@ -1,4 +1,12 @@
 ```
+CREATE  MATERIALIZED VIEW MV_DINW8 
+TABLESPACE ESPA_MV 
+as select * from v_dinw8;
+```
+
+
+
+```
 BEGIN
 DBMS_SNAPSHOT.REFRESH('Name here');
 END;
