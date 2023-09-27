@@ -34,6 +34,7 @@ EXEC DBMS_STATS.gather_table_stats('DBACLS','EMP',estimate_percent=>15);
 EXEC DBMS_STATS.gather_table_stats('DBACLS','EMP',estimate_percent=>15,cascade=>TRUE);
 EXEC DBMS_STATS.gather_table_stats(ownname=>'DBACLS',tabname=>'EMP',method_opt=> 'FOR ALL INDEXED COLUMNS SIZE 1',granularity='ALL',degree=>8,cascade=>TRUE);
 EXEC DBMS_STATS.gather_table_stats(ownname=>'DBACLS',tabname=>'EMP',method_opt=> 'FOR ALL COLUMNS SIZE 1',granularity='ALL',degree=>8,cascade=>TRUE);
+exec DBMS_STATS.GATHER_TABLE_STATS (ownname => 'SLOG',tabname => 'BASE',estimate_percent => 1);
 ```
 6. Gather stats for single partition of a table:
 ```
@@ -50,6 +51,9 @@ END;
 ```
 7. Lock/unlock statistics:
 ```
+select owner, table_name, stattype_locked from dba_tab_statistics where stattype_locked is not null  -- lista tabel
+
+
 EXEC DBMS_STATS.lock_schema_stats('DBACLS');
 EXEC DBMS_STATS.lock_table_stats('DBACLS','EMP');
 EXEC DBMS_STATS.lock_partition_stats('DBACLS','EMP','EMP_JAN2019');
