@@ -1,0 +1,29 @@
+You can only have one active index on a given column list at a time. So you can't create new (visible) single column indexes on either of these columns. But you can include these columns in multi-column indexes.
+
+Note that the column list has to exactly match an existing index. You can create indexes on the same columns in a different order. For example, you can create both of these indexes:
+```
+create index qz_o_cust_ord_i on qz_orders ( customer_id, order_id );
+create index qz_o_ord_cust_i on qz_orders ( order_id, customer_id );
+```
+12c relaxed this restriction. You can create many indexes on the same column list, provided that:
+•Only one is visible
+•All the indexes have different unique, bitmap, reverse or partitioning properties
+
+The implicit index created for primary keys is unique. So from 12.1 up you could create the index in choice 2, provided you make it invisible:
+```
+create table qz_orders (
+  order_id       integer not null primary key,
+  customer_id    integer not null,
+  order_datetime date not null
+);
+
+create index qz_order_i on qz_orders ( order_id ) invisible;
+
+select index_name, uniqueness, visibility
+from   user_indexes
+where  table_name = 'QZ_ORDERS';
+
+INDEX_NAME     UNIQUENESS   VISIBILITY   
+QZ_ORDER_I     NONUNIQUE    INVISIBLE    
+SYS_C0019368   UNIQUE       VISIBLE 
+```
