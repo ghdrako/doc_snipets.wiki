@@ -1,15 +1,15 @@
-```
-select * from user_db_links
-select * from all_db_links
-```
+
 #### Link types
 * Private database link - belongs to a specific schema of a database. Only the owner of a private database link can use it.
 * Public database link - all users in the database can use it.
 * Global database link - defined in an OID or Oracle Names Server. Anyone on the network can use it. 
 
+#### Privilages
 ```
 grant create database link to esspa;
 ```
+
+#### Create 
 ```
 CREATE [SHARED] [PUBLIC] DATABASE LINK <link_name>
 CONNECT TO CURRENT_USER
@@ -50,8 +50,7 @@ conn_link =
     )
   )
 ```
-
-Info about link in dict
+#### Info 
 ```
 SELECT * FROM user_db_links;
 SELECT db_link, username, password, host, created
@@ -59,4 +58,10 @@ FROM user_db_links;
 
 
 SELECT * FROM all_db_links;
+
+
+select * from user_db_links
+select * from all_db_links
+
+
 ```
