@@ -162,6 +162,34 @@ CREATE INDEX amount_sold_ix ON sales(amount_sold)
       , PARTITION p_greater_than_1000000 VALUES LESS THAN (maxvalue)
       );
 ```
+```
+select partition_name, status from user_ind_partitions
+select index_name,partition_name, status  from user_ind_partitions where partition_name  like  'BASE%' and status = 'UNUSABLE'
+```
+
+
+To make all local indexes on a partition unusable:
+```
+ALTER TABLE <table_name> MODIFY PARTITION <part_name> UNUSABLE LOCAL INDEXES;
+```
+To rebuild:
+```
+ALTER TABLE <table_name> MODIFY PARTITION <part_name> REBUILD UNUSABLE LOCAL INDEXES;
+ALTER INDEX .. REBUILD ... TABLESPACE syntax is to be used when you want to move an index to another tablespace.
+ALTER INDEX indexname REBUILD PARTITION <partitionname>  nologging;
+```
+```
+select ' alter index '||index_owner||'.'||index_name||' rebuild partition '||partition_name||';' from dba_ind_partitions where status='UNUSABLE';
+
+ alter index SLOG.IDX_TRM_DAY_BASE rebuild partition BASE201603;
+
+show parameter unusable
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+skip_unusable_indexes                boolean     TRUE
+```
+
 
 #### Partial Indexes for Partitioned Tables
 * https://docs.oracle.com/database/121/VLDBG/GUID-256BA7EE-BF49-42DE-9B38-CD2480A73129.htm#VLDBG14102
