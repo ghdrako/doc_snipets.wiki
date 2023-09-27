@@ -18,7 +18,7 @@ menu kontekstowe na tabeli - import data. Wizard dla generacji pliku ctl sla sql
                                           Jesli plik xls to wizard dla Excela
 
 
-#### Skruty
+#### Skroty
 
 * ctrl + click -  na zaznaczonej nazwie obiektu przechodzi do opisu (Open Database Objects)
 * alt + g      -  wyszukiwanie obiektu po zaznaczonej nazwie   
