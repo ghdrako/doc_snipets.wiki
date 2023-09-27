@@ -17,15 +17,15 @@ Ctrl+F - Wyszukiwanie w gridzie
 menu kontekstowe na tabeli - import data. Wizard dla generacji pliku ctl sla sqldeveloper, External table or inserts na podstawie pliku tekstowego.
                                           Jesli plik xls to wizard dla Excela
 
----------------------------------------------------------
 
-ctrl + click -  na zaznaczonej nazwie obiektu przechodzi do opisu (Open Database Objects)
-alt + g      -  wyszukiwanie obiektu po zaznaczonej nazwie   
-shift + f4   -  describe object PL/SQL
----------------------------------------------------------
+#### Skruty
+
+* ctrl + click -  na zaznaczonej nazwie obiektu przechodzi do opisu (Open Database Objects)
+* alt + g      -  wyszukiwanie obiektu po zaznaczonej nazwie   
+* shift + f4   -  describe object PL/SQL
 
 Database->Worksheet->Show query results in new tabs
----------------------------------------------------------
+
 #### Sql Developer Hints
 ```
 select /*csv*/ * from scott.tmp;
