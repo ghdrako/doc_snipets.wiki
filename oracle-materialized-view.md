@@ -38,14 +38,10 @@ dbms_mview.refresh('odsetki_mv');
 ```
 alter table <materialized_view> nologging;
 
-select 'alter table '||owner||'.'||table_name||' nologging;',logging from all_tables where table_name like '%MV%' and logging = 'YES' and owner not in ('SYSTEM','SYS') order by owner;```
-
-
-
-
+select 'alter table '||owner||'.'||table_name||' nologging;',logging from all_tables where table_name like '%MV%' and logging = 'YES' and owner not in ('SYSTEM','SYS') order by owner;
+```
 Originally called snapshots, materialized views were introduced in Oracle8i and are only available in the Enterprise Edition.
 Materialized views without query rewrite are supported in Standard editions. 
-
 
 
 From a database perspective, materialized views are treated like tables:
