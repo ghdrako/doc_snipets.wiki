@@ -347,3 +347,10 @@ alter index t_idx modify partition part2 unusable;
 
 alter index t_idx modify subpartition part2 unusable;
 ```
+
+#### Add partition
+```
+ alter table tlf_eps 
+   add partition TLF_EPS201807 
+   values less than (TO_DATE(' 2018-08-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+```
