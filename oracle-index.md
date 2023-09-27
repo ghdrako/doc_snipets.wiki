@@ -1,3 +1,9 @@
+```
+select * from user_indexes where table_name='PTLF_EPS'
+select * from user_indexes where  status='INVALID'
+```
+
+
 You can only have one active index on a given column list at a time. So you can't create new (visible) single column indexes on either of these columns. But you can include these columns in multi-column indexes.
 
 Note that the column list has to exactly match an existing index. You can create indexes on the same columns in a different order. For example, you can create both of these indexes:
