@@ -354,3 +354,59 @@ alter index t_idx modify subpartition part2 unusable;
    add partition TLF_EPS201807 
    values less than (TO_DATE(' 2018-08-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
 ```
+
+
+
+* https://docs.oracle.com/en/database/oracle/oracle-database/12.2/vldbg/partition-create-tables-indexes.html#GUID-F83CB777-F92C-43AB-A20D-EB2BCC82C32C
+
+
+1. Multi-column list Partitioning
+```
+create table mc (col1 number, col2 number)
+partition by list (col1, col2)
+(partition p1 values ((1,2),(3,4)),
+ partition p2 values ((4,4)),
+ partition p3 values (default));
+``` 
+ 
+With multi-column partitioning you can also use the partition extended syntax with the FOR () clause.
+```
+ select * from mc partition for (1,3);
+ select * from mc partition for (default);
+ ```
+2. Auto-list Partitioning
+
+Similar to interval partitioning, auto-list automatically creates a new partition as soon as a new partitioning key value is seen. 
+As data is loaded into the table, the database automatically creates a new partition if the loaded partitioning key value does not 
+correspond to any of the existing partitions. 
+
+Let's create a simple auto-list partitioned table:
+
+```
+-- create a simple auto-list partitioned table<br>
+create table alp (col1 number, col2 number)
+partition by list (col1) automatic
+(partition p1 values (1,2,3,4,100),
+ partition p2 values (5));
+```
+Just by using the new keyword AUTOMATIC you created an auto-list partitioned table. 
+Note that you always have to specify at minimum one partition. 
+Oracle does not allow the creation of a table with at least one partition. 
+
+3. Conversion of a nonpartitioned table to a partitioned table
+
+Oracle Database 12c Release 2 adds this functionality: A non-partitioned heap table can be converted to a partitioned table with a MODIFY clause added to the ALTER TABLE SQL statement. 
+In addition, the keyword ONLINE can be specified, enabling concurrent DML operations while the conversion is ongoing.
+
+
+4. Read only partitions and subpartitions
+```
+create table ropt (col1, col2, col3) nocompress
+partition by range (col1) interval (10)
+(partition p1 values less than (1) read only,
+ partition p2 values less than (11))
+as select rownum, rownum*10, rpad('a',rownum,'b') 
+from dual connect by level <= 100;
+
+alter table ropt modify partition for (5) read only;
+```
