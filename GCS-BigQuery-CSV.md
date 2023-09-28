@@ -29,3 +29,6 @@ Examples show valid uris values:
 ```
 When you specify uris values that target multiple files, all of those files must share a compatible schema.
 
+
+#### External partitioning layout
+* https://cloud.google.com/bigquery/docs/hive-partitioned-queries
