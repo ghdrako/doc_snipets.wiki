@@ -88,3 +88,9 @@ BigQuery supports three modes of Hive partition schema detection:
 * ``AUTO``: Key names and types are automatically detected. The following types can be detected: STRING, INTEGER, DATE, and TIMESTAMP.
 * ``STRINGS``: Key names are automatically converted to STRING type.
 * ``CUSTOM``: Partition key schema is encoded as specified in the source URI prefix.
+
+
+Limitation
+* **The Hive partitioning keys and the columns in the underlying files cannot overlap.**
+* Support is for [GoogleSQL](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) only.
+* All [limitations](https://cloud.google.com/bigquery/external-data-sources#external_data_source_limitations) for querying external data sources stored on Cloud Storage apply.
