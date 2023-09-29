@@ -80,3 +80,11 @@ gs://myBucket/myTable/dt=2019-10-31/lang=en/partitionKey
 gs://myBucket/myTable/dt=2018-10-31/lang=fr/partitionKey
 ```
 The common source URI prefix in this example is ``gs://myBucket/myTable``.
+
+
+Detection modes
+
+BigQuery supports three modes of Hive partition schema detection:
+* ``AUTO``: Key names and types are automatically detected. The following types can be detected: STRING, INTEGER, DATE, and TIMESTAMP.
+* ``STRINGS``: Key names are automatically converted to STRING type.
+* ``CUSTOM``: Partition key schema is encoded as specified in the source URI prefix.
