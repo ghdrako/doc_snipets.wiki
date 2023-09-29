@@ -35,6 +35,19 @@ When you specify uris values that target multiple files, all of those files must
 * https://cloud.google.com/bigquery/docs/hive-partitioned-queries
 * https://athena.guide/articles/hive-style-partitioning/
 
+```
+CREATE EXTERNAL TABLE `PROJECT_ID.DATASET.EXTERNAL_TABLE_NAME`
+WITH PARTITION COLUMNS (<PARTITION_COLUMN_LIST>)
+OPTIONS (
+format = 'SOURCE_FORMAT',
+uris = ['GCS_URIS'],
+hive_partition_uri_prefix = 'GCS_URI_SHARED_PREFIX',
+require_hive_partition_filter = BOOLEAN
+);
+```
+
+
+
 Option | Type |  Description
 ------ | ---- | -------------
 hive_partition_uri_prefix | STRING | A common prefix for all source URIs before the partition key encoding           begins. Applies only to hive-partitioned external tables.         Applies to Avro, CSV, JSON, Parquet, and ORC data.         Example: "gs://bucket/path".
@@ -45,4 +58,18 @@ gs:/<bucket>/sprawozdawczosc/data/day=2020-09-08/dev_AcpBatchDataReplicationProc
 gs:/<bucket>/sprawozdawczosc/data/day=2020-09-08/dev_AcpBatchDataReplicationProcess_DataExtract_RL-BAZA-TRANSAKCJI-POS_2023-09-09.07.02.40_28237260_cj22v.txt
 gs:/<bucket>/sprawozdawczosc/data/day=2020-09-09/dev_AcpBatchDataReplicationProcess_DataExtract_RL-BAZA-TRANSAKCJI_2023-09-10.07.02.40_28237260_xy68v.txt
 gs:/<bucket>/sprawozdawczosc/data/day=2020-09-09/dev_AcpBatchDataReplicationProcess_DataExtract_RL-BAZA-TRANSAKCJI-POS_2023-09-10.07.02.40_28237260_xy65v.txt
+```
+
+```
+gs://bucket/path/field_1=first/field_2=1/data.parquet.
+
+CREATE EXTERNAL TABLE dataset.CustomHivePartitionedTable
+WITH PARTITION COLUMNS (
+field_1 STRING, -- column order must match the external path
+field_2 INT64)
+OPTIONS (
+uris = ['gs://bucket/path/*'],
+format = 'PARQUET',
+hive_partition_uri_prefix = 'gs://bucket/path',
+require_hive_partition_filter = false);
 ```
