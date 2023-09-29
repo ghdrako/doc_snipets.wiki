@@ -37,7 +37,8 @@ When you specify uris values that target multiple files, all of those files must
 
 Option | Type |  Description
 ------ | ---- | -------------
-hive_partition_uri_prefix | STRING    |     A common prefix for all source URIs before the partition key encoding           begins. Applies only to hive-partitioned external tables.         Applies to Avro, CSV, JSON, Parquet, and ORC data.         Example: "gs://bucket/path".
+hive_partition_uri_prefix | STRING | A common prefix for all source URIs before the partition key encoding           begins. Applies only to hive-partitioned external tables.         Applies to Avro, CSV, JSON, Parquet, and ORC data.         Example: "gs://bucket/path".
+require_hive_partition_filter | BOOL | If true, all queries over this table require a partition           filter that can be used to eliminate partitions when reading data.           Applies only to hive-partitioned external tables.         Applies to Avro, CSV, JSON, Parquet, and ORC data.
 
 ```
 gs:/<bucket>/sprawozdawczosc/data/day=2020-09-08/dev_AcpBatchDataReplicationProcess_DataExtract_RL-BAZA-TRANSAKCJI_2023-09-09.07.02.40_28237260_pc68v.txt
