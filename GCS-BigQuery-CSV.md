@@ -79,3 +79,4 @@ require_hive_partition_filter = false);
 gs://myBucket/myTable/dt=2019-10-31/lang=en/partitionKey
 gs://myBucket/myTable/dt=2018-10-31/lang=fr/partitionKey
 ```
+The common source URI prefix in this example is ``gs://myBucket/myTable``.
