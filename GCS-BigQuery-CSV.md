@@ -75,3 +75,7 @@ require_hive_partition_filter = false);
 ```
 
 **Hive partition keys appear as normal columns when you query data from Cloud Storage**. The data must follow a default Hive partitioned layout. For example, the following files follow the default layout—the key-value pairs are configured as directories with an equal sign (=) as a separator, and the partition keys are always in the same order:
+```
+gs://myBucket/myTable/dt=2019-10-31/lang=en/partitionKey
+gs://myBucket/myTable/dt=2018-10-31/lang=fr/partitionKey
+```
