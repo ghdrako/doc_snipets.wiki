@@ -94,3 +94,15 @@ Limitation
 * **The Hive partitioning keys and the columns in the underlying files cannot overlap.**
 * Support is for [GoogleSQL](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) only.
 * All [limitations](https://cloud.google.com/bigquery/external-data-sources#external_data_source_limitations) for querying external data sources stored on Cloud Storage apply.
+
+
+#### Generate table schema
+```
+SELECT
+  table_name,
+  ddl
+FROM
+  `dev-biz-acp-gcp-pr.sprawozdawczosc.INFORMATION_SCHEMA.TABLES`
+WHERE
+  table_name="RL-BAZA-TRANSAKCJI-POS-TEST"
+```
