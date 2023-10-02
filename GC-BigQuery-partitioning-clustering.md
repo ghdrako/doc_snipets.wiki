@@ -16,7 +16,7 @@ FROM <table>
 
 #### Partition by integers
 ```
-CREATE TABLE <name> (
+CREATE TABLE <tab_name> (
 id INT64,
 fname STRING,
 lname STRING,
@@ -24,12 +24,28 @@ level INT64)
 PARTITION BY 
   RANGE_BUCKET(level,GENERATE_ARRAY(1,10,5))  -- generate two partition first for level 1 -5 and second level 6-10 
 OPTIONS (
-  require_partition_filter = false
+  require_partition_filter = true
 )  
+
+select * from <tab_name>  --not work because require_partition_filter = true
 ```
-
-
 In type DATE default partitioning is DAY. Other option is Weekly,Monthly itd
+
+#### Partition by ingestion time
+```
+CREATE TABLE <tab_name> (
+id INT64,
+fname STRING,
+lname STRING,
+level INT64)
+PARTITION BY _PARTITIONDATE
+OPTION (
+  partition_expiration_days=30
+)
+
+
+
+```
 
 ### Clustering
 * Text column can be use to clustering but not partitioning
