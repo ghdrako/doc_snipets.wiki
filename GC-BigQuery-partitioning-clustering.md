@@ -52,3 +52,17 @@ SELECT * from <tab_name> where _PARTITIONDATE = '2023-10-02'
 * Text column can be use to clustering but not partitioning
 * Can be used to multiple columns
 * only if table or partition is lerger then 1GB
+
+
+#### Combine partitioning and clustering
+```
+CREATE TBLE <tab_name>
+PARTITION BY 
+  RANGE_BUCKET(power_engine,GENERATE_ARRAY(1,1000,100))
+CLUSTER BY maker,manufacter_yer
+AS
+SELECT * FROM 'sales_data.automobile'
+
+
+
+```
