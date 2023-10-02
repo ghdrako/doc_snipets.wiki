@@ -9,3 +9,35 @@ When Avro decodes data, it can use two different schemas. One comes from the enc
 Avro supports primitive (boolean, int, long, and string), complex (enumerations, maps, arrays, and user-defined records), and nested data types. 
 
 The two primary uses for Avro are data serialization and remote procedure calls. 
+
+
+Here is an example schema file for the Avro format. Notice how we
+have two “columns” of data called Make and ID in the
+awesome_startup namespace:
+```
+{
+  "type" : "record",
+  "namespace" : "awesome_startup",
+  "name" : "cars",
+  "fields" : [
+     { "name" : "Make" , "type" : "string" },
+     { "name" : "ID" , "type" : "int" }
+  ]
+}
+```
+Avro is a popular open standard protocol often found in data lakes.
+Avro serializes data, making it small and compact compared to formats
+such as JSON. Avro supports both structured and semi-structured data
+like JSON. Avro has a secondary file that is in JSON format that defines
+the data types and structure of your data. With this schema file, you can
+evolve your schema by making changes but keep backward compatibility.
+
+Avro is designed to be accessed row by row or row storage.
+Row storage is ideal for cases when you look up a row and read the
+whole row. 
+
+#### Disadventage
+What happens when the schema file is lost?
+Typically, the data is unusable, which is less than ideal. Row storage is
+perfect for CRUD-style workflows, but many data-intense workflows
+will read a whole column at a time; this can be costly in Avro.
