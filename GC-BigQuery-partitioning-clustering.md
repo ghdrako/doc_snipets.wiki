@@ -4,6 +4,8 @@ Column type:
 * Time unit (TIMESTAMP,DATE,DATETIME) included  time of ingetion (data zaladowania danych)
 * Integer
 
+#### Partition by date
+
 ```
 CREATE TABLE <name>
 PARTITION BY <column_name to partition>
@@ -11,6 +13,22 @@ AS
 SELECT ...,<column_name to partition>,...
 FROM <table>
 ```
+
+#### Partition by integers
+```
+CREATE TABLE <name> (
+id INT64,
+fname STRING,
+lname STRING,
+level INT64)
+PARTITION BY 
+  RANGE_BUCKET(level,GENERATE_ARRAY(1,10,5))
+OPTIONS (
+  require_partition_filter = false
+)  
+```
+
+
 In type DATE default partitioning is DAY. Other option is Weekly,Monthly itd
 
 ### Clustering
