@@ -22,7 +22,7 @@ fname STRING,
 lname STRING,
 level INT64)
 PARTITION BY 
-  RANGE_BUCKET(level,GENERATE_ARRAY(1,10,5))
+  RANGE_BUCKET(level,GENERATE_ARRAY(1,10,5))  -- generetae two partition first for level 1 -5 and second level 6-10 
 OPTIONS (
   require_partition_filter = false
 )  
