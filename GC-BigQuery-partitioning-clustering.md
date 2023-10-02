@@ -13,6 +13,7 @@ AS
 SELECT ...,<column_name to partition>,...
 FROM <table>
 ```
+In type DATE default partitioning is DAY. Other option is Weekly,Monthly itd
 
 #### Partition by integers
 ```
@@ -29,7 +30,7 @@ OPTIONS (
 
 select * from <tab_name>  --not work because require_partition_filter = true
 ```
-In type DATE default partitioning is DAY. Other option is Weekly,Monthly itd
+
 
 #### Partition by ingestion time
 ```
@@ -38,7 +39,7 @@ id INT64,
 fname STRING,
 lname STRING,
 level INT64)
-PARTITION BY _PARTITIONDATE
+PARTITION BY _PARTITIONDATE  -- default partitioning DAY
 OPTION (
   partition_expiration_days=30
 )
