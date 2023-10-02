@@ -44,7 +44,7 @@ OPTION (
   partition_expiration_days=30
 )
 
-
+SELECT * from <tab_name> where _PARTITIONDATE = '2023-10-02'
 
 ```
 
