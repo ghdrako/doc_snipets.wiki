@@ -190,6 +190,12 @@ gcloud pubsub subscriptions ack \
     my-sub --ack-ids ACK_ID
 ```
 
+```
+gcloud beta pubsub subscriptions pull MY_SUB --format="json(ackId, message.attributes, message.data.decode(\"base64\").decode(\"utf-8\"), message.messageId, message.publishTime)"
+```
+
+
+
 ### Access Control
 In Pub/Sub, access control can be configured at the project level and at the individual resource level (Grant access on a per-topic or per-subscription basis)
 
