@@ -120,6 +120,8 @@ Comparisons
 * insertId
 * jsonPayload.httpRequest.protocol
 * labels."compute.googleapis.com/resource_id"
+
+
 [OP]: is one of the following comparison operators.
 * ``=``           -- equal
 * ``!=``          -- not equal
