@@ -97,6 +97,9 @@ log-based metric types:
 * Boolean: these metrics capture whether or not a log entry matches a specified filter.
 
 ### Logging query language
+* https://cloud.google.com/logging/docs/view/logging-query-language
+* https://cloud.google.com/logging/docs/view/building-queries
+* https://www.codingninjas.com/studio/library/logging-query-language
 To write filters for sinks and logs-based metrics, you use the same syntax and expressions that are used to query your logs data.
 ```
  expression = ["NOT"] comparison { ("AND" | "OR") ["NOT"] comparison }
@@ -106,6 +109,37 @@ A comparison is either a single value or a Boolean expression:
 "The cat in the hat"         # global restrictions - Each field of a log entry is compared to the value by implicitly using the has operator.
   resource.type = "gae_app"  # comparison that is a Boolean expression of the form [FIELD_NAME] [OP] [VALUE]
 ```
+
+Comparisons
+[FIELD_NAME] [OP] [VALUE]
+
+[FIELD_NAME]: is the path name of a log entry field. Examples of field names include:
+* resource.type
+* resource.labels.zone
+* resource.labels.project_id
+* insertId
+* jsonPayload.httpRequest.protocol
+* labels."compute.googleapis.com/resource_id"
+[OP]: is one of the following comparison operators.
+* ``=``           -- equal
+* ``!=``          -- not equal
+* ``> < >= <=``   -- numeric ordering
+* ``:``           -- "has" matches any substring in the log entry field
+* ``=~``          -- regular expression search for a pattern
+* ``!~``          -- regular expression search not for a pattern
+
+
+Alternatively: 
+```
+resource.type = ("gae_app" OR "gce_instance")
+
+resource.type = "gae_app" AND (severity = "ERROR" OR "error")
+
+
+jsonPayload.cat = ("longhair" OR "shorthair")  # checks that the field cat has the value "longhair" or "shorthair"
+jsonPayload.animal : ("nice" AND "pet")        #  checks that the value of the field animal contains both of the words "nice" and "pet", in any order
+```
+
 
 list of log entry fields
 ```
