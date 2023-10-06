@@ -1,3 +1,10 @@
+```
+dig +norecurse jvns.ca
+```
+Flag ``+norecurse`` use to query a resolver and ask it to only return results it already has cached. 
+
+
+### Recursive DNS
 Recursive DNS is a type of DNS service that provides the ability to look up and resolve domain names into IP addresses. It works by starting with a root DNS server and following the chain of authoritative servers until it reaches the server that has the information it needs to resolve the domain name into an IP address. The server then returns the IP address back to the client that made the request.
 
 Recursive DNS is often provided by ISPs, enterprise-level networks, and hosting providers to their customers.
