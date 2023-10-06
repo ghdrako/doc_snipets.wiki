@@ -16,6 +16,6 @@
 * ``Accept`` - MIME type you want to resposnes be ``Accept: image/png``
 * ``Content-Type`` - MIME type of request body ex ``application/json`` ``Content-Type: application/json``
 * ``Content-Encoding`` - 
-* ``Accept-Encoding`` to ``gzip`` and then you might get back a compressed response. ``Accept-Encoding: gzip``
-* ``Accept-Language`` - ex ``Accept-Language: fr-CA`` to get response in French
-* ``Connection`` - ``close`` or ``keep-alive`` to keep connection open
+* ``Accept-Encoding`` to ``gzip`` and then you might get back a compressed response. ``Accept-Encoding: gzip`` - preferowane rodzaje kompresji zawartości
+* ``Accept-Language`` - ex ``Accept-Language: fr-CA`` to get response in French - preferowane języki klienta
+* ``Connection`` - ``close`` or ``keep-alive`` to keep connection open - informuje, czy połączenie ma być utrzymane po wysłaniu odpowiedzi
