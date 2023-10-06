@@ -143,6 +143,27 @@ EOF
 }
 ```
 6. [ShellCheck](https://github.com/koalaman/shellcheck) linter
+Install
+* https://github.com/koalaman/shellcheck#user-content-installing
+Install debian/ubuntu
+```
+sudo apt install shellcheck
+```
+On EPEL based distros:
+```
+sudo yum -y install epel-release
+sudo yum install ShellCheck
+```
+On Fedora based distros:
+```
+dnf install ShellCheck
+```
+
+Integrate with editor:
+* Sublime, through [SublimeLinter](https://github.com/SublimeLinter/SublimeLinter-shellcheck).
+* VSCode, through [vscode-shellcheck](https://github.com/timonwong/vscode-shellcheck).
+
+
 7. **Use template**
 * https://gist.github.com/m-radzikowski/53e0b39e9a59a1518990e76c2bff8038
 * https://github.com/pforret/bashew
