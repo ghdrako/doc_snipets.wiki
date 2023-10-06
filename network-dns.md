@@ -1,3 +1,6 @@
+* https://messwithdns.net/
+
+
 ```
 dig +norecurse jvns.ca
 ```
