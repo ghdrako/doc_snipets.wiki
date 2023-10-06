@@ -11,6 +11,8 @@
 * ``User-Agent`` - name and version your browser ``User-Agent: curl 7.0.2``
 * ``Authorization`` ex password or API token  ex ``Authorization: Basic <Base64 encoding user:password>``
 * ``Cookie`` ex ``Cookie: user:test``
+* ``Cache-Control``
+* ``If-Modified-Since`` - only send if resource modified after this time
 * ``Accept`` - MIME type you want to resposnes be ``Accept: image/png``
 * ``Content-Type`` - MIME type of request body ex ``application/json`` ``Content-Type: application/json``
 * ``Content-Encoding`` - 
