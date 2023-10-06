@@ -164,6 +164,12 @@ Integrate with editor:
 * VSCode, through [vscode-shellcheck](https://github.com/timonwong/vscode-shellcheck).
 
 
+Using:
+```
+$>shellcheck script.sh
+```
+* https://www.shellcheck.net/
+
 7. **Use template**
 * https://gist.github.com/m-radzikowski/53e0b39e9a59a1518990e76c2bff8038
 * https://github.com/pforret/bashew
