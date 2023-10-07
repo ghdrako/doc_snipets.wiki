@@ -168,11 +168,6 @@ while [ $# -gt 0 ]; do
     esac
 done
 ```
-
-
-
-
-```
 4. Check that arguments are of the correct type
 Easy way to check if an argument is numeric
 ```
