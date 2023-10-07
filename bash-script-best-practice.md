@@ -416,7 +416,10 @@ done
 ```
  Create dir
 ```
-dir=$(mktemp -d)
+$TMPDIR=$(mktemp -d)
+# do something in tempdir
+# Cleanup temporary directory
+rm -rf "$TMPDIR"
 ```
 
 19. Check command existance
