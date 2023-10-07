@@ -190,6 +190,38 @@ EOF
   exit
 }
 ```
+```
+
+# Dynamic vars
+cmdname=$(basename "$(readlink -f "$0")")
+appname=${cmdname%.*}
+
+# Print usage on stderr and exit
+usage() {
+  exitcode="$1"
+  cat << USAGE >&2
+
+Description:
+  $cmdname will compress the latest file matching a pattern, compress it,
+  move it to a destination directory and rotate files in this directory
+  to keep disk space under control. Compression via zip is preferred,
+  otherwise gzip.
+
+Usage:
+  $cmdname [-option arg] pattern
+
+  where all dash-led single options are as follows:
+    -v              Be more verbose
+    -d destination  Directory where to place (and rotate) compressed copies, default to current dir
+    -k keep         Number of compressed copies to keep, defaults to empty, meaning all
+    -c level        Compression level, defaults to 0, meaning no compression
+    -w password     Password for compressed archive, only when zip available
+    -W path         Same as -w, but read content of password from file instead
+    -t command      Command to execute once done, path to copy will be passed as an argument
+USAGE
+  exit "$exitcode"
+}
+```
 6. [ShellCheck](https://github.com/koalaman/shellcheck) linter
 Install
 * https://github.com/koalaman/shellcheck#user-content-installing
