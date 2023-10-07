@@ -414,7 +414,31 @@ do
   echo "My Contents" >> $file
 done
 ```
-# Create dir
+ Create dir
 ```
 dir=$(mktemp -d)
+```
+
+19. Check command existance
+```
+ZEXT=
+COMPRESSOR=
+if [ "$PGBACKUP_COMPRESS" -gt "0" ]; then
+    ZIP=$(command -v zip)
+    if [ -n "$ZIP" ]; then
+        ZEXT="zip"
+        COMPRESSOR=$ZIP
+    else
+        GZIP=$(command -v gzip)
+        if [ -n "$GZIP" ]; then
+            ZEXT="gz"
+            COMPRESSOR=$GZIP
+        fi
+    fi
+    if [ -n "$COMPRESSOR" ]; then
+        log "Will use $COMPRESSOR for compressing, extension: $ZEXT"
+    else
+        warn "No compression possible, could neither find zip, nor gzip binaries"
+    fi
+fi
 ```
