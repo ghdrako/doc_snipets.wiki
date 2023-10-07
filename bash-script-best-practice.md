@@ -250,6 +250,29 @@ $>shellcheck script.sh
 ```
 * https://www.shellcheck.net/
 
+
+### [Directives](https://www.shellcheck.net/wiki/Directive)
+* disable
+```
+# shellcheck disable=code[,code...]
+statement_where_warning_should_be_disabled
+```
+```
+# shellcheck disable=SC2012,SC2068
+LATEST=$(ls -1 $@ 2>/dev/null | sort | tail -n 1)
+```
+* enable
+```
+#!/bin/bash
+# shellcheck enable=require-variable-braces
+echo "Hello $USER"  # Will suggest ${USER}
+```
+list optional checks
+```
+shellcheck --list-optional
+```
+
+
 7. **Use template**
 * https://gist.github.com/m-radzikowski/53e0b39e9a59a1518990e76c2bff8038
 * https://github.com/pforret/bashew
