@@ -280,3 +280,32 @@ main() {
 main "${@}"
 
 ``` 
+18.  Create temporary directory or file
+```
+TMPDIR=$(mktemp -d -t offline.XXXXXX)  # -d to create dir -t use named template
+```
+```
+#!/usr/bin/env sh
+
+for f in 1 2 3
+do
+  file=$(mktemp)
+  echo "Writing file $file"
+  echo "My Contents" >> $file
+done
+```
+Use named template
+```
+#!/bin/bash
+
+for f in 1 2 3
+do
+  file=$(mktemp -t file_${f})
+  echo "Writing file $file"
+  echo "My Contents" >> $file
+done
+```
+# Create dir
+```
+dir=$(mktemp -d)
+```
