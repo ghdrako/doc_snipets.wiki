@@ -120,6 +120,59 @@ parse_params() {
   return 0
 }
 ```
+```
+# Parse options
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -k | --keep)
+            PGBACKUP_KEEP=$2; shift 2;;
+        --keep=*)
+            PGBACKUP_KEEP="${1#*=}"; shift 1;;
+
+        -w | --password)
+            PGBACKUP_PASSWORD=$2; shift 2;;
+        --password=*)
+            PGBACKUP_PASSWORD="${1#*=}"; shift 1;;
+
+        -W | --password-file)
+            PGBACKUP_PASSWORD_FILE=$2; shift 2;;
+        --password-file=*)
+            PGBACKUP_PASSWORD_FILE="${1#*=}"; shift 1;;
+
+        -d | --dest | --destination)
+            PGBACKUP_DESTINATION=$2; shift 2;;
+        --dest=* | --destination=*)
+            PGBACKUP_DESTINATION="${1#*=}"; shift 1;;
+
+        -c | --compress | --level)
+            PGBACKUP_COMPRESS=$2; shift 2;;
+        --compress=* | --level=*)
+            PGBACKUP_COMPRESS="${1#*=}"; shift 1;;
+
+        -t | --then)
+            PGBACKUP_THEN=$2; shift 2;;
+        --then=*)
+            PGBACKUP_THEN="${1#*=}"; shift 1;;
+
+        -v | --verbose)
+            PGBACKUP_VERBOSE=1; shift 1;;
+
+        -\? | --help)
+            usage 0;;
+        --)
+            shift; break;;
+        -*)
+            echo "Unknown option: $1 !" >&2 ; usage 1;;
+        *)
+            break;;
+    esac
+done
+```
+
+
+
+
+```
 4. Check that arguments are of the correct type
 Easy way to check if an argument is numeric
 ```
