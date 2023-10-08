@@ -449,7 +449,7 @@ rm -rf "$TMPDIR"
 ```
 ZEXT=
 COMPRESSOR=
-if [ "$PGBACKUP_COMPRESS" -gt "0" ]; then
+if [ "$COMPRESS_LEVEL" -gt "0" ]; then
     ZIP=$(command -v zip)
     if [ -n "$ZIP" ]; then
         ZEXT="zip"
@@ -459,7 +459,7 @@ if [ "$PGBACKUP_COMPRESS" -gt "0" ]; then
         if [ -n "$GZIP" ]; then
             ZEXT="gz"
             COMPRESSOR=$GZIP
-        fi
+        fiVERBOSE=${PGBACKUP_VERBOSE:-0}
     fi
     if [ -n "$COMPRESSOR" ]; then
         log "Will use $COMPRESSOR for compressing, extension: $ZEXT"
@@ -467,4 +467,12 @@ if [ "$PGBACKUP_COMPRESS" -gt "0" ]; then
         warn "No compression possible, could neither find zip, nor gzip binaries"
     fi
 fi
+
+```
+
+20. Default values for variable
+```
+VERBOSE=${VERBOSE:-0}
+PORT=${PORT:-${POSTGRES_PORT:-5432}}
+USER=${USER:-${POSTGRES_USER:-postgres}}
 ```
