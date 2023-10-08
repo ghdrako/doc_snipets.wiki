@@ -1,3 +1,4 @@
+* https://www.grymoire.com/Unix/Awk.html
 * https://earthly.dev/blog/awk-examples/
 * https://ferd.ca/awk-in-20-minutes.html
 * https://ketancmaheshwari.github.io/posts/2020/05/24/SMC18-Data-Challenge-4.html
