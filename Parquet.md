@@ -1,3 +1,5 @@
+* https://parquet.apache.org/
+
 [Parquet](https://en.wikipedia.org/wiki/Apache_Parquet) is an efficient, binary file format for table data.
 
 One of the main advantages of Parquet is the format has an explicit schema that is embedded within the file - and that schema includes type information.
