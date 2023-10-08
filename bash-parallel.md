@@ -1,5 +1,6 @@
 * https://www.gnu.org/software/parallel/parallel_design.html#pipepart-vs-pipe
 * https://thenybble.de/posts/json-analysis/
+* https://linux.die.net/man/1/pigz
 
 Syntax:
 ```
