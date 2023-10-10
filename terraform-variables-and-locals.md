@@ -1,3 +1,5 @@
+* https://build5nines.com/use-terraform-input-variables-to-parameterize-infrastructure-deployments/
+
 ### Using variables
 In Terraform 0.12, you use this syntax: var.ip_range.
 Old syntax: ${var.ip_range}
