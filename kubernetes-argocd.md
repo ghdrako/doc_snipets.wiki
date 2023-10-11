@@ -10,6 +10,9 @@
 * https://argo-cd.readthedocs.io/en/stable/getting_started/
 * https://argo-cd.readthedocs.io/en/stable/user-guide/application_sources/
 
+#### Wersje
+* https://argo-cd.readthedocs.io/en/stable/operator-manual/installation/#supported-versions
+
 
 Argo GUI - trzeba autoryzacje dorobic  - DEX  Okta with SAML  z id  OIDC identity provider typu keyclock
 Argo Notify
