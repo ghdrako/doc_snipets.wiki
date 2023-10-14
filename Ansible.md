@@ -1,5 +1,10 @@
 ### Install on Ubuntu distro - wsl2
 ```
+wsl --help 
+wsl --list -o 
+wsl --install
+```
+```
 sudo apt-add-repository ppa:ansible/ansible
 sudo apt-get update
 # sudo apt-get install ansible
