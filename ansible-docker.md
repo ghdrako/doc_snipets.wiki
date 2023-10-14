@@ -7,7 +7,8 @@
 6 - name: set mydistribution 
 7 ansible.builtin.set_fact: 
 8 mydistribution: "{{ 'rhel' if (ansible_distributi\ 
-9 on == 'Red Hat Enterprise Linux') else (ansible_distribut\ 10 ion | lower) }}" 
+9 on == 'Red Hat Enterprise Linux') else (ansible_distribut\ 
+10 ion | lower) }}" 
 11 
 12 - name: Add signing key 
 13 ansible.builtin.rpm_key: 
