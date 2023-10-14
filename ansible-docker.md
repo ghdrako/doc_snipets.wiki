@@ -25,8 +25,7 @@
 24 enabled: true 
 25 gpgcheck: true 
 26 gpgkey: "https://download.docker.com/linux/{{ myd\ 
-27 istribution
-}}/gpg" 
+27 istribution}}/gpg" 
 28 
 29 - name: Install Docker 
 30 ansible.builtin.yum: 
