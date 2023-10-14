@@ -69,3 +69,22 @@ features. Available after 2-3 months after the rapid channel's release.
 * **Stable channel**: This is the most stable and well tested. Available after 2-3 months
 after the regular channel's release. Use this version when reliability is a priority
 for you.
+
+#### Node pool
+list existing pools
+```
+gcloud container node-pools list --cluster CLUSTER_NAME
+```
+Adding node pools
+```
+gcloud container node-pools create POOL_NAME --cluster CLUSTER_NAME --region=REGION_NAME
+```
+Modifing node pool
+```
+gcloud container clusters resize CLUSTER_NAME --node-pool NODE_POOL_NAME --num-nodes NUM_NODES
+```
+Delete
+```
+gcloud container node-pools delete NODE_POOL_NAME --cluster CLUSTER_
+NAME –zone=ZONE_NAME
+```
