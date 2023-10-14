@@ -1,6 +1,22 @@
 * https://docs.ansible.com/ansible/latest/collections/ansible/builtin/env_lookup.html
 * https://www.educba.com/ansible-environment-variables/
 
+
+#### Print variable
+```
+- name: Variable print
+hosts: all
+tasks: 
+ - name: Print variable
+ansible.builtin.debug:
+msg: "Print the value of variable {{ fruit }}"
+```
+You could override the playbook variables specify the value from the
+command line. Variables set on the command line are called extra
+variables.
+```
+ $ ansible-playbook -i inventory -e fruit=banana variableprint.yml 
+```
 Let say we need to retrieve the environment variables from the remote hosts so we can use the ``ansible_env`` inbuilt variable, which retrieves the stored environment variables on the remote operating systems.
 ```
 $ cat envtest1.yml
