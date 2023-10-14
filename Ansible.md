@@ -17,6 +17,19 @@ $ sudo apt-add-repository --yes --update ppa:ansible/ansible
 $ sudo apt install ansible -y
 $ ansible --version
 ```
+
+### Install RHEL8
+```
+1 #!/bin/bash 
+2 sudo subscription-manager register 
+3 sudo subscription-manager repos --enable ansible-2.9-for-\ 
+4 rhel-8-x86_64-rpms 
+5 sudo yum install ansible
+```
+
+
+
+
 ### Connecting the Ansible control node with inventory servers
 create an Ansible user called ansible and set up passwordless ssh to connect to the inventory servers from the Ansible control node.
 
