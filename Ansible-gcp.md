@@ -1,5 +1,6 @@
 * https://docs.ansible.com/ansible/latest/scenario_guides/guide_gce.html
 * https://blog.devgenius.io/gcp-vm-instances-provisioning-and-configuring-using-ansible-bb58e40f01cd
+* https://xebia.com/blog/how-to-tell-ansible-to-use-gcp-iap-tunneling/
 
 * https://github.com/vincepower/gcp-ansible-sample
 
