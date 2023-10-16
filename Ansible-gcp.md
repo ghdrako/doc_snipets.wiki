@@ -1,5 +1,5 @@
 * https://docs.ansible.com/ansible/latest/scenario_guides/guide_gce.html
-
+* https://blog.devgenius.io/gcp-vm-instances-provisioning-and-configuring-using-ansible-bb58e40f01cd
 
 * https://github.com/vincepower/gcp-ansible-sample
 
@@ -22,6 +22,31 @@ ssh_args = -o ProxyCommand="gcloud compute ssh --project=project_name --zone=zon
 enable_plugins = gcp_compute, host_list, yaml, ini, script
 ```
 
+
+Providing Credentials as Environment Variables
+```
+GCP_AUTH_KIND
+GCP_SERVICE_ACCOUNT_EMAIL
+GCP_SERVICE_ACCOUNT_FILE
+GCP_SCOPES
+```
+
+4. Utworzenie pliku inventory:
+
+Stwórz plik inventory.ini lub użyj dynamicznego źródła danych, aby zarządzać listą maszyn wirtualnych na GCP. Jeśli używasz pliku inventory.ini, dodaj w nim nazwę hosta VM:
+```
+[gcp]
+vm_name
+```
+
+```
+plugin: gcp_compute
+projects:
+  - graphite-playground
+auth_kind: serviceaccount
+service_account_file: /home/alexstephen/my_account.json
+```
+
 ```
 plugin: gcp_compute
 projects:
@@ -34,13 +59,7 @@ auth_kind: serviceaccount
 ```
 
 
-4. Utworzenie pliku inventory:
 
-Stwórz plik inventory.ini lub użyj dynamicznego źródła danych, aby zarządzać listą maszyn wirtualnych na GCP. Jeśli używasz pliku inventory.ini, dodaj w nim nazwę hosta VM:
-```
-[gcp]
-vm_name
-```
 5. Napisanie playbooka Ansible
 ```
 ---
