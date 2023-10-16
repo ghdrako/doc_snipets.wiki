@@ -1,3 +1,13 @@
+* https://pip.pypa.io/en/stable/user_guide/#configuration
+```
+export PIP_CONFIG_FILE=/path/to/pip.conf
+```
+#### pip config location Linux
+```
+per-user: $HOME/.config/pip/pip.conf
+global: /etc/pip.conf
+```
+#### pip config location Windows 
 ```
 %APPDATA%\pip\pip.ini
 %USERPROFILE%\pip\pip.ini
