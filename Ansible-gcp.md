@@ -4,7 +4,7 @@
 2. Configure Ansible to use the Service Account's user name and the private key which corresponds to the public key uploaded via the gcloud command. For example by overriding the ansible_user and ansible_ssh_private_key_file inventory parameters, or by passing --private-key and --user parameters to ansible-playbook.
 
 3. Utworzenie pliku konfiguracyjnego Ansible:
-Stwórz lub zaktualizuj plik ansible.cfg w swoim projekcie Ansible, aby zawierał odpowiednie ustawienia SSH:
+Stwórz lub zaktualizuj plik ``ansible.cfg`` w swoim projekcie Ansible, aby zawierał odpowiednie ustawienia SSH:
 ```
 [defaults]
 host_key_checking = False
