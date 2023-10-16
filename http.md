@@ -19,3 +19,10 @@
 * ``Accept-Encoding`` to ``gzip`` and then you might get back a compressed response. ``Accept-Encoding: gzip``
 * ``Accept-Language`` - ex ``Accept-Language: fr-CA`` to get response in French
 * ``Connection`` - ``close`` or ``keep-alive`` to keep connection open
+
+### response code
+* [Informational responses](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#information_responses) (100 – 199)
+* [Successful responses](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#successful_responses) (200 – 299)
+* [Redirection messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#redirection_messages) (300 – 399)
+* [Client error responses](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#client_error_responses) (400 – 499)
+* [Server error responses](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (500 – 599)
