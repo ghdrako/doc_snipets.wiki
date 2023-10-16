@@ -21,6 +21,14 @@ Stwórz plik inventory.ini lub użyj dynamicznego źródła danych, aby zarządz
 vm_name
 ```
 5. Napisanie playbooka Ansible
+```
+---
+- name: Przykładowy playbook GCP z osLogin
+  hosts: gcp
+  tasks:
+    - name: Wykonanie polecenia na maszynie wirtualnej
+      command: uptime
+```
 6. Uruchomienie playbooka Ansible:
 ```
 ansible-playbook twoj_playbook.yml
