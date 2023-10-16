@@ -1,0 +1,4 @@
+* https://github.com/vincepower/gcp-ansible-sample
+
+1. Make sure the Service Account attached to the instance that runs Ansible have both the [roles/iam.serviceAccountUser and roles/compute.osLoginAdmin](https://cloud.google.com/compute/docs/instances/managing-instance-access#configure_users) permissions.
+2. Configure Ansible to use the Service Account's user name and the private key which corresponds to the public key uploaded via the gcloud command. For example by overriding the ansible_user and ansible_ssh_private_key_file inventory parameters, or by passing --private-key and --user parameters to ansible-playbook.
