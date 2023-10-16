@@ -1,3 +1,6 @@
+* https://docs.ansible.com/ansible/latest/scenario_guides/guide_gce.html
+
+
 * https://github.com/vincepower/gcp-ansible-sample
 
 1. Make sure the Service Account attached to the instance that runs Ansible have both the [roles/iam.serviceAccountUser and roles/compute.osLoginAdmin](https://cloud.google.com/compute/docs/instances/managing-instance-access#configure_users) permissions.
