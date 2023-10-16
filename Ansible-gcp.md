@@ -16,6 +16,24 @@ inventory = ./inventory.ini
 transport = ssh
 ssh_args = -o ProxyCommand="gcloud compute ssh --project=project_name --zone=zone_name vm_name --internal-ip --command 'nc %h %p'"
 ```
+
+```
+[inventory]
+enable_plugins = gcp_compute, host_list, yaml, ini, script
+```
+
+```
+plugin: gcp_compute
+projects:
+  - my-gcp-project-id
+filters:
+scopes:
+  - https://www.googleapis.com/auth/compute
+service_account_file: /path/to/ansible-inventory-plugin-service-account.json
+auth_kind: serviceaccount
+```
+
+
 4. Utworzenie pliku inventory:
 
 Stwórz plik inventory.ini lub użyj dynamicznego źródła danych, aby zarządzać listą maszyn wirtualnych na GCP. Jeśli używasz pliku inventory.ini, dodaj w nim nazwę hosta VM:
