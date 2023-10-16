@@ -13,3 +13,15 @@ inventory = ./inventory.ini
 transport = ssh
 ssh_args = -o ProxyCommand="gcloud compute ssh --project=project_name --zone=zone_name vm_name --internal-ip --command 'nc %h %p'"
 ```
+4. Utworzenie pliku inventory:
+
+Stwórz plik inventory.ini lub użyj dynamicznego źródła danych, aby zarządzać listą maszyn wirtualnych na GCP. Jeśli używasz pliku inventory.ini, dodaj w nim nazwę hosta VM:
+```
+[gcp]
+vm_name
+```
+5. Napisanie playbooka Ansible
+6. Uruchomienie playbooka Ansible:
+```
+ansible-playbook twoj_playbook.yml
+```
