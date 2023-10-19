@@ -28,3 +28,15 @@ your entire application is made up of functions, but as the application grows, m
 and debugging all of these independent functions can become a bit tricky. Finally, your
 application may not be suitable to be broken down into independent functions in the first
 place or may be event-driven
+
+#### Serverless VPC Access
+* https://cloud.google.com/vpc/docs/serverless-vpc-access
+
+There are two main benefits to using Serverless VPC Access:
+* Requests sent to your VPC network are never exposed to the internet.
+* Communication through Serverless VPC Access can have less latency compared to the internet
+
+A Serverless VPC Access connector consists of connector instances. Connector instances can use one of several machine types. Larger machine types provide more throughput. 
+
+
+You can use Serverless VPC Access to access Compute Engine VM instances, Memorystore instances, and any other resources with internal DNS or internal IP address.
