@@ -89,3 +89,27 @@ cat EssentialSSLCA_2.crt ComodoUTNSGCCA.crt UTNAddTrustSGCCA.crt AddTrustExterna
 ```
 copy EssentialSSLCA_2.crt + ComodoUTNSGCCA.crt + UTNAddTrustSGCCA.crt + AddTrustExternalCARoot.crt yourDomain.ca-bundle 
 ```
+
+
+#### Cipher Suites
+In TLS terms, a cipher suite is a specific combination of a particular
+symmetric, checksum, and public key algorithms, plus other
+details needed so that each party can encrypt and decrypt messages
+comprehensible to the other party. It’s often referred to as a cipher.
+
+Example:
+* TLS_RSA_WITH_AES_256_CBC_SHA ( short version AES256-SHA)
+* TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+* TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+* TLS_AES_128_CCM_8_SHA256
+* TLS_CHACHA20_POLY1305_SHA256
+
+Syntax:
+* TLS 1.2: Protocol_Kx_Au_WITH_Enc_MAC
+* TLS 1.3: Protocol_Enc_MAC
+
+
+* Kx is the key exchange method, one of ECDHE, DHE, ECDH, DH,or RSA.
+* Au is the authentication method, either ECDSA or RSA. If both key exchange and authentication use the same method, such as RSA, it only appears once.
+* Enc gives the symmetric encryption plus the mode of operation, one of CBC, CCM, CCM_8, or GCM.
+* The MAC, or Message Authentication Code, is one of SHA, SHA256, or SHA384
