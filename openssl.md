@@ -363,6 +363,25 @@ openssl verify -CAfile /var/run/secrets/istio/root-cert.pem \
 <(openssl s_client -connect \
 catalog.istioinaction.svc.cluster.local:80 -showcerts 2>/dev/null)
 ```
+```
+openssl s_client -showcerts -connect www.mwl.io:443 \
+</dev/null | openssl x509 -text -noout
+```
+The ``openssl s_client`` command serves as a TLS-aware netcat,
+negotiating a TLS connection with the host and port you specify.
+
+This command normally waits for input, but we feed it ``/dev/null`` so
+that it doesn’t wait. The ``-showcerts`` option displays the certificate
+information, and ``-connect`` lets you choose your target. We pipe this
+into openssl x509, the X.509 parser, specify that we want human-
+friendly output with ``-text``, and skip showing the encoded certificate
+with ``-noout``.
+
+This combination grabs a web site’s TLS certificate and displays the
+contents. It’s the Unix equivalent of clicking on the lock icon in the
+browser’s address bar and navigating a few layers of menu to find
+“Show Certificate.”
+
 
 #### Generating random number
 on Linux, you can get secure random bytes from a /
