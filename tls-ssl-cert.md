@@ -1,3 +1,7 @@
+TLS is a generic protocol for wrapping individual TCP/IP connections. Where solutions like IPSec can tunnel and encrypt all traffic between two IP addresses, TLS encrypts only a single connection.
+
+
+
 * **SNI** - [Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication) - [client](https://en.wikipedia.org/wiki/Client_(computing)) indicates which [hostname](https://en.wikipedia.org/wiki/Hostname) it is attempting to connect to at the start of the handshaking process.[[1]](https://en.wikipedia.org/wiki/Server_Name_Indication#cite_note-rfc3546-1) This allows a server to present one of multiple possible [certificates](https://en.wikipedia.org/wiki/Public_key_certificate) on the same [IP address](https://en.wikipedia.org/wiki/IP_address) and [TCP port](https://en.wikipedia.org/wiki/TCP_port) number and hence allows multiple secure ([HTTPS](https://en.wikipedia.org/wiki/HTTP_Secure)) websites (or any other [service](https://en.wikipedia.org/wiki/Server_(computing)#Types_of_servers) over TLS) to be served by the same IP address without requiring all those sites to use the same certificate. **Gatway inspect the SNI headers and present specific certificate and route the traffic to the specific backend.**
 When an HTTPS connection is created, the client first identifies which service it’s trying to reach using the ClientHello part of the TLS handshake. Istio’s gateway (Envoy,specifically) implements SNI on TLS, which is how it can present the correct cert and route to the correct service.
 
