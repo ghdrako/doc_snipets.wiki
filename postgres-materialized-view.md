@@ -1,4 +1,5 @@
 * https://www.postgresql.org/docs/current/sql-creatematerializedview.html#:~:text=parameters
+
 ```
 create materialized view transcripts as
     select
@@ -11,6 +12,6 @@ create materialized view transcripts as
     left join students on grades.student_id = students.id
     left join courses on grades.course_id = courses.id;
 
-refresh materialized view transcripts;
+refresh materialized view transcripts; # Only the owner can then refresh mv 
 ```
 
