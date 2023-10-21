@@ -1,3 +1,14 @@
+Hashes are great, so long as you take care to distribute the hash and
+the message over different channels. If I can intercept your message
+and change both the message and the accompanying hash, the hash is
+useless. That’s where we need a Message Authentication Code, or MAC.
+
+A MAC is a hash encrypted with a symmetric encryption key known only to the sender and the recipient.
+
+A Hashed Message Authentication Code, or HMAC, is specific method of using a particular cryptographic hash to create a MAC.
+You’ll see HMAC names like HMAC-MD5 and HMAC-SHA256, built on those hash methods. An HMAC provides both integrity and authentication. Only someone with the symmetric key can encrypt or decrypt the hash.
+
+
 **Message authentication codes (MACs)**, also known as **authentication tags**. MACs are used in popular secure network protocols, such as TLS, SSH, and IPsec in order to establish both the integrity and authenticity of the transmitted data. They are also used in proprietary network protocols, for example, in financial software, for the same purpose.Another application of MAC is as the basis of some key derivation functions, such as PBKDF2.
 
 A MAC is a short array of bits, for example, 256 bits, that authenticates a message. Message authentication means that the receiver of the message can verify that the message is coming from the stated sender and has not been changed during the transfer. In order to generate a MAC, the sender needs a message and a secret key. In order to verify the MAC, the receiver requires the message and the same secret key. A MAC is produced by a MAC function. The difference between a MAC and a message digest is that a message digest is not protected against forgery; however, a MAC does have such protection.
