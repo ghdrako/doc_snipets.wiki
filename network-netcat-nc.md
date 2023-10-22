@@ -1,3 +1,12 @@
+If you want to know if a SSH or SMTP daemon is reachable, use netcat to connect to port 22 or 25. Do you get a
+protocol banner back? Or does something accept the connection but not answer?
+```
+$ nc mail.mwl.io 25
+220 mail.mwl.io ESMTP Sendmail 8.15.2/8.15.2; Fri, 28
+Aug 2020 14:23:09 -0400 (EDT)
+```
+If I use netcat to connect to a TLS-wrapped port, you’ll get binary TLS in my text-only client. 
+
 
 #### For comunication
 ```
