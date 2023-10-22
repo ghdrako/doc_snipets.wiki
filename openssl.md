@@ -612,3 +612,15 @@ special interpretation of $ characters by the command
 interpreter. Another method of passing special characters in a
 password would be to pass a hex-encoded password using the
 ``-kdfopt hexpass:`` option instead of ``-kdfopt pass:``.
+
+#### OpenSSL Trust Bundle
+Most software expects to find certificates in /etc/ssl/certs.
+OpenSSL expects to find them in a certs subdirectory of the system
+OpenSSL directory (available by running openssl version -a).
+
+Each Unix also has their own way to manage these
+certificates. Maybe it’s ``certctl``, or ``add-trusted-cert``, or
+``update-ca-certificates``, or a tangle of OpenSSL commands. If
+you need to add or remove certificates from the OpenSSL trust store,
+check your operating system documentation for the correct way to
+do so.
