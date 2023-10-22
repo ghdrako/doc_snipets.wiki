@@ -409,6 +409,16 @@ $ openssl s_client -servername www.mwl.io \
 -crlf newwww.mwl.io:443
 ```
 
+Flags:
+* ``-quiet`` flag to silence everything except a summary of the certificate chain
+* ``-brief`` to see a summary of the negotiated TLS characteristics
+* ``-ign_eof`` flag is intended to keep a TLS connection alive even after the end of any input. It has the side effect of disabling these commands.
+* ``-tls1_3 -tls1_2 -tls1_1 -tls1 -ssl3``  force use of a particular TLS version   
+* ``-no_ssl3, -no_tls1, -no_tls1_1,-no_tls1_2, or -no_tls1_3 `` forbid s_client from using TLS version . Use many flag to forbit more version                       
+
+
+
+
 #### Send file 
 ```
 # server side:
