@@ -126,6 +126,13 @@ cat EssentialSSLCA_2.crt ComodoUTNSGCCA.crt UTNAddTrustSGCCA.crt AddTrustExterna
 copy EssentialSSLCA_2.crt + ComodoUTNSGCCA.crt + UTNAddTrustSGCCA.crt + AddTrustExternalCARoot.crt yourDomain.ca-bundle 
 ```
 
+Most software expects to find certificates in ``/etc/ssl/certs``. Each Unix also has their own way to manage these
+certificates. Maybe it’s ``certctl``, or ``add-trusted-cert``, or ``update-ca-certificates``, or a tangle of OpenSSL commands.
+If you need to add or remove certificates from the OpenSSL trust store, check your operating system documentation for the correct way to
+do so.  
+
+
+
 
 #### Cipher Suites
 In TLS terms, a cipher suite is a specific combination of a particular
