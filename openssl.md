@@ -409,6 +409,18 @@ $ openssl s_client -servername www.mwl.io \
 -crlf newwww.mwl.io:443
 ```
 
+#### Send file 
+```
+# server side:
+openssl s_server -accept 4433 -cert server.crt -key server.key
+# client side
+openssl s_client -connect server_ip:4433 # open client console
+retr < your_file.txt                     # in client console
+cat > received_file.txt                  # in server side
+```
+
+
+
 #### Generating random number
 on Linux, you can get secure random bytes from a /
 dev/random device
