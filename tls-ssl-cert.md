@@ -47,6 +47,49 @@ may reject expired certificates.
 
 Using a certificate requires the certificate file returned from the CA, plus the private key created when you made the certificate signing request. 
 
+### Encoding certificates
+While certificates all use the X.509 format, a system can encode and store those certificates in many ways.
+An encoding is a method of arranging data. It has nothing to do
+with encryption, ciphers, or secret codes and everything to do with
+serializing objects for transmission and storage.
+
+#### Distinguished Encoding Rules (DER)
+The Distinguished Encoding Rules (DER) is one of the oldest
+methods of encoding X.509 certificates. DER is a subset of the
+Basic Encoding Rules for ASN.1, or BER. DER gives a unique and
+unambiguous encoding of any ASN.1 object. Every system that
+supports DER will interpret this data in precisely the same way.
+DER is a binary format. Everything is encoded with a tag, a length,
+and then the data. You can’t copy and paste a DER certificate or send it in the body of an
+email. To treat a certificate as text, you must convert it to PEM.
+
+#### Privacy-Enhanced Mail (PEM)
+The IETF created a standard for sending encrypted email, Privacy-
+Enhanced Mail (PEM), back in 1993. PGP defeated PEM in the Email
+Cryptography Swordfight, but PEM encoding proved suitable for keys
+and certificates and survived.
+PEM is mostly base64-encoded DER, plus headers and footers to
+make it more human-friendly. they start with a line of dashes and the words
+BEGIN CERTIFICATE or BEGIN RSA PRIVATE KEY and end with line  by a line declaring
+END CERTIFICATE or KEY.
+
+#### PKCS #12
+PKCS #12, however, defines how to store
+multiple related encryption files in a single archive file. This archive
+can be encrypted and digitally signed. It’s most commonly used
+to store a certificate chain and its private key. Each file goes in a
+separate container in the archive, called a SafeBag. You might use
+PKCS #12 to email a private key and its certificate to a colleague in
+your organization. So long as you use a good password and send that
+password out of band11, it’s fairly safe.
+Java uses PKCS #12 heavily. It’s the default key storage format as
+of Java 8, which has added several features that make it not entirely
+compatible with other PKCS software.
+
+The PFX file format was a precursor to PKCS #12
+
+
+
 
 * **SNI** - [Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication) - [client](https://en.wikipedia.org/wiki/Client_(computing)) indicates which [hostname](https://en.wikipedia.org/wiki/Hostname) it is attempting to connect to at the start of the handshaking process.[[1]](https://en.wikipedia.org/wiki/Server_Name_Indication#cite_note-rfc3546-1) This allows a server to present one of multiple possible [certificates](https://en.wikipedia.org/wiki/Public_key_certificate) on the same [IP address](https://en.wikipedia.org/wiki/IP_address) and [TCP port](https://en.wikipedia.org/wiki/TCP_port) number and hence allows multiple secure ([HTTPS](https://en.wikipedia.org/wiki/HTTP_Secure)) websites (or any other [service](https://en.wikipedia.org/wiki/Server_(computing)#Types_of_servers) over TLS) to be served by the same IP address without requiring all those sites to use the same certificate. **Gatway inspect the SNI headers and present specific certificate and route the traffic to the specific backend.**
 When an HTTPS connection is created, the client first identifies which service it’s trying to reach using the ClientHello part of the TLS handshake. Istio’s gateway (Envoy,specifically) implements SNI on TLS, which is how it can present the correct cert and route to the correct service.
