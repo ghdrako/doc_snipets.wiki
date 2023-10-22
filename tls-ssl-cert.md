@@ -34,8 +34,18 @@ certificate contains only the domain name. An OV certificate includes
 basic organizational information, while an EV certificate gives you all
 sorts of data.
 
+#### Certificate Components
+A certificate contains two primary pieces: 
+* the information about the entity being certified, and
+* a digital signature of that information.
 
+The certificate also includes a public key. This organization information and the public key is gathered together into an X.509-formatted file called a ``certificate signing request``or ``CSR``. You submit the certificate signing request to your Certificate Authority. You hide the private key like the treasure it is.
 
+The CA verifies the information in the certificate signing request. Once the CA is satisfied of the request’s legitimacy it attaches any delegated
+permissions and digitally signs the whole thing. That’s the certificate. Certificates have validity dates, or at least an expiration date. Clients
+may reject expired certificates.
+
+Using a certificate requires the certificate file returned from the CA, plus the private key created when you made the certificate signing request. 
 
 
 * **SNI** - [Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication) - [client](https://en.wikipedia.org/wiki/Client_(computing)) indicates which [hostname](https://en.wikipedia.org/wiki/Hostname) it is attempting to connect to at the start of the handshaking process.[[1]](https://en.wikipedia.org/wiki/Server_Name_Indication#cite_note-rfc3546-1) This allows a server to present one of multiple possible [certificates](https://en.wikipedia.org/wiki/Public_key_certificate) on the same [IP address](https://en.wikipedia.org/wiki/IP_address) and [TCP port](https://en.wikipedia.org/wiki/TCP_port) number and hence allows multiple secure ([HTTPS](https://en.wikipedia.org/wiki/HTTP_Secure)) websites (or any other [service](https://en.wikipedia.org/wiki/Server_(computing)#Types_of_servers) over TLS) to be served by the same IP address without requiring all those sites to use the same certificate. **Gatway inspect the SNI headers and present specific certificate and route the traffic to the specific backend.**
