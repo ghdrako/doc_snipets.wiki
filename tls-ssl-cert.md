@@ -1,6 +1,42 @@
 TLS is a generic protocol for wrapping individual TCP/IP connections. Where solutions like IPSec can tunnel and encrypt all traffic between two IP addresses, TLS encrypts only a single connection.
 
 
+TLS certificate information is organized as per X.509, the International Telecommunications Union’s (ITU) standard for digital
+certificates. X.509 is used in many applications that demand precise formatting of data. It defines how certificates will be arranged, which
+features are used, how they’re validated and revoked, and more.
+
+X.509, in turn, is built on Abstract Syntax Notation One (ASN.1), another ITU standard. ASN.1 is a method for defining cross-platform
+data structures and providing information in a globally recognized manner. 
+
+ASN.1 is built by arranging objects into a tree. Each branch and leaf on the tree is identified by a numerical Object Identifier, or OID. X.509
+shares a tree with protocols like SNMP, but is on a different branch. New objects are slowly but constantly added to TLS certificates.
+Each CA has its own chunk of the object tree. Your software might not have all of the OIDs in a certificate.
+
+CAs can also use private OIDs, such as those from 1.3.9900 to 1.3.9999
+
+X.509 also pillages the X.500 directory standard. X.500 defines one- or two-letter labels for different types of information, such as OU =, O =, and CN =.
+* OU represents Organizational Unit, a division of that entity
+* CN gives the Common Name, which was historically a hostname in TLS. Using CN to store hostnames has been deprecated since 2000,as CN cannot support hostnames longer than 63 characters. The replacement for hostnames in CN is called Server Alternative Names (SAN). Many CAs transparently copy
+hostnames from the CN to SANs. The Common Name might be a uid, email address, first and last name, or some combination thereof. It could even be a serial number, identifying a device.
+
+Each directory item has an OID. If you poke around, you’ll see that the omnipresent CN is 2.5.4.3.
+
+* SAN Server Alternative Names (SAN) are non-critical extension
+
+
+Validation Levels:
+* domain validated (DV) certificate means that the CA verified that the requesting entity owns and controls the domain the certificate is for. All free ACME and most inexpensive certs are DV. Need to demonstrate that I own and control the host that the name points at, or that I can add entries to the DNS.
+* organization validated (OV) certificate includes everything in a DV certificate, but also checks that the requesting organization exists and is at the address claimed. Most commercial CAs offer OV certificates.
+*  extended validated (EV) certificate digs into the entity requesting the certificate. It verifies the organization’s business registration and jurisdiction. This sort of certificate includes everything you need to track down the organization. These certificates can run thousands of dollars.
+
+Each certificate type contains the information validated. A DV
+certificate contains only the domain name. An OV certificate includes
+basic organizational information, while an EV certificate gives you all
+sorts of data.
+
+
+
+
 
 * **SNI** - [Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication) - [client](https://en.wikipedia.org/wiki/Client_(computing)) indicates which [hostname](https://en.wikipedia.org/wiki/Hostname) it is attempting to connect to at the start of the handshaking process.[[1]](https://en.wikipedia.org/wiki/Server_Name_Indication#cite_note-rfc3546-1) This allows a server to present one of multiple possible [certificates](https://en.wikipedia.org/wiki/Public_key_certificate) on the same [IP address](https://en.wikipedia.org/wiki/IP_address) and [TCP port](https://en.wikipedia.org/wiki/TCP_port) number and hence allows multiple secure ([HTTPS](https://en.wikipedia.org/wiki/HTTP_Secure)) websites (or any other [service](https://en.wikipedia.org/wiki/Server_(computing)#Types_of_servers) over TLS) to be served by the same IP address without requiring all those sites to use the same certificate. **Gatway inspect the SNI headers and present specific certificate and route the traffic to the specific backend.**
 When an HTTPS connection is created, the client first identifies which service it’s trying to reach using the ClientHello part of the TLS handshake. Istio’s gateway (Envoy,specifically) implements SNI on TLS, which is how it can present the correct cert and route to the correct service.
