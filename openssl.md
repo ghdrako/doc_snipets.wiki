@@ -382,6 +382,32 @@ contents. It’s the Unix equivalent of clicking on the lock icon in the
 browser’s address bar and navigating a few layers of menu to find
 “Show Certificate.”
 
+The s_client command was written for debugging TLS connections.
+When it discovers invalid certificates, it defaults to accepting them and
+continuing on. If you’re relying on OpenSSL to expose TLS problems,
+add the ``-verify_return_error`` flag to all of your s_client
+commands. If you’re investigating a daemon or application protocol
+problem within the TLS wrapping, you could skip this flag.
+
+```
+$ openssl s_client -verify_return_error \
+-connect imap.gmail.com:995
+```
+Use s_client to talk directly to the TCP port dedicated to TLS-wrapped POP3. The ``-connect`` argument tells s_client to create a TLS tunnel to the given host and port. 
+```
+$ openssl s_client -verify_return_error -crlf www.mwl.io:443
+$ openssl s_client -crlf -verify_return_error -connect www.mwl.io:443 # older OpenSSL or LibreTLS, use both -crlf and -connect
+```
+
+The s_client command takes the SNI server name from the name
+of the host you connect to. If you must specify a different SNI server
+name, use the -servername option. Here, I want to be sure that my
+installation of my web site on a new server works, even though it’s on a
+temporary hostname.
+```
+$ openssl s_client -servername www.mwl.io \
+-crlf newwww.mwl.io:443
+```
 
 #### Generating random number
 on Linux, you can get secure random bytes from a /
