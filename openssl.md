@@ -624,3 +624,7 @@ certificates. Maybe it’s ``certctl``, or ``add-trusted-cert``, or
 you need to add or remove certificates from the OpenSSL trust store,
 check your operating system documentation for the correct way to
 do so.
+
+If you want to use a specific CA certificate in an OpenSSL
+command—say, for testing a private CA—you can use the ``-CAfile``
+option to point at the certificate file.
