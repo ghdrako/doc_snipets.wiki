@@ -160,11 +160,59 @@ host1> psql -U db_user -d db_dev -p 9051 -h localhost
     -T - disable pseudo-terminal allocation
 ```
 #### SSH remote port forwarding
-```
+
 Remote port forwarding works in reverse. A port on the SSH server is
 forwarded to a port on your SSH client. You're saying, "Take such-and-such port
 on my client and attach it to the remote server."
 
+```
+# ssh -R remoteIP:remoteport:localIP:localport hostname
+```
+
+If you don't specify an IP address to attach to on the SSH server, SSH attaches
+to 127.0.0.1.
+```
+# ssh -R remoteport:localIP:localport hostname
+```
+
+I want to connect port 2222 on SSH server pride to port 22 on the SSH client,
+using the localhost address on both sides, so I run:
+```
+$ ssh -R 2222:localhost:22 pride
+```
+My client connects to the SSH server and gives me a command prompt. As
+long as that SSH session remains open, another user on pride could SSH to my
+workstation by running:
+```
+$ ssh -p 2222 localhost
+```
+
+```
+ssh -R 8080:localhost:80 public.example.com
+```
+This allows anyone on the remote server to connect to TCP port 8080 on the remote server. The connection will then be tunneled back to the client host, and the client then makes a TCP connection to port 80 on localhost. Any other host name or IP address could be used instead of localhost to specify the host to connect to.
+
+This particular example would be useful for giving someone on the outside access to an internal web server. Or exposing an internal web application to the public Internet. This could be done by an employee working from home, or by an attacker.
+
+By default, OpenSSH only allows connecting to remote forwarded ports from the server host. However, the ``GatewayPorts`` option in the server configuration file [sshd_config](https://www.ssh.com/ssh/sshd_config/) can be used to control this. The following alternatives are possible:
+```
+    GatewayPorts no
+```
+This prevents connecting to forwarded ports from outside the server computer.
+```
+    GatewayPorts yes
+```
+This allows anyone to connect to the forwarded ports. If the server is on the public Internet, anyone on the Internet can connect to the port.
+```
+    GatewayPorts clientspecified
+```
+This means that the client can specify an IP address from which connections to the port are allowed. The syntax for this is:
+```
+    ssh -R 52.194.1.73:8080:localhost:80 host147.aws.example.com
+```
+In this example, only connections from the IP address 52.194.1.73 to port 8080 are allowed.
+
+```
 # Forwarding our local 9051 port to db.d.x:5432 from host2 through node.d.y
 host1> ssh -nNT -R 9051:db.d.x:5432 node.d.y
 
@@ -172,12 +220,36 @@ host1> ssh -nNT -R 9051:db.d.x:5432 node.d.y
 host2> psql -U postgres -d postgres -p 8000 -h localhost
 ```
 
-
-
 ```
 $ ssh 10.0.0.50 df -h  #  execute a single command on the remote host using ssh
 ```
-####  pubkey auth
+
+#### Dynamic Port Forwarding
+Dynamic port forwarding transforms your SSH client into a SOCKS proxy.
+Any traffic sent to the proxy will be sent to the SSH server, which will forward that
+traffic as its own routing and firewall rules permit.
+For this example, I have a client behind a firewall and a server on the public
+Internet. I'll configure port 9999 on my client as the SOCKS server, and
+dynamically forward all traffic to the server for processing. I'll then point my Web
+browser at that port. All of my Web traffic should go over the tunnel and then onto
+the Internet, bypassing the local firewall and proxy server.
+```
+$ ssh -D localaddress:localport hostname
+```
+
+Here, I create a proxy on port 9999 on the local host. All traffic sent to the
+proxy is forwarded to the SSH server pride, who in turns sends it to its
+destination.
+```
+$ ssh -D 9999 pride
+```
+As usual with port forwarding, you'll log on to the server and get a command
+prompt. The dynamic forwarding runs in the background. Configure the Web
+browser on the client machine to use a SOCKS proxy on port 127.0.0.1:9999. It
+should send all traffic over the SSH session to your server.
+
+
+###  pubkey auth
 ```
 ssh-keygen
 chmod 700 ~/.ssh
