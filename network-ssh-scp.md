@@ -218,3 +218,6 @@ On the client side, we've put the following in ssh_config.
 ServerAliveInterval 90
 ServerAliveCountMax 4
 ```
+if you cannot maintain a TCP connection you cannot maintain an SSH session.
+If you want to keep your connection alive no matter what, cranking ``AliveCountMax`` to high values helps.
+
