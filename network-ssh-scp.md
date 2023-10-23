@@ -158,3 +158,63 @@ only copies files, SFTP permits many different file operations such as renaming
 and removing files, listing directories, and so on. SFTP commands are almost
 identical to FTP commands to simplify transition. 
 
+
+#### Keeping SSH Connections Open
+
+The problem with keepalives is that temporary disconnections will terminate
+the session. If your service provider has a problem in the middle of the night and
+the keepalive packets cannot cross the network for a few seconds, either your client
+or your server will terminate the connection. 
+
+You can set two different SSH keepalives: 
+* TCP keepalives and 
+* SSH keepalives
+
+A TCP keepalive is part of the TCP protocol, is sent at the transport layer, and
+is not part of SSH itself. When a TCP connection remains idle for a length of time,
+it times out and disconnects. 
+
+OpenSSH includes a keepalive feature that sends keepalives in the encrypted
+channel, making those keepalives much more difficult to forge.
+
+PuTTY supports only TCP keepalives.
+
+On the left side of the PuTTY Configuration screen, go to the Connection
+button. The first option is Seconds between keepalives. This defaults to 0,
+disabling keepalives. In most cases, sending a TCP keepalive every 90 seconds
+suffices to hold a connection open.
+
+
+The OpenSSH server supports TCP keepalives by default. If you want to
+disable this feature for some reason, set the option ``TCPKeepAlive`` to ``no`` in
+``sshd_config``
+
+OpenSSH supports keepalives within the
+actual SSH channel. The keepalive packets tell intermediary network devices that
+this TCP session is still in use. Receiving a keepalive tells the host that the remote
+end is still there, and that the SSH session is still valid. An SSH keepalive is also
+more likely to continue holding a session open through lower-end NAT devices.
+
+To enable SSH keepalives, decide how often you want to send a keepalive
+packet, and how many of those packets can be missed before the host disconnects
+the SSH session. The server uses the options ClientAliveInterval and
+ClientAliveCountMax. The client supports the options ServerAliveInterval and
+ServerAliveCountMax.
+The AliveInterval options specify how many seconds the connection needs to
+be idle before the host sends a keepalive request. To make a client transmit a
+keepalive after 90 seconds of inactivity, set ServerAliveInterval to 90. The default
+is 0, disabling keepalives.
+The AliveCountMax options tell the host how many keepalives it needs to send
+without receiving a response before terminating the connection. The default is 3.
+
+Example
+* in the server's sshd_config:
+```
+ClientAliveInterval 90
+ClientAliveCountMax 5
+```
+On the client side, we've put the following in ssh_config.
+```
+ServerAliveInterval 90
+ServerAliveCountMax 4
+```
