@@ -628,3 +628,11 @@ do so.
 If you want to use a specific CA certificate in an OpenSSL
 command—say, for testing a private CA—you can use the ``-CAfile``
 option to point at the certificate file.
+ 
+#### Check expiration daye of cert
+```
+openssl x509 -enddate -noout -in ścieżka/do/twojego/certyfikatu.pem
+cat certyfikat.base64 | base64 -d | openssl x509 -enddate -noout
+xclip -o -selection clipboard | base64 -d | openssl x509 -enddate -noout
+xsel -b | base64 -d | openssl x509 -enddate -noout
+```
