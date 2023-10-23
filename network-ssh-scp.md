@@ -140,4 +140,21 @@ To forward ports locally, an SSH tunneling could be created to access services i
 $ ssh -N bob@jump-server -L 8080:internal-web-server:3000
 ```
 
+### SCP 
+SCP, or the secure copy protocol, was designed as a replacement for RCP.
+SFTP, or Secure FTP, is a protocol to replace FTP. It's an interactive protocol,
+allowing you to browse remote file systems. OpenSSH includes the client programs
+sftp and scp.
+
+```
+$ scp source-hostname:filename destination-hostname:filename
+$ scp data.txt sloth:stuff.txt
+scp -rp /home/mwlucas sloth.blackhelicopters.org:    # recursively copy a directory to another machine, use the arguments -rp
+```
+
+#### SFTP
+The SSH File Transfer Protocol (SFTP) is more flexible than SCP. Where SCP
+only copies files, SFTP permits many different file operations such as renaming
+and removing files, listing directories, and so on. SFTP commands are almost
+identical to FTP commands to simplify transition. 
 
