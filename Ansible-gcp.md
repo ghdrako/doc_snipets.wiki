@@ -6,6 +6,51 @@
 
 * https://github.com/vincepower/gcp-ansible-sample
 
+
+```
+$ pip install requests google-auth
+$ ansible-galaxy collection install google.cloud
+```
+
+#### Authentication
+There are three different approaches to obtaining a working set of credentials in GCP:
+* The service account using environment variables
+* The service account using a JSON file
+* The machine account
+
+The first approach is, once you have created the service account, set the following environmental variables:
+* GCP_AUTH_KIND
+* GCP_SERVICE_ACCOUNT_EMAIL
+* GCP_SERVICE_ACCOUNT_FILE
+* GCP_SCOPES
+
+ Playbook  gce.yaml:
+```
+---
+- hosts: localhost
+  tasks:
+  - name: create a instance
+    google.cloud.gcp_compute_instance:
+      name: TestMachine
+      machine_type: n1-standard-1
+      disks:
+      - auto_delete: 'true'
+        boot: 'true'
+        initialize_params:
+          source_image: family/centos-stream-9
+          disk_size_gb: 10
+      zone: eu-west1-c
+      auth_kind: serviceaccount
+      service_account_file: "~/sa.json"
+      state: present
+```
+
+
+
+
+
+
+
 1. Make sure the Service Account attached to the instance that runs Ansible have both the [roles/iam.serviceAccountUser and roles/compute.osLoginAdmin](https://cloud.google.com/compute/docs/instances/managing-instance-access#configure_users) permissions.
 2. Configure Ansible to use the Service Account's user name and the private key which corresponds to the public key uploaded via the gcloud command. For example by overriding the ansible_user and ansible_ssh_private_key_file inventory parameters, or by passing --private-key and --user parameters to ansible-playbook.
 
