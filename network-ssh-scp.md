@@ -248,6 +248,22 @@ prompt. The dynamic forwarding runs in the background. Configure the Web
 browser on the client machine to use a SOCKS proxy on port 127.0.0.1:9999. It
 should send all traffic over the SSH session to your server.
 
+#### Backgrounding OpenSSH Forwarding
+Sometimes you want to use OpenSSH to forward a connection, but you don't
+really want a terminal session on the SSH server. Use the ``-N`` flag to tell ssh to not
+run anything, including a terminal, on the remote server, and the ``-f`` flag to tell ssh
+to go into the background on the client. Here, I background a local forwarding
+connection to the server pride.
+```
+$ ssh -fNL 2222:localhost:22 pride &
+```
+By backgrounding this command, you get your original terminal back. This is
+useful when you are not allowed to have shell access on the SSH server, but you
+are allowed to authenticate yourself to the server and create a tunnel. (This is one
+way to create an SSH-based VPN.)
+
+
+
 
 ###  pubkey auth
 ```
