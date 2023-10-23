@@ -77,9 +77,68 @@ function _scg() {
 SSH login without processing any login scripts
 ```
 ssh -tt user@host bash
-
-SSH local port forwarding
 ```
+### Port Forwarding
+* https://www.ssh.com/academy/ssh/tunneling-example
+
+Recalcitrant user can tunnel SSH inside DNS, HTTP, or almost any
+other service or protocol. The only way to absolutely block SSH is to deny all TCP
+or UDP connections from the inside of your network to the outside world, use a
+Web proxy that intelligently inspects traffic, and not allow your clients access to
+public DNS even through a proxy.
+
+
+#### Example Environment
+SSH client is behind a firewall. This might be anything from a corporate firewall to a home router.The SSH server is on the public Internet. Anyone can connect to it, and it can freely access the rest of the Internet.
+
+Types of Port Forwarding:
+* local port forwarding, 
+* remote port forwarding, and 
+* dynamic port forwarding
+
+
+#### SSH local port forwarding
+Local port forwarding redirects one port on the client to one port on the server. Essentially you're saying, "Grab such-and-such port on the SSH server and make it local to my client." 
+
+Local forwarding is used to forward a port from the client machine to the server machine. Basically, the [SSH client](https://www.ssh.com/ssh/client) listens for connections on a configured port, and when it receives a connection, it tunnels the connection to an [SSH server](https://www.ssh.com/ssh/server). The server connects to a configurated destination port, possibly on a different machine than the SSH server.
+
+Typical uses for local port forwarding include:
+* Tunneling sessions and file transfers through jump servers
+* Connecting to a service on an internal network from the outside
+* Connecting to a remote file share over the Internet
+
+Quite a few organizations for all incoming SSH access through a single [jump server](https://www.ssh.com/iam/jump-server).
+```
+ssh -L 80:intra.example.com:80 gw.example.com
+```
+This example opens a connection to the gw.example.com jump server, and forwards any connection to port 80 on the local machine to port 80 on intra.example.com.
+
+By default, anyone (even on different machines) can connect to the specified port on the SSH client machine. However, this can be restricted to programs on the same host by supplying a bind address:
+```
+    ssh -L 127.0.0.1:80:intra.example.com:80 gw.example.com
+```
+
+
+To tell the SSH client to activate local forwarding, use the ``-L`` flag.
+```
+# ssh -L localIP:localport:remoteIP:remoteport hostname
+```
+If you don't specify an IP address on the SSH client, SSH attaches to
+127.0.0.1. You can skip the first colon in this case, making the command:
+```
+# ssh -L localport:remoteIP:remoteport hostname 
+```
+Example 0:
+I use local port forwarding to connect to a remote server pride, that doesn't
+encrypt its HTTP services, adding encryption to the otherwise insecure channel. In
+this case, I want to connect port 80 on my local machine to port 80 on pride's
+localhost address.
+```
+# sudo ssh -L 80:127.0.0.1:80 mwlucas@pride
+```
+
+
+
 Example 1:
 ```
 # Forwarding our local 2250 port to nmap.org:443 from localhost through localhost
@@ -100,8 +159,12 @@ host1> psql -U db_user -d db_dev -p 9051 -h localhost
     -N - do not execute a remote command
     -T - disable pseudo-terminal allocation
 ```
-SSH remote port forwarding
+#### SSH remote port forwarding
 ```
+Remote port forwarding works in reverse. A port on the SSH server is
+forwarded to a port on your SSH client. You're saying, "Take such-and-such port
+on my client and attach it to the remote server."
+
 # Forwarding our local 9051 port to db.d.x:5432 from host2 through node.d.y
 host1> ssh -nNT -R 9051:db.d.x:5432 node.d.y
 
