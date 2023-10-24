@@ -102,7 +102,7 @@ Limitation
 * When using count over an entire resource, you won't be able to use count within a resource to loop an inline code block. 
 * Limitation with count is what will happen if you try to make any changes to your defined list.
 
-Terraform treats that resource as a list or array of resources and because of that, it is used to identify each resource defined within the array by its positional index in that array. The internal representation of these resource groups looks something like this when you run terraform apply:
+****Terraform treats that resource as a list or array of resources and because of that, it is used to identify each resource defined within the array by its positional index in that array.** The internal representation of these resource groups looks something like this when you run terraform apply:
 ````
 azurerm_resource_group.example[0]: Azure-rg
 azurerm_resource_group.example[1]: AWS-rg
@@ -113,7 +113,7 @@ When you remove an item from the middle of an array, all the items after it shif
 azurerm_resource_group.example[0]: Azure-rg
 azurerm_resource_group.example[1]: Google-rg
 ````
-Teraform remove AWS-rg as we want and recreate Google-rg because change position but is not intended 
+Teraform remove AWS-rg as we want and **recreate** Google-rg because change position but is not intended 
 
 ***
 
