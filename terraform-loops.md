@@ -71,7 +71,7 @@ resource "azurerm_resource_group" "example" {
 }
 ````
 
-** feature flag ** by count
+**feature flag** by count
 ```
 resource "azurerm_application_insights" "appinsight-app" {
   count = use_appinsight == true ? 1 : 0
