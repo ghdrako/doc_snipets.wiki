@@ -1,3 +1,23 @@
+``count`` is what is known as a ‘meta-argument’ defined by the Terraform language. ``Meta-arguments`` help achieve certain requirements within the resource block.
+
+There are actually five meta-arguments that can be used within resource blocks at the time of writing:
+* [depends_on](https://spacelift.io/blog/terraform-depends-on)
+* count
+* for_each
+* provider
+* [lifecycle](https://spacelift.io/blog/terraform-resource-lifecycle)
+
+
+Meta-arguments can also be used within [modules](https://spacelift.io/blog/what-are-terraform-modules-and-how-do-they-work), which differ slightly from the resource meta-arguments:
+* depends_on
+* count
+* for_each
+* providers
+
+Note count, for_each, depends_on are the same between resource blocks and modules
+
+
+
 Loops supported by Terraform:
 * count: Looping over resources
 * for_each: Looping over resources and argument must be a map or set of string. The magical object is each. This magical object is an iterator wrapper object. To access the direct object, you use .key and .value.
