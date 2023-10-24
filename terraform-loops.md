@@ -118,6 +118,7 @@ Teraform remove AWS-rg as we want and **recreate** Google-rg because change posi
 ***
 
 ### for_each expression
+Instead of specifying the number of resources, the ``for_each`` meta-argument accepts a map or a set of strings. This is useful when multiple resources are required that have different values. 
 
 ````
 # To Create Resource Group
