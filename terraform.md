@@ -1,3 +1,6 @@
+* https://opentofu.org/
+
+
 **Terraform Core** - uses RPCs to communicate with Terraform plugins and offers multiple ways to discover and load plugins for use.
 
 **Terraform plugins** - All providers and provisioners are plugins that are defined in the Terraform configuration file. Both are executed as separate processes and communicate with the main Terraform binary via an RPC interface. Terraform has many built-in provisioners, while providers are added dynamically as and when required. 
