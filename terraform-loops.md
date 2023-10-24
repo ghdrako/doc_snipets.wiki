@@ -120,6 +120,26 @@ Teraform remove AWS-rg as we want and **recreate** Google-rg because change posi
 ### for_each expression
 Instead of specifying the number of resources, the ``for_each`` meta-argument accepts a map or a set of strings. This is useful when multiple resources are required that have different values. 
 
+A map would be defined like this:
+```
+for_each = {
+    "Group1" = "jack.roper@madeup.com",
+    "Group2" = "bob@madeup.com",
+    "Group3" = "john@madeup.com"
+}
+```
+A set of strings would be defined like this (used with the toset [function](https://spacelift.io/blog/terraform-functions-expressions-loops) to convert a list of strings to a set):
+```
+for_each = toset( ["Group1", "jack.roper@madeup.com"] ["Group2", "bob@madeup.com"] ["Group3", "john@madeup.com"])
+```
+If a map is defined, ``each.key`` will correspond to the map key, and ``each.value`` will correspond to the map value.
+
+In the example above, each.key would show the group name (Group1, Group2, or Group3), and each.value would show the emails (“jack.roper@madeup.com”, “bob@madeup.com”, or “john@madeup.com”).
+
+If a set of strings is defined, ``each.key`` or ``each.value`` can be used and will correspond to the same thing.
+
+
+
 ````
 # To Create Resource Group
 
