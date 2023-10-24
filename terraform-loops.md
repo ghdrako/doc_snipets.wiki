@@ -44,6 +44,8 @@ resource "azurerm_resource_group" "example" {
   location = "West Europe"
 }
 ````
+The ``count`` meta-argument also accepts numeric expressions. The values of these expressions must be known at runtime, before Terraform performs any remote resource actions. Terraform must know the values of the expression and can’t refer to any resources that values are known for only after the configuration is applied.
+
 ```
 resource "aws_instance" "robin_2" {
   count             = length(data.aws.avaliability_zones.all.names)
