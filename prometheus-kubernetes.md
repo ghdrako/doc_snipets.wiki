@@ -6,7 +6,14 @@
 * https://kevinfeng.github.io/post/kubernetes-sd-in-prometheus/ - przeczytac !!!
 * https://rtfm.co.ua/en/kubernetes-monitoring-with-prometheus-exporters-a-service-discovery-and-its-roles/#pod_role - przeczytac !!!
 
-### Simple config
+### kubernetes_sd_configs
+
+The kubernetes_sd_configs configuration describes how to retrieve the list of targets to scrape using the [Kubernetes REST API](https://kubernetes.io/docs/concepts/overview/kubernetes-api/). Kubernetes has a component called API server that exposes a REST API that lets end-users, different parts of your cluster, and external components communicate with one another.
+
+To discover targets, multiple roles can be chosen.
+
+
+
 ```
 
 - job_name: 'kubernetes-pods'       
@@ -94,8 +101,39 @@ Some examples can be found below:
 * [pod](https://phoenixnap.com/kb/prometheus-kubernetes-monitoring#htoc-pod-role)
 
 
+#### Service monitoring
+```
+  # Example scrape config for probing services via the Blackbox Exporter.
+  #
+  # The relabeling allows the actual service scrape endpoint to be configured
+  # for all or only some services.
+  - job_name: "kubernetes-services"
 
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
 
+    kubernetes_sd_configs:
+      - role: service
+
+    relabel_configs:
+      # Example relabel to probe only some services that have "example.io/should_be_probed = true" annotation
+      #  - source_labels: [__meta_kubernetes_service_annotation_example_io_should_be_probed]
+      #    action: keep
+      #    regex: true
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: blackbox-exporter.example.com:9115
+      - source_labels: [__param_target]
+        target_label: instance
+      - action: labelmap
+        regex: __meta_kubernetes_service_label_(.+)
+      - source_labels: [__meta_kubernetes_namespace]
+        target_label: namespace
+      - source_labels: [__meta_kubernetes_service_name]
+        target_label: service
+```
 
 #### Seldon
 
