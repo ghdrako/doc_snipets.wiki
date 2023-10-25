@@ -100,6 +100,9 @@ Some examples can be found below:
 * [service](https://phoenixnap.com/kb/prometheus-kubernetes-monitoring#htoc-check-your-os-version)
 * [pod](https://phoenixnap.com/kb/prometheus-kubernetes-monitoring#htoc-pod-role)
 
+The difference between roles is not only in how targets are discovered but also in which labels are automatically attached to those targets. For example, with role node each target has a label called ``__meta_kubernetes_node_name`` that contains the name of the node object, which is not available with role pod. With role pod each target has a label called ``__meta_kubernetes_pod_name`` that contains the name of the pod object, which is not available with role node.
+
+
 
 #### Service monitoring
 ```
