@@ -4,6 +4,7 @@
 
 
 * https://kevinfeng.github.io/post/kubernetes-sd-in-prometheus/ - przeczytac !!!
+* https://rtfm.co.ua/en/kubernetes-monitoring-with-prometheus-exporters-a-service-discovery-and-its-roles/#pod_role - przeczytac !!!
 
 ### Simple config
 ```
