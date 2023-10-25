@@ -1,0 +1,1 @@
+* https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config
