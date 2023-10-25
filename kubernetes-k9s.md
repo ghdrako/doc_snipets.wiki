@@ -2,7 +2,7 @@
 If you dont have snap:
 ```
 $ sudo apt update
-$sudo apt install snapd
+$ sudo apt install snapd
 ```
 If you DON'T have the k9s snap installed, then
 ```
