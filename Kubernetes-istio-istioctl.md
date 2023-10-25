@@ -1,3 +1,12 @@
+
+How traffic is routed from outside of your cluster?
+
+On a very high overview. External traffic is routed as below:
+```
+Request → IngressGateway → VirtualService (considering Destination Rules) → endpoints →Pod
+```
+
+
 #### Get Istio
 ```
 curl -L https://istio.io/downloadIstio | sh -
