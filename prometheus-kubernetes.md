@@ -85,8 +85,119 @@ Scrapowane sa tylko nody ktore maja taka anotacje
         prometheus.io/scrape: "true"
 ```
 
+Other example
+```
+annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io.scheme: "https"
+    prometheus.io/path: "/metrics"
+    prometheus.io/port: "9
+```
+This would mean that the corresponding Kubernetes object will be scraped thanks to the annotation prometheus.io/scrape value of true, that the metrics can be reached at port 9191 at path /metrics. It is worth noticing that the name of the annotation can be anything you want. To showcase this, we’ll then use the followings:
+```
+annotations:
+    se7entyse7en.prometheus/scrape: "true"
+    se7entyse7en.prometheus/scheme: "https"
+    se7entyse7en.prometheus/path: "/metrics"
+    se7entyse7en.prometheus/port: "9191"
+```
+As previously mentioned, each target that is scraped comes with some default labels depending on the role and on the type of target. The relabel_config provides the ability to rewrite the set of labels of a target before it gets scraped.
 
+What does this mean? Let’s say for example that thanks to our kubernetes-service-endpoints scraping job configured with role: endpoints Prometheus discovers a Service object by using the Kubernetes API. For each target, the list of rules in relabel_config is applied to that target.
 
+Let’s consider a service as follows:
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+  annotations:
+    se7entyse7en.prometheus/scrape: "true"
+    se7entyse7en.prometheus/scheme: "https"
+    se7entyse7en.prometheus/path: "/metrics"
+    se7entyse7en.prometheus/port: "9191"
+spec:
+  selector:
+    app: app
+  ports:
+  - port: 9191
+```
+when applying the relabelling rules, Prometheus has just discovered the target, but it didn’t yet scrape the metrics. Indeed, we’ll now see that the way the metrics are going to be scraped, will depend on the relabelling rules.
+
+#### To scrape or not to scrape ?
+The first rule controls whether the target has to be scraped at all or not
+```
+        - source_labels: [__meta_kubernetes_service_annotation_se7entyse7en_prometheus_scrape]
+          action: keep
+          regex: true
+```
+As you can see the source_labels is a list of labels. This list of labels is first concatenated by using a separator that can be configured and that is ; by default. Given that in this rule there’s only one item, there’s no concatenation happening.
+
+service there’s a meta label called ``__meta_kubernetes_service_annotation_<annotationname>`` that maps to the corresponding (slugified) annotation in the service object. In our example then, the concatenated source_labels is simply equal to the string true thanks to ``se7entyse7en.prometheus/scrape: "true"``.
+
+The ``action: keep`` makes Prometheus ignore all the targets whose concatenated source_labels don’t match the regex that in our case is equal to true. Since according to our example the regex true matches the value true, the target is not ignored. Don't confuse true with being a boolean here, you can even decide to use a regex that matches an annotation value of "yes, please scrape me".
+
+#### Where are the metrics?
+```
+        - source_labels: [__meta_kubernetes_service_annotation_se7entyse7en_prometheus_scheme]
+          action: replace
+          target_label: __scheme__
+          regex: (https?)
+```
+According to previous logic, the concatenated source_labels is equal to https thanks to the se7entyse7en.prometheus/scheme: "https" annotation. The action: replace replaces the label in target_label with the concatenated source_labels if the concatenated source_labels matches the regex. In our case, the regex (https?) matches the concatenated source_labels that is https. The outcome is that the label __scheme__ now has the value of https.
+
+But what is the label __scheme__? The label __scheme__ is a special one that indicates to Prometheus what is the URL that should be used to scrape the target's metrics. After the relabelling, the target's metrics will be scraped at __scheme__://__address____metrics_path__ where __address__ and __metrics_path__ are two other special labels similarly to __scheme__. The next rules will indeed deal with these.
+
+The third rule controls what is the path that exposes the metrics:
+```
+        - source_labels: [__meta_kubernetes_service_annotation_se7entyse7en_prometheus_path]
+          action: replace
+          target_label: __metrics_path__
+          regex: (.+)
+```
+This rule works exactly like the previous one, the only difference is the regex. With this rule, we replace __metrics_path__ with whatever is in our custom Kubernetes annotation. In our case, it will be then equal to /metrics thanks to the se7entyse7en.prometheus/path: "/metrics"  annotation.
+
+The fourth rule finally controls the value of __address__ that is the missing part to have the final URL to scrape:
+```
+        - source_labels: [__address__, __meta_kubernetes_service_annotation_se7entyse7en_prometheus_port]
+          action: replace
+          target_label: __address__
+          regex: ([^:]+)(?::\d+)?;(\d+)
+          replacement: $1:$2
+
+```
+This rule is very similar to the previous ones, the differences are that it also has a replacement key and that we have multiple source_labels. Let’s start with the source_labels. As previously explained, the values are concatenated and the separator ; is used. By default the label __address__ has the form <host>:<port> and is the address that Prometheus used to discover the target. I don’t know exactly what port is used for that purpose, but it's not important for our goal, so let’s just assume that is 1234 and that the host is something like se7entyse7en_app_service. Thanks to the se7entyse7en.prometheus/port: "9191" annotation, we obtain that the concatenated source_labels is equal to: se7entyse7en_app_service:1234;9191. From this string, we want to keep the host but use the port coming from the annotation. The regex and the replacement configurations are exactly meant for this: the regex uses 2 capturing groups, one for the host, and one for the port, and the replacement is set up in a way so that the output is $1:$2 that corresponds to the captured host and port separated by :.
+
+So now we finally have __scheme__, __address__ and __metrics_path__! We said that the target URL that will be used for scraping the metrics is given by:
+```
+__scheme__://__address____metrics_path__
+```
+If we replace each part we have:
+```
+https://se7entyse7en_app_service:9191/metrics
+```
+#### Extra labels
+
+The remaining rules are simply adding some default labels to the metrics when they'll be stored:
+```
+        - source_labels: [__meta_kubernetes_namespace]
+          action: replace
+          target_label: kubernetes_namespace
+        - source_labels: [__meta_kubernetes_service_name]
+          action: replace
+          target_label: kubernetes_service
+        - source_labels: [__meta_kubernetes_pod_name]
+          action: replace
+          target_label: kubernetes_pod
+```
+In this case, we're adding the labels kubernetes_namespace, kubernetes_service, and kubernetes_pod from the corresponding meta labels.
+
+To recap, these are the steps to automatically discover the targets to scrape with the configured labels:
+
+1. Prometheus discovers the targets using the Kubernetes API according to the kubernetes_sd_config configuration,
+2. Relabelling is applied according to relabel_config,
+3. Targets are scraped according to special labels __address__, __scheme__, __metrics_path__,
+4. Metrics are stored with the labels according to relabel_config and all the labels starting with __ are stripped
 
 For other resources like nodes, services or endpoints, it works the same way as pods. The details of configuration can be found at https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config</code>.
 
