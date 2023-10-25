@@ -1,3 +1,4 @@
+Default place to store snap install files
 ```
 /var/lib/snapd/snaps
 ```
