@@ -62,6 +62,25 @@ Labels begin with ``__`` are special labels used inside prometheus. The scrape a
 <li>Replace value of <code>__scheme__</code>by value of <code>prometheus.io/scheme</code>;</li>
 </ol>
 
+
+Explanation
+```
+- source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]         
+        action: keep         
+        regex: true     
+```
+Scrapowane sa tylko nody ktore maja taka anotacje
+```
+...
+  template:
+    metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+```
+
+
+
+
 For other resources like nodes, services or endpoints, it works the same way as pods. The details of configuration can be found at https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config</code>.
 
 Kubernetes SD in Prometheus has a collection of so-called “roles”, which defines how to collect and display metrics. Each Role has its own set of labels which you already know from the [official documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config). The ones that interest you are:
