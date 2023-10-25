@@ -102,6 +102,8 @@ Some examples can be found below:
 
 The difference between roles is not only in how targets are discovered but also in which labels are automatically attached to those targets. For example, with role node each target has a label called ``__meta_kubernetes_node_name`` that contains the name of the node object, which is not available with role pod. With role pod each target has a label called ``__meta_kubernetes_pod_name`` that contains the name of the pod object, which is not available with role node.
 
+The nice thing about the role endpoints is that Prometheus provides different labels depending on the target: if it’s a pod, then the labels provided are those of the role pod, if it’s a service, then those of the role service. In addition, there’s also a set of extra labels that are available independently from the target.
+
 
 
 #### Service monitoring
