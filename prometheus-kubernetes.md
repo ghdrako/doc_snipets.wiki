@@ -63,6 +63,20 @@ Labels begin with ``__`` are special labels used inside prometheus. The scrape a
 
 For other resources like nodes, services or endpoints, it works the same way as pods. The details of configuration can be found at https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config</code>.
 
+Kubernetes SD in Prometheus has a collection of so-called “roles”, which defines how to collect and display metrics. Each Role has its own set of labels which you already know from the [official documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config). The ones that interest you are:
+* service: will find and return each Service and its Port
+* pod: will find pods and return its containers as targets to grab metrics from
+* endpoints: will create targets from each Endpoint for each Service found in a cluster
+
+Some examples can be found below:
+* [endpoints](https://phoenixnap.com/kb/prometheus-kubernetes-monitoring#htoc-scrape-apiserver)
+* [service](https://phoenixnap.com/kb/prometheus-kubernetes-monitoring#htoc-check-your-os-version)
+* [pod](https://phoenixnap.com/kb/prometheus-kubernetes-monitoring#htoc-pod-role)
+
+
+
+
+
 #### Seldon
 
 https://docs.seldon.io/projects/seldon-core/en/latest/analytics/analytics.html
