@@ -16,6 +16,8 @@ $ snap refresh k9s --channel=latest/stable
 ```
 $ snap info k9s
 ```
+#### Execute
+
 ```
 k9s help                      # List all available CLI options
 k9s info                      # Get info about K9s runtime (logs, configs, etc..)
@@ -24,6 +26,9 @@ k9s -c pod                    # Run K9s and launch in pod view via the pod comma
 k9s --context coolCtx         # Start K9s in a non default KubeConfig context
 k9s --readonly                # Start K9s in readonly mode - with all modification commands disabled
 ```
+
+#### Using
+
 
 Command | Action | Comments
 ---        | --- | ---
