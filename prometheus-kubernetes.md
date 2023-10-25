@@ -18,3 +18,37 @@ port and path. How do we implement a switch for scraping and specify
 scrape address for each pod? The answer is **relabelling**
 
 
+```
+- job_name: 'kubernetes-pods'       
+      kubernetes_sd_configs:       
+      - role: pod       
+      relabel_configs:       
+      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]         
+        action: keep         
+        regex: true       
+      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]         
+        action: replace         
+        target_label: __metrics_path__         
+        regex: (.+)       
+      - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]         
+        action: replace         
+        regex: ([^:]+)(?::\d+)?;(\d+)         
+        replacement: $1:$2         
+        target_label: __address__       
+      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scheme]         
+        action: replace         
+        target_label: __scheme__         
+        regex: (.+)
+```
+
+
+Labels begin with ``__`` are special labels used inside prometheus. The scrape address will be represents by ``${__scheme__}://${__address__}/${__metrics_path__}`` which is ``http://${POD_IP}:8080/mypath/metrics</``. Labels begin with ``__meta_kubernetes_pod_annotation`` represent pod annotations, and relabel_configs works one by one:
+
+<ol>
+<li>Continue if <code>prometheus.io/scrape</code> is set to true, else ignore the pod;</li>
+<li>Replace value of <code>__metrics_path__</code>by value of <code>prometheus.io/path</code>;</li>
+<li>Change port in <code>__address__</code> by value of <code>prometheus.io/port</code>;</li>
+<li>Replace value of <code>__scheme__</code>by value of <code>prometheus.io/scheme</code>;</li>
+</ol>
+
+For other resources like nodes, services or endpoints, it works the same way as pods. The details of configuration can be found at https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config</code>.
