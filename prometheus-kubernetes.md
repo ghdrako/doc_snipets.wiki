@@ -6,6 +6,25 @@
 * https://kevinfeng.github.io/post/kubernetes-sd-in-prometheus/ - przeczytac !!!
 * https://rtfm.co.ua/en/kubernetes-monitoring-with-prometheus-exporters-a-service-discovery-and-its-roles/#pod_role - przeczytac !!!
 
+### static config
+```
+    global:
+      scrape_interval:     15s
+      external_labels:
+        monitor: 'eks-dev-monitor'
+    
+    scrape_configs:
+      
+      - job_name: 'prometheus'
+        scrape_interval: 5s
+        static_configs:
+          - targets: ['localhost:9090']
+      - job_name: 'redis'
+        static_configs:
+          - targets: ['redis:9121']
+```
+
+
 ### kubernetes_sd_configs
 
 The kubernetes_sd_configs configuration describes how to retrieve the list of targets to scrape using the [Kubernetes REST API](https://kubernetes.io/docs/concepts/overview/kubernetes-api/). Kubernetes has a component called API server that exposes a REST API that lets end-users, different parts of your cluster, and external components communicate with one another.
