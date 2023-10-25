@@ -41,6 +41,16 @@ scrape address for each pod? The answer is **relabelling**
         regex: (.+)
 ```
 
+>First of all, we can use it by special pod annotations:
+
+
+```
+1 annotations:   
+2   "prometheus.io/scrape":"true", 3
+3   "prometheus.io/path":"/mypath/metrics", 
+4   "prometheus.io/port":"8080",   
+5   "prometheus.io/scheme":"http"
+```
 
 Labels begin with ``__`` are special labels used inside prometheus. The scrape address will be represents by ``${__scheme__}://${__address__}/${__metrics_path__}`` which is ``http://${POD_IP}:8080/mypath/metrics</``. Labels begin with ``__meta_kubernetes_pod_annotation`` represent pod annotations, and relabel_configs works one by one:
 
