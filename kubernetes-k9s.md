@@ -1,5 +1,22 @@
+#### Install ubuntu
+If you dont have snap:
+```
+$ sudo apt update
+$sudo apt install snapd
+```
+If you DON'T have the k9s snap installed, then
+```
+$ snap install k9s --channel=latest/stable
+```
+If you DO already have the k9s snap installed, then
+```
+$ snap refresh k9s --channel=latest/stable
 ```
 
+```
+$ snap info k9s
+```
+```
 k9s help                      # List all available CLI options
 k9s info                      # Get info about K9s runtime (logs, configs, etc..)
 k9s -n mycoolns               # Run K9s in a given namespace.
