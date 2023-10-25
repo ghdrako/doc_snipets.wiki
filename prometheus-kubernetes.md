@@ -62,3 +62,7 @@ Labels begin with ``__`` are special labels used inside prometheus. The scrape a
 </ol>
 
 For other resources like nodes, services or endpoints, it works the same way as pods. The details of configuration can be found at https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config</code>.
+
+#### Seldon
+
+https://docs.seldon.io/projects/seldon-core/en/latest/analytics/analytics.html
