@@ -12,10 +12,15 @@ If you DO already have the k9s snap installed, then
 ```
 $ snap refresh k9s --channel=latest/stable
 ```
-
+Information
 ```
 $ snap info k9s
 ```
+Start 
+```
+$ snup run k9s
+```
+
 #### Execute
 
 ```
