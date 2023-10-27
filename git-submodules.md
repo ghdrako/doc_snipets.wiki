@@ -1,5 +1,10 @@
 * https://git-scm.com/book/en/v2/Git-Tools-Submodules
 
+A Git submodule is essentially a reference to another Git repository. It allows you to include a specific commit or branch of an external repository as a subdirectory within your own Git repository. This subdirectory is managed as a separate Git repository in its own right.
+Submodules are very static and only track specific commits. Submodules do not track git refs or branches and are not automatically updated
+when the host repository is updated.
+
+
 * https://stackoverflow.com/questions/68862399/is-it-possible-to-update-a-submodule-sha-without-pulling
 
 local repo that has a reference to a submodule - update the submodule's reference to a more recent SHA without pulling the submodule's contents from the remote 
@@ -45,6 +50,12 @@ $ cat .gitmodules
 ```
 $git config submodule.DbConnector.url PRIVATE_URL
 ```
+
+Example1
+```
+git submodule add https://github.com/example/repo.git path/to/submodule
+```
+
 
 2. When adding a Git submodule, your submodule will be staged. As a consequence, you will need to commit your submodule by using the “git commit” command.
 ```
