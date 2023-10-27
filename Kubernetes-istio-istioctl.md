@@ -9,6 +9,15 @@ On a very high overview. External traffic is routed as below:
 Request → IngressGateway → VirtualService (considering Destination Rules) → endpoints →Pod
 ```
 
+Resource:
+* [Virtual services](https://istio.io/latest/docs/concepts/traffic-management/#virtual-services)
+* [Destination rules](https://istio.io/latest/docs/concepts/traffic-management/#destination-rules)
+* [Gateways](https://istio.io/latest/docs/concepts/traffic-management/#gateways)
+* [Service entries](https://istio.io/latest/docs/concepts/traffic-management/#service-entries)
+* [Sidecars](https://istio.io/latest/docs/concepts/traffic-management/#sidecars)
+
+
+
 
 #### Get Istio
 ```
