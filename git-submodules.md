@@ -1,5 +1,18 @@
 * https://git-scm.com/book/en/v2/Git-Tools-Submodules
 
+* https://stackoverflow.com/questions/68862399/is-it-possible-to-update-a-submodule-sha-without-pulling
+
+local repo that has a reference to a submodule - update the submodule's reference to a more recent SHA without pulling the submodule's contents from the remote 
+
+There's a core command to set index entries directly.
+```
+git update-index --cacheinfo 160000,<new_SHA_here>,path
+```
+sets the entry for path to that commit, exactly as if you'd git added a submodule's checkout of that commit.
+Note to others that you need to use the **full SHA**, rather than the short SHA that git commands often accept.
+
+
+
 
 Submodules allow you to keep a Git repository as a subdirectory of another Git repository. This lets you clone another repository into your project and keep your commits separate.
 
