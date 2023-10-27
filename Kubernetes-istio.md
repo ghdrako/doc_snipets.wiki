@@ -4,6 +4,8 @@ Gateway is generally used to expose a VirtualService to the outside world. So wi
 
 In short Gateway is for external traffic while VirtualService is for traffic that is already inside the istio cluster.
 
+Destination rules are applied after virtual service routing rules are evaluated, so they apply to the traffic's “real” destination. In particular, you use destination rules to specify named service subsets, such as grouping all a given service's instances by version.
+
 
 
 
