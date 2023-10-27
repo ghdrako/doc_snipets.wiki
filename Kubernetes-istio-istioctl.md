@@ -180,6 +180,8 @@ The analyze command runs a set of analyzers, each of which is specialized to det
 istioctl analyze -n <namespace>
 ```
 
+#### Describe
+* https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-describe/
 
 Describe analyzes the Istio configuration that affects one workload directly or indirectly and
 prints a summary. This summary answers questions about the workload such as
@@ -188,7 +190,8 @@ prints a summary. This summary answers questions about the workload such as
 * Does it require mutually authenticated traffic?
 
 ```
-istioctl x describe pod catalog-68666d4988-vqhmb
+$ istioctl x describe pod catalog-68666d4988-vqhmb
+$ istioctl x describe pod $POD
 ```
 
 The ``istioctl proxy-config`` command enables us to retrieve and filter the proxy
