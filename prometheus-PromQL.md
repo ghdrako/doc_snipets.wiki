@@ -1,3 +1,6 @@
+* https://prometheus.io/docs/prometheus/latest/querying/examples/
+
+
 ### Data model
 Every metric has a metric name to identify it and can have one or many key/value pairs called labels.
 ```
