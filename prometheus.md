@@ -1,3 +1,8 @@
+#### Client library
+* https://prometheus.io/docs/instrumenting/clientlibs/
+* https://prometheus.github.io/client_java/
+* https://github.com/prometheus/client_python
+
 #### Exporters
 * MySQL Exporter
 * Node Exporter
