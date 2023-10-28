@@ -6,13 +6,14 @@ when the host repository is updated.
 
 
 * https://stackoverflow.com/questions/68862399/is-it-possible-to-update-a-submodule-sha-without-pulling
-
+* https://stackoverflow.com/questions/33514642/how-can-i-set-a-submodule-to-point-to-a-specific-commit-without-fetching-it
 local repo that has a reference to a submodule - update the submodule's reference to a more recent SHA without pulling the submodule's contents from the remote 
 
 There's a core command to set index entries directly.
 ```
 git update-index --cacheinfo 160000,<new_SHA_here>,path
-```
+
+
 * 160000 is the mode for a submodule entry in the Git index.
 * <new_SHA_here> should be replaced with the desired commit SHA-1 hash.
 * path/to/submodule is the path to the submodule within your main repository.
@@ -20,6 +21,22 @@ sets the entry for path to that commit, exactly as if you'd git added a submodul
 Note to others that you need to use the **full SHA**, rather than the short SHA that git commands often accept.
 
 Make sure to commit the changes in your main repository after running the git update-index command to record the updated submodule reference.
+
+```
+git update-index --cacheinfo 160000,<Git hash of the submodule's tree>,<path to the submodule>
+```
+So for example if your project directory structure looks like this:
+```
+.
+├── .git
+└── submodule
+```
+Then to update the submodule to point to commit 2764a900748fbed7453f5839cb983503cee346d2 you would run:
+```
+git update-index --cacheinfo 160000,2764a900748fbed7453f5839cb983503cee346d1,submodule
+```
+And finally follow it up with git commit as usual.
+
 
 Inna opcja jest:
 1. Edit the .gitmodules File:
