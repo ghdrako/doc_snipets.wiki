@@ -13,11 +13,41 @@ There's a core command to set index entries directly.
 ```
 git update-index --cacheinfo 160000,<new_SHA_here>,path
 ```
+* 160000 is the mode for a submodule entry in the Git index.
+* <new_SHA_here> should be replaced with the desired commit SHA-1 hash.
+* path/to/submodule is the path to the submodule within your main repository.
 sets the entry for path to that commit, exactly as if you'd git added a submodule's checkout of that commit.
 Note to others that you need to use the **full SHA**, rather than the short SHA that git commands often accept.
 
+Make sure to commit the changes in your main repository after running the git update-index command to record the updated submodule reference.
 
+Inna opcja jest:
+1. Edit the .gitmodules File:
 
+Open the .gitmodules file in your main repository, and specify the commit or reference of the submodule directly. For example:
+```
+[submodule "path/to/submodule"]
+    path = path/to/submodule
+    url = https://github.com/example/repo.git
+    commit = <desired_commit_or_reference>
+```
+Replace <desired_commit_or_reference> with the actual commit hash or reference of the submodule that you want to use.
+2. Update the Submodule Reference:
+After editing the .gitmodules file, you can update the submodule reference in your main repository using the git submodule sync command:
+```
+git submodule sync
+```
+This command updates the submodule configuration in your main repository based on the changes made in the .gitmodules file. It will modify the reference without actually fetching the submodule's content to your local machine.
+
+3. Commit the Change in the Main Repository:
+
+Commit the change in your main repository to record the updated submodule reference:
+```
+    git add .gitmodules path/to/submodule  # Stages the changes to the submodule reference
+    git commit -m "Update submodule reference to the desired commit"
+    git push
+```
+This way, you update the reference of the submodule in your main repository without pulling or fetching the submodule's content to your local machine. Users who clone or update your main repository will receive the submodule reference associated with the specified commit, but they won't fetch the actual submodule content until they run git submodule update.
 
 Submodules allow you to keep a Git repository as a subdirectory of another Git repository. This lets you clone another repository into your project and keep your commits separate.
 
