@@ -9,6 +9,16 @@
 * HAProxy Exporter
 * Consul exporter
 * Memcached exporter
+* AWS CloudWatch exporter
+* Collectd exporter
+* Graphite exporter
+* InfluxDB exporter
+* JMX exporter
+* SNMP exporter
+* StatsD exporter
+
+
+Blackbox exporter
 
 #### Alertmanager
 * https://github.com/prometheus/alertmanager
