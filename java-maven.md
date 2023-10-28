@@ -1,4 +1,18 @@
 ### maven
+
+#### Goal
+Goals in Maven are packaged in plug-ins, which are essentially a collection of one or more goals. in example the compiler is the plug-in
+that provides the goal compile.
+The clean goal cleaned out of the target folder from Maven-generated temporary files and artifacts. The format of the command clean:clean The
+clean before the colon (:) represents the clean plug-in, and the clean following the colon represents the clean goal.
+
+Running a goal in the command line requires the following syntax:
+```
+mvn plugin_identifier:goal_identifier  
+```
+
+
+
 Maven provides near 50 “built-in” plugins, split in four different categories:
 * core plugins, like clean, compiler, install, deploy, site, surefire (test), …
 * packaging plugins, like jar, war, shade, source, jlink, jmod, …
