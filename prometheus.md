@@ -7,6 +7,8 @@
 * MySQL Exporter
 * Node Exporter
 * HAProxy Exporter
+* Consul exporter
+* Memcached exporter
 
 #### Alertmanager
 * https://github.com/prometheus/alertmanager
