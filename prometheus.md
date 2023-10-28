@@ -1,3 +1,8 @@
+#### Exporters
+* MySQL Exporter
+* Node Exporter
+* HAProxy Exporter
+
 #### Alertmanager
 * https://github.com/prometheus/alertmanager
 * Download: https://prometheus.io/download/#alertmanager
