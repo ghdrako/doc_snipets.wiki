@@ -98,6 +98,9 @@ Explanation
 Scrapowane sa tylko nody ktore maja taka anotacje
 ```
 ...
+apiVersion: ...
+kind: Deployment
+...
   template:
     metadata:
       annotations:
