@@ -10,9 +10,64 @@ Running a goal in the command line requires the following syntax:
 ```
 mvn plugin_identifier:goal_identifier  
 ```
+Maven provides an out-of-the box Help plug-in that can be used to list available goals in a given plug-in.
+```
+mvn help:describe -Dplugin=compiler
+```
+
+Plug-ins and their behavior can be configured using the ``plug-in`` section of ``pom.xml``.
+
+
+```
+<build>
+  <plugins>
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-compiler-plugin</artifactId>
+      <version>3.8.1</version>
+      <configuration>
+        <source>1.8</source>
+        <target>1.8</target>
+      </configuration>
+    </plugin>
+  </plugins>
+</build>
+``` 
+Now if you were to run the mvn compiler:compile command, the generated class files will be of Java version 1.8.
+
+
+#### Lifecycle
+Maven’s build lifecycle constitutes a series of stages that get executed
+in the same order, independent of the artifact being produced. Maven
+refers to the stages in a lifecycle as phases. Every Maven project has the
+following three built-in lifecycles:
+* default: This lifecycle handles the compiling,packaging, and deployment of a Maven project.
+* clean: This lifecycle handles the deletion of temporary files and generated artifacts from the target directory.
+* site: This lifecycle handles the generation of documentation and site generation.
+
+Default lifecycle phase:
+* validate: Runs checks to ensure that the project is correct and that all dependencies are downloaded and available.
+* compile: Compiles the source code.
+* test: Runs unit tests using frameworks. This step doesn’t require that the application be packaged.
+* package: Assembles compiled code into a distributable format, such as JAR or WAR.
+* install: Installs the packaged archive into a local repository. The archive is now available for use by any project running on that machine.
+* deploy: Pushes the built archive into a remote repository for use by other teams and team members.
+
+Maven lifecycle is an abstract concept and can’t be directly executed.
+Instead, you execute one or more phases. For example, the command ``mvn
+package`` will execute the package phase of the default lifecycle. In addition
+to clearly defining the ordering of phases in a lifecycle, Maven also
+automatically executes all the phases prior to a requested phase. So, when
+the mvn package command is run, Maven will run all prior phases such as
+compile and test.
+
+A number of tasks need to be performed in each phase. For that to
+happen, each phase is associated with zero or more goals. The phase
+simply delegates those tasks to its associated goals.
 
 
 
+#### Plugins
 Maven provides near 50 “built-in” plugins, split in four different categories:
 * core plugins, like clean, compiler, install, deploy, site, surefire (test), …
 * packaging plugins, like jar, war, shade, source, jlink, jmod, …
