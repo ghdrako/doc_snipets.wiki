@@ -1,4 +1,15 @@
 ### maven
+Maven uses Convention over Configuration, which means developers are not required to create build process themselves.
+Developers do not have to mention each and every configuration detail. Maven provides sensible default behavior for projects.
+
+
+Item | Default
+-- | --
+source code | ${basedir}/src/main/java
+Resources | ${basedir}/src/main/resources
+Tests | ${basedir}/src/test
+Complied byte code | ${basedir}/target
+distributable JAR | ${basedir}/target/classes
 
 #### Goal
 Goals in Maven are packaged in plug-ins, which are essentially a collection of one or more goals. in example the compiler is the plug-in
@@ -37,6 +48,9 @@ Now if you were to run the mvn compiler:compile command, the generated class fil
 
 
 #### Lifecycle
+
+* https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html#Lifecycle_Reference
+
 Maven’s build lifecycle constitutes a series of stages that get executed
 in the same order, independent of the artifact being produced. Maven
 refers to the stages in a lifecycle as phases. Every Maven project has the
