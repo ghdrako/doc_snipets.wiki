@@ -1,4 +1,16 @@
 ### maven
+Maven provides near 50 “built-in” plugins, split in four different categories:
+* core plugins, like clean, compiler, install, deploy, site, surefire (test), …
+* packaging plugins, like jar, war, shade, source, jlink, jmod, …
+* reporting plugins, like javadoc, jxr, checkstyle, pmd, jdeps, …
+* and many tools plugins, like archetype, assembly, enforcer, dependency, release, antrun, scripting, …
+
+
+#### Commands
+```
+mvn dependency:tree
+```
+
 
 #### settings.xml
  Maven looks for the settings.xml file in
