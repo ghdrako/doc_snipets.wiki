@@ -137,3 +137,15 @@ name>>.
     <localRepository>C:/maven_repository</localRepository>
     ...
 ```
+
+
+#### Dependencies
+```
+    <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-core</artifactId>
+        <version>5.3.9</version>
+    </dependency>
+</dependencies>
+
+```
