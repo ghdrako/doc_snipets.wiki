@@ -131,6 +131,47 @@ mvn archetype:generate -DgroupId=com.example -DartifactId=my-rest-service -Darch
 ```
 
 #### Commands
+```
+mvn <lifecycle phase or goal>
+```
+```
+ mvn compile  # requesting compile phase
+ mvn test-compile
+```
+```
+ mvn package  
+```
+missing a manifest in jar to tell the JVM where to look for a main method on startup so  
+```
+java -jar target/ example-1.0-SNAPSHOT.jar
+```
+not work
+
+To fix:
+```
+<build>
+<plugins>
+<plugin>
+<groupId>org.apache.maven.plugins</groupId>
+<artifactId>maven-jar-plugin</artifactId>
+<version>2.4</version>
+<configuration>
+<archive>
+<manifest>
+<addClasspath>true</addClasspath>
+<mainClass>com.wellgrounded.Main</mainClass>
+<Automatic-Module-Name>
+com.wellgrounded
+</Automatic-Module-Name>
+</manifest>
+</archive>
+</configuration>
+</plugin>
+</plugins>
+</build>
+```
+
+
 Show dependency - to debug problem with dependency conflict
 ```
 mvn dependency:tree
