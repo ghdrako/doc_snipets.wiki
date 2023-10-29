@@ -109,6 +109,11 @@ Example: Generating a Web Project
 ```
 mvn archetype:generate -DarchetypeArtifactId=maven-archetype-webapp
 ```
+
+```
+mvn archetype:generate -DgroupId=com.example -DartifactId=my-rest-service -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+```
+
 #### Commands
 Show dependency - to debug problem with dependency conflict
 ```
