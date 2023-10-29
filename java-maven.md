@@ -20,6 +20,9 @@ Maven use the effective POM (configuration from super pom plus project configura
 ```
 mvn help:effective-pom
 ```
+#### Plugins
+* https://maven.apache.org/plugins/index.html
+
 #### Goal
 Goals in Maven are packaged in plug-ins, which are essentially a collection of one or more goals. in example the compiler is the plug-in
 that provides the goal compile.
@@ -172,3 +175,4 @@ name>>.
     </plugins>
 </build>
 ````
+
