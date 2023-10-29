@@ -11,6 +11,9 @@ Tests | ${basedir}/src/test
 Complied byte code | ${basedir}/target
 distributable JAR | ${basedir}/target/classes
 
+Standard directory layout
+* https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html
+
 
 #### Super POM
 The Super POM is Maven’s default POM. All POMs inherit from a parent or default (despite explicitly defined or not). This base POM is known as the Super POM, and contains values inherited by default.
