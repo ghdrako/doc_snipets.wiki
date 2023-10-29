@@ -58,6 +58,19 @@ Plug-ins and their behavior can be configured using the ``plug-in`` section of `
 ``` 
 Now if you were to run the mvn compiler:compile command, the generated class files will be of Java version 1.8.
 
+```
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.wellgrounded</groupId>
+  <artifactId>example</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <name>example</name>
+  <properties>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+   </properties>
+</project>
+```
 
 #### Lifecycle
 
