@@ -11,6 +11,15 @@ Tests | ${basedir}/src/test
 Complied byte code | ${basedir}/target
 distributable JAR | ${basedir}/target/classes
 
+
+#### Super POM
+The Super POM is Maven’s default POM. All POMs inherit from a parent or default (despite explicitly defined or not). This base POM is known as the Super POM, and contains values inherited by default.
+
+Maven use the effective POM (configuration from super pom plus project configuration) to execute relevant goal. It helps developers to specify minimum configuration detail in his/her pom.xml. Although configurations can be overridden easily.
+
+```
+mvn help:effective-pom
+```
 #### Goal
 Goals in Maven are packaged in plug-ins, which are essentially a collection of one or more goals. in example the compiler is the plug-in
 that provides the goal compile.
@@ -88,12 +97,24 @@ Maven provides near 50 “built-in” plugins, split in four different categorie
 * reporting plugins, like javadoc, jxr, checkstyle, pmd, jdeps, …
 * and many tools plugins, like archetype, assembly, enforcer, dependency, release, antrun, scripting, …
 
-
+#### Archetypes
+The archetype plug-in’s generate goal allows you to view and select an archetype for use. 
+```
+$mvn archetype:generate
+```
+Example: Generating a Web Project
+```
+mvn archetype:generate -DarchetypeArtifactId=maven-archetype-webapp
+```
 #### Commands
+Show dependency - to debug problem with dependency conflict
 ```
 mvn dependency:tree
 ```
-
+Build project
+```
+mvn clean package
+```
 
 #### settings.xml
  Maven looks for the settings.xml file in
