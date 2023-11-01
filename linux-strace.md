@@ -4,7 +4,8 @@ The strace command allows us to trace the system calls made by a program.
  
  strace date 2>&1 | grep open
  ```
- strace -e trace=open,close date # select the events to be traced. In example we trace open() and close() system calls
+ strace -e trace=open,close date # select the events to be traced. 
+                                 # In example we trace open() and close() system calls
  ```
  Options:
  * The ``–p`` pid option is used to trace an existing process, by specifying its process ID. 
