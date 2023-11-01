@@ -1,8 +1,9 @@
 strace is a diagnostic, debugging and instructional userspace utility for Linux.
 The strace command allows us to trace the system calls made by a program.
  By default, strace writes its output to stderr, but we can change this using the –o filename option.
- 
+ ```
  strace date 2>&1 | grep open
+```
  ```
  strace -e trace=open,close date # select the events to be traced. 
                                  # In example we trace open() and close() system calls
