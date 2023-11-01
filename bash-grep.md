@@ -1,3 +1,7 @@
+
+```
+grep -iw "jest" plik # wyszukanie bez rozroznienia wielkosci liter (-i) dokladnego dopasowania slowa(-w)jest. Aby zostalo dopasowane musi miec spacje lub znak interpunkcyjny po jednej ze stron
+```
 ### Grep
 ```
 grep <pattern> a.txt
