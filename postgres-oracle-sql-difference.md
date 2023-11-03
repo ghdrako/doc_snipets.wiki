@@ -1,4 +1,4 @@
 opacle | postgresql | desc
 ------ | ---------- | ----
-to_number(col,'xxxxxxxxxxxxxxxx') | SELECT ('x' || lpad(hex, 16, '0'))::bit(64)::bigint | conv 16 znakow hex na number
+``to_number(col,'xxxxxxxxxxxxxxxx')`` | ``SELECT ('x' || lpad(hex, 16, '0'))::bit(64)::bigint`` | conv 16 znakow hex na number
 len(col_str)  | lenght(col_str) | dlugosc stringu
