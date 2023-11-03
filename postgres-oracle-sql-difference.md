@@ -7,3 +7,4 @@ oracle | postgresql | desc
 ``len(col_str)``  | ``lenght(col_str)`` | dlugosc stringu
 ``123 \|\| 456`` -> 123456  | ``123 \|\| 456`` -> Error  | concatenation
 ``nvl(MY_FIELD,'N/A')`` | ''coalesce(MY_FIELD,'N/A')'' | default value
+'' is not equal to NULL | '' is equal to NULL | empty string
