@@ -1,3 +1,9 @@
+* https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server
+Memory management
+* https://www.postgresql.org/docs/current/runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY
+* https://www.enterprisedb.com/postgres-tutorials/how-tune-postgresql-memory
+* https://severalnines.com/blog/what-check-if-postgresql-memory-utilization-high/
+
 Query procesing
 * Compilation - convert to logical plan
 * Optimize the logical plan and convert it into an execution plan.
