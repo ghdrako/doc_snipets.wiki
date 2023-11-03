@@ -6,3 +6,4 @@ oracle | postgresql | desc
 ``to_number(col,'xxxxxxxxxxxxxxxx')`` | ``SELECT ('x' \|\| lpad(hex, 16, '0'))::bit(64)::bigint`` | conv 16 znakow hex na number
 ``len(col_str)``  | ``lenght(col_str)`` | dlugosc stringu
 ``123 \|\| 456`` -> 123456  | ``123 \|\| 456`` -> Error  | concatenation
+``nvl(MY_FIELD,'N/A')`` | ''coalesce(MY_FIELD,'N/A')'' | default value
