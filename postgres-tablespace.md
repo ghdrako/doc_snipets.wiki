@@ -1,3 +1,13 @@
+ A tablespace is a directory that can be outside the ``PGDATA`` directory and
+can also belong to different storage. Tablespaces are mapped into the PGDATA directory by means
+of symbolic links stored in the pg_tblspc subdirectory. In this way, the PostgreSQL processes do
+not have to look outside PGDATA, but are still able to access “external” storage. A tablespace can
+be used to achieve different aims, such as enlarging the storage data or providing different stor-
+age performances for specific objects. For instance, you can create a tablespace on a slow disk to
+contain infrequently accessed objects and tables, keeping fast storage within another tablespace
+for frequently accessed objects.
+
+
 #### Create tablespace
 Create a directory as shown:
 ```
