@@ -43,7 +43,7 @@ git config --global url."ssh://<gerrit_user>@<gerrit_url>:29418/".insteadOf "ssh
 git clone ssh://<gerrit_user>@<gerrit_url>:29418/<repo_name> && scp -p -P 29418 <gerrit_user>@<gerrit_url>:hooks/commit-msg <repo_name>/.git/hooks/
 ```
 
-#### Push changes to repo 
+#### Push changes to repo (wyslanie do recenzji) - nie robic bezposrednio git push
 ```
 git push origin --no-thin HEAD:refs/for/master
 ```
