@@ -46,6 +46,7 @@ git clone ssh://<gerrit_user>@<gerrit_url>:29418/<repo_name> && scp -p -P 29418 
 #### Push changes to repo (wyslanie do recenzji) - nie robic bezposrednio git push
 ```
 git push origin --no-thin HEAD:refs/for/master
+git push origin --no-thin HEAD:refs/for/<branch_name>
 ```
 
 #### Pobranie refow z repozytorium
