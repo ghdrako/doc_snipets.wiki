@@ -6,6 +6,7 @@ Memory management
 * https://www.enterprisedb.com/postgres-tutorials/how-tune-postgresql-memory
 * https://severalnines.com/blog/what-check-if-postgresql-memory-utilization-high/
 * https://dba.stackexchange.com/questions/185880/analyze-memory-usage-of-postgresql-why-is-it-growing-constantly/285423#285423
+
 According to section [E.2.3.1.4. General Performance](https://postgresql.org/docs/13/release-13.html%20PostgreSQL) PostgreSQL has following behavior until version 13: "Previously, hash aggregation was avoided if it was expected to use more than work_mem memory. [...] once hash aggregation had been chosen, the hash table would be kept in memory no matter how large it got — which could be very large if the planner had misestimated". Using high work_mem value results in hash aggregation getting chosen more often and you end up going over any set memory limits as a result. With PostgreSQL version 13.0 or greater the memory usage will not go above work_mem setting and PostgreSQL will use temporary files on disk to handle the resource requirements instead if planner estimate is really bad. With version 12.x or lesser the actual memory usage is unlimited if hash aggregation is chosen due planner misestimation.
 
 Query procesing
