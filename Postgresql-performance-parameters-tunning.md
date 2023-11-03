@@ -1,4 +1,6 @@
+Tunning
 * https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server
+
 Memory management
 * https://www.postgresql.org/docs/current/runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY
 * https://www.enterprisedb.com/postgres-tutorials/how-tune-postgresql-memory
