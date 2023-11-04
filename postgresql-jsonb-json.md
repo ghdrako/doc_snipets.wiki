@@ -1,5 +1,26 @@
 * https://www.crunchydata.com/developers/playground/basics-of-jsonb
 * https://www.crunchydata.com/blog/state-of-json-in-postgres-2022
+* https://www.postgresql.org/docs/current/functions-json.html
+
+```
+create table post_json (jsondata jsonb);
+
+insert into post_json(jsondata)
+select row_to_json(q) as json_data from (
+select p.pk,p.title,string_agg(t.tag,',') as tag
+from posts p
+left join j_posts_tags jpt on p.pk=jpt.post_pk
+left join tags t on jpt.tag_pk=t.pk
+group by 1,2 order by 1)
+
+select jsonb_pretty(jsondata) from post_json;
+
+select jsonb_pretty(jsondata) from post_json where jsondata @>'{"tag":"Database"}';
+```
+
+
+
+
 
 PostgreSQL provides two native operators -> and ->> to help you query JSON data.
 The operator -> returns JSON object field as JSON. The operator ->> returns JSON object field as text.
