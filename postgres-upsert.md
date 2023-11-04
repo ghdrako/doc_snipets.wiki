@@ -7,7 +7,7 @@ record. To do this in PostgreSQL, we can use the ``ON CONFLICT`` keyword:
 INSERT INTO table_name(column_list) VALUES(value_list)
 ON CONFLICT target action;
 ```
-Here, ON CONFLICT means that the target action is executed when the record already exists (mean-
+Here, ``ON CONFLICT`` means that the target action is executed when the record already exists (mean-
 ing when a record with the same primary key exists). The target action could be this:
 ```
 DO NOTHING
@@ -61,7 +61,7 @@ The <action> specified can be one of the following:
 * ``DO NOTHING``: Tells PostgreSQL to leave the conflicting record as-is. In essence, this action makes no changes, but suppresses the error that would normally occur if you tried to insert a row that violates a condition.
 * ``DO UPDATE``: This tells PostgreSQL that you want to update the row that is already in the table. The syntax for the update mirrors that of the normal UPDATE command.
 
-When DO UPDATE is specified, a special virtual table called EXCLUDED is available for use within the UPDATE clause. The table contains the values suggested in the original INSERT command (that conflicted with the existing table values).
+When ``DO UPDATE`` is specified, a special virtual table called EXCLUDED is available for use within the UPDATE clause. The table contains the values suggested in the original INSERT command (that conflicted with the existing table values).
 
 ```
 INSERT INTO director (id, name)
