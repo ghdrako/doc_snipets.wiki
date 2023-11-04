@@ -1,0 +1,75 @@
+* Boolean type
+* Numeric types
+* Character types
+* Date/time
+* NoSQL data types: hstore, xml, json, and jsonb
+
+PostgreSQL supports Boolean data types. The Boolean type (identified by ``BOOLEAN`` or ``BOOL``), like all data types supported by PostgreSQL, can assume the NULL value. Therefore, a Boolean data type can take the NULL, FALSE, and TRUE values.
+
+```
+alter table users add user_on_line boolean;
+update users set user_on_line = true where pk=1;
+```
+
+#### Numeric data type
+* integer or int4 (4-byte integer number).
+* bigint or int8 (8-byte integer number).
+* real (4-byte variable precision, inexact with 6-decimal-digit precision).
+* double precision (8-byte variable precision, inexact with 15-decimal-digit precision).
+* numeric (precision, scale), where the precision of a numeric is the total count of significant digits in the whole number, and the scale of a numeric is the count of decimal digits in the fractional part. For example, 5.827 has a precision of 4 and a scale of 3.
+
+```
+select 1.123456789::integer as my_field;
+1
+select 1.123456789::int4 as my_field;
+1
+select 1.123456789::bigint as my_field;
+1
+select 1.123456789::int8 as my_field;
+1
+select 1.123456789::real as my_field;
+1.1234568
+select 1.123456789::double precision as my_field;
+1.12345689
+```
+perform the sum of the value 0.1 10 times. The correct result would be the number 1.
+```
+select sum(0.1::real) from generate_series(1,10);
+sum
+-----------
+1.0000001
+```
+We get the value 1.0000001. This happens due to the intrinsic rounding error in the real data
+type, so it is not recommended to use the real data type in fields representing money. The correct
+way to make this sum is using the numeric data type.
+
+```
+select 1.123456789::numeric(10,1) as my_field;
+1.1
+select 1.123456789::numeric(10,5) as my_field;
+1.12346
+select 1.123456789::numeric(10,9) as my_field;
+1.123456789
+```
+
+```
+select 1.123456789::numeric(10,10) as my_field;
+ERROR: numeric field overflow
+DETAIL: A field with precision 10, scale 10 must round to an absolute
+value less than 1.
+
+select 0.123456789::numeric(10,10) as my_field;
+0.1234567890
+
+select sum(0.1::numeric(2,2)) from generate_series(1,10);
+1.0
+```
+
+#### Character data type
+* character(n)/char(n) (fixed-length, blank-padded)
+* character varying(n)/varchar(n) (variable length with a limit)
+* varchar/text (variable unlimited length)
+
+``char(10)`` - char with a fixed length of 10, so even if we insert a string with a shorter length,
+the difference between 10 and the number of real characters of the string will be filled with blank
+characters.
