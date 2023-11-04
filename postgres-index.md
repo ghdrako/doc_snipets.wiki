@@ -1,7 +1,83 @@
+#### Index types
+* **Balanced Tree (B-Tree)** -  default index PostgreSQL uses
+*  **hash index **-  this index is built on the result of a hash function for the value of the column(s). It is important to note that the hash index can be used only for equality operators, not for range nor disequality operators. In fact, being an index built on a hash function, the index cannot compare two hash values to understand their ordering; only the equality (which produces the very same hash value) can be evaluated.
+* **Block Range Index (BRIN)** is a particular type of index that is based on the range of values in data blocks on storage. The idea is that every block has a minimal and maximal value, and the index then stores a couple of values for every data block on the storage. When a particular value
+is searched from a query, the index knows in which data block the values can be found, but all the tuples in the block must be evaluated.
+* **GIN** is a type of index that instead of pointing to a single tuple points to multiple values, and to some extent, to an array of values. Usually, this kind of index is used in full-text search scenarios, where you are indexing a written text where there are multiple duplicated keys (for example, the same word or term) that point to different places (for example, the same word in different phrases and lines).
+* **Generalized Index Search Tree (GIST)**, which is a platform on top of which new index types can be built. The idea is to provide a pluggable infrastructure where you can define operators and features that can index a data structure. An example is SP-GIST, a spatial index used in geographical applications.
+```
+CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] name ] ON [
+ONLY ] table_name [ USING method ]
+( { column_name | ( expression ) } [ COLLATE collation ] [ opclass ] [
+ASC | DESC ] [ NULLS { FIRST | LAST } ] [, ...] )
+[ INCLUDE ( column_name [, ...] ) ]
+[ WITH ( storage_parameter = value [, ... ] ) ]
+[ TABLESPACE tablespace_name ]
+[ WHERE predicate ]
+```
+
+It is possible to store an index in another tablespace than that of the underlying table, and this can be useful to store important indexes in faster storage.
+
+* ``INCLUDE`` clause allows you to specify some extra columns of the underlying table that are
+going to be stored in the index, even if not indexed. The idea is that if the index is useful for an
+index-only scan, you can still get extra information without the trip to the underlying table. Of
+course, having a covering index (which is the name of an INCLUDE clause index) means that the
+index is going to grow in size and, at the same time, every tuple update could require extra index
+update effort.
+* ``USING`` clause allows the specification of the type of index to be built, and if none is specified, the default B-Tree is used.
+* ``CONCURRENTLY`` clause allows the creation of an index in a concurrent way: when an index is
+in its building phase, the underlying table is locked against changes so that the index can finish
+its job of indexing the tuple values. In a concurrent index creation, the table allows changes even
+during index creation, but once the index has been built, another pass on the underlying table is
+required to “adjust” what has changed in the meantime.
+
+
 ```
 CREATE INDEX CONCURRENTLY index_name ON table_name using btree (column);
+```
+
+
+### Index information
+```
+SELECT relname, relpages, reltuples,
+i.indisunique, i.indisclustered, i.indisvalid,
+pg_catalog.pg_get_indexdef(i.indexrelid, 0, true)
+FROM pg_class c JOIN pg_index i on c.oid = i.indrelid
+WHERE c.relname = 'posts';
+```
+
+The ``pg_get_indexdef()`` special function provides a textual representation of the ``CREATE INDEX`` statement used to produce every index and can be very useful to decode and learn how to build complex indexes.
+
+
+### Invalidating an index
+
+You need to invalidate an index as an administrator user, even if you are the user that created the index. This is due to the fact that you need to manipulate the system catalog, which is an activity restricted to administrator users only.
+
+```
+UPDATE pg_index SET indisvalid = false
+WHERE indexrelid = ( SELECT oid FROM pg_class
+WHERE relkind = 'i'
+AND relname = 'idx_author_created_on' );
+```
+Index is then marked as ``INVALID`` to indicate that PostgreSQL will not ever try to consider it for its execution plans. You can, of course, reset the index to its original status, making the same update as the preceding and setting the indisvalid column to a true value.
+
+### Rebuilding an index
+```
+REINDEX [ ( VERBOSE ) ] { INDEX | TABLE | SCHEMA | DATABASE | SYSTEM } [CONCURRENTLY ] name
 ```
 
 ```
 REINDEX TABLE payment;
 ```
+You can decide to rebuild a single index by means of the INDEX argument followed by the name of
+the index, or you can rebuild all the indexes of a table by means of the TABLE argument followed,
+as you can imagine, by the table name.
+Going further, you can rebuild all the indexes of all the tables within a specific schema by means
+of the SCHEMA argument (followed by the name of the schema) or the whole set of indexes of a
+database using the DATABASE argument and the name of the database you want to reindex. Lastly,
+you can also rebuild indexes on system catalog tables by means of the SYSTEM argument.
+You can execute REINDEX within a transaction block but only for a single index or table, which
+means only for the INDEX and TABLE options. All the other forms of the REINDEX command cannot
+be executed in a transaction block.
+The CONCURRENTLY option prevents the command from acquiring exclusive locks on the underlying
+table in a way similar to that of building a new index.
