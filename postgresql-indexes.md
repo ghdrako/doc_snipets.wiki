@@ -26,7 +26,10 @@ size,
 pg_size_pretty( pg_relation_size( 'idx_posts_author' ) ) AS idx_
 author_size;
 ```
-
+#### Index usage
+```
+SELECT indexrelname, idx_scan, idx_tup_read, idx_tup_fetch FROM pg_stat_user_indexes WHERE relname = 'posts';
+```
 #### Performance index creation 
 * https://www.cybertec-postgresql.com/en/postgresql-parallel-create-index-for-better-performance/
 The best tuning method for creating indexes is a very high value for ``maintenance_work_mem``.
