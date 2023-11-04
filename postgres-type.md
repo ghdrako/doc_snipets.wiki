@@ -111,3 +111,4 @@ insert into posts_options (pk,title,options) values (7,'my lastpost','"enabled"=
 ```
 
 #### JSON data type
+* https://github.com/ghdrako/doc_snipets/wiki/postgresql-jsonb-json
