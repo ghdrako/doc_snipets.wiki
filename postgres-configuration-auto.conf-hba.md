@@ -37,7 +37,10 @@ System view [pg_settings](https://www.postgresql.org/docs/current/view-pg-settin
 
 The PostgreSQL HBA file (pg_hba.conf) is another text file that contains the connection allowance:
 it lists the databases, users, and networks that are allowed to connect to your cluster. The HBA
-method can be thought of as a firewall embedded into PostgreSQL.
+method can be thought of as a firewall embedded into PostgreSQL. 
+
+The rules are evaluated from top to bottom, and the first matching rule causes the end of the evaluation. So the order of rules within pg_hba.conf matter.
+
 ```
 <connection-type> <database> <role> <remote-machine> <auth-method>
 ```
@@ -49,6 +52,12 @@ method can be thought of as a firewall embedded into PostgreSQL.
 * role is the specific role (either a username or a group) that the line refers to or the special keyword all, which means all available roles (and groups).
 
 The authentication method ``trust`` should never be used; it allows any role to connect to the database if the Host-Based-Access (HBA) has a rule that matches the incoming connection. This is the method that is used when the cluster is initialized in order to enable the freshly created superuser to connect to the cluster. You can always use this trick as a last resort if you get yourself locked out of your own cluster.
+
+If more rules have the same authentication method and connection protocol, then it is possible to collapse them into an aggregation. This can help you manage the host-based access configuration.
+```
+host forumdb,learnpgdb luca, enrico samenet scram-sha-256
+```
+
 
 Example
 ```
