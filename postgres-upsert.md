@@ -27,6 +27,17 @@ DO UPDATE SET { column_name = { expression | DEFAULT } |
 insert into j_posts_tags (post_pk ,tag_pk) values (2,1) ON CONFLICT DO NOTHING;
 insert into j_posts_tags (post_pk ,tag_pk) values (2,1) ON CONFLICT (tag_pk,post_pk) DO UPDATE set tag_pk=excluded.tag_pk+1;
 ```
+The fields inside the ``ON CONFLICT`` condition must have a** unique or exclusion constraint**. The
+previous statement simply replaces the following statement:
+```
+INSERT INTO j_posts_tags (post_pk ,tag_pk) values (2,1)
+```
+It gets replaced with this statement:
+```
+UPDATE set tag_pk=tag_pk+1 where tag_pk=1 and post_pk=2
+```
+
+
 
 PostgreSQL lets you either add or modify a record within a table depending on whether the record already exists. This is commonly known as an ["upsert" operation](https://www.prisma.io/dataguide/intro/database-glossary#upsert)
 ```
