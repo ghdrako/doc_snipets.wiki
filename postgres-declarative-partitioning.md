@@ -4,6 +4,10 @@ Index created on partitioned table will be created automatically for all partiti
 
 Unique index support global uniquess but must include partition key
 
+PostgreSQL supports three types of declarative partitioning:
+* Range partitioning
+* List partitioning
+* Hash partitioning
 
 
 ## Declarative partitioning
