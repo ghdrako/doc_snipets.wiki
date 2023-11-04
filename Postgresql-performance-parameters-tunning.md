@@ -1,5 +1,6 @@
 Tunning
 * https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server
+* https://pgtune.leopard.in.ua
 
 Memory management
 * https://www.postgresql.org/docs/current/runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY
