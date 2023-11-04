@@ -313,3 +313,8 @@ It's use only in declarative partitioning. Set parameter ``partition pruning`` t
 ```
 select * from pg_setting where name = 'enable_partition_pruning';
 ```
+### Default partition
+use a default partition where all the values that are not reflected in the mapping of the child tables will be inserted. 
+```
+CREATE TABLE part_tags_default PARTITION OF part_tags default;
+```
