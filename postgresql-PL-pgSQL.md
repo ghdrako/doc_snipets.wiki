@@ -19,6 +19,18 @@ single (or very few) calls per session. |  called repeatedly - [query plans can 
 | For [trigger functions](https://www.postgresql.org/docs/current/plpgsql-trigger.html).
 ll statements in SQL functions are parsed at once | functions plan and execute each statement sequentially (like a prepared statement).
 
+PL/SQL  supports the following:
+* Variable declarations
+* Expressions
+* Control structures as conditional structures or loop structures
+* Cursors
+
+We can define the parameters as follows:
+* ``IN``: Input parameters (if omitted, this is the default option)
+* ``OUT``: Output parameters
+* ``INOUT``: Input/output parameters
+
+
 ```
 create or replace function f1(istr  varchar)
  returns text as $func$ 
