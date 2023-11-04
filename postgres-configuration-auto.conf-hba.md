@@ -109,4 +109,10 @@ $ sudo cat $PGDATA/allowed_users.txt
 ```
 It is possible to specify the file contents as either a line-separated list or a comma-separated list of usernames. It is also possible to specify which roles to use as a group by placing a + sign in front of the role name.
 
-
+#### Inspecting pg_hba.conf rules
+```
+SELECT line_number, type,
+database, user_name,
+address, auth_method
+FROM pg_hba_file_rules;
+```
