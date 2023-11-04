@@ -54,7 +54,13 @@ Be aware of the fact that ``ALTER ROLE`` changes the attributes of a role. ``PAS
 
 * PostgreSQL provides a feature called **Row Level Security (RLS)**. The idea is that we can exclude rows from the scope of a user. If a user is explicitly supposed to bypass RLS, set this value to ``BYPASSRLS``. The default value is ``NOBYPASSRLS``.
 
-* ``CONNECTION LIMIT`` - restrict the number of connections allowed for a user. Note that, overall, there can never be more connections than defined in the postgresql.conf file (max_connections). However we can always restrict certain users to a lower value.
+* ``CONNECTION LIMIT <n>`` - restrict the number of connections allowed for a user. Note that, overall, there can never be more connections than defined in the postgresql.conf file (max_connections). However we can always restrict certain users to a lower value.
+
+* ``PASSWORD NULL`` explicitly forces a null (not empty) password, preventing the user from logging in with any password. This option can be used to deny password-based authentication.
+
+* ``VALID UNTIL`` allows you to specify an instant (in the future) when the role will expire.
+
+* ``PASSWORD`` or ``ENCRYPTED PASSWORD`` are equivalent options and allow you to set the login password for the role. Cluster always stores role passwords in an encrypted form, so the use of ENCRYPTED PASSWORD does not add any value to the PASSWORD option.
 
 * Chane user settings
 ```
