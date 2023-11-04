@@ -1,6 +1,44 @@
 * https://www.postgresql.org/docs/current/datatype-datetime.html
 * https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
 
+*  https://www.postgresql.org/docs/current/view-pg-settings.html.
+```
+select * from pg_settings where name ='DateStyle';
+name | DateStyle
+setting | ISO, MDY
+[..]
+sourcefile |
+sourceline |
+pending_restart | f
+```
+Using the ``pg_settings`` view, we
+can view the parameters set in the ``postgresql.conf`` configuration file. In the preceding
+result, we can see that the configuration for displaying the date is MDY (month/day/year).
+If we want to change this parameter globally, we have to edit the postgresql.conf file.
+
+
+```
+select '12-31-2020'::date;
+date
+------------
+2020-12-31
+```
+
+```
+select to_date('31/12/2020','dd/mm/yyyy') ;
+to_date
+------------
+2020-12-31
+```
+```
+create table new_posts as select pk,title,created_on::timestamp
+with time zone as created_on_t, created_on::timestamp without time zone as
+create_on_nt from posts;
+```
+
+
+
+
 #### date_trunc('datepart', field)
 datepart: millennium,century,decade,year,quarter,month,week,day,hour,minute,second,milliseconds,microseconds
 
