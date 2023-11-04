@@ -1,0 +1,36 @@
+In PostgreSQL, each table or index is stored in one or more files. When a table or
+index exceeds 1 GB, it is divided into gigabyte-sized segments.
+
+```
+begin work;
+create temp table if not exists temp_users_transaction (
+pk int GENERATED ALWAYS AS IDENTITY
+,username text NOT NULL
+,gecos text
+,email text NOT NULL
+,PRIMARY KEY( pk )
+,UNIQUE ( username )
+) on commit drop;
+
+\d temp_users_transaction
+
+commit work;
+
+\d temp_users_transaction  # table dissapear 
+```
+
+#### Unlogged table
+Unlogged tables are much faster than classic tables (also known as logged tables) but are not crash-safe.
+This means that the consistency of the data is not guaranteed in the event of a crash.
+```
+create unlogged table if not exists unlogged_users (
+pk int GENERATED ALWAYS AS IDENTITY
+,username text NOT NULL
+,gecos text
+,email text NOT NULL
+Chapter 4
+89
+,PRIMARY KEY( pk )
+,UNIQUE ( username )
+);
+```
