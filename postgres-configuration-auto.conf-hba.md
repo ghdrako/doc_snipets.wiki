@@ -38,3 +38,34 @@ System view [pg_settings](https://www.postgresql.org/docs/current/view-pg-settin
 The PostgreSQL HBA file (pg_hba.conf) is another text file that contains the connection allowance:
 it lists the databases, users, and networks that are allowed to connect to your cluster. The HBA
 method can be thought of as a firewall embedded into PostgreSQL.
+```
+<connection-type> <database> <role> <remote-machine> <auth-method>
+```
+* connection-type is the type of connection supported by PostgreSQL and is either local (meaning via operating system sockets), host (TCP/IP connection, either encrypted or not), or hostssl (TCP/IP encrypted only connection), or nohostssl (TCP/IP non-encrypted connections).
+* database is the name of a specific database that the line refers to or the special keyword all, which means every available database. The special replication keyword is used to handle a special type of connection used to replicate the data to another cluster, and it will be explained in later chapters.
+* role is the specific role (either a username or a group) that the line refers to or the special keyword all, which means all available roles (and groups).
+* connection-type is the type of connection supported by PostgreSQL and is either local (meaning via operating system sockets), host (TCP/IP connection, either encrypted or not), or hostssl (TCP/IP encrypted only connection), or nohostssl (TCP/IP non-encrypted connections).
+* database is the name of a specific database that the line refers to or the special keyword all, which means every available database. The special replication keyword is used to handle a special type of connection used to replicate the data to another cluster, and it will be explained in later chapters.
+* role is the specific role (either a username or a group) that the line refers to or the special keyword all, which means all available roles (and groups).
+
+```
+host all luca carmensita scram-sha-256
+hostssl all test 192.168.222.1/32 scram-sha-256
+host digikamdb pgwatch2 192.168.222.4/32 trust
+host digikamdb enrico carmensita reject
+```
+The first line indicates that the user luca can connect to every database within the cluster (via the
+all clause) via a TCP/IP connection (via the host clause) coming from a host named carmensita,
+but he must provide a valid username/password to verify the SCRAM authentication method.
+
+The second line states that the user test can connect to every database in the system over an
+SSL-encrypted connection (see the hostssl clause), but only from a machine that has the IPv4
+address of 192.168.222.1; again, the credentials must pass the SCRAM authentication method.
+
+The third line states that access to the digikamdb database is granted only to the pgwatch2 user
+over a nonencrypted connection from the host 192.168.222.4; this time, access is granted (trust)
+without any credential being required.
+
+Finally, the last line rejects any incoming connection from the host named carmensita, opened
+by the user enrico against digikamdb; in other words, enrico is not able to connect to digikamdb
+from the carmensita host.
