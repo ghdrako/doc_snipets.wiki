@@ -72,3 +72,41 @@ without any credential being required.
 Finally, the last line rejects any incoming connection from the host named carmensita, opened
 by the user enrico against digikamdb; in other words, enrico is not able to connect to digikamdb
 from the carmensita host.
+
+#### Using groups in pg_hba.conf
+The role field in every pg_hba.conf rule can be substituted by the name of a group (remember
+that a group is itself a role); however, in order to make the rule valid for every member of the
+group, you have to prefix the group name with a + (plus) sign.
+Example
+```
+host forumdb book_authors all scram-sha-256    # loca as member of book_authors group cannot connect
+```
+```
+host forumdb +book_authors all scram-sha-256  # luca as member of book_authors group can connect
+```
+The pg_hba.conf rules, when applied to a group name (that is, with the + preceding the role
+name) include all the direct and indirect members
+
+If we want to allow every group member except one to access the database
+```
+host forumdb luca all reject
+host forumdb +book_authors all scram-sha-256
+```
+
+#### Using files instead of single roles
+If you specify the role field with an “at” sign prefix (@), the name is interpreted as a line-separated
+text file (as a relative name to the PGDATA directory).
+```
+host forumdb @rejected_users.txt all reject
+host forumdb @allowed_users.txt all scram-sha-256
+```
+```
+$ sudo cat $PGDATA/rejected_users.txt
+luca
+enrico
+$ sudo cat $PGDATA/allowed_users.txt
++book_authors, postgres
+```
+It is possible to specify the file contents as either a line-separated list or a comma-separated list of usernames. It is also possible to specify which roles to use as a group by placing a + sign in front of the role name.
+
+
