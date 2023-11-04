@@ -33,5 +33,8 @@ System view [pg_settings](https://www.postgresql.org/docs/current/view-pg-settin
 * SET configuration_parameter TO DEFAULT;
 * UPDATE pg_settings SET setting = reset_val WHERE name = 'configuration_parameter';
 
+#### PostgreSQL HBA
 
-
+The PostgreSQL HBA file (pg_hba.conf) is another text file that contains the connection allowance:
+it lists the databases, users, and networks that are allowed to connect to your cluster. The HBA
+method can be thought of as a firewall embedded into PostgreSQL.
