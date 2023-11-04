@@ -73,3 +73,41 @@ select sum(0.1::numeric(2,2)) from generate_series(1,10);
 ``char(10)`` - char with a fixed length of 10, so even if we insert a string with a shorter length,
 the difference between 10 and the number of real characters of the string will be filled with blank
 characters.
+
+
+#### [Data data type](https://github.com/ghdrako/doc_snipets/wiki/postgresql-date-types)
+* https://github.com/ghdrako/doc_snipets/wiki/postgresql-date-types
+
+### NoSQL data types:
+* hstore
+* xml
+* json/jsonb
+
+#### hstore data type
+* https://www.postgresql.org/docs/current/hstore.html
+This data type is
+used for storing key-value pairs in a single value. Before working with the hstore data type, we
+need to enable the hstore extension on our server:
+```
+create extension hstore ;
+```
+
+```
+create table posts_options as
+select p.pk,p.title,hstore(ARRAY['username',u.username,'category',c.
+title]) as options
+from posts p
+inner join users u on p.author=u.pk
+left join categories c on p.category=c.pk
+order by 1;
+```
+
+```
+select * from posts_options where options->'category'='Database';
+```
+
+```
+insert into posts_options (pk,title,options) values (7,'my lastpost','"enabled"=>"false"') ;
+```
+
+#### JSON data type
