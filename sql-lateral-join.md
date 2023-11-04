@@ -1,5 +1,11 @@
 * https://jonmce.medium.com/what-the-heck-is-a-lateral-join-anyway-4c3345b94a63
 
+A lateral join is a type of join in SQL that allows you to join a table with a subquery, where the
+subquery is run for each row of the main table. The subquery is executed before joining the rows
+and the result is used to join the rows. With this join mode, you can use information from one
+table to filter or process data from another table.
+
+
 A LATERAL join is more like a [correlated subquery](https://en.wikipedia.org/wiki/Correlated_subquery), not a plain subquery, in that expressions to the right of a LATERAL join are evaluated once for each row left of it - just like a correlated subquery - while a plain subquery (table expression) is evaluated once only. (The query planner has ways to optimize performance for either, though.)
 ```
 SELECT id,
