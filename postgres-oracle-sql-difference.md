@@ -9,3 +9,4 @@ oracle | postgresql | desc
 ``nvl(MY_FIELD,'N/A')`` | ''coalesce(MY_FIELD,'N/A')'' | default value
 '' is not equal to NULL | '' is equal to NULL | empty string
 upper(description) like '%DISCUSS%'  |  description ilike '%DISCUSS%' | case-insensitive like query 
+ substr(tag,20) |substring(tag from 0 for 20) | first 20 characters of the tag string
