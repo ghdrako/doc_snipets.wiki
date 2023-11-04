@@ -1,3 +1,4 @@
+* https://www.postgresql.org/docs/current/datatype-datetime.html
 * https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
 
 #### date_trunc('datepart', field)
