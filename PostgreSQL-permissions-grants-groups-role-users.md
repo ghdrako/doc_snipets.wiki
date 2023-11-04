@@ -43,6 +43,8 @@ The rule is this: the creator is always automatically the owner of an object (un
 * The ``LOGIN``, or ``NOLOGIN``, clause defines whether a role is allowed to log in to the instance.Note that the LOGIN clause is not enough to actually connect to a database. For ROLE default option is NOLOGIN.
 
 bookkeeper might be marked as NOLOGIN. People as the LOGIN clause, but can inherit all the permissions from the bookkeeper role.
+* https://www.postgresql.org/docs/current/sql-createrole.html
+* https://www.postgresql.org/docs/current/sql-droprole.html
 ```
 CREATE ROLE  bookkeeper NOLOGIN;  
 CREATE ROLE  joe LOGIN;  # or CREATE USER joe  
@@ -109,6 +111,8 @@ List all roles in system
 \du
 ```
 Specific role - not show password - only ****
+
+* https://www.postgresql.org/docs/current/view-pg-roles.html
 ```SELECT rolname, rolcanlogin,
 rolconnlimit, rolpassword
 FROM pg_roles
@@ -116,6 +120,7 @@ WHERE rolname = 'luca';
 ```
 The special catalog ``pg_authid`` represents the backbone for the pg_roles information, and can be
 queried with the very same statement, but reports the user password (as encrypted text). pg_authid can be queried only by superusers
+* https://www.postgresql.org/docs/current/catalog-pg-authid.html
 ```
 SELECT rolname, rolcanlogin, rolconnlimit, rolpassword
 FROM pg_authid WHERE rolname = 'luca';
