@@ -30,6 +30,10 @@ We can define the parameters as follows:
 * ``OUT``: Output parameters
 * ``INOUT``: Input/output parameters
 
+[Function volatility categories](https://www.postgresql.org/docs/current/xfunc-volatility.html):
+* VOLATILE, 
+* STABLE, or 
+* IMMUTABLE.
 
 ```
 create or replace function f1(istr  varchar)
