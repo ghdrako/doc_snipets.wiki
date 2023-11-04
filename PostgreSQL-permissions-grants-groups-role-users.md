@@ -40,7 +40,7 @@ The rule is this: the creator is always automatically the owner of an object (un
 
 * The ``INHERIT`` or ``NOINHERIT`` - if the INHERIT clause is set (which is the default value), a user can inherit permissions from some other user. Using inherited permissions allows us to use roles, which is a good way to abstract permissions. 
 
-* The ``LOGIN``, or ``NOLOGIN``, clause defines whether a role is allowed to log in to the instance.Note that the LOGIN clause is not enough to actually connect to a database. 
+* The ``LOGIN``, or ``NOLOGIN``, clause defines whether a role is allowed to log in to the instance.Note that the LOGIN clause is not enough to actually connect to a database. For ROLE default option is NOLOGIN.
 
 bookkeeper might be marked as NOLOGIN. People as the LOGIN clause, but can inherit all the permissions from the bookkeeper role.
 ```
@@ -62,6 +62,12 @@ Be aware of the fact that ``ALTER ROLE`` changes the attributes of a role. ``PAS
 
 * ``PASSWORD`` or ``ENCRYPTED PASSWORD`` are equivalent options and allow you to set the login password for the role. Cluster always stores role passwords in an encrypted form, so the use of ENCRYPTED PASSWORD does not add any value to the PASSWORD option.
 
+```
+CREATE ROLE luca
+WITH LOGIN PASSWORD 'xxx'
+VALID UNTIL '2030-12-25 23:59:59';
+```
+
 * Chane user settings
 ```
 ALTER ROLE { role_specification | ALL } 
@@ -78,6 +84,27 @@ ALTER ROLE { role_specification | ALL }
 ```
 ALTER  ROLE  joe SET TimeZone = 'UTC-4';  # As soon as joe reconnects, the time zone will already be set for him.
 ```
+
+Every group can have one or more admin members, which are allowed to add new members to
+the group. The ``ADMIN`` option allows a user to specify the member that will be associated as an
+administrator of the newly created group. 
+```
+CREATE ROLE book_reviewers
+WITH NOLOGIN
+ADMIN luca;
+```
+Other option is GRANT WITH ADMIN OPTION clause allows the mem-
+bership of a role with administrative privileges.
+```
+GRANT book_reviewers
+TO enrico
+WITH ADMIN OPTION;
+```
+
+
+
+
+
 
 #### Superusers
 * By default postgres, without a password (!)
