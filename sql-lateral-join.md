@@ -1,5 +1,18 @@
 * https://jonmce.medium.com/what-the-heck-is-a-lateral-join-anyway-4c3345b94a63
 
+```
+select  *
+from    table1 t1
+cross join lateral
+        (
+        select  *
+        from    t2
+        where   t1.col1 = t2.col1 -- Only allowed because of lateral
+        ) sub
+```
+
+
+
 A lateral join is a type of join in SQL that allows you to join a table with a subquery, where the
 subquery is run for each row of the main table. The subquery is executed before joining the rows
 and the result is used to join the rows. With this join mode, you can use information from one
@@ -183,12 +196,20 @@ ORDER BY wishlist_id, price DESC;
  The FROM-clause is the “outer loop” in our pseudo code and the LATERAL can be seen as the “inner loop”.
 
 
-</div></div><!--EndFragment-->
-</body>
-</html>
--- | --
+Example
 
+we want to search for all users that have posts with likes greater than 2;
+a query that solves this problem is:
+```
+forumdb=> select u.* from users u where exists (select 1 from posts p
+where u.pk=p.author and likes > 2 ) ;
+```
 
-</div></div><!--EndFragment-->
-</body>
-</html>
+we want the value of the likes field too. A simple way to solve this problem is using the lateral join:
+```
+forumdb=> select u.username,q.* from users u join lateral (select author,
+title,likes from posts p where u.pk=p.author and likes > 2 ) as q on true;
+```
+
+This query is very similar to the EXISTS query, except the fact that, in the main query, we can
+have all the values that are in the subquery and we can use them in the main part of the query.
