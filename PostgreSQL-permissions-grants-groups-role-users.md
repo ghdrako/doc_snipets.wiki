@@ -100,8 +100,26 @@ GRANT book_reviewers
 TO enrico
 WITH ADMIN OPTION;
 ```
-
-
+Inspecting role
+```
+SELECT current_role; 
+```
+List all roles in system
+```
+\du
+```
+Specific role - not show password - only ****
+```SELECT rolname, rolcanlogin,
+rolconnlimit, rolpassword
+FROM pg_roles
+WHERE rolname = 'luca';
+```
+The special catalog ``pg_authid`` represents the backbone for the pg_roles information, and can be
+queried with the very same statement, but reports the user password (as encrypted text).
+```
+SELECT rolname, rolcanlogin, rolconnlimit, rolpassword
+FROM pg_authid WHERE rolname = 'luca';
+```
 
 
 
