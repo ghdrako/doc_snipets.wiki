@@ -31,9 +31,9 @@ We can define the parameters as follows:
 * ``INOUT``: Input/output parameters
 
 [Function volatility categories](https://www.postgresql.org/docs/current/xfunc-volatility.html):
-* VOLATILE, 
-* STABLE, or 
-* IMMUTABLE.
+* VOLATILE - can do everything, including modifying the database. It can return different results on successive calls with the same arguments.  A query using a volatile function will re-evaluate the function at every row where its value is needed. Example ``now()`` return current date and time 
+* STABLE -  cannot modify the database and is guaranteed to return the same results given the same arguments for all rows within a single statement. This category allows the optimizer to optimize multiple calls of the function to a single call. It is safe to use an expression containing such a function in an index scan condition. Example ``lower(string_expression)``
+* IMMUTABLE -  cannot modify the database and is guaranteed to return the same results given the same arguments forever. This category allows the optimizer to pre-evaluate the function when a query calls it with constant arguments.
 
 ```
 create or replace function f1(istr  varchar)
