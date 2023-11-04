@@ -44,10 +44,13 @@ method can be thought of as a firewall embedded into PostgreSQL.
 * connection-type is the type of connection supported by PostgreSQL and is either local (meaning via operating system sockets), host (TCP/IP connection, either encrypted or not), or hostssl (TCP/IP encrypted only connection), or nohostssl (TCP/IP non-encrypted connections).
 * database is the name of a specific database that the line refers to or the special keyword all, which means every available database. The special replication keyword is used to handle a special type of connection used to replicate the data to another cluster, and it will be explained in later chapters.
 * role is the specific role (either a username or a group) that the line refers to or the special keyword all, which means all available roles (and groups).
-* connection-type is the type of connection supported by PostgreSQL and is either local (meaning via operating system sockets), host (TCP/IP connection, either encrypted or not), or hostssl (TCP/IP encrypted only connection), or nohostssl (TCP/IP non-encrypted connections).
+* connection-type is the type of connection supported by PostgreSQL and is either ``local`` (meaning via operating system sockets), ``host`` (TCP/IP connection, either encrypted or not), or ``hostssl`` (TCP/IP encrypted only connection), or ``nohostssl`` (TCP/IP non-encrypted connections).
 * database is the name of a specific database that the line refers to or the special keyword all, which means every available database. The special replication keyword is used to handle a special type of connection used to replicate the data to another cluster, and it will be explained in later chapters.
 * role is the specific role (either a username or a group) that the line refers to or the special keyword all, which means all available roles (and groups).
 
+The authentication method ``trust`` should never be used; it allows any role to connect to the database if the Host-Based-Access (HBA) has a rule that matches the incoming connection. This is the method that is used when the cluster is initialized in order to enable the freshly created superuser to connect to the cluster. You can always use this trick as a last resort if you get yourself locked out of your own cluster.
+
+Example
 ```
 host all luca carmensita scram-sha-256
 hostssl all test 192.168.222.1/32 scram-sha-256
