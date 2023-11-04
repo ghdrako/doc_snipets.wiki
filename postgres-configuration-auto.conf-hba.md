@@ -116,3 +116,16 @@ database, user_name,
 address, auth_method
 FROM pg_hba_file_rules;
 ```
+#### Including other files in pg_hba.conf
+It is possible to include other HBA configuration files into the main pg_hba.conf file. PostgreSQL
+provides three main directives:
+* include_file includes a specific file in pg_hba.conf
+* include_if_exist includes a specific file but only if it exist; if it does not exist (or was removed), no error will occur
+* include_dir includes all files specified in the given directory
+
+Thanks to this directive, it is possible to define a set of small configuration files that will be included
+literally in the HBA configuration as if the administrator had edited the pg_hba.conf file directly.
+
+In order to understand where a specific rule comes from, the pg_hba_file_rules catalog includes
+a file_name column that reports from which file (and at which line, thanks to line_number) a
+rule has been parsed.
