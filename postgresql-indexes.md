@@ -12,9 +12,19 @@ two choices:
 * Use the REINDEX command (not suggested);
 * Drop the index and try to re-build it again (suggested).
 
-detect invalid indexes
+#### Detect invalid indexes
 ```
 SELECT * FROM pg_class, pg_index WHERE pg_index.indisvalid = false AND pg_index.indexrelid = pg_class.oid;
+```
+
+#### Index size
+```
+SELECT pg_size_pretty( pg_relation_size( 'posts') ) AS table_
+size,
+pg_size_pretty( pg_relation_size( 'idx_posts_date' ) ) AS idx_date_
+size,
+pg_size_pretty( pg_relation_size( 'idx_posts_author' ) ) AS idx_
+author_size;
 ```
 
 #### Performance index creation 
