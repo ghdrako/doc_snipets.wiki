@@ -1,4 +1,5 @@
-* https://www.postgresql.org/docs/current/ddl-partitioning.html.
+* https://www.postgresql.org/docs/current/ddl-partitioning.html
+
 PostgreSQL supports three types of declarative partitioning:
 * Range partitioning
 * List partitioning
