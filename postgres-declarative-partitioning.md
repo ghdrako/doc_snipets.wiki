@@ -12,7 +12,9 @@ Unique index support global uniquess but must include partition key
 
 ## Declarative partitioning
 
-###  List partitioning
+### Create partition table
+
+####  List partitioning
 1. Sanity check
 ```
 DROP TABLE IF EXISTS part_tags cascade;
@@ -187,7 +189,7 @@ Index Scan using payments_2020_1_1_7_created_at_idx on payments_2020_1_1_7 parti
 So only partitioned_payments and payments_2020_1_1_7  tables are being accessed to find the rows.
 
 
-### Hash partitioning
+#### Hash partitioning
 1. Create parent table:
 ```
 CREATE TABLE partitioned_payments_hash(
@@ -283,28 +285,30 @@ QUERY PLAN
 (4 rows)
 ```
 
-### Attach a new partition
+### Maintenance partition 
+
+#### Attach a new partition
 ```
 CREATE TABLE part_tags_date_05_2020 PARTITION OF part_tags FOR VALUES FROM ('2020-05-01') TO ('2020-05-30');
 ```
-### Detach an existing partition
+#### Detach an existing partition
 ```
  ALTER TABLE part_tags DETACH PARTITION part_tags_date_05_2020 ;
 ```
 
-### Attach an already existing table to the parent table
+#### Attach an already existing table to the parent table
 ```
 ALTER TABLE part_tags ATTACH PARTITION part_tags_already_exists FOR
 VALUES FROM ('1970-01-01') TO ('2019-12-31');
 ```
 
-### Constraint exclusion
+#### Constraint exclusion
 Set parameter ``constraint exclusion`` to ``on`` or ``partition``. If WHERE clause contain partition key optimizer using check constraint to remove partition from scaning
 ```
 select * from pg_setting where name = 'constraint_exclusion';
 ```
 
-### Partition pruning
+#### Partition pruning
 It's use only in declarative partitioning. Set parameter ``partition pruning`` to ``enable`` (default). If WHERE clause contain partition key optimizer using table partition bounds to remove partition from scaning. This bounds exist only in declarative partition.
 ```
 select * from pg_setting where name = 'enable_partition_pruning';
