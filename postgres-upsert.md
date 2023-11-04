@@ -1,4 +1,31 @@
 * https://www.postgresql.org/docs/current/sql-insert.html
+
+In PostgreSQL, the UPSERT statement does not exist as in other DBMSes. An ``UPSERT`` statement
+is used when we want to insert a new record on top of the existing record or update an existing
+record. To do this in PostgreSQL, we can use the ``ON CONFLICT`` keyword:
+```
+INSERT INTO table_name(column_list) VALUES(value_list)
+ON CONFLICT target action;
+```
+Here, ON CONFLICT means that the target action is executed when the record already exists (mean-
+ing when a record with the same primary key exists). The target action could be this:
+```
+DO NOTHING
+```
+Alternatively, it could be the following:
+
+```
+DO UPDATE SET { column_name = { expression | DEFAULT } |
+( column_name [, ...] ) = [ ROW ] ( { expression | DEFAULT } [, ...]
+) |
+( column_name [, ...] ) = ( sub-SELECT )
+} [, ...]
+[ WHERE condition ]
+```
+
+
+
+
 PostgreSQL lets you either add or modify a record within a table depending on whether the record already exists. This is commonly known as an ["upsert" operation](https://www.prisma.io/dataguide/intro/database-glossary#upsert)
 ```
 INSERT INTO my_table (column1, column2)
