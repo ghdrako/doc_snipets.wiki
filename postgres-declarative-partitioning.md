@@ -1,23 +1,23 @@
+* https://www.postgresql.org/docs/current/ddl-partitioning.html.
+PostgreSQL supports three types of declarative partitioning:
+* Range partitioning
+* List partitioning
+* Hash partitioning
+
 We can create global primary key constraint for partitioned table that is passed down to all partitions. The pk must include all partitioned columns.
 
 Index created on partitioned table will be created automatically for all partitions. such indexes are still physically separated indexes but cat't be removed for specyfic partition.
 
 Unique index support global uniquess but must include partition key
 
-PostgreSQL supports three types of declarative partitioning:
-* Range partitioning
-* List partitioning
-* Hash partitioning
-
-
 ## Declarative partitioning
 
 ###  List partitioning
-1. 
+1. Sanity check
 ```
 DROP TABLE IF EXISTS part_tags cascade;
 ```
-2.
+2. create our parent table 
 ```
 CREATE TABLE part_tags (
   pk INTEGER NOT NULL DEFAULT nextval('part_tags_pk_seq') ,
