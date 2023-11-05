@@ -34,8 +34,10 @@ Compression can be applied to plain text (i.e., SQL) dumps, and to directory for
 the tar output format.
 
 #### Dump formats
-Backup formats are specified by the -F command-line argument to pg_dump, which allows for
-one of the following values:
+
+All formats except plain SQL must be used with pg_restore for restoration and, therefore, are not suitable for manual editing.
+
+Backup formats are specified by the -F command-line argument to pg_dump, which allows for one of the following values:
 * c (custom) is the PostgreSQL-specific format within a single file archive.
 * d (directory) is a PostgreSQL-specific format that’s compressed, where every object is split across different files within a directory.
 * t (tar) is a .tar uncompressed format that, once extracted, results in the same layout as the one provided by the directory format
