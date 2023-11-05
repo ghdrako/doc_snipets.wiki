@@ -41,3 +41,8 @@ Backup formats are specified by the -F command-line argument to pg_dump, which a
 * c (custom) is the PostgreSQL-specific format within a single file archive.
 * d (directory) is a PostgreSQL-specific format that’s compressed, where every object is split across different files within a directory.
 * t (tar) is a .tar uncompressed format that, once extracted, results in the same layout as the one provided by the directory format
+
+```
+pg_dump -Fc --create -f backup_forumdb.backup forumdb
+```
+The produced output file is smaller in size than the plain SQL one and can’t be edited as text because it is binary. 
