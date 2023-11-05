@@ -37,7 +37,7 @@ WITH (FORMAT csv);
 COPY is not usable by unprivileged users. To deal with this, psql provides its own COPY replacement command, named ``\copy``, that streams the content (in either direction) with regard to files accessible to the psql client. This way, the user is able to exploit COPY without needing any particular server privilege like ``pg_write_server``.
 
 ```
-COPY
+\COPY
 ( SELECT * FROM forum.categories
 WHERE pk % 2 = 1 )
 TO '/tmp/categories.odd.csv'
