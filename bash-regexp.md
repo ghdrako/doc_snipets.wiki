@@ -1,9 +1,11 @@
+* http://molk.ch/tips/gnu/bash/rematch.html
 
+```
 if ! [[ "${filename}" =~ [^\.]+\.html$ ]]; then
   echo -e "\n\"${filename}\": must have .html extension" >&2
   exit 42
 fi
-
+```
 
 
 ### BASH_REMATCH Array
