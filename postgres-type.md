@@ -77,7 +77,9 @@ characters.
 
 #### [Data data type](https://github.com/ghdrako/doc_snipets/wiki/postgresql-date-types)
 * https://github.com/ghdrako/doc_snipets/wiki/postgresql-date-types
-
+### Arraytype
+* https://www.postgresql.org/docs/devel/arrays.html
+* https://www.w3resource.com/PostgreSQL/postgresql-array-operators-and-functions.php
 ### NoSQL data types:
 * hstore
 * xml
