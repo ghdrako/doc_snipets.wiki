@@ -68,3 +68,18 @@ I had a special case where I wanted to compare Dir1 and Dir2, but Dir2 is a subf
 (find . -printf '%P\n' | grep -v Dir2  && find Dir2/ -printf '%P\n' && find Dir2/ -printf '%P\n') | sort | uniq -u
 ```
  It assumes I am already inside Dir1
+
+
+#### Proces find files
+```
+find . -name "*.txt"|while read fname; do
+  echo "$fname"
+done
+```
+The -print0 will use the NULL as a file separator instead of a newline and the -d $'\0' will use NULL as the separator while reading.
+```
+find . -name "*.txt" -print0 | while read -d $'\0' file
+do
+    …code using "$file"
+done
+```
