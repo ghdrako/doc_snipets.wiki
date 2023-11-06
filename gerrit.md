@@ -3,6 +3,9 @@
 * The "generate HTTP Password" in Gerrit is to allow Git/HTTP operations (not the Gerrit WebUI password).
 * The HTTP Password screen sets/resets HTTP passwords for gerrit users iff the mode of communication/authentication through CLI is HTTP (and not ssh)
 
+#### Instalacja ansible
+* https://github.com/mrlesmithjr/ansible-gerrit
+
 
 ### gerrit
 * https://www.mediawiki.org/wiki/Gerrit/Tutorial
