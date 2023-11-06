@@ -41,7 +41,9 @@ create_on_nt from posts;
 ```
 extract(y From current_date) as year
 ```
-
+```
+DATE_TRUNC('month', now()) 
+```
 #### date_trunc('datepart', field)
 datepart: millennium,century,decade,year,quarter,month,week,day,hour,minute,second,milliseconds,microseconds
 
