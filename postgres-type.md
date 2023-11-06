@@ -2,6 +2,7 @@
 * Numeric types
 * Character types
 * Date/time
+* Composite types, array, range. 
 * NoSQL data types: hstore, xml, json, and jsonb
 
 PostgreSQL supports Boolean data types. The Boolean type (identified by ``BOOLEAN`` or ``BOOL``), like all data types supported by PostgreSQL, can assume the NULL value. Therefore, a Boolean data type can take the NULL, FALSE, and TRUE values.
@@ -80,6 +81,11 @@ characters.
 ### Array type
 * https://www.postgresql.org/docs/devel/arrays.html
 * https://www.w3resource.com/PostgreSQL/postgresql-array-operators-and-functions.php
+### Range type
+* https://www.postgresql.org/docs/current/rangetypes.html
+### Composite type
+* https://www.postgresql.org/docs/current/rowtypes.html
+
 ### NoSQL data types:
 * hstore
 * xml
