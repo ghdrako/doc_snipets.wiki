@@ -34,7 +34,6 @@ ${BASH_REMATCH[@]}
 if [[ "abc/def/test.html" =~ .*/(.+)\..* ]]; then
   echo "${BASH_REMATCH[1]}"
 fi
-
 # outputs "test"
 ```
 
@@ -44,4 +43,22 @@ line='<something att1="value1" />'
 if [[ "${line}" =~ att1=\"([^\"]*)\" ]]; then
   echo "${BASH_REMATCH[1]}"
 fi
+```
+#### Extract application version
+extract_app_version(){
+        [[ $1 =~ ([0-9]+)(-|\.)([0-9]+)(-|\.)([0-9]+) ]]
+    local major_version="${BASH_REMATCH[1]}"
+    local minor_version="${BASH_REMATCH[3]}"
+    local patch_version="${BASH_REMATCH[5]}"
+
+    echo "$major_version $minor_version $patch_version"
+}
+```
+
+```
+str='release-2.15-5'; 
+re='[0-9]+\.[0-9]+'; 
+if [[ $str =~ $re ]]; 
+then echo "${BASH_REMATCH[0]}"; 
+fi;
 ```
