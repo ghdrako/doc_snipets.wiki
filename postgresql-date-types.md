@@ -3,6 +3,8 @@
 
 *  https://www.postgresql.org/docs/current/view-pg-settings.html.
 ```
+show DateStyle;
+
 select * from pg_settings where name ='DateStyle';
 name | DateStyle
 setting | ISO, MDY
