@@ -38,8 +38,9 @@ with time zone as created_on_t, created_on::timestamp without time zone as
 create_on_nt from posts;
 ```
 
-
-
+```
+extract(y From current_date) as year
+```
 
 #### date_trunc('datepart', field)
 datepart: millennium,century,decade,year,quarter,month,week,day,hour,minute,second,milliseconds,microseconds
