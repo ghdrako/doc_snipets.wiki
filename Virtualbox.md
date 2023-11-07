@@ -9,6 +9,9 @@ Credential Guard - virtualizes the LSA to isolate security operations (opposed t
 ```
  \HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\CredentialGuard\Enabled set to 0
 ```
+```
+\HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Hypervisor, click on HypervisorLaunchType and set value to 0
+```
 
 Aby sprawdzić, czy CG jest włączony, należy uruchomić aplet "Informacje o systemie"
 
