@@ -35,6 +35,11 @@ gcloud config list --all # all properties and their settings
 gcloud auth activate-service-account SERVICE_ACCOUNT@DOMAIN.COM --key-file=/path/key.json --project=PROJECT_ID
 ```
 
+### Switch between account/Change account
+```
+gcloud config set account `ACCOUNT`
+```
+
 ### Setting environment variables
 ```
 # Setting environment variables
