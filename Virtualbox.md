@@ -11,7 +11,7 @@ Aby sprawdzić, czy CG jest włączony, należy uruchomić aplet "Informacje o s
 
 Aby sprawdzic czy jest w trybie Native API najechac na dole w VBox na ikone zielonego zolwia. Jesli ikona jest zielona to znaczy ze nie wykorzystuje akceleracji sprzetowej - wolno. Jak jest wyszarzony (cpu virtualization is working.) to jest wsparcie sprzetowe - szybko
 
-
+The green turtle means fallback to a slower, emulated mode.
 
 ### Commands
 ```
