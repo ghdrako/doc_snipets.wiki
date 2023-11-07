@@ -7,10 +7,15 @@ cat longfile2.txt |fold -45  # “fold” the contents of longfile2.txt into lin
 #### which whereis
 
 #### printf
+* Format specifiers
+* Width specifiers
+
 ```
 printf "%-5s %-10s %-4s\n" ABC DEF GHI
 printf "%-5s %-10s %-4.2f\n" ABC DEF 12.3456
 ```
+
+
 
 #### cut -  extract fields with a specified delimiter  as well as a range of columns from an input stream
 ```
