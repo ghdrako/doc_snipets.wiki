@@ -6,6 +6,9 @@ VirtualBox since 6.1.x now requires VT-x/AMD-v to be available for all VMs, whet
 VirtualBox requires hardware support for virtualization (Intel VT-x or AMD-v) in order to run certain categories of VM. This includes all 64bit VMs, and all VMs which use >1 CPU core. 
 
 Credential Guard - virtualizes the LSA to isolate security operations (opposed to credentials being stored in process memory like in traditional LSA). To make use of this, you must enable the Hyper-V Hypervisor, which always conflicts with VirtualBox. 
+```
+ \HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\CredentialGuard\Enabled set to 0
+```
 
 Aby sprawdzić, czy CG jest włączony, należy uruchomić aplet "Informacje o systemie"
 
