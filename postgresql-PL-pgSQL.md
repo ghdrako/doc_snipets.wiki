@@ -98,6 +98,89 @@ PL/pgSQL runs in same process as PostgreSQL core database engine and it use same
 functions (a body of function) can be changed 100% safely (without any unavailability). Invalidation of cached function syntax trees works perfect. 
 
 
+### Anonymous block
+It is not possible to return any value from the unnamed code blocks. If you want to return any value from
+anonymous blocks, then we might need to use any session-level variables, which need to be set inside the anonymous block, and access them from the outside of the blocks.
+* nested BEGIN... END block
+```
+DO
+$$
+BEGIN
+  BEGIN
+    RAISE NOTICE 'Hello World';
+  END;
+END;
+$$;
+```
+nested unnamed code block
+```
+DO
+$o$
+BEGIN
+  DO
+  $i$
+  BEGIN
+    RAISE NOTICE 'Hello World';
+  END;
+  $i$;
+END;
+$o$;
+```
+nested block inside an exception
+```
+DO $inline$
+BEGIN
+  PERFORM 1/0;
+  RAISE NOTICE 'Hello World!';
+EXCEPTION
+  WHEN OTHERS THEN
+  DO $$
+  BEGIN
+    RAISE NOTICE 'Got error';
+  END;
+  $$;
+END;
+$inline$;
+```
+
+### Named block
+```
+<<label>>
+DECLARE
+-- declare variables here
+BEGIN
+-- Named block's code here
+END;
+```
+nested code blocks can refer to outer variables by using that label instead of finding the innermost match for the variable name.
+
+Once a named block has been defined, it can be called from within the same function or procedure using the PERFORM statement:
+```
+PERFORM block_name;
+```
+Named blocks can be called multiple times within the same function or procedure, allowing for reusable and modular code.
+```
+CREATE OR REPLACE FUNCTION example_nested_loops()
+RETURNS VOID AS $$
+BEGIN
+    <<outer_loop>> -- Label for the outer loop
+    FOR i IN 1..5 LOOP
+        <<inner_loop>> -- Label for the inner loop
+        FOR j IN 1..5 LOOP
+            IF i * j > 10 THEN
+                -- Exit both loops when a condition is met
+                EXIT outer_loop;
+            END IF;
+            -- Your inner loop logic here
+        END LOOP inner_loop;
+        -- Your outer loop logic here
+    END LOOP outer_loop;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+
+
 ### Dollar-Quoted String Constants
 
 ```
