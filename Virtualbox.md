@@ -9,7 +9,7 @@ Credential Guard - virtualizes the LSA to isolate security operations (opposed t
 
 Aby sprawdzić, czy CG jest włączony, należy uruchomić aplet "Informacje o systemie"
 
-Aby sprawdzic czy jest w trybie Native API najechac na dole w VBox na ikone zielonego zolwia. Jesli ikona jest zielona to znaczy ze nie wykorzystuje akceleracji sprzetowej - wolno. Jak jest wyszarzony to jest wsparcie sprzetowe - szybko
+Aby sprawdzic czy jest w trybie Native API najechac na dole w VBox na ikone zielonego zolwia. Jesli ikona jest zielona to znaczy ze nie wykorzystuje akceleracji sprzetowej - wolno. Jak jest wyszarzony (cpu virtualization is working.) to jest wsparcie sprzetowe - szybko
 
 
 
