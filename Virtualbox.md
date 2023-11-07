@@ -1,6 +1,16 @@
 VirtualBox
 
-* https://forums.virtualbox.org/viewtopic.php?f=25&t=99390
+
+VirtualBox since 6.1.x now requires VT-x/AMD-v to be available for all VMs, whether 32bit, 64bit, single or multiple vCPU and so on.
+VirtualBox requires hardware support for virtualization (Intel VT-x or AMD-v) in order to run certain categories of VM. This includes all 64bit VMs, and all VMs which use >1 CPU core. 
+
+Credential Guard - virtualizes the LSA to isolate security operations (opposed to credentials being stored in process memory like in traditional LSA). To make use of this, you must enable the Hyper-V Hypervisor, which always conflicts with VirtualBox. 
+
+Aby sprawdzić, czy CG jest włączony, należy uruchomić aplet "Informacje o systemie"
+
+
+
+
 
 ### Commands
 ```
@@ -117,6 +127,7 @@ cat /proc/meminfo
 ```
 
 #### Wylaczenie  Hyper-V
+* https://forums.virtualbox.org/viewtopic.php?f=25&t=99390
 1. Shut down all programs. You will have to shut down, unplug, and restart your host.
 2. Look into [I have a 64bit host, but can't install 64bit guests](https://forums.virtualbox.org/viewtopic.php?f=1&t=62339), 2nd post, points 2 & 3 and ensure that none of these things are running:
 Hypervisor protected Code Integrity (HVCI), also known as Memory Integrity (see fth0's post below)
