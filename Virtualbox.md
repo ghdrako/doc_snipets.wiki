@@ -1,5 +1,7 @@
 VirtualBox
 
+* https://forums.virtualbox.org/viewtopic.php?f=25&t=99390
+
 ### Commands
 ```
 VBoxManage list
@@ -113,3 +115,28 @@ boot2docker ssh
 # memory info
 cat /proc/meminfo
 ```
+
+#### Wylaczenie  Hyper-V
+1. Shut down all programs. You will have to shut down, unplug, and restart your host.
+2. Look into [I have a 64bit host, but can't install 64bit guests](https://forums.virtualbox.org/viewtopic.php?f=1&t=62339), 2nd post, points 2 & 3 and ensure that none of these things are running:
+Hypervisor protected Code Integrity (HVCI), also known as Memory Integrity (see fth0's post below)
+DeviceGuard (See [InfoSecDr's post](https://forums.virtualbox.org/viewtopic.php?f=25&t=99390#p519261) below)
+Memory Integrity (See [fth0's post](https://forums.virtualbox.org/viewtopic.php?f=25&t=99390#p528455) below)
+Secure Core (See [Mpack's](https://forums.virtualbox.org/viewtopic.php?p=539641#p539641) post below)
+CredentialGuard
+Windows Defender's Core Isolation
+3. Find the Command Prompt icon, right click it and choose Run As Administrator.
+4. Enter this command:
+```
+bcdedit /set hypervisorlaunchtype off
+```
+Some report this command was needed also:
+
+DISM /Online /Disable-Feature:Microsoft-Hyper-V
+
+5. Enter this command:
+```
+shutdown -s -t 2
+```
+6. When the computer turns off, unplug it for 20 seconds. Then plug it in again and boot up again.
+
