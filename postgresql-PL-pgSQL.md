@@ -2,7 +2,11 @@
 * https://database.guide/how-pg_sleep-works-in-postgresql/
 * https://www.postgresqltutorial.com/postgresql-plpgsql/
 * https://www.postgresql.org/docs/current/plpgsql.html
-
+```
+CREATE EXTENSION plpgsql;
+\dx
+select * from pg_extension where extname='plpgsql';
+```
  
 PostgreSQL allows user-defined functions to be written in other languages besides SQL and C. These other languages are generically called procedural languages (PLs). There are currently four procedural languages available in the standard PostgreSQL distribution: PL/pgSQL ([Chapter 43](https://www.postgresql.org/docs/current/plpgsql.html)), PL/Tcl ([Chapter 44](https://www.postgresql.org/docs/current/pltcl.html)), PL/Perl ([Chapter 45](https://www.postgresql.org/docs/current/plperl.html)), and PL/Python ([Chapter 46](https://www.postgresql.org/docs/current/plpython.html)). There are additional procedural languages available that are not included in the core distribution.
 
