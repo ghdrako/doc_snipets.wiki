@@ -178,7 +178,27 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
+### Variable scope
+The scope of the declared variables in PL/pgSQL is always local to its current block.
 
+To access the parent v_var1 variable,  we should access that variable with the block’s label: parent.v_var1
+```
+$$
+<<parent>>
+DECLARE
+v_var1 INT := 1;
+Chapter 2 pL/pgSQL VariabLeS
+17
+BEGIN
+DECLARE
+v_var1 INT := 10;
+BEGIN
+RAISE NOTICE 'Parent v_var1 %', parent.v_var1;
+RAISE NOTICE 'Local v_var1 %', v_var1;
+END;
+END;
+$$;
+```
 
 
 ### Dollar-Quoted String Constants
