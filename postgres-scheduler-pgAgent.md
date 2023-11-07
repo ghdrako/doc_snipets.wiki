@@ -14,3 +14,6 @@ CREATE LANGUAGE plpgsql;
 
 #### Daemon installation on Unix
 Install the pgAgent daemon on a Unix system as demon or service in windows. pgAgent is available in Debian/Ubuntu (DEB) and Redhat/Fedora (RPM) packages for Linux users.
+
+#### Konfiguracja
+Konfiguracja z poziomu pgAdmin jest zakladka/ikonka jobs i tam mozna konfigurowac joby i kiedy maja sie odpalac.
