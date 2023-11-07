@@ -1,5 +1,6 @@
 VirtualBox
 
+* https://kdrozd.pl/slow-virtualbox-virtual-machine/
 
 VirtualBox since 6.1.x now requires VT-x/AMD-v to be available for all VMs, whether 32bit, 64bit, single or multiple vCPU and so on.
 VirtualBox requires hardware support for virtualization (Intel VT-x or AMD-v) in order to run certain categories of VM. This includes all 64bit VMs, and all VMs which use >1 CPU core. 
