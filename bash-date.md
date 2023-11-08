@@ -1,3 +1,29 @@
+* Bash 4.2 added printf %(datefmt)T
+* There are two special arguments, 
+  * ``-1``, which means “now,” and 
+  * ``-2``, which means “the time the shell was invoked.”
+
+```
+### Set a $today variable using -v
+$ printf -v today '%(%F)T' '-1'
+$ echo $today
+2021-08-13
+
+### Trivial logging (these are the same)
+$ printf '%(%Y-%m-%d %H:%M:%S %z)T: %s\n' '-1' 'Your log message here'
+$ printf '%(%F %T %z)T: %s\n' '-1' 'Your log message here'
+2021-08-13 12:48:33 -0400: Your log message here
+### When was 1628873101?
+$ printf '%(%F %T)T = %s\n' '1628873101' 'Epoch 1628873101 to human readable'
+2021-08-13 12:45:01 = Epoch 1628873101 to human readable
+```
+
+```
+### show the name of the month from two months ago
+$ date -d '2 months ago' '+%B'
+```
+
+
 ```
 $ date +%s 
 1629582882
