@@ -2,6 +2,8 @@
 As with a bash keyword or builtin, the shell **doesn’t need to create a separate process to run the function**. That
 makes a function **more efficient **than calling a separate command binary or shell script.
 
+Function definition must occur before it is called.
+
 ```
 function_name () {
   commands
@@ -133,7 +135,10 @@ echo func_result
 ```
 
 
-
+### Dynamic Scoping
+If you declare a local variable in a function and then that function
+calls another function, the second function will see the first function’s local variable and not the global variable of the same name.
+If you call that second function from the main part of your script,it will see (and use) the global variable. 
 
 
 
@@ -281,3 +286,20 @@ factorial $1
 
 * Recursive functions are slow under bash.
 * Avoid using recursive functions if possible
+
+
+### Redirection  function definition
+You can put an I/O redirection on your function definition. It takes effect when you
+call that function. Here’s a common use of that feature to easily redirect the entire
+usage message to STDERR (via ``1>&2``):
+```
+function Usage_Message {
+echo "usage: $0 value pathname"
+echo "where value must be positive"
+echo "and pathname must be an existing file"
+echo "for example: $0 25 /tmp/scratch.csv"
+} 1>&2
+```
+This function might be called when the script checks and finds that the correct
+number of arguments have not been supplied or that the supplied filename doesn’t
+exist
