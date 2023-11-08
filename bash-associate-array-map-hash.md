@@ -32,13 +32,29 @@ echo ${#score[@]} # 3
 ```
 
 
-
 ```
 $ declare -A fullNames
 $ fullNames=( ["lhunath"]="Maarten Billemont" ["greycat"]="Greg Wooledge" )
 $ echo "Current user is: $USER.  Full name: ${fullNames[$USER]}."
 Current user is: lhunath.  Full name: Maarten Billemont.
 ```
+
+#### Display or dump the details and values
+```
+echo -e "\nThe key count is: ${#myhash[@]} or ${#myhash[*]}"
+echo -e "\nThe length of the value of key [e] is: ${#myhash[e]}"
+echo -e "\nDump or list:"
+declare -p myhash | $FORMAT
+echo -n "\${myhash[@]} = " ; printf "%q|" ${myhash[@]}
+echo -en "\n\${myhash[*]} = " ; printf "%q|" ${myhash[*]}
+echo -en "\n\"\${myhash[@]}\" = " ; printf "%q|" "${myhash[@]}"
+echo -en "\n\"\${myhash[*]}\" = " ; printf "%q|" "${myhash[*]}"
+echo -e " # Broken!" # Previous line is bad and no newline
+# See `help printf` or chapter 6 "printf for reuse or debugging", we need
+# this to show the correct words:
+# %q quote the argument in a way that can be reused as shell input
+```
+
 We can print the contents of an associative array very much like we did with regular arrays:
 ```
 $ declare -A dict
@@ -52,4 +68,39 @@ $ for user in "${!fullNames[@]}"
 > do echo "User: $user, full name: ${fullNames[$user]}."; done
 User: lhunath, full name: Maarten Billemont.
 User: greycat, full name: Greg Wooledge.
+```
+
+#### Iterate
+```# Iterate over the keys and values
+echo -e "\nforeach \"\${!myhash[@]}\":"
+for key in "${!myhash[@]}"; do
+  echo -e "\tKey: $key; value: ${myhash[$key]}"
+done
+```
+
+#### Slice
+```
+# Handle slices (subsets) of the hash
+echo -e "\nStart from hash insertion element 5 and show a slice of 2 elements:"
+printf "%q|" "${myhash[@]:5:2}"
+echo '' # No newline in above
+echo -e "\nStart from hash insertion element 0 (huh?) and show a slice of 3 elements:"
+printf "%q|" "${myhash[@]:0:3}"
+echo '' # No newline in above
+echo -e "\nStart from hash insertion element 1 and show a slice of 3 elements:"
+printf "%q|" "${myhash[@]:1:3}"
+echo '' # No newline in above
+```
+
+#### Delete keys
+```
+FORMAT='fmt --width 70 --split-only'
+echo -e "\nDelete key c using unset (dumped before and after):"
+declare -p myhash | $FORMAT
+unset -v 'myhash[c]'
+declare -p myhash | $FORMAT
+```
+#### Delete the entire hash
+```
+unset -v myhash
 ```
