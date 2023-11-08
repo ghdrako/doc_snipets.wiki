@@ -29,7 +29,19 @@ do to hex math, you first change “000000020000C6AE00000000" to “000000020000
 Check [logs](https://www.depesz.com/2021/03/05/starting-with-pg-where-are-logs/) of PostgreSQL, or the tool you use for archiving.
 
 * archiving is slow
+[pgBackRest](https://pgbackrest.org/)
 * replication slots
+```
+SELECT pg_current_wal_lsn(), pg_current_wal_lsn() - restart_lsn, * FROM pg_replication_slots \gx
+pg_current_wal_lsn  │ A9C/97446FA8
+slot_name           │ my_slot
+restart_lsn         │ A9C/97091D60
+```
+In here we can see situation where wal is at location A9C/97446FA8 (which means it's in wal file XXXXXXXX00000A9C00000097), but my_slot requires (column restart_lsn) wal since location A9C/97091D60 (which is still in the same WAL file as current one. Sa its ok.
+
+let's consider case where pg_current_wal_lsn is 1A4A5/602C8718 and restart_lsn is 1A4A4/DB60E3B0. In this case replication lag on this slot is 2227938152 bytes (a bit over 2GB). This means that even when archiving is working 100% OK, and min_wal_size, max_wal_size, and wal_keep_size will all be below 200MB, we will still have 2GB of wal files. 
+
+If such case happens for you then find out what this slot is being used for, and either fix the replication, so WAL will start being consumed, or just drop the replication slot (using [pg_drop_replication_slot()](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-REPLICATION) function).
 
 
 
