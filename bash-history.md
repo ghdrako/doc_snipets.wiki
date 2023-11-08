@@ -1,3 +1,8 @@
+* https://macromates.com/blog/2008/working-with-history-in-bash/
+* http://www.faqs.org/docs/bashman/bashref_60.html
+* https://ss64.com/bash/history.html
+
+
 * ``history``: This is a Bash command that allows you to view
 the history list of previously executed commands. Typing
 history in the terminal will display a list of commands, along
@@ -28,6 +33,13 @@ To change those limits, edit ~/.bashrc file and add:
 HISTSIZE=20000
 HISTFILESIZE=20000
 ```
+not store duplicate history commands
+```
+HISTCONTROL=erasedups
+```
+
+
+
 
 #### Unlimited history
 ```
