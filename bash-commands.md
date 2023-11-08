@@ -23,6 +23,17 @@ $ echo $today
 2021-08-13
 ```
 
+``%q`` quote the argument in a way that can be reused as shell input
+```
+$ printf '%q' "This example is from $today\n"
+This\ example\ is\ from\ 2021-08-13\\n
+```
+This can be useful for reusing output elsewhere, creating formatted output and debugging where you need to be able to
+see hidden or control characters or fields.
+
+
+
+
 #### cut -  extract fields with a specified delimiter  as well as a range of columns from an input stream
 ```
 $ x="abc def ghi"
