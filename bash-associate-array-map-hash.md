@@ -104,3 +104,20 @@ declare -p myhash | $FORMAT
 ```
 unset -v myhash
 ```
+
+#### "Join" the values
+```
+function Join { local IFS="$1"; shift; echo "$*"; } # One character delimiter!
+# Note the Join above requires "$*" and not "$@"!
+echo -en "\nJoin ',' \${myhash[@]} = " ; Join ',' "${myhash[@]}"
+function String_Join {
+local delimiter="$1"
+local first_element="$2"
+shift 2
+printf '%s' "$first_element" "${@/#/$delimiter}"
+# Print first element, then reuse the '%s' format to display the rest of
+# the elements (from the function args $@), but add a prefix of $delimiter
+# by "replacing" the leading empty pattern (/#) with $delimiter.
+}
+echo -n "String_Join '<>' \${myhash[@]} = " ; String_Join '<>' "${myhash[@]}"
+```
