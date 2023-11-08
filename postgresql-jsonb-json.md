@@ -1,6 +1,14 @@
 * https://www.crunchydata.com/developers/playground/basics-of-jsonb
 * https://www.crunchydata.com/blog/state-of-json-in-postgres-2022
 * https://www.postgresql.org/docs/current/functions-json.html
+* https://www.depesz.com/2022/04/06/waiting-for-postgresql-15-json_table/
+
+
+#### JSON_TABLE - allows jsonb data to be treated as a table and thus used in
+a FROM clause like other tabular data. Data can be selected from the
+jsonb using jsonpath expressions, and hoisted out of nested structures
+in the jsonb to form multiple rows, more or less like an outer join.
+
 
 ```
 create table post_json (jsondata jsonb);
