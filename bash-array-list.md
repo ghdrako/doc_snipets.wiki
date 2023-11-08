@@ -77,6 +77,25 @@ done
 echo -e "\nStart from element 5 and show a slice of 2 elements:"
 printf "%q|" "${mylist[@]:5:2}"
 ```
+
+```
+letters=( "A""B""C""D""E" )
+b=${letters:0:2}
+echo "${b}"
+AB
+
+letters=( "A""B""C""D""E" )
+b=${letters::5} # do 5 bez niego
+echo "${b}"
+ABCDE
+
+letters=( "A""B""C""D""E" )
+b=${letters:3} # wszystkie od 3 wlacznie czyli od D
+echo "${b}"
+DE
+
+
+
 #### Shift first element
 ```
 echo -e "\nShift FIRST element [0] (dumped before and after):"
