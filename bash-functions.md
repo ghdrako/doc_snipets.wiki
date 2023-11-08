@@ -152,8 +152,7 @@ done
 function f1 {
 echo "You called $FUNCNAME"
 }
-
-
+```
 
 ### Functions
 ```
