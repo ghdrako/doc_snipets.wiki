@@ -2,8 +2,24 @@
 cat longfile2.txt |fold -45  # “fold” the contents of longfile2.txt into lines whose length is 45 
                              # zawija tekts w linie o dl 45 znakow
 
-#### env
 
+#### declare
+```
+declare -i var=10 # set an integer variable
+declare -a arr=(1 2 3) # create an array variable
+```
+#### readonly
+readonly is a Bash keyword used to create variables that cannot be
+changed or unset later. 
+```
+readonly var="hello" # set a read-only variable
+```
+
+
+#### env
+```
+printenv
+```
 #### which whereis
 
 #### printf
