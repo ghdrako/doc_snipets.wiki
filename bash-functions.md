@@ -79,6 +79,23 @@ echo "After executing function: var1: $var1, var2: $var2"
 
 
 ### Return Values
+The return value from bash functions is really just an exit status, the value that you can check using ``$?`` after calling the function.
+It actually returns the exit status of the last command executed in the function.
+
+There are two typical approaches to return value from function
+* function output be the return values. You might pipe that output into the next part of your script that needs the results from the function, or you might capture that output using ``$()`` notation. The $() will run the function in a subshell and you can assign the result (the function’s output) to a variable, and then use that variable on another command line.
+
+* use global variables
+```
+function Summer {
+  #local i
+  local -i i # or declare -i i to declare i as an integer value, avoiding conversions to/from strin
+  SUM=0      # SUM is global  because that is how the result of the function call is being returned to the caller
+  for((i=0; i<$1; i++)) {
+    let SUM+=i;
+  }
+}
+```
 ```
 my_function () {
   echo "some result"
@@ -114,6 +131,12 @@ echo func_result
 #Output:
 #some result
 ```
+
+
+
+
+
+
 ### Passing Arguments to Bash Functions
 
 * The passed parameters are $1, $2, $3 … $n, corresponding to the position of the parameter after the function’s name.
