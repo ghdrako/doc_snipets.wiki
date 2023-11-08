@@ -1,3 +1,4 @@
+* https://jqlang.github.io/jq/manual/
 * https://earthly.dev/blog/jq-select/
 * https://stedolan.github.io/jq/manual/
 * https://stedolan.github.io/jq/tutorial/
@@ -32,6 +33,18 @@ curl http://api.open-notify.org/iss-now.json | jq '.'
 ```
 
 ### Select Elements - Accessing Properties
+
+#### Getting the first element 
+```
+output=$(curl ... 2>/dev/null)
+output=$(echo $output | jq .[0]
+```
+#### Getting a value only for specific key
+```
+question=$(echo $output | jq .question)
+```
+
+
 ```
 $ curl https://api.github.com/repos/stedolan/jq
 
