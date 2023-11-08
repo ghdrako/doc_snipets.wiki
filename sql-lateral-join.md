@@ -214,3 +214,50 @@ title,likes from posts p where u.pk=p.author and likes > 2 ) as q on true;
 
 This query is very similar to the EXISTS query, except the fact that, in the main query, we can
 have all the values that are in the subquery and we can use them in the main part of the query.
+
+
+```
+CREATE TABLE events (
+    id int8 GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    event_start DATE NOT NULL,
+    event_end DATE NOT NULL,
+    CHECK (event_end >= event_start)
+);
+
+WITH event_starts AS (
+    SELECT now() - '2 weeks'::INTERVAL * random() AS START
+    FROM generate_series(1,5) i
+)
+INSERT INTO events (event_start, event_end)
+SELECT
+    START,
+    START + '3 days'::INTERVAL + random() * '4 days'::INTERVAL
+FROM
+    event_starts;
+
+
+SELECT d::DATE AS DAY
+FROM generate_series('2022-09-01', '2022-09-30', '1 day'::INTERVAL) d;
+    DAY     
+------------
+ 2022-09-01
+ 2022-09-02
+ 2022-09-03
+ 2022-09-04
+...
+ 2022-09-30
+
+
+# Number of events on every day even are 0 so letf Join
+SELECT
+    d::DATE AS DAY,
+    COUNT(l.id) AS events
+FROM
+    generate_series('2022-09-01', '2022-09-30', '1 day'::INTERVAL) d
+    LEFT JOIN lateral (
+        SELECT * FROM events e
+        WHERE d::DATE BETWEEN e.event_start AND e.event_end
+    ) AS l ON (TRUE)
+GROUP BY d.date
+ORDER BY d.date
+```
