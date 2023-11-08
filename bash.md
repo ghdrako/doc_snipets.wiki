@@ -354,6 +354,16 @@ if [[ -z "$VAR" ]]; then
 echo empty
 fi
 ```
+```
+# This checks for a nonzero length, i.e., not empty, not null
+if [[ -n "$VAR" ]]; then
+echo "VAR has a value:" $VAR
+fi
+# Same here
+if [[ "$VAR" ]]; then
+echo even easier this way
+fi
+```
 
 
 
