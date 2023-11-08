@@ -7,7 +7,7 @@ Tuning tools
 * [postgresqltuner.pl](https://github.com/jfcoz/postgresqltuner) script can analyze the configuration and make tuning recommendations.
 * [PgBadger](https://pgbadger.darold.net/) analyse PostgreSQL logs to generate performance reports.
 * [pgMustard](https://www.pgmustard.com/) provides tuning advice based on EXPLAIN ANALYZE output.
-* [pgTuning](https://pgtune.leopard.in.ua/)
+* [pgTuning](https://pgtune.leopard.in.ua/) help you tune the PostgreSQL configuration.
 
 Memory management
 * https://www.postgresql.org/docs/current/runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY
