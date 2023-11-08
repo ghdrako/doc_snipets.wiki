@@ -121,3 +121,27 @@ printf '%s' "$first_element" "${@/#/$delimiter}"
 }
 echo -n "String_Join '<>' \${myhash[@]} = " ; String_Join '<>' "${myhash[@]}"
 ```
+
+#### Word count
+```
+declare -A myhash
+# Read the word list into a hash from $WORD_FILE
+while read line; do
+(( myhash[$line]++ ))
+done < $WORD_FILE
+
+echo -e "\nUnique words from: $WORD_FILE"
+for key in "${!myhash[@]}"; do
+echo "$key"
+done | sort
+echo -e "\nWord counts, ordered by word, from: $WORD_FILE"
+for key in "${!myhash[@]}"; do
+printf "%s\t%d\n" $key ${myhash[$key]}
+done | sort
+echo -e "\nWord counts, ordered by count, from: $WORD_FILE"
+for key in "${!myhash[@]}"; do
+printf "%s\t%d\n" $key ${myhash[$key]}
+done | sort -k2,2n
+```
+
+
