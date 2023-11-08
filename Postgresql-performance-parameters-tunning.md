@@ -2,6 +2,13 @@ Tunning
 * https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server
 * https://pgtune.leopard.in.ua
 
+Tuning tools
+* [dbForge Studio for PostgreSQL](https://www.devart.com/dbforge/postgresql/studio/query-profiler.html) helps to identify productivity bottlenecks, and provides PostgreSQL performance tuning.
+* [postgresqltuner.pl](https://github.com/jfcoz/postgresqltuner) script can analyze the configuration and make tuning recommendations.
+* [PgBadger](https://pgbadger.darold.net/) analyse PostgreSQL logs to generate performance reports.
+* [pgMustard](https://www.pgmustard.com/) provides tuning advice based on EXPLAIN ANALYZE output.
+
+
 Memory management
 * https://www.postgresql.org/docs/current/runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY
 * https://www.enterprisedb.com/postgres-tutorials/how-tune-postgresql-memory
@@ -61,7 +68,41 @@ select current_setting('block_size');
 select p.*,case unit from pg_settings p where p.name in ('shared_buffers','wal_buffers','effective_cache_size','work_mem','maintenance_work_mem');
 
 ```
-#### shared_buffers
+### Local Memory Area
+In PostgreSQL, each backend process allocates local memory for query processing; each area is divided into sub-areas whose sizes are either fixed or variable.
+
+The sub-areas are as follow.
+#### work_mem
+The executor uses this area for sorting tuples by ORDER BY and DISTINCT operations. It also uses it for joining tables by merge-join and hash-join operations.
+
+This parameter specifies the amount of memory allocated for each worker process used for sorting and hashing. Increasing this value can improve query performance by allowing more data to be sorted or hashed in memory.
+
+The value of [work_mem](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-WORK-MEM) is used for complex sort operations, and defines the maximum amount of memory to be used for intermediate results, such as hash tables, and for sorting.
+
+Important to ensure that the  work_mem  value is not set too high - because the system will try to allocate  ``work_mem``  several times over for each concurrent sort operation.
+
+Because of this important caveat, it's ideal to **set the global value for  work_mem at a relatively low value, and then alter any specific queries themselves to use a higher  work_mem  value**:
+```
+SET LOCAL work_mem = '256MB';
+SELECT * FROM db ORDER BY LOWER(name);
+```
+
+#### maintenance_work_mem
+This parameter is used for some kinds of maintenance operations (VACUUM, REINDEX).
+
+While  work_mem  specifies how much memory is used for complex sort operations, [maintenance_work_mem](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-MAINTENANCE-WORK-MEM)  specifies how much memory is used for routine maintenance tasks, such as VACUUM, CREATE INDEX, and similar.
+
+Unlike  work_mem, however, only one of these maintenance operations can be executed at a time by a database session. As a result, most systems do not have many of these processes running concurrently, so it's typically safe to set this value much larger than work_mem, as the larger amounts of available memory could improve the performance of vacuuming and database dump restores.
+
+The default value for  maintenance_work_mem  is 64MB.
+
+#### Temp_buffers
+The executor uses this area for storing temporary tables
+
+### Shared Memory Area
+
+
+#### Shared buffer pool
 
 This parameter specifies the amount of memory allocated for shared memory buffers used for caching data. Increasing this value can improve read performance by reducing the frequency of disk reads.
 
@@ -70,6 +111,7 @@ PostgreSQL uses 'double buffering', meaning that PostgreSQL uses its own interna
 Generally speaking, the value for ``shared_buffers`` should be **roughly 25% of the total system RAM for a dedicated DB server**. The value for ``shared_buffers`` should never be set to reserve all of the system RAM for PostgreSQL. A value over 25% of the system RAM can be useful if, for example, it is set such that the entire database working set of data can fit in cache, as this would greatly reduce the amount of time reading from disk.
 
 #### wal_buffers
+WAL buffer is a buffering area of the WAL data before writing it to a persistent storage.
 
 Write-Ahead Logging (WAL) is a standard method for ensuring integrity of data. Much like in the shared_buffers setting, PostgreSQL writes WAL records into buffers and then these buffers are flushed to disk.
 
@@ -85,25 +127,15 @@ A conservative value for  effective_cache_size  would be 1/2 of the total memory
 
 If the value for effective_cache_size  is too low, then the query planner may decide not to use some indexes, even if they would help greatly increase query speed.
 
-#### work_mem
-This parameter specifies the amount of memory allocated for each worker process used for sorting and hashing. Increasing this value can improve query performance by allowing more data to be sorted or hashed in memory.
+#### Commit Log
+The, commit log (CLOG) keeps the states of all transactions, and is part of the concurrency control mechanism. The commit log is allocated to the shared memory and used throughout transaction processing.
 
-The value of [work_mem](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-WORK-MEM) is used for complex sort operations, and defines the maximum amount of memory to be used for intermediate results, such as hash tables, and for sorting.
+PostgreSQL defines the following four transaction states.
+* IN_PROGRESS
+* COMMITTED
+* ABORTED
+* SUB-COMMITTED
 
-Important to ensure that the  work_mem  value is not set too high - because the system will try to allocate  ``work_mem``  several times over for each concurrent sort operation.
-
-Because of this important caveat, it's ideal to **set the global value for  work_mem at a relatively low value, and then alter any specific queries themselves to use a higher  work_mem  value**:
-```
-SET LOCAL work_mem = '256MB';
-SELECT * FROM db ORDER BY LOWER(name);
-```
-#### maintenance_work_mem
-
-While  work_mem  specifies how much memory is used for complex sort operations, [maintenance_work_mem](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-MAINTENANCE-WORK-MEM)  specifies how much memory is used for routine maintenance tasks, such as VACUUM, CREATE INDEX, and similar.
-
-Unlike  work_mem, however, only one of these maintenance operations can be executed at a time by a database session. As a result, most systems do not have many of these processes running concurrently, so it's typically safe to set this value much larger than work_mem, as the larger amounts of available memory could improve the performance of vacuuming and database dump restores.
-
-The default value for  maintenance_work_mem  is 64MB.
 
 #### max_connections
 This parameter specifies the maximum number of concurrent connections allowed to the server. Increasing this value can improve scalability by allowing more clients to connect to the server simultaneously.
