@@ -43,3 +43,17 @@ sleep 3; echo 3
 echo 4
 EOF
 ```
+
+```
+# to process a large file by spliting it into smaller parts using xargs
+cat bigfile.txt | xargs -n 10000 -P 10 process_lines.sh
+```
+```
+# to execute multiple commands in parallel using parallel
+parallel ::: 'command1' 'command2' 'command3'
+```
+
+```
+LIST_OF_FILES=$(find . -name "*.txt")
+echo "$LIST_OF_FILES" | xargs -P 8 -I{} gzip -9 {}
+```
