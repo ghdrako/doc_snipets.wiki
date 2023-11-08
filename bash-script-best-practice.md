@@ -366,6 +366,28 @@ Two equivalent ways of writing from /dev/stdout to /dev/stderr.
 command 1>&2
 command >&2
 ```
+
+Simple logger
+```
+! /bin/bash
+
+#LOG FILE location
+log_file=/tmp/mylogfile.log
+
+#the LOG function
+LOG()
+{
+time=$(date '+%Y-%m-%d %H:%M:%S')
+echo "$time"" >>> "$1 >>${log_file}
+}
+
+message= echo "test logger message"
+#to send loggers to your log file use
+LOG "my message logged to my log file with timestamp = ""$message" 
+```
+
+* https://bashlogger.com/
+
 15. printf is preferable to echo
 ```
 error() {
