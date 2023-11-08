@@ -1,7 +1,9 @@
 * https://www.postgresql.org/docs/current/routine-vacuuming.html
 * https://www.crunchydata.com/blog/managing-transaction-id-wraparound-in-postgresql
 * https://cloud.google.com/blog/products/databases/monitor-transaction-id-utilization-in-cloud-sql-postgresql
-* https://cloud.google.com/solutions/optimizing-monitoring-troubleshooting-vacuum-operations-postgresql ( do porania pdf)
+* https://cloud.google.com/solutions/optimizing-monitoring-troubleshooting-vacuum-operations-postgresql ( do pobrania pdf)
+* https://www.depesz.com/2022/03/13/is-my-autovacuum-configured-properly/#more-4059
+
 
 [pg_repack](https://github.com/reorg/pg_repack) or [pg_squeeze](https://github.com/cybertec-postgresql/pg_squeeze) can compact tables without exclusive locks.
 
