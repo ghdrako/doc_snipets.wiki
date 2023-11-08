@@ -1,6 +1,11 @@
 ### Associative Arrays - since  Bash 4 was released
 
-### Bash map
+#### Declare
+```
+declare -A myhash # MUST do this, or `local -A` or `readonly -A`
+```
+
+#### Bash map
 ```
 declare -a score
 score[alex]="1"
