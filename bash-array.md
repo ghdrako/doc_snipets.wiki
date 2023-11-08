@@ -95,7 +95,7 @@ unset -v 'mylist[-1]' # bash v4.3+
 declare -p mylist
 ```
 #### Delete slice
-# Delete slices
+```
 echo -e "\nDelete element 2 using unset (dumped before and after):"
 declare -p mylist
 unset -v 'mylist[2]'
