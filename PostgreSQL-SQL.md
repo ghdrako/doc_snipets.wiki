@@ -28,7 +28,12 @@ select $$Maria’s dogs$$ As col; --If a string contains many single quotes or b
 ````
 select * from table where a ~ '...' or b ~ '...' or c ~ '...
 select u from pg_user u limit 1; -- Pg has ROW datatype(s) – basically single value which contains many fields 
+(akepka,16384,f,t,f,f,********,,)
 select u.* from pg_user u where u::text ~ '22';
+
+
+
+
 ````
 ### move data from table to other table
 ````
