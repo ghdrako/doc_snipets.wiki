@@ -15,7 +15,13 @@ printf "%-5s %-10s %-4s\n" ABC DEF GHI
 printf "%-5s %-10s %-4.2f\n" ABC DEF 12.3456
 ```
 
-
+``-v var`` option, assigns the output into a variable rather than displaying it, similar to sprintf in C. 
+```
+### Set a $today variable using -v
+$ printf -v today '%(%F)T' '-1'
+$ echo $today
+2021-08-13
+```
 
 #### cut -  extract fields with a specified delimiter  as well as a range of columns from an input stream
 ```
