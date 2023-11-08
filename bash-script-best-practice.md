@@ -210,10 +210,8 @@ case $a in
 esac
 }
 
-
-
-
-
+menu
+```
 
 4. Check that arguments are of the correct type
 Easy way to check if an argument is numeric
