@@ -29,7 +29,23 @@ $ SELECT pid, backend_type FROM pg_stat_activity ORDER BY backend_type, pid;
   87716 │ logical replication launcher
   87713 │ walwriter
 ```
+“Client backend" is basically your normal connection from application. All other connections are special processes that “do stuff":
+* archiver – runs archive_command (or it's equivalent in newer pgs)
+* autovacuum launcher – starts autovacuum workers when it's necessary to vacuum/analyze something
+* background writer – writes data to tables/indexes in the background
+* checkpointer handles [checkpoints](https://www.postgresql.org/docs/current/wal-configuration.html) – basically every now and then writing all modified data to table/index files
+* logical replication launcher – manages processes related to logical replication
+* walwriter – writes changes in data to WAL
 
+Aside from these you can also see:
+* autovacuum worker – actually does some vacuum/analyze work for autovacuum
+* logical replication worker – works on logical replication
+* parallel worker – special backend started by client backend where query is being processes in parallel
+* startup – applies WAL from somewhere, this is the process that is responsible for recovery and streaming/wal replication
+* walreceiver – receives wal stream from source in streaming replication setups
+* walsender – sends wal via stream to some replica
+
+You can also see some other types if you use specialized extensions.
 
 The ``pg_stat_activity`` is a view in the ``pg_catalog`` schema showing information related to the current activity of a process, such as the state, the current query, the start time of the query amongst others.
 
