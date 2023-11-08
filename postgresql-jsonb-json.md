@@ -188,3 +188,9 @@ allows jsonb data to be treated as a table and thus used in
 a FROM clause like other tabular data. Data can be selected from the
 jsonb using jsonpath expressions, and hoisted out of nested structures
 in the jsonb to form multiple rows, more or less like an outer join.
+
+#### SQL/JSON query functions
+* https://www.depesz.com/2022/04/01/waiting-for-postgresql-15-sql-json-query-functions/
+* JSON_EXISTS()
+* JSON_QUERY()
+* JSON_VALUE()
