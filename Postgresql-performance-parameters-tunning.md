@@ -8,8 +8,8 @@ Tuning tools
 * [PgBadger](https://pgbadger.darold.net/) analyse PostgreSQL logs to generate performance reports.
 * [pgMustard](https://www.pgmustard.com/) provides tuning advice based on EXPLAIN ANALYZE output.
 * [pgTuning](https://pgtune.leopard.in.ua/) help you tune the PostgreSQL configuration.
-* [ClusterControl](https://severalnines.com/product/clustercontrol)
-* [explain.depesz](http://explain.depesz.com/)
+* [ClusterControl](https://severalnines.com/product/clustercontrol) alternative to pgTuning
+* [explain.depesz](http://explain.depesz.com/) PostgreSQL's explain analyze made readable
 
 Memory management
 * https://www.postgresql.org/docs/current/runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY
