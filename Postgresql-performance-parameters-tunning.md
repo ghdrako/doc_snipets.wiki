@@ -7,7 +7,7 @@ Tuning tools
 * [postgresqltuner.pl](https://github.com/jfcoz/postgresqltuner) script can analyze the configuration and make tuning recommendations.
 * [PgBadger](https://pgbadger.darold.net/) analyse PostgreSQL logs to generate performance reports.
 * [pgMustard](https://www.pgmustard.com/) provides tuning advice based on EXPLAIN ANALYZE output.
-
+* [pgTuning](https://pgtune.leopard.in.ua/)
 
 Memory management
 * https://www.postgresql.org/docs/current/runtime-config-resource.html#RUNTIME-CONFIG-RESOURCE-MEMORY
@@ -73,6 +73,8 @@ In PostgreSQL, each backend process allocates local memory for query processing;
 
 The sub-areas are as follow.
 #### work_mem
+**work_mem can be applied to every subquery, so a query with 5 HASHJOINS might cost 5*work_mem**. And for worst-case scenarios, you should also think of multiple sessions consuming this amount (again a **reason to keep max_connections low**).
+
 The executor uses this area for sorting tuples by ORDER BY and DISTINCT operations. It also uses it for joining tables by merge-join and hash-join operations.
 
 This parameter specifies the amount of memory allocated for each worker process used for sorting and hashing. Increasing this value can improve query performance by allowing more data to be sorted or hashed in memory.
@@ -139,6 +141,10 @@ PostgreSQL defines the following four transaction states.
 
 #### max_connections
 This parameter specifies the maximum number of concurrent connections allowed to the server. Increasing this value can improve scalability by allowing more clients to connect to the server simultaneously.
+
+### Disk - tunning parameter
+``random_page_cost` is the cost for a seek+read on the disk. It is relative to the`` sequential_disk_cos``t, which is 1. The default (4) for ``random_page_cost`` is set too high for modern machines and network storage, normally it can be lowered to between 2 and 1.x. For SSD disks yould even set it to 1.0, since seeking is almost for free on SSDs.
+
 
 
 ### Query plan
