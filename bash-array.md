@@ -4,8 +4,28 @@ $ files=(~/*.jpg); cp "${files[@]}" /backups/
 ```
 
 ## Array
+#### Declare
+```
+# Declare a list
+# declare -a mylist # Can do this, or `local -a` or `readonly -a` or:
+mylist[0]='foo' # This both declares and assigns to mylist[0]
+# OR Both declares & assigns:
+#mylist=(foo bar baz three four "five by five" six)
+```
 
 #### Inicialize
+```
+# Push or assign, note the += and ()
+###mylist=(bar) # Would overwrite mylist[0]
+mylist+=(bar) # mylist[1]
+mylist+=(baz) # mylist[2]
+mylist+=(three four) # mylist[3] AND mylist[4]
+mylist+=("five by five") # mylist[5] Note spaces and quotes
+mylist+=("six") # mylist[6]
+# OR APPEND, note the "+" and we're assuming foo was already assigned
+#mylist+=(bar baz three four "five by five" six
+```
+
 ```
 # initialize the names array
 names[0]="john"
@@ -44,6 +64,50 @@ done
 echo "Total1: $total1"
 echo "Total2: $total2"
 ```
+
+#### Iterate over the values
+```
+echo -e "\nforeach \"\${!mylist[@]}\":"
+for element in "${!mylist[@]}"; do
+  echo -e "\tElement: $element; value: ${mylist[$element]}"
+done
+```
+#### Slice array - subset
+```
+echo -e "\nStart from element 5 and show a slice of 2 elements:"
+printf "%q|" "${mylist[@]:5:2}"
+```
+#### Shift first element
+```
+echo -e "\nShift FIRST element [0] (dumped before and after):"
+declare -p mylist | $FORMAT # Display before
+mylist=("${mylist[@]:1}") # First element, needs quotes
+#mylist=("${mylist[@]:$count}") # First #count elements
+declare -p mylist | $FORMAT # Display after
+```
+
+#### Pop last element
+```
+echo -e "\nPop LAST element (dumped before and after):"
+declare -p mylist | $FORMAT
+unset -v 'mylist[-1]' # bash v4.3+
+#unset -v "mylist[${#mylist[*]}-1]" # Older
+declare -p mylist
+```
+#### Delete slice
+# Delete slices
+echo -e "\nDelete element 2 using unset (dumped before and after):"
+declare -p mylist
+unset -v 'mylist[2]'
+declare -p mylist
+```
+#### Delete the entire list
+```
+unset -v 'mylist'
+```
+
+
+
 
 #### Inicialize from file
 ```
