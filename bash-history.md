@@ -17,4 +17,38 @@ command. For example, if the previous command was ls
 /home/alice/Desktop, typing rm !$ would delete the file or
 directory listed as the last argument (/home/alice/Desktop
 in this case).
+```
+$ echo $HISTSIZE
+1000
+$ echo $HISTFILESIZE
+1000
+```
+To change those limits, edit ~/.bashrc file and add:
+```
+HISTSIZE=20000
+HISTFILESIZE=20000
+```
 
+#### Unlimited history
+```
+.bashrc:
+
+# Eternal bash history.
+# ---------------------
+# Undocumented feature which sets the size to "unlimited".
+# http://stackoverflow.com/questions/9457233/unlimited-bash-history
+export HISTFILESIZE=
+export HISTSIZE=
+export HISTTIMEFORMAT="[%F %T] "
+# Change the file location because certain bash sessions truncate .bash_history file upon close.
+# http://superuser.com/questions/575479/bash-history-truncated-to-500-lines-on-each-login
+export HISTFILE=~/.bash_eternal_history
+# Force prompt to write history after every command.
+# http://superuser.com/questions/20900/bash-history-loss
+PROMPT_COMMAND="history -a; $PROMPT_COMMAND"
+
+```
+adding current history
+```
+cat ~/.bash_history >>~/.bash_eternal_history
+```
