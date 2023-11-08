@@ -92,7 +92,7 @@ The value of [work_mem](https://www.postgresql.org/docs/current/runtime-config-r
 
 Important to ensure that the  work_mem  value is not set too high - because the system will try to allocate  ``work_mem``  several times over for each concurrent sort operation.
 
-Because of this important caveat, it's ideal to set the global value for  work_mem at a relatively low value, and then alter any specific queries themselves to use a higher  work_mem  value:
+Because of this important caveat, it's ideal to **set the global value for  work_mem at a relatively low value, and then alter any specific queries themselves to use a higher  work_mem  value**:
 ```
 SET LOCAL work_mem = '256MB';
 SELECT * FROM db ORDER BY LOWER(name);
