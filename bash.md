@@ -66,6 +66,58 @@ Variables that the shell provides for you:
 * ``PS1``: Contains a string that describes the format of your shell prompt.
 * ``TMPDIR``: Contains the directory that is used to store temporary files (by the shell). 
 
+
+
+#### RANDOM
+* https://tldp.org/LDP/abs/html/randomvar.html
+```
+# $RANDOM returns a different random integer at each invocation.
+# Nominal range: 0 - 32767 (signed 16-bit integer).
+
+
+RANGE=500
+echo
+number=$RANDOM
+let "number %= $RANGE"
+#           ^^
+echo "Random number less than $RANGE  ---  $number"
+echo
+
+
+FLOOR=200
+number=0   #initialize
+while [ "$number" -le $FLOOR ]
+do
+  number=$RANDOM
+done
+echo "Random number greater than $FLOOR ---  $number"
+echo
+
+# Combine above two techniques to retrieve random number between two limits.
+number=0   #initialize
+while [ "$number" -le $FLOOR ]
+do
+  number=$RANDOM
+  let "number %= $RANGE"  # Scales $number down within $RANGE.
+done
+echo "Random number between $FLOOR and $RANGE ---  $number"
+echo
+```
+
+
+
+
+```
+# Loop, and randomly pick elements out of the list
+range="${#mylist[@]}"
+for ((i=0; i<35; i++)); do
+  random_element="$(( $RANDOM % $range ))"
+  echo "${mylist[$random_element]}" >> $WORD_FILE
+done
+```
+
+
+
 ### Variable Types
 * Array: declare -a variable: The variable is an array of strings.
 * Associative array: declare -A variable: The variable is an associative array of strings (bash 4.0 or higher).
