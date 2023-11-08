@@ -1,3 +1,5 @@
+* https://www.depesz.com/2022/03/31/waiting-for-postgresql-15-add-support-for-merge-sql-command/
+
 Starting from PostgreSQL 15 preferable to use the MERGE statement as it is present in SQL 2003 ANSI.
 
 ```
