@@ -1,5 +1,6 @@
 * https://www.gnu.org/software/bash/manual/bash.html#Shell-Functions
-
+As with a bash keyword or builtin, the shell **doesn’t need to create a separate process to run the function**. That
+makes a function **more efficient **than calling a separate command binary or shell script.
 
 ```
 function_name () {
@@ -131,6 +132,28 @@ greeting "Joe"
 Output
 Hello Joe
 ```
+
+Show all arguments
+```
+function Tell_All {
+echo "You called $FUNCNAME"
+echo "The $# args supplied are:"
+for arg in "$@"; do
+echo "$arg"
+done
+}
+```
+
+### Array FUNCNAME
+. There is an array variable named ``FUNCNAME`` that holds the call stack of the functions that have been invoked. Element
+0 is always the **current function**, so just use ``$FUNCNAME`` (since using the** array name**
+**without an index always returns the first element**, i.e., the one at index zero). That’s useful in a debugging prompt
+```
+function f1 {
+echo "You called $FUNCNAME"
+}
+
+
 
 ### Functions
 ```
