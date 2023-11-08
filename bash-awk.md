@@ -13,6 +13,7 @@ cat esextrac10a.txt|awk '{ print length }'|grep -v 1600
 ```
 # running accumulators for multiple types of things - how many processes each user has
 ps aux|awk '{count[$1]++} END { for (u in count) { print u, ": ", count[u]}}'
+num_lines=$(wc -l $file | awk '{print $1}')
 ```
 ```
 #!/usr/bin/awk -f
