@@ -1,4 +1,5 @@
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-vacume
+* https://www.depesz.com/2011/07/14/write-ahead-log-understanding-postgresql-conf-checkpoint_segments-checkpoint_timeout-checkpoint_warning/
 
 #### Why WAL growing
 * https://www.depesz.com/2011/07/14/write-ahead-log-understanding-postgresql-conf-checkpoint_segments-checkpoint_timeout-checkpoint_warning/
