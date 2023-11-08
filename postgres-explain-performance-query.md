@@ -1,3 +1,5 @@
+* https://www.depesz.com/tag/unexplainable/
+
 The first row in the plan is always a node, and the other node rows are indented to the right and have an arrow
 as a prefix **(->)**. The other lines in the plan provide information about the node they are **under**;
 therefore, in the preceding example, the Sort Key row is additional information to the Sort node.
