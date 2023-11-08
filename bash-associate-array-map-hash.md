@@ -5,7 +5,21 @@
 declare -A myhash # MUST do this, or `local -A` or `readonly -A`
 ```
 
-#### Bash map
+#### Assign
+```
+# Assign to it, note no "+"
+###myhash=(bar) # Error: needs subscript when assigning associative array
+myhash[a]='foo' # Insertion 1, not 0...sort of
+myhash[b]='bar' # Insertion 2
+myhash[c]='baz' # Insertion 3
+myhash[d]='three' # 4 Different than our list example
+myhash[e]='four' # Insertion 5, note, not 4
+myhash[f]='five by five' # 6 Note spaces
+myhash[g]='six' # Insertion 7
+# OR
+#myhash=([a]=foo [b]=bar [c]=baz [d]="three" [e]="four" [f]="five by five" [g]="six")
+```
+
 ```
 declare -a score
 score[alex]="1"
