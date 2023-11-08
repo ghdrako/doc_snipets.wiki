@@ -50,6 +50,10 @@ The find command supports the ``-exec`` option that allows arbitrary commands to
 find ./foo -type f -name "*.txt" -exec rm {} \; 
 find ./foo -type f -name "*.txt" | xargs rm
 ```
+Use xargs to pass all three file names to the rm command, which deletes them all at once.
+```
+echo "file1.txt file2.txt file3.txt" | xargs rm
+```
 
 Clearly using xargs is far more efficient. In fact [several](https://danielmiessler.com/blog/linux-xargs-vs-exec/) [benchmarks](https://www.everythingcli.org/find-exec-vs-find-xargs/) suggest using xargs over exec {} is six times more efficient.
 ### print commands that are executed
