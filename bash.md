@@ -347,6 +347,16 @@ fi
 [[ -n STRING ]]        # Not empty string
 [[ STRING =~ STRING ]] # Regular expression match
 ```
+
+```
+# Is the length of the variable zero? i.e., empty or null
+if [[ -z "$VAR" ]]; then
+echo empty
+fi
+```
+
+
+
 ```
 #File Conditions
 [[ -f FILE ]] # Is a file
