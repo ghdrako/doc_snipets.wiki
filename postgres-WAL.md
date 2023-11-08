@@ -1,5 +1,38 @@
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-vacume
 
+#### Why WAL growing
+* https://www.depesz.com/2011/07/14/write-ahead-log-understanding-postgresql-conf-checkpoint_segments-checkpoint_timeout-checkpoint_warning/
+normally, PostgreSQL will keep this directory to be between [min_wal_size](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-MIN-WAL-SIZE) and [max_wal_size](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-MAX-WAL-SIZE).
+
+Additionally, Pg checks value of [wal_keep_size](https://www.postgresql.org/docs/current/runtime-config-replication.html#GUC-WAL-KEEP-SIZE). This can be set to arbitrarily large value, but whatever it will be set to, it will be static, so while it can explain why wal dir is large, it can't explain why it's growing.
+
+Generally there are three cases that cause it:
+* archiving is failing
+```
+SELECT pg_walfile_name( pg_current_wal_lsn() ), * FROM pg_stat_archiver \gx
+```
+Most important ``pg_walfile_name``, which is name of current wal file, and ``last_archived_wal``. 
+Example 1
+```
+pg_walfile_name 00000001000123D100000076
+last_archived_wal 00000001000123D10000006E
+```
+In this case we have 8 wal segments of difference, and since you can't archive current wal (because it's being written to), it looks that we have archive lag of 7.Each file is **16MB**, so my archiving lag on this system is/was 112MB.
+
+Example 2
+```
+pg_walfile_name 000000020000C6AE00000000
+last_archived_wal 000000020000C6AD000000FF
+```
+do to hex math, you first change “000000020000C6AE00000000" to “000000020000C6AE00" and “000000020000C6AD000000FF" to “000000020000C6ADFF", and then subtract them from each other.
+
+Check [logs](https://www.depesz.com/2021/03/05/starting-with-pg-where-are-logs/) of PostgreSQL, or the tool you use for archiving.
+
+* archiving is slow
+* replication slots
+
+
+
 
 Config
 ```
