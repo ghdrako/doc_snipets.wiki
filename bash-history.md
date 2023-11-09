@@ -43,6 +43,7 @@ PROMPT_COMMAND='history -w'
 ```
 
 * ``ignoredups`` causes lines which match the previous history entry to not be saved.
+* ``erasedups``  causes all previous lines matching the current line to be removed from the history list before that line is saved
 
 #### Unlimited history
 ```
