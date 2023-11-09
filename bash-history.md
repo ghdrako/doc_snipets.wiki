@@ -42,7 +42,7 @@ HISTCONTROL=ignoreboth:erasedups
 PROMPT_COMMAND='history -w'
 ```
 
-* 'ignoredups' causes lines which match the previous history entry to not be saved.
+* ``ignoredups`` causes lines which match the previous history entry to not be saved.
 
 #### Unlimited history
 ```
