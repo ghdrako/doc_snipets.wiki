@@ -22,3 +22,4 @@ Click on the "insert column before or after" buttons.
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/a2153edc-958e-4fd5-9db7-c14f66059dae)
 
+But Alt-Ctrl-Arrows worked like a charm!!
