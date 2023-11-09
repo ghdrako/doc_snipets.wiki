@@ -11,7 +11,7 @@ mount |grep sdb1
 # Edit the /etc/fstab file to  make this mount permanent, which means that it will survive a system reboot.
 UUID=ca2701e0-3e75-4930-b14e-d83e19a5cffb /opt/software xfs defaults 0 0
 #  alter the permissions of /opt/software to allow users to access it or create subdirectories with appropriate permissions.
-
+```
 
 ### Check disk
 ```
