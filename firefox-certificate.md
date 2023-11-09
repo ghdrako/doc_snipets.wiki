@@ -4,8 +4,8 @@ In Firefox, go to Preferences -> Privacy & Security -> Certificates -> View Cert
 
 
 In order to trust a business proxy, you can manually import the signing certificate. Firefox can do that if you change this setting temporarily:
-(1) In a new tab, type or paste about:config in the address bar and press Enter/Return. Click the button promising to be careful or accepting the risk.
-(2) In the search box above the list, type or paste root and pause while the list is filtered
-(3) Double-click the security.enterprise_roots.enabled preference to switch the value from false to true
+* In a new tab, type or paste ``about:config`` in the address bar and press Enter/Return. Click the button promising to be careful or accepting the risk.
+* In the search box above the list, type or paste ``root`` and pause while the list is filtered
+* Double-click the ``security.enterprise_roots.enabled`` preference to switch the value from ``false`` to ``true``
 
 Once Firefox trusts your proxy, I suggest flipping that back to false to keep Firefox isolated from possible fraudulent certificates injected into the Windows certificate store.
