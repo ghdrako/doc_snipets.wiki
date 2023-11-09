@@ -37,9 +37,12 @@ not store duplicate history commands
 ```
 HISTCONTROL=erasedups
 ```
+```
+HISTCONTROL=ignoreboth:erasedups
+PROMPT_COMMAND='history -w'
+```
 
-
-
+* 'ignoredups' causes lines which match the previous history entry to not be saved.
 
 #### Unlimited history
 ```
@@ -64,3 +67,6 @@ adding current history
 ```
 cat ~/.bash_history >>~/.bash_eternal_history
 ```
+
+
+
