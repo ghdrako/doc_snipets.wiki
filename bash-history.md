@@ -23,12 +23,14 @@ command. For example, if the previous command was ls
 directory listed as the last argument (/home/alice/Desktop
 in this case).
 
-#### clear Bash history
+#### Clear Bash history
 ``history -d N ``  delete a specific entry where N is the number of the command or a range of numbers.
 ```
 history -d 2-4 # deletes commands 2, 3, and 4 from our history
 ```
 
+
+#### HISTSIZE
 
 ```
 $ echo $HISTSIZE
@@ -41,6 +43,9 @@ To change those limits, edit ~/.bashrc file and add:
 HISTSIZE=20000
 HISTFILESIZE=20000
 ```
+
+#### HISTCONTROL
+
 not store duplicate history commands
 ```
 HISTCONTROL=erasedups
