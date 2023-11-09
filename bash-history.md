@@ -48,6 +48,10 @@ PROMPT_COMMAND='history -w'
 * ``ignoreboth`` is shorthand for ``ignorespace`` and ``ignoredups``
 
 
+#### HISTFILE
+The default value is ~/.bash_history.  If unset, the  command  history  is  not saved when a shell exits.
+
+
 #### Unlimited history
 ```
 .bashrc:
