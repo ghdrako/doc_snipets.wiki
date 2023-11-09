@@ -44,6 +44,7 @@ PROMPT_COMMAND='history -w'
 
 * ``ignoredups`` causes lines which match the previous history entry to not be saved.
 * ``erasedups``  causes all previous lines matching the current line to be removed from the history list before that line is saved
+* ``ignorespace`` lines which begin with a space character are not saved in the history list
 
 #### Unlimited history
 ```
