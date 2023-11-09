@@ -35,6 +35,8 @@ history -c     # clear the history buffer
 cat /dev/null > ~/.bash_history # clear file
 ```
 
+### Configuring Bash history settings with .bashrc
+
 #### HISTSIZE
 
 ```
