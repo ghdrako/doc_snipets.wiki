@@ -38,7 +38,6 @@ cat /dev/null > ~/.bash_history # clear file
 ### Configuring Bash history settings with .bashrc
 
 #### HISTSIZE
-
 ```
 $ echo $HISTSIZE
 1000
@@ -52,21 +51,18 @@ HISTFILESIZE=20000
 ```
 
 #### HISTCONTROL
-
-not store duplicate history commands
-```
-HISTCONTROL=erasedups
-```
-```
-HISTCONTROL=ignoreboth:erasedups
-PROMPT_COMMAND='history -w'
-```
-
 * ``ignoredups`` causes lines which match the previous history entry to not be saved.
 * ``erasedups``  causes all previous lines matching the current line to be removed from the history list before that line is saved
 * ``ignorespace`` lines which begin with a space character are not saved in the history list
 * ``ignoreboth`` is shorthand for ``ignorespace`` and ``ignoredups``
 
+```
+HISTCONTROL=erasedups  # not store duplicate history commands
+```
+```
+HISTCONTROL=ignoreboth:erasedups
+PROMPT_COMMAND='history -w'
+```
 
 #### HISTFILE
 The default value is ``~/.bash_history``. If unset, the  command  history  is  not saved when a shell exits.
