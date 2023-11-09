@@ -3,6 +3,18 @@
 * https://ss64.com/bash/history.html
 
 
+
+Bash history keyboard shortcut | Description
+-- | --
+↑ key | Scroll backwards through bash history
+↓ key | Scroll forward through bash history
+ctrl+R | Search for commands in your bash history
+ctrl+O | Run a command you found using a ctrl+R search
+ctrl+G | Exit a crtl+R search
+
+
+
+
 * ``history``: This is a Bash command that allows you to view
 the history list of previously executed commands. Typing
 history in the terminal will display a list of commands, along
