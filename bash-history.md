@@ -22,6 +22,14 @@ command. For example, if the previous command was ls
 /home/alice/Desktop, typing rm !$ would delete the file or
 directory listed as the last argument (/home/alice/Desktop
 in this case).
+
+#### clear Bash history
+``history -d N ``  delete a specific entry where N is the number of the command or a range of numbers.
+```
+history -d 2-4 # deletes commands 2, 3, and 4 from our history
+```
+
+
 ```
 $ echo $HISTSIZE
 1000
