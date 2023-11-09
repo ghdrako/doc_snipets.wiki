@@ -50,6 +50,12 @@ HISTSIZE=20000
 HISTFILESIZE=20000
 ```
 
+#### HISTIGNORE
+```
+HISTIGNORE='sudo *':'echo w*' # ignore any sudo commands or any commands where echo is followed by a w
+```
+
+
 #### HISTCONTROL
 * ``ignoredups`` causes lines which match the previous history entry to not be saved.
 * ``erasedups``  causes all previous lines matching the current line to be removed from the history list before that line is saved
