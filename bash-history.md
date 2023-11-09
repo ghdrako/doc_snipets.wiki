@@ -70,6 +70,12 @@ HISTCONTROL=ignoreboth:erasedups
 PROMPT_COMMAND='history -w'
 ```
 
+To immediately persist commands to your ~/.bash_history file, you can add this to ~/.bashrc:
+```
+PROMPT_COMMAND='history -a'
+```
+
+
 #### HISTFILE
 The default value is ``~/.bash_history``. If unset, the  command  history  is  not saved when a shell exits.
 
