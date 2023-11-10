@@ -28,3 +28,4 @@
 * follow up - pociagnac dalej watek, rozszerzyc
 * augmenting - rozszerzac,powiekszac  augumenting realiti
 * sofisticated - wyszukany,wyrafinowany
+* neglected - zaniedbywac
