@@ -57,6 +57,22 @@ key1:
 
 
 #### YAML Hashes
+Dictionaries are mappings that are used to map key-value pairs. In YAML, dictionaries can be represented using **flow mapping and block mapping** syntaxes. 
+
+In a block mapping dictionary, the key and value pairs are represented using a colon syntax. 
+```
+MyDatabase:
+  hostname: localhost
+  port: 1234
+  username: admin
+  password: xxx
+```
+In a flow mapping dictionary, the key and value pairs are separated by a comma, and entire pairs are enclosed in {} characters.
+```
+MyDatabase: {hostname: localhost ,port: 1234 ,username: admin ,password: xxx}
+```
+
+
 
 Nested hash
 ```
