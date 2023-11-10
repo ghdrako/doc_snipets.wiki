@@ -27,6 +27,23 @@ root/
 ├─ README.md
 
 ```
+* **Analyses folder** is a place where you can store things that need to be saved, but aren’t necessarily part of your data model. dbt compiles everything that is stored in this directory, but it does not execute as part of your run or build. We view this as more of a **sandbox area** where Analysts can archive, create, and share queries used outside your core model, but still take advantage of source control and referencing other models.
+
+* **dbt_packages** folde is where these packages materialize in your project. You will need to add an entry into your ``packages.yml`` file to include the package and then use the dbt deps command to materialize it. Once you do that, then models built using the package will become usable in your project. There are packages that contain macros (a.k.a. functions) to simplify transformations that may require complicated SQL, and there are packages built for specific datasets that model the data for you. You can check GitHub for them, the dbt Slack community, or you can check https://hub.getdbt.com/ for the list acknowledged by dbt Labs.
+
+* **Logs folder** - is a directory within your dbt project that is used to store log files. Log files contain information about the progress and
+results of your dbt runs, including any errors or warning messages that are generated and can be helpful when troubleshooting failures.
+
+* **Macros folder** store macros. Macros are pieces of code that can be reused multiple times throughout your project. They are synonymous with functions in other programming languages and are written using Jinja.
+
+* **Models folder** is the main location for your data transformations in your dbt project and will be where you spend most of your time. Inside this folder, you will create single files that contain logic as part of the process to transform raw data into your final data state. You will usually have several subdirectories that exist within this folder that could include parts of the transformation process such as staging, marts, and intermediate.
+
+* **seed folder** is a directory within your dbt project that contains seed data. Seed data is data that can be loaded into your target database before dbt runs any of your models. This data is typically used to populate lookup tables or to provide reference data for your analytics. It should only be used for small sets of static data that may not live in a table in a source database, but still needs to be referenced. For example, you may have a CSV file that contains a list of countries and their country code that you need to reference throughout your models. This list will be small and unlikely to change very often, so you could store it in a seed file rather than your source database.
+
+
+
+
+
 
 #### dbt_project.yml
 This file must be in the root of the project, and it is the main configuration file for your project, containing pertinent information for DBT properly operate. Project default configurations will be stored here, and all objects will inherit from it unless overridden at the model level.
