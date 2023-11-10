@@ -1,4 +1,5 @@
 * https://developer.hashicorp.com/vault/docs/concepts/seal
+* https://github.com/hashicorp/vault/blob/main/CHANGELOG.md
 
 
 Notes
