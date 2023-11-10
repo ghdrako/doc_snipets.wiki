@@ -39,14 +39,23 @@ Simple sequence
 ---
 ```
 
-
-
 Sequence of sequences
 ```
  my_list_of_lists:
    - [1, 2, 3]
    - [4, 5, 6]
 ```
+#### YAML Array
+YAML array is a list of similar values nested under a key that’s represented by a name. Each value starts with a hyphen symbol followed by a space. 
+```
+key1:
+  - value 1
+  - value 2
+  - value 3
+
+```
+
+
 #### YAML Hashes
 
 Nested hash
