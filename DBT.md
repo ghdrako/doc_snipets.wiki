@@ -44,11 +44,11 @@ models:
 
 #### packages.yml
 Packages are standalone DBT projects that tackle specific problems and can be reused and shared across organizations. They are projects with models and macros; by adding them to your project, those models and macros will become part of it.
-To access those packages, initially, you need to define them in the packages.yml file. The detailed steps are as follows:
-* First, you must ensure that the packages.yml file is in your DBT project. If not, please create it at the same level as your
-dbt_project.yml file;
-* Inside the DBT packages.yml file, define the packages you want to have available for use inside your DBT project. You can install packages from sources like DBT hub, Git repositories, such as GitHub or GitLab, or even packages you have stored locally. 
-* Finally, just run dbt deps to install the defined packages. Unless you configure differently, by default, those packages get installed in the dbt_packages directory.
+To access those packages, initially, you need to define them in the ``packages.yml`` file. The detailed steps are as follows:
+* First, you must ensure that the ``packages.yml`` file is in your DBT project. If not, please create it at the same level as your
+``dbt_project.yml`` file;
+* Inside the DBT ``packages.yml`` file, define the packages you want to have available for use inside your DBT project. You can install packages from sources like DBT hub, Git repositories, such as GitHub or GitLab, or even packages you have stored locally. 
+* Finally, just run ``dbt deps`` to install the defined packages. Unless you configure differently, by default, those packages get installed in the dbt_packages directory.
 Example 2-6. packages.yml - syntax used to install it from the DBT hub, Git, or locally.
 ```
 packages:
