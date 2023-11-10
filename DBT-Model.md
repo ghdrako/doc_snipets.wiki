@@ -24,6 +24,16 @@ logistics, customer service, etc.
 dbt run
 dbt run --full-refresh # need in BigQuery
 ```
+The four different model types:
+* Table
+* View (default)
+* Ephemeral
+* Incremental
+
+Ephemeral models are essentially just CTEs (common table expressions) in SQL. They do not exist anywhere on the database and can only be referenced within dbt. 
+
+Incremental models materialize as a table; however, they are configured to allow dbt to insert or update records since the last time dbt ran. This is useful when you are working with large volumes of data and you don’t want to have to reload it every time. You are still limited to only writing SELECT statements; however, dbt compiles that into the commands that need to be run. In other systems, you would need to write the UPSERT or MERGE logic, but dbt makes it simple for you. 
+
 By default, DBT materializes your models, inside your data platform, as views. The same applies to models that are materialized as views. Just change table to view. It might be redundant, but it allows you to give transparency and visibility of the actual intentions.
 Example 2-12. Materialization config inside the model file. Example
 stg_jaffle_shop_customers model.sql.
