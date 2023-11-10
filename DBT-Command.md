@@ -9,3 +9,16 @@ dbt snapshot | This command is used to take a snapshot of your source data. Snap
 dbt seed | This command is used to load seed data into your target database. Seed data is a set of reference data that is loaded into your database before your models are built. It is typically used to populate lookup tables or provide reference data for analytics.
 dbt show | This command allows you to preview results of a model, test, analysis, or SQL query directly from the terminal window.
 dbt source freshness | This command is used to evaluate whether your source tables are stale or not based on configurations in your sources.yml file.
+
+### dbt Core Commands
+The following are the list of commands that are only supported by dbt Core:
+Command | Descrittion
+------- | ---------------
+dbt clean | This command is used to clean up the target folder and dbt_project directory. It is useful when you want to start fresh with
+a new build.
+dbt debug | This is used to test the database connection and return information that can be used for debugging.
+dbt init | This command initializes a new dbt project when working in dbt Core.
+dbt list | This command is used to list resources defined in your project.
+dbt parse | This command is used to parse and validate the contents of your project. If you have syntax errors, the command will fail.
+dbt docs generate | This command is used to generate documentation for your dbt project. It creates a set of HTML files that contain information about your models, including their structure, dependencies, and source data.
+dbt docs serve | This command is used to serve your documentation locally and open the documentation site using your default browser.
