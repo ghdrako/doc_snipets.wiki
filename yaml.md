@@ -109,7 +109,7 @@ Note that YAML heredocs are the way to escape special characters:
 There is a good online previewer for the different heredoc modes: https://yaml-multiline.info/
 Multiple Documents
 
-A YAML file can have multiple documents, this is why every document needs to start with a “—” line
+A YAML file can have multiple documents, this is why every document needs to start with a ``—`` line
 ```
  ---
  content: doc1
