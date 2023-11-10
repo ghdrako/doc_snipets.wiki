@@ -2,7 +2,7 @@
 * https://github.com/hashicorp/vault/blob/main/CHANGELOG.md - wersje
 
 Java driver
-* https://bettercloud.github.io/vault-java-driver/javadoc/com/bettercloud/vault/Vault.html
+* https://github.com/BetterCloud/vault-java-driver
 * https://www.hashicorp.com/resources/how-to-use-vault-with-spring-applications
 * https://bettercloud.github.io/vault-java-driver/javadoc/com/bettercloud/vault/Vault.html
 
