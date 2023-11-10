@@ -1,8 +1,10 @@
 * https://developer.hashicorp.com/vault/docs/concepts/seal
 * https://github.com/hashicorp/vault/blob/main/CHANGELOG.md - wersje
 
-
-
+Java driver
+* https://bettercloud.github.io/vault-java-driver/javadoc/com/bettercloud/vault/Vault.html
+* https://www.hashicorp.com/resources/how-to-use-vault-with-spring-applications
+* https://bettercloud.github.io/vault-java-driver/javadoc/com/bettercloud/vault/Vault.html
 Notes
 
 ```
