@@ -119,6 +119,28 @@ allowing you to calculate quantiles from them. For example, you can use
 histograms to calculate the 0.9 quantile (which is also known as the 90th
 percentile) latency.
 
+### Selectors
+Limiting by labels is done using **selectors**.
+
+For example:
+```
+process_resident_memory_bytes{job="node"}
+```
+is a selector that will return all time series with the name ``process_resident_ memory_bytes`` and a ``job`` label of ``node``. This particular selector is most properly called an _instant vector selector_, as it returns the values of the given time series at a given instant. _Vector_ here basically means a one-dimensional list, as a selector can return zero or more time series, and each time series will have one sample. The ``job="node"`` is called a _matcher_, and you can have many matchers in one selector that are ANDed together.
+#### Matchers
+There are four matchers ``=,!=,=~,!~``
+Example
+```
+job=~"n.*"
+```
+Example multiple matchers
+```
+node_filesystem_size_bytes{job="node",mountpoint=~"/run/.*",mountpoint!~"/run/user/.*"}
+```
+Internally, the metric name is stored in a label called ``__name__`` so ``process_resident_ memory_bytes{job="node"}`` is syntactic sugar for ``{name="process_resident_memory_bytes",job="node"}``.
+
+The selector ``{}`` returns an error, which is a safety measure to avoid accidentally returning all the time series inside the Prometheus server as that could be expensive. To be more precise, at least one of the matchers in a selector must not match the empty string. So ``{foo=""}`` and
+``{foo=~".*"}`` will return an error, while ``{foo="",bar="x"}``,``{foo!=""}``, or ``{foo=~".+"}`` are permitted.
 
 ### Storage
 Prometheus storage design is a combination of an index implementation using posting lists for all currently stored labels with their values, and its own time series data format.
