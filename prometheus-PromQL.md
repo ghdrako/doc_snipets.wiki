@@ -127,12 +127,35 @@ For example:
 process_resident_memory_bytes{job="node"}
 ```
 is a selector that will return all time series with the name ``process_resident_ memory_bytes`` and a ``job`` label of ``node``. This particular selector is most properly called an _instant vector selector_, as it returns the values of the given time series at a given instant. _Vector_ here basically means a one-dimensional list, as a selector can return zero or more time series, and each time series will have one sample. The ``job="node"`` is called a _matcher_, and you can have many matchers in one selector that are ANDed together.
+
+#### Selector type
+* Label matchers
+* Instant vectors
+* Range vectors
+
 #### Matchers
-There are four matchers ``=,!=,=~,!~``
+Matchers are employed to restrict a query search to a specific set of label values. Four available label matcher operators: ``=, !=, =~, and !~``
 Example
 ```
 job=~"n.*"
 ```
+
+Example
+```
+mode="idle", mode="iowait", mode="irq", mode="nice", mode="softirq", mode="steal", mode="user", mode="system"
+
+node_cpu_seconds_total{cpu="0"}
+node_cpu_seconds_total{cpu!="0"}
+```
+Operators ``=~ and !~`` are PromQL matchers for this operation and they both accept RE2 type regex syntax. 
+```
+node_cpu_seconds_total{mode=~"(system|user)"}
+```
+Prometheus provides a way to negate the regex matcher, by using ``!~``. This matcher excludes results that match the expression and allows all the remaining time series.
+```
+node_cpu_seconds_total{mode!~"(system|user)"}
+```
+
 Example multiple matchers
 ```
 node_filesystem_size_bytes{job="node",mountpoint=~"/run/.*",mountpoint!~"/run/user/.*"}
@@ -141,6 +164,111 @@ Internally, the metric name is stored in a label called ``__name__`` so ``proces
 
 The selector ``{}`` returns an error, which is a safety measure to avoid accidentally returning all the time series inside the Prometheus server as that could be expensive. To be more precise, at least one of the matchers in a selector must not match the empty string. So ``{foo=""}`` and
 ``{foo=~".*"}`` will return an error, while ``{foo="",bar="x"}``,``{foo!=""}``, or ``{foo=~".+"}`` are permitted.
+
+
+#### Instant vectors
+Instant vector selectors are named as such because they return a list of samples, relative to the query evaluation time, for the time series that match them. This list is called an instant vector, as it's a result at a given instant. A sample is a data point of a time series, composed of a value and a timestamp. This timestamp, in most cases, reflects the time when the scrape occurred and that value was ingested, with the exception of metrics pushed to the Pushgateway, which, due to their nature, will never have timestamps. However, if functions are applied or operations are performed on the time series, the timestamp for the instant vector samples will reflect the query time and not the ingested time.
+
+The way instant vectors operate – by only returning the most recent samples relative to query time that match the selector - means that Prometheus will not return time series that are considered stale. A stale marker (a special kind of sample that marks that time series as stale) is inserted when either the originating target disappears from the discovery mechanism, or if they are not present in the scrape after the last successful one where they existed. A time series with a stale marker as its last sample will not be returned when using instant vector selectors.
+
+Every example in the Label Matchers section was an instant vector selector, and so every result was an instant vector.
+
+
+#### Range vectors
+A range vector selector is similar to an instant vector selector, but it returns a set of samples for a given time range, for each time series that matches it. 
+
+To define a range vector selector query, you have to set an instant vector selector and append a range using square brackets ``[ ]``.
+
+Range vectors are always used with the rate function, for example:
+```
+rate(process_cpu_seconds_total[1m])
+```
+DURATIONS
+Abbreviation | Unit
+-- | --
+s | Seconds
+m | Minutes
+h | Hours
+d | Days
+w | Weeks
+y | Years
+
+Example
+```
+http_requests_total{code="200"}[2m]
+```
+
+#### Subqueries
+```
+max_over_time(rate(http_requests_total{handler="/health", instance="172.17.0.9:8000"}[5m])[1h:1m])
+```
+
+Component | Description
+rate(http_requests_total{handler="/health", instance="172.17.0.9:8000"}[5m]) | The inner query to be run, which in this case is aggregating five minutes' worth of data into an instant vector.
+[1h | Just like a range vector selector, this defines the size of the range relative to the query evaluation time.
+:1m] | The resolution step to use. If not defined, it defaults to the global evaluation interval
+max_over_time | The subquery returns a range vector, which is now able to become the argument of this aggregation operation over time.
+
+
+Subqueries are fairly expensive to evaluate, so it is strongly discouraged to use them for dashboarding, as recording rules would produce the same result given enough time. Similarly, they should not be used in recording rules for the same reason. Subqueries are best suited for exploratory querying, where it is not known in advance which aggregations are needed to be looked at over time.
+
+A subquery is a part of a query that allows you to do a range query within a
+query. The syntax for a subquery uses square brackets, like range selectors.
+But it takes two different durations: the range and the resolution.
+The range is the range returned by the subquery, and the resolution acts as a
+step:
+```
+max_over_time( rate(http_requests_total[5m])[30m:1m] )
+```
+The preceding query runs ``rate(http_requests_total[5m])`` every minute (1m) for the last 30 minutes (30m), then feeds the result in a
+``max_over_time()`` function.
+
+The resolution can be omitted, such as in ``[30m:]``. In this case, the global evaluation interval is used as resolution.
+
+#### The offset modifier
+The offset modifier allows you to query data in the past. This means that we can offset the query time of an instant or range vector selector relative to the current time. It is applied on a per-selector basis, which means that offsetting one selector but not another effectively unlocks the ability to compare current behavior with past behavior for each of the matched time series. To use this modifier, we need to specify it right after the selector and add the offset time.
+
+Example
+```
+http_requests_total{code="200"}[2m] offset 1h
+```
+
+
+#### Operators
+PromQL allows the use of binary, vector matching, and aggregation operators.
+* Binary operators
+Example
+we have the following instant vector:
+```
+process_open_fds{instance="172.17.0.10:8000", job="hey-service"} 8
+process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 23
+```
+To that, we apply a comparison operator such as the following:
+```
+process_open_fds{job="hey-service"} > 10
+```
+The result will be as follows:
+```
+process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 23
+```
+This operation shows that we have effectively filtered the results of the instant vector, which is fundamental for alerting
+
+Moreover, we can use the bool modifier to not only return all matched time series but also modify each returned sample to become 1 or 0, depending on whether the sample would be kept or dropped by the comparison operator.
+
+Using the bool modifier is the only way to compare scalars; for example, ``42 == bool 42``.
+Therefore, we can apply the same query with the bool modifier to our previous example:
+```
+process_open_fds{job="hey-service"} > bool 10
+```
+This would return the following:
+```
+process_open_fds{instance="172.17.0.10:8000", job="hey-service"} 0
+process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 1
+```
+
+
+
+
 
 
 #### Identyfikacja typu metryki
@@ -225,108 +353,9 @@ topk(3, sum(rate(instance_cpu_time_ns[5m])) by (app, proc))
 # Count and group
 count(instance_cpu_time_ns) by (app)
 ```
-* Selectors
-* Label matchers
-* Instant vectors
-* Range vectors
-
-#### Label matchers
-Matchers are employed to restrict a query search to a specific set of label values. Four available label matcher operators: ``=, !=, =~, and !~``
-
-Example
-```
-mode="idle", mode="iowait", mode="irq", mode="nice", mode="softirq", mode="steal", mode="user", mode="system"
-
-node_cpu_seconds_total{cpu="0"}
-node_cpu_seconds_total{cpu!="0"}
-```
-Operators ``=~ and !~`` are PromQL matchers for this operation and they both accept RE2 type regex syntax. 
-```
-node_cpu_seconds_total{mode=~"(system|user)"}
-```
-Prometheus provides a way to negate the regex matcher, by using ``!~``. This matcher excludes results that match the expression and allows all the remaining time series.
-```
-node_cpu_seconds_total{mode!~"(system|user)"}
-```
-#### Instant vectors
-Instant vector selectors are named as such because they return a list of samples, relative to the query evaluation time, for the time series that match them. This list is called an instant vector, as it's a result at a given instant. A sample is a data point of a time series, composed of a value and a timestamp. This timestamp, in most cases, reflects the time when the scrape occurred and that value was ingested, with the exception of metrics pushed to the Pushgateway, which, due to their nature, will never have timestamps. However, if functions are applied or operations are performed on the time series, the timestamp for the instant vector samples will reflect the query time and not the ingested time.
-
-The way instant vectors operate – by only returning the most recent samples relative to query time that match the selector - means that Prometheus will not return time series that are considered stale. A stale marker (a special kind of sample that marks that time series as stale) is inserted when either the originating target disappears from the discovery mechanism, or if they are not present in the scrape after the last successful one where they existed. A time series with a stale marker as its last sample will not be returned when using instant vector selectors.
-
-Every example in the Label Matchers section was an instant vector selector, and so every result was an instant vector.
 
 
-#### Range vectors
-A range vector selector is similar to an instant vector selector, but it returns a set of samples for a given time range, for each time series that matches it. 
 
-To define a range vector selector query, you have to set an instant vector selector and append a range using square brackets ``[ ]``.
-
-Abbreviation | Unit
--- | --
-s | Seconds
-m | Minutes
-h | Hours
-d | Days
-w | Weeks
-y | Years
-
-Example
-```
-http_requests_total{code="200"}[2m]
-```
-#### The offset modifier
-The offset modifier allows you to query data in the past. This means that we can offset the query time of an instant or range vector selector relative to the current time. It is applied on a per-selector basis, which means that offsetting one selector but not another effectively unlocks the ability to compare current behavior with past behavior for each of the matched time series. To use this modifier, we need to specify it right after the selector and add the offset time.
-
-Example
-```
-http_requests_total{code="200"}[2m] offset 1h
-```
-
-#### Subqueries
-```
-max_over_time(rate(http_requests_total{handler="/health", instance="172.17.0.9:8000"}[5m])[1h:1m])
-```
-
-Component | Description
-rate(http_requests_total{handler="/health", instance="172.17.0.9:8000"}[5m]) | The inner query to be run, which in this case is aggregating five minutes' worth of data into an instant vector.
-[1h | Just like a range vector selector, this defines the size of the range relative to the query evaluation time.
-:1m] | The resolution step to use. If not defined, it defaults to the global evaluation interval
-max_over_time | The subquery returns a range vector, which is now able to become the argument of this aggregation operation over time.
-
-
-Subqueries are fairly expensive to evaluate, so it is strongly discouraged to use them for dashboarding, as recording rules would produce the same result given enough time. Similarly, they should not be used in recording rules for the same reason. Subqueries are best suited for exploratory querying, where it is not known in advance which aggregations are needed to be looked at over time.
-
-#### Operators
-PromQL allows the use of binary, vector matching, and aggregation operators.
-* Binary operators
-Example
-we have the following instant vector:
-```
-process_open_fds{instance="172.17.0.10:8000", job="hey-service"} 8
-process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 23
-```
-To that, we apply a comparison operator such as the following:
-```
-process_open_fds{job="hey-service"} > 10
-```
-The result will be as follows:
-```
-process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 23
-```
-This operation shows that we have effectively filtered the results of the instant vector, which is fundamental for alerting
-
-Moreover, we can use the bool modifier to not only return all matched time series but also modify each returned sample to become 1 or 0, depending on whether the sample would be kept or dropped by the comparison operator.
-
-Using the bool modifier is the only way to compare scalars; for example, ``42 == bool 42``.
-Therefore, we can apply the same query with the bool modifier to our previous example:
-```
-process_open_fds{job="hey-service"} > bool 10
-```
-This would return the following:
-```
-process_open_fds{instance="172.17.0.10:8000", job="hey-service"} 0
-process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 1
-```
 
 #### Vector matching
 Vector matching, as the name implies, is an operation only available between vectors.
