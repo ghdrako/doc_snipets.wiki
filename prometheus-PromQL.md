@@ -29,6 +29,8 @@ Every metric name in Prometheus must match the following regular expression:
 * summaries.
 
 #### Gauge
+Metryki typu Gauge reprezentują wartości, które mogą zarówno rosnąć, jak i maleć. Wskazuja biezacy stan.
+
 Gauges are a snapshot of state, and usually when aggregating them you want to take a sum, average, minimum, or maximum.
 Consider the metric node_filesystem_size_bytes from your Node Exporter, which reports the size of each of your mounted filesystems, and
 has device, fstype, and mountpoint labels. You can calculate total filesystem size on each machine with:
@@ -58,6 +60,8 @@ max without(device, fstype, mountpoint)
 ```
 
 #### Counter
+Metryki tego typu reprezentują kumulacyjnie rosnące wartości, które nigdy nie maleją.
+
 Counters track the number or size of events, and the value your applications
 expose on their /metrics is the total since it started. But that total is of little
 use to you on its own; what you really want to know is how quickly the
@@ -127,6 +131,24 @@ The way Prometheus stores collected data locally can be seen as a three-part pro
 
 #### Layout
 Data is organized into a series of directories (blocks) containing the data chunks, the LevelDB index for that data, a meta.json file with human-readable information about the block, and tombstones for data that's no longer required. Each one of these blocks represents a database.
+
+#### Identyfikacja typu metryki
+
+typ | slowa kluczowe w nazwie metryki
+--- | ---------------
+Counter(licznik) | "total", "counter", "requests_total", itp
+Gauge (Miernik)  | Metryki tego typu mogą mieć nazwy wskazujące na bieżący stan. ex current_connections
+Histogram | ex http_request_duration_seconds_bucket
+Summary | "sum"
+
+Aby sprawdzić typ metryki w Prometheusie, można użyć kwerendy PromQL, która wyciąga metryki wraz z ich typami. Na przykład:
+```
+metric_name
+```
+Wynik zwróci metrykę razem z jej typem. Jeśli korzystasz z interfejsu Prometheus, zwykle można to znaleźć w kolumnie "Type" obok nazwy metryki.
+
+
+
 
 
 ### PromQL
