@@ -28,6 +28,94 @@ Every metric name in Prometheus must match the following regular expression:
 * Histogram
 * summaries.
 
+#### Gauge
+Gauges are a snapshot of state, and usually when aggregating them you want to take a sum, average, minimum, or maximum.
+Consider the metric node_filesystem_size_bytes from your Node Exporter, which reports the size of each of your mounted filesystems, and
+has device, fstype, and mountpoint labels. You can calculate total filesystem size on each machine with:
+```
+sum without(device, fstype, mountpoint)
+(node_filesystem_size_bytes)
+```
+This works as without tells the sum aggregator to sum everything up with the same labels, ignoring those three.
+```
+{instance="localhost:9100",job="node"} 32511390720
+```
+The metric name is also no longer present, as this is no longer node_filesystem_free_bytes because math has been performed on it. 
+```
+sum without(device, fstype, mountpoint, instance)
+(node_filesystem_size_bytes)
+```
+Output
+```
+{job="node"} 32511390720
+```
+```
+max without(device, fstype, mountpoint)
+(node_filesystem_size_bytes)
+```
+```
+{instance="localhost:9100",job="node"} 30792601600
+```
+
+#### Counter
+Counters track the number or size of events, and the value your applications
+expose on their /metrics is the total since it started. But that total is of little
+use to you on its own; what you really want to know is how quickly the
+counter is increasing over time. This is usually done using the rate
+function, though the increase and irate functions also operate on
+counter values.
+
+For example, to calculate the amount of network traffic received per
+second, you could use:
+```
+rate(node_network_receive_bytes_total[5m])
+```
+The ``[5m]`` says to provide rate with 5 minutes of data, so the returned value will be an average over the last 5 minutes
+```
+{device="lo",instance="localhost:9100",job="node"}
+1859.389655172414
+{device="wlan0",instance="localhost:9100",job="node"}
+1314.5034482758622
+```
+The values here are not integers, as the 5-minute window rate is looking
+at does not perfectly align with the samples that Prometheus has scraped.
+Some estimation is used to fill in the gaps between the data points you have
+and the boundaries of the range.
+The output of rate is a gauge, so the same aggregations apply as for
+gauges. The node_network_receive_bytes_total metric has a
+device label, so if you aggregate it away you will get the total bytes
+received per machine per second:
+```
+sum without(device)(rate(node_network_receive_bytes_total[5m]))
+```
+Running this query will give you a result like:
+```
+{instance="localhost:9100",job="node"} 3173.8931034482762
+```
+
+You can filter down which time series to request, so you could only look at
+eth0 and then aggregate it across all machines by aggregating away the
+instance label:
+```
+sum without(instance)
+(rate(node_network_receive_bytes_total{device="eth0"}[5m]))
+```
+When you run this query the instance label is gone, but the device
+label remains as you did not ask for it to be removed:
+```
+{device="eth0",job="node"} 3173.8931034482762
+```
+#### Summary
+A summary metric will usually contain both a ``_sum`` and ``_count``, and sometimes a time series with no suffix with a quantile label. The ``_sum`` and ``_count`` are both counters.
+
+
+#### Histogram
+Histogram metrics allow you to track the distribution of the size of events,
+allowing you to calculate quantiles from them. For example, you can use
+histograms to calculate the 0.9 quantile (which is also known as the 90th
+percentile) latency.
+
+
 ### Storage
 Prometheus storage design is a combination of an index implementation using posting lists for all currently stored labels with their values, and its own time series data format.
 
@@ -35,6 +123,7 @@ The way Prometheus stores collected data locally can be seen as a three-part pro
 * **Memmory** - The freshest batch of data is kept in memory for up to two hours. This includes one or more chunks of data that are gathered during the two-hour time window. This approach dramatically reduces disk I/O two fold; the most recent data is available in memory, making it blazingly fast to query; and the chunks of data are created in memory, avoiding constant disk writes.
 * **Write ahead log** - a write-ahead log (WAL) in disk keeps the state of the in-memory data so that it can be replayed if Prometheus, for any reason, crashes or restarts.
 * **Disk** - After the two-hour time window, the chunks get written to disk. These chunks are immutable and, even though data can be deleted, it's not an atomic operation. Instead, tombstone files are created with the information of the data that's no longer required.
+
 
 #### Layout
 Data is organized into a series of directories (blocks) containing the data chunks, the LevelDB index for that data, a meta.json file with human-readable information about the block, and tombstones for data that's no longer required. Each one of these blocks represents a database.
