@@ -394,6 +394,7 @@ statement.
 #### Aggregation operators
 
 Operator | Description | Requirements
+-------- | ----------- | ------------
 sum | Sums the elements |  
 min | Selects the minimum element |  
 max | Selects the maximum element |  
