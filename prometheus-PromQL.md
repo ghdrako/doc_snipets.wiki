@@ -142,17 +142,6 @@ Internally, the metric name is stored in a label called ``__name__`` so ``proces
 The selector ``{}`` returns an error, which is a safety measure to avoid accidentally returning all the time series inside the Prometheus server as that could be expensive. To be more precise, at least one of the matchers in a selector must not match the empty string. So ``{foo=""}`` and
 ``{foo=~".*"}`` will return an error, while ``{foo="",bar="x"}``,``{foo!=""}``, or ``{foo=~".+"}`` are permitted.
 
-### Storage
-Prometheus storage design is a combination of an index implementation using posting lists for all currently stored labels with their values, and its own time series data format.
-
-The way Prometheus stores collected data locally can be seen as a three-part process.
-* **Memmory** - The freshest batch of data is kept in memory for up to two hours. This includes one or more chunks of data that are gathered during the two-hour time window. This approach dramatically reduces disk I/O two fold; the most recent data is available in memory, making it blazingly fast to query; and the chunks of data are created in memory, avoiding constant disk writes.
-* **Write ahead log** - a write-ahead log (WAL) in disk keeps the state of the in-memory data so that it can be replayed if Prometheus, for any reason, crashes or restarts.
-* **Disk** - After the two-hour time window, the chunks get written to disk. These chunks are immutable and, even though data can be deleted, it's not an atomic operation. Instead, tombstone files are created with the information of the data that's no longer required.
-
-
-#### Layout
-Data is organized into a series of directories (blocks) containing the data chunks, the LevelDB index for that data, a meta.json file with human-readable information about the block, and tombstones for data that's no longer required. Each one of these blocks represents a database.
 
 #### Identyfikacja typu metryki
 
