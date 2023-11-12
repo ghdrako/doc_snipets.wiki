@@ -19,3 +19,11 @@ Do usuniecia
 C:\Users\<your_user_name>\AppData\Local\Docker\pki 
 .kube
 ```
+#### docker-how-do-you-disable-auto-restart-on-a-container
+You can use the --restart=unless-stopped option, as @Shibashis mentioned, or update the restart policy (this requires docker 1.11 or newer);
+
+See the [documentation for docker update](https://github.com/docker/docker/blob/v1.11.2/docs/reference/commandline/update.md#update-a-containers-restart-policy) and [Docker restart policies](https://docs.docker.com/engine/reference/run/#restart-policies---restart).
+
+docker update --restart=no my-container
+
+that updates the restart-policy for an existing container (my-container)
