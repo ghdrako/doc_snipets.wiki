@@ -27,6 +27,12 @@ $ alias dc='docker-compose'
 PS C:\> New-Alias dc docker-compose.exe
 ```
 ## Command
+```
+docker compose ps # to list service name
+docker compose up -d --no-deps --build <service_name>  # rebuild single service
+```
+
+
 ````
 docker-compose --help
 docker-compose ls      # List running compose projects
