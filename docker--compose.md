@@ -51,9 +51,9 @@ docker compose rm -v  # --volume Remove any anonymous volumes attached to contai
 docker compose down   # by default remove 1 Containers for services defined in the Compose file; 
                       #                   2 Networks defined in the networks section of the Compose file
                       #                   3 The default network, if one is used
-docker compose down -rmi # Remove images used by services.
-docker compose down -v   # Remove named volumes declared in the volumes section of the Compose file and anonymous volumes attached to containers.
-
+docker compose down --rmi # Remove images used by services.
+docker compose down -v   # --volume Remove named volumes declared in the volumes section of the Compose file and anonymous volumes attached to containers.
+docker compose down --remove-orphans # Remove containers for services not defined in the Compose file.
 ````
 ##  [docker-compose.yaml](https://docs.docker.com/compose/compose-file/)
 ***
