@@ -65,7 +65,7 @@ Metryki tego typu reprezentują kumulacyjnie rosnące wartości, które nigdy ni
 Counters track the number or size of events, and the value your applications
 expose on their /metrics is the total since it started. But that total is of little
 use to you on its own; what you really want to know is how quickly the
-counter is increasing over time. This is usually done using the rate
+counter is increasing over time. This is usually done using the ``rate``
 function, though the increase and irate functions also operate on
 counter values.
 
@@ -74,7 +74,7 @@ second, you could use:
 ```
 rate(node_network_receive_bytes_total[5m])
 ```
-The ``[5m]`` says to provide rate with 5 minutes of data, so the returned value will be an average over the last 5 minutes
+The ``[5m]`` says to provide ``rate`` with 5 minutes of data, so the returned value will be an average over the last 5 minutes
 ```
 {device="lo",instance="localhost:9100",job="node"}
 1859.389655172414
@@ -85,7 +85,7 @@ The values here are not integers, as the 5-minute window rate is looking
 at does not perfectly align with the samples that Prometheus has scraped.
 Some estimation is used to fill in the gaps between the data points you have
 and the boundaries of the range.
-The output of rate is a gauge, so the same aggregations apply as for
+The output of ``rate`` is a gauge, so the same aggregations apply as for
 gauges. The node_network_receive_bytes_total metric has a
 device label, so if you aggregate it away you will get the total bytes
 received per machine per second:
@@ -179,7 +179,7 @@ A range vector selector is similar to an instant vector selector, but it returns
 
 To define a range vector selector query, you have to set an instant vector selector and append a range using square brackets ``[ ]``.
 
-Range vectors are always used with the rate function, for example:
+Range vectors are always used with the ``rate`` function, for example:
 ```
 rate(process_cpu_seconds_total[1m])
 ```
