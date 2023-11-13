@@ -1,3 +1,15 @@
+List defined aliases
+```
+git config --get-regexp ^alias
+```
+
+```
+git config --global alias.aliases "config --get-regexp '^alias\.'" 
+git aliases
+```
+
+
+
 ```
 # ===[ALIAS-START]===
 #
