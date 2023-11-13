@@ -8,7 +8,9 @@ git config --global alias.aliases "config --get-regexp '^alias\.'"
 git aliases
 ```
 
-
+```
+git config --global alias.slog "log -n 30 --graph --pretty=format:'%C(yellow)%h%Creset %Cgreen%ad%Creset%C(blue bold)%<(10,trunc)%an%Creset %s%C(auto)%d%Creset' --date=format:'%Y-%m-%d %H:%M'"
+```
 
 ```
 # ===[ALIAS-START]===
