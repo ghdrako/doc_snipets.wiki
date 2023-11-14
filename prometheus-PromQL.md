@@ -62,6 +62,12 @@ max without(device, fstype, mountpoint)
 #### Counter
 Metryki tego typu reprezentują kumulacyjnie rosnące wartości, które nigdy nie maleją.
 
+* ``rate`` - Oblicza średnią szybkość zmiany danej metryki na sekundę w danym okresie czasu. Jest przydatna do obserwowania tempa wzrostu lub spadku danej metryki w określonym interwale czasowym.Przykład użycia: ``rate(http_requests_total[5m])`` - obliczy średnią liczbę żądań HTTP na sekundę w ciągu ostatnich 5 minut.
+* ``increase`` - Oblicza całkowitą zmianę danej metryki w danym okresie czasowym. Zwraca wartość bezwzględną różnicy między początkową a końcową wartością metryki w określonym przedziale czasowym. increase jest użyteczne do określenia całkowitej ilości zmian danej metryki w określonym czasie.
+Przykład użycia: ``increase(http_requests_total[5m])`` - zwróci całkowitą liczbę żądań HTTP w ciągu ostatnich 5 minut.
+
+
+
 Counters track the number or size of events, and the value your applications
 expose on their /metrics is the total since it started. But that total is of little
 use to you on its own; what you really want to know is how quickly the
