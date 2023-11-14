@@ -75,3 +75,10 @@ mybtn1.pack(pady = 10)
 myroot.mainloop()
 ```
 
+* The filedialog module is used to open, save and filter files. Moreover, with this module, we can get information about files and can create custom file dialogs.
+* The askopenfilename() function allows selecting a file to open by the user.
+* The asksaveasfilename() function allows selecting a file to save by the user.
+* The askdirectory() function will return the directory path as a string and displays only directories.
+* The askopenfile() function will return a file handle object and allows only the selection of existing files.
+* The askopenfilenames() function will return file paths as list of strings and allows multiple selections.
+* The asksaveasfile will return a file handle object and allows new file creations and confirmation on existing files to be prompted.
