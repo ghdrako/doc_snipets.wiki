@@ -56,5 +56,22 @@ This geometry manager
 will organize the widgets in a specific(fix) position in the parent widget. It is placed at some specific position in the parent widget. It can be used with pack() as well as grid() method.
 
 
-
+### File selection to process
+```
+from tkinter import *
+from tkinter.filedialog import askopenfilenames
+myroot = Tk()
+myroot.title(‘AskOpenFileNames’)
+myroot.geometry(‘300x100’)
+def myopen_files():
+  myfile_list=[]
+  myfiles = askopenfilenames(initialdir=”E:\\GUI_Python”,
+  title=”Select Python files”)
+  for file in myfiles:
+    myfile_list.append(file)
+  print(myfile_list)
+mybtn1 = Button(myroot, text = ‘MyAskOpenFileNames’,command = myopen_files)
+mybtn1.pack(pady = 10)
+myroot.mainloop()
+```
 
