@@ -1,4 +1,5 @@
 * https://github.com/GoogleCloudPlatform/cloud-sql-proxy
+* https://cloud.google.com/sql/docs/postgres/connect-auth-proxy#connect-unix
 
 ```
 psql "host=127.0.0.1 sslmode=disable dbname=DB_NAME user=USERNAME"
