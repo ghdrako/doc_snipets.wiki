@@ -8,4 +8,6 @@
 * [Kurs Excel 2016 Dla Początkujących - Część 2 - Pierwsza tabela](https://www.youtube.com/watch?v=-gGBbbq18RA)
 * [Kurs Excel 2016 Dla Początkujących - Część 3 - Formuły i obliczenia](https://www.youtube.com/watch?v=oJH5ydXgRYo)
 * [EXCEL - Tabele przestawne](https://www.youtube.com/watch?v=hS6023KggJk)
+* [Funkcje Podstawy - Kurs: Excel Podstawy](https://www.youtube.com/watch?v=xo0KqBB_Ekw)
+
  
