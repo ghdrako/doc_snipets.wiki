@@ -8,9 +8,10 @@ with con = sqlite3.connect("database.sqlite"):
 
 ```
 import sqlite3
-mydb = sqlite3.connect(‘demo.db’)
+mydb = sqlite3.connect('demo.db')
 mycr = mydb.cursor()
-mycr.execute(‘create table login(UNAME text, UPASS text)’)
+mycr.execute('create table login(UNAME text, UPASS text)')
 mydb.commit()
+mycr.execute("insert into login values(...)")
 mydb.close()
 ```
