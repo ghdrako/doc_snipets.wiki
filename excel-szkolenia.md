@@ -1,0 +1,11 @@
+* http://excelszkolenie.pl/
+* https://www.youtube.com/user/SpinaczIExcel/videos
+* https://www.youtube.com/watch?v=BWGl4inI90k
+* https://officetuts.net/excel/
+* [Kurs Excel 2007 Dla Początkujących Część 1](https://www.youtube.com/watch?v=BWGl4inI90k)
+* [Kurs Excel 2007 Dla Początkujących Część 2](https://www.youtube.com/watch?v=9Ws9NmzBcQU) 
+* [Kurs Excel 2016 Dla Początkujących - Część 1 - Wstęp](https://www.youtube.com/watch?v=vDig2c7hbWw) 
+* [Kurs Excel 2016 Dla Początkujących - Część 2 - Pierwsza tabela](https://www.youtube.com/watch?v=-gGBbbq18RA)
+* [Kurs Excel 2016 Dla Początkujących - Część 3 - Formuły i obliczenia](https://www.youtube.com/watch?v=oJH5ydXgRYo)
+* [EXCEL - Tabele przestawne](https://www.youtube.com/watch?v=hS6023KggJk)
+ 
