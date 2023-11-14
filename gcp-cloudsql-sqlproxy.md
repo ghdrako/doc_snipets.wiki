@@ -1,6 +1,17 @@
 * https://github.com/GoogleCloudPlatform/cloud-sql-proxy
 
 ```
+psql "host=127.0.0.1 sslmode=disable dbname=DB_NAME user=USERNAME"
+```
+Unix Socket
+```
+psql "sslmode=disable host=/cloudsql/INSTANCE_CONNECTION_NAME dbname=DB_NAME user=USERNAME"
+```
+
+
+
+
+```
 cloud_sql_proxy -instances=<PROJECT_ID>:us-central1:staging=tcp:5432
 ```
 
