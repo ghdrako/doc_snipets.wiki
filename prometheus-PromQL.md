@@ -276,11 +276,12 @@ process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 1
 #### Aggregation Operators
 
 Aggregation operators work only on instant vectors, and they also output instant vectors.
+
 operator | example     | description
 -------- | ----------- | ----------------
 without  | ``sum without(fstype, mountpoint)(node_filesystem_size_bytes)`` | group the time series, ignoring the fstype and mountpoint labels
          | ``sum without()(node_filesystem_size_bytes)`` | valid equivalent to node_filesystem_size_bytes with the only difference being the metric name is removed
-by       | ``sum by(job, instance, device)(node_filesystem_size_bytes)`` | 
+by       | ``sum by(job, instance, device)(node_filesystem_size_bytes)`` | group the time series using job, instance, device
          | ``sum by()(node_filesystem_size_bytes)``                      | equivalent ``sum(node_filesystem_size_bytes)``
 
 
