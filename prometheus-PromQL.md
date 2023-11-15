@@ -280,9 +280,9 @@ Aggregation operators work only on instant vectors, and they also output instant
 operator | example     | description
 -------- | ----------- | ----------------
 without  | ``sum without(fstype, mountpoint)(node_filesystem_size_bytes)`` | group the time series, ignoring the fstype and mountpoint labels
--        | ``sum without()(node_filesystem_size_bytes)`` | valid equivalent to node_filesystem_size_bytes with the only difference being the metric name is removed
+without  | ``sum without()(node_filesystem_size_bytes)`` | valid equivalent to node_filesystem_size_bytes with the only difference being the metric name is removed
 by       | ``sum by(job, instance, device)(node_filesystem_size_bytes)`` | group the time series using job, instance, device
--        | ``sum by()(node_filesystem_size_bytes)``                      | equivalent ``sum(node_filesystem_size_bytes)``
+by       | ``sum by()(node_filesystem_size_bytes)``                      | equivalent ``sum(node_filesystem_size_bytes)``
 
 
 Where ``without`` specifies the labels to remove, ``by`` specifies the labels to keep. Accordingly, some care is required when using by to ensure you don’t remove target labels that you would like to propagate in your alerts or use in your dashboards. You cannot use both by and without in the
