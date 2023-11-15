@@ -141,28 +141,28 @@ is a selector that will return all time series with the name ``process_resident_
 
 #### Matchers
 Matchers are employed to restrict a query search to a specific set of label values. Four available label matcher operators: ``=, !=, =~, and !~``
-Example
-```
-job=~"n.*"
-```
+
+
+
 
 Example
-```
-mode="idle", mode="iowait", mode="irq", mode="nice", mode="softirq", mode="steal", mode="user", mode="system"
 
-node_cpu_seconds_total{cpu="0"}
-node_cpu_seconds_total{cpu!="0"}
-```
+matcher operator | example
+---------------- | ---------
+=                | node_cpu_seconds_total{cpu="0"}
+!=               | node_cpu_seconds_total{cpu!="0"}
+=~               | {job=~"n.*"}
+!=               | node_cpu_seconds_total{mode!~"(system|user)"}
+
 Operators ``=~ and !~`` are PromQL matchers for this operation and they both accept RE2 type regex syntax. 
-```
-node_cpu_seconds_total{mode=~"(system|user)"}
-```
+
 Prometheus provides a way to negate the regex matcher, by using ``!~``. This matcher excludes results that match the expression and allows all the remaining time series.
-```
-node_cpu_seconds_total{mode!~"(system|user)"}
-```
+
 
 Example multiple matchers
+```
+{mode="idle", mode="iowait", mode="irq", mode="nice", mode="softirq", mode="steal", mode="user", mode="system"}
+```
 ```
 node_filesystem_size_bytes{job="node",mountpoint=~"/run/.*",mountpoint!~"/run/user/.*"}
 ```
