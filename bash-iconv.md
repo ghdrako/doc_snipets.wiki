@@ -14,3 +14,7 @@ iconv program converts the encoding of characters in inputfile from one coded ch
 * ``--list`` List known coded character sets
 * ``--output``, ``-o`` file Specify output file (instead of stdout)
 * ``--verbose`` Print progress information. 
+
+
+iconv -f ISO-8859-2 -t UTF-8//TRANSLIT -o out.txt in.txt
+
