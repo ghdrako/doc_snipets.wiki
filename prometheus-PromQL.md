@@ -285,6 +285,22 @@ by       | ``sum by(job, instance, device)(node_filesystem_size_bytes)`` | group
 by       | ``sum by()(node_filesystem_size_bytes)``                      | equivalent ``sum(node_filesystem_size_bytes)``
 
 
+#### Operators
+All 11 aggregation operators use the same grouping logic. 
+operator | example
+-------- | --------
+sum      | ``sum without(fstype, mountpoint, device)(node_filesystem_size_bytes)``
+count    | ``count without(device)(node_disk_read_bytes_total) `` 
+avg      | przyklad
+group    | przyklad
+stddev and stdvar | przyklad
+min and max | ``max without(device, fstype, mountpoint)(node_filesystem_size_bytes)``
+topk and bottomk | ``topk without(device, fstype, mountpoint)(2, node_filesystem_size_bytes)``
+quantile | ``quantile without(cpu)(0.9, rate(node_cpu_seconds_total{mode="system"}[5m]))``
+count_values | przyklad
+
+
+
 Where ``without`` specifies the labels to remove, ``by`` specifies the labels to keep. Accordingly, some care is required when using by to ensure you don’t remove target labels that you would like to propagate in your alerts or use in your dashboards. You cannot use both by and without in the
 same aggregation. Generally, you should prefer to use ``without`` rather than ``by``.
 
