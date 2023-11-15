@@ -273,8 +273,26 @@ process_open_fds{instance="172.17.0.11:8000", job="hey-service"} 1
 ```
 
 
+#### Aggregation Operators
+Aggregation operators work only on instant vectors, and they also output instant vectors.
+operator | example     | description
+-------- | ----------- |
+without  | ``sum without(fstype, mountpoint)(node_filesystem_size_bytes)`` | group the time series, ignoring the fstype and mountpoint labels
+         | ``sum without()(node_filesystem_size_bytes)`` | valid equivalent to node_filesystem_size_bytes with the only difference being the metric name is removed
+by       | ``sum by(job, instance, device)(node_filesystem_size_bytes)`` | 
+         | ``sum by()(node_filesystem_size_bytes)``                      | equivalent ``sum(node_filesystem_size_bytes)``
 
 
+Where ``without`` specifies the labels to remove, ``by`` specifies the labels to keep. Accordingly, some care is required when using by to ensure you don’t remove target labels that you would like to propagate in your alerts or use in your dashboards. You cannot use both by and without in the
+same aggregation. Generally, you should prefer to use ``without`` rather than ``by``.
+
+There are two cases where you might find by more useful. The first is that unlike without, by does keep the ``__name__`` label if told explicitly. This allows you to use expressions like:
+```
+sort_desc(count by(__name__)({__name__=~".+"}))
+```
+to investigate how many time series have the same metric names.
+
+The second is cases where you do want to remove any labels you do not know about. For example, info metrics,  are expected to add more labels over time.
 
 
 #### Identyfikacja typu metryki
