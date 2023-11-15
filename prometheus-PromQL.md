@@ -280,7 +280,7 @@ Aggregation operators work only on instant vectors, and they also output instant
 operator | example     | description
 -------- | ----------- | ----------------
 without  | ``sum without(fstype, mountpoint)(node_filesystem_size_bytes)`` | group the time series, ignoring the fstype and mountpoint labels
-without  | ``sum without()(node_filesystem_size_bytes)`` | valid equivalent to node_filesystem_size_bytes with the only difference being the metric name is removed
+without  | ``sum without()(node_filesystem_size_bytes)`` | valid equivalent to ``node_filesystem_size_bytes`` with the only difference being the metric name is removed
 by       | ``sum by(job, instance, device)(node_filesystem_size_bytes)`` | group the time series using job, instance, device
 by       | ``sum by()(node_filesystem_size_bytes)``                      | equivalent ``sum(node_filesystem_size_bytes)``
 
