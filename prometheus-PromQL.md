@@ -149,10 +149,10 @@ Example
 
 matcher operator | example
 ---------------- | ---------
-=                | node_cpu_seconds_total{cpu="0"}
-!=               | node_cpu_seconds_total{cpu!="0"}
-=~               | {job=~"n.*"}
-!=               | node_cpu_seconds_total{mode!~"(system\|user)"}
+=                | ``node_cpu_seconds_total{cpu="0"}``
+!=               | ``node_cpu_seconds_total{cpu!="0"}``
+=~               | ``{job=~"n.*"}``
+!=               | ``node_cpu_seconds_total{mode!~"(system\|user)"}``
 
 Operators ``=~ and !~`` are PromQL matchers for this operation and they both accept RE2 type regex syntax. 
 
