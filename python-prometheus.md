@@ -43,3 +43,118 @@ class MyHandler(http.server.BaseHTTPRequestHandler):
     self.end_headers()
     self.wfile.write(b"Hello World")
 ```
+
+Metrics are automatically registered with the client library in the** default registry**. A registry is a place where metrics are registered, to be exposed. The **default registry** is the registry used by default when querying ``/metrics``.
+
+```
+rate(hello_worlds_total[1m])
+```
+
+#### Counting Exceptions
+```
+import random
+from prometheus_client import Counter
+REQUESTS = Counter('hello_worlds_total','Hello Worlds requested.')
+EXCEPTIONS = Counter('hello_world_exceptions_total','Exceptions serving Hello World.')
+class MyHandler(http.server.BaseHTTPRequestHandler):
+  def do_GET(self):
+    REQUESTS.inc()
+    with EXCEPTIONS.count_exceptions():
+      if random.random() < 0.2:
+        raise Exception
+    self.send_response(200)
+    self.end_headers()
+    self.wfile.write(b"Hello World")
+```
+```
+ rate(hello_world_exceptions_total[1m])
+```
+The number of exceptions isn’t that useful without knowing how many requests are going through. You can calculate the more useful ratio of exceptions with:
+```
+rate(hello_world_exceptions_total[1m]) / rate(hello_worlds_total[1m])
+```
+
+You may notice gaps in the exception ratio graph for periods when there are no requests. This is because you are dividing by zero,which in floating-point math results in a NaN, or Not a Number. Returning a zero would be incorrect as the exception ratio is not zero, it is undefined.
+
+You can also use count_exceptions as a function decorator:
+```
+EXCEPTIONS = Counter('hello_world_exceptions_total','Exceptions serving Hello World.')
+class MyHandler(http.server.BaseHTTPRequestHandler):
+  @EXCEPTIONS.count_exceptions()
+  def do_GET(self):
+    ...
+```
+#### Counting Size
+Prometheus uses 64-bit floating-point numbers for values so you are not limited
+to incrementing counters by one. You can in fact increment counters by any non-
+negative number. 
+```
+import random
+from prometheus_client import Counter
+REQUESTS = Counter('hello_worlds_total','Hello Worlds requested.')
+SALES = Counter('hello_world_sales_euro_total','Euros made serving Hello World.')
+class MyHandler(http.server.BaseHTTPRequestHandler):
+  def do_GET(self):
+    REQUESTS.inc()
+    euros = random.random()
+    SALES.inc(euros)
+    self.send_response(200)
+    self.end_headers()
+    self.wfile.write("Hello World for {} euros.".format(euros).encode())
+```
+
+#### The Gauge
+Gauges are a snapshot of some current state. While for counters how fast it is
+increasing is what you care about, for gauges it is the actual value of the gauge.
+
+Gauges have three main methods you can use: ``inc, dec, and set``. Similar to the
+methods on counters, ``inc and dec`` default to changing a gauge’s value by one.
+
+```
+import time
+from prometheus_client import Gauge 
+INPROGRESS = Gauge('hello_worlds_inprogress','Number of Hello Worlds in progress.')
+LAST = Gauge('hello_world_last_time_seconds','The last time a Hello World was served.')
+class MyHandler(http.server.BaseHTTPRequestHandler):
+  def do_GET(self):
+    INPROGRESS.inc()
+    self.send_response(200)
+    self.end_headers()
+    self.wfile.write(b"Hello World")
+    LAST.set(time.time())
+    INPROGRESS.dec()
+```
+
+The main use case for such a metric is detecting if it has been too long since a request was handled. The PromQL expression
+``time() - hello_world_last_time_seconds`` will tell you how many seconds it is since the last request.
+These are both very common use cases, so utility functions are also provided for
+the  ``track_inprogress`` has the advantage of being both shorter and taking care of correctly handling exceptions for you. 
+``set_to_current_time`` is a little less useful in Python, as ``time.time()`` returns Unix time,
+in seconds;5 but in other languages’ client libraries, the set_to_current_time equivalents make usage simpler and clearer.
+
+from prometheus_client import Gauge
+INPROGRESS = Gauge('hello_worlds_inprogress','Number of Hello Worlds in progress.')
+LAST = Gauge('hello_world_last_time_seconds','The last time a Hello World was served.')
+class MyHandler(http.server.BaseHTTPRequestHandler):
+  @INPROGRESS.track_inprogress()
+  def do_GET(self):
+    self.send_response(200)
+    self.end_headers()
+    self.wfile.write(b"Hello World")
+    LAST.set_to_current_time()
+```
+
+It is also strongly recommended that you include the unit of your metric at the end
+of its name. For example, a counter for bytes processed might be ``myapp_requests_processed_bytes_total``.
+
+#### Callbacks
+In Python, gauges have a set_function method, which allows you to specify a
+function to be called at exposition time. Your function must return a floating-point
+value for the metric when called
+```
+import time
+from prometheus_client import Gauge
+TIME = Gauge('time_seconds',
+'The current time.')
+TIME.set_function(lambda: time.time())
+```
