@@ -2,6 +2,7 @@
 * https://www.youtube.com/@michanykiel-trenerit
 * https://www.youtube.com/@pmsocho - duzo filmow
 * https://www.youtube.com/@exposepl - sporo filmow
+* https://www.youtube.com/@excelnauka_
 * http://excelszkolenie.pl/
 * https://www.youtube.com/user/SpinaczIExcel/videos
 * https://www.youtube.com/watch?v=BWGl4inI90k
