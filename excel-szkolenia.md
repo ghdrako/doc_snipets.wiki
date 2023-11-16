@@ -11,4 +11,5 @@
 * [EXCEL - Tabele przestawne](https://www.youtube.com/watch?v=hS6023KggJk)
 * [Funkcje Podstawy - Kurs: Excel Podstawy](https://www.youtube.com/watch?v=xo0KqBB_Ekw)
 
- 
+ Po angielsku
+* https://www.youtube.com/@excelisfun
