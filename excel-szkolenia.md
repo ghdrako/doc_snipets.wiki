@@ -13,6 +13,7 @@
 * [EXCEL - Tabele przestawne](https://www.youtube.com/watch?v=hS6023KggJk)
 * [Funkcje Podstawy - Kurs: Excel Podstawy](https://www.youtube.com/watch?v=xo0KqBB_Ekw)
 * [Nauka Excela: 10 etapów 👨‍💻 Microsoft Excel - plan nauki 👨‍💻 Zadania na rozmowę kwalifikacyjną](https://www.youtube.com/watch?v=3CD03GVu44g)
+* [10 porad do Excela - te skróty i funkcje warto znać](https://www.youtube.com/watch?v=QCBP6PKHSN0)
  Po angielsku
 * https://www.youtube.com/@excelisfun
 
