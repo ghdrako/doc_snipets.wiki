@@ -53,6 +53,22 @@ SELECT pg_stat_statements_reset(); -- For Google Cloud SQL
 ```
 Useful after a significant optimization effort to see if the new query performs better.
 
+#### Identify Inefficient Queries through Monitoring
+```
+SELECT
+  query,
+  calls,
+  total_exec_time,
+  rows,
+  100.0 * shared_blks_hit / nullif(shared_blks_hit + shared_blks_read, 0) AS hit_percent
+FROM
+  pg_stat_statements
+ORDER BY
+  total_exec_time DESC
+LIMIT
+  5;
+```
+This SQL command allows identifying the most critical queries for performance and thus represents a valuable first step in the optimization of the database.
 
 
 #### Usage
