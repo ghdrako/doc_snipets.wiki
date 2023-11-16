@@ -1,4 +1,5 @@
 * https://www.youtube.com/@pmsocho - duzo filmow
+* https://www.youtube.com/@exposepl - sporo filmow
 * http://excelszkolenie.pl/
 * https://www.youtube.com/user/SpinaczIExcel/videos
 * https://www.youtube.com/watch?v=BWGl4inI90k
