@@ -26,6 +26,9 @@ Wiele aplikacji wirtualizacji zależy od rozszerzeń wirtualizacji sprzętu, kt�
 
 Aby korzystać z innego oprogramowania do wirtualizacji, należy wyłączyć funkcje Hypervisor (Hyper-V), Device Guard i Credential Guard.
 
+To turn Hypervisor off on windows from a command window: ``bcdedit /set hypervisorlaunchtype off`` and reboot. To turn it back on: ``bcdedit /set hypervisorlaunchtype on`` and reboot.
+
+
 Wyłączanie funkcji Hyper-V
 ```
 Disable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-Hypervisor
