@@ -34,3 +34,15 @@ Predicate Information (identified by operation id):
 2 - access("EMP_DEP_ID"="DEP_ID")
 ```
 
+### Autotrace
+```
+SQL> connect sys as sysdba
+SQL> @?/sqlplus/admin/plustrce.sql
+SQL> grant plustrace to public;
+SQL> connect demo_user/demo_pwd;
+
+SQL> set autotrace traceonly
+SQL> select *
+2 from hr_employees
+3 full join hr_departments
+4 on emp_dep_id = dep_id;
