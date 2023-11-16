@@ -1,3 +1,4 @@
+* https://www.youtube.com/@michanykiel-trenerit
 * https://www.youtube.com/@pmsocho - duzo filmow
 * https://www.youtube.com/@exposepl - sporo filmow
 * http://excelszkolenie.pl/
@@ -11,7 +12,7 @@
 * [Kurs Excel 2016 Dla Początkujących - Część 3 - Formuły i obliczenia](https://www.youtube.com/watch?v=oJH5ydXgRYo)
 * [EXCEL - Tabele przestawne](https://www.youtube.com/watch?v=hS6023KggJk)
 * [Funkcje Podstawy - Kurs: Excel Podstawy](https://www.youtube.com/watch?v=xo0KqBB_Ekw)
-
+* [Nauka Excela: 10 etapów 👨‍💻 Microsoft Excel - plan nauki 👨‍💻 Zadania na rozmowę kwalifikacyjną](https://www.youtube.com/watch?v=3CD03GVu44g)
  Po angielsku
 * https://www.youtube.com/@excelisfun
 
@@ -22,3 +23,18 @@ Rozliczanie wyjazdow sluzbowych
 * https://www.youtube.com/watch?v=3g7wtO4T6co&pp=ygUhcm96bGljemFuaWUgd3lqYXpkw7N3IHPFgnV6Ym93eWNo
 * https://www.youtube.com/watch?v=iYLkv-KwOeU
 * https://www.youtube.com/watch?v=ftBg2BLeFQs
+
+
+Word
+* https://www.youtube.com/watch?v=nboyZUv3aag&list=PL8biaNKB-dwkBIoCebWiFwjaWNkvRV-MB
+* https://www.youtube.com/watch?v=nZpsmwhxjDAs://www.youtube.com/watch?v=Uw4pwLSBGZM
+* https://www.youtube.com/watch?v=WdNajTWkwCk
+* https://www.youtube.com/watch?v=0fLoDo1CAxY&list=PL7d_5QZ_hYuSJ1GYBNsmuOpInOudfcoi-
+
+Power point
+* https://www.youtube.com/watch?v=cNriuQwlwr0
+* https://www.youtube.com/watch?v=ubkf_lj4Uoo
+* https://www.youtube.com/watch?v=YhEcNmZa44I
+* https://www.youtube.com/watch?v=nZpsmwhxjDA
+* https://www.youtube.com/watch?v=7z5dAEjI8E0
+* https://www.youtube.com/watch?v=CNSNl6882Is
