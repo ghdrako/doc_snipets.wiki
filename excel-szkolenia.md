@@ -34,6 +34,8 @@ Ksiegowanie faktur
 * https://www.youtube.com/watch?v=bi-AYdFjRaw
 * https://www.youtube.com/watch?v=ImIiKEckFJA
 * [MS Excel - 5 - Faktura VAT - przykład uproszczony](https://www.youtube.com/watch?v=D_-daJfpVgc)
+
+
 Word
 * https://www.youtube.com/watch?v=nboyZUv3aag&list=PL8biaNKB-dwkBIoCebWiFwjaWNkvRV-MB
 * https://www.youtube.com/watch?v=nZpsmwhxjDAs://www.youtube.com/watch?v=Uw4pwLSBGZM
