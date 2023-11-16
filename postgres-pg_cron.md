@@ -1,4 +1,5 @@
 * https://github.com/citusdata/pg_cron
+### Instal
 ```
 sudo apt-get -y install postgresql-14-cron
 ```
@@ -21,7 +22,7 @@ cron.timezone = 'CST'
 ```
 CREATE EXTENSION pg_cron;
 ```
-
+### Using
 ```
 -- Execute cleaning data custom function on Sunday at 3:00 AM GMT
 SELECT cron.schedule(‘0 3 * * 7’, $$SELECT f_clean_data()$$);
