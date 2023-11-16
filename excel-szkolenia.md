@@ -1,3 +1,4 @@
+* https://www.youtube.com/@ExcelSzkolenie
 * https://www.youtube.com/@michanykiel-trenerit
 * https://www.youtube.com/@pmsocho - duzo filmow
 * https://www.youtube.com/@exposepl - sporo filmow
