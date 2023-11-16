@@ -20,3 +20,5 @@ Rozliczanie wyjazdow sluzbowych
 * https://www.youtube.com/watch?v=wVyAO2WxtVw
 * https://www.youtube.com/watch?v=T2rSt3y9U2I
 * https://www.youtube.com/watch?v=3g7wtO4T6co&pp=ygUhcm96bGljemFuaWUgd3lqYXpkw7N3IHPFgnV6Ym93eWNo
+* https://www.youtube.com/watch?v=iYLkv-KwOeU
+* https://www.youtube.com/watch?v=ftBg2BLeFQs
