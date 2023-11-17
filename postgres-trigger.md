@@ -1,9 +1,24 @@
+*  https://www.postgresql.org/docs/current/sql-createtrigger.html
+
+
+Using Trigers  we can manage the following events:
+* BEFORE INSERT/UPDATE/DELETE/TRUNCATE
+* AFTER INSERT/UPDATE/DELETE/TRUNCATE
+* INSTEAD OF INSERT/UPDATE/DELETE
+
+
+* If triggers and rules are simultaneously present on the same event in a table, **the rules always fire before the triggers.**
+* If there are multiple triggers on the same event of a table (for example, BEFORE INSERT), **triggers are executed in alphabetical order**.
+
+
 Trigger
 - statement level (beforee/after) ``FOR EACH ROW``
 - row level (before/after) ``FOR EACH ROW``
 - instead of - na widokach 
 https://dba.stackexchange.com/questions/144197/postgresql-use-new-in-query-for-instead-of-trigger
 
+
+#### Trigger managament
 ```
 ALTER TABLE employees ENABLE TRIGGER salary_before_update; -- enable single trigger
 ALTER TABLE employees DISABLE TRIGGER log_last_name_changes;
@@ -46,6 +61,23 @@ CREATE TABLE new_employee_logs (
 
 #### Create a function
 Trigger function - a user-defined function that doesn’t take any arguments. The function returns a value of the type ``trigger``.
+
+The function invoked by the trigger must be defined in a particular way, as shown in the prototype here:
+```
+CREATE OR REPLACE FUNCTION function_name RETURNS trigger as
+$$
+DECLARE
+....
+BEGIN
+RETURN
+END;
+$$
+LANGUAGE 'plpgsql';
+```
+The functions that are called by the triggers are functions that have no input parameters and must
+return a TRIGGER type; these functions take the parameters from the NEW/OLD records.
+
+
 ```
 CREATE OR REPLACE FUNCTION new_employee_joining_func() RETURNS TRIGGER AS $new_employee_trigger$
    BEGIN
