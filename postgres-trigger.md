@@ -12,10 +12,17 @@ Using Trigers  we can manage the following events:
 
 
 Trigger
-- statement level (beforee/after) ``FOR EACH ROW``
+- statement level (beforee/after) ``FOR EACH STATEMENT``
 - row level (before/after) ``FOR EACH ROW``
 - instead of - na widokach 
 https://dba.stackexchange.com/questions/144197/postgresql-use-new-in-query-for-instead-of-trigger
+
+Triger special variables
+* NEW
+* OLD
+* TG_OP - tells us from which event the trigger is fired. The possible values of the TG_OP variable are INSERT, DELETE, UPDATE, and TRUNCATE.
+
+
 
 
 #### Trigger managament
