@@ -1,4 +1,5 @@
 * https://www.postgresql.org/docs/current/logical-replication
+* https://github.com/2ndQuadrant/pglogical
 
 
 Logical replication is a method that we can use to replicate data based on the concept of identity
