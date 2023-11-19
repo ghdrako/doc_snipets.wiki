@@ -51,7 +51,7 @@ Test /hi with HTTPX, which is almost identical to Requests
 >>> r.json()
 ```
 
-Automatic reload
+#### Automatic reload
 ```
 version: "3.9"
 
