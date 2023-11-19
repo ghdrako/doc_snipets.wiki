@@ -14,6 +14,14 @@ developing GUI such as PyQT, Kivy, Jython, WxPython, and pyGUI;
 tkinter is the most commonly used.
 
 ```
+import tkinter as tk
+root = tk.Tk()
+(...)
+root.mainloop()
+```
+
+
+```
 import tkinter
 ```
 
