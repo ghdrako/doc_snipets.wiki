@@ -80,4 +80,7 @@ directory structure
 │   └── main.py
 ├── docker-compose.yml
 └── requirements.txt
-
+```
+```
+docker-compose up --build
+```
