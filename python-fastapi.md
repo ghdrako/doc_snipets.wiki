@@ -50,3 +50,34 @@ Test /hi with HTTPX, which is almost identical to Requests
 >>> r = httpx.get("http://localhost:8000/hi")
 >>> r.json()
 ```
+
+Automatic reload
+```
+version: "3.9"
+
+services:
+  people:
+    container_name: people
+    build: .
+    working_dir: /code/app
+    command: uvicorn main:app --host 0.0.0.0 --reload
+    environment:
+      DEBUG: 1
+    volumes:
+      - ./app:/code/app
+    ports:
+      - 8008:8000
+    restart: on-failure
+```
+
+
+directory structure
+```
+.
+├── Dockerfile
+├── Makefile
+├── app
+│   └── main.py
+├── docker-compose.yml
+└── requirements.txt
+
