@@ -46,3 +46,43 @@ Backup formats are specified by the -F command-line argument to pg_dump, which a
 pg_dump -Fc --create -f backup_forumdb.backup forumdb
 ```
 The produced output file is smaller in size than the plain SQL one and can’t be edited as text because it is binary. 
+
+
+
+To dump a database called mydb into a SQL-script file:
+```
+pg_dump mydb > “/opt/mydb_dump.sql”
+```
+To reload such a script into a (freshly created) database named newdb:
+```
+psql -d newdb -f “/opt/mydb_dump.sql”
+```
+To dump a database into a custom-format archive file:
+```
+pg_dump -Fc mydb > “/opt/mydb_dump.dump”
+```
+To reload an archive file into a (freshly created) database named newdb:
+```
+pg_restore -d newdb “/opt/mydb_dump.dump”
+```
+To dump a single table named mytab
+```
+pg_dump -t mytab mydb > “/opt/mydb_dump.sql”
+```
+To dump the database with the log file using user test
+```
+pg_dump -U test -v -f “/opt/mydb_dump.sql” mydb 2>>“/opt/mydb_log.log”
+```
+To dump only structure without data
+```
+pg_dump -sU test -v -f “/opt/mydb_dump.sql” mydb 2>>“/opt/mydb_log.log”
+```
+
+To take insert scripts of particular table
+```
+pg_dump --column-inserts -a -t mytab -U test mydb > “/opt/mytab_inserts.sql”
+```
+To dump only specific tables with data
+```
+pg_dump -U test -n schema1 -t BCL_* -f “/opt/BCL_TABLES.sql” mydb
+```
