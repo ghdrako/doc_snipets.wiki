@@ -1,3 +1,4 @@
+* https://github.com/docker/compose
 ## Install
 On Mac and Windows systems, ``docker-compose`` is already a part of Docker Desktop. On Linux systems, you need to install the ``docker-compose`` CLI tool after installing Docker Engine.
 1. Download the binary to ``/usr/local/bin`` with the following command in your Terminal:
@@ -31,8 +32,14 @@ PS C:\> New-Alias dc docker-compose.exe
 docker compose ps # to list service name
 docker compose up -d --no-deps --build <service_name>  # rebuild single service
 ```
-
-
+```
+docker compose up --build 2>&1 | tee debug.log
+```
+The ``--build`` argument makes Docker Compose build each of our images before instantiating containers from these.
+First time you invoke the up command it builds your images anyway. At other times (without the ``--build`` argument), 
+the up command just starts our container from the image that was previously built (this can be a quick way to
+restart if you don’t want to rebuild). This means that if we change some code in our microservice and invoke the up command again,
+it won’t include our changes unless we use the ``--build`` argument. 
 ````
 docker-compose --help
 docker-compose ls      # List running compose projects
