@@ -52,6 +52,7 @@ Test /hi with HTTPX, which is almost identical to Requests
 ```
 
 #### Automatic reload
+* https://stackoverflow.com/questions/69460295/how-to-enable-live-reload-in-a-dockerised-fastapi-application-using-docker-compo
 ```
 version: "3.9"
 
