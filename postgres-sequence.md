@@ -16,7 +16,7 @@ Sequence Functions:
   * It gives the latest used value for a specific sequence.
   * It gives session level value, and in case nextval is not initiated, then it will give an error.
   * It also needs USAGE and UPDATE privileges on the sequence.
-* setval (regclass, bigint [, boolean ]) → bigint
+* **setval (regclass, bigint [, boolean ]) → bigint**
   * This function can set a custom value for the sequence.
   * It needs the UPDATE privilege on the sequence.
   * For example:
