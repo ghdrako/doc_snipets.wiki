@@ -6,3 +6,6 @@ docker exec -it basic-postgres /bin/sh
 $ psql --username postgres
 ```
 
+
+https://github.com/docker-library/docs/tree/master/postgres#initialization-scripts
+
