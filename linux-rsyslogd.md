@@ -8,3 +8,5 @@ systemctl status rsyslog
 ```
 
 Many newer systems have replaced rsyslogd with ``journald`` for logging. You can choose either option, or even both, to handle your logging needs. For more information, see the [documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/s1-using_the_journal) for your distribution.
+
+https://pl.euro-linux.com/blog/o-systemd-journald-slow-kilka/
