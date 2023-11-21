@@ -63,6 +63,20 @@ Index is then marked as ``INVALID`` to indicate that PostgreSQL will not ever tr
 
 ### Rebuilding an index
 ```
+REINDEX [ ( option [, ...] ) ] { INDEX | TABLE |
+SCHEMA | DATABASE | SYSTEM } [ CONCURRENTLY ] name
+where option can be one of:
+CONCURRENTLY [ boolean ] – Reindex can be created
+concurrently online
+TABLESPACE new_tablespace – Reindexing could be
+done in new tablespace
+VERBOSE [ boolean ] – Logs will be printed while
+reindexing
+```
+
+
+
+```
 REINDEX [ ( VERBOSE ) ] { INDEX | TABLE | SCHEMA | DATABASE | SYSTEM } [CONCURRENTLY ] name
 ```
 
