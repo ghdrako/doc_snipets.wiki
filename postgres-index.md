@@ -59,6 +59,40 @@ WHERE c.relname = 'posts';
 The ``pg_get_indexdef()`` special function provides a textual representation of the ``CREATE INDEX`` statement used to produce every index and can be very useful to decode and learn how to build complex indexes.
 
 
+To improve these filtering operations, using the ``WHERE`` clause, postgres keeps statistics about the selectivity of the values contained per table
+column. This information is stored in the ``pg_statistics`` catalog, and  there is a more human-readable view called ``pg_stats``.
+
+```
+SELECT
+attname AS “column_name”,
+n_distinct AS “distinct_rate”,
+array_to_string(most_common_vals, E’\n’) AS
+“most_common_values”,
+array_to_string(most_common_freqs, E’\n’) AS
+“most_common_frequencies”
+FROM pg_stats
+WHERE tablename = ‘address’
+AND attname = ‘postal_code’;
+```
+
+
+* The ``distinct_rate`` shows the proportion of distinct values versus the total rows. In the case of a unique value column, such as the Primary Key, this rate is 100%, and it is represented with the value -1. The table column from the example is near -1, meaning almost all the values are distinct.
+* The ``most_common_values`` gives insight into the postal_code values that repeat the most. In this case, four values: null, 22474, 9668, and 52137.
+* Finally, the ``most_common_frequencies`` shows the frequency of each of the most common values, the nulls are 0.66% of the total values, and each of the other values represents 0.33% of the total values from the sample.
+
+We can verify the information the next way:
+```
+pagila=# WITH total AS (SELECT count(*)::numeric
+cnt FROM address)
+SELECT
+postal_code, count(address.*),
+round(count(address.*)::numeric * 100 /
+total.cnt, 2) AS “percentage”
+FROM address, total
+GROUP BY address.postal_code, total.cnt
+HAVING count(address.*) > 1
+ORDER BY 2 DESC;
+```
 ### Invalidating an index
 
 You need to invalidate an index as an administrator user, even if you are the user that created the index. This is due to the fact that you need to manipulate the system catalog, which is an activity restricted to administrator users only.
