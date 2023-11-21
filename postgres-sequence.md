@@ -6,13 +6,13 @@ MAXVALUE maxvalue| NO MAXVALUE ][ START [ WITH ]
 start ] [ CACHE cache ] [ [ NO ] CYCLE]
 ```
 Sequence Functions:
-* nextval(regclass) -> bigint
+* **nextval(regclass) -> bigint**
   * Increments sequence value set as per increment value set at the time of creating the sequence and return next incremented value in the sequence.
   * By default, it increments the value by 1.
   * It needs USAGE and UPDATE privileges on the sequence.
   * Syntax: ``SELECT NEXTVAL(‘SCHEMA_NAME.SEQ_NAME’)`` where SCHEMA_NAME is the schema name and SEQ_NAME is the sequence name.
-  * Eg: SELECT NEXTVAL(‘test_schema.test_seq’);
-* currval(regclass) -> bigint
+  * Eg: ``SELECT NEXTVAL(‘test_schema.test_seq’);``
+* **currval(regclass) -> bigint**
   * It gives the latest used value for a specific sequence.
   * It gives session level value, and in case nextval is not initiated, then it will give an error.
   * It also needs USAGE and UPDATE privileges on the sequence.
@@ -28,7 +28,7 @@ select setval(‘test_schema.test_seq’,99,true)
 select setval(‘test_schema.test_seq’,99,false)
 #Next nextval will return 99
 ```
-* lastval() → bigint
+* **lastval() → bigint**
   * Determines the last value used in the particular session.
   * It gives session level value, and in case nextval is not initiated, then it will give an error.
   * This function is identical to currval, except that instead of taking the sequence name as an argument, it refers to whichever sequence nextval was most recently applied to in the current session. (Reference: PostgreSQL Community Sequences).
