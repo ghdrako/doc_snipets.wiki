@@ -1,3 +1,5 @@
+
+#### gap free sequence
 ```
 BEGIN;
 LOCK TABLE product IN ACCESS EXCLUSIVE MODE;
