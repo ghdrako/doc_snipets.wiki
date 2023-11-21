@@ -6,8 +6,8 @@ MAXVALUE maxvalue| NO MAXVALUE ][ START [ WITH ]
 start ] [ CACHE cache ] [ [ NO ] CYCLE]
 ```
 Sequence Functions:
-*  nextval(regclass) -> bigint
-  *  Increments sequence value set as per increment value set at the time of creating the sequence and return next incremented value in the sequence.
+* nextval(regclass) -> bigint
+  * Increments sequence value set as per increment value set at the time of creating the sequence and return next incremented value in the sequence.
   * By default, it increments the value by 1.
   * It needs USAGE and UPDATE privileges on the sequence.
   * Syntax: ``SELECT NEXTVAL(‘SCHEMA_NAME.SEQ_NAME’)`` where SCHEMA_NAME is the schema name and SEQ_NAME is the sequence name.
