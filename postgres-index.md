@@ -8,6 +8,7 @@
   * ``IS NOT NULL``
   * ``BETWEEN``
   * ``IN``
+
 B-tree indexes can also be used to retrieve data in sorted order.
 * **hash index** -  this index is built on the result of a hash function for the value of the column(s). It is important to note that the hash index can be used only for equality operators, not for range nor disequality operators. In fact, being an index built on a hash function, the index cannot compare two hash values to understand their ordering; only the equality (which produces the very same hash value) can be evaluated.
 * **Block Range Index (BRIN)** is a particular type of index that is based on the range of values in data blocks on storage. The idea is that every block has a minimal and maximal value, and the index then stores a couple of values for every data block on the storage. When a particular value
