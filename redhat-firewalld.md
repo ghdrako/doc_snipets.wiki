@@ -46,6 +46,23 @@ firewall-cmd --new-service-from-file=service-name.xml
 firewall-cmd --zone=public --add-port=1234/tcp --permanent
 
 ```
+Open TCP ports 80 and 443
+```
+sudo firewall-cmd --add-port=80/tcp --permanent
+sudo firewall-cmd --add-port=443/tcp --permanent
+# or
+sudo firewall-cmd --add-port=80/tcp --add-port=443/tcp --permanent
+```
+After adding the ports, you need to reload the firewall for the
+changes to take effect:
+```
+sudo firewall-cmd --reload
+```
+You can also check the status of the ports using the following
+command:
+```
+sudo firewall-cmd --list-ports
+```
 
 
 # controlling ports
