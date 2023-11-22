@@ -48,3 +48,26 @@ chain of the nat table and is commonly applied to the
 interface that is connected to the internet. It works only with
 dynamically assigned IP addresses (DHCP) and it’s mostly
 used in the case of a home router.
+
+
+#### Port forwarding
+Port forwarding is a technique that’s used to direct network
+traffic from one network address and port to another. This
+can be useful for directing incoming traffic to a specific
+service or application running on a computer or network
+device. This helps with accessing services or applications on a
+private network from a remote location, or for making
+services or applications running on a private network
+accessible to the public.
+Essentially, it’s another use of NAT as you will change the
+destination IP (and also port) of the packet that arrived on
+your machine.
+To forward packets coming into TCP port 80 on the eth0
+interface to internal IP 192.168.10.101 on port 8080 using
+iptables, you can use the following commands:
+```
+sudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j DNAT --to-destination 192.168.10.101:8080
+sudo iptables -t nat -A POSTROUTING -j MASQUERADE
+```
+We need **MASQUERADE** here as we want to hide the internal IP
+from the outside.
