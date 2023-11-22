@@ -11,3 +11,40 @@ Dwa podstawowe typy NAT:
 * DNAT (Destination Network Address Translation) to technika polegająca na zmianie adresu docelowego pakietu [IP](https://pl.wikipedia.org/wiki/Protok%C3%B3%C5%82_internetowy) na jakiś inny. Stosowana często w przypadku, gdy [serwer](https://pl.wikipedia.org/wiki/Serwer), który ma być dostępny z Internetu ma tylko adres prywatny. W tym przypadku router dokonuje translacji adresu docelowego pakietów IP z Internetu na adres tego serwera.
 
 W przypadku systemu operacyjnego [GNU/Linux](https://pl.wikipedia.org/wiki/GNU/Linux) funkcje NAT definiowane są za pomocą programów [iptables](https://pl.wikipedia.org/wiki/Iptables) lub [ipchains](https://pl.wikipedia.org/wiki/Ipchains).
+
+
+To set up NAT using iptables, you can use the following basic commands:
+```
+ echo 1 > /proc/sys/net/ipv4/ip_forward
+```
+This will enable forwarding, which allows your machine to
+forward packets from one interface to another. This particular
+command updates the Linux kernel configuration on the fly
+by using the proc filesystem. You can achieve the same thing
+using the sysctl command:
+```
+sudo sysctl -w net.ipv4.ip_forward=1
+```
+To configure NAT for a local network such as
+192.168.10.0/24, you will need to run the following
+commands as root user:
+```
+sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+sudo iptables -A FORWARD -i eth0 -o eth1 -m state --state RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -A FORWARD -i eth1 -o eth0 -j ACCEPT
+```
+Note that eth0 is the interface connected to the internet, and
+eth1 is the interface connected to the internal network.
+The MASQUERADE target is used to implement NAT on a Linux
+router. When packets pass through the router and are sent out
+to the internet, the MASQUERADE target changes the source
+address of the packets to the router’s public IP address. This
+allows devices on the internal network to communicate with
+devices on the internet using the router’s public IP address as
+a source address, effectively hiding the internal network from
+the internet.
+The MASQUERADE target is typically used in the POSTROUTING
+chain of the nat table and is commonly applied to the
+interface that is connected to the internet. It works only with
+dynamically assigned IP addresses (DHCP) and it’s mostly
+used in the case of a home router.
