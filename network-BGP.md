@@ -1,4 +1,4 @@
-Border Gateway Protocol (BGP) is a routing protocol that’s
+**Border Gateway Protocol (BGP)** is a routing protocol that’s
 used to distribute routing information within a single
 autonomous system (AS) or between multiple autonomous
 systems on the internet. BGP is used to build routing tables in
@@ -20,14 +20,14 @@ There are several ways to use BGP on a Linux machine,
 depending on your specific use case and network
 environment.
 
-BIRD is a routing daemon for Linux that supports BGP and
+**BIRD** is a routing daemon for Linux that supports BGP and
 other routing protocols. You can configure BIRD so that it
 acts as a BGP speaker and exchange routing information with
 other BGP routers. BIRD can be installed on most Linux
 distributions and can be configured using a simple
 configuration file.
 
-Quagga is another open source routing software suite for
+**Quagga** is another open source routing software suite for
 Linux that supports BGP, OSPF, and other routing protocols.
 You can configure Quagga to act as a BGP speaker and
 exchange routing information with other BGP routers.
