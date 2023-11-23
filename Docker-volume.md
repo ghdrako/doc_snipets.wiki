@@ -85,6 +85,15 @@ After creation, the resulting volume is available to mount in a container using 
 docker volume inspect <volume-name>
 docker volume inspect nginx-volume
 ```
+```
+docker volume create example-volume
+docker volume ls --filter="name=example-volume" --format='{{json .}}'
+# mount volume
+docker run -it --rm --name example-volume-container --mount source=example-volume,target=/storage bash
+# mount volume to anoter container
+docker run -it --rm --name second-volume-container --mount source=example-volume,target=/storage bash
+```
+
 This command is useful when you want to copy/move/take a backup
 of a volume. The mount path property lists the location on the Docker
 host, which is where the file containing the data of the volume is saved.
