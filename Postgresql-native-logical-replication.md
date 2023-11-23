@@ -19,3 +19,4 @@ is able to pass the decoded instructions directly to the query executor of the r
 
 
 
+#### The replica role
