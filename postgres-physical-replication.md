@@ -214,3 +214,25 @@ select * from pg_stat_replication;
 Output show the primary server and standby servers are replicated in a synchronous way by
 ``sync_state=sync``.
 
+#### Delayed replication
+postgresql.conf:
+```
+recovery_min_apply_delay = 5000
+```
+and we make a reload of the postgresql service on the replica server:
+```
+root@pg2:~# systemctl reload postgresql
+```
+
+Using a delay on the replica server means that WAL files are regularly downloaded from the
+primary server, but they are processed with the delay specified on the parameter recovery_min_
+apply_delay.
+
+#### Promoting a replica server to a primary
+it is possible to promote the replica node to the primary; to achieve this goal, on the
+replica node, as a postgres user, we have to execute this statement:
+```
+postgres@pg2:~$ pg_ctl promote -D /var/lib/PostgreSQL/16/main
+```
+we can see that the replica is 5 seconds behind the primary because the time unit used on recovery_
+min_apply_delay is milliseconds.
