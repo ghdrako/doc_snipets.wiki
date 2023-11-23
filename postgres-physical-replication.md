@@ -10,6 +10,7 @@ Summary of the key information about WAL segments:
 
 #### The wal_level directive
 * https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-WAL-LEVEL
+
 The wal_level directive sets what kind of information should be stored in WAL segments. The
 default value is minimal. With this value, all information that is stored in a WAL segment can
 support archiving and physical replication.
