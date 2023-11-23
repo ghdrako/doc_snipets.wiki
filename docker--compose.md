@@ -153,6 +153,27 @@ volumes:
 ``docker-compose`` will create a volume named **data** using the default volume plugin in Docker Engine. This volume will be mounted to the **/database** path of the database container and the **/backup** path of the backup container.
 
 
+```
+version: "3"
+services:
+  redis-backup:
+    image: bash
+    entrypoint: ["/snapshot-backup.sh"]
+    depends_on:
+      - redis
+    environment:
+      - BACKUP_PERIOD=10
+    volumes:
+      - ./snapshot-backup.sh:/snapshot-backup.sh
+      - redis-data:/data:ro
+      - backup:/backup
+volumes:
+  redis-data:
+  backup:
+```
+We have two volumes and on file bind mount.The Redis backup volume will be read-only. 
+
+
 It is possible to use bind mounts as well. Instead of referring to the
 named volume, all you have to do is provide the path.
 ```
