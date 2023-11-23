@@ -92,6 +92,8 @@ docker volume ls --filter="name=example-volume" --format='{{json .}}'
 docker run -it --rm --name example-volume-container --mount source=example-volume,target=/storage bash
 # mount volume to anoter container
 docker run -it --rm --name second-volume-container --mount source=example-volume,target=/storage bash
+# mount volume as read-only
+docker run -it --rm --name read-only-volume-container --mount source=example-volume,target=/storage,readonly bash
 ```
 
 This command is useful when you want to copy/move/take a backup
