@@ -151,3 +151,41 @@ Most of the systemd executables are found instead in the ```/lib/systemd/``` dir
 * ``timedatectl`` - definiowanie i wyswietlanie info o dacie/czasie
 * ``coredumpctl`` - pozwala przetwarzac zapisane zrzuty wygenerowane przez jadro
 * ``jurnalctl``  - przegladanie dziennikow zdarzen ktorymi zarzadza systemd
+
+
+### Systemd timer
+* https://wiki.archlinux.org/title/systemd/Timers 
+
+Systemd timer units are newer versions of cron daemon
+jobs. They can do everything that cron can. However, they
+offer some additional capabilities:
+* You can specify the job to run at some time after a system boots.
+* You can specify that the job has to run at some interval after some other job has run.
+* The dependency on the timer unit can even be a service unit – the normal system service task.
+* The granularity is much better. Cron jobs only go down to every minute. Systemd timers can trigger with accuracy defined to a second.
+
+Timers are [systemd](https://wiki.archlinux.org/title/Systemd) unit files whose name ends in .timer that control .service files or events.
+
+Timers have built-in support for calendar time events, monotonic time events, and can be run asynchronously. 
+
+*  list timers 
+```
+$ systemctl list-timers
+$ systemctl list-timers --all  #  list all timers (including inactive)
+```
+
+Example Monotonic timer - will start 15 minutes after boot and again every week while the system is running
+```
+/etc/systemd/system/foo.timer
+
+[Unit]
+Description=Run foo weekly and on boot
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=1w
+
+[Install]
+WantedBy=timers.target
+```
+
