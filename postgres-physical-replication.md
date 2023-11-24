@@ -221,6 +221,9 @@ postgresql.conf:
 ```
 recovery_min_apply_delay = 5000
 ```
+```
+recovery_min_apply_delay = '2h'
+```
 and we make a reload of the postgresql service on the replica server:
 ```
 root@pg2:~# systemctl reload postgresql
