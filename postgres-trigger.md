@@ -81,8 +81,8 @@ END;
 $$
 LANGUAGE 'plpgsql';
 ```
-The functions that are called by the triggers are functions that have no input parameters and must
-return a TRIGGER type; these functions take the parameters from the NEW/OLD records.
+The functions that are called by the triggers are functions that have **no input parameters and must**
+**return a TRIGGER type;** these functions take the parameters from the **NEW/OLD** records.
 
 
 ```
