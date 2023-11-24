@@ -17,6 +17,32 @@ available through a publication mechanism. The primary will then start a publica
 and the replica will start a subscription process that, by connecting to the primary’s publication,
 is able to pass the decoded instructions directly to the query executor of the replica machine.
 
+The tables used for logical replication **must have replication identity in the**
+**form of UNIQUE/PRIMARY KEY**. Data is replicated in real-time once
+the initial snapshot of the tables is created. Publisher can choose to
+replicate the changes for either INSERT, UPDATE, DELETE or
+TRUNCATE, or a combination of any of them.
+```
+Syntax:
+CREATE PUBLICATION name
+[ FOR TABLE [ ONLY ] table_name [ * ] [, ...]
+| FOR ALL TABLES ]
+[ WITH ( publication_parameter [= value] [, ... ] ) ]
+```
 
+```
+Syntax:
+CREATE SUBSCRIPTION subscription_name
+CONNECTION ‘conninfo’
+PUBLICATION publication_name [, ...]
+[ WITH ( subscription_parameter [= value] [, ... ] ) ]
+```
+
+
+limitations of Logical Replication as following:
+* Tables used in logical replication must have a Primary Key/Unique Key.
+* Only DML can be replicated, and DDL cannot be replicated.
+* TRUNCATE is also not replicated.
+* SEQUENCES and views cannot be replicated.
 
 #### The replica role
