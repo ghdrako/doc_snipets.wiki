@@ -2,6 +2,12 @@ By default, this file is located in the ``PGDATA`` directory.
 
  HBA - Host-Based Authentication
 
+Any change made to the pg_hba.conf file will not become
+active immediately. This file is read during the PostgreSQL server
+startup or after the SIGHUP signal. This can be done with the ``pg_ctl reload`` command or by using the database function ``pg_reload_conf()``
+
+
+
 The authentication rules contain one per line (or row),each divided into columns:
 * The type of connection.
 * The name of the target database.
@@ -66,3 +72,8 @@ cert | Authenticates by using SSL client certificates, the server and the client
 connections type is used.
 bsd | This method uses the BSD service from the operating system to perform the authentication.
 #### [Options]
+Some authentication methods accept these
+extra options. The values for this column can be a list of parameters in
+the form name=value. The following authentication methods can
+accept the extra options: ldap, pam, radius, sspi, ident, cert,
+and peer.
