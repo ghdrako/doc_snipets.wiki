@@ -86,16 +86,16 @@ and peer.
 host all all 172.58.0.0/16 ident
 map=sales
 # 2.
-host pgbench all 192.168.12.10/32 scram-
-sha-256
+host pgbench all 192.168.12.10/32 scram-sha-256
 # 3.
 host all fred .testdom.org md5
-host all all .testdom.org scram-
-sha-256
+host all all .testdom.org scram-sha-256
 # 4.
 local sameuser all md5
 local all @managers md5
 local all +dba md5
+```
+```
 pg_ident.conf
 # NAME OS USER PG USER
 # 5.
@@ -104,8 +104,7 @@ sales karen karen
 sales robert bob
 sales fred tester
 ```
-The following are the explanation of the lines from the previous
-example files.
+The following are the explanation of the lines from the previous example files.
 1. It allows connections from 172.58.0.0 hosts to any database if the ident is passed. If ident says the user is “fred” and the PostgreSQL connection was requested as user “tester,” it will succeed since there is an entry in pg_ident.conf for map “sales” that allows “fred” to connect as “tester.”
 2. It lets users from host 172.58.12.10 connect to the database “pgbench” if the password is correct.
 3. Any user from the testdom.org domain can connect to any database if the password is supplied. It requires SCRAM authentication except for user “fred” since it uses an old application that doesn’t support SCRAM.
