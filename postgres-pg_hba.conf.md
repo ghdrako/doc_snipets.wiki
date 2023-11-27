@@ -2,8 +2,8 @@ By default, this file is located in the ``PGDATA`` directory.
 
  HBA - Host-Based Authentication
 
-Any change made to the pg_hba.conf file will not become
-active immediately. This file is read during the PostgreSQL server
+Any change made to the pg_hba.conf file **will not become**
+**active immediately**. This file is read during the PostgreSQL server
 startup or after the SIGHUP signal. This can be done with the ``pg_ctl reload`` command or by using the database function ``pg_reload_conf()``
 
 
