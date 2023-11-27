@@ -4,7 +4,14 @@ Service system.d
 logrotate.service
 ```
 
-Configuration
+Status
+```
+/var/lib/logrotate.status
+```
+
+
+
+#### The main Logrotate configuration
 
 ```
 /etc/logrotate.conf
@@ -20,11 +27,8 @@ Main directives:
 * ``compress``: this rule determines whether old log files should be compressed (using gzip by default) or not. Log compression is turned off by default but you can enable it to save on disk space.
 * ``include``: this directive is used to include additional configuration files or snippets. It allows you to modularize and organize your Logrotate configuration by splitting it into multiple files. In this case, the files in the /etc/logrotate.d directory have been included in the configuration.
 
-Status
-```
-/var/lib/logrotate.status
-```
 
+#### Application-specific configuration
 Directory includes files that configure log rotation policies specific to the log files produced by a individual applications or services.
 ```
 /etc/logrotate.d
