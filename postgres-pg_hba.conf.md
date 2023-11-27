@@ -77,3 +77,37 @@ extra options. The values for this column can be a list of parameters in
 the form name=value. The following authentication methods can
 accept the extra options: ldap, pam, radius, sspi, ident, cert,
 and peer.
+
+
+### Examples
+```
+# TYPE DATABASE USER ADDRESS METHOD
+# 1.
+host all all 172.58.0.0/16 ident
+map=sales
+# 2.
+host pgbench all 192.168.12.10/32 scram-
+sha-256
+# 3.
+host all fred .testdom.org md5
+host all all .testdom.org scram-
+sha-256
+# 4.
+local sameuser all md5
+local all @managers md5
+local all +dba md5
+pg_ident.conf
+# NAME OS USER PG USER
+# 5.
+sales fred fred
+sales karen karen
+sales robert bob
+sales fred tester
+```
+The following are the explanation of the lines from the previous
+example files.
+1. It allows connections from 172.58.0.0 hosts to any database if the ident is passed. If ident says the user is “fred” and the PostgreSQL connection was requested as user “tester,” it will succeed since there is an entry in pg_ident.conf for map “sales” that allows “fred” to connect as “tester.”
+2. It lets users from host 172.58.12.10 connect to the database “pgbench” if the password is correct.
+3. Any user from the testdom.org domain can connect to any database if the password is supplied. It requires SCRAM authentication except for user “fred” since it uses an old application that doesn’t support SCRAM.
+4. These lines let local users connect only to databases with the same name as their database user name, except for the users listed in the PGDATA/managers file and the members of role “dba,” who can connect to all databases. The password is asked in all cases.
+5. From the “sales” user mapping definition, we can see the operating system “robert” can connect to the database as “bob” no “robert,” “karen” as the same name, and “fred” can connect as “fred” or “tester” user.
