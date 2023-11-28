@@ -17,6 +17,12 @@ SELECT 'truncate table '||tablename||';' FROM pg_catalog.pg_tables where scheman
 
 ```
 
+#### SSL
+```
+select datname, usename, ssl, client_addr from pg_stat_ssl
+```
+
+
 #### List installed extensions
 ```
 SELECT * FROM pg_extension;
