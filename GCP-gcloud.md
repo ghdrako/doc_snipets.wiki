@@ -34,6 +34,7 @@ gcloud config list --all # all properties and their settings
 Gcloud auth tokens expire in 60 minutes
 ```
 gcloud auth print-access-token
+gcloud sql generate-login-token
 #gcloud auth application-default print-access-token
 ```
 
