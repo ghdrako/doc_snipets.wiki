@@ -14,7 +14,7 @@ DESCRIPTION
 
 OPTIONS
 
-       If no infile is given, standard input is read.  If infile is specified as a `-’ character, then input is taken from standard input.  If no outfile is given (or a ``-`` character is in  its
+       If no infile is given, standard input is read.  If infile is specified as a ``-`` character, then input is taken from standard input.  If no outfile is given (or a ``-`` character is in  its
        place), results are sent to standard output.
 
        Note that a "lazy" parser is used which does not check for more than the first option letter, unless the option is followed by a parameter.  Spaces between a single option letter and its
