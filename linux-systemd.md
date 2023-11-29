@@ -29,7 +29,22 @@ The advantages of systemd:
 
 The systemctl utility is for controlling systemd
 
-Command:
+#### Command:
+
+* ``enable`` - start automatically on boot (when the system enters multi-user mode). Creates a symbolic link from our unit file to ``/etc/systemd/system/multi-user.target.wants/my-daemon.service``. ``multi-user.target`` was the target we specified in the unit file. So when the system reaches the multi-user level, systemd will start all services in that directory. Its define in configuration:
+```
+[Install]
+WantedBy=multi-user.target
+```
+```
+sudo systemctl enable my-daemon
+```
+
+* ``start`` -  when the daemon start create /var/run/my-daemon.pid file - this is how systemd keeps track of _forking daemons_.
+```
+sudo systemctl start my-daemon
+```
+
 ```
 systemctl list-units           # list the active units that systemd currently has in memory
 systemctl list-units --all     # list all units either not active
