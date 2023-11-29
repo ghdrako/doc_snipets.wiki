@@ -1,4 +1,37 @@
 ```
+load data
+infile '<file_path>' optionall enclosed by '"'
+truncate into table <tab>
+fields terminated by ";"trailing nullcols
+(field1,field2,...,field<n>)
+```
+
+### Trimming Whitespace
+ 
+ when you load fixed-width,columnar data is to trim trailing whitespace from each field
+ in the input record. Trimming whitespace is one of the first thing SQL Loader does after 
+ reading each record of data.
+ 
+ ``PRESERVE BLANKS`` - prevent trimming trailing whitespace. When using ``PRESERVE BLANKS`` you'll need to use ``DEFAULTIF`` or ``NULLIF`` with any INTEGER_EXTERNAL,FLOAT_EXTERNAL,DECIMAL_EXTERNAL 
+
+### Selective trimming of whitespace
+```
+load data
+infile '...'
+REPLACE PRESERVE BLANKS INTO TABLE X
+(
+  a POSITION(4) CHAR(44) "RTRIM(:a)"
+```  
+### Dealing with Nulls
+
+* ``NULLIF clause`` - sepcify one or more condition under with a field should be interpreted as a NULL
+
+* ``DEFAULTIF clause`` - sepcify one or more condition under with a field should take on either a null or a zero value depending on whether the fields a character field or a numeric field 
+
+
+
+
+```
 $ sqlldr scott/tiger control=.ctl
 ```
 
