@@ -48,16 +48,12 @@ SQL> select *
 4 on emp_dep_id = dep_id;
 ```
 
--- To get the actual rowsorurce execution statistics (that's the data in the A-Row,A-Time
--- and Buffers columns), you must either use the gather_pal_statistics hint in your query or you must
-- set the statistics_level parameter to ALL (default TYPICAL)
--- Notice serveroutput off - to ensure thet the execution pala is the last query execution plan 
-
--- STARTS - the number of times particular step is executed
--- E-Rows - the number of rows that optimizer estimated by each step rowsource operation
--- A-Rows - the actual number of rows
--- A-Time - the actual elapsed duration for each plan operation. Note that parent steps include the durations of their child steps
--- Buffers - the actual count of access operations upon buffers in the buffer cache( logical I/O (LIO)).
+To get the actual rowsorurce execution statistics (that's the data in the A-Row,A-Time -- and Buffers columns), you must either use the gather_pal_statistics hint in your query or you must set the statistics_level parameter to ALL (default TYPICAL). Notice ``serveroutput off`` - to ensure thet the execution pala is the last query execution plan 
+* STARTS - the number of times particular step is executed
+* E-Rows - the number of rows that optimizer estimated by each step rowsource operation
+* A-Rows - the actual number of rows
+* A-Time - the actual elapsed duration for each plan operation. Note that parent steps include the durations of their child steps
+* Buffers - the actual count of access operations upon buffers in the buffer cache( logical I/O (LIO)).
               Note that parent steps include the buffer access count of their child steps
 ```
 set serveroutput off 
