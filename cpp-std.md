@@ -39,3 +39,22 @@ for (auto& elem : lst) {
   std::cout << elem << ", ";
 }
 ```
+* ``capacity()`` -  currently allocated storage of a vector
+* ``size()`` - how many elements are currently contained by the vector
+
+```
+#include <vector>
+#include <iostream>
+//...
+std::vector<int> array;
+int i = 999;          // some integer value
+array.reserve(10);    // make room for 10 elements
+array.push_back(i);
+std::cout<<array.capacity()<<std::endl;
+std::cout<<array.size()<<std::endl;
+```
+return
+```
+9
+1
+```
