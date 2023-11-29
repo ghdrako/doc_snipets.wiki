@@ -40,7 +40,7 @@ WantedBy=multi-user.target
 sudo systemctl enable my-daemon
 ```
 
-* ``start`` -  when the daemon start create /var/run/my-daemon.pid file - this is how systemd keeps track of _forking daemons_.
+* ``start`` -  when the daemon start create ``/var/run/my-daemon.pid`` file - this is how systemd keeps track of _forking daemons_.
 ```
 sudo systemctl start my-daemon
 ```
