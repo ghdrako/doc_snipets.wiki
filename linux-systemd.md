@@ -204,3 +204,24 @@ OnUnitActiveSec=1w
 WantedBy=timers.target
 ```
 
+####  journal
+The journal is systemd's logging facility. All messages that a daemon prints to either stdout or stderr gets added to the journal. There's also the system's boot messages, among other things.
+
+* ``-u`` unit
+```
+sudo journalctl -u new-style-daemon
+```
+* ``-f`` follow
+```
+sudo journalctl -u new-style-daemon -f
+```
+* ``--since and --until``
+```
+sudo journalctl -u new-style-daemon \
+> --since "2020-12-06 20:32:00" \
+> --until "2020-12-06 20:33:00"
+```
+* ``lines <n>`` - show last n lines
+```
+sudo journalctl -u new-style-daemon --lines 5
+```
