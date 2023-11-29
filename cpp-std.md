@@ -31,6 +31,18 @@ for (int ix = 0; ix < vec.size(); ++ix) {
   std::cout << vec[ix] << ", ";
 }
 ```
+
+```
+std::vector<double> a{1, 2, 3, 4, 5};
+std::vector<double>::const_iterator i;
+for(i=a.begin(); i!=a.end(); ++i){
+        std::cout<<(*i)<<std::endl;
+}
+```
+We are using a const iterator because we do not intend to modify the contents of the vector. The member function begin() returns an iterator that “points” to the first element in the sequence.The member function end() returns an iterator that “points” to one-past-the-last-element in the sequence.
+
+
+
 we cannot use the preceding loop to iterate list elements. However, we can loop over
 a list (and vector) with a range-based for loop, as follows:
 ```
