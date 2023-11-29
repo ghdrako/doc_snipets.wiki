@@ -1,6 +1,12 @@
-NAME
-       xxd - make a hexdump or do the reverse.
+xxd  - make a hexdump or do the reverse
+```
+echo "0x480x45" | xxd -r
+```
 
+NAME
+```
+       xxd - make a hexdump or do the reverse.
+```
 SYNOPSIS
 ```
        xxd -h[elp]
