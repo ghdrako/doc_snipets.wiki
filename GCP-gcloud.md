@@ -30,6 +30,54 @@ gcloud config list  # View the list of configurations in your environment
 gcloud config list --all # all properties and their settings
 ```
 
+### Generate token
+Gcloud auth tokens expire in 60 minutes
+
+* https://cloud.google.com/docs/authentication/token-types
+* https://cloud.google.com/sdk/gcloud/reference/auth/application-default/print-access-token
+To use an access token directly is possible in three ways as [outlined here](https://issuetracker.google.com/issues/134539464#comment12), and summarized by me below:
+* Declaring the ``CLOUDSDK_AUTH_ACCESS_TOKEN`` environment variable, see https://cloud.google.com/sdk/docs/authorizing
+* ``--access_token_file`` flag, see https://cloud.google.com/sdk/gcloud/reference#--access-token-file.
+* Configuration of ``access_token_file``, see https://cloud.google.com/sdk/gcloud/reference/config/set and search for access_token_file
+
+1. Options work with gcloud, but not all clients
+
+All of the options below worked to setup the gcloud CLI with credentials.
+```
+    export CLOUDSDK_AUTH_ACCESS_TOKEN=<access token>
+    gcloud config set auth/access_token_file $(pwd)/my-access-token.txt
+    gcloud storage ls <bucket> --access_token_file=$(pwd)/my-access-token.txt
+```
+2. Python clients don't respect options listed above
+
+In [this github issue](https://github.com/googleapis/google-auth-library-python/issues/1165), support for CLOUDSDK_AUTH_ACCESS_TOKEN by Google's Python libraries is requested.
+```
+import getpass
+from google.cloud import storage
+from google.oauth2.credentials import Credentials
+
+# import an access token
+# - option 1: read an access token from a file
+with open("my-access-token.txt") as f:
+    access_token = f.read().strip()
+# - option 2: read an access token from user input
+access_token = getpass.getpass("Enter access token: ")
+
+# setup a storage client using credentials
+credentials = Credentials(access_token)
+storage_client = storage.Client(credentials=credentials)
+
+# test the storage client by trying to list content in a google storage bucket
+bucket_name = "something"  # don't include gs:// here
+blobs = list(storage_client.list_blobs(bucket_name))
+print(len(blobs))
+```
+
+
+
+```
+
+```
 ### Activate service accout from json
 
 ```
