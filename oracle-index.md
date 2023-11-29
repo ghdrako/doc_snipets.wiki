@@ -57,3 +57,41 @@ to show index invisible status :
 ```
 SQL>    show paramter invisible;
 ```
+
+### Uzycia indexow
+```
+-- lista uzyc indeksów z planów wykonan zapytan
+
+select 
+     d.object_name, 
+     d.operation, 
+     d.options, 
+     count(1) 
+  from 
+     dba_hist_sql_plan d, 
+     dba_hist_sqlstat h 
+  where 
+     d.object_owner <> 'SYS' 
+  and 
+     d.operation like '%INDEX%' 
+  and 
+     d.sql_id = h.sql_id 
+  group by 
+     d.object_name, 
+     d.operation, 
+     d.options 
+  order by 
+    1,2,3; 
+```
+
+
+
+### Monitoring
+```
+ alter index employees_idx1 monitoring usage; 
+ select index_name,monitoring,used from v$object_usage;
+ INDEX_NAME                     MONITORING            USED 
+-------------------            ------------------    ----------- 
+EMPLOYEES_IDX1                 YES                   YES 
+ alter index employees_idx1 nomonitoring  usage; 
+```
