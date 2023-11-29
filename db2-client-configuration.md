@@ -1,5 +1,24 @@
 ```
-su - db2inst1  (password db2inst1)  zmiana11
+groupadd -g 999 db2iadm1  
+groupadd -g 998 db2fadm1  
+groupadd -g 997 dasadm1
+
+useradd -g db2iadm1 -d /home/db2inst1 -m db2inst1 
+useradd -g db2fadm1 -d /home/db2fenc1 -m db2fenc1 
+useradd -g dbasgrp -d /home/dasusr1 -m dasusr1 
+
+jako root
+
+/opt/IBM/db2/V9.1/instance/dascrt -u dasusr1
+
+jako db2inst1
+
+/opt/IBM/db2/V9.1/instance/db2icrt -a server -u db2fenc1 db2inst1
+```
+
+
+```
+su - db2inst1  
 db2
 => catalog tcpip node dtc1vt remote 172.152.7.6 server 446
 => catalog  database dtc1vt as dtc1vt at node dtc1vt
