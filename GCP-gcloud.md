@@ -33,7 +33,8 @@ gcloud config list --all # all properties and their settings
 ### Generate token
 Gcloud auth tokens expire in 60 minutes
 ```
-gcloud auth application-default print-access-token
+gcloud auth print-access-token
+#gcloud auth application-default print-access-token
 ```
 
 * https://cloud.google.com/docs/authentication/token-types
