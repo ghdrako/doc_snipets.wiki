@@ -8,18 +8,20 @@ SYNOPSIS
        xxd -r[evert] [options] [infile [outfile]]
 ```
 DESCRIPTION
+
        xxd  creates  a hex dump of a given file or standard input.  It can also convert a hex dump back to its original binary form.  Like uuencode(1) and uudecode(1) it allows the transmission
        of binary data in a ‘mail-safe’ ASCII representation, but has the advantage of decoding to standard output.  Moreover, it can be used to perform binary file patching.
 
 OPTIONS
-       If no infile is given, standard input is read.  If infile is specified as a `-’ character, then input is taken from standard input.  If no outfile is given (or a `-’ character is in  its
+
+       If no infile is given, standard input is read.  If infile is specified as a `-’ character, then input is taken from standard input.  If no outfile is given (or a ``-`` character is in  its
        place), results are sent to standard output.
 
        Note that a "lazy" parser is used which does not check for more than the first option letter, unless the option is followed by a parameter.  Spaces between a single option letter and its
-       parameter are optional.  Parameters to options can be specified in decimal, hexadecimal or octal notation.  Thus -c8, -c 8, -c 010 and -cols 8 are all equivalent.
+       parameter are optional.  Parameters to options can be specified in decimal, hexadecimal or octal notation.  Thus ``-c8, -c 8, -c 010 and -cols 8`` are all equivalent.
 
        -a | -autoskip
-              toggle autoskip: A single ’*’ replaces nul-lines.  Default off.
+              toggle autoskip: A single ``*`` replaces nul-lines.  Default off.
 
        -b | -bits
               Switch to bits (binary digits) dump, rather than hexdump.  This option writes octets as eight digits "1"s and "0"s instead of a normal hexadecimal dump. Each line is preceded by a
@@ -67,6 +69,7 @@ OPTIONS
 
 			  
 CAVEATS
+
        xxd -r has some builtin magic while evaluating line number information.  If the output file is seekable, then the linenumbers at the start of each hexdump line may be out of order, lines
        may be missing, or overlapping. In these cases xxd will lseek(2) to the next position. If the output file is not seekable, only gaps are allowed, which will be filled by null-bytes.
 
@@ -77,10 +80,11 @@ CAVEATS
        that looks like a pair of hex-digits is interpreted.
 
        Note the difference between
+```
        % xxd -i file
        and
        % xxd -i < file
-
+```
        xxd  -s +seek may be different from xxd -s seek, as lseek(2) is used to "rewind" input.  A ’+’ makes a difference if the input source is stdin, and if stdin’s file position is not at the
        start of the file by the time xxd is started and given its input.  The following examples may help to clarify (or further confuse!)...
 
@@ -96,13 +100,17 @@ CAVEATS
        However, this is a rare situation and the use of ‘+’ is rarely needed.  The author prefers to monitor the effect of xxd with strace(1) or truss(1), whenever -s is used.
 
 EXAMPLES
+
        Print everything but the first three lines (hex 0x30 bytes) of file.
+```
        % xxd -s 0x30 file
-
+```
        Print 3 lines (hex 0x30 bytes) from the end of file.
+```
        % xxd -s -0x30 file
-
+```
        Print 120 bytes as continuous hexdump with 20 octets per line.
+```
        % xxd -l 120 -ps -c 20 xxd.1
        2e54482058584420312022417567757374203139
        39362220224d616e75616c207061676520666f72
@@ -110,8 +118,9 @@ EXAMPLES
        617920313939360a2e5c22204d616e2070616765
        20617574686f723a0a2e5c2220202020546f6e79
        204e7567656e74203c746f6e79407363746e7567
-
+```
        Hexdump the first 120 bytes of this man page with 12 octets per line.
+```
        % xxd -l 120 -c 12 xxd.1
        0000000: 2e54 4820 5858 4420 3120 2241  .TH XXD 1 "A
        000000c: 7567 7573 7420 3139 3936 2220  ugust 1996"
@@ -123,19 +132,24 @@ EXAMPLES
        0000054: 686f 723a 0a2e 5c22 2020 2020  hor:..\"
        0000060: 546f 6e79 204e 7567 656e 7420  Tony Nugent
        000006c: 3c74 6f6e 7940 7363 746e 7567  <tony@sctnug
-
+```
        Display just the date from the file xxd.1
+```
        % xxd -s 0x36 -l 13 -c 13 xxd.1
        0000036: 3231 7374 204d 6179 2031 3939 36  21st May 1996
-
+```
        Copy input_file to output_file and prepend 100 bytes of value 0x00.
+```
        % xxd input_file | xxd -r -s 100 > output_file
-
+```
        Patch the date in the file xxd.1
        
        Convert the binary file into a hexdump ( remove annoying newlines because output line feeds at regular intervals to make the output human-readable.Line feeds in the original data will be in hex form, and will remain unaffected)
-       xxd -p /path/file.bin | tr -d '\n' > /path/file.hex
-              
-       Convert hex to binary format       
-       xxd -r -p input.txt output.bin     
-       echo 01: 01 02 03 04 | xxd -r >output.bin
+```   
+    xxd -p /path/file.bin | tr -d '\n' > /path/file.hex
+```              
+      Convert hex to binary format       
+```      
+ xxd -r -p input.txt output.bin     
+ echo 01: 01 02 03 04 | xxd -r >output.bin
+```
