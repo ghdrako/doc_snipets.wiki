@@ -51,11 +51,18 @@ yum localinstal <paclkage>.rpm
 yum check-update
 ```
 
+#### Upgrade whole system
+```
+yum upgrade
+```
+
+
 #### Updating a Single Package
 ``` 
 yum update package_name
 ```
 #### Updating All Packages and Their Dependencies
+Running yum update on a regular basis is an important part of system maintenance, as it helps keep your system secure and running smoothly.
 ```
 yum update
 ```
