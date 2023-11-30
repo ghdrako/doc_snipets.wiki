@@ -24,4 +24,4 @@ statistics, including CPU usage, memory usage, virtual memory, disk I/O, and sys
   * The ``sy`` column represents the percentage of CPU time spent in system-level processes. 
   * The ``id`` column represents the percentage of idle CPU time. 
   * The ``wa`` column represents the percentage of CPU time spent waiting for I/O operations.
-The st column represents the percentage of CPU time stolen from a virtual machine (VM).
+  * The ``st`` column represents the percentage of CPU time stolen from a virtual machine (VM).
