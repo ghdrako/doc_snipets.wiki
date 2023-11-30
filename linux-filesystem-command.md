@@ -59,6 +59,8 @@ typically used, such as ``mkfs.fat`` for creating a FAT filesystem or ``mkfs.ext
 ext4 filesystem, as shown in the previous examples. These commands are specifically designed for
 formatting different types of storage devices, including pen drives, USB flash drives, and hard drives.
 
+
+#### ``mkswap``
 * The mkswap command is used to create a swap area on a Linux system. A swap area is a dedicated space
 on a hard drive that the system can use as virtual memory when it runs out of physical memory. The
 mkswap command initializes a disk partition or a file as a swap area and assigns it a unique identifier.
@@ -66,13 +68,14 @@ mkswap command initializes a disk partition or a file as a swap area and assigns
 ```
 sudo mkswap /dev/sdb1
 ```
-
+#### ``gdisk``
 * The gdisk command is a variant of the fdisk command and is used to partition hard drives
 on Linux systems. gdisk is primarily designed for GPT, which is a newer partitioning scheme
 that has replaced the older Master Boot Record (MBR) partitioning scheme on many modern
 systems. The gdisk command is a powerful tool that allows you to create, modify, and delete
 partitions on GPT disks.
 
+#### ``parted``
 * The parted command is a partition editor that allows you to create, delete, resize, and move
 partitions on a hard drive. Parted supports both MBR and GPT partitioning schemes and can work
 with multiple filesystem types. It is a powerful tool for managing disk partitions and is commonly
@@ -98,7 +101,7 @@ larger disk sizes.
 5. Exit
 (parted) quit
 
-
+#### ``dd``
 * dd command is a low-level tool that’s used for copying and converting data between files, disks,
 and partitions. The dd command is commonly used for creating bootable USB drives, backing up
 and restoring disk images, and cloning disks. It can also be used to write zeros to a hard drive, which
