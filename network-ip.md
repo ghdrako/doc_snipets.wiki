@@ -51,6 +51,7 @@ netstat -tuln
 
 
 
+
 ```
 $ ip route show # displays the contents of the routing table: and as default default trace
 $ ip r
