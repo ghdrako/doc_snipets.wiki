@@ -1,3 +1,8 @@
+tar, short for **tape archive**, is a command-line tool used in Linux and other Unix-based operating
+systems for creating, manipulating, and extracting archive files.
+```
+tar [options] [archive-file] [file or directory to be archived]
+```
 Pakowanie
 ```
 tar -czvf config.tgz ./config
