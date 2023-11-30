@@ -1,4 +1,5 @@
 * https://cloud.google.com/sql/docs/postgres/backup-recovery/pitr
+* https://www.googlecloudcommunity.com/gc/Databases/CloudSQL-point-in-time-where-is-the-Cloud-Storage-bucket/m-p/617750
 
 
 write-ahead logs (WAL) for point-in-time recovery are stored in Cloud Storage in the same region as the instances. However, this is applicable for new Cloud SQL instances that have point-in-time recovery enabled or for existing instances that enable point-in-time recovery after this feature for storing WAL logs in Cloud Storage is available.
