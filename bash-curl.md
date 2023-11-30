@@ -1,4 +1,6 @@
-## Curl 
+## Curl
+* https://myxml.in/curl-command-builder.html  # best curl builder
+ 
 * https://curl.se/docs/manual.html 
 * https://curlbuilder.com/       # construct curl command line
 * https://everything.curl.dev/   # book
