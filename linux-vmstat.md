@@ -16,6 +16,12 @@ statistics, including CPU usage, memory usage, virtual memory, disk I/O, and sys
 * ``io``: This provides information about I/O operations. 
   * The ``bi`` column shows the number of blocks received from a block device (such as a hard disk) per second, and 
   * the ``bo`` column shows the number of blocks sent to a block device per second.
-* system: This section displays system-related statistics. The in column represents the number of interrupts per second, and the cs column represents the number of context switches per second.
-* ``cpu``: This section provides CPU utilization statistics. The us column represents the percentage of CPU time spent in user-level processes. The sy column represents the percentage of CPU time spent in system-level processes. The id column represents the percentage of idle CPU time. The wa column represents the percentage of CPU time spent waiting for I/O operations.
+* ``system``: This section displays system-related statistics. 
+  * The ``in`` column represents the number of interrupts per second, and 
+  * the ``cs`` column represents the number of context switches per second.
+* ``cpu``: This section provides CPU utilization statistics. 
+  * The ``us`` column represents the percentage of CPU time spent in user-level processes. 
+  * The ``sy`` column represents the percentage of CPU time spent in system-level processes. 
+  * The ``id`` column represents the percentage of idle CPU time. 
+  * The ``wa`` column represents the percentage of CPU time spent waiting for I/O operations.
 The st column represents the percentage of CPU time stolen from a virtual machine (VM).
