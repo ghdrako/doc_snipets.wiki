@@ -1,3 +1,40 @@
+netcat and socat commands provide efficient and reliable solutions for copying files
+into remote systems, streamlining file transfer tasks
+
+#### Transferring files using netca
+* Local machine:
+```
+nc -nv 192.168.x.xxx 4444 < file_to_transfer
+```
+The ``-n`` flag ensures that no DNS resolution is performed for the IP address, 192.168.x.xxx, and ``-v`` provides verbose output about the connection process.
+* Remote machine:
+```
+nc -nlvp 4444 > file_to_transfer
+```
+
+
+#### Transferring files using socat :
+(remote machine)
+```
+socat TCP4-LISTEN:4444,fork file:file_to_transfer
+```
+This command sets up a TCP listener on port 4444. When a connection is established to this port, socat reads the content of the local file_to_transfer file and sends it to the connected client. 
+
+Local machine
+```
+socat TCP4:192.168.x.xxx:4444 file:file_to_transfer,create
+```
+Socat offers more advanced capabilities
+and options, making it suitable for a wider range of networking scenarios, including complex data
+manipulation, encryption, and proxying.
+
+
+This command initiates a TCP connection to the remote machine at IP address 192.168.x.xxx on port 4444. Once connected, socat reads the
+contents of the local file_to_transfer file and sends it to the remote machine. The create option instructs socat to create the shadow.txt file on the remote machine if it doesn’t already exist. After the transfer is complete, the local shadow.txt file is created or overwritten with
+the received data.
+
+This command sets up a TCP listener on port 4444. When a connection is established to this port, socat reads the content of the local file_to_transfer file and sends it to the connected client. The fork option allows socat to handle multiple incoming connections independently. 
+
 If you want to know if a SSH or SMTP daemon is reachable, use netcat to connect to port 22 or 25. Do you get a
 protocol banner back? Or does something accept the connection but not answer?
 ```
