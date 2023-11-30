@@ -2,7 +2,17 @@
 * https://www.frozentux.net/iptables-tutorial/iptables-tutorial.html#STATEMACHINE
 * https://medium.com/swlh/fix-a-random-network-connection-reset-issue-in-docker-kubernetes-5c57a11de170
 
+iptables is a powerful firewall utility in Linux that allows administrators to
+define rules for incoming and outgoing network packets, granting or denying access based on specified
+criteria.
 
+The ``-t ACCEPT`` part of the command is used to specify the target of the rule, which, in
+this case, is to accept the packet.
+
+Check the current iptables rules to understand the existing configuration
+```
+sudo iptables -L
+```
 To list all IPv4/IPv6 rules:
 ```
 sudo iptables -S
@@ -49,6 +59,12 @@ ip6tables -L OUTPUT
 ip6tables -L
 ```
 
+Add rule
+```
+iptables -A INPUT -s 192 -p tcp --dport 22 -j ACCEPT
+```
+add a rule to the INPUT chain of the iptables firewall, allowing incoming TCP traffic from the source IP address, 192.168.x.xxx, to the
+destination port, 22 (which is the default port for SSH), to be accepted and allowed through the firewall. 
 
 
 
