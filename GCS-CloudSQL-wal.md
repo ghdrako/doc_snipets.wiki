@@ -3,7 +3,7 @@
 
 write-ahead logs (WAL) for point-in-time recovery are stored in Cloud Storage in the same region as the instances. However, this is applicable for new Cloud SQL instances that have point-in-time recovery enabled or for existing instances that enable point-in-time recovery after this feature for storing WAL logs in Cloud Storage is available.
 
-To check if an instance's logs are stored in Cloud Storage, you can check the bytes_used_by_data_type metric for the instance. If the value for the ``archived_wal_log`` data type is 0, the instance's logs are stored in Cloud Storage.
+To check if an instance's logs are stored in Cloud Storage, you can check the ``bytes_used_by_data_type`` metric for the instance. If the value for the ``archived_wal_log`` data type is 0, the instance's logs are stored in Cloud Storage.
 
 After connecting to a database of the instance using a PostgreSQL client such as psql or pgAdmin, you can run the command ``show archive_command``. If any WALs are archived in Cloud Storage, then you'll see ``-async_archive`` ``-remote_storage``.
 
