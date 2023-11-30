@@ -57,3 +57,19 @@ settings that determine whether a specific security feature or permission is ena
 * authlogin_radius --> off: The Boolean value that controls whether the authlogin program can use the radius protocol for authentication is disabled.
 * authlogin_yubikey --> off: This means that the Boolean value permitting the authlogin program to use YubiKey for authentication is disabled.
 * awstats_purge_apache_log_files --> off: The Boolean value that decides whether awstats should be allowed to purge Apache log files is disabled.
+
+#### Searching for a Boolean and getting its information
+```
+semanage boolean -l
+getsebool abrt_anon_write # To check the status of a specific SELinux Boolean
+semanage boolean -l | grep xguest_connect_network
+```
+
+#### Enabling a SELinux Boolean value
+```
+setsebool -P xguest_use_bluetooth 1  # sets the xguest_use_bluetooth Boolean to on and makes the change permanent across system reboots.
+```
+#### Disabling a SELinux Boolean value
+```
+setsebool -P mount_anyfile 0
+```
