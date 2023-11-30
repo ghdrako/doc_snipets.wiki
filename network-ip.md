@@ -35,7 +35,22 @@ $ ip address show dev enp0s8 #shows the IP address assigned to the network inter
 $ man ip-address
 ```
 
-ip route - print or display the routing table. 
+#### ip route - print or display the routing table. 
+
+The ``ip route add`` command is used to add a new route to the routing table. The routing table is
+a database that the kernel uses to determine how to route packets to their destinations.
+The impact of the ip route add command is that it will allow the system to communicate with
+devices on the 192.168.x.x/24 network.
+The ``ip route add`` command can be used to add routes to any network, not just local networks.
+This can be useful for configuring routing between different networks or for routing packets over VPNs.
+
+```
+ip route add 192.168. /24 via 192.168 .1 # dds a route to the 192.168.x.0/24 subnet via the 192.168.x.x gateway.
+netstat -tuln
+```
+
+
+
 ```
 $ ip route show # displays the contents of the routing table: and as default default trace
 $ ip r
