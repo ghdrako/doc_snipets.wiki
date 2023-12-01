@@ -1,3 +1,5 @@
+* https://www.postgresql.org/docs/current/runtime-config-autovacuum.html
+
 ```
 VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 ```
