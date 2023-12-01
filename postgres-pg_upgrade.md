@@ -18,3 +18,8 @@ Reflinks are like a snapshot of a file. The old cluster will be preseved and the
 ```
 time /usr/pgsql-12/bin/pg_upgrade --old-bindir /usr/pgsql-11/bin --new-bindir /usr/pgsql-12/bin --old-datadir /var/lib/pgsql/11/data --new-datadir /var/lib/pgsql/12/data --link --check
 ```
+You can use pg_upgrade --check to perform only the checks, even if the old server is still running. 
+
+```
+time /usr/pgsql-12/bin/pg_upgrade --old-bindir /usr/pgsql-11/bin --new-bindir /usr/pgsql-12/bin --old-datadir /var/lib/pgsql/11/data --new-datadir /var/lib/pgsql/12/data --link
+```
