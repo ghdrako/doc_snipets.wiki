@@ -1,0 +1,30 @@
+PostgreSQL database tables are auto-vacuumed by default when 20% of the rows plus 50 rows are inserted, updated, or deleted. Tables are auto-analyzed when a threshold is met for 10% of the rows plus 50 rows. For example, a table with 10000 rows is not auto-vacuumed until 2050 rows are inserted, updated, or deleted. That same table is auto-analyzed when 1050 rows are inserted, updated, or deleted. 
+
+
+ information about the last time the ebk schema tables were vacuumed or analyzed:
+```
+select relname,last_vacuum, last_autovacuum, last_analyze, vacuum_count, autovacuum_count,
+  last_autoanalyze from pg_stat_user_tables where schemaname = 'ebk' order by relname ASC;
+```
+
+
+[autovacuum_vacuum_cost_limit](https://www.postgresql.org/docs/current/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-COST-LIMIT), which has a default value of 200. Each autovacuum thread is assigned a cost limit using this formula shown below:
+
+individual thread’s cost_limit = autovacuum_vacuum_cost_limit / autovacuum_max_workers
+
+The cost of work done by an autovacuum thread is calculated using three parameters:
+* [vacuum_cost_page_hit](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-VACUUM-COST-PAGE-HIT): this has a default value of 1
+* [vacuum_cost_page_miss](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-VACUUM-COST-PAGE-MISS): this has a default value of 10
+* [vacuum_cost_page_dirty](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-VACUUM-COST-PAGE-DIRTY): this has a default value of  20
+
+
+parameters mean is this:
+* When a vacuum thread finds the data page that it’s supposed to clean in the shared buffer, the cost is 1. 
+* If the data page is not in the shared buffer, but the OS cache, the cost will be 10. 
+* If the page has to be marked dirty because the vacuum thread had to delete dead rows, the cost will be 20.
+
+ configure individual tables.
+```
+ALTER TABLE <table_name> SET (autovacuum_vacuum_cost_limit = <large_value>)
+ALTER TABLE <table_name> SET (autovacuum_vacuum_cost_delay = <lower_cost_delay>)
+```
