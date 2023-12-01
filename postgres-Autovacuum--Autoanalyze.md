@@ -1,3 +1,7 @@
+```
+VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
+```
+
 PostgreSQL database tables are auto-vacuumed by default when 20% of the rows plus 50 rows are inserted, updated, or deleted. Tables are auto-analyzed when a threshold is met for 10% of the rows plus 50 rows. For example, a table with 10000 rows is not auto-vacuumed until 2050 rows are inserted, updated, or deleted. That same table is auto-analyzed when 1050 rows are inserted, updated, or deleted. 
 
 
@@ -60,3 +64,8 @@ ALTER TABLE <table_name>
 SET (autovacuum_analyze_threshold = <threshold rows>)
 ```
 
+#### Manual analyze
+ANALYZE requires only a read lock on the target table, so it can run in parallel with other activity on the table
+```
+ANALYZE [ VERBOSE ] [ table_name [ ( column_name [, ...] ) ] ]
+```
