@@ -13,6 +13,11 @@ The advantages of systemd:
 
 ```/etc/systemd/system.conf``` - sets the configuration for the systemd init process. Information ```man systemd-system.conf```, ```apropos systemd``` or ```man -k systemd``` -find all pages that match the systemd string
 
+Each service is stored in a .service file under the ``/lib/systemd/system`` or ``/etc/systemd/system`` directory. The services found in ``/lib`` are
+definitions for system startup services and those in ``/etc`` are for the services that start during system runtime.
+
+
+
 
 
 ```/etc/systemd/system/``` - tu wrzucamy *.service np ```cloud-sql-proxy.service``` ```stunnel.service``` itd
@@ -225,3 +230,54 @@ sudo journalctl -u new-style-daemon \
 ```
 sudo journalctl -u new-style-daemon --lines 5
 ```
+
+#### Path
+Example service that will have the purpose of monitoring whether a given file is being modified.
+1. create file to monitor
+```
+$ touch /etc/test_config/config
+```
+2. prepare a script that describes the procedure we require to be executed when the file is changed.
+```
+$ cat ~/sniff_printer.sh
+echo "File /etc/test_config/config changed!"
+```
+3. define our new service through the required unit – myservice_test.service – implementing the following script:
+```
+[Unit]
+Description=This service is triggered through a file change
+[Service]
+Type=oneshot
+ExecStart=bash /home/oem/sniff_printer.sh
+[Install]
+WantedBy=multi-user.target
+```
+4.  file path we’re monitoring through another unit called myservice_test.path, implemented via the following code:
+```
+[Unit]
+Description=Path unit for watching for changes in "config"
+[Path]
+PathModified=/etc/test_config/config
+Unit=myservice_test.service
+[Install]
+WantedBy=multi-user.target
+```
+5. As we are adding a new file to the service directory, we must execute a reload:
+```
+$ systemctl daemon-reload
+```
+6.  enable and start the service:
+```
+$ systemctl enable myservice_test
+$ systemctl start myservice_test
+```
+7. Change file and observe effect
+```
+$ echo test >> /etc/test_config/config
+$ systemctl status myservice_test
+
+Apr 06 15:37:12 oem-virtual-machine bash[5340]: File /etc/
+```
+But the process is no longer active as the service unit is of
+type oneshot, therefore only another file update will
+retrigger it. 
