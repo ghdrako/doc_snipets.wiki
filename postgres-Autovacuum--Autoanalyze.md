@@ -71,3 +71,14 @@ ANALYZE requires only a read lock on the target table, so it can run in parallel
 ```
 ANALYZE [ VERBOSE ] [ table_name [ ( column_name [, ...] ) ] ]
 ```
+
+
+
+```
+def vacuum(self):
+    old_isolation_level = self.conn.isolation_level
+    self.conn.set_isolation_level(0)
+    query = "VACUUM FULL"
+    self._doQuery(query)
+    self.conn.set_isolation_level(old_isolation_level)
+```
