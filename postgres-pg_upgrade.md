@@ -9,4 +9,4 @@ Reflinks are like a snapshot of a file. The old cluster will be preseved and the
 
 
 * ``pg_upgrade with –link`` option, that use *hardlinks*.
-* ``pg_upgrade with –clone`` option uses *reflinks*, that are a different approach but requires that filesystem have reflinks enabled (mkfs.xfs -m reflink=1)
+* ``pg_upgrade with –clone`` option uses *reflinks*, that are a different approach but requires that filesystem have reflinks enabled (``mkfs.xfs -m reflink=1``)
