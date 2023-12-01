@@ -1,0 +1,8 @@
+```
+pg_upgrade –clone
+```
+```
+pg_upgrade –link
+```
+
+Reflinks are like a snapshot of a file. The old cluster will be preseved and the new cluster have only a point to old data plus the changed data incrementaly. If you need to start old cluster again,no problem. To use, you need a filesystem that supports reflinks and use pg_upgrade –clone instead –link.
