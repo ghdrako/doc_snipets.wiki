@@ -10,6 +10,14 @@ select CURRENT_TIMESTAMP::date;
 ```
 
 ```
+final Statement st2 = connection.createStatement();
+st2.executeUpdate("VACUUM FULL ANALYZE VERBOSE");
+st2.close();
+```
+
+
+
+```
 show DateStyle;
 
 select * from pg_settings where name ='DateStyle';
