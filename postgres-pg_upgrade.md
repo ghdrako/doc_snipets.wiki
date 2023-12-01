@@ -14,3 +14,7 @@ Reflinks are like a snapshot of a file. The old cluster will be preseved and the
 
 * ``pg_upgrade with –link`` option, that use *hardlinks*.
 * ``pg_upgrade with –clone`` option uses *reflinks*, that are a different approach but requires that filesystem have reflinks enabled (``mkfs.xfs -m reflink=1``)
+
+```
+time /usr/pgsql-12/bin/pg_upgrade --old-bindir /usr/pgsql-11/bin --new-bindir /usr/pgsql-12/bin --old-datadir /var/lib/pgsql/11/data --new-datadir /var/lib/pgsql/12/data --link --check
+```
