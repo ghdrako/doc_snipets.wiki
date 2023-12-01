@@ -2,6 +2,13 @@
 * https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
 
 *  https://www.postgresql.org/docs/current/view-pg-settings.html.
+
+
+```
+select DATE(CURRENT_TIMESTAMP);
+select CURRENT_TIMESTAMP::date;
+```
+
 ```
 show DateStyle;
 
