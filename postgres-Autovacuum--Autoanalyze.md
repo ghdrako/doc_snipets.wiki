@@ -73,7 +73,7 @@ ANALYZE [ VERBOSE ] [ table_name [ ( column_name [, ...] ) ] ]
 ```
 
 
-
+Python
 ```
 def vacuum(self):
     old_isolation_level = self.conn.isolation_level
@@ -81,4 +81,10 @@ def vacuum(self):
     query = "VACUUM FULL"
     self._doQuery(query)
     self.conn.set_isolation_level(old_isolation_level)
+```
+Java
+```
+final Statement st2 = connection.createStatement();
+st2.executeUpdate("VACUUM FULL ANALYZE VERBOSE");
+st2.close();
 ```
