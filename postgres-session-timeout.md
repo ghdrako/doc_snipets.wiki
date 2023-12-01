@@ -3,7 +3,7 @@
 1. From PostgreSQL v14 on, you can set the [idle_session_timeout](https://www.postgresql.org/docs/14/runtime-config-client.html#GUC-IDLE-SESSION-TIMEOUT) parameter to automatically disconnect client sessions that are idle.
 
 2. Up to PostgreSQL 13, you can use my extension [pg_timeout](https://www.pgxn.org/dist/pg_timeout/1.0.0).
-
+https://api.pgxn.org/src/pg_timeout/pg_timeout-1.0.0/README.md
 
 3. use a cron job to look at when the connection was last active (see pg_stat_activity) and use pg_terminate_backend to kill old ones
 
