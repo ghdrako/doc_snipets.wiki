@@ -3,7 +3,7 @@
 
 *  https://www.postgresql.org/docs/current/view-pg-settings.html.
 
-* https://www.postgresql.org/docs/current/runtime-config-autovacuum.html
+
 ```
 select DATE(CURRENT_TIMESTAMP);
 select CURRENT_TIMESTAMP::date;
