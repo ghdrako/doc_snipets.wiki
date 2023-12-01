@@ -1,6 +1,8 @@
 PostgreSQL database tables are auto-vacuumed by default when 20% of the rows plus 50 rows are inserted, updated, or deleted. Tables are auto-analyzed when a threshold is met for 10% of the rows plus 50 rows. For example, a table with 10000 rows is not auto-vacuumed until 2050 rows are inserted, updated, or deleted. That same table is auto-analyzed when 1050 rows are inserted, updated, or deleted. 
 
 
+Autovacuum does not recover the disk space taken up by dead tuples.
+
  information about the last time the ebk schema tables were vacuumed or analyzed:
 ```
 select relname,last_vacuum, last_autovacuum, last_analyze, vacuum_count, autovacuum_count,
@@ -29,6 +31,10 @@ ALTER TABLE <table_name> SET (autovacuum_vacuum_cost_limit = <large_value>)
 ALTER TABLE <table_name> SET (autovacuum_vacuum_cost_delay = <lower_cost_delay>)
 ```
 
+PostgreSQL will start autovacuum on a table when:
+```
+pg_stat_user_tables.n_dead_tup > (pg_class.reltuples x autovacuum_vacuum_scale_factor)  + autovacuum_vacuum_threshold
+```
 
 
 NOTE:For larger installations (that is, thousands of workloads), we recommend that you customize the settings as follows on individual tables to ensure optimal performance for data access:
@@ -36,8 +42,21 @@ NOTE:For larger installations (that is, thousands of workloads), we recommend th
 * The threshold should be set to 1000 for both the vacuum and analyze threshold settings.
 
 ```
-ALTER TABLE ebk.workload_cost SET (autovacuum_vacuum_scale_factor = 0.0);
+ALTER TABLE ebk.tab1 SET (autovacuum_vacuum_scale_factor = 0.0);
 ALTER TABLE ebk.workload_cost SET (autovacuum_vacuum_threshold = 1000);
 ALTER TABLE ebk.workload_cost SET (autovacuum_analyze_scale_factor = 0.0);
 ALTER TABLE ebk.workload_cost SET (autovacuum_analyze_threshold = 1000);
 ```
+
+
+Autoanalyze
+autoanalyze also uses two parameters that decide when autovacuum will also trigger an autoanalyze:
+* autovacuum_analyze_threshold: this has a default value of 50
+* autovacuum_analyze_scale_factor: this has a default value of 0.1
+
+Modifying the autovacuum_analyze_threshold setting for a table.
+```
+ALTER TABLE <table_name> 
+SET (autovacuum_analyze_threshold = <threshold rows>)
+```
+
