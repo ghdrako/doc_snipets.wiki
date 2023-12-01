@@ -28,3 +28,16 @@ parameters mean is this:
 ALTER TABLE <table_name> SET (autovacuum_vacuum_cost_limit = <large_value>)
 ALTER TABLE <table_name> SET (autovacuum_vacuum_cost_delay = <lower_cost_delay>)
 ```
+
+
+
+NOTE:For larger installations (that is, thousands of workloads), we recommend that you customize the settings as follows on individual tables to ensure optimal performance for data access:
+* The scale factor should be set to zero for both vacuum and analyze auto-vacuum settings.
+* The threshold should be set to 1000 for both the vacuum and analyze threshold settings.
+
+```
+ALTER TABLE ebk.workload_cost SET (autovacuum_vacuum_scale_factor = 0.0);
+ALTER TABLE ebk.workload_cost SET (autovacuum_vacuum_threshold = 1000);
+ALTER TABLE ebk.workload_cost SET (autovacuum_analyze_scale_factor = 0.0);
+ALTER TABLE ebk.workload_cost SET (autovacuum_analyze_threshold = 1000);
+```
