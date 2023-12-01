@@ -9,6 +9,7 @@ select DATE(CURRENT_TIMESTAMP);
 select CURRENT_TIMESTAMP::date;
 ```
 
+#### Java jdbc exeute analyze
 ```
 final Statement st2 = connection.createStatement();
 st2.executeUpdate("VACUUM FULL ANALYZE VERBOSE");
