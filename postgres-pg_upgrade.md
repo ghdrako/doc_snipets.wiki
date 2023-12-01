@@ -3,8 +3,11 @@
 pg_upgrade --clone
 ```
 ```
-pg_upgrade --link  # use hardlink to migration
+pg_upgrade --link  # -k use hardlink to migration
 ```
+instead of copying files to the new cluster NOTE: remove this option if you need to keep a local copy of the old cluster's data files. This will increase the time it takes the upgrade to run as well as the size of the cluster on disk. You can NOT go back after using ``-k``. 
+
+
 
 Reflinks are like a snapshot of a file. The old cluster will be preseved and the new cluster have only a point to old data plus the changed data incrementaly. If you need to start old cluster again,no problem. To use, you need a filesystem that supports reflinks and use pg_upgrade –clone instead –link.
 
