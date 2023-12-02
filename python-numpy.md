@@ -1,6 +1,6 @@
 ### ndarray
 is a multidimensional, homogeneous array with a predetermined number of items.
-All the items in it are of** the same type and the same size**. 
+All the items in it are of **the same type and the same size**. 
 Data type is specified by another NumPy object called _dtype_
 
 The number of the dimensions and items in an array is defined by its
