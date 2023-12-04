@@ -7,6 +7,13 @@ select oid as database_id,
 from pg_database
 order by oid;
 ```
+
+#### Database size
+```
+SELECT sum(pg_database_size(datname)) from pg_database;
+```
+
+
 #### List tables
 ```
 SELECT * FROM pg_catalog.pg_tables;
@@ -16,6 +23,25 @@ SELECT 'truncate table '||tablename||';' FROM pg_catalog.pg_tables where scheman
 
 
 ```
+
+
+#### Estimate rows in table
+```
+CREATE OR REPLACE FUNCTION estimated_row_count(text)
+RETURNS bigint
+LANGUAGE sql
+AS $$
+SELECT (CASE WHEN reltuples > 0 THEN
+               pg_relation_size($1)*reltuples/(8192*relpages)
+             ELSE 0
+             END)::bigint
+FROM pg_class
+WHERE oid = $1::regclass;
+$$;
+
+select estimated_row_count('myschema.mytable');
+```
+
 
 #### SSL
 ```
