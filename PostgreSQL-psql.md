@@ -172,3 +172,77 @@ UPDATE :tabname SET :colname = :'colval';
 ```
 psql -v tabname=mytab2 -f vartest.sql
 ```
+
+### Password file .pass
+password file contains the usual five fields that we require when connecting, as shown here:
+```
+host:port:dbname:user:password
+```
+The password file is located using an environment variable named PGPASSFILE. If PGPASSFILE is
+not set, a default filename and location must be searched for, as follows:
+* On *nix systems, look for ~/.pgpass.
+* On Windows systems, look for %APPDATA%\postgresql\pgpass.conf, where %APPDATA% is the application data subdirectory in the path (for me, that would be C:\).
+On *nix systems, you must issue the following command: ``chmod 0600 ~/.pgpass``.
+If you forget to do this, the PostgreSQL client will ignore the .pgpass file. While
+the psql tool will issue a clear warning, many other clients will just fail silently.
+
+The password file can contain multiple lines. Each line is matched against the requested
+host:port:dbname:user combination until we find a line that matches. 
+Each item can be a literal value or *, a wildcard that matches anything. There is no support for
+partial matching. With appropriate permissions, a user can potentially connect to any database.
+
+The following are a few examples of wildcards:
+* myhost:5432:*:sriggs:moresecurepw
+* myhost:5432:perf:hannu:okpw
+* myhost:*:perf:gianni:sicurissimo
+
+#### Using a connection service file
+The connection service file allows you to give a single name to a set of connection parameters.
+This can be accessed centrally to avoid the need for individual users to know the host and port
+of the database, and it is more resistant to future change.
+You can set up a system-wide file as well as individual per-user files. The default file paths for
+these files are ``/etc/pg_service.conf`` and ``~/.pg_service.conf`` respectively.
+
+A system-wide connection file controls service names for all users from a single place, while a
+per-user file applies only to that particular user. Keep in mind that the per-user file overrides
+the system-wide file – if a service is defined in both files, then the definition in the per-user file
+will prevail.
+
+Example
+```
+$ cat pg_service.conf 
+[dbservice1]
+host=postgres1
+port=5432
+dbname=postgres
+```
+
+You can then copy above file to either /etc/pg_service.conf or another agreed-upon central location.
+You can then set the ``PGSYSCONFDIR`` environment variable to that directory location.
+Alternatively, you can copy it to ``~/.pg_service.conf``. If you want to use a different name, indicate
+it using ``PGSERVICEFILE``. Either way, you can then specify the name of the service in a connection
+string, such as in the following example:
+```
+psql "service=dbservice1=cookbook user=gciolli"
+```
+The service can also be set using an environment variable named ``PGSERVICE``.
+
+The pg_service.conf and .pgpass files can work together, or you can use just one of the two. The per-user
+connection service file is not shared, but in any case, it seems best to keep things separate and
+confine passwords to ``.pgpass``.
+
+#### psql meta-commands
+A meta-command is a command for the psql client, which may (or may not) send SQL to the
+database server, depending on what it actually does, whereas an SQL command is always sent to
+the database server. An example of a meta-command is \q, which tells the client to disconnect.
+All lines that begin with \ (a backslash) as the first non-blank character are presumed to be me-
+ta-commands of some kind.
+* Informational metacommands, such as \d, \dn, and more
+* Formatting, for output, such as \x
+* Execution timing using the \timing command
+* Input/output and editing commands, such as \copy, \i, and \o
+* Automatic startup files, such as .psqlrc
+* Substitutable parameters (variables), such as \set and \unset
+* Access to the OS command line using \!
+* Crosstab views with \crosstabview
+* Conditional execution, such as \if, \elif, \else, and \endif
