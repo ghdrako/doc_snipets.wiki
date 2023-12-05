@@ -185,3 +185,112 @@ tolerations:
 While taints and tolerations can repel pods from a node, they cannot ensure that a pod gets scheduled on a specific node. A pod can end up on any node without a taint repelling it.
 
 Administrators can combine node affinity with taints and tolerations to create dedicated nodes that only allow specific pods to run on them.
+
+
+
+
+
+Na nodzie - taint - zabrania uruchamiac sie podom chyba ze maja tolerancje na danego tainta
+```
+taints:
+  - effect: NoSchedule
+    key: harvester
+    value: harvester
+```
+W podzie - wskazanie na ktorej maszynie pod ma sie uruchomic
+```
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: cloud.google.com/gke-nodepool
+            operator: In
+            values:
+            - batch-harvester
+```
+W podzie - wskazanie tolerancji na tainta z noda
+```
+tolerations:
+  - effect: NoSchedule
+    key: harvester
+    operator: Equal
+    value: harvester
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+```
+
+
+* https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+* https://blog.kubecost.com/blog/kubernetes-taints/
+
+**Taints** are a Kubernetes **node property** that enable nodes to repel certain pods. **Tolerations** are a Kubernetes **pod property** that allow a pod to be scheduled on a node with a matching taint.
+
+
+Add taint to node:
+```
+$ kubectl taint nodes <node name> <taint key>=<taint value>:<taint effect>
+```
+Remove taint
+```
+kubectl taint nodes <node name> <taint key>:<taint effect>-
+```
+
+The taint effect defines how a tainted node reacts to a pod without appropriate toleration. It must be one of the following effects;
+* ``NoSchedule`` — The pod will not get scheduled to the node without a matching toleration.
+* ``NoExecute``  — This will immediately evict all the pods without the matching toleration from the node.
+* ``PerferNoSchedule`` — This is a softer version of NoSchedule where the controller will not try to schedule a pod with the tainted node. However, it is not a strict requirement.
+```
+kubectl taint nodes minikube-m02 gpu=true:NoSchedule
+```
+
+Add tolerations
+
+Equal Operator
+```
+tolerations:
+- key: "<taint key>"
+  operator: "Equal"
+  value: "<taint value>"
+  effect: "<taint effect>"
+```
+Exists Operator
+```
+tolerations:
+- key: "<taint key>"
+  operator: "Exists"
+  effect: "<taint effect>"
+```
+
+
+```
+kubectl taint nodes node1 key1=value1:NoSchedule
+```
+
+The taint has key key1, value value1, and taint effect NoSchedule. This means that no pod will be able to schedule onto node1 unless it has a matching toleration.
+
+To remove the taint
+```
+kubectl taint nodes node1 key1=value1:NoSchedule-
+```
+
+You specify a toleration for a pod in the PodSpec. Both of the following tolerations "match" the taint created by the kubectl taint line above, and thus a pod with either toleration would be able to schedule onto node1:
+```
+tolerations:
+- key: "key1"
+  operator: "Equal"
+  value: "value1"
+  effect: "NoSchedule"
+
+tolerations:
+- key: "key1"
+  operator: "Exists"
+  effect: "NoSchedule"
+```
