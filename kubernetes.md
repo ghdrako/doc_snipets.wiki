@@ -148,6 +148,12 @@ ports:
 - containerPort: 80
 ```
 
+#### Scale to zero
+```
+ kubectl scale --replicas=0 deployments/conference-frontend-deployment
+```
+
+
 #### Rolling update
 Deployments support updating images to a new version through a **rolling update** mechanism. When a Deployment is updated with a new version, it **creates a new ReplicaSet** and slowly increases the number of replicas in the new ReplicaSet as it decreases the replicas in the old ReplicaSet.
 ```
