@@ -1,4 +1,5 @@
 * https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+* https://www.densify.com/kubernetes-autoscaling/kubernetes-affinity/
 
 Na nodzie - taint - zabrania uruchamiac sie podom chyba ze maja tolerancje na danego tainta
 ```
