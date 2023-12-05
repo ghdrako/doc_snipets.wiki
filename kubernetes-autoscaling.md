@@ -117,7 +117,43 @@ scaleTargetRef:
 targetCPUutilizationPercentage: 70
 ```
 
+```
+kubectl -n hpa-test autoscale deployment php-apache --cpu-percent=50 --min=1 --max=5
+  horizontalpodautoscaler.autoscaling/php-apache autoscaled
+```
+
+
+```
+apiVersion: autoscaling/v1
+  kind: HorizontalPodAutoscaler
+  metadata:
+   name: php-apache
+   namespace: hpa-test
+  spec:
+   scaleTargetRef:
+     apiVersion: apps/v1
+     kind: Deployment
+     name: php-apache
+   minReplicas: 1
+   maxReplicas: 10
+   targetCPUUtilizationPercentage: 50
+```
+
+Kubernetes HPA Limitations
+* HPA only works for stateless applications that support running multiple instances in parallel. Additionally, HPA can be used with stateful sets that rely on replica pods. For applications that can’t be run as multiple pods, HPA cannot be used. 
+* HPA (and VPA) don’t consider IOPS, network, and storage in their calculations, exposing applications to the risk of slowdowns and outages. 
+* HPA still leaves the administrators with the burden of identifying waste in the Kubernetes cluster created by the reserved but unused requested resources at the container level. Detecting container usage inefficiency is not addressed by Kubernetes and requires third-party tooling powered by machine learning.
+
 #### [Cluster Autoscaler (CA):](https://github.com/kubernetes/autoscaler/tree/master/cluster-autoscaler#cluster-autoscaler)
 Moze zawisnąć na aplikacjach  które są źle zaprojektowanie i nie chcą się zatrzymać
 
+is supported by the major cloud platforms. Cluster Autoscaling is a “cloud-only” feature because on-prem deployments lack the APIs for automatic virtual machine creation and deletion required for the autoscaling process. Each cloud provider has its own implementation of Cluster Autoscaler with different limitations. 
 
+For example, on GKE the command below enables Cluster Autoscaler on a multi-zone cluster with a one-node per zone minimum and four-node per zone maximum:
+```
+gcloud container clusters create example-cluster 
+    --num-nodes 2 
+    --zone us-central1-a 
+    --node-locations us-central1-a,us-central1-b,us-central1-f 
+    --enable-autoscaling --min-nodes 1 --max-nodes 4
+```
