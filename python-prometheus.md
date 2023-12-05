@@ -197,3 +197,37 @@ scrape_configs:
 You will be able to access the metric through the Expression browser via the PromQL
 expression ``rate(my_app_http_request_total[1m])``, once you restart Prometheus.
 The counter will increase every time you hit the application URL at ``http://localhost:5551``.
+
+#### Gauge
+```
+from prometheus_client import Gauge
+sample_gauge_1 = Gauge('my_increment_example_requests', 'Description of increment gauge')
+sample_gauge_2 = Gauge('my_decrement_example_requests', 'Description of decrement gauge')
+sample_gauge_3 = Gauge('my_set_example_requests', 'Description of set gauge')
+sample_gauge_1.inc() # This will increment by 1
+sample_gauge_2.dec(10) # This will decrement by given value of 10
+sample_gauge_3.set(48) # This will set to the given value of 48
+```
+``inc()`` method will increment the value for 'my_incre
+ment_example_requests' by 1, decrement the value for 'my_decrement_exam
+ple_requests' by 10, and set the value for 'my_set_example_requests' to 48.
+
+#### Sumary
+```
+import http.server
+import time
+from prometheus_client import Summary, start_http_server
+LATENCY = Summary('latency_in_seconds','Time for a request')
+class SampleServer(http.server.BaseHTTPRequestHandler):
+  def do_GET(self):
+    start_time = time.time()
+    self.send_response(200)
+    self.end_headers()
+    self.wfile.write(b"My application with a Summary metric")
+    LATENCY.observe(time.time() - start_time)
+if __name__ == "__main__":
+  start_http_server(5555)
+  server = http.server.HTTPServer(('localhost', 5551), SampleServer)
+  server.serve_forever()
+```
+The metric endpoint at ``http://localhost:5555/metrics`` will have two time series: ``latency_in_seconds_count`` and ``latency_in_seconds_sum``. The former represents the number of observe calls that were made and the latter is the sum of the values passed to observe. If you divide the rate of these two metrics ``rate(latency_in_seconds_count[1m])/rate(latency_in_seconds_sum[1m])`` —you will get the average latency for the last minute.
