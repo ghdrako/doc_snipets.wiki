@@ -1,3 +1,8 @@
+* https://k9scli.io/
+* https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/
+* https://github.com/skooner-k8s/skooner
+
+
 #### Install ubuntu
 If you dont have snap:
 ```
