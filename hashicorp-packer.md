@@ -91,7 +91,7 @@ multiple builders for each cloud provider.
 ```
 # build the image
 $ packer build webserver-packer.json
- 
+```
 
 ```
 {
