@@ -8,3 +8,8 @@ Resource isolation, Fewer API operations per namespace in large clusters | Impro
 Resource quotas per namespace | Better capacity management
 Name scoping provided by namespace | Efficient organization
 
+
+* Resources inside namespaces are logically separated from each other but they can still communicate
+* Namespaces dont provide true multi-tenancy the way other solutions do ( such as public cloud virtual infrastructure or Openstack Private Cloud )
+* There is a single default Kubernetes namespace, but you can create as many namespaces as needed within a cluster
+* Namespaces cannot be nested within each other.
