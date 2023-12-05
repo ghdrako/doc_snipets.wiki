@@ -195,6 +195,5 @@ scrape_configs:
       - localhost:5555
 ```
 You will be able to access the metric through the Expression browser via the PromQL
-expression rate(my_app_http_request_total[1m]), once you restart Prometheus.
-The counter will increase every time you hit the application URL at http://local‐
-host:5551.
+expression ``rate(my_app_http_request_total[1m])``, once you restart Prometheus.
+The counter will increase every time you hit the application URL at ``http://localhost:5551``.
