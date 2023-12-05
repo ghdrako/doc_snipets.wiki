@@ -158,3 +158,43 @@ TIME = Gauge('time_seconds',
 'The current time.')
 TIME.set_function(lambda: time.time())
 ```
+
+
+```
+import http.server
+from prometheus_client import Counter, start_http_server
+http_requests = Counter('my_app_http_request','Description: Num of HTTP request')
+class SampleServer(http.server.BaseHTTPRequestHandler):
+  def do_GET(self):
+    http_requests.inc()
+    self.send_response(200)
+    self.end_headers()
+    self.wfile.write(b"Simple Counter Example")
+if __name__ == "__main__":
+  start_http_server(5555)
+  server = http.server.HTTPServer(('localhost', 5551), SampleServer)
+  server.serve_forever()
+```
+Run this code block as `python counter.py` in your terminal and it will start a simple HTTP server. 
+
+To
+ingest these metrics into Prometheus, you need to again configure the scrape_configs
+file in the prometheus.yml file as follows:
+```
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+    - targets: ['localhost:9090']
+  - job_name: node
+    static_configs:
+    - targets:
+      - localhost:9100
+  - job_name: my_application
+    static_configs:
+    - targets:
+      - localhost:5555
+```
+You will be able to access the metric through the Expression browser via the PromQL
+expression rate(my_app_http_request_total[1m]), once you restart Prometheus.
+The counter will increase every time you hit the application URL at http://local‐
+host:5551.
