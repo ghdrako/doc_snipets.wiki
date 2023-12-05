@@ -12,7 +12,7 @@ A **taint **can produce three possible effects:
 * **NoExecute Kubernetes** will evict the running pods from the nodes if the pods don’t have tolerations for the tainted nodes. 
 
 
-### Use Cases for Taints and Tolerations
+### Taints 
 
 #### Dedicated Nodes
 
@@ -42,9 +42,9 @@ kubectl taint nodes <node name> <taint key>:<taint effect>-
 kubectl taint nodes minikube-m02 gpu:NoSchedule-
 ```
 
-#### Add toleration
+### Toleration
 
-Then add tolerations of the taint in that user group’s pods so they can run on those nodes. To further ensure that pods only get scheduled on that set of tainted nodes, you can also add a label to those nodes, e.g., ``dedicated=groupName``. Then use NodeSelector in the deployment/pod spec, which will make sure that pods from the user group are bound to the node group and don’t run anywhere else.
+Add tolerations of the taint in that user group’s pods so they can run on those nodes. To further ensure that pods only get scheduled on that set of tainted nodes, you can also add a label to those nodes, e.g., ``dedicated=groupName``. Then use NodeSelector in the deployment/pod spec, which will make sure that pods from the user group are bound to the node group and don’t run anywhere else.
 
 
 Equal Operator
@@ -66,7 +66,7 @@ tolerations:
 The Equal operator requires the taint value and will not match if the value is different. Yet, the Exists operator will match any value as it only considers if the taint is defined regardless of the value.
 
 
-Only the pod with the matching toleration, which is the gpu (taint key), will be allowed on the node.
+Only the pod with the matching toleration, which is the gpu (taint key), will be allowed on the node:
 ```
 apiVersion: v1
 kind: Pod
@@ -116,6 +116,44 @@ kubectl taint nodes minikube-m02 project=system:NoExecute
 kubectl taint nodes minikube-m02 type=process:NoSchedule
 ```
 
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-test
+  labels:
+    env: test-env
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+    imagePullPolicy: IfNotPresent
+    resources:
+      requests:
+        memory: "128Mi"
+        cpu: "250m"
+      limits:
+        memory: "512Mi"
+        cpu: "500m"
+  tolerations:
+  - key: "gpu"
+    operator: "Equal"
+    value: "true"
+    effect: "NoSchedule"
+  - key: "project"
+    operator: "Equal"
+    value: "system"
+    effect: "NoSchedule"
+```
+
+#### NoExecute
+The NoExecute effect evicts pods from a node if they do not tolerate a specific taint. 
+
+Users can define how long a pod stays within a node when there is a matching taint by using the optional tolerationSeconds field in the tolerations section for NoExecute. It ensures that the pod remains within the node for the specified period before being evicted. The NoExecute get applied according to the following rules:
+
+* Pods without the matching tolerations get evicted immediately.
+* Pods that have matching toleration and have specified tolerationSeconds field will remain within the node for the specified time before getting evicted. The pod will not get removed if the taint is removed before the time expires.
+* Pods that have matching tolerations and without the tolerationSeconds field will continue to live within the node unless manually removed.
 
 
 
