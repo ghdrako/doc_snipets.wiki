@@ -1,42 +1,36 @@
 * https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 * https://www.densify.com/kubernetes-autoscaling/kubernetes-affinity/
 
-Na nodzie - taint - zabrania uruchamiac sie podom chyba ze maja tolerancje na danego tainta
-```
-taints:
-  - effect: NoSchedule
-    key: harvester
-    value: harvester
-```
-W podzie - wskazanie na ktorej maszynie pod ma sie uruchomic
-```
-spec:
-  affinity:
-    nodeAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        nodeSelectorTerms:
-        - matchExpressions:
-          - key: cloud.google.com/gke-nodepool
-            operator: In
-            values:
-            - batch-harvester
-```
-W podzie - wskazanie tolerancji na tainta z noda
-```
-tolerations:
-  - effect: NoSchedule
-    key: harvester
-    operator: Equal
-    value: harvester
-  - effect: NoExecute
-    key: node.kubernetes.io/not-ready
-    operator: Exists
-    tolerationSeconds: 300
-  - effect: NoExecute
-    key: node.kubernetes.io/unreachable
-    operator: Exists
-    tolerationSeconds: 300
-```
+Affinity enables the Kubernetes scheduler to place a pod either on a group of nodes or a pod relative to the placement of other pods. To control pod placements on a group of nodes, a user needs to use node affinity rules. In contrast, pod affinity or pod anti-affinity rules provide the ability to control pod placements relative to other pods. 
+
+Kubernetes Advanced Pod Scheduling Techniques
+
+
+Technique | Summary
+-- | --
+Taints and Tolerations | Allowing a Node to control which pods can be run on them and which pods will be repelled.
+NodeSelector | Assigning a Pod to a specific Node using Labels
+Node Affinity | Similar to NodeSelector but More expressive and flexible such as adding “Required” and “Preferred” Rules
+Pod Affinity and Anti-Affinity | Co-locating Pods or Placing Pods away from each other based on Affinity and Anti-Affinity Rules
+
+Node affinity rules use labels on nodes and label selectors in the pod specification file. Nodes don’t have control over the placement. If the scheduler places a pod using the node affinity rule and the rule is no longer valid later (e.g., due to a change of labels), the pod will continue to run on that node. 
+
+There are two types of Node Affinity rules:
+* Required
+* Preferred
+
+Required rules must always be met for the scheduler to place the pod. With preferred rules the scheduler will try to enforce the rule, but doesn’t guarantee the enforcement.
+
+#### Pod Affinity and Pod Anti-Affinity
+Pod Affinity and Anti-Affinity enable the creation of rules that control where to place the pods relative to other pods. A user must label the nodes and use label selectors in pod specifications.
+
+Pod Affinity/Anti-Affinity allows a pod to specify an affinity (or anti-affinity) towards a set of pods. As with Node Affinity, the node does not have control over the placement of the pod.
+
+Affinity rules work based on labels. With an affinity rule, the scheduler can place the pod on the same node as other pods if the label on the new pod matches the label on the other pod.
+
+An anti-affinity rule tells the scheduler not to place the new pod on the same node if the label on the new pod matches the label on another pod. Anti-affinity allows you to keep pods away from each other. Anti-affinity is useful in cases such as: avoiding placing a pod that will interfere in the performance of an existing pod on the same node.
+
+
 
 
 Node affinity is one of the mechanisms Kubernetes provides to define where Kubernetes should schedule a pod.
