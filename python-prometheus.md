@@ -231,3 +231,21 @@ if __name__ == "__main__":
   server.serve_forever()
 ```
 The metric endpoint at ``http://localhost:5555/metrics`` will have two time series: ``latency_in_seconds_count`` and ``latency_in_seconds_sum``. The former represents the number of observe calls that were made and the latter is the sum of the values passed to observe. If you divide the rate of these two metrics ``rate(latency_in_seconds_count[1m])/rate(latency_in_seconds_sum[1m])`` —you will get the average latency for the last minute.
+
+#### Histograms
+Histograms help you track the size and number of events in buckets while allowing
+you to aggregate calculations of quantiles. Histograms can be used to measure request
+durations for a specific HTTP request call.
+Code instrumentation for histograms also uses the observe method, and you can
+combine it with time to track latency.
+
+The following code adds 10 seconds as a request latency:
+```
+from prometheus_client import Histogram
+req_latency = Histogram('request_latency_seconds', 'Description of histogram')
+req_latency.observe(10) # Observe 10 (seconds in this case)
+```
+Instrumentation is usually applied at the service level or to the client libraries that
+are being used in the services. It’s important to note that there are limits to the level
+of instrumentation that you can/should add, even though Prometheus is efficient in
+handling multiple metrics.
