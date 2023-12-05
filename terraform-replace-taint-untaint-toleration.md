@@ -155,6 +155,29 @@ Users can define how long a pod stays within a node when there is a matching tai
 * Pods that have matching toleration and have specified tolerationSeconds field will remain within the node for the specified time before getting evicted. The pod will not get removed if the taint is removed before the time expires.
 * Pods that have matching tolerations and without the tolerationSeconds field will continue to live within the node unless manually removed.
 
+```
+tolerations:
+  - key: "cpu"
+    operator: "Equal"
+    value: "true"
+    effect: "NoExecute"
+    tolerationSeconds: 3600
+```
+Pod will only stay within the node for 3600 seconds before getting evicted.
+
+
+NoExecute effect can be used to evict pods within a node. The node controller will automatically taint nodes if certain conditions are true, such as node being unreachable, network unavailability, and memory or disk pressure. You can find the full list of default conditions in the [Kubernetes documentation](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/#taint-based-evictions). When a default condition occurs, the node controller or kubelet will add the relevant taints to the nodes with the NoExecute effect.
+
+Administrators can modify the default behavior by creating custom tolerations. For example, Kubernetes automatically adds tolerations for node.kubernetes.io/not-ready and node.kubernetes.io/unreachable with tolerationSeconds set for 300 (5 minutes) by default. However, administrators can change this behavior by explicitly specifying toleration for these node conditions within the pod.
+
+For example, the configuration below will override the default eviction behavior and allow the pod to remain within the node for an hour before eviction.
+```
+tolerations:
+- key: "node.kubernetes.io/unreachable"
+  operator: "Exists"
+  value: "NoExecute"
+  tolerationSeconds: 3600
+```
 
 
 
