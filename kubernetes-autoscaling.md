@@ -56,7 +56,7 @@ apiVersion: autoscaling.k8s.io/v1beta1
     updatePolicy:
       updateMode: "Off"
 ```
-Note that the update mode is set to off. Once the configuration is applied, get the VPA recommendations by using the ``kubectl describe vpa nginx-deployment-vpa`` command.
+Note that the **update mode is set to off**. Once the configuration is applied, get the VPA recommendations by using the ``kubectl describe vpa nginx-deployment-vpa`` command.
 
 The recommended resource requests will look like this:
 ```
