@@ -1,0 +1,6 @@
+Some popular solutions bring both OAuth2 and identity management together,
+such as Keycloak (https://www.keycloak.org/) and Zitadel (https://zitadel.com/
+opensource). These open-source projects provide a one-stop-shop for single sign-on
+solutions and advanced identity management. In the case of Zitadel, it also provides a
+managed service that you can use if you don’t want to install and maintain an SSO and
+identity management component inside your infrastructure.
