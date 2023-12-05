@@ -92,3 +92,58 @@ multiple builders for each cloud provider.
 # build the image
 $ packer build webserver-packer.json
  
+
+```
+{
+"builders": [{
+"type": "azure-arm",
+"client_id": "<place-your-client_id-here>",
+"client_secret": "<place-your-client_secret-here>",
+"tenant_id": "<place-your-tenant-id-here>",
+"subscription_id": "<place-your-subscription-here>",
+"managed_image_resource_group_name": "CloudNativeAzure-group",
+"managed_image_name": "harborImage",
+"os_type": "Linux",
+"image_publisher": "Canonical",
+"image_offer": "UbuntuServer",
+"image_sku": "16.04-LTS",
+"azure_tags": {
+"env": "Production",
+"task": "Image deployment"
+},
+"location": "East US",
+"vm_size": "Standard_DS1_v2"
+}],
+"provisioners": [{
+"execute_command": "chmod +x {{ .Path }}; {{ .Vars }} sudo -E sh '{{ .Path }}'",
+"inline": [
+"apt-get update",
+"apt-get upgrade -y",
+"/usr/sbin/waagent -force -deprovision+user && export HISTSIZE=0 && sync"
+],
+"inline_shebang": "/bin/sh -x",
+"type": "shell"
+},
+{
+{
+"type": "shell",
+"inline": [
+"wget https://github.com/goharbor/harbor/releases/download/v2.1.3/ \
+harbor-online-installer-v2.1.3.tgz -O /tmp/harbor-online-installer-v2.1.3.tgz",
+"tar -xvf /tmp/harbor-online-installer-v2.1.3.tgz"
+]
+},
+{
+"type": "file",
+"source": "{{template_dir}}/harbor.yml",
+"destination": "/tmp/harbor"
+},
+{
+"type": "shell",
+"inline": [
+"sudo chmod 0777 /tmp/harbor/install.sh",
+"sudo /tmp/harbor/install.sh"
+]
+}
+]
+}
