@@ -147,3 +147,4 @@ harbor-online-installer-v2.1.3.tgz -O /tmp/harbor-online-installer-v2.1.3.tgz",
 }
 ]
 }
+```
