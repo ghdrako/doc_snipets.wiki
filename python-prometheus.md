@@ -131,7 +131,7 @@ These are both very common use cases, so utility functions are also provided for
 the  ``track_inprogress`` has the advantage of being both shorter and taking care of correctly handling exceptions for you. 
 ``set_to_current_time`` is a little less useful in Python, as ``time.time()`` returns Unix time,
 in seconds;5 but in other languages’ client libraries, the set_to_current_time equivalents make usage simpler and clearer.
-
+```
 from prometheus_client import Gauge
 INPROGRESS = Gauge('hello_worlds_inprogress','Number of Hello Worlds in progress.')
 LAST = Gauge('hello_world_last_time_seconds','The last time a Hello World was served.')
