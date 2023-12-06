@@ -82,7 +82,7 @@ spec:
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/6b794e23-27ad-4c78-9e28-b83c8221fda5)
 
-
+Czyli pod ma byc uruchomiony na node z linux i fajnie by bylo jakby mial ssd ale nie koniecznie.
 
 
 The preferred attribute is optional for the scheduler. If there isn’t a node that matches this preference, then the Pod will still be scheduled. Also, you can specify a weight between 1 and 100 for each preferred rule, which the scheduler evaluates based on the total weight, based on the score of other priority functions for the node. Nodes with the highest total score will be prioritized.
