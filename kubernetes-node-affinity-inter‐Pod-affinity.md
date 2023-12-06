@@ -1,6 +1,14 @@
 * https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 * https://www.densify.com/kubernetes-autoscaling/kubernetes-affinity/
 
+
+#### Pod affinity
+
+Setting hard rules for the Pod to be scheduled to a node based on its name or label doesn’t suffice. Instead of alienating a Pod if a node is not present, affinity provides a **more flexible ruleset**, so applications can be **scheduled to a cluster environment that is constantly changing**.
+
+
+
+
 Affinity enables the Kubernetes scheduler to place a pod either on a group of nodes or a pod relative to the placement of other pods. To control pod placements on a group of nodes, a user needs to use node affinity rules. In contrast, pod affinity or pod anti-affinity rules provide the ability to control pod placements relative to other pods. 
 
 Kubernetes Advanced Pod Scheduling Techniques
@@ -73,3 +81,21 @@ spec:
 ```
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/6b794e23-27ad-4c78-9e28-b83c8221fda5)
+
+
+
+
+The preferred attribute is optional for the scheduler. If there isn’t a node that matches this preference, then the Pod will still be scheduled. Also, you can specify a weight between 1 and 100 for each preferred rule, which the scheduler evaluates based on the total weight, based on the score of other priority functions for the node. Nodes with the highest total score will be prioritized.
+
+#### inter-Pod affinity
+In the same vein as node affinity is inter-Pod affinity, which is the
+preference for a node based on other Pods that are already on
+that node. To put it in simpler terms, if a Pod already exists on
+the node (e.g., nginx), then go ahead and schedule a new Pod
+to that same node (the node with the nginx Pod on it)
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/159db870-2fcd-4250-b116-a0e5b1e0292d)
+
+Just after you schedule the Pod,
+you should see that the Pod has been scheduled to the same
+node as the Pod named nginx
