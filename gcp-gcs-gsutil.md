@@ -1,6 +1,7 @@
 przenoszenie danych miedzy bucketami
 ```
 gsutil cp gs://bucket1/obj gs://bucket2/obj2
+sutil cp -r gs://[bucket1]/* gs://[bucket2]
 ```
 
 #### Google storage transfer
@@ -8,6 +9,18 @@ https://cloud.google.com/storage-transfer/docs/cloud-storage-to-cloud-storage#gc
 
 #### RSync connent
 * https://cloud.google.com/storage/docs/gsutil/commands/rsync 
+
+```
+gsutil -m rsync -r gs://bucket-source/dir gs://bucket-destination/dir
+```
+
+
+
+
+
+
+
+
 
 
 Uwaga!!! bucket powinien byc jako ostatni. Wskazanie projektu jako ``-p <project>`` powinno byc przed
