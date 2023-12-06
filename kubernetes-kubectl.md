@@ -74,7 +74,9 @@ kubectl uncordon gke-kubectl-lab-default-pool-b3c7050d-8jhj
 kubectl drain gke-kubectl-lab-default-pool-b3c7050d-8jhj --ignore-daemonsets –force #  remove/evict all pods from a node that is going to be deleted, upgraded, or rebooted, for example
 kubectl delete node gke-kubectl-lab-default-pool-b3c7050d-8jhj
 ```
-#### Application Management
+### Application Management
+
+#### Deployment
 ```
 kubectl create deployment
 kubectl get deployment
@@ -85,11 +87,7 @@ kubectl delete deployment nginx
 kubectl apply –f deployment.yaml
 kubectl get deployment nginx -o yaml > deployment.yaml
 kubectl expose deployment nginx --port=80 --target-port=80
-kubectl get service
-kubectl describe service nginx
-kubectl apply –f service.yaml
-kubectl get service nginx -o yaml
-kubectl get service nginx -o yaml > service.yaml
+
 # Scaling up an application
 kubectl scale deployment nginx –replicas=2
 
@@ -102,18 +100,30 @@ kubectl rollout restart deployment/abc  # restart deployment without change conf
 kubectl rollout restart deployment --selector=app=nginx # Restart deployments with the app=nginx label
 kubectl rollout history deployment/abc # View the rollout history of a deployment
 kubectl rollout history daemonset/abc --revision=3 # View the details of daemonset revision 3
-
 ```
+#### Manual scaling deployment
 ```
 kubectl scale [--resource-version=version] [--current-replicas=count] --replicas=COUNT (-f FILENAME | TYPE NAME)
 kubectl scale --replicas=3 -f foo.yaml
 kubectl scale --replicas=3 deployment my-deployment
+```
+#### Horizontal Autoscaling deployment 
+```
 kubectl scale <CONTROLLER> my-app --replicas 4
 kubectl get <CONTROLLER>  my-app
 kubectl autoscale deployment my-app --max 6 --min 4 --cpu-percent 50 # kubectl autoscale command create HorizontalPodAutoscaler
 kubectl get hpa # get info about HorizontalPodAutoscaler
 kubectl get hpa <HPA_NAME>  -o yaml
 ```
+#### Services
+```
+kubectl get service
+kubectl describe service nginx
+kubectl apply –f service.yaml
+kubectl get service nginx -o yaml
+kubectl get service nginx -o yaml > service.yaml
+```
+#### Pods
 ```
 kubectl apply -f ./my-manifest.yaml            # create resource(s)
 kubectl apply -f ./my1.yaml -f ./my2.yaml      # create from multiple files
@@ -132,6 +142,17 @@ kubectl logs <pod name> -c <container name> # if more then one contener in pod
 kubctl exec -it <pod name> bash  # exec bash console on running pod container
 kubectl exec admin-boot-6c58c789c6-nt5qw --namespace app -c istio-proxy -- ls
 
+kubectl explain pods                           # get the documentation for pod manifests
+```
+
+#### Kopiowanie pliku do dzialajacego poda
+```
+kubectl cp /tmp/foo_dir <some-pod>:/tmp/bar_dir
+```
+
+
+#### Jobs
+```
 # create a Job which prints "Hello World"
 kubectl create job hello --image=busybox:1.28 -- echo "Hello World"
 
@@ -144,11 +165,11 @@ kubectl -n acp delete jobs --field-selector status.successful=1
 # Delete jobs with status failed
 kubectl -n acp delete job $(kubectl -n acp get job -o=jsonpath='{.items[?(@.status.failed==1)].metadata.name}')
 
+```
 
 
 
-kubectl explain pods                           # get the documentation for pod manifests
-
+```
 # Create multiple YAML objects from stdin
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -175,7 +196,9 @@ spec:
     - sleep
     - "1000"
 EOF
-
+```
+#### Secrets
+```
 # Create a secret with several keys
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -233,6 +256,3 @@ spec:
     app: nginx
 ```
 
-
-#### Kopiowanie pliku do dzialajacego poda
-kubectl cp /tmp/foo_dir <some-pod>:/tmp/bar_dir
