@@ -1,4 +1,13 @@
 * https://www.densify.com/kubernetes-tools/kubernetes-resource-limits/
+
+
+apply resource requests and limits for a Pod
+
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/93ac4a06-1e73-4eef-ad3e-66a64e2eb1b3)
+
+
+
 ```
 apiVersion: v1
   kind: Pod
