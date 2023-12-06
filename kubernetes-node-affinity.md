@@ -72,3 +72,4 @@ spec:
     image: registry.k8s.io/pause:2.0
 ```
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/6b794e23-27ad-4c78-9e28-b83c8221fda5)
