@@ -141,8 +141,16 @@ kubectl logs <pod name>
 kubectl logs <pod name> -c <container name> # if more then one contener in pod
 kubctl exec -it <pod name> bash  # exec bash console on running pod container
 kubectl exec admin-boot-6c58c789c6-nt5qw --namespace app -c istio-proxy -- ls
+```
 
-kubectl explain pods                           # get the documentation for pod manifests
+#### Drill information from documentation
+```
+$ kubectl explain pods                           # get the documentation for pod manifests
+
+$ kubectl explain pods --recursive               #  finding which properties any object supports. It also shows the format of properties, such as whether it’s a string, map, object, or something else.
+#  drill into specific attributes
+$ kubectl explain pod.spec.restartPolicy        # drills into the restart policy attribute of a Pod object
+
 ```
 
 #### Kopiowanie pliku do dzialajacego poda
