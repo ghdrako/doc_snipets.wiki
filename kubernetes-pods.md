@@ -63,7 +63,7 @@ Pod gets its own unique IP address that’s fully routable on an internal Kubern
 network that allows every Pod to talk directly to every other Pod even if the worker nodes are all on different _underlay_ networks.
 
 In a default out-of-the-box cluster, the pod network is wide open from a security perspective. You should use **Kubernetes Network Policies** to lock down access.
-
+Pods are immutable objects. This means you can’t modify them after they’re deployed.
 #### Atomic deployment of Pods
 Pod deployment is an atomic operation. This means it’s all-or-nothing – deployment
 either succeeds or it fails. You’ll never have a scenario where a partially deployed Pod is
@@ -76,5 +76,24 @@ will it start servicing requests.
 3. It’s then scheduled to a healthy worker node with enough resources and the local kubelet instructs the container runtime to pull all required images and start all containers. 
 4. Once all containers are pulled and running, the Pod enters the _running phase_. 
 5. If it’s a short-lived Pod, as soon as all containers terminate successfully the Pod enters the_ succeeded state_. 
-6. If it’s a long-lived Pod, it
-remains indefinitely in the running phase.
+6. If it’s a long-lived Pod, it remains indefinitely in the _running phase_.
+
+#### Shorted-lived and long-lived Pods
+Pods can run all different types of applications. Some, such as web servers, are intended to be long-lived and should remain in the running phase indefinitely. If any containers in a long-lived Pod fail, the local kubelet may attempt to restart them.
+We say the kubelet “may” attempt to restart them. This is based on the container’s restart
+policy which is defined in the Pod config. Options include_ Always, OnFailure, and Never_.
+_Always_ is the default restart policy and appropriate for most long-lived Pods.
+Other workload types, such as batch jobs, are designed to be short-lived and only run
+until a task completes. Once all containers in a short-lived Pod successfully terminate,
+the Pod terminates and its status is set to successful. Appropriate container restart
+policies for short-lived Pods will usually be _Never or OnFailure_.
+Kubernetes has several controllers for different types of long-lived and short-lived
+workloads. 
+* Deployments, StatefulSets, and DaemonSets are examples of controllers designed for long-lived Pods. 
+* Jobs and CronJobs are examples designed for short-lived Pods.
+
+
+
+
+#### Pod immutability
+Pods are immutable objects. This means you can’t modify them after they’re deployed.
