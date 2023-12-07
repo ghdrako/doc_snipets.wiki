@@ -24,9 +24,43 @@ shutdown -r
 choco install kind -y
 ```
 
+#### Save resource
+```
+wsl --terminate <distro>
+wsl --list --verbose
+```
+```
+docker system prune
+``
+
+
+
+
+
 ```
 kind create cluster
+kind create cluster --name kind-2
 ```
+List clusters
+```
+kind get clusters
+```
+Change context
+```
+kubectl cluster-info --context kind-kind
+kubectl cluster-info --context kind-kind-2
+```
+Deleting a Cluster 
+```
+kind delete cluster --name <name>
+```
+
+```
+docker build -t my-custom-image:unique-tag ./my-image-dir
+kind load docker-image my-custom-image:unique-tag
+kubectl apply -f my-manifest-using-my-image:unique-tag
+```
+
 
 #### Configuring Your kind Cluster 
 ```
