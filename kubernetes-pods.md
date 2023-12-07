@@ -71,7 +71,7 @@ servicing requests. Only after all a Pod’s containers and resources are runnin
 will it start servicing requests.
 
 #### Pod lifecycle
-1.Define it in a declarative YAML object. 
+1. Define it in a declarative YAML object. 
 2. This gets posted to the API server and the Pod enters the _pending phase_. 
 3. It’s then scheduled to a healthy worker node with enough resources and the local kubelet instructs the container runtime to pull all required images and start all containers. 
 4. Once all containers are pulled and running, the Pod enters the _running phase_. 
