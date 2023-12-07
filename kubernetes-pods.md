@@ -97,3 +97,28 @@ workloads.
 
 #### Pod immutability
 Pods are immutable objects. This means you can’t modify them after they’re deployed.
+
+
+### Multi-container Pods
+Kubernetes offers several well-defined multi-container Pod patterns:
+* Sidecar pattern
+* Adapter pattern
+* Ambassador pattern
+* Init pattern
+
+#### Pod manifest files
+Straight away you can see four top-level resources:
+* kind
+* apiVersion
+* metadata
+* spec
+
+* _.kind_ field tells Kubernetes the type of object being defined
+
+* _apiVersion_ tells Kubernetes the schema version to use when creating resource. The normal format for apiVersion is ``<api-group>/<version>``. Pods are in the _core_ API group which omits the API group name, so we describe them in YAML files as just ``v1``.  StorageClass objects are defined in the v1 schema of the `storage.k8s.io` API group and are described in YAML files as `storage.k8s.io/v1`.
+
+* _.metadata_ section is where you attach things such as names, labels, annotations,and a Namespace. Names help you identify the object in the cluster, and labels let you create loose couplings with other objects. Annotations can help integrate with 3rd-party tools and services.
+
+* _.spec_ section is where you define any containers in the Pod.If this was a multi-container Pod, you’d define additional containers in the .spec
+section.
+
