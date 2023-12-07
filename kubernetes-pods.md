@@ -58,3 +58,9 @@ Container-to-container communication within the same Pod happens via the Pod’s
 localhost adapter and a port number.
 
 
+#### The pod network
+Pod gets its own unique IP address that’s fully routable on an internal Kubernetes network called the _pod network._ This is a flat overlay
+network that allows every Pod to talk directly to every other Pod even if the worker nodes are all on different _underlay_ networks.
+
+In a default out-of-the-box cluster, the pod network is wide open from a security perspective. You should use **Kubernetes Network Policies** to lock down access.
+
