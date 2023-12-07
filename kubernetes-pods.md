@@ -1,0 +1,60 @@
+* _Labels_ let you group Pods and associate them with other objects in powerful ways.
+* _Annotations_ let you add experimental features and integrations with 3rd-party tools and services. 
+* _Probes_ let you test the health and status of Pods and the apps they run. This enables advanced scheduling, updates, and more. 
+* _Affinity_ and anti-affinity rules give you control over where in a cluster Pods are allowed to run.
+* _Termination_ control lets you gracefully terminate Pods and the applications they run. 
+* _Security policies_ let you enforce security features. Resource requests and limits let you specify minimum and maximum values for things like CPU, memory, and disk IO.
+
+#### Pods assist in scheduling
+Every container in a Pod is guaranteed to be scheduled to the same worker node. Labels, affinity and anti-affinity rules, as well as resource requests and limits give you fine-grained control over which worker nodes Pods can run on.
+
+#### Pods enable resource sharing
+Pods provide a shared execution environment for one or more containers. This shared execution environment includes things such as:
+* Shared filesystem
+* Shared network stack (IP address, routing table, ports…)
+* Shared memory
+* Shared volumes
+This means that if a Pod has two containers, both will share the Pod’s IP address and can access any of the Pod’s volumes to share data.
+
+#### Static Pods vs controllers
+There are two ways to deploy Pods:
+1. Directly via a Pod manifest
+2. Indirectly via a controller
+
+_Static Pods_ are only monitored and managed by the worker node’s _kubelet_ process which is limited to attempting restarts on the local worker node. If the worker node they’re running on fails, there’s no control-plane process watching and capable of starting a new one on a different node.
+
+Pods deployed via controllers have all the benefits of being monitored and managed by
+a highly-available controller running on the control-plane. The local kubelet can still
+attempt local restarts, but if restart attempts fail, or the node itself fails, the observing
+controller can start a replacement Pod on a different worker node.
+
+
+#### Deploying Pods
+The process of deploying a Pod to Kubernetes is as follows:
+1. Define it in a YAML manifest file
+2. Post the YAML to the API server
+3. The API server authenticates and authorizes the request
+4. The configuration (YAML) is validated
+5. The scheduler deploys the Pod to a healthy worker node with enough available resources
+6. The local kubelet monitors it
+
+If the Pod is deployed via a controller, the configuration will be added to the cluster store as part of overall desired state and a controller will monitor it.
+
+### The anatomy of a Pod
+Pod is an execution environment shared by one or more containers:
+* net namespace: IP address, port range, routing table…
+* pid namespace: isolated process tree
+* mnt namespace: filesystems and volumes…
+* UTS namespace: Hostname
+* IPC namespace: Unix domain sockets and shared memory
+
+#### Pods and shared networking
+Every Pod has its own network _namespace_. This means every Pod has its own IP address,
+its own range of TCP and UDP ports, and its own routing table. If it’s a single-container
+Pod, the container has full access to the IP, port range and routing table. If it’s a multi-
+container Pod, all containers share the IP, port range and routing table.
+
+Container-to-container communication within the same Pod happens via the Pod’s
+localhost adapter and a port number.
+
+
