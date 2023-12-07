@@ -64,3 +64,17 @@ network that allows every Pod to talk directly to every other Pod even if the wo
 
 In a default out-of-the-box cluster, the pod network is wide open from a security perspective. You should use **Kubernetes Network Policies** to lock down access.
 
+#### Atomic deployment of Pods
+Pod deployment is an atomic operation. This means it’s all-or-nothing – deployment
+either succeeds or it fails. You’ll never have a scenario where a partially deployed Pod is
+servicing requests. Only after all a Pod’s containers and resources are running and ready
+will it start servicing requests.
+
+#### Pod lifecycle
+1.Define it in a declarative YAML object. 
+2. This gets posted to the API server and the Pod enters the _pending phase_. 
+3. It’s then scheduled to a healthy worker node with enough resources and the local kubelet instructs the container runtime to pull all required images and start all containers. 
+4. Once all containers are pulled and running, the Pod enters the _running phase_. 
+5. If it’s a short-lived Pod, as soon as all containers terminate successfully the Pod enters the_ succeeded state_. 
+6. If it’s a long-lived Pod, it
+remains indefinitely in the running phase.
