@@ -40,3 +40,8 @@ volumes:
 * https://github.com/guedim/grafana-postgres/blob/master/Readme.md
 * https://www.linkedin.com/pulse/data-driven-database-management-monitoring-postgresql-pankaj-salunkhe
 * https://fatdba.com/2021/03/24/how-to-monitor-your-postgresql-database-using-grafana-prometheus-postgres_exporter/
+#### JVM monitoring
+* https://stl.tech/blog/monitor-jvm-metrics-in-a-cloud-native-environment/
+* https://betterprogramming.pub/how-to-monitor-a-spring-boot-app-with-prometheus-and-grafana-22e2338f97fc
+* https://wkrzywiec.medium.com/how-to-set-up-monitoring-tools-for-java-application-322d14c191e4
+* https://medium.com/@KisharaBuddika/monitoring-jvm-metrics-using-grafana-elasticsearch-telegraf-a543b0bbdb8
