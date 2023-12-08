@@ -151,7 +151,7 @@ gcloud compute firewall-rules list --filter=ALLOW:'80'
 curl http://$(gcloud compute instances list --filter=name:gcelab2 --format='value(EXTERNAL_IP)') # verify connection to nginx sudo apt install -y nginx
 ```
 
-Copy files
+### Copy files between vm-s, localhost
 * https://cloud.google.com/sdk/gcloud/reference/compute/scp
 ```
 gcloud compute scp <[[USER@]INSTANCE:]SRC...> <[[USER@]INSTANCE:]DEST>
