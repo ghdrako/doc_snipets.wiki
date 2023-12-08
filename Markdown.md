@@ -41,3 +41,6 @@ Hello<br/> World
 ```
 Hello<br/> World
 
+### Create book in Markdown
+* https://www.ssp.sh/brain/create-a-book-on-markdown/
+* https://github.com/rust-lang/mdBook
