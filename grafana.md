@@ -27,3 +27,10 @@ volumes:
 
 #### Dashboards
 * https://grafana.com/grafana/dashboards/
+
+#### Plugins
+
+#### Monitoring Linux
+* https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-prometheus/prometheus-config-examples/docker-compose-linux/
+* https://medium.com/@mefengl/unknown-title-95cb5a15ce83
+* https://github.com/mefengl/example-monitoring
