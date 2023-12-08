@@ -1,5 +1,5 @@
 * https://docs.fedoraproject.org/en-US/quick-docs/understanding-and-administering-systemd/
-
+* https://www.computernetworkingnotes.com/linux-tutorials/systemd-units-explained-with-types-and-states.html
 
 Systemd is a suite of basic building blocks for a Linux system. It provides a system and service manager that runs as PID 1 and starts the rest of the system.
 
@@ -159,7 +159,11 @@ man systemd.unit
 
 
 ### Types of unit files
-
+```
+systemctl -t help # list all available unit types
+systemctl --all list-units | grep .[unit-type]
+systemctl --all list-units | grep .service # lists all available units in the type service
+```
 Unit type | Description
 -- | --
 Target | A group of units that defines a synchronization  point. The synchronization point is used at boot time to start the  system in a particular state.
@@ -176,6 +180,17 @@ Slice | A group of units that manages system resources such as CPU, and memory.
 Scope | A unit that organizes and manages foreign processes.
 busname | A unit that controls DBus system.
 
+```
+systemctl --all list-units | grep active | grep .service
+```
+
+Status | Description
+-- | --
+loaded | The unit's configuration file has been successfully read and processed.
+Active (exited) | Successfully executed the one-time  configuration and after execution, the unit is neither running an active  process nor waiting for an event.
+Active (running) | Successfully executed the one-time configuration and after execution, the unit is running one or more active processes.
+Active (waiting) | Successfully executed the one-time configuration and after execution, the unit is waiting for an event.
+Inactive (dead) | Either the one-time configuration failed to execute or not executed yet.
 
 
 
