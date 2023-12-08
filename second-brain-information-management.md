@@ -1,3 +1,7 @@
+* https://www.ssp.sh/brain/
+
+
+#### Tools and methodologies
 * https://zettelkasten.de/posts/overview/
 * https://fortelabs.com/blog/basboverview/
 * https://habitgrowth.com/open-loops/
