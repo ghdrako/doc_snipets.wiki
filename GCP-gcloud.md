@@ -151,6 +151,17 @@ gcloud compute firewall-rules list --filter=ALLOW:'80'
 curl http://$(gcloud compute instances list --filter=name:gcelab2 --format='value(EXTERNAL_IP)') # verify connection to nginx sudo apt install -y nginx
 ```
 
+Copy files
+* https://cloud.google.com/sdk/gcloud/reference/compute/scp
+```
+gcloud compute scp <[[USER@]INSTANCE:]SRC...> <[[USER@]INSTANCE:]DEST>
+gcloud compute scp --recurse example-instance:~/narnia ~/wardrobe --zone=us-central1-a
+gcloud compute scp --project="my-gcp-project" --zone="us-east1-b" --recurse ~/foo-folder/ gcp-instance-name:~/
+
+```
+
+
+
 ### System logs
 ```
 gcloud logging logs list 
