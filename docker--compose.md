@@ -1,4 +1,6 @@
 * https://github.com/docker/compose
+Example
+* https://github.com/docker/awesome-compose/
 ## Install
 On Mac and Windows systems, ``docker-compose`` is already a part of Docker Desktop. On Linux systems, you need to install the ``docker-compose`` CLI tool after installing Docker Engine.
 1. Download the binary to ``/usr/local/bin`` with the following command in your Terminal:
