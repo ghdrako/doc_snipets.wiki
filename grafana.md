@@ -5,3 +5,25 @@ $ docker volume create grafana-storage
 ```
 
 * https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/
+
+
+#### Connecting Grafana to a Data Source
+```
+version: ‘3’
+services:
+grafana:
+image: “grafana/grafana:${GRAF_TAG-latest}”
+ports:
+- “3000:3000”
+volumes:
+- “${PWD-.}/grafana:/var/lib/grafana”
+prometheus:
+image: “prom/prometheus:${PROM_TAG-latest}”
+ports:
+- “9090:9090”
+volumes:
+- “${PWD-.}/prometheus:/etc/prometheus”
+```
+
+#### Dashboards
+* https://grafana.com/grafana/dashboards/
