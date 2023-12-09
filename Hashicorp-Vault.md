@@ -310,6 +310,16 @@ https://github.com/hashicorp/vault/issues/14316
 
 ### Install and start Vault
 * https://registry.hub.docker.com/_/vault/
+
+
+```
+vault status -tls-skip-verify # Displays the details about your Vault cluster
+
+
+
+
+
+
 ### Integration with db (postgres)
 * https://learn.hashicorp.com/tutorials/vault/database-secrets?in=vault/db-credentials
 * https://learn.hashicorp.com/tutorials/vault/application-integration
