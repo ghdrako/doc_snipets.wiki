@@ -1,6 +1,7 @@
 * https://developer.hashicorp.com/vault/docs/concepts/seal
 * https://github.com/hashicorp/vault/blob/main/CHANGELOG.md - wersje
 * https://medium.com/@jagunathan22/hashicorp-vault-cheatsheet-8f13dc6a95a9
+* https://developer.hashicorp.com/vault/docs/commands
 
 Java driver
 * https://github.com/BetterCloud/vault-java-driver
@@ -320,6 +321,8 @@ vault operator init -key-shares=3 -key-threshold=2 # initialize Vault server wit
 vault operator unseal <unseal key>
 # login
 vault auth list -tls-skip-verify # lists the various auth methods enabled in the vault server/cluster
+vault auth enable userpass # enable userpass as the authentication method
+vault auth enable kubernetes # enable K8s as the authentication method
 vault login # login into Vault using root token, which is the default option
 vault login -method=userpass username=my-username
 vault login -method=github -path=github-prod
@@ -338,6 +341,13 @@ vault kv put secret/test/test key=value # add a new kv pair in the existing path
 vault kv enable-versioning <Path to the secret> # enable versioning of the K=V stored in the given path
 vault kv put <Path to the secret> same_key=new_vaule # add a new value for the existing key
 vault kv get -version=<version_number> <Path to the secret>
+vault kv delete secret/creds # Delete the latest version of the key “creds”
+vault kv delete -versions=2 secret/creds # To [K/V Version 2] Delete version 2 of key “creds”
+# Audit
+vault audit list # List all audit devices enabled in your vault server
+vault audit enable file file_path=/tmp/my-file.txt #To Enable the audit device “file” enabled at “file/”
+vault secrets enable <aws/azure/mongodbatlas/gcp>
+vault secrets enable database
 
 
 
