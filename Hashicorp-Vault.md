@@ -9,6 +9,14 @@ Java driver
 * https://bettercloud.github.io/vault-java-driver/javadoc/com/bettercloud/vault/Vault.html
 
 
+Core components of Vault are:
+a. Storage Backends (which holds all the hashed secrets. Note: Hashicorp Consul is Hashicorp’s supported Storage Backend which has got HA solution)
+b. Secret Engines (Few commonly used secret engines are Key/Value (KV), PKI Certificates, SSH Keys, Active Directory)
+c. Authentication Methods (Few commonly used Auth Methods are userpass (username/password), github (github tokens), Token, LDAP, Okta, K8s)
+d. Audit Devices (Types of Audit devices are File, Syslog, Sockets. Please note when auditing is enabled, Vault requires at least one audit device to write the logs, otherwise Vault will not process any of its request.)
+
+
+
 Notes
 
 ```
