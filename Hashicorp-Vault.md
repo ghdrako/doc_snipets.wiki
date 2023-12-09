@@ -1,5 +1,6 @@
 * https://developer.hashicorp.com/vault/docs/concepts/seal
 * https://github.com/hashicorp/vault/blob/main/CHANGELOG.md - wersje
+* https://medium.com/@jagunathan22/hashicorp-vault-cheatsheet-8f13dc6a95a9
 
 Java driver
 * https://github.com/BetterCloud/vault-java-driver
@@ -23,7 +24,7 @@ vault read auth/token/lookup-self -field=policies
 ```
 
 ### Namespace 
-Mozna podac ```-ns=<namespace>``` przy kazdym poleceniu lubzmienia srodowiskowa ```VAULT_NAMESPACE=<namespace>``` i dla calej sesji bedzie
+Mozna podac ```-ns=<namespace>``` przy kazdym poleceniu lub zmienia srodowiskowa ```VAULT_NAMESPACE=<namespace>``` i dla calej sesji bedzie
 ```
 vault login -method=ldap -ns=<namespace> username=<uname>  # logujac sie ldapem generuje sie token waazny 30 dni - mozna go uzyc do logowania
 vault login token=<token>
