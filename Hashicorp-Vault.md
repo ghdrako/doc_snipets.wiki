@@ -311,13 +311,38 @@ https://github.com/hashicorp/vault/issues/14316
 ### Install and start Vault
 * https://registry.hub.docker.com/_/vault/
 
-
 ```
 vault status -tls-skip-verify # Displays the details about your Vault cluster
+# initialize a vault 
+vault operator init
+vault operator init -key-shares=3 -key-threshold=2 # initialize Vault server with 3 unseal keys out of which 2 should be used to unseal the vault.
+# unseal 
+vault operator unseal <unseal key>
+# login
+vault auth list -tls-skip-verify # lists the various auth methods enabled in the vault server/cluster
+vault login # login into Vault using root token, which is the default option
+vault login -method=userpass username=my-username
+vault login -method=github -path=github-prod
+# Renew Token
+vault token renew <Token>
+# Policy
+vault policy list -tls-skip-verify # list all policies created in the existing vault cluster
+vault policy read -tls-skip-verify <policy_name> # show the details of policy
+vault token create -policy=<existing_policy_name> -tls-skip-verify # create a new token with permission assigned as in the policy associated
+vault policy write -tls-skip-verify <policy_name> <policy-file.hcl> # create a new policy with required capabilities against required secret paths
+vault write -tls-skip-verify auth/github/map/teams/<github_team_name> value=<policy_name> # Map the users/teams of that GitHub organization to policies in Vault
+# Secrets
+vault kv get <Path to the secret> # print the key/value details stored in the given path if you have proper rights
+vault kv get -tls-skip-verify — field=value secret/test/test # print the value of the mentioned key alone in the mentioned key path
+vault kv put secret/test/test key=value # add a new kv pair in the existing path
+vault kv enable-versioning <Path to the secret> # enable versioning of the K=V stored in the given path
+vault kv put <Path to the secret> same_key=new_vaule # add a new value for the existing key
+vault kv get -version=<version_number> <Path to the secret>
 
 
 
 
+```
 
 
 ### Integration with db (postgres)
