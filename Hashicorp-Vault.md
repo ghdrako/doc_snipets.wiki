@@ -331,8 +331,8 @@ vault operator unseal <unseal key> -tls-skip-verify
 vault operator seal -tls-skip-verify
 # login
 vault auth list -tls-skip-verify # lists the various auth methods enabled in the vault server/cluster
-vault auth enable userpass # enable userpass as the authentication method
-vault auth enable kubernetes # enable K8s as the authentication method
+vault auth enable -tls-skip-verify userpass # enable userpass as the authentication method
+vault auth enable -tls-skip-verify kubernetes # enable K8s as the authentication method
 vault login # login into Vault using root token, which is the default option
 vault login -method=userpass username=my-username
 vault login -method=github -path=github-prod
@@ -348,6 +348,7 @@ vault write -tls-skip-verify auth/github/map/teams/<github_team_name> value=<pol
 vault kv get <Path to the secret> # print the key/value details stored in the given path if you have proper rights
 vault kv get -tls-skip-verify — field=value secret/test/test # print the value of the mentioned key alone in the mentioned key path
 vault kv put secret/test/test key=value # add a new kv pair in the existing path
+vault kv put -tls-skip-verify -mount=secret hello foo=world excited=yes
 vault kv enable-versioning <Path to the secret> # enable versioning of the K=V stored in the given path
 vault kv put <Path to the secret> same_key=new_vaule # add a new value for the existing key
 vault kv get -version=<version_number> <Path to the secret>
