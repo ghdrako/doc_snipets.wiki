@@ -358,7 +358,7 @@ vault secrets enable database
 ### Integration with db (postgres)
 * https://learn.hashicorp.com/tutorials/vault/database-secrets?in=vault/db-credentials
 * https://learn.hashicorp.com/tutorials/vault/application-integration
-
+* https://developer.hashicorp.com/vault/docs/secrets/databases
 
 ### Kubernetes auth method
 * https://developer.hashicorp.com/vault/docs/auth/kubernetes
