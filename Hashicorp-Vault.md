@@ -349,6 +349,9 @@ vault kv get <Path to the secret> # print the key/value details stored in the gi
 vault kv get -tls-skip-verify — field=value secret/test/test # print the value of the mentioned key alone in the mentioned key path
 vault kv put secret/test/test key=value # add a new kv pair in the existing path
 vault kv put -tls-skip-verify -mount=secret hello foo=world excited=yes
+vault kv put -tls-skip-verify -mount=secret /ala/hello foo=world excited=yes 
+==== Secret Path ====
+secret/data/ala/hello
 vault kv get -tls-skip-verify -mount=secret hello
 vault kv enable-versioning <Path to the secret> # enable versioning of the K=V stored in the given path
 vault kv put <Path to the secret> same_key=new_vaule # add a new value for the existing key
