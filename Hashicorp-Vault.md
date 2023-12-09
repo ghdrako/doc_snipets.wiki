@@ -327,7 +327,8 @@ vault status -tls-skip-verify # Displays the details about your Vault cluster
 vault operator init
 vault operator init -key-shares=3 -key-threshold=2 # initialize Vault server with 3 unseal keys out of which 2 should be used to unseal the vault.
 # unseal 
-vault operator unseal <unseal key>
+vault operator unseal <unseal key> -tls-skip-verify
+vault operator seal -tls-skip-verify
 # login
 vault auth list -tls-skip-verify # lists the various auth methods enabled in the vault server/cluster
 vault auth enable userpass # enable userpass as the authentication method
