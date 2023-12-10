@@ -296,6 +296,75 @@ services:
       - secrets.env
 ````
 
+
+```
+...services:
+  app:
+...
+    configs:
+    - source: appconfig
+      target: /app/config
+      uid: '103'
+      gid: '103'
+      mode: 0440
+volumes:
+…
+networks:
+...
+configs:
+  appconfig:
+    file: ./appconfig.txt
+```
+In this example, we changed all the app component environment variables for a config object, which will be mounted inside the container.
+
+By default, config object files will be mounted in /<source> if no target key is used.
+Although there is a short version for mounting config object files inside service containers, it
+is recommended to use the presented long format, as it allows us to specify the complete paths
+for both source and target, as well as the file’s permissions and ownership.
+
+#### Secrets
+Secret objects are only available in swarm mode. This means that even if you are just using a single
+node, you must execute docker swarm init to initialize a single-node Swarm cluster. This
+will allow us to create secrets, which are stored as cluster objects by the Docker container engine.
+Compose can manage these objects and present them in our service’s containers. By default, secrets
+will be mounted inside containers in the ``/run/secrets/<SECRET_NAME>`` path, but this can
+be changed, as we will see in the following example.
+First, we create a secret with the database password, used in the db service, by using docker
+secret create:
+```
+$ printf "mysecretdbpassword" | docker secret create postgres_pass -
+dzr8bbh5jqgwhfidpnrq7m5qs
+```
+Then, we can change our Compose YAML file to include this new secret:
+```
+…
+  db:
+    build: simplestdb
+    image: myregistry/simplest-lab:simplestdb
+    environment:
+      - POSTGRES_PASSWORD_FILE: /run/secrets/postgres_pass
+    secrets:
+      - postgres_pass
+…
+secrets:
+  postgres_pass:
+    external: true
+```
+In this example, we created the secret using the standard output and we used external: true
+to declare that the secret is already set and the container runtime must use its key store to find it. We
+could have used a file instead as the source. It is also common to integrate some files as secrets
+inside containers by adding them in the following format:
+```
+secrets:
+  my_secret_name:
+    file: <FULL_PATH_TO_SECRET_FILE>
+```
+The main difference here is that you may be using a plain text file as a secret that will be encrypted
+by the Docker container runtime and mounted inside your containers. Anyone with access to this
+plain text file will read your secrets. Using the standard output increases security because only the
+container runtime will have access to the secret object. In fact, the Docker Swarm store can also
+be encrypted, adding a new layer of security.
+
 #### From default env file
 You can set default values for environment variables using a [.env file](https://docs.docker.com/compose/env-file/), which Compose automatically looks for in project directory (parent folder of your Compose file). Values set in the shell environment override those set in the ```.env``` file.
 
