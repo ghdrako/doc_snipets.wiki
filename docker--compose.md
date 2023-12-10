@@ -650,3 +650,69 @@ healthcheck:
   start_period: 20s
   timeout: 10s
 ```
+
+Replicas
+We can manage the number of container replicas for a service by using the replicas key.
+These replicas will run in isolation, and you will not need a load balancer service to redirect
+the service requests to each instance. Consider the following example:
+```
+services:
+  app:
+…
+    deploy:
+      replicas: 2
+…
+```
+In such a situation, two containers of our app service will be launched. Docker Swarm and Kubernetes
+will provide TCP load balancer capabilities. If you need to apply your own balancer rules (such as
+specific weights), you need to add your own load balancer service. 
+
+
+
+#### Managing multiple environments with Docker Compose
+We can define a `.env` file with all the variables we are going to use in a Compose YAML file defined as a template. Docker Compose will search for this file in our project’s root folder by default, but we can use `--env-file <FULL_FILE_PATH>` or the `env_file` key in our Compose YAML file.
+In this case, the key must be set for each service using the environment file:
+```
+env_file:
+- ./debug.env
+```
+The environment file will overwrite the values defined in our images. Multiple environment files can
+be included; thus, the order is critical. The lower ones in your list will overwrite the previous values,
+but this also happens when we use more than one Compose YAML file. The order of the arguments
+passed will modify the final behavior of the execution.
+
+Example
+```
+services:
+  lb:
+    build:
+      context: ./simplestlb
+      args:
+        alpineversion: "1.14"
+        dockerfile: Dockerfile.${environment}
+      labels:
+        org.codegazers.description: "Test image"
+      image: ${dockerhubid}/simplest-lab:simplestlb
+      environment:
+        - APPLICATION_ALIAS=simplestapp
+        - APPLICATION_PORT=${backend_port}
+      networks:
+        simplestlab:
+          aliases:
+          - simplestlb
+      ports:
+        - "${loadbalancer_port}:80"
+```
+
+
+.env file:
+```
+environment=dev
+dockerhubid=frjaraur
+loadbalancer_port=8080
+backend_port=3000
+```
+Show configuration
+```
+docker-compose --project-name test --file myapp-docker-compose.yaml config
+```
