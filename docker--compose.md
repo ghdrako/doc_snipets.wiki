@@ -112,6 +112,16 @@ file specification to use. Values will be overridden by the latest ordered file.
 that can be expanded in runtime by setting our environment variables. This will help us use a general
 file with variables for multiple environments.
 
+You may have more than one YAML file for defining your application’s components, but the docker-
+compose command will merge them into a single definition. We will simply use docker-compose
+up to launch our complete application, although we can manage each component separately by simply
+adding its service’s name. docker-compose will refresh the components’ status and will just recreate
+those that have stopped or are non-existent.
+
+Containers will always be created if they don’t exist when we execute docker-compose up. But in some cases, you will need to execute a fresh start of all containers (maybe some non-resolved dependencies in your code may need to force some order or reconnection). In such situations, we can use the ``--force-recreate`` argument to enforce the recreation of your services’ containers.
+
+
+
 The basic schema of a Compose YAML file will be presented as follows:
 ```
 services:
