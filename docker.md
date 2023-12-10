@@ -91,6 +91,8 @@ the background without exiting it
 
 ````
 docker build -f Dockerfile1 -t api:v1 .
+```
+```
 docker container run -d -it --name test1 ubuntu /bin/bash #  -d option - to run the container in the background as daemon or detached mode
 docker run -i -t ubuntu:20.04 /bin/bash  # Run a container and connect it to its command line
 docker run -d -t ubuntu:20.04  # run container in background but not attach console to it
@@ -98,6 +100,8 @@ docker run -itd -p 9090:8080 api:v1
 docker run -itd --rm -p 9090:8080 api:v1  # -rm remove continer after exit
 docker run -itd --rm --name <container_name> -p 9090:8080 api:v1  # -name <container_name> assign name - by defaut random name 
 docker run -d --name container-name alpine watch "date >> /var/log/date.log" #
+```
+```
 docker exec -it <container hash/name> sh   # start in container another process - in examle comman line sh
 docker exec -it <container hash/name> /bin/bash # wystartowanie i uruchomienie powloki w kontenerze -t otwarcie teminala -i interaktywne wprowadzanie polecen
 docker exec container-name tail /var/log/date.log  # running no interactive command on container
@@ -106,10 +110,12 @@ docker exec --user guest container-name whoami # Running Commands as a Different
 docker exec -e TEST=sammy container-name env # Passing Environment Variables into a Docker Container
 docker exec -e TEST=sammy -e ENVIRONMENT=prod container-name env
 docker exec --env-file .env container-name env
-
+```
+```
 docker attach <container hash/name> # attach to container pocess
 CTRL-p CTRL-q #  detach from container and leave it running
-
+```
+```
 docker run <image> python -c 'print("Hello")'
 docker run --restart=always redis #  restart policy of always so that if the container exits, Docker will restart it.
 
@@ -256,8 +262,8 @@ docker container stop nginx2  # terminate container status=exited
 docker container stop -t 60 nginx3 # send SIGTERM wait 60s send SIGKILL
 docker container start nginx2 # resume terminated container
 docker container restart nginx2 # combine two command stop and start Jest opcja  -t 60 
-docker container kill nginx5 # send SIGKILL 
-docker container prune # remove all exited containers
+docker container kill nginx5 # send SIGKILL
+
 docker container rm nginx4 # remove specific container
 
 docker container create --name nginx-test -p 8080:80 nginx # prepare container but not start
@@ -268,6 +274,52 @@ docker container diff nginx-test # lista plikow zmienianych(C, dodanych(A)
 docker export <id contenera> > /home/docker/myimage.tar   # nie jest zapisywana historia warstw i to odchudza kontener
 docker export <id contenera> | docer import slim_container
 ```
+#### Pruning
+```
+docker system prune #  clean all unused objects in one go
+docker system prune  --volumes #  clean all unused objects in one go include the volumes
+```
+The system prune command will remove the following:
+* All dangling images (by default): Image layers not referenced by any container image.
+* All unused images (using the --all argument): Images not referenced by any container (running or stopped in our system).
+* All stopped containers (by default): By default, all stopped containers will be removed (those with an exited status). This will remove the containers’ layers.
+* All unused volumes (using --volumes): Volumes are not used by any container.
+* All unused networks (by default): Networks with no containers attached.
+* All dangling cache layers (by default): All layers that are not referenced in any build process.
+
+For each category of objects, we can execute these pruning processes:
+```
+docker container prune
+docker image prune
+docker buildx prune
+docker network prune
+```
+
+All pruning options can be filtered using the appropriate --filter argument. These are some of
+the most common filters:
+* ``until``: We use a timestamp argument to only remove containers that were created before a date.
+* ``label``: This will help us filter which objects from a category will only be removed. Multiple labels can be used, separated by commas. Labels can be filtered by their existence or absence and we can use keys and values for fine-grained selections.
+
+#### Configuring container runtime logging
+By default, the Docker daemon will use the ``json-file`` logging driver, but we can change this
+behavior in Docker’s ``daemon.json`` file. This driver uses more disk space than others and that’s
+why it is recommended to use the local logging driver for local development. We can use our host’s
+system logs in Linux environments by configuring syslog or journald drivers, but if we need
+to send our containers logs to an external application, we will probably use gelf (a commonly used
+standard) or splunk drivers, although there are also some drivers specific for cloud environments.
+
+Example
+```
+{
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "20m",
+    "max-file": "10",
+  }
+}
+```
+
+
 #### Enviroment variable
 If an environment variable is defined both in the Dockerfile and as a flag, then
 the flag takes precedence.
