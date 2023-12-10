@@ -217,6 +217,14 @@ ports:
 
 the ``server`` container can connect to the database using its container port and hostname as follows: ``postgres://db:5432``. Similarly, the database is reachable from the host machine by host port 8032 as follows: ``postgres://localhost:8032``.
 
+ internal DNS is available for all the communications
+provided in the internal network, and services will be published with their defined names. This is key to understanding how your application’s components will know each other. You shouldn’t use their instance name (`<PROJECT_NAME>_<SERVICE_NAME>_<INSTANCE>`); we will instead use the service’s name to locate a defined service. For example, we will use db in our app component connection string.
+Take care because your instance name will also be available but shouldn’t be used. This will really break
+the portability and dynamism of your applications if you move them to clustered environments where
+instances’ names may not be usable or if you use more than one replica for some services.
+
+
+
 ### Volumes
 ````
 version: "3"
