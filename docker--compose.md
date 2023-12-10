@@ -563,3 +563,23 @@ multiple profiles. We will use a string to define these profiles and we will use
 docker-compose command line. If no profile is specified, docker-compose will execute
 the actions without using any profile (objects with no profile will be used).
 
+#### Health check
+We can put the health check command directly into the docker-compose file instead of Dockerfile, as in some cases we won't get access to the docker file health check.
+* wget
+```
+healthcheck:
+  test: wget --no-verbose --tries=1 --spider http://localhost:80 || exit 1
+  interval: 60s
+  retries: 5
+  start_period: 20s
+  timeout: 10s
+```
+* curl
+```
+healthcheck:
+  test: curl --fail http://localhost:80 || exit 1
+  interval: 60s
+  retries: 5
+  start_period: 20s
+  timeout: 10s
+```
