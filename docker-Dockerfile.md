@@ -253,3 +253,33 @@ checks. When the defined number of tries is reached with a negative response (an
 0), the container runtime is informed that even if the main process seems to be running correctly, the
 service is not working, and the container should die. This usually means a new healthy one is created,
 but for this process to work, we should configure that container with the ``restart: always`` option.
+
+There are two different ways to configure the HEALTHCHECK in docker. They are: 
+```
+HEALTHCHECK [OPTIONS] CMD command
+```
+which will execute the specified command to check the status of the application in the container.
+
+Or the other option:
+```
+HEALTHCHECK NONE
+```
+Example
+```
+HEALTHCHECK CMD curl --fail http://localhost:3000 || exit 1
+```
+The curl command checks whether the application is running or not making a request to localhost:3000. If the request returns a 200, it will return exit code 0; if the application crashes, it will return exit code 1. These exit codes are how Docker's HEALTHCHECK determines the health of the container. Based on that, we can check the status of the application in the container.
+
+
+There are a few options that we can use to customize our HEALTHCHECK instruction:
+* interval - DURATION (default: 30s) - time between the health check for the application container. it waits for the specified time from one check to another.
+* timeout - DURATION (default: 30s) - time that the health check waits for a response to consider the status of the container
+* start-period - DURATION (default: 0s) - number of seconds the container needs to start; health check will wait for that time to start.
+* retries - DURATION (default: 3) -  number of consecutive health check failures required to declare the container status as unhealthy
+
+
+```
+FROM nginx
+COPY index.html /usr/share/nginx/html/index.html
+HEALTHCHECK CMD curl --fail http://localhost:80
+```
