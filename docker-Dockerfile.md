@@ -103,11 +103,11 @@ or the other containers.
 VOLUME vol
 ```
 #### EXPOSE
-This instruction is to make the container port accessible from the
-browser, outside the container, so that the world can send requests to
+This instruction is to make the container port accessible from the browser, outside the container, so that the world can send requests to
 the container services.
 * You can specify multiple ports in a single line.
-* By default, the Docker engine will assign TCP as your protocol.
+* By default, the Docker engine will assign TCP as your protocol. 
+* Protocol  TCP or UDP.
 ```
 EXPOSE <port> [<port>/<protocol>...]
 EXPOSE 53/tcp
@@ -190,6 +190,16 @@ CMD is executed when you run a container from your image | RUN instruction is ex
 You can have only one CMD instruction in a Dockerfile. If you add more, only the last one takes effect. Other are ignored.  | you can have as many RUN instructions as you need in the same Dockerfile
 
 #### ENTRYPOINT
+We will use the `ENTRYPOINT` key to define the main process the container will run. If this key isn’t
+defined, the `/bin/sh` shell will be used for Linux containers and `cmd.exe` for Microsoft Windows
+containers. This key can come already modified in our base images, with a custom value, but we can
+also override it in our Dockerfile declaration to modify our container’s behavior.
+
+You can also use the `CMD` key, which allows you to specify which arguments should be passed to the
+shell, Windows command, or any other defined `ENTRYPOINT`. As such, we can think of the main
+process execution as the concatenation or sum of the `ENTRYPOINT` and `CMD` keys.
+
+
 Every Docker container has a default ``ENTRYPOINT`` – ``/bin/sh -c``. Anything you add to ``CMD`` is appended post ``ENTRYPOINT`` and executed; for example, ``CMD ["nginx", "-g", "daemon off;"]`` will be generated as ``/bin/sh -c nginx -g daemon off;``. Now, if you use a custom ``ENTRYPOINT`` instead, the commands you use while launching the container will be appended post it. So, if you define ``ENTRYPOINT ["nginx", "-g"]`` and use ``docker run nginx daemon off;``, you will get a similar result.
 
 To get a similar behavior without adding any ``CMD`` arguments while launching the container, you can also use ``ENTRYPOINT ["nginx", "-g", "daemon off;"]``.
