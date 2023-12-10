@@ -31,6 +31,19 @@ $ alias dc='docker-compose'
 PS C:\> New-Alias dc docker-compose.exe
 ```
 ## Command
+
+Main actions available for docker-compose:
+* `config`: This action will check and show a review of the Compose YAML file. It can be used in combination with` --services` or `--volumes` arguments to retrieve only these objects`.--profile` can be used to specifically retrieve information about a certain set or group of objects.
+* `images`: This shows the images defined in our Compose YAML file. This will be useful if you are wondering whether images will need to be built or may already be present in your environment.
+* `build`:Images created using docker-compose will include the project’s name in its name; hence, they will be identified as 
+`<PROJECT_NAME>-SERVICE_NAME>`. A Dockerfile should be included in all component directories, although we can override the building of certain images by specifying an image repository directly. We can modify the build context and the Dockerfile filename using
+the context and dockerfile keys, respectively. If our Dockerfile contains various targets, we can define which one will be used for building the service’s image by using the target key. Arguments can also be passed to the build process to modify the environment by using the args key with a list of the key-value pairs that should be included.
+* `pull/push`: The images defined can be downloaded all at once and the build definitions can also be pushed to remote registries once your images are created.
+* `up`: This action is equivalent to executing docker run for each component/service defined in our Compose YAML file. By default, docker compose up will start all the containers at once and our terminal will attach to all containers’ outputs, which may be interesting for testing but not for production (our terminal will be stuck attached to the processes, and we must use Ctrl + P + Q to detach from them). To avoid this situation, we should use the `-d` or `--detach` argument to launch our containers in the background. docker-compose also supports the run action, but this is generally used for running specific services one at a time.
+
+
+
+
 ```
 docker compose ps # to list service name
 docker compose up -d --no-deps --build <service_name>  # rebuild single service
