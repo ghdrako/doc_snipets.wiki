@@ -227,3 +227,19 @@ print This is my container
 The ENTRYPOINT instruction is best when you want your container to
 function like an executable, and the CMD instruction provides the defaults
 for an executing container.
+
+#### HEALTHCHECK
+To ensure that our main process runs correctly within our container, we should add a health probe that
+will indicate whether this process is healthy or not.
+
+we can use the HEALTHCHECK key to define a command line that will check our main application’s
+health. We can use a script or binary with arguments, such as curl for web servers, or a database
+client if we run a database server. What is very important for health checks is that the command exits
+correctly (exit 0) if the application is healthy. If our check process exits with any other signal, the
+container will die as a result of the application being set as unhealthy. The HEALTHCHECK key will
+allow us to manage how the checks must be executed, to keep the application up and running. We can
+modify the number of checks that will mark the main process as unhealthy and the interval for these
+checks. When the defined number of tries is reached with a negative response (any exit different than
+0), the container runtime is informed that even if the main process seems to be running correctly, the
+service is not working, and the container should die. This usually means a new healthy one is created,
+but for this process to work, we should configure that container with the ``restart: always`` option.
