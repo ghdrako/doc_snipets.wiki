@@ -423,3 +423,14 @@ command:
 ```
 $ docker-compose up --no-deps -d <container_service_name>
 ```
+
+### Profiles
+By using **profiles**, we will be able to define which objects should be created and managed. This
+can be very useful under certain circumstances – for example, we can define one profile for
+production and another for debugging. In this situation, we will execute `docker-compose --profile prod up --detach` to launch our application in production, while using
+`--profile debug` will run some additional components/services for debugging. We will
+use the profile key in our Compose YAML file to group services, which can be added to
+multiple profiles. We will use a string to define these profiles and we will use it later in the
+docker-compose command line. If no profile is specified, docker-compose will execute
+the actions without using any profile (objects with no profile will be used).
+
