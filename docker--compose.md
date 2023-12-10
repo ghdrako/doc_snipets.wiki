@@ -96,9 +96,37 @@ docker compose down --remove-orphans # Remove containers for services not define
 ##  [docker-compose.yaml](https://docs.docker.com/compose/compose-file/)
 ***
 Docker Compose works with the ``docker-compose.yaml`` and ``docker-compose.yml`` file extensions by default.
+Multiple Compose files can be used at the same time, and the order in which they appear will define the final
+file specification to use. Values will be overridden by the latest ordered file. We can also use variables
+that can be expanded in runtime by setting our environment variables. This will help us use a general
+file with variables for multiple environments.
+
+The basic schema of a Compose YAML file will be presented as follows:
+```
+services:
+service_name1:
+<SERVICE_SPECS>
+...
+service_nameN:
+<SERVICE_SPECS>
+volumes:
+volume_name1:
+<VOLUME_SPECS>
+…
+volume_nameN:
+<VOLUME_SPECS>
+networks:
+network_name1:
+<NETWORK_SPECS>
+…
+network_nameN:
+<NETWORK_SPECS>
+```
+Each service will need at least a container image definition or a directory where its Dockerfile is located.
 
 ### Section
-* **version** - latest syntax version is 3
+* **version** - latest syntax version is 3. Currently, the version key is **only informative**, added for backward compatibility. If some keys are not allowed in the current Compose release, we will be warned, and those keys will be ignored. At the time of writing this book, Compose
+YAML files** do not require this version key**.
 * **services** - This section describes the Docker containers that will be built if needed and will be started by docker-compose.
 * **networks** - This section describes the networks that will be used by the services.
 * **volumes** - This section describes the data volumes that will be mounted to the containers in services
@@ -270,11 +298,13 @@ Note when using docker stack deploy
 
 ***
 ## Service Dependency
+``depends_on`` key is only available in Compose YAML files. When you deploy your applications in Docker Swarm or Kubernetes, the dependencies can’t be managed in the same way.
+ 
+Compose manages dependencies for you, but this feature** does not exist in orchestrated environments and your applications should be prepared for that**. You may, for example, verify the connectivity with your database component before executing certain tasks, or you might manage the exceptions in your code related to the loss of this connection. Your application component may need several components, and you should decide what your application has to do if one of them is down. Key application components should stop your code in case full application functionality breaks.
 
-***Caution*** With the ``depends_on`` key, docker will only bring up the
-services in the defined order; it will not wait for each service to be
-ready and then bring up the successive service.
-Docker Compose starts the containers in the order of init, pre, and main
+
+***Caution*** With the ``depends_on`` key, docker will only bring up the services in the defined order; it will not wait for each service to be
+ready and then bring up the successive service. Docker Compose starts the containers in the order of init, pre, and main
 
 ````
 version: "3"
