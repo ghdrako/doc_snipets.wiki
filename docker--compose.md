@@ -163,6 +163,14 @@ services:
 ````
 
 
+Containers associated with a service will be named after the service name, including the project as a prefix. Each container is considered an instance for the service and will be numbered; hence, the final container will be named ``<PROJECT_NAME>-<SERVICE_NAME>-<INSTANCE_NUMBER>``.
+
+We can have more than one instance per service. This means that multiple containers may run for a defined service. We will use 
+``--scale SERVICE_NAME=<NUMBER_OF_REPLICAS>`` to define the number of replicas that should be running for a specific service.
+
+Dynamic names will be used for the service containers, but we can use the `container_name` key to define a specific name. This may be interesting for accessing a container name from other containers, but this service wouldn’t be able to scale because **container names are unique for each container runtime**; thus, we cannot manage replicas in this situation.
+
+
 ### Network
 Docker Compose creates a single network by default, and each container connects to this network. In addition, containers can connect to other containers using hostnames. 
 
