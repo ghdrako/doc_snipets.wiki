@@ -46,7 +46,7 @@ Word
 
 Power point
 * https://www.youtube.com/watch?v=cNriuQwlwr0
-* https://www.youtube.com/watch?v=ubkf_lj4Uoo
+* https://www.youtube.com/watch?v=ubkf_lj4Uoo dobre praktyki
 * https://www.youtube.com/watch?v=YhEcNmZa44I
 * https://www.youtube.com/watch?v=nZpsmwhxjDA
 * https://www.youtube.com/watch?v=7z5dAEjI8E0
