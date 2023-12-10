@@ -57,6 +57,10 @@ Although you will usually execute docker-compose actions against all containers,
 docker compose ps # to list service name
 docker compose up -d --no-deps --build <service_name>  # rebuild single service
 ```
+Build
+```
+docker-compose --project-name test build --progress quit --quiet
+```
 ```
 docker compose up --build 2>&1 | tee debug.log
 ```
@@ -65,6 +69,13 @@ First time you invoke the up command it builds your images anyway. At other time
 the up command just starts our container from the image that was previously built (this can be a quick way to
 restart if you don’t want to rebuild). This means that if we change some code in our microservice and invoke the up command again,
 it won’t include our changes unless we use the ``--build`` argument. 
+
+Push
+```
+docker-compose --project-name test push --include-deps app
+```
+it is useful to use the ``--include-deps`` argument to push all the images of the services defined in the ``depends_on`` key. This will ensure that your service will not miss any required images when it is executed.
+
 ````
 docker-compose --help
 docker-compose ls      # List running compose projects
