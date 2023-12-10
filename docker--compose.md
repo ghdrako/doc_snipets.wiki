@@ -563,6 +563,44 @@ multiple profiles. We will use a string to define these profiles and we will use
 docker-compose command line. If no profile is specified, docker-compose will execute
 the actions without using any profile (objects with no profile will be used).
 
+```
+version: "3.9"
+services:
+  web:
+    image: nginx
+    ports:
+      - "8080:80"
+  db:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: secretpassword  
+    profiles:
+      - dev   
+  mysqldb:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: testrootpassword
+      MYSQL_DATABASE: test
+      MYSQL_USER: test
+      MYSQL_PASSWORD: testpassword
+    profiles:
+      - prod
+    volumes:
+      - db_data:/var/lib/mysql
+volumes:
+  db_data:
+```
+
+```
+$ docker-compose --profile=prod up
+```
+In the above case, mysqldb and web services will start running. The mysqldb service will start due to the prod profile in the configuration. In addition, the web service will also run as services without profiles are always enabled.
+
+
+
+
+
 #### Health check
 We can put the health check command directly into the docker-compose file instead of Dockerfile, as in some cases we won't get access to the docker file health check.
 * wget
