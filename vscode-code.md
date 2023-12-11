@@ -8,6 +8,11 @@
 #### Search file to open
 ``<Ctrl><P>``
 
+#### Column Box Selection
+<Ctrl>+<Alt>
+
+
+
 #### Error/Warnings
 ``<F8>`` go to next and show message
 
