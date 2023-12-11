@@ -47,7 +47,7 @@ You can loop over sequences using the for loop:
 Macros are reusable snippets of code:
 ```
 {% macro say_hello(name) %}
-Hello, {{ name }}!
+  Hello, {{ name }}!
 {% endmacro %}
 ```
 
