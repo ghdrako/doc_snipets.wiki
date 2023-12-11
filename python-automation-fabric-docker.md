@@ -3,6 +3,9 @@
 * https://www.fabfile.org/
 
 
+Fabric library designed to execute shell commands remotely over SSH, yielding useful Python objects in return. It builds on top of [Invoke](https://pyinvoke.org/) (subprocess command execution and command-line features) and [Paramiko](https://paramiko.org/) (SSH protocol implementation), extending their APIs to complement one another and provide additional functionality.
+
+
 ```
 from fabric import Connection,task
 @task
