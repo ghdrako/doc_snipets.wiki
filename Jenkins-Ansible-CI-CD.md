@@ -8,6 +8,12 @@
   * Restart Jenkins if required.
 
 2. Then, you must install and configure Ansible and its required packages on the Jenkins server (or the Jenkins agent machine) as the Ansible playbook will be executed from the Jenkins machine. 
+  * Navigate to "Manage Jenkins" > "Global Tool Configuration."
+  * Scroll down to the Ansible section and click "Add Ansible."
+  * Provide a name for the configuration and the path to the Ansible installation.
+  * Save the configuration.
+
+
 3. To trigger the Jenkins pipeline job, the build trigger must be configured on the Jenkins job
 
 
