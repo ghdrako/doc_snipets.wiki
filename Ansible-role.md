@@ -1,5 +1,12 @@
 * https://pl.euro-linux.com/blog/ansible-w-eurolinuxie-czesc-piata-role/
 
+
+* Tasks: Simple, single-purpose automation steps.
+* Modules: Pre-built or custom tools utilized by tasks to perform specific functions.
+* Roles: Collections of tasks,variables,files,templates, and modules organized to perform a broader, more complex operation.
+
+
+
 Roles provide a framework for fully independent, or interdependent collections of variables, tasks, files, templates, and modules.
 ```
 <playbook>.yaml
