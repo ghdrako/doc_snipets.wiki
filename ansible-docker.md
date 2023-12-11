@@ -1,9 +1,9 @@
 #### Ansible Docker Modules
 Ansible offers several modules to interact with Docker:
-* docker_container: Manages Docker containers.
-* docker_image: Manages Docker images.
-* docker_network: Manages Docker networks.
-* docker_volume: Manages Docker volumes.
+* `docker_container`: Manages Docker containers.
+* `docker_image`: Manages Docker images.
+* `docker_network`: Manages Docker networks.
+* `docker_volume`: Manages Docker volumes.
 
 #### Pulling a Docker Image
 ```
