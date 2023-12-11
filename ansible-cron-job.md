@@ -6,6 +6,10 @@ A cron job entry consists of six fields:
 * Day of the week (0 - 7; 0 and 7 represent Sunday)
 * Command to execute
 
+Environment Variables: Be aware that cron jobs run with a minimal environment, so specify all necessary paths and variables.
+
+
+
 #### Creating Cron Jobs
 ```
 ---
