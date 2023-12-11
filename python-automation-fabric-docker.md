@@ -1,16 +1,7 @@
-```
-import docker
+* https://github.com/fabric/fabric
+* https://www.pythonforbeginners.com/systems-programming/how-to-use-fabric-in-python
+* https://www.fabfile.org/
 
-client = docker.from_env()
-# Pulling image
-image = client.images.pull('python:3.8-slim')
-# Running containers
-container = client.containers.run(image,detach=True,name='my_python_app')
-# Listening container
-print(container.name)
-container = client.containers.get('my_python_app')
-container.stop()
-```
 
 ```
 from fabric import Connection,task
@@ -35,4 +26,19 @@ from fabric import Connection,task
   c.run(systemctl restart my_web_app', warn=True)
   print("Deploy succesfully")
 deploy()
+```
+
+
+```
+import docker
+
+client = docker.from_env()
+# Pulling image
+image = client.images.pull('python:3.8-slim')
+# Running containers
+container = client.containers.run(image,detach=True,name='my_python_app')
+# Listening container
+print(container.name)
+container = client.containers.get('my_python_app')
+container.stop()
 ```
