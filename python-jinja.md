@@ -27,11 +27,11 @@ The filters in Jinja2 transform variables and can be used for various purposes:
 Conditional statements like if-else can be used inside templates:
 ```
 {% if users %}
-{% for user in users %}
-{{ user.name }}
-{% endfor %}
+  {% for user in users %}
+    {{ user.name }}
+  {% endfor %}
 {% else %}
-No users found.
+  No users found.
 {% endif %}
 ```
 
@@ -39,7 +39,7 @@ No users found.
 You can loop over sequences using the for loop:
 ```
 {% for item in items %}
-{{ item }}
+  {{ item }}
 {% endfor %}
 ```
 
