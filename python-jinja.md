@@ -11,6 +11,58 @@ Delimiter:
 ```
 from jinja2 import Template
 ```
+
+#### Filters
+Jinja2 filters allow data manipulation and can be used in conjunction with variables:
+```
+{{ some_variable | default('Default Value') }}
+```
+The filters in Jinja2 transform variables and can be used for various purposes:
+* `default`: Provides a default value if a variable is undefined.
+* `length`: Returns the length of a string or list.
+* `to_json`: Converts data into JSON format.
+* `regex_replace`: Performs a regular expression replace operation.
+
+#### Conditionals
+Conditional statements like if-else can be used inside templates:
+```
+{% if users %}
+{% for user in users %}
+{{ user.name }}
+{% endfor %}
+{% else %}
+No users found.
+{% endif %}
+```
+
+#### Loops
+You can loop over sequences using the for loop:
+```
+{% for item in items %}
+{{ item }}
+{% endfor %}
+```
+
+#### Macros
+Macros are reusable snippets of code:
+```
+{% macro say_hello(name) %}
+Hello, {{ name }}!
+{% endmacro %}
+```
+
+#### Template Inheritance
+You can create a base template and then extend it in child templates.
+This allows for consistent layouts:
+```
+{% extends "base.html" %}
+{% block content %}
+This content replaces the base content block.
+{% endblock %}
+```
+
+
+
 ```
 name = 'Peter'
 age = 34
