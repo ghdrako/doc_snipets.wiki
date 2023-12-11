@@ -38,3 +38,15 @@ For example, to change the backup time to 4:00 AM:
     job: "/usr/local/bin/backup-web-content.sh"
     state: absent
 ```
+
+#### Complex Scheduling
+un a script every 15 minutes during business hours on weekdays:
+```
+- name: Run script during business hours
+  cron:
+    minute: "*/15"
+    hour: "9-17"
+    weekday: "1-5"
+    user: webuser
+   job: "/usr/local/bin/business-hours-task.sh"
+```
