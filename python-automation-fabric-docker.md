@@ -42,3 +42,18 @@ print(container.name)
 container = client.containers.get('my_python_app')
 container.stop()
 ```
+
+```
+from kubernetes import client,config
+
+config.load_kube_config()
+
+api_instance = client.CoreV1Api()
+
+pod_list = api_instance.list_namespace_pod(namespace='default')
+print(pod.metadata_name)
+
+# ceate new namespace
+namespace_bpdy = client.V1Namespace(metadata=client.V1ObjectMeta(name='new-namespace'))
+api_instance.create_namespace(namespace_body)
+```
