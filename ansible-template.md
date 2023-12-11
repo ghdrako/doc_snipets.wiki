@@ -17,3 +17,23 @@ template can serve an entire fleet of web servers, each with its unique
 configuration. By encapsulating configuration logic into templates and
 utilizing variables for customization, Ansible provides a scalable,
 maintainable, and consistent way to manage configurations.
+
+```
+---
+- name: Configure Nginx
+hosts: webservers
+vars:
+web_server_port: 80
+domain: example.com
+document_root: /var/www/html
+tasks:
+- name: Generate Nginx Configuration
+template:
+src: nginx.conf.j2
+dest: /etc/nginx/sites-available/default
+```
+This playbook utilizes the Jinja2 template to generate Nginx
+configuration file tailored to each web server. By leveraging variables,
+filters, loops, conditionals, and other features, you can create highly
+customizable automation processes that adapt to the needs of your
+infrastructure.
