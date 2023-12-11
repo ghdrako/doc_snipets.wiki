@@ -9,7 +9,7 @@
 ``<Ctrl><P>``
 
 #### Column Box Selection
-<Ctrl>+<Alt>
+``<Ctrl>+<Alt>``
 
 
 
