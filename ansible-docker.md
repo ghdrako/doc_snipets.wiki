@@ -1,3 +1,72 @@
+#### Ansible Docker Modules
+Ansible offers several modules to interact with Docker:
+* docker_container: Manages Docker containers.
+* docker_image: Manages Docker images.
+* docker_network: Manages Docker networks.
+* docker_volume: Manages Docker volumes.
+
+#### Pulling a Docker Image
+```
+---
+- name: Pull NGINX image
+  hosts: target
+  tasks:
+    - name: Ensure NGINX image is present
+    docker_image:
+      name: nginx
+      source: pull
+```
+
+#### Creating Docker Container
+```
+---
+- name: Run NGINX container
+hosts: target
+tasks:
+- name: Ensure NGINX container is running
+docker_container:
+name: webserver
+image: nginx
+state: started
+ports:
+- "8080:80"
+```
+#### Managing Docker Networks
+```
+---
+- name: Manage Docker Network
+hosts: target
+tasks:
+- name: Create custom network
+docker_network:
+ name: custom_network
+state: present
+- name: Add NGINX container to custom network
+docker_container:
+name: webserver
+networks:
+- name: custom_network
+```
+
+#### Managing Docker Volumes
+```
+---
+- name: Manage Docker Volume
+hosts: target
+tasks:
+- name: Create custom volume
+docker_volume:
+name: custom_volume
+state: present
+- name: Add custom volume to NGINX container
+docker_container:
+name: webserver
+volumes:
+- custom_volume:/usr/share/nginx/html
+```
+
+
+
 ```
 1 --- 
 2 - name: install Docker 
