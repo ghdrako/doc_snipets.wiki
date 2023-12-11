@@ -1,4 +1,4 @@
-In Ansible, templates use the Jinja2 templating engine
+In Ansible, templates use the [Jinja2 templating engine](https://github.com/ghdrako/doc_snipets/wiki/python-jinja)
 
 Example managing a fleet of web servers with different domains, ports,
 and document roots. Rather than creating a separate configuration file
