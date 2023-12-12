@@ -21,6 +21,29 @@ Aby sprawdzic czy jest w trybie Native API najechac na dole w VBox na ikone ziel
 The green turtle means fallback to a slower, emulated mode.
 
 ### Commands
+#### List VMs
+```
+VBoxManage list vms
+```
+#### Start VM
+```
+VBoxManage startvm  <uuid|vmname>...
+                    [--type gui|sdl|headless|separate]
+```
+```
+VBoxManage startvm "ubuntu22"
+VBoxManage startvm "Trusty Tahr Clean Copy" --type gui
+```
+#### Stop VM
+```
+VBoxManage controlvm  <uuid|vmname>
+                      pause|resume|reset|poweroff|savestate|
+```
+```
+VBoxManage controlvm "ubuntu22" poweroff
+VBoxManage controlvm "Trusty Tahr Clean Copy" savestate
+```
+
 ```
 VBoxManage list
 VBoxManage list runningvms
