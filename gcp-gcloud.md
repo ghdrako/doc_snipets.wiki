@@ -18,7 +18,11 @@ gcloud config set core/account user2@example.com
 
 
 gcloud config set project development-123456 # set the project for the current configuration
+
 gcloud config get-value project
+gcloud config get project
+
+
 gcloud compute project-info describe --project $(gcloud config get-value project) 
 gcloud config list --format 'value(core.project)'  # retrive project id
 gcloud config set compute/region us-east4    # set the region for the current configuration
