@@ -36,7 +36,7 @@ VBoxManage startvm  <uuid|vmname>...
 VBoxManage startvm "ubuntu22"
 VBoxManage startvm "Trusty Tahr Clean Copy" --type gui
 VBoxManage startvm <id>
-VBoxManage startvm <id> --type headless
+VBoxManage startvm <id> --type headless # VBoxHeadless --startvm <uuid|name>
 ```
 #### Stop VM
 ```
