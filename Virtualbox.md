@@ -24,6 +24,7 @@ The green turtle means fallback to a slower, emulated mode.
 #### List VMs
 ```
 VBoxManage list vms
+VBoxManage list runningvms
 ```
 #### Start VM
 ```
@@ -33,6 +34,8 @@ VBoxManage startvm  <uuid|vmname>...
 ```
 VBoxManage startvm "ubuntu22"
 VBoxManage startvm "Trusty Tahr Clean Copy" --type gui
+VBoxManage startvm <id>
+VBoxManage startvm <id> --type headless
 ```
 #### Stop VM
 ```
@@ -42,19 +45,14 @@ VBoxManage controlvm  <uuid|vmname>
 ```
 VBoxManage controlvm "ubuntu22" poweroff
 VBoxManage controlvm "Trusty Tahr Clean Copy" savestate
-```
-
-```
-VBoxManage list
-VBoxManage list runningvms
-VBoxManage startvm <id>
-VBoxManage startvm <id> --type headless
 VBoxManage controlvm <id> stop
-
-# Change relative VM time
+```
+#### Change relative VM time
+```
 VBoxManage modifyvm <id> -biossystemtimeoffset <offset in [ms]>
-
-# Interrupt network
+```
+#### Interrupt network
+```
 VBoxManage controlvm <id> setlinkstate1 off
 ```
 Note: the difference of ``controlvm vs modifyvm`` is that the first one is for running machines. They both have the same parameter syntax, but controlvm doesn’t support all of them.
