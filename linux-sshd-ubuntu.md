@@ -4,6 +4,7 @@ sudo apt install openssh-server
 sudo ufw status
 sudo ufw enable
 sudo ufw allow ssh
+sudo ufw reload
 ```
 
 #### Generate server key
