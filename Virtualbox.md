@@ -1,4 +1,5 @@
 VirtualBox
+* https://www.virtualbox.org/manual/
 
 * https://kdrozd.pl/slow-virtualbox-virtual-machine/
 
