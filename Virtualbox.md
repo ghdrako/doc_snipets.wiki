@@ -30,6 +30,7 @@ VBoxManage list runningvms
 ```
 VBoxManage startvm  <uuid|vmname>...
                     [--type gui|sdl|headless|separate]
+                    [-E|--putenv <NAME>[=<VALUE>]]
 ```
 ```
 VBoxManage startvm "ubuntu22"
