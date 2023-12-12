@@ -48,6 +48,16 @@ VBoxManage controlvm "ubuntu22" poweroff
 VBoxManage controlvm "Trusty Tahr Clean Copy" savestate
 VBoxManage controlvm <id> stop
 ```
+#### Create VM
+```
+VBoxManage createvm  --name <name>
+                     [--groups <group>, ...]
+                     [--ostype <ostype>]
+                     [--register]
+                     [--basefolder <path>]
+                     [--uuid <uuid>]
+                     [--default]
+```
 #### Change relative VM time
 ```
 VBoxManage modifyvm <id> -biossystemtimeoffset <offset in [ms]>
