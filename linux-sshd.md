@@ -1,3 +1,4 @@
+Install
 ```
 sudo apt install openssh-server
 sudo ufw status
