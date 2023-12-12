@@ -1,7 +1,7 @@
 przenoszenie danych miedzy bucketami
 ```
 gsutil cp gs://bucket1/obj gs://bucket2/obj2
-sutil cp -r gs://[bucket1]/* gs://[bucket2]
+gsutil cp -r gs://[bucket1]/* gs://[bucket2]
 ```
 
 #### Google storage transfer
