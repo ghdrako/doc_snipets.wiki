@@ -30,6 +30,7 @@ sudo cat /etc/ssh/sshd_config
 ```
 sudo systemctl status sshd
 sudo systemctl start sshd
+sudo systemctl enable --now ssh
 journalctl -xeu ssh.service
 sudo systemctl stop sshd
 sudo systemctl reload sshd
