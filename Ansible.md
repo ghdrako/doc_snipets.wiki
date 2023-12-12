@@ -32,7 +32,8 @@ $ ansible --version
 5 sudo yum install ansible
 ```
 
-
+### Ansible virtual env
+* https://www.redhat.com/sysadmin/python-venv-ansible
 
 
 ### Connecting the Ansible control node with inventory servers
