@@ -1,3 +1,2 @@
-https://www.bing.com/ck/a?!&&p=b399718a6b26b789JmltdHM9MTcwMjQyNTYwMCZpZ3VpZD0yOGUyMzIwYS0wNTQ3LTZmMjUtMDM3NS0yMWVjMDQ0NzZlYzYmaW5zaWQ9NTE5Mw&ptn=3&ver=2&hsh=3&fclid=28e2320a-0547-6f25-0375-21ec04476ec6&psq=olvm&u=a1aHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZW4vdmlydHVhbGl6YXRpb24vb3JhY2xlLWxpbnV4LXZpcnR1YWxpemF0aW9uLW1hbmFnZXIv&ntb=1
-
-https://www.bing.com/ck/a?!&&p=8978571e92eb8eacJmltdHM9MTcwMjQyNTYwMCZpZ3VpZD0yOGUyMzIwYS0wNTQ3LTZmMjUtMDM3NS0yMWVjMDQ0NzZlYzYmaW5zaWQ9NTIxNA&ptn=3&ver=2&hsh=3&fclid=28e2320a-0547-6f25-0375-21ec04476ec6&psq=olvm&u=a1aHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZW4vdmlydHVhbGl6YXRpb24vb3JhY2xlLWxpbnV4LXZpcnR1YWxpemF0aW9uLW1hbmFnZXIvZ2V0c3RhcnQvaW5kZXguaHRtbA&ntb=1
+* https://docs.oracle.com/en/virtualization/oracle-linux-virtualization-manager/
+* https://docs.oracle.com/en/virtualization/oracle-linux-virtualization-manager/getstart/index.html#Oracle-Linux-Virtualization-Manager
