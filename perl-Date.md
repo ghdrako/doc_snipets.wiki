@@ -1,3 +1,13 @@
+#### Time::Piece
+```
+use Time::Piece;  
+print localtime->strftime("%Y/%m/%d %H:%M:%S"); 
+```
+[Time::Piece](http://perldoc.perl.org/Time/Piece.html) has been in perl core since 5.8
+
+
+
+
 #### POSIX
 ```
 use strict;
