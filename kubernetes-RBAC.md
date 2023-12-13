@@ -6,6 +6,10 @@ RBAC consists of three key building blocks: **Subject, API Resource, Operations(
 * Resource: The Kubernetes API resource type e.g. a Deployment or node.
 * Verb: The operation that can be executed on the resource e.g. creating a Pod, or deleting a Service.
 
+
+
+
+
 #### Creating a Subject
 user account, service account, or a group can use as subject.
 
@@ -40,11 +44,22 @@ serviceAccountName: build-bot
 ...
 ```
 ### RBAC API Primitives
+
+Within RBAC for Kubernetes, you have four primary resources:
+* Roles
+* ClusterRoles
+* RoleBindings
+* ClusterRoleBindings
+
+
 * Role: The Role API primitive declares the API resources and their operations this rule should operate on.
 * RoleBinding: The RoleBinding API primitive binds the Role to the subject(s). It is the glue for making the rules active.
 
  
 ### Role and ClusterRole
+Roles are permissions that you can give users, groups, and service accounts, and they are namespace scoped. 
+ClusterRole is the same thing as a Role. The only difference is that it’s not namespace scoped.
+
 A **Role** always sets permissions within a particular [namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces); when you create a Role, you have to specify the **namespace** it belongs in.
 
 ```
@@ -85,13 +100,50 @@ kubectl describe role read-only # show role details
 
 
 ### RoleBinding and ClusterRoleBinding
+A RoleBinding is a way that you tie/attach a Role to a user/group/service account. Just as with Roles and ClusterRoles, the only difference is that
+RoleBindings are namespace scoped and ClusterRoleBindings are not and can be used throughout the cluster.
+
+
+The following RoleBinding takes the Role ``reader-pod`` and attaches it to the ``miketest`` service account.
+```
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: reader-pod
+  namespace: ingress
+subjects:
+- kind: ServiceAccount
+  name: miketest
+  apiGroup: ""
+roleRef:
+  kind: Role
+  name: reader
+  apiGroup: rbac.authorization.k8s.io
+```
+
+the following ClusterRoleBinding will attach the ``miketest`` service account to the
+ClusterRole ``reader-cluster`` and reference the following ClusterRole
+```
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+name: read-pod-global
+subjects:
+- kind: ServiceAccount
+name: miketest
+apiGroup: ""
+roleRef:
+kind: ClusterRole
+name: reader-cluster
+apiGroup: rbac.authorization.k8s.io
+```
+
 
 #### Referring to resources
 
 #### Referring to subjects
 #### Aggregated ClusterRoles
-Existing ClusterRoles can be aggregated to avoid having to redefine a new,
-composed set of rules that likely leads to duplication of instructions.
+Existing ClusterRoles can be aggregated to avoid having to redefine a new,composed set of rules that likely leads to duplication of instructions.
 
 ```
 apiVersion: rbac.authorization.k8s.io/v1
