@@ -10,8 +10,8 @@ You can find the flag package documentation here: https://pkg.go.dev/flag.
 
 ```
 var endpoint = flag.String(
-  "endpoint",  // flag name
-  "myserver.aws.com", // flag default value
+  "endpoint",                         // flag name
+  "myserver.aws.com",                 // flag default value
   "The server this app will contact", // flag description
 )
 func main() {
