@@ -1,3 +1,5 @@
+* https://www.postgresql.org/docs/11/functions-binarystring.html
+
 ```
 => CREATE EXTENSION pgcrypto;
 => SELECT digest('blah', 'sha256');
