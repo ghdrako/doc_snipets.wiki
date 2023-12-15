@@ -25,8 +25,8 @@ return strings.Join(s, ",")
 }
 
 func main() {
-var nameList Stringer = StrList{"David", "Sarah"}
-PrintStringer(nameList) // Prints: David,Sarah
+  var nameList Stringer = StrList{"David", "Sarah"}
+  PrintStringer(nameList) // Prints: David,Sarah
 }
 
 
