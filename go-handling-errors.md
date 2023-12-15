@@ -108,3 +108,30 @@ log.Println("recoverable error: %s", netErr)
 log.Println("unrecoverable error: %s", err)
 break
 ```
+#### Wrapping errors
+We do this using `fmt.Errorf()` with %w for variable substitution of our error type.
+Let's say we want to call someFunc() from another function called restCall() and
+add more information, as illustrated in the following code snippet:
+```
+func restCall(data) error {
+  if err := someFunc(data); err != nil {
+    return fmt.Errorf("restCall(%s) had an error: %w",data, err)
+  }
+  return nil
+}
+```
+Someone using restCall() can detect and extract an ErrNetwork using `errors.As()`, just as we did before.
+The following code snippet provides an illustration of this:
+```
+for {
+  if err := restCall(data); err != nil {
+    var netErr ErrNetwork
+    if errors.As(err, &netErr) {
+      log.Println("network error: ", err)
+      time.Sleep(1 * time.Second)
+      continue
+    }
+    log.Println("unrecoverable: ", err)
+  }
+}
+```
