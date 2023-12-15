@@ -31,3 +31,23 @@ func main() {
 
 
 ```
+
+#### The blank interface – Go's universal value
+`interface{} `is Go's universal value container that can be used to pass any value to a function and then figure out what it is and what to do with it later. 
+
+```
+var i interface{}
+i = 3
+i = "hello world"
+i = 3.4
+i = Person{First: "John"}
+```
+This is all legal because each of those values has types that define all the methods that
+the interface defined (which were no methods). This allows us to pass around values in a
+universal container. This is actually how fmt.Printf() and fmt.Println() work.
+
+Note about interface{} in 1.18:
+Go 1.18 has introduced an alias for the blank interface{}, called any.
+The Go standard library now uses any in place of interface{}. However,
+all packages prior to 1.18 will still use interface{}. Both are equivalent
+and can be used interchangeably.
