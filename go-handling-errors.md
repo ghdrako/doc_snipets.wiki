@@ -38,3 +38,33 @@ func main() {
 ```
 divide our numbers and check the returned error type to see if it is not nil. If it is, we know we had an error and should ignore the return
 value. If not, we know the operation completed successfully.
+
+#### Creating named errors
+creating specific types of errors using the var keyword and `errors.New()` or `fmt.Errorf()`
+
+```
+var (
+  ErrNetwork = errors.New("network error")
+  ErrInput = errors.New("input error")
+)
+```
+
+We can use the errors package's Is() function to detect the error type and retry on
+ErrNetwork and not on other errors, as follows:
+```
+// The loop is for retrying if we have an ErrNetwork.
+for {
+  err := someFunc("data")
+  if err == nil {
+  // Success so exit the loop
+    break
+  }
+  if errors.Is(err, ErrNetwork) {
+    log.Println("recoverable network error")
+    time.Sleep(1 * time.Second)
+    continue
+  }
+  log.Println("unrecoverable error")
+  break // exit loop, as retrying is useless
+}
+```
