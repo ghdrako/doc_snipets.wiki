@@ -1,3 +1,20 @@
+Go has a built-in error type called error. error is based on the interface type, with
+the following definition:
+```
+  type error interface {
+  Error() string
+}
+```
+#### Creating an error
+```
+err := errors.New("this is an error")
+err := fmt.Errorf("user %s had an error: %s", user, msg)
+```
+
+
+
+#### Using an error
+
 Go's multiple return ability to return two values: **the result and the error**.
 ```
 func Divide(num int, div int) (int, error) {
@@ -19,3 +36,5 @@ func main() {
   }
 }
 ```
+divide our numbers and check the returned error type to see if it is not nil. If it is, we know we had an error and should ignore the return
+value. If not, we know the operation completed successfully.
