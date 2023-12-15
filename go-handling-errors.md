@@ -68,3 +68,43 @@ for {
   break // exit loop, as retrying is useless
 }
 ```
+
+#### Custom errors
+`error` type is simply an interface, you can implement your own custom errors.
+```
+const (
+  UnknownCode = 0
+  UnreachableCode = 1
+  AuthFailureCode = 2
+)
+type ErrNetwork struct {
+  Code int
+  Msg string
+}
+func (e ErrNetwork) Error() string {
+  return fmt.Sprintf("network error(%d): %s", e.Code, e.msg)
+}
+```
+
+We can now return a custom network error for something such as an authentication
+```
+failure, as follows:
+return ErrNetwork{
+Code: AuthFailureCode,
+Msg: "user unrecognized",
+}
+```
+When we receive an error from a call, we can detect if it was a network error using the
+errors.As() function, as follows:
+```
+var netErr ErrNetwork
+if errors.As(err, &netErr) {
+if netErr.Code == AuthFailureCode {
+log.Println("unrecoverable auth failure: ", err)
+break
+}
+log.Println("recoverable error: %s", netErr)
+}
+log.Println("unrecoverable error: %s", err)
+break
+```
