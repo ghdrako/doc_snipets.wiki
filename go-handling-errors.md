@@ -120,7 +120,7 @@ func restCall(data) error {
   return nil
 }
 ```
-Someone using restCall() can detect and extract an ErrNetwork using `errors.As()`, just as we did before.
+Someone using `restCall()` can detect and extract an ErrNetwork using `errors.As()`, just as we did before.
 The following code snippet provides an illustration of this:
 ```
 for {
