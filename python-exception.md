@@ -84,6 +84,7 @@ raise ValueError(f"You used a wrong parameter: {code_used!r}")
 # ERROR: ValueError: You used a wrong parameter: '3#'
 ```
 
+
 #### Handle multiple exception
 ```
 try:
