@@ -48,6 +48,15 @@ print(f"Is an instance of ZeroDivisionError? {isinstance(ex, ZeroDivisionError)}
 
 
 #### Raising exception
+The `rise` instruction raises the specified exception as if it was rised in normal(natural) way.
+```
+try:
+  rise ZeroDivisionError
+
+except AritmeticError:
+  ...
+```
+
 ```
 def range_check_user_input(value):
   if not 0 < value <= 100:
