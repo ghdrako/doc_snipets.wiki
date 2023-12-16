@@ -98,6 +98,11 @@ try:
   division(1)
 except AritmeticError:
   print("not ok")
+
+
+Output:
+error
+not ok
 ```
 #### Handle multiple exception
 ```
