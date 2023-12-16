@@ -1,3 +1,12 @@
+
+There are 64 build-in exception. it's three shape hierarchy.
+
+General exception can handle a raised exception as long as is matches coverage, concrete exception is not reqired.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/1bec4fb0-071f-46ed-b728-8d99d10eae50)
+
+
+
+
 ```
 try:
   # code that might raise an exception
