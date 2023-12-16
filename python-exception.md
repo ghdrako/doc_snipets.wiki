@@ -86,6 +86,7 @@ raise ValueError(f"You used a wrong parameter: {code_used!r}")
 
 
 #### Re-rise exception
+Empty rise can only be used in except block. In folowing code ZeroDivisionError is rised twice. 
 ```
 def division(n):
   try:
