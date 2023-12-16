@@ -127,6 +127,21 @@ except (ZeroDivisionError, IndexError) as e:
 ```
 
 
+#### Assertion
+```
+import math
+data = float(input("Enter number:"))
+assert data > 2.0                       # this rise AssertionError if condition is not true
+x = math.sqrt(data)
+print(x)
+
+
+
+
+
+
+
+
 #### Defining custom exception classes
 ```
 class FileExtensionError(TaskierError):
