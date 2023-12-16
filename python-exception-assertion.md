@@ -136,6 +136,23 @@ x = math.sqrt(data)
 print(x)
 ```
 
+
+#### else
+
+def access(val):
+  try:
+    element=[1,2,3]
+    element[val]
+  except IndexError:
+    print("Index error")
+    return val
+  else:
+    print("ok")
+    return  val
+
+print(acces(0))
+print(acces(5))
+```    
 #### Defining custom exception classes
 ```
 class FileExtensionError(TaskierError):
