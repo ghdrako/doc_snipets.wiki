@@ -85,6 +85,19 @@ raise ValueError(f"You used a wrong parameter: {code_used!r}")
 ```
 
 
+#### Re-rise exception
+```
+def division(n):
+  try:
+    return 0/n
+  except:
+    print('error')
+    raise
+try:
+  division(1)
+except AritmeticError:
+  print("not ok")
+```
 #### Handle multiple exception
 ```
 try:
