@@ -2,8 +2,7 @@ Helm Chart Repository
 
 
 ```
-$ helm repo add prometheus-community https://prometheus-
-community.github.io/helm-charts
+$ helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 $ helm install stable/prometheus
 ```
 
