@@ -50,7 +50,18 @@ combination of Release.Name and the -configmap string. For
 example, if your chart name is CM1, the resulting ConfigMap
 will be named CM1-configmap.
 
-#### Install
+#### Install binnary
 ```
 $ curl -L https://git.io/get_helm.sh | bash -s -- --version v3.8.2
+```
+
+#### Install helm Nginx ingres
+```
+$ helm repo add nginx-stable
+$ helm repo update
+$ helm search repo nginx-stable
+$ helm install my-release nginx-stable/nginx-ingress
+$ helm list
+$ helm history my-release
+kubectl api-resources --verbs=list -o name | xargs -n 1 kubectl get --show-kind -l
 ```
