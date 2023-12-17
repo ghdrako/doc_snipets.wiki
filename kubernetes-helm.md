@@ -49,3 +49,8 @@ In this example, the name of the ConfigMap will be a
 combination of Release.Name and the -configmap string. For
 example, if your chart name is CM1, the resulting ConfigMap
 will be named CM1-configmap.
+
+#### Install
+```
+$ curl -L https://git.io/get_helm.sh | bash -s -- --version v3.8.2
+```
