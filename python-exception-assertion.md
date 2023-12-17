@@ -183,7 +183,13 @@ data=['first',2]
 try:
   print(data[2]
 except Exception as EX:
-  print(1/0)
+  try:
+    print(1/0)
+  except ZeroDivisionError as Z:
+    print(EX)
+    print(Z)
+    print(Z.__context__)
+    print(Z.__cause__)
 ```
 
 
