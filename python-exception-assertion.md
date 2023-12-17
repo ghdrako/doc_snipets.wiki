@@ -173,6 +173,18 @@ except UnicodeError as UE:
   print(UE.start)   # 0
   print(UE.end)     # 1
 ```
+#### Chained exceptions
+* `__context__``
+* `__casuse__``
+
+```
+data=['first',2]
+
+try:
+  print(data[2]
+except Exception as EX:
+  print(1/0)
+```
 
 
 
