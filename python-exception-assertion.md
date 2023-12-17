@@ -153,6 +153,29 @@ def access(val):
 print(acces(0))
 print(acces(5))
 ```    
+
+#### Import exception
+```
+try
+  import file
+except ImportError IE:
+  print(IE.name)
+  print(IE.path)
+```
+#### Encoding exception
+```
+try:
+  b'\x99'.decode("utf-8")
+except UnicodeError as UE:
+  print(UE.encoding) # utf-8
+  print(UE.reason)  # invalid start byte
+  print(UE.object)  # b'\x99'
+  print(UE.start)   # 0
+  print(UE.end)     # 1
+```
+
+
+
 #### Defining custom exception classes
 ```
 class FileExtensionError(TaskierError):
