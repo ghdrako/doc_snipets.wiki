@@ -193,7 +193,9 @@ except Exception as EX:
 ```
 
 #### `__traceback__`
-
+* https://docs.python.org/3/library/traceback.html
+* https://realpython.com/python-traceback/
+* https://pymotw.com/2/traceback/
 
 #### Defining custom exception classes
 ```
