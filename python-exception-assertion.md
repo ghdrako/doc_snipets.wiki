@@ -219,7 +219,7 @@ exception MyException as obj:
 
 
 
-#### loging exception message
+#### logging exception message
 Logging an exception in python with an error can be done in the ``logging.exception()`` method. This function logs a message with level ERROR on this logger. The arguments are interpreted as for debug(). Exception info is added to the logging message. This method should only be called from an exception handler.
 
 ```
