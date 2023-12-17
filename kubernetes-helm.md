@@ -71,7 +71,7 @@ $ helm install example ./myhelmchart --set service.type=NodePort
 $ kubectl api-resources --verbs=list -o name | xargs -n 1 kubectl get --show-kind -l
 ```
 
-#### Updating chart
+#### Manage own chart
 * modify `values.yaml`
 * modify `Chart.yaml` - update version
 * validate chane: `$ helm lint`
@@ -80,3 +80,4 @@ $ kubectl api-resources --verbs=list -o name | xargs -n 1 kubectl get --show-kin
 * show history `helm history example`
 * rollback to previous revision `helm rollback example 1`
 * show all the revisions in the cluster `helm list` 
+*  `helm uninstall example`
