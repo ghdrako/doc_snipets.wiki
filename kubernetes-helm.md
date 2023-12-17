@@ -72,8 +72,8 @@ $ kubectl api-resources --verbs=list -o name | xargs -n 1 kubectl get --show-kin
 ```
 
 #### Updating chart
-* modify values.yaml
-* modify Chart.yaml - update version
+* modify `values.yaml`
+* modify `Chart.yaml` - update version
 * validate chane: `$ helm lint`
 * roll out the changes `$ helm upgrade example ./myhelmchart`
 * validate the deployment: `$ helm history example`
