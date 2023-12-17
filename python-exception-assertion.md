@@ -1,3 +1,5 @@
+* https://realpython.com/python-exceptions/
+
 
 There are 64 build-in exception. it's three shape hierarchy.
 
@@ -128,6 +130,7 @@ except (ZeroDivisionError, IndexError) as e:
 
 
 #### Assertion
+* 
 ```
 import math
 data = float(input("Enter number:"))
@@ -136,6 +139,9 @@ x = math.sqrt(data)
 print(x)
 ```
 
+All assert statements will actually be removed from your code automatically when the interpreter is run with the `-O` or `-OO` flags to optimize the bytecode. 
+
+Asserts in Python are mainly meant to be used in tests and only during development phase just to ensure that things are not deviating from what is being expected e.g. that functions return sane values and that state variables do not contradict each other, and similar conditions. Also asserts are meant to fail early (in the spot where the error was detected) and thus AssertErrors are not really meant to be captured or handled programmatically.
 
 #### else
 ```
