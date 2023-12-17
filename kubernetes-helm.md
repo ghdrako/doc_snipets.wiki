@@ -1,0 +1,33 @@
+Helm Chart Repository
+
+
+```
+$ helm repo add prometheus-community https://prometheus-
+community.github.io/helm-charts
+$ helm install stable/prometheus
+```
+
+
+The basic configuration item in Helm is the chart. A
+template that consists of a Kubernetes application that is
+used by Helm, is called a chart. The chart has a standard
+file and directory structure, shown next. You can use the $
+helm create <mychartname> command to create this structure:
+```
+mychartname/
+|
+|- .helmignore
+|
+|- Chart.yaml
+|
+|- values.yaml
+|
+|- charts/
+|
+|- templates/
+```
+* The .helmignore file works like a .gitignore file and specifies files or directories to be ignored by the Helm command.
+* The Chart.yaml file holds metadata about the chart you are packaging, such as your version of the chart itself.
+* The values.yaml file stores any values used for the deployment. You will normally see one file, the default values, but multiple value files can be used for different environments.
+* The charts directory is used to store other charts that your chart may depend on.
+* The templates directory holds the actual manifest you have created to support the deployment of your application. This may consist of multiple YAML files to deploy pods, config maps, secrets, and so on
