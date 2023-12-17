@@ -1,3 +1,21 @@
+#### getopts
+getopts is a command that comes built-in with Bash. 
+```
+#!/bin/bash
+while getopts a:b:c: OPTION; do
+  case $OPTION
+    a) echo "You select option a with $OPTARG";;
+    b) echo "Option b with $OPTARG";;
+    c) echo "c with $OPTARG";;
+    *) echo "Not valid option";;
+  esac
+
+done
+```
+
+
+
+
 ```
 param="${1:-default_value}"
 ```
