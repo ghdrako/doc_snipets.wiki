@@ -79,3 +79,4 @@ $ kubectl api-resources --verbs=list -o name | xargs -n 1 kubectl get --show-kin
 * validate the deployment: `$ helm history example`
 * show history `helm history example`
 * rollback to previous revision `helm rollback example 1`
+* show all the revisions in the cluster `helm list` 
