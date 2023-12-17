@@ -30,4 +30,22 @@ mychartname/
 * The Chart.yaml file holds metadata about the chart you are packaging, such as your version of the chart itself.
 * The values.yaml file stores any values used for the deployment. You will normally see one file, the default values, but multiple value files can be used for different environments.
 * The charts directory is used to store other charts that your chart may depend on.
-* The templates directory holds the actual manifest you have created to support the deployment of your application. This may consist of multiple YAML files to deploy pods, config maps, secrets, and so on
+* The templates directory holds the actual manifest you have created to support the deployment of your application. This may consist of multiple YAML files to deploy pods, config maps, secrets, and so on.
+
+Values are transposed into the chart using the {{ define }}
+directive, which means the templates are significantly more
+flexible than standard Kubernetes manifests. What follows is
+an example of Helm manifest that shows a resource, in this
+case, a ConfigMap can be modified:
+```
+apiVersion: v1
+kind: ConfigMap
+metadata:
+name: {{ .Release.Name }}-configmap
+data:
+myvalue: "Hello World"
+```
+In this example, the name of the ConfigMap will be a
+combination of Release.Name and the -configmap string. For
+example, if your chart name is CM1, the resulting ConfigMap
+will be named CM1-configmap.
