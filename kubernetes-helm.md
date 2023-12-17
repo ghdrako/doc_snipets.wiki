@@ -54,7 +54,7 @@ will be named CM1-configmap.
 $ curl -L https://git.io/get_helm.sh | bash -s -- --version v3.8.2
 ```
 
-#### Install helm Nginx ingres
+#### Install helm Nginx ingress
 ```
 $ helm repo add nginx-stable
 $ helm repo update
@@ -64,3 +64,17 @@ $ helm list
 $ helm history my-release
 kubectl api-resources --verbs=list -o name | xargs -n 1 kubectl get --show-kind -l
 ```
+#### Creating own chart
+```
+$ helm create myhelmchart
+$ helm install example ./myhelmchart --set service.type=NodePort
+$ kubectl api-resources --verbs=list -o name | xargs -n 1 kubectl get --show-kind -l
+```
+
+#### Updating chart
+* modify values.yaml
+* modify Chart.yaml - update version
+* validate chane: `$ helm lint`
+* roll out the changes `$ helm upgrade example ./myhelmchart`
+* validate the deployment: `$ helm history example`
+* show history `helm history example`
