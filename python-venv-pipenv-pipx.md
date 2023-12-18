@@ -155,6 +155,9 @@ $ pipenv run python main.py
 ```
 
 #### pipx
+pipx instal from PyPI but can also install from all other sources pip can, such as a local directory, wheel, git url, etc.
+
+
 * https://github.com/pypa/pipx
 
 ```
