@@ -5,6 +5,8 @@
 
 As an in-process database, DuckDB is a storage and compute engine that enables developers, data scientists and data analysts to power their code with extremely fast analyses using plain SQL. Additionally, DuckDB can analyze data wherever it lives, be it on your laptop or in the cloud.
 
+DuckDB functions as a library linked directly to the application process, boasting a small footprint and no dependencies and allowing developers to easily integrate a SQL engine for analytics.
+
 
 #### command-line client
 DuckDB comes with a [command-line interface](https://duckdb.org/docs/api/cli) for rapid prototyping, and you can try DuckDB right now using the [hosted DuckDB shell](https://shell.duckdb.org/).
