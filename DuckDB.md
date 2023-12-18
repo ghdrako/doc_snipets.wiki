@@ -2,6 +2,8 @@
 
 As an in-process database, DuckDB is a storage and compute engine that enables developers, data scientists and data analysts to power their code with extremely fast analyses using plain SQL. Additionally, DuckDB can analyze data wherever it lives, be it on your laptop or in the cloud.
 
+
+#### command-line client
 DuckDB comes with a [command-line interface](https://duckdb.org/docs/api/cli) for rapid prototyping, and you can try DuckDB right now using the [hosted DuckDB shell](https://shell.duckdb.org/).
 
 ```
@@ -11,7 +13,13 @@ SELECT * FROM dataframe
 SELECT * FROM 'https://shell.duckdb.org/data/tpch/0_01/parquet/lineitem.parquet'
 ```
  Arrow tables, PostgreSQL databases or SQLite databases - DuckDB can directly query those too; no import required!
+```
+SELECT * FROM userdata.parquet;
+```
+If a table with a specific name is not found, we search for other entities with that name, such as a Parquet file, directly executing queries on it.
 
+
+#### Python
 
 DuckDB can even treat pandas dataframes as DuckDB tables and query them directly.
 ```
@@ -20,6 +28,23 @@ import duckdb
 mydf = pd.DataFrame({'a' : [1, 2, 3]})
 print(duckdb.query("SELECT sum(a) FROM mydf;").fetchall())
 ```
+
+```
+import duckdb
+duckdb.sql('LOAD httpfs')
+duckdb.sql("SELECT * FROM 'https://github.com/duckdb/duckdb/blob/master/data/parquet-testing/userdata1.parquet'").df()
+```
+DuckDB is imported as a Python package, an extension is loaded to enable communication with HTTPS resources, and a Parquet file is read from a URL and converted back to a Panda DataFrame (DF).
+
+The `LOAD httpfs` call illustrates how DuckDB can be expanded with plugins.
+
+
+
+
+
+
+
+
 DuckDB enables users to connect to powerful BI tools like Tableau, Looker, or Superset with standard ODBC or JDBC drivers. Additionally, DuckDB is available in Python, R, Javan, node.JS, Julia, C/C++, and WASM.
 
 DuckDB is optimized for read operations and can also perform updates in a transactional ACID-compliant fashion. It stores data in a compressed columnar format, which provides the best performance for large-scale aggregations.
