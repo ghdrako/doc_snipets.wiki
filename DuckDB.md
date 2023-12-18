@@ -25,6 +25,9 @@ If a table with a specific name is not found, we search for other entities with 
 
 
 #### Python
+```
+pip install duckdb
+```
 
 DuckDB can even treat pandas dataframes as DuckDB tables and query them directly.
 ```
