@@ -2,6 +2,8 @@
 * https://www.infoq.com/articles/analytical-data-management-duckdb/
 * https://www.youtube.com/watch?v=egN4TwVyJss
 
+Project with duckdb
+* https://github.com/davidgasquez/awesome-duckdb
 
 [DuckDB](https://duckdb.org/) is an open source in-process SQL [OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing) database management system. DuckDB can be thought of as “SQLite for analytics” - you can embed it in virtually any codebase and run it in virtually any environment with minimal complexity.
 
@@ -49,6 +51,12 @@ DuckDB is imported as a Python package, an extension is loaded to enable communi
 The `LOAD httpfs` call illustrates how DuckDB can be expanded with plugins.
 
 #### Integration
+* https://duckdb.org/docs/extensions/official_extensions
+* [postgres](https://duckdb.org/docs/extensions/postgres)
+* [excel](https://duckdb.org/docs/extensions/excel)
+* [json](https://duckdb.org/docs/extensions/json)
+
+
 DuckDB enables users to connect to powerful BI tools like Tableau, Looker, or Superset with standard ODBC or JDBC drivers. Additionally, DuckDB is available in Python, R, Javan, node.JS, Julia, C/C++, and WASM.
 
 DuckDB is optimized for read operations and can also perform updates in a transactional ACID-compliant fashion. It stores data in a compressed columnar format, which provides the best performance for large-scale aggregations.
