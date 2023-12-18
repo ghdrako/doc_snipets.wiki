@@ -159,7 +159,7 @@ pipx instal from PyPI but can also install from all other sources pip can, such 
 
 
 * https://github.com/pypa/pipx
-
+* https://pipx.pypa.io/stable/docs/
 ```
 pipx install PACKAGE
 pipx list
