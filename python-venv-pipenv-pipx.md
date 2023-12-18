@@ -154,3 +154,15 @@ $ pipenv run python main.py
 
 ```
 
+#### pipx
+* https://github.com/pypa/pipx
+
+```
+pipx install PACKAGE
+pipx list
+```
+This automatically creates a virtual environment, installs the package, and adds the package's associated applications (entry points) to a location on your PATH. For example, pipx install pycowsay makes the pycowsay command available globally, but sandboxes the pycowsay package in its own virtual environment. 
+```
+pipx run APP [ARGS...]
+```
+downloads and runs the above mentioned Python "apps" in a one-time, temporary environment, leaving your system untouched afterwards.
