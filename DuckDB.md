@@ -1,3 +1,4 @@
+* https://duckdb.org
 * https://www.infoq.com/articles/analytical-data-management-duckdb/
 * https://www.youtube.com/watch?v=egN4TwVyJss
 
