@@ -1,4 +1,5 @@
 * https://www.infoq.com/articles/analytical-data-management-duckdb/
+* https://www.youtube.com/watch?v=egN4TwVyJss
 
 
 [DuckDB](https://duckdb.org/) is an open source in-process SQL [OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing) database management system. DuckDB can be thought of as “SQLite for analytics” - you can embed it in virtually any codebase and run it in virtually any environment with minimal complexity.
