@@ -11,10 +11,11 @@ kubectl get pods -o=jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.status.st
 ```
 
 
-``..`` to print an array
+
 ```
 kubectl get pods -l name=web -o=jsonpath='{.items..metadata.name}'
 kubectl get pods -o=jsonpath="{.items[*]['metadata.name', 'status.capacity']}"
+kubectl get statefulset -n namespace -o=jsonpath='{$.spec.template.spec.containers[*].image}'
 ```
 
 
@@ -39,4 +40,6 @@ range, end | iterate list | {range .items[*]}[{.metadata.name}, {.status.capacit
 ### Use jq
 ```
 kubectl get pods -o json | jq -r '.items[] | [filter] | [formatted result]' | jq -s '.'
+kubectl get pods -o json | \ 
+ jq '[.items[].spec.containers[].image | select(. | startswith("random.domain.com") | not )] | unique'
 ```
