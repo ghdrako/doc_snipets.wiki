@@ -42,4 +42,9 @@ range, end | iterate list | {range .items[*]}[{.metadata.name}, {.status.capacit
 kubectl get pods -o json | jq -r '.items[] | [filter] | [formatted result]' | jq -s '.'
 kubectl get pods -o json | \ 
  jq '[.items[].spec.containers[].image | select(. | startswith("random.domain.com") | not )] | unique'
+
+
+
+kc get pods -n acp -o=json | jq -r '.items[] | {pod: .metadata.name, containers: [.spec.containers[] | {name: .name, cpu: .resources.requests.cpu}]}'
+
 ```
