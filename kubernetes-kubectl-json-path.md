@@ -1,3 +1,5 @@
+kubectl does not allow regular expressions using JSONPath. The simplest solution is to use [jq](https://stedolan.github.io/jq/) instead to be able to parse the JSON output using regular expressions.
+
 ```
 kubectl get pods -o json
 ```
@@ -5,12 +7,14 @@ kubectl get pods -o json
 ```
 .items[].metadata.name  
 kubectl get pods -o=jsonpath='{.items[?(@.metadata.labels.name=="web")].metadata.name}'
+kubectl get pods -o=jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.status.startTime}{"\n"}{end}'
 ```
 
 
 ``..`` to print an array
 ```
 kubectl get pods -l name=web -o=jsonpath='{.items..metadata.name}'
+kubectl get pods -o=jsonpath="{.items[*]['metadata.name', 'status.capacity']}"
 ```
 
 
