@@ -152,6 +152,33 @@ apiVersion: autoscaling/v1
    targetCPUUtilizationPercentage: 50
 ```
 
+#### Example
+First, create an app—a PHP environment and server—that you can use as the target of the HPA:
+```
+$ kubectl create deployment appserver --image=registry.k8s.io/hpa-example --port 80
+$ kubectl expose deployment appserver --port=80 --target-port=80
+$ kubectl set resources deployment appserver -c=hpa-example --requests=cpu=200m
+```
+Next, create an HPA and define the trigger parameter --cpu-percent=40, which
+means that the CPU utilization should not exceed 40%:
+```
+$ kubectl autoscale deployment appserver --cpu-percent=40 --min=1 --max=5
+$ kubectl get hpa --watch
+NAME REFERENCE TARGETS MINPODS MAXPODS REPLICAS AGE
+appserver Deployment/appserver 1%/40% 1 5 1 2m29s
+```
+In a second terminal session, keep an eye on the deployment:
+```
+$ kubectl get deploy appserver --watch
+```
+Finally, in a third terminal session, launch the load generator:
+```
+$ kubectl run -i -t loadgen --rm --image=busybox:1.36 --restart=Never -- \
+/bin/sh -c "while sleep 0.01; do wget -q -O- http://appserver; done"
+```
+
+
+
 Kubernetes HPA Limitations
 * HPA only works for stateless applications that support running multiple instances in parallel. Additionally, HPA can be used with stateful sets that rely on replica pods. For applications that can’t be run as multiple pods, HPA cannot be used. 
 * HPA (and VPA) don’t consider IOPS, network, and storage in their calculations, exposing applications to the risk of slowdowns and outages. 
