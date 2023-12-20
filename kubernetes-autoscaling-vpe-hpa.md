@@ -97,6 +97,19 @@ VPA Limitations:
 
 
 #### [Horizontal Pod Autoscaler (HPA):](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
+To use HPAs, the Kubernetes Metrics API must be available. 
+
+To deploy the latest release of the Kubernetes Metrics Server, do this:
+```
+$ kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+```
+Then verify that the deployment is ready:
+```
+$ kubectl get deployment metrics-server -n kube-system
+```
+
+
+
 W deploymencie powstanie nowa replica set i przepina nody
 ```
 apiVersion: autoscaling/v1
