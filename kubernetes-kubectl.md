@@ -63,15 +63,17 @@ kubectl --kubeconfig=config-demo config unset contexts.<name> # context
 kubectl cluster-info
 kubectl api-versions
 kubectl api-resources
-kubectl get nodes
 ```
 #### Working with Nodes
 ```
 kubectl get nodes
 kubectl describe node gke-kubectl-lab-default-pool-b3c7050d-6s1l
 kubectl top nodes  # resource usage
+
+# make a node unschedulable
 kubectl cordon gke-kubectl-lab-default-pool-b3c7050d-8jhj # no new pods will be scheduled onto that node, but whatever pods are running there will stay running on that node
 kubectl uncordon gke-kubectl-lab-default-pool-b3c7050d-8jhj
+#  remove/evict all pods from a node that is going to be deleted, upgraded, or rebooted
 kubectl drain gke-kubectl-lab-default-pool-b3c7050d-8jhj --ignore-daemonsets –force #  remove/evict all pods from a node that is going to be deleted, upgraded, or rebooted, for example
 kubectl delete node gke-kubectl-lab-default-pool-b3c7050d-8jhj
 ```
