@@ -60,7 +60,9 @@ kubectl --kubeconfig=config-demo config unset contexts.<name> # context
 ```
 #### Getting Information about a Cluster
 ```
-kubectl cluster-info
+kubectl cluster-info                                                  # Display addresses of the master and services
+kubectl cluster-info dump                                             # Dump current cluster state to stdout
+kubectl cluster-info dump --output-directory=/path/to/cluster-state   # Dump current cluster state to /path/to/cluster-state
 kubectl api-versions
 kubectl api-resources
 ```
@@ -68,10 +70,11 @@ kubectl api-resources
 ```
 kubectl get nodes
 kubectl describe node gke-kubectl-lab-default-pool-b3c7050d-6s1l
-kubectl top nodes  # resource usage
+kubectl top nodes                                                     # resource usage
+kubectl top node my-node                                              # Show metrics for a given node
 
 # make a node unschedulable
-kubectl cordon gke-kubectl-lab-default-pool-b3c7050d-8jhj # no new pods will be scheduled onto that node, but whatever pods are running there will stay running on that node
+kubectl cordon gke-kubectl-lab-default-pool-b3c7050d-8jhj             # no new pods will be scheduled onto that node, but whatever pods are running there will stay running on that node
 kubectl uncordon gke-kubectl-lab-default-pool-b3c7050d-8jhj
 #  remove/evict all pods from a node that is going to be deleted, upgraded, or rebooted
 kubectl drain gke-kubectl-lab-default-pool-b3c7050d-8jhj --ignore-daemonsets –force #  remove/evict all pods from a node that is going to be deleted, upgraded, or rebooted, for example
