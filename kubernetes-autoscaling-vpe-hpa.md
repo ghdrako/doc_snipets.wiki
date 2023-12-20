@@ -197,3 +197,10 @@ gcloud container clusters create example-cluster
     --node-locations us-central1-a,us-central1-b,us-central1-f 
     --enable-autoscaling --min-nodes 1 --max-nodes 4
 ```
+
+```
+$ gcloud container clusters create supersizeme --zone=us-west1-a \
+--machine-type=e2-small --num-nodes=1 \
+--min-nodes=1 --max-nodes=3 --enable-autoscaling
+
+```
