@@ -39,3 +39,4 @@ sudo netplan apply
 ```
 systemd-resolve --status
 ```
+W starszych wersjach Ubuntu konfiguracja interfejsów odbywa się poprzez ``/etc/network/interfaces``.
