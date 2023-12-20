@@ -63,6 +63,7 @@ kubectl --kubeconfig=config-demo config unset contexts.<name> # context
 kubectl cluster-info
 kubectl api-versions
 kubectl api-resources
+kubectl get nodes
 ```
 #### Working with Nodes
 ```
