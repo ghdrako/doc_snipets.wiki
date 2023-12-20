@@ -45,6 +45,29 @@ kubectl delete deployment,svc,gateway,\
 virtualservice,destinationrule --all -n istioinaction  # clean up any resource in namespace
 ```
 
+#### Kubectl autocomplete (BASH)
+````
+source <(kubectl completion bash) # setup autocomplete in bash into the current shell, bash-completion package should be installed first.
+echo "source <(kubectl completion bash)" >> ~/.bashrc # add autocomplete permanently to your bash shell.
+````
+#### Kubectl context and configuration
+````
+alias k='kubectl --insecure-skip-tls-verify=true'
+complete -F __start_kubectl k
+````
+
+````
+kubectl config view # Show Merged kubeconfig settings.
+# use multiple kubeconfig files at the same time and view merged config
+KUBECONFIG=~/.kube/config:~/.kube/kubconfig2
+kubectl constainer clusters get-credentials <cluster-name> [--region=<region>] [--zone=<zone>]
+````
+
+````
+# permanently save the namespace for all subsequent kubectl commands in that context.
+kubectl config set-context --current --namespace=ggckad-s2
+````
+
 #### Configuring cluster
 ```
 kubectl config --kubeconfig=config-demo set-cluster development --server=https://1.2.3.4 --certificate-authority=fake-ca-file
