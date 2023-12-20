@@ -80,6 +80,25 @@ kubectl drain my-node  --ignore-daemonsets –force                     # Drain 
 #  remove/evict all pods from a node that is going to be deleted, upgraded, or rebooted, for example
 kubectl delete node my-node 
 ```
+#### Resource types
+
+List all supported resource types along with their shortnames, API group, whether they are namespaced, and Kind:
+```
+kubectl api-resources
+```
+Other operations for exploring API resources:
+```
+kubectl api-resources --namespaced=true      # All namespaced resources
+kubectl api-resources --namespaced=false     # All non-namespaced resources
+kubectl api-resources -o name                # All resources with simple output (only the resource name)
+kubectl api-resources -o wide                # All resources with expanded (aka "wide") output
+kubectl api-resources --verbs=list,get       # All resources that support the "list" and "get" request verbs
+kubectl api-resources --api-group=extensions # All resources in the "extensions" API group
+```
+
+
+
+
 ### Application Management
 
 #### Deployment
