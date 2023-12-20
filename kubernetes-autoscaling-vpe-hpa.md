@@ -204,3 +204,5 @@ $ gcloud container clusters create supersizeme --zone=us-west1-a \
 --min-nodes=1 --max-nodes=3 --enable-autoscaling
 
 ```
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/ce4333eb-5f92-45e2-ad9c-bae2564c8d68)
