@@ -68,17 +68,17 @@ kubectl api-resources
 ```
 #### Working with Nodes
 ```
-kubectl get nodes
-kubectl describe node gke-kubectl-lab-default-pool-b3c7050d-6s1l
+kubectl get nodes                                                     # list nodes
+kubectl describe node my-node 
 kubectl top nodes                                                     # resource usage
 kubectl top node my-node                                              # Show metrics for a given node
-
-# make a node unschedulable
-kubectl cordon gke-kubectl-lab-default-pool-b3c7050d-8jhj             # no new pods will be scheduled onto that node, but whatever pods are running there will stay running on that node
-kubectl uncordon gke-kubectl-lab-default-pool-b3c7050d-8jhj
+kubectl cordon my-node                                                # Mark my-node as unschedulable
+# no new pods will be scheduled onto that node, but whatever pods are running there will stay running on that node
+kubectl uncordon my-node 
 #  remove/evict all pods from a node that is going to be deleted, upgraded, or rebooted
-kubectl drain gke-kubectl-lab-default-pool-b3c7050d-8jhj --ignore-daemonsets –force #  remove/evict all pods from a node that is going to be deleted, upgraded, or rebooted, for example
-kubectl delete node gke-kubectl-lab-default-pool-b3c7050d-8jhj
+kubectl drain my-node  --ignore-daemonsets –force                     # Drain my-node in preparation for maintenance
+#  remove/evict all pods from a node that is going to be deleted, upgraded, or rebooted, for example
+kubectl delete node my-node 
 ```
 ### Application Management
 
