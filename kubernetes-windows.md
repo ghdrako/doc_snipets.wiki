@@ -1,4 +1,5 @@
-* https://www.google.com/search?client=firefox-b-d&q=minikube+on+docker+desktop
+* https://minikube.sigs.k8s.io/docs/tutorials/docker_desktop_replacement/
+* https://adibsaikali.com/2020/07/25/minikube-vs-docker-desktop-for-local-development/
 
 you can easily have both, minikube and docker-for-desktop on the same machine and switch between them by selecting the context, e.g.:
 ```
