@@ -1,3 +1,5 @@
+* https://www.google.com/search?client=firefox-b-d&q=minikube+on+docker+desktop
+
 you can easily have both, minikube and docker-for-desktop on the same machine and switch between them by selecting the context, e.g.:
 ```
 > kubectl config get-contexts
