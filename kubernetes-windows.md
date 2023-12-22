@@ -11,3 +11,7 @@ Docker-for-windows uses Type-1 hypervisor, such as Hyper-V, which are better com
 * If you want to run Windows containers, then using docker-for-windows is the only option you have.
 * Switching between these two hypervisors requires a machine restart.
 * To use Hyper-V hypervisor you need to have installed Windows 10 Pro edition on your development machine.
+
+
+
+Docker Desktop runs Kubernetes by spinning up a single node in a Docker container. The biggest drawback of using it is that you can only get a single-node cluster; 
