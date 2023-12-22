@@ -1,0 +1,13 @@
+you can easily have both, minikube and docker-for-desktop on the same machine and switch between them by selecting the context, e.g.:
+```
+> kubectl config get-contexts
+> kubectl config use-context docker-for-desktop
+```
+
+There is no place at the moment to choose the Kubernetes version for [docker-for-desktop](https://github.com/dockersamples/docker-fifth-birthday/blob/master/kubernetes-desktop.md). It is [preselected](https://blog.docker.com/2018/01/docker-windows-desktop-now-kubernetes/) in the Docker distribution package. 
+
+Docker-for-windows uses Type-1 hypervisor, such as Hyper-V, which are better compared to Type-2 hypervisors, such as VirtualBox, while Minikube supports both hypervisors. Unfortunately, there are a couple of limitations in which technology you are using, since you cannot have Type-1 or Type-2 hypervisors running at the same time on your machine:
+* If you are running virtual machines on your desktop, such as VirtualBox, then you will not be able to run them if you enable type-1 hypervisors.
+* If you want to run Windows containers, then using docker-for-windows is the only option you have.
+* Switching between these two hypervisors requires a machine restart.
+* To use Hyper-V hypervisor you need to have installed Windows 10 Pro edition on your development machine.
