@@ -1,4 +1,5 @@
 * https://github.com/GoogleCloudPlatform/cloud-run-samples
+* https://www.geeksforgeeks.org/google-cloud-run-working-with-python/
 
 It is the fastest way to get containerized applications on a serverless platform.
 
