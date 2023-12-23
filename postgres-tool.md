@@ -6,4 +6,10 @@ https://pg_top.gitlab.io/
 https://pg_systat.gitlab.io/
 * pg_proctab - PostgreSQL extension to
 query operating system process table
-https://pg_proctab.gitlab.i
+https://pg_proctab.gitlab.io
+* pgroll 
+  * https://xata.io/blog/pgroll-schema-migrations-postgres
+  * https://github.com/xataio/pgroll
+  * https://fabianlindfors.se/blog/schema-migrations-in-postgres/
+  * https://medium.com/miro-engineering/sql-migrations-in-postgresql-part-1-bc38ec1cbe75
+
