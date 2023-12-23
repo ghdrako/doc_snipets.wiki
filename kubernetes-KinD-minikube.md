@@ -2,6 +2,11 @@
 * https://github.com/salaboy/platforms-on-k8s/tree/main/chapter-2#creating-a-local-cluster-with-kubernetes-kind
 * https://kind.sigs.k8s.io/docs/user/quick-start/#settings-for-docker-desktop
 * https://minikube.sigs.k8s.io/docs/start/
+
+### Manuall instaling 
+*  https://kubernetes.io/docs/setup/production-environment/
+
+
 ### KinD Kubernetes in Docker
 
 
@@ -76,4 +81,12 @@ nodes:
 - role: control-plane
 - role: worker
 - role: worker
+```
+
+### Minikube
+*  https://github.com/kubernetes/minikube
+*  https://minikube.sigs.k8s.io/docs/start/
+
+```
+$ minikube start
 ```
