@@ -1,5 +1,5 @@
 
-kompose can translate Docker Compose files into Kubernetes configurations.
+**kompose** can translate Docker Compose files into Kubernetes configurations.
 
 * https://github.com/docker/compose
 
