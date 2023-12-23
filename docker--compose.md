@@ -1,3 +1,6 @@
+
+kompose can translate Docker Compose files into Kubernetes configurations.
+
 * https://github.com/docker/compose
 
 Example
