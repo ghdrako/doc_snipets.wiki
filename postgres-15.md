@@ -88,3 +88,10 @@ CREATE VIEW viewname with(security_invoker=true) AS SELECT query;
 
 #### Sort improvments
 * https://techcommunity.microsoft.com/t5/azure-database-for-postgresql/speeding-up-sort-performance-in-postgres-15/ba-p/3396953
+
+#### Adding CSV and JSON log format
+https://www.postgresql.org/docs/15/runtime-config-logging.html
+
+#### Parralel distinct
+* https://git.postgresql.org/gitweb/?p=postgresql.git;a=commitdiff;h=22c4e88ebff408acd52e212543a77158bde59e69
+* https://git.postgresql.org/gitweb/?p=postgresql.git;a=blob;f=src/backend/optimizer/plan/planner.c;h=468105d91ea71dc195aae1ed12ab3a2044128ca2;hb=refs/heads/REL_15_STABLE#l4420
