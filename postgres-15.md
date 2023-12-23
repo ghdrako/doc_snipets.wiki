@@ -48,6 +48,37 @@ I initially encountered this problem while converting a database to use composit
 #### MERGE(https://www.postgresql.org/docs/15/sql-merge.html)
 * https://www.postgresql.org/docs/15/transaction-iso.html#XACT-READ-COMMITTED - wyszukac MERGE
 
+
+The MERGE operation it's replacing is something like "SELECT, followed by UPDATE/INSERT".Implicit  in that sequence is transmitting the selected rows over the network,  and buffering the rows in-memory on the client side.With MERGE, you eliminate the network stress, and push the burden of managing the rows in-memory onto the postgres server.That's quite nice if you have beefy operations and want to keep the services/jobs running those operations lean. 
+You can do them individually yes, but you can’t do INSERT and UPDATE from the same SELECT CTE.Before, you’d have to either load the data in the client side or duplicate the CTE across two statements in a transaction.
+
+
+You can, like this:
+```
+    WITH results as (
+      SELECT ...
+    ),
+
+    inserted_rows AS (
+      INSERT ...
+      SELECT * FROM results
+      ...
+    ),
+
+    deleted_rows AS (
+      DELETE ...
+      USING results
+      ... 
+    )
+
+    UPDATE ...
+    FROM results
+```
+
+
+
+
+
 #### security invoker views
 * https://pganalyze.com/blog/5mins-postgres-row-level-security-bypassrls-security-invoker-views-leakproof-functions
 * https://www.mydbops.com/blog/security-invoker-views-in-postgresql-15/
