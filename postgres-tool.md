@@ -12,4 +12,5 @@ https://pg_proctab.gitlab.io
   * https://github.com/xataio/pgroll
   * https://fabianlindfors.se/blog/schema-migrations-in-postgres/
   * https://medium.com/miro-engineering/sql-migrations-in-postgresql-part-1-bc38ec1cbe75
+  * https://medium.com/miro-engineering/handling-databases-from-a-developers-perspective-fc916ab3fe68
 
