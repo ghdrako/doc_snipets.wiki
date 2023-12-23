@@ -54,3 +54,6 @@ I initially encountered this problem while converting a database to use composit
 ```
 CREATE VIEW viewname with(security_invoker=true) AS SELECT query;
 ```
+
+#### Sort improvments
+* https://techcommunity.microsoft.com/t5/azure-database-for-postgresql/speeding-up-sort-performance-in-postgres-15/ba-p/3396953
