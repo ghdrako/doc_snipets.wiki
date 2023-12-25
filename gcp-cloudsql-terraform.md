@@ -1,4 +1,5 @@
-https://cloud.google.com/docs/terraform/blueprints/terraform-blueprints
+* https://cloud.google.com/docs/terraform/blueprints/terraform-blueprints
+* https://cloud.google.com/asset-inventory/docs/supported-asset-types
 
 
 To create a PostgreSQL instance using TF, you need the following resources:
