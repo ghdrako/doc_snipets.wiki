@@ -1,6 +1,9 @@
 * https://superfastpython.com/multiprocessing-in-python/
 * https://www.datacamp.com/tutorial/python-multiprocessing-tutorial
 * https://pymotw.com/2/multiprocessing/basics.html
+* https://medium.com/@giovannisolanoporras/exploring-parallel-processing-libraries-in-python-a-comprehensive-guide-50e40100c4f6
+
+
 
 * https://developers.redhat.com/articles/2023/07/27/how-use-python-multiprocessing-module#final_thoughts
 
