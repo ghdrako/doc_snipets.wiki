@@ -443,3 +443,28 @@ fieldSpecs:
   path: metadata/annotations
   create: true
 ```
+The specification is the same as for other transformer configurations. create: true means that metadata.annotations or metadata.labels will be created if they do not exist.
+
+We then add it to our configuration:
+
+```
+$cat kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+transformers:
+- transformers.yaml
+resources:
+- app.yaml
+```
+
+When we render the resources, we see that annotation and label is only added to the pod.
+
+#### [json patches](https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/patchesjson6902/)
+With JSON patches, we can:
+* add any field
+* replace any field
+* copy any field
+* move any field
+* remove any field
+
+One common need is when we want to modify a list field by, e.g., adding a new entry at the end of the list. This is normally not possible with overlays, as we have to redefine the full list in the overlay again.
