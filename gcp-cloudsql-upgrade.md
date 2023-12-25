@@ -18,7 +18,7 @@ pg_dump \
 --format=directory \
 --no-owner \
 --no-acl \
---jobs=njobs
+--jobs=<njobs>
 --file=<directory-to-export>
 DATABASE_NAME 
 ```
