@@ -17,7 +17,7 @@ The database_version field is already there, but currently updating it will forc
 * https://cloud.google.com/sql/docs/postgres/admin-api/rest/v1beta4/instances#DatabaseInstance
 
 This operation is atomic and can not be performed with any other update/patch. i.e database_version field can not be updated alongside settings field.
-`Update()` does not support database_version and `Patch()` does not support patching any other field in the same request as `database_version`.
+`Update()` does not support `database_version` and `Patch()` does not support patching any other field in the same request as `database_version`.
 For every other field apart for database_version we are using the `Update()`.
 I think the code works well in this case, we patch database_version then update the rest of the fields.
 
