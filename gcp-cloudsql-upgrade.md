@@ -44,7 +44,55 @@ ddd
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
 
 * logical replication
+Check for tables without a primary key
+```
+SELECT tab.table_schema, tab.table_name
+    FROM information_schema.tables tab
+    LEFT JOIN information_schema.table_constraints tco
+              ON tab.table_schema = tco.table_schema
+              AND tab.table_name = tco.table_name
+              AND tco.constraint_type = 'PRIMARY KEY'
+    WHERE tab.table_type = 'BASE TABLE'
+          AND tab.table_schema NOT IN('pg_catalog', 'information_schema', 'pglogical')
+          AND tco.constraint_name IS NULL
+    ORDER BY table_schema, table_name;
+```
+Speeding Up Initialization - disable not PK index in replicated db
+```
+UPDATE pg_index SET indisready = FALSE WHERE indexrelid IN (
+      SELECT idx.indexrelid FROM pg_index idx
+      INNER JOIN pg_class cls ON idx.indexrelid = cls.oid
+      INNER JOIN pg_namespace nsp ON cls.relnamespace = nsp.oid
+      WHERE nsp.nspname !~ '^pg_'
+      AND nsp.nspname NOT IN ('information_schema', 'pglogical')
+      AND idx.indisprimary IS FALSE
+    );
+```
+After inicialization
+```
+SELECT CONCAT('"', nsp.nspname, '"."', cls.relname, '"') FROM pg_index idx
+      INNER JOIN pg_class cls ON idx.indexrelid = cls.oid
+      INNER JOIN pg_namespace nsp ON cls.relnamespace = nsp.oid
+      WHERE nsp.nspname !~ '^pg_'
+      AND nsp.nspname NOT IN ('information_schema', 'pglogical')
+      AND idx.indisprimary IS FALSE
+      AND idx.indisready IS FALSE;
+```
+```
+REINDEX INDEX CONCURRENTLY $index;
+```
+
+Migrate users and structure
 
 ```
 pg_dumpall -h localhost -U myuser — globals-only -f pg_users_roles_backup.sql
+pg_dump - file=/postgres_20_03_20_06-dump.sql - schema-only - dbname=postgres - username=postgres - host=127.0.0.1 - port=5432
+
+# first you must be sure that the users and roles match with master - create it with CREATE USER command or pg_dumpall
+pg_restore - dbname=postgres - clean - username=postgres - host=127.0.0.1 - port=5454 /postgres10_33_35-dump.sql
+```
+
+Wait for initialization to complete
+```
+SELECT * FROM pglogical.local_sync_status WHERE NOT sync_status = 'r';
 ```
