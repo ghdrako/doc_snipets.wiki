@@ -289,14 +289,12 @@ The edit command is quite powerful. We can:
 * dynamically add new base resources, ConfigMaps, Secrets or other resources
 * remove resources dynamically which would normally be rendered by Kustomize
 
-
-
-
-* https://github.com/kubernetes/community/blob/master/contributors/devel/sig-api-machinery/strategic-merge-patch.md
-
+### Advenced kustomize
+* https://github.com/innoq/advanced-kustomize-examples
 
 #### [Remove a resource from rendering](https://www.innoq.com/en/blog/2022/07/advanced-kustomize-features/#removearesourcefromrendering)
 
+* https://github.com/kubernetes/community/blob/master/contributors/devel/sig-api-machinery/strategic-merge-patch.md
 There are multiple directives:
 * replace
 * merge
@@ -412,3 +410,36 @@ Components can contain everything a normal Kustomize configuration can contain, 
 * patches
 * additional resources
 * prefix and suffix
+
+#### [Limit labels and annotations to specific resources or fields](https://www.innoq.com/en/blog/2022/07/advanced-kustomize-features/#limitlabelsandannotationstospecificresourcesorfields)
+
+commonLabels changes not only the metadata.labels field, but also the selector fields of a service and deployment. In many cases, we want the selector fields untouched anyway and only add labels to the resources `metadata.labels`.
+* https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/labels/
+
+To define just a subset of resources, we can then define an own LabelTransformer (the same works for annotations).
+
+Let’s say we want to add an annotation and a label, but only to the metadata and only the Pod resources, we can define our own transformers like this:
+```
+$cat transformers.yaml
+apiVersion: builtin
+kind: LabelTransformer
+metadata:
+  name: notImportantHere
+labels:
+  team: team-a
+fieldSpecs:
+- kind: Pod
+  path: metadata/labels
+  create: true
+---
+apiVersion: builtin
+kind: AnnotationsTransformer
+metadata:
+  name: notImportantHere
+annotations:
+  team: team-a
+fieldSpecs:
+- kind: Pod
+  path: metadata/annotations
+  create: true
+```
