@@ -42,3 +42,9 @@ ddd
 
 
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
+
+* logical replication
+
+```
+pg_dumpall -h localhost -U myuser — globals-only -f pg_users_roles_backup.sql
+```
