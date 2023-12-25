@@ -58,8 +58,9 @@ Kustomize uses an entry file called `kustomization.yaml` to manage a collection 
 ```
 kustomize init
 ```
-It will generate a basic file kustomization.yaml with the following content
+It will generate a basic file `kustomization.yaml` with the following content:
 ```
+$cat kustomization.yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 ```
@@ -101,6 +102,9 @@ resources:
 Now we can:
 ```
 kustomize build
+```
+The output is a combined rendered yaml document with all the referenced resources. If we want to apply all resources managed by Kustomize directly to a Kubernetes cluster, we can run:
+```
 kustomize build | kubectl apply -f -
 ```
 In comparison to the pure yaml files the output of kustomize brings some advantages:
@@ -114,6 +118,9 @@ kind: Kustomization
 resources:
 - https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.1/deploy/static/provider/cloud/deploy.yaml
 ```
+
+
+
 
 ##### [ConfigMaps and Secrets](https://www.innoq.com/en/blog/kustomize-introduction/#configmapsandsecrets)
 Kustomize provides some generators to create a ConfigMap or Secret resource for us based on some input key/values.
@@ -246,3 +253,38 @@ generatorOptions:
   disableNameSuffixHash: true # disables the suffix generation
   immutable: true # marks the resources as immutable
 ```
+
+#### [Override image tags and replica count](https://www.innoq.com/en/blog/2022/04/kustomize-introduction/#overrideimagetagsandreplicacount)
+
+
+#### [Modify Prefix, Suffix and Namespace](https://www.innoq.com/en/blog/2022/04/kustomize-introduction/#modifyprefixsuffixandnamespace)
+
+#### [Add Labels and Annotations](https://www.innoq.com/en/blog/2022/04/kustomize-introduction/#addlabelsandannotations)
+
+#### [Modify resources for each environment](https://www.innoq.com/en/blog/2022/04/kustomize-introduction/#modifyresourcesforeachenvironment)
+split our resource definitions into shared definitions (base) used by all environments and patches (overlays) used for specific environments.
+
+
+The function making these above changes are called **transformers** in Kustomize, and they work out-of-the-box for resources that are part of the standard Kubernetes API like Deployment and StatefulSet.
+
+
+
+#### [Additional CLI commands](https://www.innoq.com/en/blog/2022/04/kustomize-introduction/#additionalclicommands)
+A typical case is the image tag that we want to use for the deployment. Let’s say we use the current git commit SHA to tag the docker image of our application. This information is only available when we commit and push the change. So we cannot set the image tag upfront statically in our kustomization.yaml.
+
+For these use cases, Kustomize provides some specific CLI commands that we can use to make some modifications on-the-fly in a pipeline. For the image problem above, we can do the following:
+```
+kustomize edit set image app=app:$(git rev-parse --short HEAD)
+```
+This dynamically sets the image tag in the kustomization.yaml. Let’s say that the commit hash is 68b4c528 , the new kustomization.yaml would look like this
+```
+...
+images:
+- name: app
+  newName: app
+  newTag: 68b4c528
+```
+The edit command is quite powerful. We can:
+* set values for annotations, labels, images, prefix, suffix, namespace and replicas
+* dynamically add new base resources, ConfigMaps, Secrets or other resources
+* remove resources dynamically which would normally be rendered by Kustomize
