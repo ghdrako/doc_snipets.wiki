@@ -294,6 +294,9 @@ The edit command is quite powerful. We can:
 
 * https://github.com/kubernetes/community/blob/master/contributors/devel/sig-api-machinery/strategic-merge-patch.md
 
+
+#### [Remove a resource from rendering](https://www.innoq.com/en/blog/2022/07/advanced-kustomize-features/#removearesourcefromrendering)
+
 There are multiple directives:
 * replace
 * merge
@@ -363,3 +366,49 @@ spec:
     ports:
     - containerPort: 8080
 ```
+#### [Reuse Kustomize configuration](https://www.innoq.com/en/blog/2022/07/advanced-kustomize-features/#reusekustomizeconfiguration)
+* https://kubectl.docs.kubernetes.io/guides/config_management/components/
+
+components folder contain are commonly use components:
+```
+.
+├── base
+│   ├── deployment.yaml
+│   └── kustomization.yaml
+├── components
+│   └── common-annotations
+│       └── kustomization.yaml
+├── overlay-dev
+│   ├── kustomization.yaml
+│   └── service.yaml
+└── overlay-prod
+    ├── kustomization.yaml
+    └── service.yaml
+```
+The common-annotations component looks like this:
+```
+$cat components/common-annotations/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+commonAnnotations:
+  team: my-team
+```
+We can reference it in our overlays like this then:
+```
+$cat overlay-dev/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../base
+- service.yaml
+components:
+- ../components/common-annotations
+```
+
+When we then extend the component with additional annotations, it will automatically be picked up by all overlays.
+
+Components can contain everything a normal Kustomize configuration can contain, such as:
+* image transformers
+* patches
+* additional resources
+* prefix and suffix
