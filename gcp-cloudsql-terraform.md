@@ -19,4 +19,5 @@ The database_version field is already there, but currently updating it will forc
 
 Manage database resources
 * https://github.com/ariga/terraform-provider-atlas
+* https://atlasgo.io/guides/mysql/terraform
 * flyway
