@@ -23,5 +23,15 @@ pg_dump \
 DATABASE_NAME 
 ```
 
+```
+gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME/sqldumpfile.gz \
+--database=DATABASE_NAME \
+--offload
+```
+
+
+```
+pg_restore \
+--list DATABASE_NAME.dmp | sed -E 's/(.* EXTENSION )/; \1/g' >  DATABASE_NAME.toc
 
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
