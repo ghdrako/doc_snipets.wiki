@@ -6,6 +6,9 @@
 
 ### kustomize
 * https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+* https://kubectl.docs.kubernetes.io/references/kustomize/
+* https://www.innoq.com/en/blog/2022/04/kustomize-introduction
+* https://www.innoq.com/en/blog/2022/07/advanced-kustomize-features
 
 Kustomize is a CLI tool, integrated within ``kubectl`` tool to manage, customize and apply Kubernetes resources in a **template-less way**.
 
