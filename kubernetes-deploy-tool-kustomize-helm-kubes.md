@@ -288,3 +288,78 @@ The edit command is quite powerful. We can:
 * set values for annotations, labels, images, prefix, suffix, namespace and replicas
 * dynamically add new base resources, ConfigMaps, Secrets or other resources
 * remove resources dynamically which would normally be rendered by Kustomize
+
+
+
+
+* https://github.com/kubernetes/community/blob/master/contributors/devel/sig-api-machinery/strategic-merge-patch.md
+
+There are multiple directives:
+* replace
+* merge
+* delete
+* delete from primitive list
+
+Example
+```
+$cat base/app.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myapp
+  labels:
+    name: myapp
+spec:
+  containers:
+  - name: myapp
+    image: app
+    ports:
+    - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: myapp
+spec:
+  selector:
+    app: myapp
+  ports:
+  - port: 8080
+    targetPort: 8080
+```
+```
+$cat base/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- app.yaml
+```
+```
+$cat overlay/kustomization.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../base
+patches:
+- patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: myapp
+```
+```
+$ kustomize build
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    name: myapp
+  name: myapp
+spec:
+  containers:
+  - image: app
+    name: myapp
+    ports:
+    - containerPort: 8080
+```
