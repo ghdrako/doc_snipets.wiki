@@ -14,3 +14,9 @@ To create a PostgreSQL instance using TF, you need the following resources:
 
 The database_version field is already there, but currently updating it will force a destroy and create in terraform. I have added the logic to handle the database_version updates in the resource update function, so that it never forces a new resource when updated.
 * https://github.com/GoogleCloudPlatform/magic-modules/pull/6374
+
+
+
+Manage database resources
+* https://github.com/ariga/terraform-provider-atlas
+* flyway
