@@ -12,7 +12,9 @@ Kustomize is a CLI tool, integrated within ``kubectl`` tool to manage, customize
 With Kustomize, you need to set a base directory with standard Kubernetes resource files (no special characters or placeholders are required) and create a `kustomization.yaml` file where resources and customizations are declared.
 A `kustomization.yaml` file controls the process. Any directory that contains a `kustomization.yaml`bfile is called a **root**.
 
-Kustomize has the concept of _bases_ and _overlays_. A _base_ is a directory with a `kustomization.yaml` file, which contains a set of Kubernetes resources such as deployments, configMaps, services, etc., and associated customization. _Overlays_ directories contain environment-specific changes. It may be a name prefix, replica count, a new image tag, or other changes.
+Kustomize has the concept of `bases` and `overlays`. 
+* A `base` is a directory with a `kustomization.yaml` file, which contains a set of Kubernetes resources such as deployments, configMaps, services, etc., and associated customization. 
+* `Overlays` directories contain environment-specific changes. It may be a name prefix, replica count, a new image tag, or other changes.
 
 ```
 kubectl apply --dry-run=client -o yaml -k ./ 
