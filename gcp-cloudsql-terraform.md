@@ -1,4 +1,16 @@
+https://cloud.google.com/docs/terraform/blueprints/terraform-blueprints
+
+
 To create a PostgreSQL instance using TF, you need the following resources:
 *  [google_sql_database_instance](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/sql_database_instance)
 * (Optional) [google_sql_database](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/sql_database)
 * (Optional) [google_sql_user](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/sql_user)
+
+
+
+* https://github.com/terraform-google-modules/terraform-google-sql-db/tree/master/modules/postgresql
+
+
+
+The database_version field is already there, but currently updating it will force a destroy and create in terraform. I have added the logic to handle the database_version updates in the resource update function, so that it never forces a new resource when updated.
+* https://github.com/GoogleCloudPlatform/magic-modules/pull/6374
