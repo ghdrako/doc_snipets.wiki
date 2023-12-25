@@ -1,3 +1,8 @@
+* https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
+When you perform an in-place major version upgrade, Cloud SQL retains your database settings, including your instance name, IP address, explicitly configured flag values, and user data. However, the default value of the system variables might change. For example, the default value of the password_encryption flag in PostgreSQL 13 and earlier is md5. When you upgrade to PostgreSQL 14, the default value of this flag changes to scram-sha-256.
+
+
+
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-migrate
   * [Database Migration Service (DMS)](https://cloud.google.com/database-migration/docs/postgres/configure-source-database)
   *  exporting data from the current instance and importing that data into a new instance running the later version of PostgreSQL
