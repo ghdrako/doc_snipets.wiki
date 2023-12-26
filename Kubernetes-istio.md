@@ -64,6 +64,12 @@ To install the Istio operator
 ```
 $ istioctl operator init
 ```
+To uninstall the Istio operator
+```
+$ istioctl operator remove 
+$ kubectl delete ns istio-operator
+```
+
 The two main components of the Istio operator are the customer resource called IstioOperator,
 represented by high-level APIs, and a controller that has logic to transform the high-level API into low-level
 Kubernetes actions. The IstioOperator CRD wraps a second component called IstioOperatorSpec, a
@@ -77,13 +83,21 @@ $ kubectl get istiooperators.install.istio.io -n istio-system -o json
 istioctl and the operator are very similar to each other except when in the Actuation phase. istioctl
 is a user-run command that takes an IstioOperator CR as input, while the controller runs whenever
 the in-cluster IstioOperator CR changes, but the remaining components are similar, if not the same.
-![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/5bd5b5bc-6929-45bf-bcb6-290ce73db7a1)
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/5bd5b5bc-6929-45bf-bcb6-290ce73db7a1)
 
 
 The following is a brief summary of the various components of the Istio operator and istioctl:
 * Actuation: Triggers the validator component in response to an event, for example, a request for a CR update. For istioctl, the actuation logic is triggered by the operator invoking the istioctl CLI, which is written in Go using Cobra, a library for creating powerful CLI applications.
 * Validator: Verifies the input (the IstioOperator CR) against the original schema of the CR.
+* Config generator: In this phase, a full-blown configuration is created. The configuration includes parameters and values provided in the original event, as well as parameters that were omitted in the original event. The configuration contains the omitted parameters, along with their respective default values.
+* Translator and renderer: The translator maps IstioOperator’s Kubernetes resources specs to Kubernetes resources, while the renderer produces the output manifest after applying all configurations.
+* Resource Manager: This is responsible for managing the resources in the cluster. It caches the recent state of resources in a built-in cache, which is then compared with the output manifests, and every time there is a deviation or inconsistency between the state of Kubernetes objects (namespaces,
+CRDs, ServiceAccounts, ClusterRoles, ClusterRoleBindings, MutatingWebhookConfigurations, ValidatingWebhookConfigurations, Services, Deployments, or ConfigMaps) and the output manifest, then the Resource Manager updates them as per the manifest.
+
+
+
+
 
 Gateway is generally used to expose a VirtualService to the outside world. So with this object we can control how and which traffic from outside will reach one of our VirtualServices. It is also possible to specify how Gateway treats the traffic, E.g. [TLS termination](https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/) or [SNI passthrough](https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-sni-passthrough/).
 
