@@ -23,3 +23,16 @@ routing rules configured with it. The gateway delegates all inbound
 traffic to a virtual service and applies the relevant routing configuration.
 In summary, the gateway works at L4, L5, and L6 only.
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/d1d87436-64ab-4766-9e55-4c5170a8baf7)
+
+
+If we want to send requests from the external world, we need to create the following ingress gateway:
+
+
+
+
+#### Secure Sockets Layer
+Istio gateways provide complete support for SSL exchange. We can set up
+an SSL certificate exchange in the gateway. Alternatively, the gateway can
+act as a pass-through medium. This way, SSL termination can be handled by
+HAProxy or Nginx running in the Kubernetes cluster.
+Before we can enable SSL, we need a certificate and a private key.
