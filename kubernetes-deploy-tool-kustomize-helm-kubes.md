@@ -39,11 +39,11 @@ Kustomize supports the usage of **JSON Patch** to modify any Kubernetes resource
 * Use ``kubectl delete -k ./`` in the same directory to delete al that was created by the Kustomization
 
 #### Generating Configuration
-```
+
 * kustomize can also be used to generate configuration
   * use ``secretGenerator`` to generate a Secret
   * use ``configMapGenerator`` to generate a ConfigMap
-```
+
 #### Best practice
 * Keep your custom resources and their instances in separate packages, otherwise you will encounter race conditions and your creation will get stuck.ex CertManager CRD and CertManager’s resources 
 * Organize your resources by kind (e.g., horizontal-pod-autoscaler.yaml, service.yaml)
@@ -122,7 +122,28 @@ resources:
 - https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.1/deploy/static/provider/cloud/deploy.yaml
 ```
 
+### Buildin tranformers
+* https://kubectl.docs.kubernetes.io/references/kustomize/builtins/
 
+
+##### ReplicaCountTransformer
+* Usage via `kustomization.yaml`
+* field name: `replicas`
+Replicas modified the number of replicas for a resource.
+
+
+##### AnnotationTransformer
+* Usage via ``kustomization.yaml``
+* field name: ``commonAnnotations``
+Adds annotations (non-identifying metadata) to all resources. Like labels, these are key value pairs.
+```
+commonAnnotations:
+  oncallPager: 800-555-1212
+```
+
+##### ConfigMapGenerator
+* Usage via ``kustomization.yaml``
+* field name: ``configMapGenerator`` 
 
 
 ##### [ConfigMaps and Secrets](https://www.innoq.com/en/blog/kustomize-introduction/#configmapsandsecrets)
@@ -197,6 +218,12 @@ spec:
     - containerPort: 80
 ```
 
+
+##### SecretGenerator
+* Usage via `kustomization.yaml`
+* field name: `secretGenerator`
+Each entry in the argument list results in the creation of one Secret resource (it’s a generator of n secrets).
+
 #####  create a Secret by using the secretGenerator
 Let’s create a Secret but instead of inline key/values, we let Kustomize read them from a properties file. The properties file secrets.properties look like this:
 ```
@@ -257,12 +284,33 @@ generatorOptions:
   immutable: true # marks the resources as immutable
 ```
 
+##### ImageTagTransformer
+* Usage via ``kustomization.yaml``
+field name: ``images``
+Images modify the name, tags and/or digest for images without creating patches.
+
 #### [Override image tags and replica count](https://www.innoq.com/en/blog/2022/04/kustomize-introduction/#overrideimagetagsandreplicacount)
 
-
+#### NamespaceTransformer
+* Usage via `kustomization.yaml`
+* field name: `namespace`
+Adds namespace to all resources
+```
+namespace: my-namespace
+```
+#### PrefixSuffixTransformer
+* Usage via `kustomization.yaml`
+* field names: `namePrefix`, `nameSuffix`
+ 
 #### [Modify Prefix, Suffix and Namespace](https://www.innoq.com/en/blog/2022/04/kustomize-introduction/#modifyprefixsuffixandnamespace)
 
+##### LabelTransformer
+* Usage via `kustomization.yaml`
+* field name: `commonLabels`
+Adds labels to all resources and selectors
+
 #### [Add Labels and Annotations](https://www.innoq.com/en/blog/2022/04/kustomize-introduction/#addlabelsandannotations)
+
 
 #### [Modify resources for each environment](https://www.innoq.com/en/blog/2022/04/kustomize-introduction/#modifyresourcesforeachenvironment)
 split our resource definitions into shared definitions (base) used by all environments and patches (overlays) used for specific environments.
@@ -294,6 +342,15 @@ The edit command is quite powerful. We can:
 
 ### Advenced kustomize
 * https://github.com/innoq/advanced-kustomize-examples
+
+
+#### PatchesStrategicMerge
+* Usage via kustomization.yaml
+* field name: patchesStrategicMerge
+
+#### PatchTransformer
+* Usage via `kustomization.yaml`
+* field name: `patches`
 
 #### [Remove a resource from rendering](https://www.innoq.com/en/blog/2022/07/advanced-kustomize-features/#removearesourcefromrendering)
 
