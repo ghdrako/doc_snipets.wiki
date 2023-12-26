@@ -116,9 +116,17 @@ level, it will then override the DestinationRule-level configuration.
 #### VirtualService
 The Istio `VirtualService` component has a behavior that is similar to the `Service` component in Kubernetes. Basically a `VirtualService` is an abstraction that maps a request to a service defined in the service mesh. The service can be either a Kubernetes service or a service defined by Istio. The destination resolution by a `VirtualService` component is performed using `DestinationRule`. A `VirtualService` component can perform destination resolution to handle the following use cases:
 * Single version of the service
-* Lookup based on HTTP headers to select a service
+* Lookup based on HTTP headers to select a service or query parameters
 * Weighted comparison between a set of selected service versions
+* Define timeouts – that is, if a response is not received from the upstream service in X seconds, then the request should time out
+* Retry – that is, how many times a request should be attempted if the upstream system is not responding or is too slow to respond
+
 The `VirtualService` abstraction decouples request routing from application deployment. Thus, in a cluster, we can deploy many versions of the same service and distribute the load among them in a finely controlled manner.
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/c7bea257-f9d3-44c0-93e0-da91092e8412)
+
+
+
 
 #### Forwarding
 
