@@ -127,6 +127,7 @@ The `VirtualService` abstraction decouples request routing from application depl
 
 #### Destination Rule
 Following the virtual service definition, we also need to define destination rules. Destination rules are a set of rules applied to the traffic after they have gone through the virtual service routing rules.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/c0ca03c1-52b6-4f95-8890-f96cdb22e32f)
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/49167812-2399-4415-a834-674f1c197576)
 ```
