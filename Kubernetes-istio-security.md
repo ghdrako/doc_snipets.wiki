@@ -14,10 +14,10 @@ metadata:
       mode: STRICT
 
 ```
-we can prohibit clear-text traffic by creating a mesh-wide policy that enforces the STRICT mutually authentication mode. A mesh wide PeerAuthentication policy must fulfill two conditions: it must be applied in the Istio installation namespace, and it must be named "default". 
+we can prohibit clear-text traffic by creating a mesh-wide policy that enforces the `STRICT` mutually authentication mode. A mesh wide `PeerAuthentication` policy must fulfill two conditions: it must be applied in the Istio installation namespace, and it must be named "default". 
 
 NOTE
-Naming mesh-wide resources "default" is not a requirement but rather a convention so that only one mesh-wide PeerAuthentication resource is created.
+Naming mesh-wide resources "default" is not a requirement but rather a convention so that only one mesh-wide `PeerAuthentication` resource is created.
 
 
 * https://itnext.io/setting-up-ssl-certificates-with-istio-gateway-a3ac16043ea6
