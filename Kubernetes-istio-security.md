@@ -49,6 +49,12 @@ These are the key concepts to remember:
 * Sidecars enforce authentication and authorization as per security policies distributed by Istiod
 
 ### Authentication using mutual TLS
+mTLS is one of the most frequently used authentication mechanisms for implementing the zero-trust
+security framework, in which no party trusts another party by default, irrespective of where the other
+party is placed in the network. Zero trust assumes that there are no traditional network edges and
+boundaries and hence every party needs to be authenticated and authorized. This helps to eliminate
+many security vulnerabilities that arise because of the assumption-based trust model.
+
 
 #### Service-to-service authentication
 Istio provides service-to-service authentication by using mTLS for transport authentication. During traffic processing, Istio performs the following:
@@ -78,7 +84,108 @@ metadata:
       mode: STRICT
 
 ```
+
 we can prohibit clear-text traffic by creating a mesh-wide policy that enforces the `STRICT` mutually authentication mode. A mesh wide `PeerAuthentication` policy must fulfill two conditions: it must be applied in the Istio installation namespace, and it must be named "default". 
+
+
+
+```
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: "httpbin-strict-tls"
+  namespace: appns
+spec:
+  mtls:
+    mode: STRICT
+  selector:
+    matchLabels:
+      app: httpbin
+```
+
+In the PeerAuthentication policy, we defined the following configuration parameters:
+* mtls: This defines the mTLS setting. If not specified, the value is inherited from the default mesh-wide setting. It has one field called mode, which can have the following values:
+  * `UNSET`: With this value, the mTLS settings are inherited from the parent and if the parent does not have any settings, then the value is set to `PERMISSIVE`.
+  * `MTLS`: With this value, the sidecar accepts both mTLS and non-mTLS connections.
+  * `STRICT`: This enforces strict mTLS – any non-mTLS connection will be dropped.
+  * `DISABLE`: mTLS is disabled and connections are not tunneled.
+  * Selector: This defines the criteria that need to be satisfied by a workload to be part of this per authentication policy. It has a field named matchLabels, which takes label information in the key:value format.
+
+
+##### Authentication with clients outside the mesh
+For clients outside the mesh, Istio supports mTLS with the Ingress gateway.
+ The steps are as follows:
+1. Create a CA. Here, we are creating a CA with a Common Name (CN) of sock.inc:
+```
+$ openssl req -x509 -sha256 -nodes -days 365 -newkey
+rsa:2048 -subj '/O=sock Inc./CN=sock.inc' -keyout sock.
+inc.key -out sock.inc.crt
+```
+2. Generate a CSR for httpbin.org. Here, we are generating a Certificate Signing Request (CSR) for httpbin.org, which also generates a private key:
+```
+$ openssl req -out httpbin.org.csr -newkey rsa:2048 -nodes -keyout httpbin.org.key -subj "/CN=httpbin.org/O=sockshop.inc"
+Generating a 2048 bit RSA private key
+.........+++
+..+++
+writing new private key to 'httpbin.org.key'
+```
+3. Sign the CSR using the CA created in step 1:
+```
+$ openssl x509 -req -sha256 -days 365 -CA sock.inc.crt -CAkey sock.inc.key -set_serial 0 -in httpbin.org.csr -out httpbin.org.crt
+Signature ok
+subject=/CN=httpbin.org/O=sockshop.inc
+Getting CA Private Key
+```
+4. Load the certificate and private key as a Kubernetes secret along with the CA certificate against which client certificates must be verified:
+```
+$ kubectl create -n istio-system secret generic httpbin-
+credential --from-file=tls.key=httpbin.org.key --from-
+file=tls.crt=httpbin.org.crt --from-file=ca.crt=sock.inc.
+crt
+secret/httpbin-credential created
+```
+5. Configure the Ingress gateway to enforce mTLS for all incoming connections and use the secret created in step 4 as the secret containing TLS certificate and the CA certificate:
+```
+tls:
+mode: MUTUAL
+credentialName: httpbin-credential
+```
+6. Deploy the httpbin Pod, the Ingress gateway, and the virtual service
+7. To perform mTLS, you also need to generate client certificates that can be used to prove the client’s identity. For that, perform the following steps:
+```
+$ openssl req -out bootstrapistio.packt.com.csr -newkey
+rsa:2048 -nodes -keyout bootstrapistio.packt.com.key
+-subj "/CN= bootstrapistio.packt.com/O=packt.com"
+$ openssl x509 -req -sha256 -days 365 -CA sock.inc.crt
+-CAkey sock.inc.key -set_serial 0 -in bootstrapistio.
+packt.com.csr -out bootstrapistio.packt.com.crt
+```
+8. Test the connection to httpbin.org by passing client certificates in the request:
+```
+% curl -v -HHost:httpbin.org --connect-to "httpbin.
+org:443:a816bb2638a5e4a8c990ce790b47d429-1565783620.
+us-east-1.elb.amazonaws.com" --cacert sock.inc.crt --cert
+bootstrapistio.packt.com.crt --key bootstrapistio.packt.
+com.key https://httpbin.org:443/get
+```
+
+
+#### Configuring RequestAuthentication
+The RequestAuthentication policy is used to specify what authentication methods are supported by a workload. This policy
+identifies the authenticated identity but doesn’t enforce whether the request should be allowed or
+denied. Rather, it provides information about the authenticated identity to the authorization policy,
+which we will go through in the next section. In this section, we will learn how to make use of the
+Istio RequestAuthentication policy to validate an end user who has been authenticated by
+Auth0 and is providing a bearer token as security credentials to Istio.
+*  https://auth0.com/docs/authenticate/protocols/oauth
+
+When using the RequestAuthentication policy, it is best practice to also configure the
+RequestAuthentication and AuthorizationPolicy together and enforce a rule that
+any request with an empty principal should not be allowed.
+
+#### Configuring RequestAuthorization
+
+
 
 NOTE
 Naming mesh-wide resources "default" is not a requirement but rather a convention so that only one mesh-wide `PeerAuthentication` resource is created.
