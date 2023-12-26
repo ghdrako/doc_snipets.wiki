@@ -11,6 +11,79 @@ The Istio Service Mesh comprises a data plane and a control plane.
 * **The data plane** is another part of the Service Mesh that consists of Istio proxies deployed alongside the application container in the Pod. Istio proxies are basically Envoy. Envoy is an application-aware service proxy that mediates all network traffic between microservices, based on instructions from the control plane. Envoy also collects various metrics and reports back telemetry to various add-on tools.
 
 
+### Control plain
+
+#### istiod
+istiod is one of the Istio control plane components, providing service discovery, configuration, and certificate management. istiod unifies the functionality of older components (Pilot, Galley, and Citadel) into a single binary to provide simplified installation, operation, and monitoring, as well as seamless upgrades between various Istio versions.
+```
+kubectl get po -n istio-system
+kubectl exec -it pod/istiod-65fc7cdd7-r95jk -n istio-system -- /bin/sh -c "ps -ef"
+kubectl get pod/istiod-65fc7cdd7-r95jk -n istio-system -o json | jq '.spec.containers[].image'  # istiod image is based on pilot-discovery
+kubectl get pod/details-v1-7d79f8b95d-5f4td -n bookinfons -o json|jq '.spec.containers[].image' # the sidecar container is created from proxyv2
+```
+#### Configuration watch
+istiod watches Istio Custom Resource Definitions (CRDs) and any other Istio-related configuration
+being sent to the Kubernetes API server. Any such configuration is then processed and distributed
+internally to various subcomponents of istiod. You interact with Istio Service Mesh via the Kubernetes
+API server, but all interactions with Kubernetes API server are not necessarily destined for the
+Service Mesh.
+
+istiod keeps an eye on various config resources, typically Kubernetes API server resources identified
+by certain characteristics such as labels, namespaces, annotations, and so on. These configuration
+updates are then intercepted, collected, and transformed into Istio-specific formats and distributed
+via the Mesh Configuration Protocol (MCP) to other components of istiod. istiod also implements
+configuration forwarding, which we will be looking at in later chapters when we do a multi-cluster
+installation of Istio. For now, let’s just say that istiod can also pass configurations to another istiod
+instance over MCP in both pull and push modes.
+#### API validation
+istiod also adds an admission controller to enforce the validation of Istio resources before they are
+accepted by the Kubernetes API server. 
+* The** mutating webhook** is responsible for augmenting the API calls for resources such as deployments by adding configuration for Istio sidecar injection. 
+* the **validation webhook** auto registers itself with the Kubernetes API server to be called for each incoming call for Istio CRDs. When such calls to add/update/delete Istio CRDs arrive at the Kubernetes API server, they are passed to the validation webhook, which then validates the incoming request and, based on the outcome of the validation, the API calls are accepted or rejected.
+
+#### Istio Certificate Authority
+Istio provides comprehensive security for all communication in the mesh. All Pods are assigned an
+identity through the Istio PKI with x.509 key/cert in Spifee Verifiable Identity Document (SVID)
+format. The Istio Certificate Authority (CA) is responsible for signing requests from node agents
+deployed along with istio-proxy. The Istio CA is built on top of Citadel and is responsible for approving
+and signing the Certificate signature requests(CSRs) sent by Istio node agents. The Istio CA also
+performs the rotation and revocation of certificates and keys. It offers pluggability of different CAs as
+well as the flexibility to use the Kubernetes CA.
+Some of the other functions and components of the Istio control plane are as follows:
+* Sidecar injection: The Istio control plane also manages sidecar injection via mutating webhooks.
+* Istio node agent: Node agents are deployed along with Envoy and take care of communication with the Istio CA, providing the cert and keys to Envoy.
+* Identity directory and registry: The Istio control plane manages a directory of identities for various types of workloads that will be used by the Istio CA to issue key/certs for requested identities.
+* End-user context propagation: Istio provides a secure mechanism to perform end user authentication on Ingress and then propagate the user context to other services and apps within the Service Mesh. The user context is propagated in JWT format, which helps to pass on user information to services within the mesh without needing to pass the end user credentials.
+
+#### The Istio operator and istioctl
+The Istio operator and istioctl are both control plane components and are optional to install. Both provide administrative functions to install and configure components of the control and data planes.
+
+The Istio operator and istioctl essentially perform the same functions with the exception that istioctl is explicitly invoked to make a change, whereas the Istio operator functions per the operator framework/pattern of Kubernetes.
+
+To install the Istio operator
+```
+$ istioctl operator init
+```
+The two main components of the Istio operator are the customer resource called IstioOperator,
+represented by high-level APIs, and a controller that has logic to transform the high-level API into low-level
+Kubernetes actions. The IstioOperator CRD wraps a second component called IstioOperatorSpec, a
+status field, and some additional metadata.
+You can use the following command to find details of the IstioOperator Custom Resource (CR):
+```
+$ kubectl get istiooperators.install.istio.io -n istio-system -o json
+```
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/53d29d94-1591-4b82-acda-a741f089fc9d)
+
+istioctl and the operator are very similar to each other except when in the Actuation phase. istioctl
+is a user-run command that takes an IstioOperator CR as input, while the controller runs whenever
+the in-cluster IstioOperator CR changes, but the remaining components are similar, if not the same.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/5bd5b5bc-6929-45bf-bcb6-290ce73db7a1)
+
+
+
+The following is a brief summary of the various components of the Istio operator and istioctl:
+* Actuation: Triggers the validator component in response to an event, for example, a request for a CR update. For istioctl, the actuation logic is triggered by the operator invoking the istioctl CLI, which is written in Go using Cobra, a library for creating powerful CLI applications.
+* Validator: Verifies the input (the IstioOperator CR) against the original schema of the CR.
 
 Gateway is generally used to expose a VirtualService to the outside world. So with this object we can control how and which traffic from outside will reach one of our VirtualServices. It is also possible to specify how Gateway treats the traffic, E.g. [TLS termination](https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/) or [SNI passthrough](https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-sni-passthrough/).
 
