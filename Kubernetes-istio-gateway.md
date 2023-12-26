@@ -26,7 +26,31 @@ In summary, the gateway works at L4, L5, and L6 only.
 
 
 If we want to send requests from the external world, we need to create the following ingress gateway:
+```
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  name: chapter4-gateway
+  namespace: chapter4
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - port:
+      number: 80
+      name: http
+      protocol: HTTP
+    hosts:
+    - "sockshop.com"
+    - "mockshop.com"
+```
+This is also equivalent to defining a load balancer.
+In the servers property, we are defining the following:
+* hosts: These are one or more DNS names exposed by the gateway. In the preceding example, we are defining two hosts: sockshop.com and mockshop.com. Any other hosts apart from these two will be rejected by the Ingress gateway.
+* port: In the port configuration, we define port numbers and the protocols, which can be either HTTP, HTTPS, gRPC, TCP, TLS, or Mongo. The name of the port can be anything you like to use. In this example, we are exposing port 80 over the HTTP protocol.
 
+To summarize, the gateway will accept any HTTP request over port 80 with the host header of
+sockshop.com or mockshop.com.
 
 
 
