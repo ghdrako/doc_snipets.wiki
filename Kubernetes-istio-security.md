@@ -58,7 +58,7 @@ Istio provides service-to-service authentication by using mTLS for transport aut
 
 Istio provides the following two options when implementing mTLS:
 * **Permissive mode**: In permissive mode, Istio allows traffic in both mTLS and non-mTLS mode. This feature is primarily to improve the onboarding of clients to mTLS. Clients who are not yet ready to communicate over mTLS can continue communicating over TLS with the view that they will eventually migrate to mTLS whenever they are ready.
-• **Strict mode**: In strict mode, Istio enforces strict mTLS and any non-mTLS traffic is not allowed.
+* **Strict mode**: In strict mode, Istio enforces strict mTLS and any non-mTLS traffic is not allowed.
 
 
 
