@@ -23,9 +23,9 @@ that’s responsible for distributing requests to backend services and does not 
 The reverse proxy can also provide capabilities like load balancing so requests don’t overwhelm any one backend.
 
 
-Istio uses a single Envoy proxy as the ingress gateway.
-The Gateway resource defines ports, protocols, and _virtual hosts_
-that we wish to listen for at the edge of our service-mesh cluster. VirtualService
+Istio uses a single Envoy proxy as the _ingress gateway_.
+The _Gateway_ resource defines ports, protocols, and _virtual hosts_
+that we wish to listen for at the edge of our service-mesh cluster. `VirtualService`
 resources define where traffic should go once it’s allowed in at the edge.
 Istio Gateway handles the L4 and L5 concerns, while VirtualService handles the L7 concerns. 
 
@@ -35,7 +35,7 @@ namespace, separate from istio-system. In (Istio 1.13.0), the secret used for TL
 the same namespace as the Istio ingress gateway. 
 
 
-Istio’s gateway is really just a simple Envoy proxy that’s not deployed as a sidecar. This means you
+**Istio’s gateway is really just a simple Envoy proxy that’s not deployed as a sidecar.** This means you
 can use the gateway for various use cases such as ingress (covered here), egress,
 shared-gateway functionality, multi-cluster proxying, and so on.
 
@@ -98,7 +98,7 @@ The Pod running the gateway, whether that’s the default istio-ingressgateway o
 
 
 2. Configure routes for traffic entering via the Gateway:
-So far, all we’ve done is configure an Istio gateway to expose a specific port, expect a specific protocol on that port, and define specific hosts to serve from the port/protocol pair. When traffic comes into the gateway, we need a way to get it to a specific service within the service mesh; and to do that, we’ll use the VirtualService resource. In Istio, a VirtualService resource defines how a client talks to a specific service through its fully qualified domain name, which versions of a service are available, and other routing properties (like retries and request timeouts).
+So far, all we’ve done is configure an Istio gateway to expose a specific port, expect a specific protocol on that port, and define specific hosts to serve from the port/protocol pair. When traffic comes into the gateway, we need a way to get it to a specific service within the service mesh; and to do that, we’ll use the `VirtualService` resource. In Istio, a `VirtualService` resource defines how a client talks to a specific service through its fully qualified domain name, which versions of a service are available, and other routing properties (like retries and request timeouts).
 
 
 
@@ -137,7 +137,13 @@ istioctl proxy-config route deploy/istio-ingressgateway \
 -o json --name http.8080  -n istio-system
 ```
 
-The Gateway resource defines ports, protocols, and virtual hosts that we wish to listen for at the edge of our service-mesh cluster. VirtualService resources define where traffic should go once it’s allowed in at the edge.
+The `Gateway` resource defines ports, protocols, and `virtual hosts` that we wish to listen for at the edge of our service-mesh cluster. `VirtualService` resources define where traffic should go once it’s allowed in at the edge.
+
+
+
+
+
+
 
 #### extensionProviders 
 extensionProviders | ExtensionProvider[] | Defines a list of extension providers that extend Istio’s functionality. For example, the AuthorizationPolicy can be used with an extension provider to delegate the authorization decision to a custom authorization system.
