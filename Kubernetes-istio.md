@@ -95,7 +95,25 @@ The following is a brief summary of the various components of the Istio operator
 * Resource Manager: This is responsible for managing the resources in the cluster. It caches the recent state of resources in a built-in cache, which is then compared with the output manifests, and every time there is a deviation or inconsistency between the state of Kubernetes objects (namespaces,
 CRDs, ServiceAccounts, ClusterRoles, ClusterRoleBindings, MutatingWebhookConfigurations, ValidatingWebhookConfigurations, Services, Deployments, or ConfigMaps) and the output manifest, then the Resource Manager updates them as per the manifest.
 
+#### Istio agent
+The Istio agent (also called pilot-agent) is part of the control plane deployed in every istio-proxy
+to help connect to the mesh by securely passing configuration and secrets to the Envoy proxies.
+```
+$ kubectl exec -it details-v1-7d79f8b95d-5f4td -c istio-proxy -n bookinfons --/bin/sh -c "ps -ef"
+```
+Pilot-agent not only bootstraps the Envoy proxy but also generates key and certificate pairs for Envoy proxies to establish the identity of Envoy proxies during mesh communication.
 
+#####  Secret Discovery Service (SDS)
+The SDS simplifies certificate management and was originally created by the Envoy project to provide a flexible API to deliver secrets/certificates to the Envoy proxy. The components needing the certificates are called SDS clients, and the component generating the certificates is called the SDS server. In the Istio data plane, the Envoy proxy acts as an SDS client and the Istio agent acts as the SDS server. The communication between the SDS client and SDS server happens using the SDS API specifications, mostly implemented over gRPC.
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/f923279e-6e40-40c5-9ec3-a990224e62e3)
+
+Step performed between the Istio agent, Envoy, and istiod to generate the certificate:
+1. During sidecar injection, istiod passes information about the SDS, including the location of the SDS server to the Envoy proxy.
+2. Envoy sends a request to pilot-agent (SDS server) for certificate generation over a Unix domain socket (UDS) via SDS protocols. pilot-agent generates a certificate signing request.
+3. pilot-agent then communicates with istiod and provides its identity along with the certificate signing request.
+4. istiod authenticates pilot-agent and if all is OK, signs the certificate.
+5. pilot-agent passes the certificate and keys to the Envoy proxy over UDS.
 
 
 
