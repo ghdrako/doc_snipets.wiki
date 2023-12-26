@@ -30,7 +30,7 @@ If we want to send requests from the external world, we need to create the follo
 
 
 
-#### Secure Sockets Layer
+### Secure Sockets Layer
 Istio gateways provide complete support for SSL exchange. We can set up
 an SSL certificate exchange in the gateway. Alternatively, the gateway can
 act as a pass-through medium. This way, SSL termination can be handled by
