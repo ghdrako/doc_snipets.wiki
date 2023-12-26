@@ -14,6 +14,7 @@ Istio-supported protocols:
 * tcp
 * tls
 * udp
+
 Different services can have the same name for their
 ports, but the same service can’t have identical names for different ports . It
 is important to note that this is a naming convention followed by Istio and
