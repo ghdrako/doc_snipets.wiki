@@ -17,10 +17,10 @@ routing and dispatches the request to the appropriate service version. Istio
 also applies the necessary telemetry and security to the gateway. 
 
 
-The Istio gateway can be compared to the Kubernetes ingress resource,
-but unlike the ingress resource, the gateway does not have any traffic
-routing rules configured with it. The gateway delegates all inbound
-traffic to a virtual service and applies the relevant routing configuration.
+The **Istio gateway** can be compared to the Kubernetes ingress resource,
+but unlike the ingress resource, the gateway **does not have any traffic**
+**routing rules configured** with it. The gateway delegates all inbound
+traffic to a **virtual service** and applies the relevant routing configuration.
 In summary, the gateway works at L4, L5, and L6 only.
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/d1d87436-64ab-4766-9e55-4c5170a8baf7)
 
