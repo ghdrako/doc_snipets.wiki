@@ -1,0 +1,25 @@
+In real-world scenarios, we need to interact with components outside the Kubernetes cluster. There are many applicable use cases. For example, applications running inside the cluster may interact with a database deployed outside the cluster. Similarly, there can be user applications deployed in the cluster. These applications will need to be accessed from the Internet. 
+
+#### Ingress
+The term _ingress_ is defined as an entry facade. It is a location that provides
+service access to all externally originated requests. The ingress is
+configured using an Istio gateway. It is an edge component that is used to
+expose services outside the cluster. It can be used to expose HTTP as well
+as TCP services. The gateway provides capabilities such as TLS termination
+and request forwarding.
+In most production clusters, a gateway is configured in conjunction with
+a Kubernetes load balancer service. In such scenarios, the Kubernetes
+service creates a cloud-based L4 load balancer. The load balancer has a
+public IP address that can be accessed by the world outside the Kubernetes
+cluster. When the load balancer receives a request, then it delegates the
+request to the matching Istio gateway. The gateway then uses Istio traffic
+routing and dispatches the request to the appropriate service version. Istio
+also applies the necessary telemetry and security to the gateway. 
+
+
+The Istio gateway can be compared to the Kubernetes ingress resource,
+but unlike the ingress resource, the gateway does not have any traffic
+routing rules configured with it. The gateway delegates all inbound
+traffic to a virtual service and applies the relevant routing configuration.
+In summary, the gateway works at L4, L5, and L6 only.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/d1d87436-64ab-4766-9e55-4c5170a8baf7)
