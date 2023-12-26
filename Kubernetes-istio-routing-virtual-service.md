@@ -125,7 +125,26 @@ The `VirtualService` abstraction decouples request routing from application depl
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/c7bea257-f9d3-44c0-93e0-da91092e8412)
 
+#### Destination Rule
+Following the virtual service definition, we also need to define destination rules. Destination rules are a set of rules applied to the traffic after they have gone through the virtual service routing rules.
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/49167812-2399-4415-a834-674f1c197576)
+```
+apiVersion: networking.istio.io/v1alpha3
+kind: DestinationRule
+metadata:
+  name: envoy-destination
+  namespace: chapter4
+spec:
+  host: envoy-dummy-svc
+  subsets:
+  - name: v1
+    labels:
+      version: v1
+  - name: v2
+    labels:
+      version: v2
+```
 
 
 #### Forwarding
