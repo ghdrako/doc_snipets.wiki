@@ -1,6 +1,6 @@
 * [Release](https://istio.io/latest/news/releases/)
 
-* Extension OpeShift to istio https://maistra.io/docs/ossm-vs-community.html
+* [Extension OpeShift to istio](https://maistra.io/docs/ossm-vs-community.html)
 
 
 
