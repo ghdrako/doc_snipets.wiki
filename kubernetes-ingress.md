@@ -5,7 +5,7 @@ In Kubernetes, [Ingress](https://kubernetes.io/docs/concepts/services-networking
 
 An ingress controller is a service where all the incoming traffic land. Once it lands, traffic is forwarded to the respective application based on rules.
 
-Standard Kubernetes Ingress solutions provide load balancing only at layer 7 (HTTP or HTTPS traffic) and route transactions from outside of the cluster to Services within the cluster.
+Standard Kubernetes Ingress solutions provide load balancing only at **layer 7 (HTTP or HTTPS traffic)** and route transactions from outside of the cluster to Services within the cluster.
 
 An Ingress cannot work without an Ingress controller. The Ingress controller evaluates the collection of rules defined by an Ingress that determine traffic routing. One example of a production-grade Ingress controller is the F5 NGINX Ingres Controler
 
@@ -89,3 +89,34 @@ We need to set up an ingress controller for the ingress rules to work. There are
 An ingress controller is typically a reverse web proxy server implementation in the cluster. In kubernetes terms, it is a reverse proxy server deployed as [kubernetes deployment](https://devopscube.com/kubernetes-deployment-tutorial/) exposed to a service type Loadbalancer.
 
 You can have multiple ingress controllers in a cluster mapped to multiple load balancers. Each ingress controller should have a unique identifier named ingress-class added to the annotation.
+
+
+
+
+ In Kubernetes, a Service is an abstraction through which a set of
+Pods are exposed as a network service. When these services need to be consumed by other applications,
+they need to be made externally accessible. Kubernetes supports ClusterIP for consuming services
+internally from within the cluster, NodePort for consuming the service outside the cluster but within
+the network, LoadBalancer for consuming the services externally via the cloud load balancer, and
+there are also options for exposing an internal-facing load balancer for internal traffic outside of the
+Kubernetes cluster.
+
+##### how configure Istio to expose a service using the Kubernetes Ingress resource
+Kubernetes Ingress is a way to provide access to ClusterIP services in the cluster. Ingress defines the addressed host accepted by Ingress, along with a list of URIs and the services to which the request needs to be routed.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/2c89a824-de05-49ab-828f-a1c7243ac62f)
+
+Along with defining Ingress, we also need to define Ingress controllers, which are another Kubernetes
+resource that is responsible for handling the traffic as per the specification defined in the Ingress resource.
+The following illustrates the relationship between Ingress, Ingress controllers, and Services. Please
+note that Ingress is a logical construct – that is, a set of rules enforced by the Ingress controller.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/fa543122-efe3-45fa-aadc-d02a892bebf6)
+
+
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/67727a20-73ac-4fb0-85c9-501a8e6001a5)
+In this kind of Ingress configuration, although
+we are using Istio to manage the Ingress, we are limited by the spec of Kubernetes Ingress, which
+allows Ingress controllers to perform limited functions such as load balancing, SSL termination, and
+name-based virtual hosting. When using the Kubernetes Ingress resource type, we are not leveraging a
+wide range of functionality provided by Istio to manage Ingress. When using Istio, it is recommended
+to use the Istio Gateway CRD to manage Ingress
