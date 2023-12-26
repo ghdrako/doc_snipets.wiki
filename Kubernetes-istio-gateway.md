@@ -36,3 +36,9 @@ an SSL certificate exchange in the gateway. Alternatively, the gateway can
 act as a pass-through medium. This way, SSL termination can be handled by
 HAProxy or Nginx running in the Kubernetes cluster.
 Before we can enable SSL, we need a certificate and a private key.
+
+#### Configure istio-ingressgateway-certs
+Kubernetes provides good support for secret management. We can create a
+named secret in the cluster. A pod can then be configured with the
+`.spec.volumes[].secret.secretName` attribute. Kubernetes will
+mount the named secret on the specified file location of the pod.
