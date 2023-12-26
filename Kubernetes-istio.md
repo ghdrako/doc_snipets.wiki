@@ -1,5 +1,11 @@
 * Extension OpeShift to istio https://maistra.io/docs/ossm-vs-community.html
 
+
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/924d1b0d-0bf0-4c84-944f-d26ab88a98c9)
+
+
+
 Gateway is generally used to expose a VirtualService to the outside world. So with this object we can control how and which traffic from outside will reach one of our VirtualServices. It is also possible to specify how Gateway treats the traffic, E.g. [TLS termination](https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/) or [SNI passthrough](https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-sni-passthrough/).
 
 In short Gateway is for external traffic while VirtualService is for traffic that is already inside the istio cluster.
