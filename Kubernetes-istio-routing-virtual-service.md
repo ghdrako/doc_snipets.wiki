@@ -198,3 +198,33 @@ with operations like AND/OR. The Istio match attribute supports both
 these operations in the following manner:
 * The AND operation is performed by nesting multiple conditions under a single match attribute.
 * The OR operation is performed by having separate conditions under a single match attribute.
+
+#### Traffic mirroring
+Traffic mirroring is another important feature that allows you to asynchronously copy traffic being
+sent to an upstream to another upstream service as well, also known as mirrored service. Traffic
+mirroring is on a fire-and-forget basis, where the sidecar/gateway will not wait for responses from
+the mirrored upstream.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/c9ca8add-fd67-474b-b43e-dd0c463364f3)
+
+There are very interesting use cases for traffic mirroring, including the following:
+* Traffic mirroring to pre-production systems for testing purposes
+* Traffic mirroring to sink systems where traffic is recorded for out-of-band analysis
+
+In the following example, in the virtual service definition under route configuration, we are mentioning
+that 100% of traffic should be mirrored to subset: v2:
+```
+route:
+  - destination:
+      port:
+        number: 80
+        subset: v1
+        host: envoydummy
+        weight: 100
+  mirror:
+    host: nginxdummy
+    subset: v2
+  mirrorPercentage:
+    value: 100.0
+```
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/a6bc1b4c-53d9-4929-8687-2202d493c088)
