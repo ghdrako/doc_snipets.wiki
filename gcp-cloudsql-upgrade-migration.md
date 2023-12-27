@@ -123,6 +123,7 @@ gcloud sql operations list \
 ```
 
 * [COPY](https://www.postgresql.org/docs/current/sql-copy.html) - export in CSV,TXT,Binary https://wiki.postgresql.org/wiki/COPY
+`\copy` is a [psql comman](http://www.postgresql.org/docs/current/static/app-psql.html). `\copy` uses files on the filesystem of the computer running psql, and `copy` uses files on the server's filesystem.
 * [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html)
 * [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
 * [pg_dump_all](https://www.postgresql.org/docs/current/app-pg-dumpall.html)
