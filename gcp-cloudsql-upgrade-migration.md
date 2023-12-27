@@ -116,3 +116,8 @@ Commands:
 * [export](https://cloud.google.com/sdk/gcloud/reference/sql/export) Provide commands to export Cloud SQL instances
 * [import](https://cloud.google.com/sdk/gcloud/reference/sql/import) Provides commands to import Cloud SQL instances.
 * https://cloud.google.com/sql/docs/postgres/import-export/import-export-sql
+```
+gcloud sql operations list \
+--instance INSTANCE_NAME \
+--limit 10
+```
