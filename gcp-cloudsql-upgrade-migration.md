@@ -121,3 +121,5 @@ gcloud sql operations list \
 --instance INSTANCE_NAME \
 --limit 10
 ```
+
+[COPY](https://www.postgresql.org/docs/current/sql-copy.html) - export in CSV,TXT,Binary
