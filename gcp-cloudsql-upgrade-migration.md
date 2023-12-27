@@ -99,7 +99,9 @@ pg_dump - file=/postgres_20_03_20_06-dump.sql - schema-only - dbname=postgres - 
 pg_restore - dbname=postgres - clean - username=postgres - host=127.0.0.1 - port=5454 /postgres10_33_35-dump.sql
 ```
 
-Wait for initialization to complete
+* Enable logical replication
+
+* Wait for initialization to complete
 ```
 SELECT * FROM pglogical.local_sync_status WHERE NOT sync_status = 'r';
 ```
@@ -116,8 +118,6 @@ SELECT CONCAT('"', nsp.nspname, '"."', cls.relname, '"') FROM pg_index idx
 ```
 REINDEX INDEX CONCURRENTLY $index;
 ```
-
-* Enable logical replication
 
 * Switch to new wersion
 
