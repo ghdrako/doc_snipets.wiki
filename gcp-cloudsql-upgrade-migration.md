@@ -105,3 +105,6 @@ Wait for initialization to complete
 ```
 SELECT * FROM pglogical.local_sync_status WHERE NOT sync_status = 'r';
 ```
+
+#### Automating export operations
+* https://cloud.google.com/blog/topics/developers-practitioners/scheduling-cloud-sql-exports-using-cloud-functions-and-cloud-scheduler
