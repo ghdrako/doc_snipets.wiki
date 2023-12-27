@@ -3,12 +3,6 @@
 Maximum object size  5 TiB (resumable uploads are the recommended method for uploading large objects)
 
 
-
-<!--EndFragment-->
-</body>
-</html>Maximum [object](https://cloud.google.com/storage/docs/objects) size 	5 TiB
-
-
 Google Cloud provides the following storage options:
 * Zonal standard persistent disk and zonal SSD persistent disk
 * Regional standard persistent disk and regional SSD persistent disk
