@@ -1,4 +1,4 @@
-* https://www.postgresql.org/support/versioning/
+* https://www.postgresql.org/support/versioning/ - release with dates
 
 * https://www.postgresql.org/about/featurematrix/
 #### Postgres15 - feature
