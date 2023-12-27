@@ -122,4 +122,8 @@ gcloud sql operations list \
 --limit 10
 ```
 
-[COPY](https://www.postgresql.org/docs/current/sql-copy.html) - export in CSV,TXT,Binary
+* [COPY](https://www.postgresql.org/docs/current/sql-copy.html) - export in CSV,TXT,Binary
+* [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html)
+* [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
+* [pg_dump_all](https://www.postgresql.org/docs/current/app-pg-dumpall.html)
+* [pg_upgrade](https://www.postgresql.org/docs/current/pgupgrade.html)
