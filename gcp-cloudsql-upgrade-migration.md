@@ -17,6 +17,8 @@ When you perform an in-place major version upgrade, Cloud SQL retains your datab
 ### Migration export/import way
 
 #### Using pg_dump pg_dumpall pg_restore 
+Usable pg_dump format for pg_restore: `custom`, `directory`
+
 ```
 pg_dump \
 -U USERNAME \
