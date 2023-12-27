@@ -16,6 +16,18 @@ request to the matching Istio gateway. The gateway then uses Istio traffic
 routing and dispatches the request to the appropriate service version. Istio
 also applies the necessary telemetry and security to the gateway. 
 
+#### virtual hosting
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/d54c11cf-4c15-42b0-97ee-e0fd71f4e2f8)
+Hosting multiple different services at a single entry point is known as _virtual hosting_.
+We need a way to decide which virtual host group a particular request should be
+routed to. With HTTP/1.1, we can use the Host header; with HTTP/2, we can use the
+:authority header; and with TCP connections, we can rely on Server Name Indica-
+tion (SNI) with TLS.
+
+#### Istio gateway
+ingress gateway plays the role of the network ingress point and is responsible for guarding and controlling access to the cluster from traffic
+that originates outside of the cluster. Additionally, Istio’s ingress gateway handles load balancing and virtual-host routing.
 
 The **Istio gateway** can be compared to the Kubernetes ingress resource,
 but unlike the ingress resource, the gateway **does not have any traffic**
