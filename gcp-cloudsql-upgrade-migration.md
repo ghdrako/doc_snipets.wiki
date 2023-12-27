@@ -113,8 +113,8 @@ SELECT * FROM pglogical.local_sync_status WHERE NOT sync_status = 'r';
 Commands:
 * gcloud sql [backups](https://cloud.google.com/sdk/gcloud/reference/sql/backups) Provide commands for working with backups of Cloud SQL instances.(create,restore,list,describe,delete)
 
-* [export](https://cloud.google.com/sdk/gcloud/reference/sql/export) Provide commands to export Cloud SQL instances
-* [import](https://cloud.google.com/sdk/gcloud/reference/sql/import) Provides commands to import Cloud SQL instances.
+* gcloud sql [export](https://cloud.google.com/sdk/gcloud/reference/sql/export) Provide commands to export Cloud SQL instances
+* gcloud sql [import](https://cloud.google.com/sdk/gcloud/reference/sql/import) Provides commands to import Cloud SQL instances.
 * https://cloud.google.com/sql/docs/postgres/import-export/import-export-sql
 ```
 gcloud sql operations list \
