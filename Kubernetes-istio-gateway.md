@@ -29,6 +29,14 @@ tion (SNI) with TLS.
 ingress gateway plays the role of the network ingress point and is responsible for guarding and controlling access to the cluster from traffic
 that originates outside of the cluster. Additionally, Istio’s ingress gateway handles load balancing and virtual-host routing.
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/4a6dc314-98dd-4ef7-8aaa-6555d48b944a)
+
+```
+kubectl -n istio-system exec \
+deploy/istio-ingressgateway -- ps
+```
+
+
 The **Istio gateway** can be compared to the Kubernetes ingress resource,
 but unlike the ingress resource, the gateway **does not have any traffic**
 **routing rules configured** with it. The gateway delegates all inbound
@@ -64,8 +72,49 @@ In the servers property, we are defining the following:
 To summarize, the gateway will accept any HTTP request over port 80 with the host header of
 sockshop.com or mockshop.com.
 
+```
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  name: coolstore-gateway    # gatway name
+spec:
+  selector:
+    istio: ingressgateway    # which gateway implementation
+  servers:
+  - port:
+      number: 80             # ports to expose
+      name: http
+      protocol: HTTP
+    hosts:
+    - "webapp.istioinaction.io" # host(s) for this port
+```
+Our Gateway resource configures Envoy to listen on port 80 and expect HTTP traffic.
+
+```
+$istioctl -n istio-system proxy-config listener deploy/istio-ingressgateway
+ADDRESS       PORT MATCH DESTINATION
+0.0.0.0 8080  ALL  Route: http.80
+0.0.0.0 15021 ALL  Inline Route: /healthz/ready*
+0.0.0.0 15090 ALL  Inline Route: /stats/prometheus*
 
 
+$istioctl proxy-config route deploy/istio-ingressgateway -o json --name http.8080 -n istio-system
+[
+{
+"name": "http.8080",
+"virtualHosts": [
+{
+"name": "blackhole:80",
+"domains": [
+"*"
+],
+}
+],
+"validateClusters": false
+}
+]
+```
+Our listener is bound to a blackhole default route that routes everything to HTTP 404. 
 ### Secure Sockets Layer
 Istio gateways provide complete support for SSL exchange. We can set up
 an SSL certificate exchange in the gateway. Alternatively, the gateway can
