@@ -1,6 +1,6 @@
 * https://cloud.google.com/storage/quotas#objects
 
-Maximum object size  5 TiB (resumable uploads are the recommended method for uploading large objects)
+Maximum object size  **5 TiB** (**resumable uploads** are the recommended method for uploading large objects)
 
 
 Google Cloud provides the following storage options:
