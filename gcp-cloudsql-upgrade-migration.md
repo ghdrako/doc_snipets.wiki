@@ -109,3 +109,8 @@ SELECT * FROM pglogical.local_sync_status WHERE NOT sync_status = 'r';
 #### Automating export operations
 * https://cloud.google.com/blog/topics/developers-practitioners/scheduling-cloud-sql-exports-using-cloud-functions-and-cloud-scheduler
 * https://cloud.google.com/sql/docs/postgres/backup-recovery/scheduling-backups
+
+Commands:
+* gcloud sql [backups](https://cloud.google.com/sdk/gcloud/reference/sql/backups) Provide commands for working with backups of Cloud SQL instances.(create,restore,list,describe,delete)
+* [export](https://cloud.google.com/sdk/gcloud/reference/sql/export) Provide commands to export Cloud SQL instances
+* [import](https://cloud.google.com/sdk/gcloud/reference/sql/import) Provides commands to import Cloud SQL instances.
