@@ -12,6 +12,11 @@ When you perform an in-place major version upgrade, Cloud SQL retains your datab
     * 
   *  exporting data from the current instance and importing that data into a new instance running the later version of PostgreSQL
 
+
+
+### Migration export/import way
+
+#### Using pg_dump pg_dumpall pg_restore 
 ```
 pg_dump \
 -U USERNAME \
@@ -38,22 +43,39 @@ pg_restore \
 --list DATABASE_NAME.dmp | sed -E 's/(.* EXTENSION )/; \1/g' >  DATABASE_NAME.toc
 ```
 
+Migrate users and structure
+
+```
+pg_dumpall -h localhost -U myuser — globals-only -f pg_users_roles_backup.sql
+pg_dump - file=/postgres_20_03_20_06-dump.sql - schema-only - dbname=postgres - username=postgres - host=127.0.0.1 - port=5432
+
+# first you must be sure that the users and roles match with master - create it with CREATE USER command or pg_dumpall
+pg_restore - dbname=postgres - clean - username=postgres - host=127.0.0.1 - port=5454 /postgres10_33_35-dump.sql
+```
+
+Wait for initialization to complete
+```
+SELECT * FROM pglogical.local_sync_status WHERE NOT sync_status = 'r';
+```
+#### Using gcloud sql import/export
+**The export sql command does not contain triggers or stored procedures, but does contain views**. To export triggers and/or stored procedures, use the [pg_dump](https://www.postgresql.org/docs/current/static/app-pgdump.html) tool.
+
 ```
 gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME/sqldumpfile.gz \
 --database=DATABASE_NAME \
 --offload
 ```
-**The export sql command does not contain triggers or stored procedures, but does contain views**. To export triggers and/or stored procedures, use the [pg_dump](https://www.postgresql.org/docs/current/static/app-pgdump.html) tool.
+
 ```
 gcloud sql import sql INSTANCE_NAME  gs://BUCKET_NAME/IMPORT_FILE_NAME \
 --database=DATABASE_NAME
 ```
-ddd
+
 
 
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
 
-* logical replication
+#### Migration using logical replication
 Check for tables without a primary key
 ```
 SELECT tab.table_schema, tab.table_name
@@ -92,26 +114,11 @@ SELECT CONCAT('"', nsp.nspname, '"."', cls.relname, '"') FROM pg_index idx
 REINDEX INDEX CONCURRENTLY $index;
 ```
 
-Migrate users and structure
-
-```
-pg_dumpall -h localhost -U myuser — globals-only -f pg_users_roles_backup.sql
-pg_dump - file=/postgres_20_03_20_06-dump.sql - schema-only - dbname=postgres - username=postgres - host=127.0.0.1 - port=5432
-
-# first you must be sure that the users and roles match with master - create it with CREATE USER command or pg_dumpall
-pg_restore - dbname=postgres - clean - username=postgres - host=127.0.0.1 - port=5454 /postgres10_33_35-dump.sql
-```
-
-Wait for initialization to complete
-```
-SELECT * FROM pglogical.local_sync_status WHERE NOT sync_status = 'r';
-```
-
 #### Automating export operations
 * https://cloud.google.com/blog/topics/developers-practitioners/scheduling-cloud-sql-exports-using-cloud-functions-and-cloud-scheduler
 * https://cloud.google.com/sql/docs/postgres/backup-recovery/scheduling-backups
 
-Commands:
+#### Commands:
 * gcloud sql [backups](https://cloud.google.com/sdk/gcloud/reference/sql/backups) Provide commands for working with backups of Cloud SQL instances.(create,restore,list,describe,delete)
 
 * gcloud sql [export](https://cloud.google.com/sdk/gcloud/reference/sql/export) Provide commands to export Cloud SQL instances
