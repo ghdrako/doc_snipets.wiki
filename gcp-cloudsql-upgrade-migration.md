@@ -28,7 +28,7 @@ pg_dump \
 DATABASE_NAME > DATABASE_NAME.dmp
 ```
 
-parralel
+parralel export
 ```
 pg_dump \
 -U USERNAME \
@@ -45,20 +45,7 @@ pg_restore \
 --list DATABASE_NAME.dmp | sed -E 's/(.* EXTENSION )/; \1/g' >  DATABASE_NAME.toc
 ```
 
-Migrate users and structure
 
-```
-pg_dumpall -h localhost -U myuser — globals-only -f pg_users_roles_backup.sql
-pg_dump - file=/postgres_20_03_20_06-dump.sql - schema-only - dbname=postgres - username=postgres - host=127.0.0.1 - port=5432
-
-# first you must be sure that the users and roles match with master - create it with CREATE USER command or pg_dumpall
-pg_restore - dbname=postgres - clean - username=postgres - host=127.0.0.1 - port=5454 /postgres10_33_35-dump.sql
-```
-
-Wait for initialization to complete
-```
-SELECT * FROM pglogical.local_sync_status WHERE NOT sync_status = 'r';
-```
 #### Using gcloud sql import/export
 **The export sql command does not contain triggers or stored procedures, but does contain views**. To export triggers and/or stored procedures, use the [pg_dump](https://www.postgresql.org/docs/current/static/app-pgdump.html) tool.
 
@@ -78,7 +65,7 @@ gcloud sql import sql INSTANCE_NAME  gs://BUCKET_NAME/IMPORT_FILE_NAME \
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
 
 #### Migration using logical replication
-Check for tables without a primary key
+* Check for tables without a primary key
 ```
 SELECT tab.table_schema, tab.table_name
     FROM information_schema.tables tab
@@ -91,7 +78,7 @@ SELECT tab.table_schema, tab.table_name
           AND tco.constraint_name IS NULL
     ORDER BY table_schema, table_name;
 ```
-Speeding Up Initialization - disable not PK index in replicated db
+* Speeding Up Initialization - disable not PK index in replicated db
 ```
 UPDATE pg_index SET indisready = FALSE WHERE indexrelid IN (
       SELECT idx.indexrelid FROM pg_index idx
@@ -102,7 +89,21 @@ UPDATE pg_index SET indisready = FALSE WHERE indexrelid IN (
       AND idx.indisprimary IS FALSE
     );
 ```
-After inicialization
+* Initialization - Migrate users and structure
+
+```
+pg_dumpall -h localhost -U myuser — globals-only -f pg_users_roles_backup.sql
+pg_dump - file=/postgres_20_03_20_06-dump.sql - schema-only - dbname=postgres - username=postgres - host=127.0.0.1 - port=5432
+
+# first you must be sure that the users and roles match with master - create it with CREATE USER command or pg_dumpall
+pg_restore - dbname=postgres - clean - username=postgres - host=127.0.0.1 - port=5454 /postgres10_33_35-dump.sql
+```
+
+Wait for initialization to complete
+```
+SELECT * FROM pglogical.local_sync_status WHERE NOT sync_status = 'r';
+```
+* After inicialization
 ```
 SELECT CONCAT('"', nsp.nspname, '"."', cls.relname, '"') FROM pg_index idx
       INNER JOIN pg_class cls ON idx.indexrelid = cls.oid
@@ -115,6 +116,10 @@ SELECT CONCAT('"', nsp.nspname, '"."', cls.relname, '"') FROM pg_index idx
 ```
 REINDEX INDEX CONCURRENTLY $index;
 ```
+
+* Enable logical replication
+
+* Switch to new wersion
 
 #### Automating export operations
 * https://cloud.google.com/blog/topics/developers-practitioners/scheduling-cloud-sql-exports-using-cloud-functions-and-cloud-scheduler
