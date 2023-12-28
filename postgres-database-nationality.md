@@ -4,6 +4,29 @@ CREATE DATABASE ebkdb WITH OWNER postgres ENCODING 'UTF8' LC_COLLATE = 'pl_PL.UT
 ```
 select datname, datcollate from pg_database;
 ```
+To check for non-default collations on columns, you can use the following query:
+```
+select table_schema, 
+       table_name, 
+       column_name,
+       collation_name
+from information_schema.columns
+where collation_name is not null
+order by table_schema,
+         table_name,
+         ordinal_position;
+```
+To find the collation of the database, you need to query pg_database:
+```
+select datname, 
+       datcollate
+from pg_database;
+
+SELECT datcollate AS collation
+FROM pg_database 
+WHERE datname = current_database();
+```
+
 
 #### Change encoding/collation - safe way
 ```
