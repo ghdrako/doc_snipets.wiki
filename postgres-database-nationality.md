@@ -3,6 +3,8 @@ CREATE DATABASE ebkdb WITH OWNER postgres ENCODING 'UTF8' LC_COLLATE = 'pl_PL.UT
 ```
 ```
 select datname, datcollate from pg_database; -- SHOW COLLATION;
+SHOW COLLATION LIKE 'utf32%';
+SHOW COLLATION WHERE Charset = 'cp1251';
 ```
 To check for non-default collations on columns, you can use the following query:
 ```
