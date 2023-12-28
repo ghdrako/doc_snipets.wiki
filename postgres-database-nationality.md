@@ -1,3 +1,77 @@
 ```
 CREATE DATABASE ebkdb WITH OWNER postgres ENCODING 'UTF8' LC_COLLATE = 'pl_PL.UTF-8' LC_CTYPE = 'pl_PL.UTF-8' TEMPLATE template0;
 ```
+
+#### Change encoding
+```
+pg_dump your_database > your_database.sql
+DROP DATABASE your_database  -- or ALTER DATABASE your_database RENAME TO your_database_backup;
+CREATE DATABASE your_database WITH ENCODING 'UNICODE' TEMPLATE=template0;
+PGCLIENTENCODING=<YOUR_OLD_ENCODING psql> -f your_database.sql your_database
+```
+
+
+
+
+### Collation
+* https://www.postgresql.org/docs/current/charset.html
+* https://www.postgresql.org/docs/current/locale.html
+* https://www.postgresql.org/docs/current/collation.html
+* https://pgpedia.info/l/lc_collate.html
+* https://www.postgresql.org/docs/current/multibyte.html
+
+LC_COLLATE and LC_CTYPE settings of a database cannot be changed after its creation.
+LC_COLLATE affects comparisons between strings. In practice, the most visible effect is the sort order. 
+
+
+The locale settings influence the following SQL features:
+* Sort order in queries using ORDER BY or the standard comparison operators on textual data
+* The upper, lower, and initcap functions
+* Pattern matching operators (LIKE, SIMILAR TO, and POSIX-style regular expressions); locales affect both case insensitive matching and the classification of characters by character-class regular expressions
+* The to_char family of functions
+* The ability to use indexes with LIKE clauses
+
+Example from utf8 database
+```
+select firstname from (values ('bernard'), ('bérénice'), ('béatrice'), ('boris'))  AS l(firstname) order by firstname collate "fr_FR";
+select firstname from (values ('bernard'), ('bérénice'), ('béatrice'), ('boris'))  AS l(firstname) order by firstname collate "en_US";
+select firstname from (values ('bernard'), ('bérénice'), ('béatrice'), ('boris'))  AS l(firstname) order by firstname collate "C";
+```
+```
+show lc_ctype;
+select initcap('élysée');
+select initcap('élysée' collate "C");
+select 'élysée' ~ '^\w+$';
+select 'élysée' COLLATE "C" ~ '^\w+$';
+```
+
+Having LC_CTYPE set to 'C' implies that C functions like isupper(c) or tolower(c) give expected results only for characters in the US-ASCII range (that is, up to codepoint 0x7F in Unicode).
+
+```
+locale -a   # list avaliable locale in system
+sudo locale-gen es_PE.UTF-8    # locale-gen en_US.UTF-8  # create locale
+locale -a|grep -i es
+sudo systemctl restart postgresql # restart postgres
+postgres=# create database db_izipay_prod with template=template0 encoding='utf8' lc_collate='es_ES.UTF-8' lc_ctype='es_ES.UTF-8' owner=postgres; # CREATE DATABASE db WITH TEMPLATE = template0 ENCODING = 'UTF8' LC_COLLATE = 'en_US.UTF-8' LC_CTYPE = 'en_US.UTF-8';
+```
+```
+CREATE COLLATION "pb_PB.utf8" (lc_collate = 'Portuguese_Brazil', lc_ctype = 'Portuguese_Brazil');
+CREATE DATABASE pb WITH ENCODING 'utf8' LC_COLLATE='Portuguese_Brazil' LC_CTYPE='Portuguese_Brazil' TEMPLATE=template0;
+```
+
+```
+CREATE DATABASE compte WITH
+        TEMPLATE = template0
+        encoding = 'utf8'
+        LC_COLLATE = 'en_CA.utf8'
+        LC_CTYPE = 'en_CA.utf8'
+        ;
+```
+
+#### Change collation
+```
+update pg_database set datcollate='POSIX.UTF-8', datctype='POSIX.UTF-8' where datname='databasename';
+```
+
+
+A collation is a set of rules about how a set of objects should be ordered. PostgreSQL currently only supports one collation at a time, as fixed by the LC_COLLATE variable at the time the database cluster is initialised.
