@@ -30,10 +30,10 @@ WHERE datname = current_database();
 
 #### Change encoding/collation - safe way
 ```
-pg_dump your_database > your_database.sql
-DROP DATABASE your_database  -- or ALTER DATABASE your_database RENAME TO your_database_backup;
-CREATE DATABASE your_database WITH ENCODING 'UNICODE' TEMPLATE=template0;
-PGCLIENTENCODING=<YOUR_OLD_ENCODING psql> -f your_database.sql your_database
+$ pg_dump your_database > your_database.sql
+psql> DROP DATABASE your_database  -- or ALTER DATABASE your_database RENAME TO your_database_backup;
+psql> CREATE DATABASE your_database WITH ENCODING 'UNICODE' TEMPLATE=template0;
+$ PGCLIENTENCODING=<YOUR_OLD_ENCODING psql> -f your_database.sql your_database
 ```
 
 
