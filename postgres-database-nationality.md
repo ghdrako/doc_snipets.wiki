@@ -72,6 +72,6 @@ CREATE DATABASE compte WITH
 ```
 update pg_database set datcollate='POSIX.UTF-8', datctype='POSIX.UTF-8' where datname='databasename';
 ```
-
+After that rebuild of your string index. But not guarantee that will be ok.
 
 A collation is a set of rules about how a set of objects should be ordered. PostgreSQL currently only supports one collation at a time, as fixed by the LC_COLLATE variable at the time the database cluster is initialised.
