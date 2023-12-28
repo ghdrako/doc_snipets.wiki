@@ -1,8 +1,11 @@
 ```
 CREATE DATABASE ebkdb WITH OWNER postgres ENCODING 'UTF8' LC_COLLATE = 'pl_PL.UTF-8' LC_CTYPE = 'pl_PL.UTF-8' TEMPLATE template0;
 ```
+```
+select datname, datcollate from pg_database;
+```
 
-#### Change encoding
+#### Change encoding/collation - safe way
 ```
 pg_dump your_database > your_database.sql
 DROP DATABASE your_database  -- or ALTER DATABASE your_database RENAME TO your_database_backup;
