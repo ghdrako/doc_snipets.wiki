@@ -2,7 +2,7 @@
 CREATE DATABASE ebkdb WITH OWNER postgres ENCODING 'UTF8' LC_COLLATE = 'pl_PL.UTF-8' LC_CTYPE = 'pl_PL.UTF-8' TEMPLATE template0;
 ```
 ```
-select datname, datcollate from pg_database;
+select datname, datcollate from pg_database; -- SHOW COLLATION;
 ```
 To check for non-default collations on columns, you can use the following query:
 ```
