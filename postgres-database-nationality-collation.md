@@ -176,3 +176,62 @@ update pg_database set datcollate='POSIX.UTF-8', datctype='POSIX.UTF-8' where da
 After that rebuild of your string index. But not guarantee that will be ok.
 
 A collation is a set of rules about how a set of objects should be ordered. PostgreSQL currently only supports one collation at a time, as fixed by the LC_COLLATE variable at the time the database cluster is initialised.
+
+
+
+
+
+#### Show collation for all column and index in table
+* https://stackoverflow.com/questions/56934368/collation-in-postgresql-db-level-table-level-column-level
+
+The collation of a column is stored in the attcollation of the column's pg_attribute row. A value of 100 signifies the “default collation”, which is the database collation stored in pg_database.
+
+This is a way to find the collation of all columns for a table:
+```
+WITH defcoll AS (
+   SELECT datcollate AS coll
+   FROM pg_database
+   WHERE datname = current_database()
+)
+SELECT a.attname,
+       CASE WHEN c.collname = 'default'
+            THEN defcoll.coll
+            ELSE c.collname
+       END AS collation
+FROM pg_attribute AS a
+   CROSS JOIN defcoll
+   LEFT JOIN pg_collation AS c ON a.attcollation = c.oid
+WHERE a.attrelid = 'test1c'::regclass
+  AND a.attnum > 0
+ORDER BY attnum;
+
+ attname | collation 
+---------+-----------
+ id      | 
+ content | C
+(2 rows)
+```
+For indexes, the collations are stored in the column pg_index.indcollation:
+```
+WITH defcoll AS (
+   SELECT datcollate AS coll
+   FROM pg_database
+   WHERE datname = current_database()
+)
+SELECT icol.pos,
+       CASE WHEN c.collname = 'default'
+            THEN defcoll.coll
+            ELSE c.collname
+       END AS collation
+FROM pg_index AS i
+   CROSS JOIN unnest(i.indcollation) WITH ORDINALITY AS icol(coll, pos)
+   CROSS JOIN defcoll
+   LEFT JOIN pg_collation AS c ON c.oid = icol.coll
+WHERE i.indexrelid = 'idx_test'::regclass
+ORDER BY icol.pos;
+
+ pos | collation 
+-----+-----------
+   1 | C
+(1 row)
+```
