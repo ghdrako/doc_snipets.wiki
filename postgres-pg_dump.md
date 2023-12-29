@@ -5,7 +5,7 @@
 ```
 pg_dump -f users.sql -t forum.users -t forum.user_pk_seq forumdb
 ```
-``-T`` - what table include
+``-T`` - what table exclude
 ```
 pg_dump -f users.sql -T forum.users -T forum.user_pk_seq forumdb
 ```
