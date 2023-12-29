@@ -45,9 +45,15 @@ $ PGCLIENTENCODING=<YOUR_OLD_ENCODING psql> -f your_database.sql your_database
 * https://www.postgresql.org/docs/current/charset.html
 * https://www.postgresql.org/docs/current/locale.html
 * https://www.postgresql.org/docs/current/collation.html
+* https://www.postgresql.org/docs/current/sql-createcollation.html
 * https://pgpedia.info/l/lc_collate.html
 * https://www.postgresql.org/docs/current/multibyte.html
 
+Collations in PostgreSQL are available depending on operating system support.
+```
+$ locale -a
+select * from pg_collation;
+```
 LC_COLLATE and LC_CTYPE settings of a database cannot be changed after its creation.
 LC_COLLATE affects comparisons between strings. In practice, the most visible effect is the sort order. 
 
@@ -58,6 +64,28 @@ The locale settings influence the following SQL features:
 * Pattern matching operators (LIKE, SIMILAR TO, and POSIX-style regular expressions); locales affect both case insensitive matching and the classification of characters by character-class regular expressions
 * The to_char family of functions
 * The ability to use indexes with LIKE clauses
+
+
+<html><body>
+<!--StartFragment--><p style="margin-top: 30px">Locale support is initialized when the 
+database is created. After that, you can no longer change the locale, 
+because the default collation selects LC_COLLATE and LC_CTYPE values are
+ specified at database creation time. Appropriate language settings are 
+defined in the below subcategories.</p>
+
+
+LC_COLLATE | String sort order
+Name | Desc
+-- | --
+LC_CTYPE | Character classification (What is a letter? Its upper-case equivalent?)
+LC_MESSAGES | Language of messages
+LC_MONETARY | Formatting of currency amounts
+LC_NUMERIC | Formatting of numbers
+LC_TIME | Formatting of dates and times
+
+
+
+
 
 Example from utf8 database
 ```
