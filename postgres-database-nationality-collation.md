@@ -74,9 +74,10 @@ because the default collation selects LC_COLLATE and LC_CTYPE values are
 defined in the below subcategories.</p>
 
 
-LC_COLLATE | String sort order
+
 Name | Desc
 -- | --
+LC_COLLATE | String sort order
 LC_CTYPE | Character classification (What is a letter? Its upper-case equivalent?)
 LC_MESSAGES | Language of messages
 LC_MONETARY | Formatting of currency amounts
