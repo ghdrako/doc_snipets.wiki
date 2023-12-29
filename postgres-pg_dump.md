@@ -1,3 +1,6 @@
+* [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
+
+
 ``-t`` - what table include
 ```
 pg_dump -f users.sql -t forum.users -t forum.user_pk_seq forumdb
