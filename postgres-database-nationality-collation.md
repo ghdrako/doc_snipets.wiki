@@ -1,3 +1,6 @@
+* https://learnsql.com/blog/collations-in-postgresql/
+
+
 ```
 CREATE DATABASE ebkdb WITH OWNER postgres ENCODING 'UTF8' LC_COLLATE = 'pl_PL.UTF-8' LC_CTYPE = 'pl_PL.UTF-8' TEMPLATE template0;
 ```
