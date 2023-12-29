@@ -54,7 +54,7 @@ Collations in PostgreSQL are available depending on operating system support.
 $ locale -a
 select * from pg_collation;
 ```
-LC_COLLATE and LC_CTYPE settings of a database cannot be changed after its creation.
+LC_COLLATE and LC_CTYPE settings of a database **cannot be changed after its creation**.
 LC_COLLATE affects comparisons between strings. In practice, the most visible effect is the sort order. 
 
 
@@ -65,15 +65,7 @@ The locale settings influence the following SQL features:
 * The to_char family of functions
 * The ability to use indexes with LIKE clauses
 
-
-<html><body>
-<!--StartFragment--><p style="margin-top: 30px">Locale support is initialized when the 
-database is created. After that, you can no longer change the locale, 
-because the default collation selects LC_COLLATE and LC_CTYPE values are
- specified at database creation time. Appropriate language settings are 
-defined in the below subcategories.</p>
-
-
+Locale support is initialized when the  database is created. After that, you can no longer change the locale, because the default collation selects LC_COLLATE and LC_CTYPE values are  specified at database creation time. Appropriate language settings are  defined in the below subcategories.
 
 Name | Desc
 -- | --
@@ -83,6 +75,55 @@ LC_MESSAGES | Language of messages
 LC_MONETARY | Formatting of currency amounts
 LC_NUMERIC | Formatting of numbers
 LC_TIME | Formatting of dates and times
+
+#### Set Collation for a Database
+```
+CREATE DATABASE polish_database  LC_COLLATE 'pl_PL.UTF-8' LC_CTYPE 'pl_PL.UTF-8'; -- error because the new database is created as a clone of the standard system database template1, which may contain encoding-specific or locale-specific data, whereas template0 doesn’t.
+CREATE DATABASE polish_database TEMPLATE template0 LC_COLLATE 'pl_PL.UTF-8' LC_CTYPE 'pl_PL.UTF-8';
+```
+
+#### Set Collation for a Table
+It’s possible to set collation for each column using COLLATE clause. If the clause is omitted, the collation is the default for the new column type.
+```
+Create table collated_polish (some_text text collate "pl_PL.utf8");
+```
+
+#### Create collation 
+When we don’t have the appropriate collation  when doing initdb, but we do have the appropriate locale intalled on the system, we need to create a collation:
+```
+Create collation ru (locale = "ru_RU.utf8");
+```
+After that the collation will be added to the ``pg_collation`` table.
+
+#### Set Collation for the Column:
+```
+CREATE TABLE dictionary (
+   a text COLLATE "fr_FR",
+   b text COLLATE "pl_PL",
+   c text COLLATE "de_DE",
+     ...
+   ...
+);
+```
+
+#### Changing the Definition of Collation
+PostgreSQL provides the ALTER COLLATION statement which can:
+* change the name of collations
+```
+ALTER COLLATION collation_name RENAME TO new_name;
+```
+* change the owner of collations
+```
+ALTER COLLATION collation_name OWNER TO new_owner;
+```
+* change the schema of collations
+```
+ALTER COLLATION collation_name SET SCHEMA new_schema
+```
+Example
+```
+ALTER COLLATION “ru_RU” RENAME TO russian
+```
 
 
 
