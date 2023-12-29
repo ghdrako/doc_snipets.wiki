@@ -1,1 +1,17 @@
 https://severalnines.com/blog/pgrestore-alternatives-postgresql-backup-and-automatic-recovery-clustercontrol/
+
+**pg_dump** creates a portable file format that can be used to transfer data between different PostgreSQL installations or even between different database management systems.
+
+**pg_restore** is a PostgreSQL utility that restores a backup file created by pg_dump or a similar tool. It reads the SQL statements from the backup file and applies them to a new or existing database, creating a copy of the original database. pg_restore can be used to restore the entire database, specific tables or schemas, or even individual records.
+
+#### Restore to existing database
+```
+pg_restore -d target_database /path/to/the/backup.dbbackup
+```
+* `-d`: specifies the target database to restore to. By default, pg_restore creates a new database with the same name as the original database.
+* `-F`: specifies the backup format. The default format is plain text (`-Fp`), but you can also use binary (`-Fc`) or directory (`-Fd`) formats.
+
+If you are certain that there is no data of any value in the target database (which will be deleted by the following command) try:
+```
+sudo -u postgres pg_restore --create --clean -d postgres /path/to/dbbackup.sql
+```
