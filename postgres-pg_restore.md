@@ -12,6 +12,8 @@ pg_restore -d target_database /path/to/the/backup.dbbackup
 * `-d` ``--dbname``: specifies the target database to restore to. By default, pg_restore creates a new database with the same name as the original database.
 * `-F`: specifies the backup format. The default format is plain text (`-Fp`), but you can also use binary (`-Fc`) or directory (`-Fd`) formats.
 
+
+#### Restore to recreated identical database
 If you are certain that there is no data of any value in the target database (which will be deleted by the following command) try:
 ```
 sudo -u postgres pg_restore --create --clean -d postgres /path/to/dbbackup.sql
