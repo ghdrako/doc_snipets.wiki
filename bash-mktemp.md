@@ -1,5 +1,6 @@
 * https://www.baeldung.com/linux/mktemp-command
 * https://www.gnu.org/software/autogen/mktemp.html
+* https://www.tutorialspoint.com/unix_commands/mktemp.htm
 
 #### create unique temporary files
 ```
