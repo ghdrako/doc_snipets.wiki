@@ -1,6 +1,13 @@
 * https://www.putorius.net/using-trap-to-exit-bash-scripts-cleanly.html
 * http://redsymbol.net/articles/bash-exit-traps/
 
+
+```
+trap [options] "[arguments]" [signals]
+```
+**Arguments** are the commands trap executes upon detecting a signal. Unless the command is only one word, it should be enclosed with quotation marks `" "`. If the argument contains more than one command, separate them with a semicolon `;`.
+
+
 #### Perform necessary cleanup operations in all situation
 pseudo-signal provided by bash, called `EXIT`, that you can [trap](http://www.gnu.org/software/bash/manual/bashref.html#index-trap); commands or functions trapped on it will execute when the script exits for any reason.
 
