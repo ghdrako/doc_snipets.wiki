@@ -22,3 +22,16 @@ sudo -u postgres pg_restore --create --clean -d postgres /path/to/dbbackup.sql
 
 * `–c` `--clean` : remove database objects before recreating them
 * `-C` `--create` : construct a database before restoring it
+
+
+
+```
+psql "sslmode=verify-ca sslrootcert=server-ca.pem sslcert=client-cert.pem sslkey=client-key.pem hostaddr=<ip> port=5432 user=postgres dbname=postgres"
+pg_dump "sslmode=verify-ca sslrootcert=server-ca.pem sslcert=client-cert.pem sslkey=client-key.pem hostaddr=10.223.208.206 port=5432 user=ebkadm dbname=ebkdb" --format=custom \
+--no-owner \
+--no-acl \
+ > ebkdb.dmp
+
+
+pg_restore -d "sslmode=verify-ca sslrootcert=server-ca.pem sslcert=client-cert.pem sslkey=client-key.pem hostaddr=<ip> port=5432 user=ebkadm dbname=ebkdb"  ebkdb.dmp
+```
