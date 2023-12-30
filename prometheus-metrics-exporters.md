@@ -181,7 +181,16 @@ Prometheus exporter for hardware and OS metrics exposed by *NIX kernels, written
 #### Blackbox exporter
 The blackbox exporter allows blackbox probing of endpoints over HTTP, HTTPS, DNS, TCP and ICMP.
 * https://github.com/prometheus/blackbox_exporter
+* https://www.opsramp.com/guides/prometheus-monitoring/prometheus-blackbox-exporter/
 * Download: https://prometheus.io/download/#blackbox_exporter
+
+#### Database exporters
+* [Oracle DB Exporter](https://github.com/iamseth/oracledb_exporter)
+* [PgBouncer exporter](https://github.com/prometheus-community/pgbouncer_exporter)
+* [PostgreSQL exporter](https://github.com/prometheus-community/postgres_exporter)
+* [MySQL router exporter](https://github.com/rluisr/mysqlrouter_exporter)
+* [MySQL server exporter](https://github.com/prometheus/mysqld_exporter) (official)
+* [SQL exporter](https://github.com/burningalchemist/sql_exporter)
 
 #### Third-party exporters
 https://prometheus.io/docs/instrumenting/exporters/#third-party-exporters
