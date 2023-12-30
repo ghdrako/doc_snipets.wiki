@@ -1,3 +1,14 @@
+SRE is an engineering function that can also be described as a specific
+implementation of DevOps that focuses specifically on building and
+running reliable systems, whereas DevOps is a set of practices that is
+more broadly focused on bringing the traditional Dev and Ops functions
+closer together. _SRE implements DevOps._
+
+SRE is fully automated, with zero manual interaction, treating every single change to any of its components (again referring to any changes to infrastructure, monitoring, testing, and so on) as a release. Every change is done via a pipeline, in a version-controlled and tested manner. If a release fails, or a production issue is observed and traced back to a change, you can simply roll back your changes to the previously known, healthy state. It is treated as any other software release allows the Dev teams to take on more responsibility and take part in Ops, almost fully blurring the line between the Dev and Ops functions. Ultimately, this creates a You build it, you run it culture – which makes “end-to-end” ownership possible.
+
+
+
+
 Principle behind DevOps
 DevOps, as a transformative approach to software development and IT
 operations, is anchored in several core principles that collectively aim
