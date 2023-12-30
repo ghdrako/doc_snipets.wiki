@@ -187,7 +187,7 @@ The blackbox exporter allows blackbox probing of endpoints over HTTP, HTTPS, DNS
 #### Database exporters
 * [Oracle DB Exporter](https://github.com/iamseth/oracledb_exporter)
 * [PgBouncer exporter](https://github.com/prometheus-community/pgbouncer_exporter)
-* [PostgreSQL exporter](https://github.com/prometheus-community/postgres_exporter)
+* [PostgreSQL exporter](https://github.com/prometheus-community/postgres_exporter) 
 * [MySQL router exporter](https://github.com/rluisr/mysqlrouter_exporter)
 * [MySQL server exporter](https://github.com/prometheus/mysqld_exporter) (official)
 * [SQL exporter](https://github.com/burningalchemist/sql_exporter)
