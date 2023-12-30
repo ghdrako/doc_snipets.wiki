@@ -90,7 +90,32 @@ variable "location" {
 A collection type allows multiple values of one other type to be grouped together as a single value. The type of value within a collection is called its element type. 
 
 * **Lists**
-list(...): a sequence of values identified by consecutive whole numbers starting with zero. Every element of the list must be the same type.
+Lists in Terraform allow you to define ordered collections of values.
+`list(...)`: a sequence of values identified by consecutive whole numbers starting with zero. Every element of the list must be the same type.
+
+##### Defining a List 
+```
+variable "datastore_clusters" {
+  description = "Names of VMware datastore clusters"
+  type = list(string)
+}
+```
+##### Assigning Values to the List
+```
+datastore_clusters = ["cluster1", "cluster2", "cluster3"]
+```
+##### Accessing List Values
+```
+resource "vsphere_virtual_machine" "example_vm" {
+  name = "web-server"
+  datastore_cluster = var.datastore_clusters[1]
+  # ... other configuration options
+}
+```
+
+
+
+
 ```
 ["a", "b", "c"]
 
@@ -102,6 +127,44 @@ list(...): a sequence of values identified by consecutive whole numbers starting
 
 * **Maps**
 
+##### Defining a Map
+```
+variable "vm_config" {
+  description = "Configuration details of VMware virtual
+  machines"
+  type = map
+}
+```
+##### Assigning Values to the Map
+```
+vm_config = {
+  "web-server" = {
+    cpu_count = 2
+    memory_size = 4096
+    disk_size = 20
+  }
+  "database-server" = {
+    cpu_count = 4
+    memory_size = 8192
+    disk_size = 100
+  }
+}
+```
+##### Accessing Map Values
+```
+resource "vsphere_virtual_machine" "example_vm" {
+  name = "web-server"
+  cpu_number = var.vm_config["web-server"]["cpu_count"]
+  memory = var.vm_config["web-server"]["memory_size"]
+  disk_size = var.vm_config["web-server"]["disk_size"]
+  # ... other configuration options
+}
+
+##### Dynamically Populating Maps
+Maps can be dynamically populated using interpolation and other
+Terraform features. For instance, you can use a loop to iterate over a list
+and generate a map with dynamic values based on specific criteria or
+conditions.
 Maps can be made with braces ({}) and colons (:) or equals signs (=): 
 ```
 { "foo": "bar", "bar": "baz" }
