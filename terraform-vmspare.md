@@ -1,1 +1,0 @@
-* https://github.com/sumitbhatia1986/Terraform-VMware-ReverseEngineering/blob/main/Sample_Config_File
