@@ -1,7 +1,28 @@
 * https://opentofu.org/
 
-
+#### Terraform Core
 **Terraform Core** - uses RPCs to communicate with Terraform plugins and offers multiple ways to discover and load plugins for use.
+
+The Terraform core is open-source code and hosted at (https://github.
+com/hashicorp/Terraform). It is a consistently compiled list of binary files
+written in the Go programming language. These compiled binary files are
+called the Terraform CLI. The CLI uses RPCs to communicate with the
+Terraform plugins and offers multiple ways to discover and load plugins
+for use. The following are the key functions of the Terraform core:
+* It simulates infrastructure as a code (IaC). It enables the reading and interpolation of configuration files and Terraform modules.
+* It manages the state of Terraform managed resources.
+* It builds a dependency graph from the Terraform configuration and walks this graph to generate Terraform plans, refresh state, and more.
+* It executes the Terraform plan.
+* It communicates with plugins via RPCs.
+
+Terraform core interacts with the providers over RPCs include Diff(),Apply(), Refresh(), etc.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/02e0d5cd-8f31-457a-a4fd-a29c2e113344)
+
+
+#### Terraform plugins
+Terraform plugins contain key components known as _providers_ and _provisioners_. Providers are code written by developers in the Go programming language. These are executable binaries that are invoked by the Terraform core using the RPCs. Terraform provisioners allow the remote execution of custom code directly on the supported platform. Each plugin exposes an implementation of a specific service such as Azure, GCP, VMware, etc.
+
+
 
 **Terraform plugins** - All providers and provisioners are plugins that are defined in the Terraform configuration file. Both are executed as separate processes and communicate with the main Terraform binary via an RPC interface. Terraform has many built-in provisioners, while providers are added dynamically as and when required. 
 
