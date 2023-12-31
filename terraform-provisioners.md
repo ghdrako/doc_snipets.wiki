@@ -80,6 +80,7 @@ resource "google_compute_instance" "vm_instance" {
 ```
 
 ##### Use an External Provisioner
+* https://github.com/ghdrako/doc_snipets/wiki/terraform-null-resource
 Use an external provisioner to run a script on the deployed VM. In this case, we’re using the local-exec provisioner, which runs a
 script on the machine running Terraform. You can use an appropriate
 provisioner based on your use case.
