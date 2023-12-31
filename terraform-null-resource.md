@@ -8,7 +8,7 @@ Actions that are done inside a null_resource are nto managed by Terraform. If yo
 
 
 ### Example
-Trigger argument allowes us to specyfy arbitrary set of values that when change , will cause a resource to be replaced. In this examle when instanses id will change then "remote-exec" provide will be re-run on instances of the cluster required reprovisioning. In bootstrap script run on any instance onf the cluster.
+`Trigger` argument allowes us to specyfy arbitrary set of values that when change , will cause a resource to be replaced. In this examle when instanses id will change then "remote-exec" provide will be re-run on instances of the cluster required reprovisioning. In bootstrap script run on any instance onf the cluster.
 ```
 resource "aws_instance" "prod_cluster" {
   count = 4
