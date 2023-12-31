@@ -35,6 +35,34 @@ Defined an object named self that represents the provisioner's parent resource a
 * file provisioner
 
 * remote-exec provisioner
+```
+provider "vsphere" {
+  user = var.vsphere_username
+  password = var.vsphere_password
+  vsphere_server = var.vsphere_server
+  allow_unverified_ssl = true
+}
+resource "vsphere_virtual_machine" "example_vm" {
+  name = "my-vm"
+  resource_pool_id = data.vsphere_resource_pool.pool.id
+  datastore_id = data.vsphere_datastore.datastore.id
+  template_uuid = data.vsphere_virtual_machine.template.id
+  num_cpus = 2
+  memory = 4096
+  network_interface {
+    network_id = data.vsphere_network.network.id
+  }
+  provisioner "remote-exec" {
+    inline = [
+      "echo 'Hello, Provisioner!'",
+      "echo 'This is an example of an inline provisioner.'",
+      "echo 'You can run custom scripts or commands here.'",
+    ]
+  }
+}
+```
+
+
 
 
 The local-exec provisioner executes a command locally on the machine running Terraform, not the VM instance itself. You're using this provisioner versus the others so we don't have to worry about specifying any [connection info](https://www.terraform.io/docs/provisioners/connection.html) right now.
@@ -50,6 +78,36 @@ resource "google_compute_instance" "vm_instance" {
   # ...
 }
 ```
+
+##### Use an External Provisioner
+Use an external provisioner to run a script on the deployed VM. In this case, we’re using the local-exec provisioner, which runs a
+script on the machine running Terraform. You can use an appropriate
+provisioner based on your use case.
+```
+resource "null_resource" "configure_vm" {
+  triggers = {
+    vm_id = vsphere_virtual_machine.my_vm.id
+  }
+  provisioner "local-exec" {
+    command = "powershell -Command \".\\join_domain.ps1\""
+  }
+  depends_on = [vsphere_virtual_machine.my_vm]
+} 
+```
+```
+# PowerShell script to join a Windows VM to a domain
+$domain = "example.com"
+$username = "admin"
+$password = "password"
+Add-Computer -DomainName $domain -Credential (Get-Credential
+-UserName $username -Password $password)
+```
+
+
+
+
+
+
 
 Terraform treats provisioners differently from other arguments. Provisioners only run when a resource is created, but adding a provisioner does not force that resource to be destroyed and recreated.
 
