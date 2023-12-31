@@ -64,6 +64,55 @@ When configuring a backend for the first time (moving from no defined backend to
 
 To be extra careful, we always recommend that you also manually back up your state. You can do this by simply copying your terraform.tfstate file to another location. The initialization process should also create a backup, but it never hurts to be safe!
 
+#### terraform state command
+
+The terraform state command provides a set of subcommands that
+allow you to interact with the Terraform state in various ways.
+##### a) Move/rename modules:
+Use terraform state mv to move or rename
+modules within your state file. This is helpful when
+refactoring your infrastructure without losing
+existing state data.
+Here’s an example of moving a resource within the
+state file:
+```
+terraform state mv aws_instance.example aws_instance.new_example
+```
+##### b) Safely remove resources from the state:
+The terraform state rm command is useful for
+safely removing resources from the state file without
+destroying them in the actual infrastructure. This
+can help when you need to remove a resource from
+management by Terraform.
+Here’s an example of removing a resource from
+the state:
+```
+terraform state rm aws_security_group.example
+```
+
+##### c) Pull remote state:
+The terraform state pull command allows you
+to observe the current remote state without making
+any changes. It is useful for retrieving the state data
+stored in remote backends like S3.
+Here’s an example of pulling the remote state:
+```
+terraform state pull
+```
+##### d) List and show resources:
+The terraform state list and terraform state
+show commands provide detailed information
+about the resources managed by Terraform. These
+commands help in debugging and understanding
+your infrastructure state.
+Here’s an example of listing resources and showing
+details:
+```
+terraform state list
+terraform state show aws_instance.example
+```
+
+
 
 All terraform state subcommands that modify the state write backup files. The path of these backup file can be controlled with -backup.
 
