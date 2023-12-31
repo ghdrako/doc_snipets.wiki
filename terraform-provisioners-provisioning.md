@@ -19,6 +19,7 @@ Terraform supports two types of provisioners.
 * Inline provisioners: Inline provisioners are defined directly within the Terraform configuration file.
 * External provisioners: External provisioners are separate scripts or commands executed by Terraform.
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/ff53a0d8-0015-4222-a2fb-f435624739a4)
 
 
 *  local-exec provisioner
@@ -33,6 +34,18 @@ resource "aws_instance" "example" {
 Defined an object named self that represents the provisioner's parent resource and has the ability to extract all of that resource's attributes. In our case, we have defined self.public_ip, which is referencing aws_instance's public_ip attribute.
 
 * file provisioner
+File provisioners provide a way to copy required files or artifacts from
+the host machine where Terraform is running to the target resources that
+Terraform is creating or modifying. File provisioners come in handy when
+you want to transport certain script files, configuration files, artifacts, etc.,
+in the form of JAR files or binaries. These file provisioners can talk to the
+destination resource when the resource is created or boots for the first
+time. File provisioners create a connection block between the Terraform
+host and destination resource to transfer the required files or scripts.
+
+
+
+
 
 * remote-exec provisioner
 ```
