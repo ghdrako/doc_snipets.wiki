@@ -10,10 +10,6 @@ Bringing existing infrastructure under Terraform’s control involves five main 
 * Review the Terraform plan to ensure that the configuration matches the expected state and infrastructure.
 * Apply the configuration to update your Terraform state.
 
-
-
-
-
 ```
 terraform import [options] ADDRESS ID
 terraform import -var project=${PROJECT_ID} google_storage_bucket.media ${PROJECT_ID}-media
@@ -61,6 +57,6 @@ Reverse enginiering steps in terraform:
 1. Use the VMware MOB as a source of truth to get the point-in-time values of the VM object (https://<Vcenter FQDN>/mob).
 2. Identify the key mandatory and optional objects for a typical VMware environment. These are key for our reverse-engineering approach.
 3. Write an import logic script to programmatically fetch these object values from the MOB and create a file in a specified format (HCL or JSON) using these objects, which Terraform can understand.The file that is generated in this step is called a configuration file.
-  * https://github.com/sumitbhatia1986/Terraform-VMware-ReverseEngineering/blob/main/MOB_walkthrough.py
+    * https://github.com/sumitbhatia1986/Terraform-VMware-ReverseEngineering/blob/main/MOB_walkthrough.py
 4. Do a `terraform import` with the configuration file and validate if the import was successful.
 5. After a successful import, perform a change on the VMware VM leveraging Terraform automation by changing one of the parameters in the configuration file.
