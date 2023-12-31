@@ -36,3 +36,49 @@ resource "null_resource" "prod_cluster" {
 
 ```
  
+
+
+
+```
+#aws instance creation
+resource "aws_instance" "os1" {
+  ami           = "ami-010aff33ed5991201"
+  instance_type = "t2.micro"
+  security_groups =  [ "launch-wizard-3" ]
+   key_name = "mykey1122"
+  tags = {
+    Name = "TerraformOS"
+  }
+}
+
+
+#IP of aws instance retrieved
+output "op1"{
+value = aws_instance.os1.public_ip
+}
+
+
+#IP of aws instance copied to a file ip.txt in local system
+resource "local_file" "ip" {
+    content  = aws_instance.os1.public_ip
+    filename = "ip.txt"
+}
+
+
+#connecting to the Ansible control node using SSH connection
+resource "null_resource" "nullremote1" {
+depends_on = [aws_instance.os1] 
+connection {
+	type     = "ssh"
+	user     = "root"
+	password = "${var.password}"
+    	host= "${var.host}" 
+}
+#copying the ip.txt file to the Ansible control node from local system
+provisioner "file" {
+    source      = "ip.txt"
+    destination = "/root/ansible_terraform/aws_instance/ip.txt"
+  		   }
+}
+
+```
