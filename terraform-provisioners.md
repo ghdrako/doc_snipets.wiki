@@ -13,7 +13,7 @@ There are many Linux OS images, such as Red Hat, Ubuntu, and SUSE, that have an 
 
 In addition to the remote-exec provisioner, there are also configuration management provisioners for Chef, Puppet, Salt, and so on. They allow you to bootstrap the virtual machine to use your config manager of choice. One of the best alternatives is to create a custom image with the config manager software already installed and get it to register with your config management server at bootup using one of the data loading options mentioned in the previous paragraph. 
 
-###Terraform provisioner types:
+### Terraform provisioner types:
 *  local-exec provisioner
 ````
 resource "aws_instance" "example" {
