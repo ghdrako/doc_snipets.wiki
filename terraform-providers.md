@@ -1,3 +1,39 @@
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/b6a5e1c2-9edf-48a3-82d8-927fefa0ac37)
+Terraform today supports multiple providers and more than
+800 provider binaries. To manage these multiple provider binaries,
+HashiCorp would need to manage each of them. This would be difficult.
+Instead, HashiCorp has made the Terraform architecture an extensible
+architecture. This means the respective platforms provide support with
+Terraform core and maintain their own provider plugins and as well as life
+cycle of these provider plugins. Terraform offers the “provider SDK,” which
+is a software development kit that defines how the Terraform core interacts
+with the plugins that are to be written by a specific platform that wants
+to support Terraform. Further, to support the writing of providers (which
+are specific to each platform), Terraform offers “Terraform-provider-
+scaffolding,” which is a code repository that provides a template defining
+how a provider should be written. This template contains the following:
+* A resource and a data source (internal/provider/)
+* Examples (examples/) and generated documentation (docs/)
+* Miscellaneous meta files
+This template provided by HashiCorp contains boilerplate code that
+you will need to edit to create your own Terraform provider. Once the
+Terraform provider is written, the platform vendor needs to publish in
+the Terraform registry maintained by HashiCorp so that the provider is
+available to a wide audience.
+
+There are two main components of the Terraform architecture: 
+* the Terraform core and 
+* Terraform plugins.
+The Terraform core interacts with plugins over remote procedure calls
+(RPCs) and offers multiple ways to discover and load plugins for further
+interaction with the destination platform. It’s the Terraform plugins that
+enable Terraform to expose an implementation for a specific service such
+as support on Azure, VMware, GCP, etc.
+
+
+
+
 ### List providers
 https://registry.terraform.io/namespaces/hashicorp
 
@@ -9,8 +45,6 @@ Typy:
 * official - stworzeni przez hashicorp
 * partner - stworzeni przez wlasciceli technologi np Alibaba Cloud - troszke gorzej udokumentowani
 * Community - na podstawie sdk oferowanego przez hashicorpa przez community 
-
-
 
 ### Use provider
 * add a required_providers block to your code to specify which provider you want to use
