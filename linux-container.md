@@ -10,5 +10,6 @@ The [OCI (Open Container Initiative)](https://opencontainers.org/) was then crea
 
 Today container runtimes are often divided into two categories - low-level (runc, gVisor, Firecracker) and high-level (containerd, Docker, CRI-O, podman).
 
-
+##### Container registry
+* Quay.io
 
