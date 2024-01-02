@@ -13,3 +13,5 @@ Today container runtimes are often divided into two categories - low-level (runc
 ##### Container registry
 * Quay.io
 
+##### Build container from scrach
+* https://hub.docker.com/_/scratch
