@@ -17,3 +17,6 @@ described as a reference implementation) along with tools to help inject logic i
 OpenTelemetry Collector is a stand-alone service provided by OpenTelemetry. It can be used as a telemetry-processing system with a lot of flexible configurations to collect and manage telemetry data.
 
 It can understand different data formats and send it to different backends, making it a versatile tool for building observability solutions.
+
+
+APM (Application Performance Monitoring) 
