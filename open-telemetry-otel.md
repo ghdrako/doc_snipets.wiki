@@ -24,3 +24,6 @@ It can understand different data formats and send it to different backends, maki
 
 #### Reciver
 * https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver
+
+#### Exporter
+* https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter
