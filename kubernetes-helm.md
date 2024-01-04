@@ -1,3 +1,5 @@
+* https://helm.sh/docs/chart_best_practices/templates/#helm
+
 Helm Chart Repository
 
 
