@@ -1,3 +1,5 @@
+* https://opentelemetry.io/docs/
+
 * https://opentelemetry.io/docs/concepts/components/
 The heart of OTel is the OpenTelemetry Protocol (OTLP), which details the data structures, encoding, and transmission of the telemetry data. Currently, OTLP supports transmission using HTTP and gRPC in a synchronous manner. HTTP supports JSON representation and the binary, compressed format that can be created using Protobuf.
 OTel, as a project, goes far beyond just defining the OTLP to provide implementations of the functionality described in the standard (sometimes
