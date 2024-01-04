@@ -1,6 +1,7 @@
 * https://opentelemetry.io/docs/
 
 * https://opentelemetry.io/docs/concepts/components/
+* https://signoz.io/blog/opentelemetry-postgresql-metrics-monitoring/
 
 OpenTelemetry is a set of APIs, SDKs, libraries, and integrations aiming to standardize the generation, collection, and management of telemetry data(logs, metrics, and traces). It is backed by the Cloud Native Computing Foundation and is the leading open-source project in the observability domain.
 
