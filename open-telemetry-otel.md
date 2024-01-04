@@ -1,7 +1,7 @@
 * https://opentelemetry.io/docs/
 
 * https://opentelemetry.io/docs/concepts/components/
-* https://signoz.io/blog/opentelemetry-postgresql-metrics-monitoring/
+* https://gethelios.dev/opentelemetry-a-full-guide/
 
 OpenTelemetry is a set of APIs, SDKs, libraries, and integrations aiming to standardize the generation, collection, and management of telemetry data(logs, metrics, and traces). It is backed by the Cloud Native Computing Foundation and is the leading open-source project in the observability domain.
 
@@ -19,4 +19,8 @@ OpenTelemetry Collector is a stand-alone service provided by OpenTelemetry. It c
 It can understand different data formats and send it to different backends, making it a versatile tool for building observability solutions.
 
 
-APM (Application Performance Monitoring) 
+#### APM (Application Performance Monitoring) 
+
+
+#### Reciver
+* https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver
