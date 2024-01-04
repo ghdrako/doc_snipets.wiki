@@ -11,7 +11,8 @@ The heart of OTel is the **OpenTelemetry Protocol (OTLP)**, which details the da
 OTel, as a project, goes far beyond just defining the OTLP to provide implementations of the functionality described in the standard (sometimes
 described as a reference implementation) along with tools to help inject logic into applications so that we can quickly get data applications producing traces.
 
-#### Open Telemetry Collector
+#### Collector
+* https://opentelemetry.io/docs/collector/
 * https://signoz.io/blog/opentelemetry-collector-complete-guide/
 
 OpenTelemetry Collector is a stand-alone service provided by OpenTelemetry. It can be used as a telemetry-processing system with a lot of flexible configurations to collect and manage telemetry data.
