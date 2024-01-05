@@ -3,6 +3,9 @@
 
 * https://stackoverflow.com/questions/4804779/how-to-compare-data-between-two-databases-in-postgresql
 
+
+* [DBeaver](http://dbeaver.jkiss.org/) - you can select databases, tables, etc to compare with each other
+
 There are several tools out there:
 
 (note that most of these tools can only compare structure, but not data)
