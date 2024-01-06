@@ -1,0 +1,1 @@
+* https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins
