@@ -123,6 +123,30 @@ kubectl api-resources --api-group=extensions # All resources in the "extensions"
 
 
 ### Application Management
+* imperative - direct command
+```
+kubectl create deployment nginx-imperative --image=nginx -n test-imperative
+kubectl label namespace test-imperative namespace=imperative-apps
+kubectl delete deployment -n test-imperative nginx-imperative
+kubectl delete namespace test-imperative
+```
+* imperative - with config files
+```
+kubectl create -f namespace.yaml
+kubectl create -f deployment.yaml
+kubectl replace -f namespace.yaml
+```
+* declarative - with config files
+```
+kubectl apply -f declarative-files/namespace.yaml
+kubectl apply -f declarative-files/deployment.yaml
+```
+* declarative - with config folder
+```
+kubectl apply -f declarative-folder  # if resource depends on other get error - to fix run again
+```
+Note The apply command was initially implemented completely on the client side.But more recently, the apply logic moved to the server side; all
+objects have an apply method (from a REST API perspective, it is a PATCH method with an application/apply-patch+yaml content-type header), and it is enabled by default starting with version 1.16 (more on the subject here: https://kubernetes.io/docs/reference/using-api/server-side-apply/).
 
 #### Deployment
 ```
