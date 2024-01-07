@@ -145,7 +145,7 @@ kubectl apply -f declarative-files/deployment.yaml
 ```
 kubectl apply -f declarative-folder  # if resource depends on other get error - to fix run again
 ```
-Note The apply command was initially implemented completely on the client side.But more recently, the apply logic moved to the server side; all
+Note The ``apply`` command was initially implemented completely on the client side.But more recently, the apply logic moved to the server side; all
 objects have an apply method (from a REST API perspective, it is a PATCH method with an application/apply-patch+yaml content-type header), and it is enabled by default starting with version 1.16 (more on the subject here: https://kubernetes.io/docs/reference/using-api/server-side-apply/).
 
 #### Deployment
