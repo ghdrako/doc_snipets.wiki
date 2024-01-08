@@ -1,3 +1,6 @@
+* Linear programing
+* Mixed linear pprograming
+
 Solvers:
 * [Gurobi](https://www.gurobi.com/documentation/current/refman/threads.html)
 * [CPLEX](https://www.ibm.com/docs/en/icos/22.1.1?topic=parameters-parallel-mode-switch)
