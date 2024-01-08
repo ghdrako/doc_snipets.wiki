@@ -1,3 +1,10 @@
+Solvers:
+* [Gurobi](https://www.gurobi.com/documentation/current/refman/threads.html)
+* [CPLEX](https://www.ibm.com/docs/en/icos/22.1.1?topic=parameters-parallel-mode-switch)
+* [Octeract solver engine](https://octeract.gg/octeract-engine/) 
+* [HiGHS](https://ergo-code.github.io/HiGHS/dev/parallel/#Future-plans)
+
+
 #### Pymoo
 * https://ep2023.europython.eu/session/solving-multi-objective-constrained-optimisation-problems-using-pymoo
 #### OR-Tool
