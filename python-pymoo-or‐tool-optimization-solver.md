@@ -13,7 +13,8 @@ Solvers:
 #### OR-Tool
 * https://developers.google.com/optimization/introduction/python?hl=pl
 #### Gurobi
-* https://www.gurobi.com/https://www.0daydown.com/11/2000152.html
+* https://www.gurobi.com/
 #### Pyomo
+* http://www.pyomo.org/
 #### CP-Solver
 * https://developers.google.com/optimization/cp/cp_solver?hl=pl
