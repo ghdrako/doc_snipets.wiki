@@ -83,7 +83,9 @@ export HTTPLIB2_CA_CERTS=/usr/share/ca-certificates/extra/root_ca.crt
 gcloud init
 ```
 
-
+```
+gcloud config set project $MY_PROJECT_ID
+```
 
 
 ```
