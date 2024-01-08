@@ -1,3 +1,6 @@
+* https://www.solvermax.com/resources/links
+* https://www.solvermax.com/resources/models
+
 * Linear programing
 * Mixed linear pprograming
 
