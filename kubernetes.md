@@ -1,3 +1,5 @@
+* https://github.com/kubernetes
+* https://kubernetes.io/docs/home/
 * https://github.com/learnk8s/free-kubernetes
 
 
