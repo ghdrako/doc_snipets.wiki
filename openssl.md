@@ -10,6 +10,9 @@ The OpenSSL project used its BSD-style open source license until version 3.0. Si
 
 The concept of **OpenSSL operation implementation providers** was introduced. A **provider** is a unit of code that provides the implementation of cryptographic algorithms. The existing OpenSSL cryptography code will mostly be available via Default and Legacy providers. **Engines** are still supported in OpenSSL 3.0 but have been deprecated in favor of providers.
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/67f18c00-6cbe-497d-a22c-18762fa369ce)
+
+
 ### Kernel TLS(KTLS) - in OpenSSL 3.0 
 When using KTLS, an application can create a special
 TLS socket, similar to a TCP socket. OpenSSL then performs a
