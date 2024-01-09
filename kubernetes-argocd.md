@@ -13,6 +13,36 @@
 #### Wersje
 * https://argo-cd.readthedocs.io/en/stable/operator-manual/installation/#supported-versions
 
+Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes. One of the core components of Argo CD is called application controller, which in practice observes continuously the running applications and compares the current application state against the desired target state, for which the source of
+truth is a Git repository. The following uses cases are empowered with Argo CD:
+• Automated deployment: After any Git commit action, or CI pipeline run and a manual sync
+trigger, the Argo CD controller will push the desired state from the Git repository into the cluster
+in an automated manner. This is achieved while using the Argo Events automation framework
+(https://argoproj.github.io/argo-events/) or a manual user request.
+• Observability: Argo CD offers a UI, CLI, and Argo CD Notifications engine (https://
+argocd-notifications.readthedocs.io/en/stable/) with which we can
+identify whether the state of the application state is in sync with the desired state in Git.
+• Multi-tenancy: The ability to manage and deploy to multiple clusters with Role Based Access
+Control (RBAC) policies for authorization.
+The Argo project is a family of many tools, as you saw previously, which includes the following:
+* Argo CD (https://argoproj.github.io/cd )
+* Argo Rollouts (https://argoproj.github.io/rollouts)
+* Argo Events (https://argoproj.github.io/events)
+* Argo Workflows (https://argoproj.github.io/workflows)
+All of them are components are complementary to each other which form some of the great GitOps and DevOps cultures and practices.
+
+##### Argo CD reconciliation
+Argo CD, as described previously, has a duty to match the desired state described in a Git repository
+with the live state in the cluster and deliver it in the environment of our preference. This is called
+reconciliation, and Argo CD is in a reconciling loop from the Git repository to Kubernetes.
+
+Argo CD watches the Git repository  and compares them with the desired state in the cluster, which is
+called **sync status**.
+If Argo CD identifies any differences, then the templated files will be applied with
+`kubectl apply` and change accordingly the Kubernetes desired state, which can be automated
+or done manually. Also, Argo CD watches the live Kubernetes objects and compares them to the
+Kubernetes desired state, which is called the health status of the application.
+
 
 Argo GUI - trzeba autoryzacje dorobic  - DEX  Okta with SAML  z id  OIDC identity provider typu keyclock
 Argo Notify
