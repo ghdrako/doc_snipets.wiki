@@ -9,6 +9,7 @@
 * https://pyflo.net/
 * https://www.bitecode.dev/
 * [brandt bucher](https://github.com/brandtbucher) - [A JIT compiler for CPython](https://youtu.be/HxSHIpEQRjs),[adaptive interpreter](https://youtu.be/shQtrn1v7sQ)
+* https://tonybaloney.github.io/#blog
 
 
 
