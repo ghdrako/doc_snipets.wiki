@@ -161,6 +161,7 @@ curl http://$(gcloud compute instances list --filter=name:gcelab2 --format='valu
 gcloud compute scp <[[USER@]INSTANCE:]SRC...> <[[USER@]INSTANCE:]DEST>
 gcloud compute scp --recurse example-instance:~/narnia ~/wardrobe --zone=us-central1-a
 gcloud compute scp --project="my-gcp-project" --zone="us-east1-b" --recurse ~/foo-folder/ gcp-instance-name:~/
+D:\temp>gcloud compute scp --project=tst-biz-acp-gcp-pr --zone=europe-north1-a  --internal-ip acp-vm:/mnt/disks/sdb/ebkdb.dmp  .
 
 ```
 
