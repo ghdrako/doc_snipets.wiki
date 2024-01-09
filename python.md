@@ -8,6 +8,7 @@
 * https://docs.python.org/3.10/ - dokumentacja Pythona (wersja 3.10)
 * https://pyflo.net/
 * https://www.bitecode.dev/
+* [brandt bucher](https://github.com/brandtbucher) - [A JIT compiler for CPython](https://youtu.be/HxSHIpEQRjs),[adaptive interpreter](https://youtu.be/shQtrn1v7sQ)
 
 
 
