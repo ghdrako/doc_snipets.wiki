@@ -93,6 +93,19 @@ man openssl-pkey
 openssl list -cipher-algorithms # list supported algorithms
 ```
 
+
+
+`BEGIN RSA PRIVATE KEY` is **PKCS#1** and is just an RSA key. It is essentially just the key object from PKCS#8, but without the version or algorithm identifier in front. `BEGIN PRIVATE KEY` is **PKCS#8** and indicates that the key type is included in the key data itself. From the link:
+* https://stackoverflow.com/questions/20065304/differences-between-begin-rsa-private-key-and-begin-private-key
+* https://stackoverflow.com/questions/17733536/how-to-convert-a-private-key-to-an-rsa-private-key
+
+
+To Convert `BEGIN OPENSSH PRIVATE KEY` to `BEGIN RSA PRIVATE KEY`(make a backup key first because replace !!!):
+```
+ssh-keygen -p -m PEM -f ~/.ssh/id_rsa
+```
+
+
 #### Generating DSA Keys:
 ```
 openssl dsaparam -out DSA-PARAM.pem 1024  # Generate DSA Parameters File
