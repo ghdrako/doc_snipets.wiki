@@ -27,6 +27,7 @@ sudo mkfs.ext4 -m 0 -E lazy_itable_init=0,lazy_journal_init=0,discard /dev/DEVIC
 sudo mkdir -p /mnt/disks/MOUNT_DIR                                                     # create mount dir
 sudo mount -o discard,defaults /dev/DEVICE_NAME /mnt/disks/MOUNT_DIR                   # mount disk
 sudo chmod a+w /mnt/disks/MOUNT_DIR                                                    # configure permition to mounted disk
+sudo chmod a+rx /mnt/disks
 
 ```
 
