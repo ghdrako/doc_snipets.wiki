@@ -1,5 +1,5 @@
 * https://www.postgresql.org/docs/current/app-pgrestore.html
- * https://severalnines.com/blog/pgrestore-alternatives-postgresql-backup-and-automatic-recovery-clustercontrol/
+* https://severalnines.com/blog/pgrestore-alternatives-postgresql-backup-and-automatic-recovery-clustercontrol/
 
 **pg_dump** creates a portable file format that can be used to transfer data between different PostgreSQL installations or even between different database management systems.
 
