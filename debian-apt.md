@@ -1,3 +1,16 @@
+Clean cache
+```
+sudo apt clean
+```
+
+```
+sudo apt update
+```
+
+```
+deb [trusted=yes] https://myrepo/artifactory/ubuntu-virtual  stretch Release
+```
+
 ```
 sudo apt install ca-certificates
 ```
