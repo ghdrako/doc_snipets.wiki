@@ -190,3 +190,24 @@ touch /etc/apt/apt.conf.d/99verify-peer.conf \
 * Re-enable certificate verification
 * Edit the file above and remove the peer-verification bypass. If the file is now empty, you may delete it.
 
+#### Postgres 16 ubuntu 22
+* https://medium.com/@gembit.soultan/postgresql-16-or-other-new-release-version-installation-in-ubuntu-22-04-d94c9b26cdf2
+Default postgresql version in ubuntu 22.04 is version 14 (postgresql-14)
+* Install properties if not exist
+```
+$ sudo apt update && sudo apt upgrade -y
+$ sudo apt install software-properties-common apt-transport-https wget -y
+```
+* Add postgresql repository
+```
+sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+```
+* Add postgresql repository key
+```
+wget -qO- https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo tee /etc/apt/trusted.gpg.d/pgdg.asc &>/dev/null
+* Install 
+```
+sudo apt update
+sudo apt install postgresql-client -y
+psql --version
+```
