@@ -1,3 +1,9 @@
+Show release
+```
+lsb_release -a
+```
+
+
 Clean cache
 ```
 sudo apt clean
