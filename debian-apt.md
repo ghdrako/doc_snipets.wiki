@@ -117,6 +117,9 @@ This command creates a new file using the name provided in the last step and app
 sudo apt-clone restore [name].apt-clone.tar.gz
 ```
 
+#### Other
+
+
 Clean cache
 ```
 sudo apt clean
