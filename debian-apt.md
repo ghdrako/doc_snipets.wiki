@@ -1,4 +1,5 @@
 * https://www.linode.com/docs/guides/apt-package-manager/
+* https://linuxize.com/post/how-to-add-apt-repository-in-ubuntu/
 * https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/
 * https://wiki.postgresql.org/wiki/Apt
 * https://ubuntu.com/server/docs/databases-postgresql
@@ -92,13 +93,20 @@ apt search [string1] [string2]
 apt show [package]
 ```
 #### Adding Repositories
-A repository is a collection of packages (typically for a specific Linux distribution and version) that are stored on a remote system. This enables software distributors to store a package (including new versions) in one place and enable users to quickly install that package onto their system.
+A **repository** is a collection of packages (typically for a specific Linux distribution and version) that are stored on a remote system. This enables software distributors to store a package (including new versions) in one place and enable users to quickly install that package onto their system.
 
 Information about repositories that are configured on your system are stored within `/etc/apt/sources.list` or the directory `/etc/apt/sources.list.d/`. Repositories can be added manually by editing (or adding) a `sources.list` configuration file, though most repositories also require adding the GPG public key to APT’s keyring. To automate this process, it’s recommended to use the [add-apt-repository](http://manpages.ubuntu.com/manpages/focal/man1/add-apt-repository.1.html) utility.
 ```
 sudo add-apt-repository [repository]
 ```
 Once a repository has been added, you can update your package list and install the package.
+
+remove a previously enabled repository
+```
+sudo add-apt-repository --remove 'deb [arch=amd64] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.0 multiverse'
+```
+
+
 
 #### Cloning Packages to Another System
 1. Install apt-clone.
