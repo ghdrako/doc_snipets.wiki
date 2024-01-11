@@ -1,3 +1,10 @@
+* https://www.linode.com/docs/guides/apt-package-manager/
+* https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/
+* https://wiki.postgresql.org/wiki/Apt
+* https://ubuntu.com/server/docs/databases-postgresql
+
+
+
 Show release
 ```
 lsb_release -a
