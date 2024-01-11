@@ -2,7 +2,113 @@ Show release
 ```
 lsb_release -a
 ```
+[apt](http://manpages.ubuntu.com/manpages/impish/en/man8/apt.8.html): A newer end-user tool that consolidates the functionality of both apt-get and apt-cache.
 
+#### Installing Packages
+```
+sudo apt install [package]
+```
+Before install recomended
+```
+sudo apt update && sudo apt upgrade
+```
+Install a specific version
+```
+sudo apt install [package]=[version]
+```
+```
+sudo apt reinstall [package]
+```
+Multiple packages
+```
+sudo apt install [package1] [package2]
+```
+Automatically accept prompts
+```
+sudo apt install [package] -y
+```
+
+#### Updating Package Information
+
+list of all available upgrades
+```
+apt list --upgradeable
+```
+upgrade a specific package
+```
+sudo apt install --only-upgrade [package]
+```
+
+#### Uninstalling Packages
+Removes the specified package from the system, but retains any packages that were installed to satisfy dependencies as well as some configuration files
+```
+sudo apt remove [package]
+```
+To remove the package as well as any configuration files
+```
+sudo apt purge [package]
+```
+Both of these commands are equivalent to apt-get remove and apt-get purge, respectively.
+
+Remove any unused dependencies
+```
+sudo apt autoremove
+```
+
+#### Listing Packages
+List all packages that are installed
+```
+apt list --installed
+```
+List all packages that have an upgrade available
+```
+apt list --upgradeable
+```
+List all versions of all available packages
+```
+apt list --all-versions
+```
+#### Searching for Available Packages
+```
+apt search [string]
+```
+full description/summary for each package
+```
+apt search --full [string]
+```
+packages whose titles or short/long descriptions contain multiple terms, delimit each string with a space
+```
+apt search [string1] [string2]
+```
+#### Viewing Information About Packages
+```
+apt show [package]
+```
+#### Adding Repositories
+A repository is a collection of packages (typically for a specific Linux distribution and version) that are stored on a remote system. This enables software distributors to store a package (including new versions) in one place and enable users to quickly install that package onto their system.
+
+Information about repositories that are configured on your system are stored within `/etc/apt/sources.list` or the directory `/etc/apt/sources.list.d/`. Repositories can be added manually by editing (or adding) a `sources.list` configuration file, though most repositories also require adding the GPG public key to APT’s keyring. To automate this process, it’s recommended to use the [add-apt-repository](http://manpages.ubuntu.com/manpages/focal/man1/add-apt-repository.1.html) utility.
+```
+sudo add-apt-repository [repository]
+```
+Once a repository has been added, you can update your package list and install the package.
+
+#### Cloning Packages to Another System
+1. Install apt-clone.
+```
+sudo apt install apt-clone
+```
+2. Create a backup containing a list of all installed packages
+```
+apt-clone clone [name]
+```
+This command creates a new file using the name provided in the last step and appending .apt-clone.tar.gz.
+3. Copy the file to your new system
+4. Install apt-clone on the new system (step 1)
+5. restore the packages
+```
+sudo apt-clone restore [name].apt-clone.tar.gz
+```
 
 Clean cache
 ```
