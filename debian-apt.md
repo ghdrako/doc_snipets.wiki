@@ -9,6 +9,11 @@ So:
 ```
     Acquire { https::Verify-Peer false }
 ```
+```
+touch /etc/apt/apt.conf.d/99verify-peer.conf \
+&& echo >>/etc/apt/apt.conf.d/99verify-peer.conf "Acquire { https::Verify-Peer false }"
+```
+
     in `/etc/apt/apt.conf.d/99verify-peer.conf`.
 
 * Run `apt update` to get the new ca-certificates info
