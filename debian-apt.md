@@ -95,7 +95,33 @@ apt show [package]
 #### Adding Repositories
 A **repository** is a collection of packages (typically for a specific Linux distribution and version) that are stored on a remote system. This enables software distributors to store a package (including new versions) in one place and enable users to quickly install that package onto their system.
 
-Information about repositories that are configured on your system are stored within `/etc/apt/sources.list` or the directory `/etc/apt/sources.list.d/`. Repositories can be added manually by editing (or adding) a `sources.list` configuration file, though most repositories also require adding the GPG public key to APT’s keyring. To automate this process, it’s recommended to use the [add-apt-repository](http://manpages.ubuntu.com/manpages/focal/man1/add-apt-repository.1.html) utility.
+Information about repositories that are configured on your system are stored:
+*  within `/etc/apt/sources.list` 
+
+* the directory `/etc/apt/sources.list.d/` - The names of the repository files inside the `/etc/apt/sources.list.d/` directory must end with `.list`.
+
+Repositories can be added manually by editing (or adding) a `sources.list` configuration file, though most repositories also require adding the GPG public key to APT’s keyring. 
+
+The general syntax of the /etc/apt/sources.list file takes the following format:
+```
+deb http://repo.tld/ubuntu distro component...
+```
+* archive type - deb or deb-src
+* repository URL
+* distribution code name
+* repository components or categories - The default Ubuntu repositories are split into four components - main, restricted, universe and multiverse. Generally, third-party repositories have only one category.
+
+The format for the files under the /etc/apt/sources.list.d/ directory is the same as for the regular sources.list file.
+
+Most repositories are providing a public key to authenticate downloaded packages which need to be downloaded and imported.
+
+Installing add-apt-repository - if command cont found
+```
+sudo apt update
+sudo apt install software-properties-common
+```
+
+To automate this process, it’s recommended to use the [add-apt-repository](http://manpages.ubuntu.com/manpages/focal/man1/add-apt-repository.1.html) utility.
 ```
 sudo add-apt-repository [repository]
 ```
