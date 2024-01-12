@@ -133,13 +133,13 @@ deb http://repo.tld/ubuntu distro component...
 * archive type - deb or deb-src
 * repository URL
 * distribution code name
-* repository components or categories - The default Ubuntu repositories are split into four components - main, restricted, universe and multiverse. Generally, third-party repositories have only one category.
+* repository components or categories - The default Ubuntu repositories are split into four components - `main`, `restricted`, `universe` and `multiverse`. Generally, third-party repositories have only one category.
 
 The format for the files under the /etc/apt/sources.list.d/ directory is the same as for the regular sources.list file.
 
 Most repositories are providing a public key to authenticate downloaded packages which need to be downloaded and imported.
 
-Installing add-apt-repository - if command cont found
+Installing add-apt-repository - if command not found
 ```
 sudo apt update
 sudo apt install software-properties-common
