@@ -1,3 +1,5 @@
+* https://www.baeldung.com/linux/default-repositories-debian-ubuntu
+* https://www.baeldung.com/linux/debian-installing-packages-url#1-apt-custom-repository
 * https://www.linode.com/docs/guides/apt-package-manager/
 * https://linuxize.com/post/how-to-add-apt-repository-in-ubuntu/
 * https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/
@@ -130,7 +132,7 @@ The general syntax of the /etc/apt/sources.list file takes the following format:
 ```
 deb http://repo.tld/ubuntu distro component...
 ```
-* archive type - deb or deb-src
+* archive type - `deb` or `deb-src`
 * repository URL
 * distribution code name
 * repository components or categories - The default Ubuntu repositories are split into four components - `main`, `restricted`, `universe` and `multiverse`. Generally, third-party repositories have only one category.The repository components are:
