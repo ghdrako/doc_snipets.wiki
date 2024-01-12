@@ -133,7 +133,12 @@ deb http://repo.tld/ubuntu distro component...
 * archive type - deb or deb-src
 * repository URL
 * distribution code name
-* repository components or categories - The default Ubuntu repositories are split into four components - `main`, `restricted`, `universe` and `multiverse`. Generally, third-party repositories have only one category.
+* repository components or categories - The default Ubuntu repositories are split into four components - `main`, `restricted`, `universe` and `multiverse`. Generally, third-party repositories have only one category.The repository components are:
+   * **Main** - Officially supported software.
+   * **Restricted** - Supported software that is not available under a completely free license.
+   * **Universe** - Community maintained software, i.e. not officially supported software.
+   * **Multiverse** - Software that is not free.
+
 
 The format for the files under the /etc/apt/sources.list.d/ directory is the same as for the regular sources.list file.
 
