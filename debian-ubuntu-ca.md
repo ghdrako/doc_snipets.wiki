@@ -1,4 +1,5 @@
 * https://www.baeldung.com/linux/ca-certificate-management
+
 [update-ca-certificates](https://www.unix.com/man-page/linux/8/update-ca-certificates/) - certificate management - gathers certificates from different folder locations and combines them into a single file.
 
 We can find the combined file stored at `/etc/ssl/certs/ca-certificates.crt`.
