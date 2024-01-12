@@ -3,7 +3,12 @@
 * https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/
 * https://wiki.postgresql.org/wiki/Apt
 * https://ubuntu.com/server/docs/databases-postgresql
-
+```
+curl -q -o -  https://artifactory.pl/artifactory/postgres/repos/apt/ACCC4CF8.asc| apt-key add –
+echo "deb https://artifactory.pl/artifactory/postgres/repos/apt/ bullseye-pgdg main >> /etc/apt/sources.list.d/postgress.list
+apt-get update
+apt-get install  postgresql-client-15
+```
 
 
 Show release
