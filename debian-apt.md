@@ -9,7 +9,21 @@ echo "deb https://artifactory.pl/artifactory/postgres/repos/apt/ bullseye-pgdg m
 apt-get update
 apt-get install  postgresql-client-15
 ```
+```
+RUN apt-get update --quiet && \
+    apt-get install -y gnupg
 
+RUN curl -q -o -  https://artifactory.pl/artifactory/postgres/repos/apt/ACCC4CF8.asc| apt-key add -
+RUN echo "deb https://artifactory.pl/artifactory/postgres/repos/apt/ bullseye-pgdg main" >> /etc/apt/sources.list.d/postgress.list
+
+RUN apt-get update --quiet && \
+    apt-get install -y apt-transport-https ca-certificates postgresql-client-15
+
+# Google 
+RUN echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://artifactory.pl/google-cloud-deb/ cloud-sdk main" | tee -a /etc/apt/sources.list.d/google-cloud-sdk.list
+RUN curl https://artifactory.pl/google-cloud-deb/doc/apt-key.gpg | apt-key --keyring /usr/share/keyrings/cloud.google.gpg add -
+RUN apt-get update && apt-get install google-cloud-cli
+```
 
 Show release
 ```
