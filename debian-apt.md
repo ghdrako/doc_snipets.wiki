@@ -4,7 +4,7 @@
 * https://wiki.postgresql.org/wiki/Apt
 * https://ubuntu.com/server/docs/databases-postgresql
 ```
-curl -q -o - https://artifactory.pkobp.pl:443/artifactory/postgres/repos/apt/ACCC4CF8.asc | sudo apt-key add -
+curl -q -o - https://artifactory.pl:443/artifactory/postgres/repos/apt/ACCC4CF8.asc | sudo apt-key add -
 echo "deb https://artifactory.pl/artifactory/postgres/repos/apt/ jammy-pgdg main >> /etc/apt/sources.list.d/postgress.list
 ```
 
