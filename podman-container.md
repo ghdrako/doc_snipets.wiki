@@ -1,3 +1,6 @@
+* https://betterstack.com/community/guides/scaling-docker/podman-vs-docker/
+
+
 Feature | Podman | Docker | Description
 ------ | ------ | ------- | ------------ 
 Support all OCI and Docker images | ✔ | ✔ | Pull & run container images from container registries, ie quay.io, docker.io. 
@@ -20,7 +23,25 @@ Windows Support | ✔ | ✔ | Podman and Docker support running containers on a 
 Linux Support | ✔ | ✔ | Podman and Docker are supported on all major linux distributions. 
 Containers aren’t stopped on software upgrade. | ✔ | ✘ | Podman is not required to remain running when containers are running. Since the Docker daemon is monitoring containers, by default when it stops all containers stop.
 
+Podman employs a daemonless architecture. This direct management often results in Podman containers launching significantly faster, sometimes up to 50% quicker than Docker, depending on the image used.
 
+ In Docker, initiating a container means sending a request to the Docker daemon via the Docker client which subsequently launches the container, which means that the container processes are children of the Docker daemon, not the user session:
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/f9aafaa6-d4e7-40da-a73c-58611741b04e)
+
+As a result, any significant event coming from a container process that's picked up by the Linux Audit system (auditd) specifies its audit user ID as unset rather than the actual ID of the user who started the respective container in the first place. This makes it extremely difficult to link malicious activity to a specific user and taints the security of the system.
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/b12b334b-c585-4993-b466-f122f1577f57)
+With Podman, since each container is instantiated directly through a user login session, the container process data retains this information and auditd can accurately detect and list the ID of each user who started a specific container process, maintaining a clear audit trail.
+
+The absence of a daemon in Podman leads to relies extensively on [Systemd](https://systemd.io/) for managing container lifecycles. For instance, to correctly enforce restart policies for containers using the `--restart always` flag, Podman relies on a systemd service called `podman-restart`. This service automatically restarts all designated containers after each system reboot.
+
+Podman exposes a handy command for generating Systemd service files from running containers. This allows you to bring your containers under systemd management to start, stop, and inspect the various services running inside of them more easily. In contrast, Docker handles all these tasks internally through the daemon itself.
+
+
+Podman doesn't support Compose files out of the box, it provides a compatible alternative called [Podman Compose](https://github.com/containers/podman-compose), which typically works seamlessly with existing docker-compose.yml files.
+
+
+Podman container launch flow 
 
 
 ```
