@@ -33,6 +33,8 @@ sudo chmod a+rx /mnt/disks
 
 ### Mout from fstab
 ```
+blkid /dev/sdb
+ls -l /dev/disk/by-uuid/
 UUID=UUID_VALUE /mnt/disks/MOUNT_DIR ext4 discard,defaults,MOUNT_OPTION 0 2   # add to /etc/fstab
 
 ```
