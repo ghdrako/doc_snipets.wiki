@@ -142,7 +142,7 @@ sudo systemctl enable  greeter.timer
 Status:
 ```
 sudo systemctl status  greeter.timer
-jurnalctl -f greeter.service  # -f wyswietla nowo pojawiajace sie wpisy
+journalctl -f greeter.service  # -f wyswietla nowo pojawiajace sie wpisy
 ```
 
 The systemd init system controls system and service operations with various types of unit files. Each unit file has a filename with a filename extension that describes which type of unit it is.
