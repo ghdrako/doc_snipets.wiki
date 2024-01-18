@@ -122,9 +122,9 @@ Start logging the output of your ``VACUUM VERBOSE`` statements, so that you can 
 
 3. There are [replication slots](https://www.postgresql.org/docs/current/static/warm-standby.html#STREAMING-REPLICATION-SLOTS) which are not used. Find them with
 ```
-    SELECT slot_name, slot_type, database, xmin
+    SELECT slot_name, slot_type, database, xmin, catalog_xmin
     FROM pg_replication_slots
-    ORDER BY age(xmin) DESC;
+    ORDER BY age(xmin),age(catalog_xmin) DESC;
 ```
     Use [pg_drop_replication_slot()](https://www.postgresql.org/docs/current/static/functions-admin.html#FUNCTIONS-REPLICATION) to delete an unused replication slot.
 
