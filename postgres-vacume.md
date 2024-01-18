@@ -38,7 +38,7 @@ SELECT pg_reload_conf();
 select last_autovacuum,autovacuum_count,vacuum_count from pg_stat_user_tables;
 ```
 
-Dla bardzo duzych tabel wspolczynnik defaulowy 0.2 moze byc za duzy. Lepszy bedzie 0.02 a dla tabel z duza iloscia zmian nawet 0.002.
+Dla bardzo dużych tabel( miliard wierszy) współczynnik defaulowy 0.2 moze być za duży. Lepszy będzie 0.02 a dla tabel z duza ilością zmian nawet 0.002.
 
 
 `autovacuum_naptime` parameter in Postgres specifies the minimum delay between autovacuum runs on any given database.Postgres wake up autovacume every `autovacuum_naptime` seconds. Generally, depending on just how high-churn your workloads are, it might be necessary to decrease this value, whereas a longer interval could be suited for environments that are not churning at such a high rate.  
