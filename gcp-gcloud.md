@@ -1,6 +1,7 @@
 * https://cloud.google.com/sdk/docs/release-notes
 ### Config
 ```
+gcloud component list
 gcloud init
 
 gcloud info --run-diagnostics  # sprawdza czy jest mozliwosc polaczenia z gcloud i czy certy sa poprawne np w przypadku przechodzenia przez proxy
