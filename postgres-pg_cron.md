@@ -1,4 +1,6 @@
 * https://github.com/citusdata/pg_cron
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/20f29a81-52fe-4c51-b90d-9eda3cca7e5c)
+
 ### Instal
 ```
 sudo apt-get -y install postgresql-14-cron
