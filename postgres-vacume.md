@@ -40,6 +40,11 @@ select last_autovacuum,autovacuum_count,vacuum_count from pg_stat_user_tables;
 
 Dla bardzo dużych tabel( miliard wierszy) współczynnik defaulowy 0.2 moze być za duży. Lepszy będzie 0.02 a dla tabel z duza ilością zmian nawet 0.002.
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/92c1b347-0b74-4f5f-89d5-6ef6768d687a)
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/d242ad3d-2d06-47f0-8b3e-2796b19dc2b8)
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/79fee6f9-ed16-4c0e-82b4-4cdd6bca75af)
+
+
 
 `autovacuum_naptime` parameter in Postgres specifies the minimum delay between autovacuum runs on any given database.Postgres wake up autovacume every `autovacuum_naptime` seconds. Generally, depending on just how high-churn your workloads are, it might be necessary to decrease this value, whereas a longer interval could be suited for environments that are not churning at such a high rate.  
 
@@ -123,4 +128,4 @@ Start logging the output of your ``VACUUM VERBOSE`` statements, so that you can 
 ```
     Use [pg_drop_replication_slot()](https://www.postgresql.org/docs/current/static/functions-admin.html#FUNCTIONS-REPLICATION) to delete an unused replication slot.
 
-
+4. Long running backends
