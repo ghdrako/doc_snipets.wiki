@@ -32,6 +32,15 @@ Name | Type | Range | Default | Desc
 ALTER SYSTEM SET autovacuum_vacuum_scale_factor = 0.1; -- set 10% threshold dead tuples
 SELECT pg_reload_conf();
 ```
+`autovacuum_vacuum_scale_insert_factor` - fraction of the total number of tuples in a table that must be modified before autovacuum cleans the table.
+
+```
+select last_autovacuum,autovacuum_count,vacuum_count from pg_stat_user_tables;
+```
+
+Dla bardzo duzych tabel wspolczynnik defaulowy 0.2 moze byc za duzy. Lepszy bedzie 0.02 a dla tabel z duza iloscia zmian nawet 0.002.
+
+
 `autovacuum_naptime` parameter in Postgres specifies the minimum delay between autovacuum runs on any given database.Postgres wake up autovacume every `autovacuum_naptime` seconds. Generally, depending on just how high-churn your workloads are, it might be necessary to decrease this value, whereas a longer interval could be suited for environments that are not churning at such a high rate.  
 
 `autovacuum_vacuum_cost_delay` is the amount of time that the autovacuum process will halt processing when the `autovacuum_vacuum_cost_limit` is reached. In example a table reaches 10% bloat, meaning 10% of the tuples are dead. When the 10% threshold is reached, the autovacuum worker begins to work and starts accruing cost. When that cost reaches `autovacuum_vacuum_cost_limit`, it will pause for the duration specified by `autovacuum_vacuum_cost_delay`, and then continue working until it is complete.
