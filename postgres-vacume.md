@@ -26,8 +26,9 @@ Name | Type | Range | Default | Desc
 
 `autovacuum_vacuum_scale_factor` denotes the portion of the table size that, when surpassed by "dead" rows, prompts a vacuum action.
 ```
-
-
+ALTER SYSTEM SET autovacuum_vacuum_scale_factor = 0.1; -- set 10% threshold dead tuples
+SELECT pg_reload_conf();
+```
 
 
 `autovacuum_vacuum_cost_delay` is the amount of time that the autovacuum process will halt processing when the `autovacuum_vacuum_cost_limit` is reached. In example a table reaches 10% bloat, meaning 10% of the tuples are dead. When the 10% threshold is reached, the autovacuum worker begins to work and starts accruing cost. When that cost reaches `autovacuum_vacuum_cost_limit`, it will pause for the duration specified by `autovacuum_vacuum_cost_delay`, and then continue working until it is complete.
