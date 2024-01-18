@@ -129,3 +129,7 @@ Start logging the output of your ``VACUUM VERBOSE`` statements, so that you can 
     Use [pg_drop_replication_slot()](https://www.postgresql.org/docs/current/static/functions-admin.html#FUNCTIONS-REPLICATION) to delete an unused replication slot.
 
 4. Long running backends
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/9cfb1116-3ef1-411b-8d27-288bf3c0b939)
+```
+SELECT pid,datname,usename,state,backend_xmin FROM pg_stat_activity WHERE backend_xmin IS NOT NULL ORDER BY age(backend_xmin) DESC;
+```
