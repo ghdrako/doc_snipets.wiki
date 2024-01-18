@@ -124,6 +124,7 @@ Start logging the output of your ``VACUUM VERBOSE`` statements, so that you can 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/a549b2d5-fcf9-44b2-870f-42aae7d5e462)
 
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/7b0a89c6-4ccd-4cf9-b614-fd74d582c8b2)
 3. There are [replication slots](https://www.postgresql.org/docs/current/static/warm-standby.html#STREAMING-REPLICATION-SLOTS) which are not used. Find them with
 ```
     SELECT slot_name, slot_type, database, xmin, catalog_xmin
@@ -143,4 +144,6 @@ Replication slot
 ```
 SELECT pid,datname,usename,state,backend_xmin FROM pg_stat_activity WHERE backend_xmin IS NOT NULL ORDER BY age(backend_xmin) DESC;
 ```
+
+
 
