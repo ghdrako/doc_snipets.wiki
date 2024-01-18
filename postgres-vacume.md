@@ -146,4 +146,10 @@ SELECT pid,datname,usename,state,backend_xmin FROM pg_stat_activity WHERE backen
 ```
 
 
+#### Transaction ID wraparound
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/2d52602e-ca5c-491f-89aa-4c94695f580c)
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/312b0547-47f6-4075-98f3-9fb539b1e8e2)
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/f20f3ac1-2c81-4446-b4d5-3d74100a13ba)
+
+
 
