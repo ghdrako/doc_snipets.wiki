@@ -4,6 +4,15 @@
 * https://cloud.google.com/solutions/optimizing-monitoring-troubleshooting-vacuum-operations-postgresql ( do pobrania pdf)
 * https://www.depesz.com/2022/03/13/is-my-autovacuum-configured-properly/#more-4059
 
+Way Postgres implements changes to rows in a table:
+* An UPDATE operation in Postgres is equivalent to a DELETE of the previous tuple, plus an INSERT of the new one.
+* A DELETE operation in Postgres does not cause the data to be removed from physical storage. It only causes it to be marked as deleted.
+This is why Postgres has the [autovacuum](https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM) process.
+
+**Table bloat** happens when a table’s physical footprint far exceeds the size of the data that it actually holds.
+
+
+
 
 [pg_repack](https://github.com/reorg/pg_repack) or [pg_squeeze](https://github.com/cybertec-postgresql/pg_squeeze) can compact tables without exclusive locks.
 
@@ -89,3 +98,5 @@ Start logging the output of your ``VACUUM VERBOSE`` statements, so that you can 
     ORDER BY age(xmin) DESC;
 ```
     Use [pg_drop_replication_slot()](https://www.postgresql.org/docs/current/static/functions-admin.html#FUNCTIONS-REPLICATION) to delete an unused replication slot.
+
+
