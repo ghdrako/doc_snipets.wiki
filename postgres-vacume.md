@@ -94,6 +94,7 @@ SELECT * FROM pg_stat_activity WHERE backend_xmin = '<xmin>';
 
 
 There are three reasons why dead tuples cannot be removed:
+* https://www.youtube.com/watch?v=D832gi8Qrv4
 
 1. There is a long running transaction that has not been closed. You can find the bad boys with
 ```
