@@ -120,6 +120,9 @@ Start logging the output of your ``VACUUM VERBOSE`` statements, so that you can 
 ```
     User [COMMIT PREPARED](https://www.postgresql.org/docs/current/static/sql-commit-prepared.html) or [ROLLBACK PREPARED](https://www.postgresql.org/docs/current/static/sql-rollback-prepared.html) to close them.
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/a549b2d5-fcf9-44b2-870f-42aae7d5e462)
+
+
 3. There are [replication slots](https://www.postgresql.org/docs/current/static/warm-standby.html#STREAMING-REPLICATION-SLOTS) which are not used. Find them with
 ```
     SELECT slot_name, slot_type, database, xmin, catalog_xmin
