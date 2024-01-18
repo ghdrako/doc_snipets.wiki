@@ -210,7 +210,7 @@ Most of the systemd executables are found instead in the ```/lib/systemd/``` dir
 * ``bootctl``  -pozwala sprawdzicstan programu rozruchowego i zarzadza programami tego typu
 * ``timedatectl`` - definiowanie i wyswietlanie info o dacie/czasie
 * ``coredumpctl`` - pozwala przetwarzac zapisane zrzuty wygenerowane przez jadro
-* ``jurnalctl``  - przegladanie dziennikow zdarzen ktorymi zarzadza systemd
+* ``journalctl``  - przegladanie dziennikow zdarzen ktorymi zarzadza systemd
 
 
 ### Systemd timer
