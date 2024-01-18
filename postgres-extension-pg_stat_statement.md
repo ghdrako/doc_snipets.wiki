@@ -1,6 +1,10 @@
 * https://www.timescale.com/blog/identify-postgresql-performance-bottlenecks-with-pg_stat_statements/
 * https://docs.yugabyte.com/preview/explore/query-1-performance/pg-stat-statements/
 
+* It's part of **contrib** module but **not enable** by default.
+  * Must be loaded by 'shared_preload_libraries' in postgres.conf
+* Tracks aggregated statistics of all queries in the cluster
+
 pg_stat_statements is useed for monitoring your queries, and extract information for the historically best to worst performing queries, allowing you to know what queries should be optimized first. This extension can also be used in conjunction with load tests, allowing you to pinpoint queries that contribute to potential bottlenecks in your application.
 
 pg_stat_statements is included in the contrib module, so it ships with standard Postgres, but might not be automatically enabled:
