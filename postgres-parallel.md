@@ -1,6 +1,8 @@
 ### Parallel query
 If the optimizer thinks that parallel processing would reduce the execution time, it will plan additional parallel worker processes. These processes are created by the query executor and live only for the duration of a single SQL statement. The parallel worker processes calculate intermediate results, which eventually are collected at the original backend process. This collection happens in the “Gather” node of the execution plan: PostgreSQL executes all steps below the Gather node in parallel, while everything above Gather is single-threaded.
 #### Limitation
+* https://www.postgresql.org/docs/current/when-can-parallel-query-be-used.html
+
 While parallel query can speed up query execution, it incurs some overhead:
 * starting parallel worker processes is an expensive operation
 * exchanging data between worker processes and the backend requires inter-process communication via dynamic shared memory segments (DSM)
