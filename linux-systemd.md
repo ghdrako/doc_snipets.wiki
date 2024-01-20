@@ -249,6 +249,29 @@ OnUnitActiveSec=1w
 WantedBy=timers.target
 ```
 
+Example
+```
+$ loginctl enable-linger # run once - makes sure that the user mode systemd is launched on boot
+$ systemctl --user edit --full --force mpop.service # does a daemon-reload in manual editing you have to remember
+[Service]
+Type=oneshot
+ExecStart=mpop --quiet
+$ systemctl --user start mpop
+$ systemctl --user status mpop
+$ journalctl --user -u mpop # full output of past runs
+$ systemctl --user edit --full --force mpop.timer
+[Timer]
+OnCalendar=*-*-* 14,21:30:00
+
+[Install]
+WantedBy=timers.target
+$ systemctl --user enable mpop.timer  # hooks it into the timers.target
+$ systemctl --user start timers.target  # or systemctl --user start mpop.timer
+```
+
+Package `systemd-cron` (at least on Debian) serves you systemd timers with a cron user interface: it translates the crontab line transparently for you and the command line tools are the same.
+
+
 ####  journal
 The journal is systemd's logging facility. All messages that a daemon prints to either stdout or stderr gets added to the journal. There's also the system's boot messages, among other things.
 
