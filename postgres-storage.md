@@ -6,11 +6,11 @@ In Postgresql, all these objects are referred to by the generic term `relation`.
 
 All information associated with a relation is stored in several different `forks`,each containing data of a particular type.
 
-fork is represented by a single file. Its filename consists of a numeric (oid), which can be extended by a suffix that corresponds to the fork’s type.
+`fork` is represented by a single file. Its filename consists of a numeric (oid), which can be extended by a suffix that corresponds to the fork’s type.
 
 
 The file grows over time, and when its size reaches 1 GB, another file of this fork is created (such files are sometimes called segments). The sequence number of the segment is added to the end of its filename.
 You can change 1GB limit when building Postgresql (./configure --with-segsize).
 
 There are several standard types of forks.
-* The main fork represents actual data: table rows or index rows. This fork is available for any relations (except for views, which contain no data). Files of the main fork are named by their numeric IDs, which are stored as relfilenode values in the pg_class table.
+* The `main fork` represents actual data: table rows or index rows. This fork is available for any relations (except for views, which contain no data). Files of the main fork are named by their numeric IDs, which are stored as relfilenode values in the pg_class table.
