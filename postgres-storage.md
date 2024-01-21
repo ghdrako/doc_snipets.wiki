@@ -14,3 +14,4 @@ You can change 1GB limit when building Postgresql (./configure --with-segsize).
 
 There are several standard types of forks.
 * The `main fork` represents actual data: table rows or index rows. This fork is available for any relations (except for views, which contain no data). Files of the main fork are named by their numeric IDs, which are stored as relfilenode values in the pg_class table.
+* The `initialization fork` is available only for unlogged tables (created with the ��-������ clause) and their indexes. Such objects are the same as regular ones, except that any actions performed on them are not written into the write-ahead log.
