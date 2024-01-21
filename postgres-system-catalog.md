@@ -7,5 +7,5 @@ Metadata of all cluster objects (such as tables, indexes, data types, or functio
 Names of all system catalog tables begin with pg_, like in pg_database. Column names start with a three-letter prefix that usually corresponds to the table name, like in datname.
 In all system catalog tables, the column declared as the primary key is called oid (object identif i er); its type, which is also called oid, is a 32-bit integer.
 
-* pg_catalog is used for system catalog tables.
-* information_schema provides an alternative view for the system catalog as defined by the sql standard.
+* `pg_catalog` is used for system catalog tables.
+* `information_schema` provides an alternative view for the system catalog as defined by the sql standard.
