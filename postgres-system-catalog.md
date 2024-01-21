@@ -9,3 +9,5 @@ In all system catalog tables, the column declared as the primary key is called o
 
 * `pg_catalog` is used for system catalog tables.
 * `information_schema` provides an alternative view for the system catalog as defined by the sql standard.
+
+`search_path` parameter is implicitly extended with pg_catalog and (if necessary) pg_temp schemas.
