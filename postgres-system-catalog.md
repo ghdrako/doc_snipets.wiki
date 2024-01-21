@@ -4,7 +4,7 @@ Metadata of all cluster objects (such as tables, indexes, data types, or functio
 * Each database has its own set of tables (and views) that describe the objects of this database. 
 * Several system catalog tables are common to the whole cluster; they do not belong to any partic-ular database (technically, a dummy database with a zero id is used), but can be accessed from all of them.
 
-Names of all system catalog tables begin with pg_, like in pg_database. Column names start with a three-letter pref i x that usually corresponds to the table name, like in datname.
+Names of all system catalog tables begin with pg_, like in pg_database. Column names start with a three-letter prefix that usually corresponds to the table name, like in datname.
 In all system catalog tables, the column declared as the primary key is called oid (object identif i er); its type, which is also called oid, is a 32-bit integer.
 
 pg_catalog is used for system catalog tables.
