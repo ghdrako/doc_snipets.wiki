@@ -9,5 +9,8 @@ In all system catalog tables, the column declared as the primary key is called o
 
 * `pg_catalog` is used for system catalog tables.
 * `information_schema` provides an alternative view for the system catalog as defined by the sql standard.
+* `pg_toast` is used for objects related to TOAST
+* `pg_temp` comprises temporary tables. Although dif f erent users create temporary tables in different schemas called pg_temp_N, everyone refers to their objects using the pg_temp alias.
+
 
 `search_path` parameter is implicitly extended with pg_catalog and (if necessary) pg_temp schemas.
