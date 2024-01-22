@@ -279,12 +279,12 @@ Systemd timers can be configured to **trigger based on status changes in other s
 
 Timer | Monotonic | Definition
 -- | -- | --
-OnActiveSec= | X | This defines a timer relative to the moment the timer is activated.
-OnBootSec= | X | This defines a timer relative to when the machine boots up.
-OnStartupSec= | X | This defines a timer relative to when the service manager first starts. For system timer units, this is very similar to OnBootSec=,  as the system service manager generally starts very early at boot. It's  primarily useful when configured in units running in the per-user  service manager, as the user service manager generally starts on first  login only, not during boot.
-OnUnitActiveSec= | X | This defines a timer relative to when the timer that is to be activated was last activated.
-OnUnitInactiveSec= | X | This defines a timer relative to when the timer that is to be activated was last deactivated.
-OnCalendar= |   | This defines real-time (i.e., wall clock) timers with calendar event expressions. See systemd.time(7) for more information on the syntax of calendar event expressions. Otherwise, the semantics are similar to OnActiveSec= and related settings. This timer is the one most like those used with the cron service.
+`OnActiveSec=` | X | This defines a timer relative to the moment the timer is activated.
+`OnBootSec=` | X | This defines a timer relative to when the machine boots up.
+`OnStartupSec=` | X | This defines a timer relative to when the service manager first starts. For system timer units, this is very similar to `OnBootSec=`,  as the system service manager generally starts very early at boot. It's  primarily useful when configured in units running in the per-user  service manager, as the user service manager generally starts on first  login only, not during boot.
+`OnUnitActiveSec=` | X | This defines a timer relative to when the timer that is to be activated was last activated.
+`OnUnitInactiveSec=` | X | This defines a timer relative to when the timer that is to be activated was last deactivated.
+`OnCalendar=` |   | This defines real-time (i.e., wall clock) timers with calendar event expressions. See systemd.time(7) for more information on the syntax of calendar event expressions. Otherwise, the semantics are similar to OnActiveSec= and related settings. This timer is the one most like those used with the cron service.
 
 
 ####  journal
