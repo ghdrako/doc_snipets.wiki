@@ -302,6 +302,15 @@ OnUnitActiveSec=1w
 [Install]
 WantedBy=timers.target
 ```
+
+##### Calendar event specifications
+systemd and its timers use a different style for time and date specifications than the format used in crontab. 
+
+The basic format for systemd timers using `OnCalendar=` is `DOW YYYY-MM-DD HH:MM:SS`. DOW (day of week) is optional, and other fields can use an asterisk (`*`) to match any value for that position. All calendar time forms are converted to a normalized form. If the time is not specified, it is assumed to be 00:00:00. If the date is not specified but the time is, the next match might be today or tomorrow, depending upon the current time. Names or numbers can be used for the month and day of the week. Comma-separated lists of each unit can be specified. Unit ranges can be specified with `..` between the beginning and ending values.
+
+There are a couple interesting options for specifying dates. The Tilde (`~`) can be used to specify the last day of the month or a specified number of days prior to the last day of the month. The `/` can be used to specify a day of the week as a modifier.
+
+
 ####  journal
 The journal is systemd's logging facility. All messages that a daemon prints to either stdout or stderr gets added to the journal. There's also the system's boot messages, among other things.
 
