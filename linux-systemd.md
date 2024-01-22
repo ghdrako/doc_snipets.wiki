@@ -287,13 +287,6 @@ OnUnitInactiveSec= | X | This defines a timer relative to when the timer that is
 OnCalendar= |   | This defines real-time (i.e., wall clock) timers with calendar event expressions. See systemd.time(7) for more information on the syntax of calendar event expressions. Otherwise, the semantics are similar to OnActiveSec= and related settings. This timer is the one most like those used with the cron service.
 
 
-
-
-
-
-
-
-
 ####  journal
 The journal is systemd's logging facility. All messages that a daemon prints to either stdout or stderr gets added to the journal. There's also the system's boot messages, among other things.
 
