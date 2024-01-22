@@ -1,5 +1,6 @@
 * https://www.depesz.com/tag/unexplainable/
 * https://explain.depesz.com/
+* https://pganalyze.com/docs/explain/setup/google_cloud_sql/01_auto_explain_check
 
 The first row in the plan is always a node, and the other node rows are indented to the right and have an arrow
 as a prefix **(->)**. The other lines in the plan provide information about the node they are **under**;
