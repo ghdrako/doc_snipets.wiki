@@ -1,14 +1,25 @@
 * https://betterstack.com/community/guides/logging/how-to-manage-log-files-with-logrotate-on-ubuntu-20-04/
-Service system.d
+
+
+#### log output
+If not specify output.
+Setting `syslog=yes` is default
+
+
 ```
-logrotate.service
+$ journalctl -t stunnel # ask syslog for logs
 ```
+If you use --follow you get tail -f behavior
+
+
+
+
 
 Status
 ```
 /var/lib/logrotate.status
 ```
-
+```
 
 
 #### The main Logrotate configuration
