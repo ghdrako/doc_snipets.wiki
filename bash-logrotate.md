@@ -1,15 +1,6 @@
 * https://betterstack.com/community/guides/logging/how-to-manage-log-files-with-logrotate-on-ubuntu-20-04/
 
 
-#### log output
-If not specify output.
-Setting `syslog=yes` is default
-
-
-```
-$ journalctl -t stunnel # ask syslog for logs
-```
-If you use --follow you get tail -f behavior
 
 
 
