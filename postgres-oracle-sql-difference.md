@@ -10,4 +10,4 @@ oracle | postgresql | desc
 '' is not equal to NULL | '' is equal to NULL | empty string
 upper(description) like '%DISCUSS%'  |  description ilike '%DISCUSS%' | case-insensitive like query 
  substr(tag,20) |substring(tag from 0 for 20) | first 20 characters of the tag string
-automonous transaction | supported | notsupported
+automonous transaction | supported | [unsupported](https://github.com/ghdrako/doc_snipets/wiki/postgres-autonomous-transaction)
