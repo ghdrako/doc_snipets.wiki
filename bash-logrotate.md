@@ -6,6 +6,19 @@ Cron
 0 2 * * * root /usr/sbin/logrotate /etc/custom-logrotate.conf
 ```
 
+systemd timmer
+```
+# /etc/systemd/system/logrotate-hourly.timer
+[Unit]
+Description=Hourly rotation of log files
+
+[Timer]
+Unit=logrotate.service
+OnCalendar=hourly
+Persistent=true
+```
+
+
 Status
 ```
 /var/lib/logrotate.status
