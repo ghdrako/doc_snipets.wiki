@@ -215,6 +215,7 @@ Most of the systemd executables are found instead in the ```/lib/systemd/``` dir
 
 ### Systemd timer
 * https://wiki.archlinux.org/title/systemd/Timers 
+* https://opensource.com/article/20/7/systemd-timers
 
 Systemd timer units are newer versions of cron daemon
 jobs. They can do everything that cron can. However, they
@@ -232,6 +233,7 @@ Timers have built-in support for calendar time events, monotonic time events, an
 ```
 $ systemctl list-timers
 $ systemctl list-timers --all  #  list all timers (including inactive)
+$ systemctl status *timer
 ```
 
 Example Monotonic timer - will start 15 minutes after boot and again every week while the system is running
@@ -270,6 +272,26 @@ $ systemctl --user start timers.target  # or systemctl --user start mpop.timer
 ```
 
 Package `systemd-cron` (at least on Debian) serves you systemd timers with a cron user interface: it translates the crontab line transparently for you and the command line tools are the same.
+
+##### Monotonic timers
+Systemd timers can be configured to **trigger based on status changes in other systemd units**. For example, a timer might be configured to trigger a specific elapsed time after system boot, after startup, or after a defined service unit activates. These are called monotonic timers. Monotonic refers to a count or sequence that continually increases. These timers are not persistent because they reset after each boot.
+
+
+Timer | Monotonic | Definition
+-- | -- | --
+OnActiveSec= | X | This defines a timer relative to the moment the timer is activated.
+OnBootSec= | X | This defines a timer relative to when the machine boots up.
+OnStartupSec= | X | This defines a timer relative to when the service manager first starts. For system timer units, this is very similar to OnBootSec=,  as the system service manager generally starts very early at boot. It's  primarily useful when configured in units running in the per-user  service manager, as the user service manager generally starts on first  login only, not during boot.
+OnUnitActiveSec= | X | This defines a timer relative to when the timer that is to be activated was last activated.
+OnUnitInactiveSec= | X | This defines a timer relative to when the timer that is to be activated was last deactivated.
+OnCalendar= |   | This defines real-time (i.e., wall clock) timers with calendar event expressions. See systemd.time(7) for more information on the syntax of calendar event expressions. Otherwise, the semantics are similar to OnActiveSec= and related settings. This timer is the one most like those used with the cron service.
+
+
+
+
+
+
+
 
 
 ####  journal
