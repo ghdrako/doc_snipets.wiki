@@ -154,10 +154,6 @@ When you'll either need to modify some of these unit files or even create your o
 man systemd.unit
 ```
 
-
-
-
-
 ### Types of unit files
 ```
 systemctl -t help # list all available unit types
@@ -235,22 +231,6 @@ $ systemctl list-timers
 $ systemctl list-timers --all  #  list all timers (including inactive)
 $ systemctl status *timer
 ```
-
-Example Monotonic timer - will start 15 minutes after boot and again every week while the system is running
-```
-/etc/systemd/system/foo.timer
-
-[Unit]
-Description=Run foo weekly and on boot
-
-[Timer]
-OnBootSec=15min
-OnUnitActiveSec=1w
-
-[Install]
-WantedBy=timers.target
-```
-
 Example
 ```
 $ loginctl enable-linger # run once - makes sure that the user mode systemd is launched on boot
@@ -273,6 +253,28 @@ $ systemctl --user start timers.target  # or systemctl --user start mpop.timer
 
 Package `systemd-cron` (at least on Debian) serves you systemd timers with a cron user interface: it translates the crontab line transparently for you and the command line tools are the same.
 
+
+##### Time-span accuracy
+Time spans can be used to specify the desired accuracy as well as to define time spans for repeating or one-time events. It recognizes the following units:
+* usec, us, µs
+* msec, ms
+* seconds, second, sec, s
+* minutes, minute, min, m
+* hours, hour, hr, h
+* days, day, d
+* weeks, week, w
+* months, month, M (defined as 30.44 days)
+* years, year, y (defined as 365.25 days)
+
+```
+AccuracySec=1us
+```
+```
+grep Accur /usr/lib/systemd/system/*timer
+```
+
+See the man pages for systemd.timer and systemd.time for more information about timer accuracy, event-time specifications, and trigger events.
+
 ##### Monotonic timers
 Systemd timers can be configured to **trigger based on status changes in other systemd units**. For example, a timer might be configured to trigger a specific elapsed time after system boot, after startup, or after a defined service unit activates. These are called monotonic timers. Monotonic refers to a count or sequence that continually increases. These timers are not persistent because they reset after each boot.
 
@@ -286,7 +288,20 @@ Timer | Monotonic | Definition
 `OnUnitInactiveSec=` | X | This defines a timer relative to when the timer that is to be activated was last deactivated.
 `OnCalendar=` |   | This defines real-time (i.e., wall clock) timers with calendar event expressions. See systemd.time(7) for more information on the syntax of calendar event expressions. Otherwise, the semantics are similar to OnActiveSec= and related settings. This timer is the one most like those used with the cron service.
 
+Example Monotonic timer - will start 15 minutes after boot and again every week while the system is running
+```
+/etc/systemd/system/foo.timer
 
+[Unit]
+Description=Run foo weekly and on boot
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=1w
+
+[Install]
+WantedBy=timers.target
+```
 ####  journal
 The journal is systemd's logging facility. All messages that a daemon prints to either stdout or stderr gets added to the journal. There's also the system's boot messages, among other things.
 
