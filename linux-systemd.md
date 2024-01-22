@@ -310,6 +310,70 @@ The basic format for systemd timers using `OnCalendar=` is `DOW YYYY-MM-DD HH:MM
 
 There are a couple interesting options for specifying dates. The Tilde (`~`) can be used to specify the last day of the month or a specified number of days prior to the last day of the month. The `/` can be used to specify a day of the week as a modifier.
 
+Calendar event specification | Description
+-- | --
+`DOW YYYY-MM-DD HH:MM:SS` | format  
+`*-*-* 00:15:30` | Every day of every month of every year at 15 minutes and 30 seconds after midnight
+`Weekly` | Every Monday at 00:00:00
+`Mon *-*-* 00:00:00` | Same as weekly
+`Mon` | Same as weekly
+`Wed 2020-*-*` | Every Wednesday in 2020 at 00:00:00
+`Mon..Fri 2021-*-*` | Every weekday in 2021 at 00:00:00
+`2022-6,7,8-1,15 01:15:00` | The 1st and 15th of June, July, and August of 2022 at 01:15:00am
+`Mon *-05~03` | The next occurrence of a Monday in May of any year which is also the 3rd day from the end of the month.
+`Mon..Fri *-08~04` | The 4th day preceding the end of August for any years in which it also falls on a weekday.
+`*-05~03/2` | The 3rd day from the end of the month of May and then again two days  later. Repeats every year. Note that this expression uses the Tilde  (`~`).
+
+systemd provides an excellent tool for validating and examining calendar time event specifications in a timer. The `systemd-analyze calendar` tool parses a calendar time event specification and provides the normalized form as well as other interesting information such as the date and time of the next "elapse," i.e., match, and the approximate amount of time before the trigger time is reached.
+*-05-03/2 | The third day of the month of may and then every 2nd day for the  rest of May. Repeats every year. Note that this expression uses the dash  (-).
+
+In this example, the date and time are analyzed separately as non-related entities:
+```
+[root@testvm1 system]# systemd-analyze calendar 2030-06-17 15:21:16
+  Original form: 2030-06-17                 
+Normalized form: 2030-06-17 00:00:00        
+    Next elapse: Mon 2030-06-17 00:00:00 EDT
+       (in UTC): Mon 2030-06-17 04:00:00 UTC
+       From now: 10 years 0 months left     
+
+  Original form: 15:21:16                   
+Normalized form: *-*-* 15:21:16             
+    Next elapse: Mon 2020-06-15 15:21:16 EDT
+       (in UTC): Mon 2020-06-15 19:21:16 UTC
+       From now: 3h 55min left             
+```
+To analyze the date and time as a single unit, enclose them together in quotes. Be sure to remove the quotes when using them in the OnCalendar= event specification in a timer unit or you will get errors:
+```
+[root@testvm1 system]# systemd-analyze calendar "2030-06-17 15:21:16"
+Normalized form: 2030-06-17 15:21:16        
+    Next elapse: Mon 2030-06-17 15:21:16 EDT
+       (in UTC): Mon 2030-06-17 19:21:16 UTC
+       From now: 10 years 0 months left
+```
+list the next five elapses for the timestamp expression.
+
+```
+[root@testvm1 ~]# systemd-analyze calendar --iterations=5 "Mon *-05~3"
+  Original form: Mon *-05~3                 
+Normalized form: Mon *-05~03 00:00:00       
+    Next elapse: Mon 2023-05-29 00:00:00 EDT
+       (in UTC): Mon 2023-05-29 04:00:00 UTC
+       From now: 2 years 11 months left     
+       Iter. #2: Mon 2028-05-29 00:00:00 EDT
+       (in UTC): Mon 2028-05-29 04:00:00 UTC
+       From now: 7 years 11 months left     
+       Iter. #3: Mon 2034-05-29 00:00:00 EDT
+       (in UTC): Mon 2034-05-29 04:00:00 UTC
+       From now: 13 years 11 months left    
+       Iter. #4: Mon 2045-05-29 00:00:00 EDT
+       (in UTC): Mon 2045-05-29 04:00:00 UTC
+       From now: 24 years 11 months left    
+       Iter. #5: Mon 2051-05-29 00:00:00 EDT
+       (in UTC): Mon 2051-05-29 04:00:00 UTC
+       From now: 30 years 11 months left    
+```
+
+
 
 ####  journal
 The journal is systemd's logging facility. All messages that a daemon prints to either stdout or stderr gets added to the journal. There's also the system's boot messages, among other things.
