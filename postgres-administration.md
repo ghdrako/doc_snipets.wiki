@@ -6,7 +6,24 @@ pg_cancel_backend ( pid integer )
 pg_terminate_backend ( pid integer, timeout bigint DEFAULT 0 )
 ```
 #### Drop process
-SELECT pg_cancel_backend(<process_id>);
+``SELECT pg_cancel_backend(<process_id>);``
+#### Remove long running queries
+PostgreSQL offers two functions to kill slow queries:
+* pg_cancel_backend: Terminate the query and keep the connection alive
+* pg_terminate_backend: Terminate the database connection including the query
+```
+SELECT pg_sleep(1000000);  -- simulate long running query
+SELECT * 
+FROM pg_stat_activity 
+WHERE datname IS NOT NULL
+  AND state = 'active'
+ORDER BY query_start 
+LIMIT 1;
+SELECT pg_cancel_backend(1207);
+SELECT pg_terminate_backend(1207);
+
+```
+
 
 #### manage users
 Change a role's password:
