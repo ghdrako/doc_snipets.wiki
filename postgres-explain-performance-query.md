@@ -34,3 +34,10 @@ EXPLAIN ( ANALYZE ) SELECT * FROM categories ORDER BY title DESC;
 ```
 The option form of EXPLAIN ANALYZE is handy when you want to add other options to EXPLAIN,
 as shown in the following subsection.
+
+#### auto_explain
+```
+test=# LOAD 'auto_explain';
+test=# SET auto_explain.log_analyze TO on;
+test=# SET auto_explain.log_min_duration TO 500;
+```
