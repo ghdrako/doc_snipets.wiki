@@ -41,3 +41,6 @@ test=# LOAD 'auto_explain';
 test=# SET auto_explain.log_analyze TO on;
 test=# SET auto_explain.log_min_duration TO 500;
 ```
+
+
+session_preload_libraries = 'auto_explain';
