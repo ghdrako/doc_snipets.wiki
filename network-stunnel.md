@@ -1,6 +1,19 @@
 * https://www.stunnel.org/static/stunnel.pl.html
 
-Server configuration
+#### log output
+If not specify output.
+Setting `syslog=yes` is default
+
+
+```
+$ journalctl -t stunnel # ask syslog for logs
+```
+If you use --follow you get tail -f behavior
+
+
+
+
+#### Server configuration
 ```
 setuid = stunnel
 setgid = nogroup
@@ -19,7 +32,7 @@ connect = 6377
 ciphers = PSK
 PSKsecrets = /usr/local/etc/stunnel/psk.txt
 ```
-Client configuration (slave side)
+#### Client configuration (slave side)
 ```
 /usr/local/etc/stunnel/stunnel.conf:
 
