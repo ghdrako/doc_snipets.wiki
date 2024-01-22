@@ -1,5 +1,11 @@
 * https://betterstack.com/community/guides/logging/how-to-manage-log-files-with-logrotate-on-ubuntu-20-04/
 
+
+Cron
+```
+0 2 * * * root /usr/sbin/logrotate /etc/custom-logrotate.conf
+```
+
 Status
 ```
 /var/lib/logrotate.status
