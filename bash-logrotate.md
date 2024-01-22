@@ -1,17 +1,9 @@
 * https://betterstack.com/community/guides/logging/how-to-manage-log-files-with-logrotate-on-ubuntu-20-04/
 
-
-
-
-
-
-
 Status
 ```
 /var/lib/logrotate.status
 ```
-```
-
 
 #### The main Logrotate configuration
 
