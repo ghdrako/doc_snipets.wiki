@@ -71,7 +71,11 @@ ANALYZE requires only a read lock on the target table, so it can run in parallel
 ```
 ANALYZE [ VERBOSE ] [ table_name [ ( column_name [, ...] ) ] ]
 ```
-
+### Turn off autovacume for table
+```
+CREATE TABLE vac( id integer, s char(100) ) 
+WITH (autovacuum_enabled = off);
+```
 
 Python
 ```
