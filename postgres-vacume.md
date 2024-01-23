@@ -4,6 +4,8 @@
 * https://cloud.google.com/solutions/optimizing-monitoring-troubleshooting-vacuum-operations-postgresql ( do pobrania pdf)
 * https://www.depesz.com/2022/03/13/is-my-autovacuum-configured-properly/#more-4059
 
+Vacuuming detects dead tuples based on the **database horizon**.
+
 Way Postgres implements changes to rows in a table:
 * An UPDATE operation in Postgres is equivalent to a DELETE of the previous tuple, plus an INSERT of the new one.
 * A DELETE operation in Postgres does not cause the data to be removed from physical storage. It only causes it to be marked as deleted.
