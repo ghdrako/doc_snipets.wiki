@@ -5,6 +5,12 @@
 * https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/
 * https://wiki.postgresql.org/wiki/Apt
 * https://ubuntu.com/server/docs/databases-postgresql
+
+
+
+
+
+#### Instal postgres client 14
 ```
 curl -q -o - https://artifactory.pl:443/artifactory/postgres/repos/apt/ACCC4CF8.asc | sudo apt-key add -
 echo "deb https://artifactory.pl/artifactory/postgres/repos/apt/ jammy-pgdg main >> /etc/apt/sources.list.d/postgress.list
@@ -63,6 +69,12 @@ sudo apt install [package] -y
 ```
 
 #### Updating Package Information
+
+```
+apt update
+```
+apt package manager gets the information about the available packages (and their version info) from the repositories and stores them in local cache `/var/lib/apt/lists` directory.
+
 
 list of all available upgrades
 ```
