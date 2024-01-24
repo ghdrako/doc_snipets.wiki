@@ -6,7 +6,8 @@
 * https://wiki.postgresql.org/wiki/Apt
 * https://ubuntu.com/server/docs/databases-postgresql
 
-
+#### Wyszukiwarka repozytoriow zawierajacych pakiet
+* https://packages.ubuntu.com/?ref=itsfoss.com
 
 
 
@@ -148,10 +149,11 @@ deb http://repo.tld/ubuntu distro component...
 * repository URL
 * distribution code name
 * repository components or categories - The default Ubuntu repositories are split into four components - `main`, `restricted`, `universe` and `multiverse`. Generally, third-party repositories have only one category.The repository components are:
-   * **Main** - Officially supported software.
+   * **Main** - (enable by default) Officially supported software only FOSS (free and open source software) that can be distributed freely without any restrictions
    * **Restricted** - Supported software that is not available under a completely free license.
-   * **Universe** - Community maintained software, i.e. not officially supported software.
+   * **Universe** -  (enable by default) Community maintained FOSS software, i.e. not officially supported software.
    * **Multiverse** - Software that is not free.
+* Third party repositories and PPA (Personal Package Archive)
 
 
 The format for the files under the /etc/apt/sources.list.d/ directory is the same as for the regular sources.list file.
