@@ -26,7 +26,7 @@ Above view shows:
 * ``heap_blks_scanned`` — the number of scanned pages 
 * ``heap_blks_vacuumed`` — the number of vacuumed pages 
 * ``index_vacuum_count`` — the number of index scans 1  
-The overall vacuuming progress is defined by the ratio of ``heap_blks_vacuumed`` to ``heap_blks_total``, but you have to keep in mind that it changes in spurts because of index scans. In fact, it is more important to ****pay attention to the number of vacuum cycles: if this value is greater than one, it means that the allocated memory was not enough to complete vacuuming in one go**. 
+The overall vacuuming progress is defined by the ratio of ``heap_blks_vacuumed`` to ``heap_blks_total``, but you have to keep in mind that it changes in spurts because of index scans. In fact, it is more important to **pay attention to the number of vacuum cycles: if this value is greater than one, it means that the allocated memory was not enough to complete vacuuming in one go**. 
 
 
 [pg_repack](https://github.com/reorg/pg_repack) or [pg_squeeze](https://github.com/cybertec-postgresql/pg_squeeze) can compact tables without exclusive locks.
