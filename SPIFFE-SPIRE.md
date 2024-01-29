@@ -14,4 +14,5 @@ There are three key components in SPIFFE.
 
 #### SPIRE
 * https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/#spiffe-id
+
 SPIRE is the code that implements the SPIFFE specification. SPIRE, the “flagship SPIFFE implementation,” is a true end-to-end instantiation of SPIFFE that securely issues SVIDs, renews SVIDS and performs attestation, among other functions. If SPIFFE defines what a passport is, then SPIRE is the agency that issues the passports.
