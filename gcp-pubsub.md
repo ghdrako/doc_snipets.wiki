@@ -261,6 +261,7 @@ gcloud pubsub subscriptions add-iam-policy-binding subscription-id \
 
 
 ### Wyczyszczenie subskrypcji
+* https://cloud.google.com/pubsub/docs/replay-overview
 ```
 gcloud pubsub subscriptions seek  <subscription_name> --time=$(date +%Y-%m-%dT%H:%M:%S) --project <project_name>
 ```
