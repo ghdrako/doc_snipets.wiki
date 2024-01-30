@@ -14,7 +14,13 @@
 * Hash
 
 Domyślnie Redis nie zapewnia trwałości przechowywanych danych. Oznacza to, że w przypadku awarii lub restartu systemu, dane w pamięci podręcznej zostaną utracone. Jednak Redis oferuje mechanizmy, takie jak zapisywanie na dysk (snapshotting) i dziennikowanie (logging), które pozwalają na zapewnienie pewnego stopnia trwałości danych.
+* AOF każda operacja zapisana w logu , po restarcie możliwe jest otworzenie danych w pamięci  
+* Snapshot robiona jest kopia point in time , otworzenie danych do danego punktu w czasie 
 
+
+Redis ACL, skrót od listy kontroli dostępu, to funkcja umożliwiająca ograniczenie niektórych połączeń pod względem poleceń, które można wykonać, i kluczy, do których można uzyskać dostęp.
+
+Redis oferuje opcjonalną obsługę protokołu TLS we wszystkich kanałach komunikacji, w tym w połączeniach klienckich, łączach replikacyjnych i protokole magistrali Redis Cluster
 
 ### Redis skalowanie liniowe
 jesli chodzi o skalowalnosc liniowa to:
