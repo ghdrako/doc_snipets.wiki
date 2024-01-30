@@ -1,5 +1,20 @@
+* https://redis.io/
 * https://redis.io/commands/
 * https://sudhir.io/the-big-little-guide-to-message-queues
+
+### Redis
+* https://digone.pl/redis-co-to-jest-i-do-czego-sluzy/
+*https://bulldogjob.pl/readme/redis-i-cache-owanie-w-springu
+
+5 podstawowych typów danych w Redis:
+* String
+* List
+* Set
+* Sorted set
+* Hash
+
+Domyślnie Redis nie zapewnia trwałości przechowywanych danych. Oznacza to, że w przypadku awarii lub restartu systemu, dane w pamięci podręcznej zostaną utracone. Jednak Redis oferuje mechanizmy, takie jak zapisywanie na dysk (snapshotting) i dziennikowanie (logging), które pozwalają na zapewnienie pewnego stopnia trwałości danych.
+
 
 ### Redis skalowanie liniowe
 jesli chodzi o skalowalnosc liniowa to:
