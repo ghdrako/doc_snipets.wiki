@@ -22,3 +22,8 @@ A hash key consists of the ID of the relation file, the type of the fork, and th
 
 If the hash table contains the required buffer ID, the buffer manager pins this buffer and returns its ID to the process. Then this process can start using the cached page without incurring any I/O traffic.
 To pin a buffer, PostgreSQL has to increment the pin counter in its header; a buffer can be pinned by several processes at a time. While its pin counter is greater than zero, the buffer is assumed to be in use, and no radical changes in its contents are allowed.
+
+The ``pg_statio_all_tables`` view contains the complete statistics on buffer cache usage by tables:
+```
+=> SELECT heap_blks_read, heap_blks_hit FROM pg_statio_all_tables
+```
