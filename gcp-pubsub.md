@@ -304,3 +304,13 @@ gcloud pubsub snapshot create \
 gcloud pubsub subscriptions seek \
     --snapshot=SNAPSHOT \
 ```
+
+### Ordering FIFO funcionality
+* https://cloud.google.com/pubsub/docs/ordering
+
+* Messages with the same ordering key are guaranteed to be delivered in order.
+* Messages with different ordering keys are not guaranteed to be delivered in order, independent of
+```
+gcloud pubsub subscriptions create SUBSCRIPTION_ID \
+  --enable-message-ordering
+```
