@@ -28,3 +28,11 @@ The ``pg_statio_all_tables`` view contains the complete statistics on buffer cac
 => SELECT heap_blks_read, heap_blks_hit FROM pg_statio_all_tables
 ```
 PostgreSQL provides similar views for indexes and sequences. They can also display statistics on I/O operations, but only if ``offtrack_io_timing`` is enabled.
+
+The usage count is incremented each time the buffer is accessed (that is, pinned), and reduced when the buf fer manager is searching for pages to evict. The first unpinned buffer with the zero count found by the clock hand will be cleared.
+As a result, the least recently used pages are evicted first, while those that have been accessed more often will remain in the cache longer.
+
+
+If all the buf f ers have a non-zero usage count, the clock hand has to complete more than one full circle before any of them f i nally reaches the zero value. To avoid running multiple laps, PostgreSQL limits the usage count by 5.
+Once the buffer to evict is found, the reference to the page that is still in this buffer must be removed from the hash table.
+But if this buffer is dirty, that is, it contains some modified data, the old page cannot be simply thrown away—the buffer manager has to write it to disk first.
