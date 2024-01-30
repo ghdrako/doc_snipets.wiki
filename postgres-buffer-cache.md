@@ -17,3 +17,5 @@ When the _buffer manager_ has to read a page,it first checks the buffer cache.
 All buffer IDs are stored in a hash table,which is used to speed up their search.
 
 Buffer cache uses the extendible table that resolves hash collisions by chaining.
+
+A hash key consists of the ID of the relation file, the type of the fork, and the ID of the page within this fork’s file. Thus, knowing the page, PostgreSQL can quickly find the buffer containing this page or make sure that the page is not currently cached.
