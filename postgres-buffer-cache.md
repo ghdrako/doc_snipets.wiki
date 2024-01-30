@@ -6,14 +6,14 @@ A header contains some information about the buf f er and the page in it, such a
 *  buffer usage count 
 * pin count (or reference count)
 
-To get access to a relation’s data page, a process requests it from the buf f er man-ager1and receives the ID of the buffer that contains this page. Then it reads the cached data and modif i es it right in the cache if needed. While the page is in use, its buf f er is pinned. Pins forbid eviction of the cached page and can be applied together with other locks. Each pin increments the usage count as well.
+To get access to a relation’s data page, a process requests it from the buf f er man-ager1and receives the ID of the buffer that contains this page. Then it reads the cached data and modif i es it right in the cache if needed. While the page is in use, its buffer is _pinned_. Pins forbid eviction of the cached page and can be applied together with other locks. Each pin increments the usage count as well.
 
 As long as the page is cached, its usage does not incur any file operations.
 
 _dirty page_: it has been modif i ed, but is not written to disk yet.
 
 ### Cache Hits
-When the buffer manager has to read a page,it first checks the buffer cache.
+When the _buffer manager_ has to read a page,it first checks the buffer cache.
 All buffer IDs are stored in a hash table,which is used to speed up their search.
 
 Buffer cache uses the extendible table that resolves hash collisions by chaining.
