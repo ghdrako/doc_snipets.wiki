@@ -260,7 +260,7 @@ gcloud pubsub subscriptions add-iam-policy-binding subscription-id \
 ```
 
 
-### Wyczyszczenie subskrypcji or replay
+### Wyczyszczenie subskrypcji or replay seek snapshot
 * https://cloud.google.com/pubsub/docs/replay-overview
 ```
 gcloud pubsub subscriptions seek  <subscription_name> --time=$(date +%Y-%m-%dT%H:%M:%S) --project <project_name>
@@ -306,6 +306,7 @@ gcloud pubsub subscriptions seek \
 ```
 
 ### Ordering FIFO funcionality
+ ordering key, which allows you to ensure that messages inside an ordering key are processed in sequence by not giving you the next message until the previous one has been acknowledged.
 * https://cloud.google.com/pubsub/docs/ordering
 
 * Messages with the same ordering key are guaranteed to be delivered in order.
