@@ -19,3 +19,6 @@ The great extent the difference between the standard isolation levels is defined
 Lock-based protocols for transaction management got replaced with the` Snapshot Isolation (SI)` protocol.Snapshot isolation minimizes the number of required locks. In fact, a row will be locked only by concurrent update attempts. In all other cases, operations can be executed concurrently: writes never lock reads, and reads never lock anything.
 
 Multiversion concurrency as flawer of Snapshot Isolation control implies that at any moment the database system can contain several versions of one and the same row.
+### Query optimizer
+* https://xuanwo.io/2024/02-what-i-talk-about-when-i-talk-about-query-optimizer-part-1/
+* https://news.ycombinator.com/item?id=39176797
