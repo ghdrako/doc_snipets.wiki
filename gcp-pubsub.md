@@ -293,3 +293,14 @@ You can perform the following types of seek operations based on timestamps:
 ```
 gcloud pubsub subscriptions seek --time=TIME
 ```
+#### Snapshot
+For example, you might create a snapshot when deploying new subscriber code, in case you need to recover from unexpected or erroneous acknowledgements.
+```
+gcloud pubsub snapshot create \
+    --project=PROJECT_ID \
+    --subscription=SUBSCRIPTION_ID \
+    --name=SNAPSHOT_ID
+
+gcloud pubsub subscriptions seek \
+    --snapshot=SNAPSHOT \
+```
