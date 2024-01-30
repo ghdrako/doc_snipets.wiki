@@ -12,3 +12,8 @@ As long as the page is cached, its usage does not incur any file operations.
 
 _dirty page_: it has been modif i ed, but is not written to disk yet.
 
+### Cache Hits
+When the buffer manager has to read a page,it first checks the buffer cache.
+All buffer IDs are stored in a hash table,which is used to speed up their search.
+
+Buffer cache uses the extendible table that resolves hash collisions by chaining.
