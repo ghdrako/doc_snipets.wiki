@@ -1,5 +1,6 @@
 ### gengetops
 * https://www.gnu.org/software/gengetopt/gengetopt.html
+Gengetopt is a tool to generate C code to parse the command line arguments argc and argv that are part of every C or C++ program. The generated code uses the C library function getopt_long to perform the actual command line parsing.
 
 #### getopts
 getopts is a command that comes built-in with Bash. 
