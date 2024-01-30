@@ -1,1 +1,14 @@
-Buffer cache is located in the server’s shared memory and is accessible to all the processes. It takes the major part of the shared memory and is surely one of the most important and complex data structures in PostgreSQL.
+Buffer cache is located in the server’s shared memory and is accessible to all the processes. It takes the major part of the shared memory and is surely one of the most important and complex data structures in PostgreSQL.It consists of an array of buffers. Each buffer reserves a memory chuck that can accommodate a single data page together with its header.
+
+A header contains some information about the buf f er and the page in it, such as:
+* physical location of the page (file ID, fork, and block number in the fork) 
+* the attribute showing that the data in the page has been modified and sooner or later has to be written back to disk (such a page is called dirty) 
+*  buffer usage count 
+* pin count (or reference count)
+
+To get access to a relation’s data page, a process requests it from the buf f er man-ager1and receives the ID of the buffer that contains this page. Then it reads the cached data and modif i es it right in the cache if needed. While the page is in use, its buf f er is pinned. Pins forbid eviction of the cached page and can be applied together with other locks. Each pin increments the usage count as well.
+
+As long as the page is cached, its usage does not incur any file operations.
+
+_dirty page_: it has been modif i ed, but is not written to disk yet.
+
