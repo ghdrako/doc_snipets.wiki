@@ -1,5 +1,12 @@
 * https://redis.io/commands/
 * https://sudhir.io/the-big-little-guide-to-message-queues
+
+### Redis skalowanie liniowe
+jesli chodzi o skalowalnosc liniowa to:
+* klastry większe niż 35 węzłów są niewspierane: cyt. Clusters with more than 35 nodes are not supported. Please contact the Redis support team for assistance if your sizing calls for deploying a larger number of nodes., źródło https://docs.redis.com/latest/rs/installing-upgrading/install/plan-deployment/hardware-requirements/
+* rzekomo skalowanie do 1000 węzłów, cyt. High performance and linear scalability up to 1000 nodes. There are no proxies, asynchronous replication is used, and no merge operations are performed on values., źródło: https://redis.io/docs/reference/cluster-spec/
+
+
 ### Redis [Smart Cache](https://redis.com/blog/redis-smart-cache/)
 biblioteka typu open source, która płynnie dodaje pamięć podręczną do dowolnej platformy, aplikacji lub mikrousługi zgodnej z JDBC, poprawiając wydajność zapytań, jednocześnie zmniejszając złożoność operacyjną – i nie trzeba zmieniać kodu aplikacji.
 
@@ -8,6 +15,8 @@ Ponieważ Redis jest bazą danych przechowywaną w pamięci, jednym z jej ograni
 ### Redis Sentinel
 * https://redis.io/docs/management/sentinel/
 * https://developer.redis.com/operate/redis-at-scale/high-availability/understanding-sentinels/
+* https://flomesh.hashnode.dev/pipy-redis-sentinel-high-available-redis
+* https://www.tecmint.com/setup-redis-high-availability-with-sentinel-in-centos-8/
 Redis Sentinel provides high availability for Redis when not using [Redis Cluster](https://redis.io/docs/manual/scaling).
 
  system rozproszony składający się z wielu instancji Redis uruchomionych w trybie wartowniczym (sentinel mode) . Nazywamy te instancje Strażnikami (Sentinels). Grupa Sentinels monitoruje podstawową instancję Redis i jej repliki.
