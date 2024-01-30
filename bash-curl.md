@@ -3,6 +3,25 @@
 * https://github.com/curlconverter/curlconverter.github.io/blob/master/index.js#L402
 ### libcurl
 * https://everything.curl.dev/libcurl/libcurl
+
+To compile
+```
+    curl https://ifconfig.me --libcurl ip_fetcher.c 
+    # Output: your ip address, and a file ip_fetcher.c
+
+    gcc -o ip_fetcher ip_fetcher.c -lcurl
+    # Output: no errors, just a file ip_fetcher
+
+    ./ip_fetcher
+    # Output: your ip address
+```
+
+It might be even easier this way:
+```
+    $ curl https://ifconfig.me --libcurl ip_fetcher.c
+    $ make LDFLAGS=-lcurl ip_fetcher
+    $ ./ip_fetcher
+```
 ## Curl
 * https://myxml.in/curl-command-builder.html  # best curl builder
  
