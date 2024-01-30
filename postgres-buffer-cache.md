@@ -27,3 +27,4 @@ The ``pg_statio_all_tables`` view contains the complete statistics on buffer cac
 ```
 => SELECT heap_blks_read, heap_blks_hit FROM pg_statio_all_tables
 ```
+PostgreSQL provides similar views for indexes and sequences. They can also display statistics on I/O operations, but only if ``offtrack_io_timing`` is enabled.
