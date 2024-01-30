@@ -1,5 +1,22 @@
 * https://redis.io/commands/
 * https://sudhir.io/the-big-little-guide-to-message-queues
+### Redis [Smart Cache](https://redis.com/blog/redis-smart-cache/)
+biblioteka typu open source, która płynnie dodaje pamięć podręczną do dowolnej platformy, aplikacji lub mikrousługi zgodnej z JDBC, poprawiając wydajność zapytań, jednocześnie zmniejszając złożoność operacyjną – i nie trzeba zmieniać kodu aplikacji.
+
+Ponieważ Redis jest bazą danych przechowywaną w pamięci, jednym z jej ograniczeń jest to, że ilość danych, które można pomieścić, zależy od dostępnej pamięci RAM komputera hosta. Aby pokonać to ograniczenie, dane muszą być rozproszone na wielu serwerach Redis
+
+### Redis Sentinel
+* https://redis.io/docs/management/sentinel/
+* https://developer.redis.com/operate/redis-at-scale/high-availability/understanding-sentinels/
+Redis Sentinel provides high availability for Redis when not using [Redis Cluster](https://redis.io/docs/manual/scaling).
+
+ system rozproszony składający się z wielu instancji Redis uruchomionych w trybie wartowniczym (sentinel mode) . Nazywamy te instancje Strażnikami (Sentinels). Grupa Sentinels monitoruje podstawową instancję Redis i jej repliki.
+
+Redis zapewnia wysoką dostępność poprzez rozproszony system Redis Sentinel . Sentinel pomaga monitorować instancje Redis, wykrywać awarie i automatycznie przełącza role, umożliwiając w ten sposób wdrożenie Redis odporne na wszelkiego rodzaju awarie.
+
+Zawiera monitorowanie instancji Redis (master i replik), obsługuje powiadamianie innych usług/procesów i automatyczne przełączanie awaryjne w celu promowania repliki do mastera.  W przypadku gdy master ulegnie awarii zapewnia konfigurację dla klientów w celu wykrycia bieżącego mastera.
+
+
 ### Redis Streams
 Redis has a relatively new [Streams](https://redis.io/topics/streams-intro) feature that works great for message queues. It works by creating topics on the fly and adding messages to them with the XADD command. Reading the messages directly off the topic is possible with XREAD, so each subscriber can maintain its own state (the last read offset) to read through the messages. To avoid each subscriber having to maintain its current state, it makes more sense to create consumer groups using XGROUP CREATE, which are the equivalents of queues. Each message sent to a topic becomes available independently in each consumer group, which can then be subscribed to with XREADGROUP. Messages can be acknowledged with XACK.
 
