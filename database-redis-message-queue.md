@@ -1,0 +1,10 @@
+* https://redis.io/commands/
+* https://sudhir.io/the-big-little-guide-to-message-queues
+### Redis Streams
+Redis has a relatively new [Streams](https://redis.io/topics/streams-intro) feature that works great for message queues. It works by creating topics on the fly and adding messages to them with the XADD command. Reading the messages directly off the topic is possible with XREAD, so each subscriber can maintain its own state (the last read offset) to read through the messages. To avoid each subscriber having to maintain its current state, it makes more sense to create consumer groups using XGROUP CREATE, which are the equivalents of queues. Each message sent to a topic becomes available independently in each consumer group, which can then be subscribed to with XREADGROUP. Messages can be acknowledged with XACK.
+
+The Redis Streams are automatically FIFO ordered using a timestamp that can either be auto-generated or manually set. This also means that messages can only be processed by one consumer agent at a time. To get around this limitation and work with many consumer agents in parallel, there's a separate non-streams-based pattern described in the documentation for [RPOPLPUSH](https://redis.io/commands/rpoplpush#pattern-reliable-queue)—basically LPUSH messages into a topic, and then RPOPLPUSH them into other lists, each representing a queue, or more accurately its work in progress. LREM works to delete/acknowledge the message.
+
+Redis is an open source system that you can install and maintain yourself or find managed hosting for. Depending on how durable you need the system to be you might want to figure out the best [persistence](https://redis.io/topics/persistence) mechanism to use.
+
+Apache
