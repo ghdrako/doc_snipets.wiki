@@ -1,3 +1,5 @@
+### libcurl
+* https://everything.curl.dev/libcurl/libcurl
 ## Curl
 * https://myxml.in/curl-command-builder.html  # best curl builder
  
