@@ -1,5 +1,6 @@
 * https://postgresql.us/events/pgopen2019/sessions/session/622/slides/48/terminal-tools.pdf
 Open source projects
+
 * pg_top - Display PostgreSQL processes
 https://pg_top.gitlab.io/
 * pg_systat - Display PostgreSQL statistics
