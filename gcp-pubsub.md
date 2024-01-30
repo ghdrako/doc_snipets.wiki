@@ -260,8 +260,36 @@ gcloud pubsub subscriptions add-iam-policy-binding subscription-id \
 ```
 
 
-### Wyczyszczenie subskrypcji
+### Wyczyszczenie subskrypcji or replay
 * https://cloud.google.com/pubsub/docs/replay-overview
 ```
 gcloud pubsub subscriptions seek  <subscription_name> --time=$(date +%Y-%m-%dT%H:%M:%S) --project <project_name>
+```
+#### message retention
+By default, a Pub/Sub topic discards messages as soon as they are acknowledged by all subscriptions attached to the topić. Configuring a topic with message retention gives you more flexibility, allowing any subscription attached to the topic to seek back in time and replay previously acknowledged messages up to the topic's [message_retention_duration](https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#google.pubsub.v1.Topic.FIELDS.google.protobuf.Duration.google.pubsub.v1.Topic.message_retention_duration)
+```
+gcloud pubsub topics create TOPIC_ID --message-retention-duration=7d
+gcloud pubsub topics update TOPIC_ID --message-retention-duration=1d
+gcloud pubsub topics update TOPIC_ID --clear-message-retention-duration
+```
+#### subscription message retention
+By default, Pub/Sub discards a message from a subscription as soon as the message is acknowledged. Unacknowledged messages are retained for a default of 7 days (configurable by the subscription's [message_retention_duration](https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#google.pubsub.v1.Subscription.FIELDS.bool.google.pubsub.v1.Subscription.message_retention_duration) property).
+
+Messages can be retained in a subscription for more than 7 days if the message retention duration configured on its topic is greater than 7 days.
+```
+gcloud pubsub subscriptions create SUBSCRIPTION_ID
+    --retain-acked-messages=true
+    --message-retention-duration=5d
+```
+Note: If you omit the ``--message-retention-duration`` parameter, acked and unacked messages will be retained for the default duration of 7 days.
+```
+gcloud pubsub subscriptions update SUBSCRIPTION_ID --message-retention-duration=1d
+gcloud pubsub subscriptions update SUBSCRIPTION_ID --no-retain-acked-messages
+```
+#### Seek to a timestamp
+You can perform the following types of seek operations based on timestamps:
+* To purge all messages, you can seek to a time in the future.
+* To replay and reprocess previously acknowledged messages, seek to a time in the past.
+```
+gcloud pubsub subscriptions seek --time=TIME
 ```
