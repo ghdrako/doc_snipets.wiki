@@ -153,11 +153,28 @@ The first rule controls whether the target has to be scraped at all or not
           action: keep
           regex: true
 ```
-As you can see the source_labels is a list of labels. This list of labels is first concatenated by using a separator that can be configured and that is ; by default. Given that in this rule there’s only one item, there’s no concatenation happening.
+As you can see the source_labels is a list of labels. This list of labels is first concatenated by using a separator that can be configured and that is `;` by default. Given that in this rule there’s only one item, there’s no concatenation happening.
 
 service there’s a meta label called ``__meta_kubernetes_service_annotation_<annotationname>`` that maps to the corresponding (slugified) annotation in the service object. In our example then, the concatenated source_labels is simply equal to the string true thanks to ``se7entyse7en.prometheus/scrape: "true"``.
 
 The ``action: keep`` makes Prometheus ignore all the targets whose concatenated source_labels don’t match the regex that in our case is equal to true. Since according to our example the regex true matches the value true, the target is not ignored. Don't confuse true with being a boolean here, you can even decide to use a regex that matches an annotation value of "yes, please scrape me".
+
+#### Remove 
+
+```
+
+        # Drop finished jobs
+        - action: drop
+          regex: Succeeded|Failed
+          source_labels:
+          - __meta_kubernetes_pod_phase
+```
+
+
+
+
+
+
 
 #### Where are the metrics?
 ```
@@ -276,3 +293,79 @@ The nice thing about the role endpoints is that Prometheus provides different la
 #### Seldon
 
 https://docs.seldon.io/projects/seldon-core/en/latest/analytics/analytics.html
+
+
+```yaml
+    scrape_configs:
+    
+      - job_name: 'kubernetes-pods'
+
+        kubernetes_sd_configs:
+        - role: pod
+
+        relabel_configs:
+        - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+          action: keep
+          regex: true
+        - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+          action: replace
+          target_label: __metrics_path__
+          regex: (.+)
+        - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+          action: replace
+          regex: ([^:]+)(?::\d+)?;(\d+)
+          replacement: $1:$2
+          target_label: __address__
+        - action: labelmap
+          regex: __meta_kubernetes_pod_label_(.+)
+        - source_labels: [__meta_kubernetes_namespace]
+          action: replace
+          target_label: kubernetes_namespace
+        - source_labels: [__meta_kubernetes_pod_name]
+          action: replace
+          target_label: kubernetes_pod_name
+        # Drop finished jobs
+        - action: drop
+          regex: Succeeded|Failed
+          source_labels:
+          - __meta_kubernetes_pod_phase
+
+      - job_name: seldon-models
+        kubernetes_sd_configs:
+        - role: pod
+        relabel_configs:
+        - source_labels:
+          - __meta_kubernetes_pod_annotation_prometheus_io_scrape
+          action: keep
+          regex: true
+        - action: keep
+          regex: true
+          source_labels:
+          - __meta_kubernetes_pod_label_seldon_io_model
+        - source_labels: [__meta_kubernetes_pod_container_port_name]
+          action: keep
+          regex: metrics(-.*)?
+        - source_labels:
+          - __meta_kubernetes_pod_annotation_prometheus_io_path
+          action: replace
+          target_label: __metrics_path__
+          regex: (.+)
+        - source_labels:
+          - __address__
+          - __meta_kubernetes_pod_annotation_prometheus_io_port
+          action: replace
+          regex: (.+):(?:\d+);(\d+)
+          replacement: ${1}:${2}
+          target_label: __address__
+        - action: labelmap
+          regex: __meta_kubernetes_pod_label_(.+)
+        - source_labels:
+          - __meta_kubernetes_namespace
+          action: replace
+          target_label: kubernetes_namespace
+        - source_labels:
+          - __meta_kubernetes_pod_name
+          action: replace
+          target_label: kubernetes_pod_name
+
+```
