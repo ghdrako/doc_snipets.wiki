@@ -59,8 +59,18 @@ psql -h localhost postgres postgres
 /* Method 1: update system catalog */
 UPDATE pg_database SET datallowconn = 'false' WHERE datname = 'mydb';
 
-/* Method 2: use ALTER DATABASE. Superusers still can connect!
-ALTER DATABASE mydb CONNECTION LIMIT 0; */
+/* Method 2: use ALTER DATABASE. Superusers still can connect!*/
+select datconnlimit from pg_database where datname='mydb';
+ALTER DATABASE mydb CONNECTION LIMIT 0; 
+...
+-- restore limit ( -1 unlimited)
+ALTER DATABASE mydb CONNECTION LIMIT x; 
+
+
+
+ALTER ROLE x SET CONNECTION LIMIT 0;
+
+
 
 ```
 2. Force disconnection of all clients connected to this database, using [pg_terminate_backend](https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-SIGNAL-TABLE).
