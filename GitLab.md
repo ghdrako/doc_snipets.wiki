@@ -1,3 +1,10 @@
+#### Mirroring
+* https://docs.gitlab.com/ee/user/project/repository/mirror/
+#### Premium
+* https://about.gitlab.com/pricing/feature-comparison/
+
+
+
 Verify connection after add keys to gitlab
 ```
 ssh -T git@gitlab.example.com # shoud see “Welcome to GitLab, @username!” message
