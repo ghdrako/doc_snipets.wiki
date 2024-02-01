@@ -7,6 +7,6 @@
 
 Kafka is open source, but is a complicated to install and maintain, which makes it suitable for larger projects and teams. It scales based on how well you split your events in to partitions—the more partitions you have the more Kafka can distribute work, and each partition has only as much capacity as the server that's in charge of managing it. Managed hosting options are avaiable, but they tend to have high base costs compared to managed services like SNS+SQS, Pub/Sub or RabbitMQ.
 
-#### Integration
+#### Integration - Publikacja schematu do Schema Registry
 * https://developer.confluent.io/courses/schema-registry/schema-workflow/
 * https://docs.confluent.io/platform/current/schema-registry/develop/maven-plugin.html#workflows-and-examples
