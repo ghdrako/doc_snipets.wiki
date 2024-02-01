@@ -1,3 +1,11 @@
+#### Info o podatnosciach
+* https://cloud.google.com/anthos/clusters/docs/security-bulletins
+#### Wersje gke
+https://cloud.google.com/kubernetes-engine/docs/release-notes
+#### ASM Service Mesh
+https://cloud.google.com/service-mesh/docs/supported-platforms
+
+
 ```
 # Add cluster credentials to $HOME/.config/config
 gcloud container  clusters \
