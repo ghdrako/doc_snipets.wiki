@@ -1,6 +1,20 @@
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-vacume
 * https://www.depesz.com/2011/07/14/write-ahead-log-understanding-postgresql-conf-checkpoint_segments-checkpoint_timeout-checkpoint_warning/
+### WAL
+WAL entries are often smaller than the page size.
+Actions are recorded in WAL:
+*  page modifications performed in the buffer cache—since writes are deferred 
+*  transaction commits and rollbacks—since the status change happens in ���� buffers and does not make it to disk right away 
+*  file operations (like creation and deletion of files and directories when tables get added or removed)—since such operations must be in sync with data changes
+#### WAL Structure
+WAL is a stream of log entries of variable length. Each entry contains
+* header
+* data
 
+
+WAL files take up special buffers in the server’s shared memory. The size of the cache used by WAL is defined by the ``wal_buffers`` parameter. By default, this size is chosen automatically as 1/
+32 of the total buffer cache size.
+WAL cache is quite similar to buffer cache, but it usually operates in the ring buf f er mode: new entries are added to its head, while older entries are saved to disk start-ing at the tail. If WAL cache is too small, disk synchronization will be performed more often than necessary.
 #### Why WAL growing
 * https://www.depesz.com/2011/07/14/write-ahead-log-understanding-postgresql-conf-checkpoint_segments-checkpoint_timeout-checkpoint_warning/
 normally, PostgreSQL will keep this directory to be between [min_wal_size](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-MIN-WAL-SIZE) and [max_wal_size](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-MAX-WAL-SIZE).
