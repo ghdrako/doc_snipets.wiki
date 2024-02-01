@@ -1,9 +1,13 @@
 #### Info o podatnosciach
 * https://cloud.google.com/anthos/clusters/docs/security-bulletins
+* https://cloud.google.com/kubernetes-engine/docs/resources/security-patching
 #### Wersje gke
-https://cloud.google.com/kubernetes-engine/docs/release-notes
+* https://cloud.google.com/kubernetes-engine/docs/release-notes
+* https://cloud.google.com/kubernetes-engine/upgrades
+* https://cloud.google.com/kubernetes-engine/versioning
+* https://cloud.google.com/kubernetes-engine/docs/concepts/release-channels
 #### ASM Service Mesh
-https://cloud.google.com/service-mesh/docs/supported-platforms
+* https://cloud.google.com/service-mesh/docs/supported-platforms
 
 
 ```
