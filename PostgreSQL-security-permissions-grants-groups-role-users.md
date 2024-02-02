@@ -787,3 +787,8 @@ With SE-PostgreSQL in 9.1:
 * No row level labels
 * No Data Definition Language rights
 * Unable to hide object existence, only the contents
+
+#### Password SCRAM
+* https://www.slideshare.net/jkatz05/get-your-insecure-postgresql-passwords-to-scram
+
+
