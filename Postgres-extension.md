@@ -2,3 +2,8 @@ PostgreSQL extension repositories available ([PGXN](https://pgxn.org/), [dbdev](
 
 * [Extension list](https://gist.github.com/joelonsql/e5aa27f8cc9bd22b8999b7de8aee9d47)
 * [Framwork to build extension](https://gist.github.com/joelonsql/e5aa27f8cc9bd22b8999b7de8aee9d47)
+* https://www.postgresql.org/download/products/6-postgresql-extensions/
+* https://wiki.postgresql.org/wiki/PL_Matrix
+
+### pg_vector
+https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
