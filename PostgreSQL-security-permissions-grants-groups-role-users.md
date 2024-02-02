@@ -792,3 +792,5 @@ With SE-PostgreSQL in 9.1:
 * https://www.slideshare.net/jkatz05/get-your-insecure-postgresql-passwords-to-scram
 
 
+Postgres 10 SCRAM-SHA-256
+Postgres 11 SCRAM-SHA-256-PLUS
