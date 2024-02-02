@@ -108,3 +108,5 @@ dropdb mydb -f
 ```
 DROP DATABASE <dbname> WITH (FORCE);
 ```
+
+### Read only database mode
