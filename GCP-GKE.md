@@ -102,6 +102,7 @@ NAME –zone=ZONE_NAME
 ```
 
 #### Upgrade cluster
+* https://cloud.google.com/kubernetes-engine/docs/best-practices/upgrading-clusters
 1. Control Plane upgrade
 ```
 gcloud container get-server-config # list avaliable version
@@ -109,7 +110,9 @@ gcloud container clusters upgrade <CLUSTER_NAME> --master # to default version
 gcloud container clusters upgrade <CLUSTER_NAME> --master --cluster-version <VERSION> # to specyfic version
 ```
 2. Node Pool upgrade
+* https://cloud.google.com/kubernetes-engine/docs/how-to/node-auto-upgrades
 ```
+gcloud container node-pools describe [node-pool] --cluster=[cluster] # check current version
 gcloud container clusters upgrade <CLUSTER_NAME> --node-pool=<NODE_POOL_NAME> --cluster-version <VERSION>
 gcloud container operations list
 gcloud container operations describe
