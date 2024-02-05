@@ -113,6 +113,7 @@ gcloud container clusters upgrade <CLUSTER_NAME> --master --cluster-version <VER
 2. Node Pool upgrade
 * https://cloud.google.com/kubernetes-engine/docs/how-to/node-auto-upgrades
 ```
+kubctl get nodes # show version nodes 
 gcloud container node-pools describe [node-pool] --cluster=[cluster] # check current version
 gcloud container clusters upgrade <CLUSTER_NAME> --node-pool=<NODE_POOL_NAME> --cluster-version <VERSION>
 gcloud container operations list
