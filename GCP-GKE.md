@@ -105,6 +105,7 @@ NAME –zone=ZONE_NAME
 * https://cloud.google.com/kubernetes-engine/docs/best-practices/upgrading-clusters
 1. Control Plane upgrade
 ```
+kubectl version  # show cluster version
 gcloud container get-server-config # list avaliable version
 gcloud container clusters upgrade <CLUSTER_NAME> --master # to default version
 gcloud container clusters upgrade <CLUSTER_NAME> --master --cluster-version <VERSION> # to specyfic version
