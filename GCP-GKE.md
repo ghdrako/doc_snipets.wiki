@@ -103,5 +103,13 @@ NAME –zone=ZONE_NAME
 
 #### Upgrade cluster
 1. Control Plane upgrade
+```
+gcloud container get-server-config # list avaliable version
+gcloud container clusters upgrade <CLUSTER_NAME> --master # to default version
+gcloud container clusters upgrade <CLUSTER_NAME> --master --cluster-version <VERSION> # to specyfic version
+```
 2. Node Pool upgrade
+```
+gcloud container clusters upgrade <CLUSTER_NAME> --node-pool=<NODE_POOL_NAME> --cluster-version <VERSION>
+```
 3. ASM upgrade
