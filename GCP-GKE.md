@@ -100,3 +100,8 @@ Delete
 gcloud container node-pools delete NODE_POOL_NAME --cluster CLUSTER_
 NAME –zone=ZONE_NAME
 ```
+
+#### Upgrade cluster
+1. Control Plane upgrade
+2. Node Pool upgrade
+3. ASM upgrade
