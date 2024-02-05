@@ -111,5 +111,7 @@ gcloud container clusters upgrade <CLUSTER_NAME> --master --cluster-version <VER
 2. Node Pool upgrade
 ```
 gcloud container clusters upgrade <CLUSTER_NAME> --node-pool=<NODE_POOL_NAME> --cluster-version <VERSION>
+gcloud container operations list
+gcloud container operations describe
 ```
 3. ASM upgrade
