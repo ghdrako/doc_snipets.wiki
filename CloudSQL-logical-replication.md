@@ -2,24 +2,7 @@ Resource
 * https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication
 * https://cloud.google.com/sql/docs/postgres/replication/configure-replication-from-external
 
-* Native logical replication
-* The pglogical extension
 
-Feature | pglogical | logical replication
---------- | ------- | ------------------------
-Row filtering on provider | yes | no
-Support for TRUNCATE | yes | no
-Column filtering | yes | no
-Conflict detection and resolution | yes | no
-Version support | yes | no
-Sequence replication | yes | no
-Delayed replication | yes | no
-Postgres-XL as a subscriber | yes | no
-Support for TRUNCATE | yes | no
-Optional JSON output | yes | no
-tables witout PK | no | yes
-Table schema and DDL  | yes | no
-Suport partition tables | yes | yes >=13
 
 ###  Setup pglogical https://github.com/2ndQuadrant/pglogical
 
