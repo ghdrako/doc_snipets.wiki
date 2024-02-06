@@ -58,18 +58,22 @@ CREATE PUBLICATION name
 [ WITH ( publication_parameter [= value] [, ... ] ) ]
 ```
 
-All tables:
+* All tables:
 ```
 CREATE PUBLICATION events FOR ALL TABLES;
 ```
-Or just specific tables:
+* specific tables:
 ```
 CREATE PUBLICATION events FOR TABLE user, todo;
 ```
-Filter based on [row conditions](https://www.postgresql.fastware.com/blog/introducing-publication-row-filters) (Postgres v15+ only):
+* Filter based on [row conditions](https://www.postgresql.fastware.com/blog/introducing-publication-row-filters) (Postgres v15+ only):
 ```
 CREATE PUBLICATION user_event FOR TABLE user WHERE (active IS TRUE);
 ```
+* Specify Column list to replicate  
+  * https://www.postgresql.org/docs/current/logical-replication-col-lists.html
+  * https://www.postgresql.fastware.com/blog/column-lists-in-logical-replication-publications
+
 
 #### Subscription
 ```
