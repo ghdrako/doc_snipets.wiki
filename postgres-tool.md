@@ -1,6 +1,6 @@
 * https://postgresql.us/events/pgopen2019/sessions/session/622/slides/48/terminal-tools.pdf
 Open source projects
-* [postgresql_is_enough](https://gist.github.com/cpursley/c8fb81fe8a7e5df038158bdfe0f06dbb)]
+* [postgresql_is_enough](https://gist.github.com/cpursley/c8fb81fe8a7e5df038158bdfe0f06dbb)] - list of tools 
 * pg_top - Display PostgreSQL processes
 https://pg_top.gitlab.io/
 * pg_systat - Display PostgreSQL statistics
