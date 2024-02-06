@@ -46,6 +46,10 @@ The tables used for logical replication **must have replication identity in the*
 the initial snapshot of the tables is created. Publisher can choose to
 replicate the changes for either INSERT, UPDATE, DELETE or
 TRUNCATE, or a combination of any of them.
+
+
+#### Publication
+
 ```
 Syntax:
 CREATE PUBLICATION name
@@ -54,6 +58,20 @@ CREATE PUBLICATION name
 [ WITH ( publication_parameter [= value] [, ... ] ) ]
 ```
 
+All tables:
+```
+CREATE PUBLICATION events FOR ALL TABLES;
+```
+Or just specific tables:
+```
+CREATE PUBLICATION events FOR TABLE user, todo;
+```
+Filter based on [row conditions](https://www.postgresql.fastware.com/blog/introducing-publication-row-filters) (Postgres v15+ only):
+```
+CREATE PUBLICATION user_event FOR TABLE user WHERE (active IS TRUE);
+```
+
+#### Subscription
 ```
 Syntax:
 CREATE SUBSCRIPTION subscription_name
