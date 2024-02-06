@@ -81,7 +81,8 @@ PUBLICATION publication_name [, ...]
 ```
 
 
-limitations of Logical Replication as following:
+#### Limitations of Logical Replication as following:
+* https://pgdash.io/blog/postgres-replication-gotchas.html
 * Tables used in logical replication must have a Primary Key/Unique Key.
 * Only DML can be replicated, and DDL cannot be replicated.
 * TRUNCATE is also not replicated.
