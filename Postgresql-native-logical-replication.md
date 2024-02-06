@@ -7,13 +7,11 @@ Two possibilities method logical replication:
 * We can capture commands before they get to the parser and transfer these commands to a second machine. [Slony](https://
 www.slony.info/) - based on triggers
 * We can try, in some way, to get the queries that are already parsed. Method used in logical replication
+  * Native logical replication
+  * The pglogical extension
 
 The first method was the only one available for PostgreSQL versions prior to 9.4. Starting from 9.4,
 there is an extension called pglogical, and since version 10.0, the logical replica has become native.
-
-* Native logical replication
-* The pglogical extension
-
 
 Logical replication is based on the concept that WAL segments, after being processed through a
 logical decoding process that reverses the physical information in a logical information, are made
