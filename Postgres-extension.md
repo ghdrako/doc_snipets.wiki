@@ -7,3 +7,8 @@ PostgreSQL extension repositories available ([PGXN](https://pgxn.org/), [dbdev](
 
 ### pg_vector
 https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
+
+### pg_analitics
+* https://github.com/paradedb/paradedb/tree/dev/pg_analytics
+
+* https://github.com/cpursley/walex
