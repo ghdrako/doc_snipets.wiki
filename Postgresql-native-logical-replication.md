@@ -17,6 +17,30 @@ available through a publication mechanism. The primary will then start a publica
 and the replica will start a subscription process that, by connecting to the primary’s publication,
 is able to pass the decoded instructions directly to the query executor of the replica machine.
 
+
+* Native logical replication
+* The pglogical extension
+
+Feature | pglogical | logical replication
+--------- | ------- | ------------------------
+Row filtering on provider | yes | no
+Support for TRUNCATE | yes | no
+Column filtering | yes | no
+Conflict detection and resolution | yes | no
+Version support | yes | no
+Sequence replication | yes | no
+Delayed replication | yes | no
+Postgres-XL as a subscriber | yes | no
+Support for TRUNCATE | yes | no
+Optional JSON output | yes | no
+tables witout PK | no | yes
+Table schema and DDL  | yes | no
+Suport partition tables | yes | yes >=13
+
+
+
+
+
 The tables used for logical replication **must have replication identity in the**
 **form of UNIQUE/PRIMARY KEY**. Data is replicated in real-time once
 the initial snapshot of the tables is created. Publisher can choose to
