@@ -99,6 +99,11 @@ postgres=# \dRp+
 
 Any column list must include the REPLICA IDENTITY columns for UPDATE or DELETE operations to be published. Furthermore, if the table uses REPLICA IDENTITY FULL, specifying a column list is not allowed (it will cause publication errors for UPDATE or DELETE operations). If a publication publishes only INSERT operations, then any column can be specified in the list.
 ```
+REPLICA IDENTITY { DEFAULT | USING INDEX index_name | FULL | NOTHING }
+
+DEFAULT - use primary key
+```
+```
 CREATE PUBLICATION salary_information FOR TABLE employee (user_id, name, salary);
 ```
 Column lists are applied before the publisher decides to publish the change. The publisher will skip replicating the columns that are not specified in the column list.
