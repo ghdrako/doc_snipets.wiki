@@ -79,6 +79,7 @@ Any column list must include the REPLICA IDENTITY columns for UPDATE or DELETE o
 CREATE PUBLICATION salary_information FOR TABLE employee (user_id, name, salary);
 ```
 Column lists are applied before the publisher decides to publish the change. The publisher will skip replicating the columns that are not specified in the column list.
+
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/40c06e9a-016a-417e-9ecf-f468bcfdc421)
 
 #### Subscription
