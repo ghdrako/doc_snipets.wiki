@@ -2,6 +2,8 @@
 
 * [Extension OpeShift to istio](https://maistra.io/docs/ossm-vs-community.html)
 
+* https://rinormaloku.com/series/istio-around-everything-else/  Introduction in 12 parts
+
 
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/924d1b0d-0bf0-4c84-944f-d26ab88a98c9)
