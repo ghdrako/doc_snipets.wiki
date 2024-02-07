@@ -82,6 +82,33 @@ Column lists are applied before the publisher decides to publish the change. The
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/40c06e9a-016a-417e-9ecf-f468bcfdc421)
 
+
+Example
+```
+CREATE TABLE employee (emp_no INTEGER NOT NULL, name VARCHAR, 
+postgres(#                        phone VARCHAR, email VARCHAR, 
+postgres(#                        address VARCHAR, dept_no INTEGER,
+postgres(#                        birthday DATE, salary INTEGER);
+CREATE TABLE
+postgres=# CREATE TABLE department (dept_no INTEGER NOT NULL, dept_name VARCHAR,
+postgres(#                          mgr_no INT, location VARCHAR);
+CREATE TABLE
+postgres=# CREATE PUBLICATION pub_emp FOR TABLE employee;
+CREATE PUBLICATION
+-- Publication can be altered to include another table with specified columns.
+postgres=# ALTER PUBLICATION pub_emp ADD TABLE department (dept_no, dept_name);
+ALTER PUBLICATION
+postgres=# CREATE PUBLICATION pub_emp_birthday FOR TABLE employee (emp_no, birthday);
+CREATE PUBLICATION
+postgres=# CREATE PUBLICATION pub_emp_email FOR TABLE employee (emp_no, email);
+CREATE PUBLICATION
+postgres=# \d employee 
+postgres=# \dRp+
+```
+The display table command (`\d`) now shows the column lists specified for the publication the table is a member of. The display publication command (`\dRp+`) now shows the column lists specified for the table.
+
+
+
 #### Subscription
 ```
 Syntax:
