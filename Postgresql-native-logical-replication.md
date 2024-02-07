@@ -70,6 +70,21 @@ CREATE PUBLICATION events FOR TABLE user, todo;
 ```
 CREATE PUBLICATION user_event FOR TABLE user WHERE (active IS TRUE);
 ```
+Example
+```
+postgres=# CREATE TABLE data(id int, rgb text);
+CREATE TABLE
+postgres=# CREATE PUBLICATION pub_data_all FOR TABLE data;
+CREATE PUBLICATION
+postgres=# CREATE PUBLICATION pub_data_blue FOR TABLE data WHERE (rgb = 'B');
+CREATE PUBLICATION
+postgres=# CREATE PUBLICATION pub_data_red FOR TABLE data WHERE (rgb = 'R');
+CREATE PUBLICATION
+postgres=# \d data
+postgres=# \dRp+
+```
+
+
 * Specify Column list to replicate  
   * https://www.postgresql.org/docs/current/logical-replication-col-lists.html
   * https://www.postgresql.fastware.com/blog/column-lists-in-logical-replication-publications
