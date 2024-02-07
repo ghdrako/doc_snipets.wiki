@@ -3,6 +3,11 @@
 * https://www.depesz.com/2017/04/03/waiting-for-postgresql-10-logical-replication-support-for-initial-data-copy/
 * https://www.depesz.com/2020/04/17/waiting-for-postgresql-13-add-logical-replication-support-to-replicate-into-partitioned-tables/
 
+Discution on DDL replication:
+* https://www.postgresql.org/message-id/CAAD30U+pVmfKwUKy8cbZOnUXyguJ-uBNejwD75Kyo=OjdQGJ9g@mail.gmail.com
+
+
+
 Two possibilities method logical replication:
 * We can capture commands before they get to the parser and transfer these commands to a second machine. [Slony](https://
 www.slony.info/) - based on triggers
