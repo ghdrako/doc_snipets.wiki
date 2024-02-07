@@ -57,7 +57,18 @@ CREATE PUBLICATION name
 | FOR ALL TABLES ]
 [ WITH ( publication_parameter [= value] [, ... ] ) ]
 ```
-The REPLICA IDENTITY is table-level parameter that can be used to control the information written to WAL to identify tuple data that is being deleted or updated. creating a table, REPLICA IDENTITY is set to DEFAULT.
+The REPLICA IDENTITY is table-level parameter that can be used to control the information written to WAL to identify tuple data that is being deleted or updated. Creating a table, REPLICA IDENTITY is set to DEFAULT. To cheng use ALTER TABLE 
+```
+ALTER TABLE 
+SELECT CASE relreplident
+          WHEN 'd' THEN 'default'
+          WHEN 'n' THEN 'nothing'
+          WHEN 'f' THEN 'full'
+          WHEN 'i' THEN 'index'
+       END AS replica_identity
+FROM pg_class
+WHERE oid = 'mytablename'::regclass;
+```
 
 A published table must have a “replica identity” configured in order to be able to replicate UPDATE and DELETE operations, so that appropriate rows to update or delete can be identified on the subscriber side. By default, this is the primary key, if there is one. Another unique index (with certain additional requirements) can also be set to be the replica identity. If the table does not have any suitable key, then it can be set to replica identity “full”, which means the entire row becomes the key. This, however, is very inefficient and should only be used as a fallback if no other solution is possible(in version 16 so that it’s able to use indexed columns even if they are not set explicitly in the replica identity). If a replica identity other than “full” is set on the publisher side, a replica identity comprising the same or fewer columns must also be set on the subscriber side.
 
