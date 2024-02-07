@@ -141,6 +141,13 @@ PUBLICATION publication_name [, ...]
 [ WITH ( subscription_parameter [= value] [, ... ] ) ]
 ```
 
+```
+ALTER SUBSCRIPTION subscription_name DISABLE;
+ALTER SUBSCRIPTION subscription_name ENABLE;
+select pg_create_logical_replication_slot('YOUR_NEW_NAME_SLOT', 'pgoutput'); -- specify the slots in the subscriptor if you have two databases at the same server instance.
+ALTER SUBSCRIPTION subscription_name SET (slot_name='YOUR_NEW_NAME_SLOT');
+ALTER SUBSCRIPTION subscription_name REFRESH PUBLICATION;
+```
 
 #### Limitations of Logical Replication as following:
 * https://pgdash.io/blog/postgres-replication-gotchas.html
