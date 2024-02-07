@@ -57,6 +57,8 @@ CREATE PUBLICATION name
 | FOR ALL TABLES ]
 [ WITH ( publication_parameter [= value] [, ... ] ) ]
 ```
+A published table must have a “replica identity” configured in order to be able to replicate UPDATE and DELETE operations, so that appropriate rows to update or delete can be identified on the subscriber side. By default, this is the primary key, if there is one. Another unique index (with certain additional requirements) can also be set to be the replica identity. If the table does not have any suitable key, then it can be set to replica identity “full”, which means the entire row becomes the key. This, however, is very inefficient and should only be used as a fallback if no other solution is possible. If a replica identity other than “full” is set on the publisher side, a replica identity comprising the same or fewer columns must also be set on the subscriber side.
+
 Each table can be added to multiple publications if needed.
 
 The individual tables can be added and removed dynamically using [ALTER PUBLICATION](https://www.postgresql.org/docs/15/sql-alterpublication.html). Both the ADD TABLE and DROP TABLE operations are transactional; so the table will start or stop replicating at the correct snapshot once the transaction has committed.
