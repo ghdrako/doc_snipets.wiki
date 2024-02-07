@@ -74,6 +74,12 @@ CREATE PUBLICATION user_event FOR TABLE user WHERE (active IS TRUE);
   * https://www.postgresql.org/docs/current/logical-replication-col-lists.html
   * https://www.postgresql.fastware.com/blog/column-lists-in-logical-replication-publications
 
+Any column list must include the REPLICA IDENTITY columns for UPDATE or DELETE operations to be published. Furthermore, if the table uses REPLICA IDENTITY FULL, specifying a column list is not allowed (it will cause publication errors for UPDATE or DELETE operations). If a publication publishes only INSERT operations, then any column can be specified in the list.
+```
+CREATE PUBLICATION salary_information FOR TABLE employee (user_id, name, salary);
+```
+Column lists are applied before the publisher decides to publish the change. The publisher will skip replicating the columns that are not specified in the column list.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/40c06e9a-016a-417e-9ecf-f468bcfdc421)
 
 #### Subscription
 ```
