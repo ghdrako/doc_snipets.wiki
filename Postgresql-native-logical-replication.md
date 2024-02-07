@@ -57,6 +57,7 @@ CREATE PUBLICATION name
 | FOR ALL TABLES ]
 [ WITH ( publication_parameter [= value] [, ... ] ) ]
 ```
+Each table can be added to multiple publications if needed.
 
 The individual tables can be added and removed dynamically using [ALTER PUBLICATION](https://www.postgresql.org/docs/15/sql-alterpublication.html). Both the ADD TABLE and DROP TABLE operations are transactional; so the table will start or stop replicating at the correct snapshot once the transaction has committed.
 
