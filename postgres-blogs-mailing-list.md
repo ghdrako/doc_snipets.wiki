@@ -7,6 +7,9 @@
 * https://modern-sql.com/
 * https://thebuild.com/blog/
 * https://momjian.us/main/blogs/pgblog/2023.html
+#### The Art of Postgres
+* https://tapoueh.org/
+* https://theartofpostgresql.com/blog/
 #### Mailing list
 * https://www.postgresql.org/list/pgeu-general/
 * https://www.postgresql.org/list/pgsql-committers/
