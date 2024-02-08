@@ -12,3 +12,6 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 * https://github.com/paradedb/paradedb/tree/dev/pg_analytics
 
 * https://github.com/cpursley/walex
+
+### pg_crash Chaos Monkey
+* https://github.com/cybertec-postgresql/pg_crash
