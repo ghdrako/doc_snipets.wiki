@@ -15,4 +15,9 @@ https://pg_proctab.gitlab.io
   * https://medium.com/miro-engineering/sql-migrations-in-postgresql-part-1-bc38ec1cbe75
   * https://medium.com/miro-engineering/handling-databases-from-a-developers-perspective-fc916ab3fe68
 * https://pgbackrest.org/
+* pgLoader
+  * https://pgloader.io/
+```
+pgloader mysql://user@host/dbname pgsql://user@host/dbname
+```
 
