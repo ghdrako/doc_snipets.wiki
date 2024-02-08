@@ -20,3 +20,6 @@
 
 #### Patchs
 * https://commitfest.postgresql.org/
+
+#### Develop
+* https://wiki.postgresql.org/wiki/Developer_FAQ
