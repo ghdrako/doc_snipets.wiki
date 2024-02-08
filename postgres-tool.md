@@ -25,3 +25,5 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
 * pgActivity - is a top like application for PostgreSQL server activity monitoring. 
   * https://github.com/dalibo/pg_activity
 * pgTop
+* pgView - Get a detailed, real-time view of your PostgreSQL database and system metrics
+  * https://github.com//zalando/pg_view 
