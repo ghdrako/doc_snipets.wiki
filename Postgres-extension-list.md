@@ -22,3 +22,5 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 
 #### pginspect - low-level inspection of database pages 
 * https://www.postgresql.org/docs/current/pageinspect.html
+#### pgbuffercache
+* https://www.postgresql.org/docs/current/pgbuffercache.html
