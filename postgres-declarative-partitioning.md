@@ -1,3 +1,5 @@
+ PostgreSQL does not support join between partition-leafs and non-partition tables before merging.
+
 * https://www.postgresql.org/docs/current/ddl-partitioning.html
 
 PostgreSQL supports three types of declarative partitioning:
