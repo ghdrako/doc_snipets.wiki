@@ -13,6 +13,7 @@
 * https://www.postgresql.org/list/pgsql-hackers/
 * https://www.postgresql.org/list/pgsql-performance/
 * https://www.postgresql.org/list/pgsql-bugs/
+* https://www.postgresql.org/list/pgsql-admin/
 
 #### Patchs
 * https://commitfest.postgresql.org/
