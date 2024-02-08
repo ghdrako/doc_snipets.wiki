@@ -3,5 +3,7 @@
 * https://postgresql.life/categories/interviews/
 * https://proopensource.it/blog.html
 * https://modern-sql.com/
+#### Mailing list
 * https://www.postgresql.org/list/pgeu-general/
 * https://www.postgresql.org/list/pgsql-committers/
+* https://www.postgresql.org/list/pgsql-hackers/
