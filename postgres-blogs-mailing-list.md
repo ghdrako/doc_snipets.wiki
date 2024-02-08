@@ -1,4 +1,5 @@
 * https://planet.postgresql.org/
+* https://paquier.xyz/
 * http://peter.eisentraut.org/
 * https://www.interdb.jp/pg/
 * https://postgresql.life/categories/interviews/
@@ -10,5 +11,8 @@
 * https://www.postgresql.org/list/pgeu-general/
 * https://www.postgresql.org/list/pgsql-committers/
 * https://www.postgresql.org/list/pgsql-hackers/
+* https://www.postgresql.org/list/pgsql-performance/
+* https://www.postgresql.org/list/pgsql-bugs/
+
 #### Patchs
 * https://commitfest.postgresql.org/
