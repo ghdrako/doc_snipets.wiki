@@ -17,7 +17,7 @@
 * https://www.postgresql.org/list/pgsql-performance/
 * https://www.postgresql.org/list/pgsql-bugs/
 * https://www.postgresql.org/list/pgsql-admin/
-
+* https://www.postgresql.org/list/pgsql-announce/
 #### Patchs
 * https://commitfest.postgresql.org/
 
