@@ -15,7 +15,7 @@ https://pg_proctab.gitlab.io
   * https://medium.com/miro-engineering/sql-migrations-in-postgresql-part-1-bc38ec1cbe75
   * https://medium.com/miro-engineering/handling-databases-from-a-developers-perspective-fc916ab3fe68
 * https://pgbackrest.org/
-* pgLoader
+* pgLoader - fully automated tool used to load data in Postgres, and also to migrate a whole database in a single comman
   * https://pgloader.io/
 ```
 pgloader mysql://user@host/dbname pgsql://user@host/dbname
