@@ -1,6 +1,6 @@
 * https://www.postgresql.org/docs/12/ddl-generated-columns.html
 
- ifferences between a column with a default and a generated column.
+#### Differences between a column with a default and a generated column.
 default | generated column
 ------- | ----------------
 evaluated once when the row is first inserted if no other value was provided | a generated column is updated whenever the row changes and cannot be overridden
