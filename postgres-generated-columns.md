@@ -13,4 +13,4 @@ CREATE TABLE people (
     height_in numeric GENERATED ALWAYS AS (height_cm / 2.54) STORED
 );
 ```
- 
+ STORED is required to signify that the column will be computed on write and will be stored on disk. 
