@@ -7,7 +7,7 @@ There are also some commercial tools used to generate application-specific test 
 
 ``generate_series()`` is a built-in PostgreSQL function that makes it easy to create ordered tables of numbers or dates.
 
-generate_seriॽ() is a PostgreSQL set returning function, for which the documentation reads:
+generate_series() is a PostgreSQL set returning function, for which the documentation reads:
 _Generate a series of values, from start to stop with a step size of step_
 ```
 select cast(calendar.entry as date) as date
