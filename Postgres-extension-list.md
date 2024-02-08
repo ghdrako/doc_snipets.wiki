@@ -19,3 +19,6 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 
 #### pgsql http - HTTP client for PostgreSQL, retrieve a web page from inside the database. 
 * https://github.com/pramsey/pgsql-http/
+
+#### pginspect - low-level inspection of database pages 
+* https://www.postgresql.org/docs/current/pageinspect.html
