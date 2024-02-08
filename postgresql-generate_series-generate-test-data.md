@@ -1,11 +1,25 @@
 * https://www.timescale.com/blog/how-to-create-lots-of-sample-time-series-data-with-postgresql-generate_series/
 * https://www.timescale.com/blog/generating-more-realistic-sample-time-series-data-with-postgresql-generate_series/
-* 
+ 
 
 There are also some commercial tools used to generate application-specific test data for PostgreSQL. They are available at http://www.sqlmanager.net/products/postgresql/datagenerator and http://www.datanamic.com/datagenerator/index.html.
 
 
 ``generate_series()`` is a built-in PostgreSQL function that makes it easy to create ordered tables of numbers or dates.
+
+generate_seriॽ() is a PostgreSQL set returning function, for which the documentation reads:
+_Generate a series of values, from start to stop with a step size of step_
+```
+select cast(calendar.entry as date) as date
+from
+generate_series(date :'start'
+               ,date :'start' + interval '1 month' - interval '1 day'
+               , interval '1 day' ) as calendar(entry)
+```
+The `cast(calendar.entry as date)` expression transforms the generated calendar.entry, which is the result of the `generate_series()` function call into the date data type.We need to cast here because the `generate_series()` function returns a set of timestamp entries and we don’t care about the time parts.
+
+
+
 ```
 select id   from generate_series (1, 10) x(id); -- x - table name id - column name
 
