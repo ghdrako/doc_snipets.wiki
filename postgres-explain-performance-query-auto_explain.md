@@ -36,6 +36,7 @@ The option form of EXPLAIN ANALYZE is handy when you want to add other options t
 as shown in the following subsection.
 
 #### auto_explain
+* https://www.postgresql.org/docs/current/auto-explain.html
 ```
 test=# LOAD 'auto_explain';
 test=# SET auto_explain.log_analyze TO on;
