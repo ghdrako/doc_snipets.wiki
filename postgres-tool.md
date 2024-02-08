@@ -20,4 +20,5 @@ https://pg_proctab.gitlab.io
 ```
 pgloader mysql://user@host/dbname pgsql://user@host/dbname
 ```
-
+* pgVersion - PostgreSQL Version Manager -  tool to manage multiple PostgreSQL installations
+  * https://github.com/guedes/pgvm
