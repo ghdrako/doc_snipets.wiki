@@ -1,5 +1,6 @@
 * https://arrow.apache.org/
 
+[Apache Arrow](https://arrow.apache.org/) - a common columnar data format for big-data solutions. PG-Strom also supports direct read of Apache Arrow files for quick data import.
 
 Parquet is a columnar file format for data serialization. Reading a Parquet file requires decompressing and decoding its contents into some kind of in-memory data structure. It is designed to be space/IO-efficient at the expense of CPU utilization for decoding. It does not provide any data structures for in-memory computing. Parquet is a streaming format which must be decoded from start-to-end, while some "index page" facilities have been added to the storage format recently, in general random access operations are costly.
 
