@@ -27,3 +27,5 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
 * pgTop
 * pgView - Get a detailed, real-time view of your PostgreSQL database and system metrics
   * https://github.com//zalando/pg_view 
+* pgPool II
+  * https://www.pgpool.net/mediawiki/index.php/Main_Page
