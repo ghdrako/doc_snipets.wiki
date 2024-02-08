@@ -22,3 +22,6 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
 ```
 * pgVersion - PostgreSQL Version Manager -  tool to manage multiple PostgreSQL installations
   * https://github.com/guedes/pgvm
+* pgActivity - is a top like application for PostgreSQL server activity monitoring. 
+  * https://github.com/dalibo/pg_activity
+* pgTop
