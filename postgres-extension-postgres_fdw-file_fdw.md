@@ -1,6 +1,6 @@
 * https://wiki.postgresql.org/wiki/Foreign_data_wrappers
 
-### POSTGRES_FDW
+### POSTGRES_FDW modern option to postgres dblink
 
 * https://www.postgresql.org/docs/current/dblink.html
 * https://www.postgresql.org/docs/current/postgres-fdw.html
