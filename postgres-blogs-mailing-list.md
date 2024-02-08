@@ -7,6 +7,7 @@
 * https://modern-sql.com/
 * https://thebuild.com/blog/
 * https://momjian.us/main/blogs/pgblog/2023.html
+* https://www.citusdata.com/blog/
 #### The Art of Postgres
 * https://tapoueh.org/
 * https://theartofpostgresql.com/blog/
