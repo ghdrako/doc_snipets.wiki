@@ -24,3 +24,5 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 * https://www.postgresql.org/docs/current/pageinspect.html
 #### pgbuffercache
 * https://www.postgresql.org/docs/current/pgbuffercache.html
+* auth_delay extension - causes the server to pause briefly before reporting authentication failure, to make brute-force attacks on database passwords more difficult.
+  * https://www.postgresql.org/docs/current/auth-delay.html
