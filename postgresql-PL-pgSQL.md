@@ -90,6 +90,7 @@ select f_multiply_together(12,4,9,8,1,333,1,87,5,2);
 
 #### Variadic unnest
 * https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS
+* https://www.postgresonline.com/journal/index.php?/archives/406-VARIADIC-Unnest.html
 unnest function  is variadic so can take an unlimited number of arguments
 
 ### Testing
