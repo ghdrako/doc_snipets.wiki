@@ -2,6 +2,11 @@
 * https://database.guide/how-pg_sleep-works-in-postgresql/
 * https://www.postgresqltutorial.com/postgresql-plpgsql/
 * https://www.postgresql.org/docs/current/plpgsql.html
+
+#### Linter - static anasises
+* https://github.com/okbob/plpgsql_check
+* https://supabase.com/docs/guides/database/extensions/plpgsql_check
+
 ```
 CREATE EXTENSION plpgsql;
 \dx
