@@ -36,3 +36,5 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
   * https://pgbarman.org/
 * Patroni - template for PostgreSQL High Availability with Etcd, Consul, ZooKeeper, or Kubernetes 
   * https://github.com/zalando/patroni
+* pgTAP -  unit test database
+  * https://pgtap.org/
