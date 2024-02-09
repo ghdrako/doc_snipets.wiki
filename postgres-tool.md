@@ -31,3 +31,4 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
   * https://www.pgpool.net/mediawiki/index.php/Main_Page
 * pgWatch2 - PostgreSQL metrics monitor/dashboard 
   * https://github.com/cybertec-postgresql/pgwatch2
+* [PGObserver](https://github.com/zalando/PGObserver) - monitoring solution for your PostgreSQL databases 
