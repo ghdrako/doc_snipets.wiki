@@ -34,3 +34,5 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
 * [PGObserver](https://github.com/zalando/PGObserver) - monitoring solution for your PostgreSQL databases 
 * pgBarman - implement disaster recovery solutions for PostgreSQL databases. Taking an online hot backup of PostgreSQL
   * https://pgbarman.org/
+* Patroni - template for PostgreSQL High Availability with Etcd, Consul, ZooKeeper, or Kubernetes 
+  * https://github.com/zalando/patroni
