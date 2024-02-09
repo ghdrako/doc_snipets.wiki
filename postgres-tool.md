@@ -32,3 +32,5 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
 * pgWatch2 - PostgreSQL metrics monitor/dashboard 
   * https://github.com/cybertec-postgresql/pgwatch2
 * [PGObserver](https://github.com/zalando/PGObserver) - monitoring solution for your PostgreSQL databases 
+* pgBarman - implement disaster recovery solutions for PostgreSQL databases. Taking an online hot backup of PostgreSQL
+  * https://pgbarman.org/
