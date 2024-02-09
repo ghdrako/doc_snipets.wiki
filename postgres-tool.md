@@ -29,3 +29,5 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
   * https://github.com//zalando/pg_view 
 * pgPool II -  middleware that works between PostgreSQL servers and a PostgreSQL database client.
   * https://www.pgpool.net/mediawiki/index.php/Main_Page
+* pgWatch2 - PostgreSQL metrics monitor/dashboard 
+  * https://github.com/cybertec-postgresql/pgwatch2
