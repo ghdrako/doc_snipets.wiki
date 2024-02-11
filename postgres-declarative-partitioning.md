@@ -315,7 +315,19 @@ select * from pg_setting where name = 'constraint_exclusion';
 It's use only in declarative partitioning. Set parameter ``partition pruning`` to ``enable`` (default). If WHERE clause contain partition key optimizer using table partition bounds to remove partition from scaning. This bounds exist only in declarative partition.
 ```
 select * from pg_setting where name = 'enable_partition_pruning';
+
+enable_partition_pruning = off/on
 ```
+Partition pruning can be performed not only during the **planning** of a
+given query, but also during its **execution**. This is useful as it can
+allow more partitions to be pruned when clauses contain expressions
+whose values are not known at query planning time; for example,
+parameters defined in a PREPARE statement, using a value obtained from
+a subquery or using a parameterized value on the inner side of a
+nested loop join. 
+
+
+
 ### Default partition
 use a default partition where all the values that are not reflected in the mapping of the child tables will be inserted. 
 ```
