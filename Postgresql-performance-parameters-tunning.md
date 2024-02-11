@@ -1,3 +1,13 @@
+#### General step
+   1. Tune your operating system for Postgres (which is effectively tuning your OS for just about any database.
+   2. Tune your Postgres server parameters for your hardware and OS.
+   3. Ensure there is not excessive table bloat involved with the queries you are concerned about.
+   4. Evaluate if you have any query operations that spilling over to the disk
+   5.  Check to ensure your table statistics are up to date.
+   6.  We will evaluate how to tune your queries if steps 1-5 didn’t fix your performance issues.
+
+
+
 Tunning
 * https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server
 * https://pgtune.leopard.in.ua
