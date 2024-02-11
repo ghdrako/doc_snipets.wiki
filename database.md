@@ -1,3 +1,5 @@
+* https://db-engines.com/en/ranking
+
 * https://www.youtube.com/channel/UCHnBsf2rH-K7pn09rb3qvkA
 
 Being absolutely correct on their own, transactions can start operating incorrectly when run in parallel. That’s because operations belonging to different transactions often get intermixed. There would be no such issues if the database system first completed all operations of one transaction and then moved on to the next one,but performance of sequential execution would be implausibly low.
