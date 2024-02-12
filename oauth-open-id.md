@@ -7,3 +7,5 @@ opensource). These open-source projects provide a one-stop-shop for single sign-
 solutions and advanced identity management. In the case of Zitadel, it also provides a
 managed service that you can use if you don’t want to install and maintain an SSO and
 identity management component inside your infrastructure.
+
+[OpenID Connect (OIDC)](https://openid.net/connect/)
