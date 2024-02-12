@@ -4,3 +4,24 @@
 * Jira Cloud platform REpresentational State Transfer (REST) application programming interface (API) functionality
 
 Projects within Jira fall into three closely related but distinct classes of products. These are JWM, JSW, and JSM.
+
+#### Jira Query Language (JQL)
+https://confluence.atlassian.com/jirasoftwareserver0904/advanced-searching-1188766197.html
+
+A query has three basic parts: fields, operators, and values.
+
+* [Field](https://confluence.atlassian.com/jira064/advanced-searching-720416661.html#AdvancedSearching-fieldfieldsFieldsReference) – Fields are different types of information in the system. Jira fields include priority, fixVersion, issue type, etc.
+* [Operator](https://confluence.atlassian.com/jira064/advanced-searching-720416661.html#AdvancedSearching-operatoroperatorsOperatorsReference) – Operators are the heart of the query. They relate the field to the value. Common operators include equals (=), not equals (!=), less than (<), etc.
+* Value – Values are the actual data in the query. They are usually the item for which we are looking.
+* [Keyword](https://confluence.atlassian.com/jira064/advanced-searching-720416661.html#AdvancedSearching-keywordkeywordsKeywordsReference) – Keywords are specific words in the language that have special meaning. In this post we will be focused on AND and OR.
+
+```
+assignee = currentUser()
+assignee=captainjoe
+project = "TEST"
+created > startOfYear() 
+updated > startOfMonth()
+text ~ "pre-landing report"
+status=resolved
+status changed to "Closed" after -2d
+```
