@@ -1,4 +1,5 @@
 * https://du.nkel.dev/blog/2024-02-10_keycloak-docker-compose-nginx/
+* https://github.com/lastlogin-io/obligator?tab=readme-ov-file#comparison-is-the-thief-of-joy
 
 Some popular solutions bring both OAuth2 and identity management together,
 such as Keycloak (https://www.keycloak.org/) and Zitadel (https://zitadel.com/
