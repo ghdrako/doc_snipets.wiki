@@ -1,4 +1,5 @@
 * https://planet.postgresql.org/
+* https://momjian.us/main/presentations/performance.html
 * https://paquier.xyz/
 * http://peter.eisentraut.org/
 * https://www.interdb.jp/pg/
