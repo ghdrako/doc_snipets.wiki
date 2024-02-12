@@ -8,4 +8,5 @@ solutions and advanced identity management. In the case of Zitadel, it also prov
 managed service that you can use if you don’t want to install and maintain an SSO and
 identity management component inside your infrastructure.
 
-[OpenID Connect (OIDC)](https://openid.net/connect/)
+* [OpenID Connect (OIDC)](https://openid.net/connect/)
+* identity providers: LDAP, SAML, and OAuth2
