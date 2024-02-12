@@ -1,4 +1,8 @@
+#### Kyecloak
 * https://du.nkel.dev/blog/2024-02-10_keycloak-docker-compose-nginx/
+* https://github.com/mrparkers/terraform-provider-keycloak
+
+
 * https://github.com/lastlogin-io/obligator?tab=readme-ov-file#comparison-is-the-thief-of-joy
 * https://github.com/oauth2-proxy/oauth2-proxy
 * https://dexidp.io/
