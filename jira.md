@@ -6,7 +6,8 @@
 Projects within Jira fall into three closely related but distinct classes of products. These are JWM, JSW, and JSM.
 
 #### Jira Query Language (JQL)
-https://confluence.atlassian.com/jirasoftwareserver0904/advanced-searching-1188766197.html
+* https://confluence.atlassian.com/jirasoftwareserver0904/advanced-searching-1188766197.html
+* https://atlassianblog.wpengine.com/wp-content/uploads/2022/03/atlassian-jql-cheat-sheet-2.pdf
 
 A query has three basic parts: fields, operators, and values.
 
@@ -23,5 +24,8 @@ created > startOfYear()
 updated > startOfMonth()
 text ~ "pre-landing report"
 status=resolved
+status IN ("To Do", "In Progress", "Closed")
 status changed to "Closed" after -2d
+priority in (Blocker, Critical)
+assignee is EMPTY and created < -1d  # issues are unassigned and have not been updated in the last day
 ```
