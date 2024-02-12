@@ -8,6 +8,7 @@ Projects within Jira fall into three closely related but distinct classes of pro
 #### Jira Query Language (JQL)
 * https://confluence.atlassian.com/jirasoftwareserver0904/advanced-searching-1188766197.html
 * https://atlassianblog.wpengine.com/wp-content/uploads/2022/03/atlassian-jql-cheat-sheet-2.pdf
+* https://confluence.atlassian.com/jirasoftwareserver0904/advanced-searching-fields-reference-1188766214.html
 
 A query has three basic parts: fields, operators, and values.
 
