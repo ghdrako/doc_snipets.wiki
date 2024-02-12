@@ -24,6 +24,8 @@ project = "TEST"
 created > startOfYear() 
 updated > startOfMonth()
 text ~ "pre-landing report"
+text ~ "Jira Software"       # Find all issues that contain the words Jira and Software, in no particular order
+text ~ "\"Jira Software\""   # Find all issues that contain the phrase Jira Software  - order id importnt
 status=resolved
 status IN ("To Do", "In Progress", "Closed")
 status changed to "Closed" after -2d
