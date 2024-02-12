@@ -6,6 +6,8 @@
 * https://cloud.google.com/kubernetes-engine/upgrades
 * https://cloud.google.com/kubernetes-engine/versioning
 * https://cloud.google.com/kubernetes-engine/docs/concepts/release-channels
+#### Tabela zgodnosci GKE i ASM
+* https://cloud.google.com/anthos/docs/version-and-upgrade-support
 #### ASM Service Mesh
 * https://cloud.google.com/service-mesh/docs/supported-platforms
 
