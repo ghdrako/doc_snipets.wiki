@@ -38,3 +38,5 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
   * https://github.com/zalando/patroni
 * pgTAP -  unit test database
   * https://pgtap.org/
+* check_postgres
+  https://bucardo.org/check_postgres/
