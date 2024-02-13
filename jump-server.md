@@ -1,0 +1,1 @@
+* https://www.ssh.com/academy/iam/jump-server
