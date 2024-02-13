@@ -29,6 +29,11 @@ The way Prometheus stores collected data locally can be seen as a three-part pro
 * **Disk** - After the two-hour time window, the chunks get written to disk. These chunks are immutable and, even though data can be deleted, it's not an atomic operation. Instead, tombstone files are created with the information of the data that's no longer required.
 
 
+* https://valyala.medium.com/wal-usage-looks-broken-in-modern-time-series-databases-b62a627ab704
+Prometheus stores up to 2 hours of recently scraped metrics in [write-ahead log](https://en.m.wikipedia.org/wiki/Write-ahead_logging) aka WAL. Every two hours it runs a compaction job, which converts the data from WAL into a persistent block. Prometheus converts data from WAL into a persistent block on graceful shutdown (e.g. when SIGINT or SIGTERM signal is sent to it and the controlling process waits until Prometheus process successfully finishes). If  Prometheus is shut down in not greetfully way (SIGKILL, out of memory) the WAL data with recently collected samples (up to 2 hours) isn't stored in a persistent block, so it becomes lost. Prometheus tries replaying WAL (e.g. recovering data from WAL) on the next start, but it may fail to do so if WAL data is corrupted due to the previous unclean shutdown of the Prometheus. 
+
+
+
 #### Layout
 Data is organized into a series of directories (blocks) containing the data chunks, the LevelDB index for that data, a meta.json file with human-readable information about the block, and tombstones for data that's no longer required. Each one of these blocks represents a database.
 
