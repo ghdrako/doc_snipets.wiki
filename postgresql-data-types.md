@@ -1,4 +1,4 @@
-Type Conversion Using CAST
+Type Conversion Using CAST and :: operator
 ```
 CAST(date_col AS TEXT)
 date_col::text
