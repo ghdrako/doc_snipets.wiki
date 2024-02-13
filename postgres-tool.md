@@ -44,3 +44,7 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
   * https://bucardo.org/check_postgres/
 * tail_n_mail
   * https://github.com/bucardo/tail_n_mail
+
+#### Monitoring
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/86f61af7-078b-4b1c-b202-727dcb6bc5c4)
+
