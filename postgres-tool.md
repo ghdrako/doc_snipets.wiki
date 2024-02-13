@@ -39,4 +39,6 @@ pgloader mysql://user@host/dbname pgsql://user@host/dbname
 * pgTAP -  unit test database
   * https://pgtap.org/
 * check_postgres
-  https://bucardo.org/check_postgres/
+  * https://bucardo.org/check_postgres/
+* tail_n_mail
+  * https://github.com/bucardo/tail_n_mail
