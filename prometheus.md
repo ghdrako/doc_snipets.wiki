@@ -68,6 +68,11 @@ The current block for incoming samples is kept in memory and is not fully persis
     └── checkpoint.00000001
         └── 00000000
 ```
+Important flags that configure local storage:
+* ``--storage.tsdb.path``: Where Prometheus writes its database. Defaults to data/
+* ``--storage.tsdb.retention.time``: When to remove old data. Defaults to 15d. Overrides storage.tsdb.retention if this flag is set to anything other than default.
+* ``--storage.tsdb.retention.size``: The maximum number of bytes of storage blocks to retain. The oldest data will be removed first. Defaults to 0 or disabled. 
+* ``--storage.tsdb.wal-compression``: Enables compression of the write-ahead log (WAL).
 
 #### Alertmanager
 * https://github.com/prometheus/alertmanager
