@@ -5,7 +5,7 @@
 There are also some commercial tools used to generate application-specific test data for PostgreSQL. They are available at http://www.sqlmanager.net/products/postgresql/datagenerator and http://www.datanamic.com/datagenerator/index.html.
 
 
-``generate_series()`` is a built-in PostgreSQL function that makes it easy to create ordered tables of numbers or dates.
+* ``generate_series()`` is a built-in PostgreSQL function that makes it easy to create ordered tables of numbers or dates.
 
 * _generate_series()_ is a PostgreSQL set returning function, for which the documentation reads:
 _Generate a series of values, from _start_ to _stop_ with a step size of _step_.
