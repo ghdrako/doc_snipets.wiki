@@ -37,6 +37,7 @@ Prometheus stores up to 2 hours of recently scraped metrics in [write-ahead log]
 
 #### Storage Layout
 * https://prometheus.io/docs/prometheus/latest/storage/
+
 Data is organized into a series of directories (blocks) containing the data chunks, the LevelDB index for that data, a meta.json file with human-readable information about the block, and tombstones for data that's no longer required. Each one of these blocks represents a database.
 
 #### WAL
