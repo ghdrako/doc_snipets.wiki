@@ -1,3 +1,6 @@
+* https://learngitbranching.js.org/?locale=pl
+
+
 * **upstream** repository - (ie the ‘primary’/reference one ) - repository (or repositories) from which source code is taken - ex github/gitlab repo
 * **downstream** repository - secondary -  repository (or repositories) that take changes to the code from the ‘upstream’. ex local repo
 > As with a stream of water, if you are ‘downstream’ you receive whatever floats along the water, and you have to ‘push’ changes ‘upstream’. 
