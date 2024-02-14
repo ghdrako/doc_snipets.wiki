@@ -74,6 +74,29 @@ Important flags that configure local storage:
 * ``--storage.tsdb.retention.size``: The maximum number of bytes of storage blocks to retain. The oldest data will be removed first. Defaults to 0 or disabled. 
 * ``--storage.tsdb.wal-compression``: Enables compression of the write-ahead log (WAL).
 
+
+```
+$ cat /etc/systemd/system/prometheus.service
+[Unit]
+Description=Prometheus
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=prometheus
+Group=prometheus
+Type=simple
+ExecStart=/usr/local/bin/prometheus \
+    --config.file /etc/prometheus/prometheus.yml \
+    --storage.tsdb.path /var/lib/prometheus/ \
+    --web.console.templates=/etc/prometheus/consoles \
+    --web.console.libraries=/etc/prometheus/console_libraries \
+    --web.external-url=http://34.89.26.156:9090 \
+    --storage.tsdb.retention.time=1y  # or 365d   
+[Install]
+WantedBy=multi-user.target
+```
+
 #### Alertmanager
 * https://github.com/prometheus/alertmanager
 * Download: https://prometheus.io/download/#alertmanager
