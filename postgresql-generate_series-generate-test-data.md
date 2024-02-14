@@ -18,8 +18,8 @@ generate_series(date :'start'
                ,date :'start' + interval '1 month' - interval '1 day'
                , interval '1 day' ) as calendar(entry)
 ```
-* _interval '1 month'_  give ஹ஭rst day of the month. 
-* generate_series() is inclusive much like the BETWEEN operator, so we exclude the 1st day of the next month with the expression ``- interval ‘1
+* ''interval '1 month'''  give 1st day of the month. 
+* ``generate_series()`` is inclusive much like the BETWEEN operator, so we exclude the 1st day of the next month with the expression ``- interval ‘1
 day’``.
 
 The `cast(calendar.entry as date)` expression transforms the generated calendar.entry, which is the result of the `generate_series()` function call into the date data type.We need to cast here because the `generate_series()` function returns a set of timestamp entries and we don’t care about the time parts.
