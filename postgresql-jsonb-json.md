@@ -3,6 +3,19 @@
 * https://www.postgresql.org/docs/current/functions-json.html
 * https://www.depesz.com/2022/04/06/waiting-for-postgresql-15-json_table/
 
+```
+select jsonb_pretty(data)
+ from magic.cards
+ where data @> '{
+ "type":"Enchantment",
+ "artist":"Jim Murray",
+ "colors":["White"]
+ }';
+```
+* ``@>`` operator reads contains and implements JSON searches, with support from a specialized GIN index if one has been created. 
+* ``jsonb_pretty()`` function does what we can expect from its name, and the query returns magic.cards rows that match the JSON criteria for given type, artist and colors key, all as a pretty printed JSON document.
+
+
 
 ```
 create table post_json (jsondata jsonb);
