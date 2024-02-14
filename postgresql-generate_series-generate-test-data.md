@@ -7,8 +7,10 @@ There are also some commercial tools used to generate application-specific test 
 
 ``generate_series()`` is a built-in PostgreSQL function that makes it easy to create ordered tables of numbers or dates.
 
-generate_series() is a PostgreSQL set returning function, for which the documentation reads:
-_Generate a series of values, from start to stop with a step size of step_
+* _generate_series()_ is a PostgreSQL set returning function, for which the documentation reads:
+_Generate a series of values, from _start_ to _stop_ with a step size of _step_.
+
+Example generate all day of the month:
 ```
 select cast(calendar.entry as date) as date
 from
@@ -16,6 +18,10 @@ generate_series(date :'start'
                ,date :'start' + interval '1 month' - interval '1 day'
                , interval '1 day' ) as calendar(entry)
 ```
+* _interval '1 month'_  give ஹ஭rst day of the month. 
+* generate_series() is inclusive much like the BETWEEN operator, so we exclude the 1st day of the next month with the expression ``- interval ‘1
+day’``.
+
 The `cast(calendar.entry as date)` expression transforms the generated calendar.entry, which is the result of the `generate_series()` function call into the date data type.We need to cast here because the `generate_series()` function returns a set of timestamp entries and we don’t care about the time parts.
 
 
