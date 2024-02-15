@@ -149,8 +149,9 @@ When you run psql, a startup file will be executed, sometimes called a profile f
 ```
 $ $EDITOR ~/.psqlrc
 ```
+```
 \set ON_ERROR_STOP
-
+```
 
 
 You can forcibly override this and request psql to execute without a startup file using ``-X``
