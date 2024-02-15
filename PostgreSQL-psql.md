@@ -145,7 +145,7 @@ or in initial line of script:
 \set ON_ERROR_STOP on
 ```
 
-When you run psql, a startup file will be executed, sometimes called a profile file. You can place your psql commands in that startup file to customize your environment. Adding ON_ERROR_STOP to your profile will ensure that this setting is applied to all psql sessions:
+When you run psql, a startup file will be executed, sometimes called a profile file. You can place your psql commands in that startup file to customize your environment. Adding ``ON_ERROR_STOP`` to your profile will ensure that this setting is applied to all psql sessions:
 ```
 $ $EDITOR ~/.psqlrc
 ```
@@ -177,17 +177,17 @@ psql -v tabname=mytab2 -f vartest.sql
 password file contains the usual five fields that we require when connecting, as shown here:
 ```
 host:port:dbname:user:password
-```
-The password file is located using an environment variable named PGPASSFILE. If PGPASSFILE is
+``
+The password file is located using an environment variable named ``PGPASSFILE``. If ``PGPASSFILE`` is
 not set, a default filename and location must be searched for, as follows:
-* On *nix systems, look for ~/.pgpass.
-* On Windows systems, look for %APPDATA%\postgresql\pgpass.conf, where %APPDATA% is the application data subdirectory in the path (for me, that would be C:\).
+* On *nix systems, look for ``~/.pgpass``.
+* On Windows systems, look for ``%APPDATA%\postgresql\pgpass.conf``, where ``%APPDATA%`` is the application data subdirectory in the path (for me, that would be C:\).
 On *nix systems, you must issue the following command: ``chmod 0600 ~/.pgpass``.
 If you forget to do this, the PostgreSQL client will ignore the .pgpass file. While
 the psql tool will issue a clear warning, many other clients will just fail silently.
 
 The password file can contain multiple lines. Each line is matched against the requested
-host:port:dbname:user combination until we find a line that matches. 
+``host:port:dbname:user`` combination until we find a line that matches. 
 Each item can be a literal value or *, a wildcard that matches anything. There is no support for
 partial matching. With appropriate permissions, a user can potentially connect to any database.
 
