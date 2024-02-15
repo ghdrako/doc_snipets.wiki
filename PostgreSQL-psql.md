@@ -94,9 +94,28 @@ activity WHERE wait_event IS NOT NULL;'
 ```
 
 
+```
+$ cat ~/.psqlrc
+\set PROMPT1 '%~%x%# ' 
+\x auto 
+\set ON_ERROR_STOP on 
+\set ON_ERROR_ROLLBACK interactive 
+\pset null '¤' 
+\pset linestyle 'unicode' 
+\pset unicode_border_linestyle single 
+\pset unicode_column_linestyle single 
+\pset unicode_header_linestyle double 
+set intervalstyle to 'postgres_verbose';
+\setenv LESS '-iMFXSx4R' 
+\setenv EDITOR '/Applications/Emacs.app/Contents/MacOS/bin/emacsclient -nw'
+```
 
-
-
+we have three di?ferent settings to play with here:
+*  ``\set [ name [ value [ ... ] ] ]`` - sets the psql variable name to value, or if more than one value is given, to the concatenation of all of them. If only one argument is given, the variable is set with an empty value. To unset a variable, use the ``\unset`` command.
+* ``\setenv name [ value ]`` - sets the environment variable name to value, or if the value is not supplied, unsets the environment variable.
+* ``\pset [ option [ value ] ]`` - command sets options affecting the output of query result tables.
+option indicates which option is to be set. The semantics ofvaluevary de-pending on the selected option. For some options, omittingvaluecauses theoptiontobetoggledorunset, as describedunder theparticularoption.
+If no such behavior is mentioned, then omittingvaluejust results in the current setting being displayed.
 
 ```
 # Client version
@@ -123,7 +142,24 @@ psql "sslmode=verify-ca sslrootcert=server-ca.pem \
       hostaddr=01.23.45.67 \
       user=postgres dbname=postgres"
 ```
-
+#### Reporting
+```
+~ psql --tuples-only \
+       --set n=1 \ 
+       --set name=Alesi \ 
+       --no-psqlrc \
+       -P format=html \ 
+       -d f1db \ 
+       -f report.sql 
+<table border="1"> 
+ <tr valign="top"> 
+ <td align="left">Alesi</td> 
+ <td align="left">Canadian Grand Prix</td> 
+ <td align="right">1995</td> 
+ <td align="right">1</td> 
+ </tr> 
+</table>
+```
 #### Execute scripy as single transaction
 ```
 psql -1 -f myscript.sql
