@@ -306,6 +306,7 @@ ta-commands of some kind.
 * Conditional execution, such as ``\if``, ``\elif``, ``\else``, and ``\endif``
 
 Show sql behind meta-command
+```
 ~# \set ECHO_HIDDEN true 
 ~# \l+ 
 ********* QUERY ********** 
@@ -325,3 +326,4 @@ SELECT d.datname as "Name",
   JOIN pg_catalog.pg_tablespace t on d.dattablespace = t.oid 
  ORDER BY 1;
 **************************
+```
