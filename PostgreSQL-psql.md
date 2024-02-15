@@ -159,6 +159,16 @@ psql "sslmode=verify-ca sslrootcert=server-ca.pem \
  <td align="right">1</td> 
  </tr> 
 </table>
+
+$cat report.sql
+select surname, races.name, races.year, results.position 
+from results 
+ join drivers using(driverid) 
+ join races using(raceid) 
+ where drivers.surname = :'name' 
+ and position between 1 and 3 
+ order by position 
+ limit :n;
 ```
 #### Execute scripy as single transaction
 ```
