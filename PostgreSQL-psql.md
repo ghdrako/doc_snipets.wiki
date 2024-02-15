@@ -1,7 +1,6 @@
 ### psql commands
 * https://www.postgresql.org/docs/current/app-psql.html
 
-
 ### psql
 
 * Tips https://psql-tips.org/psql_tips_all.html
