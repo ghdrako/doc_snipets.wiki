@@ -234,15 +234,15 @@ confine passwords to ``.pgpass``.
 #### psql meta-commands
 A meta-command is a command for the psql client, which may (or may not) send SQL to the
 database server, depending on what it actually does, whereas an SQL command is always sent to
-the database server. An example of a meta-command is \q, which tells the client to disconnect.
+the database server. An example of a meta-command is ``\q``, which tells the client to disconnect.
 All lines that begin with \ (a backslash) as the first non-blank character are presumed to be me-
 ta-commands of some kind.
-* Informational metacommands, such as \d, \dn, and more
-* Formatting, for output, such as \x
-* Execution timing using the \timing command
-* Input/output and editing commands, such as \copy, \i, and \o
-* Automatic startup files, such as .psqlrc
-* Substitutable parameters (variables), such as \set and \unset
-* Access to the OS command line using \!
-* Crosstab views with \crosstabview
-* Conditional execution, such as \if, \elif, \else, and \endif
+* Informational metacommands, such as ``\d``, ``\dn``, and more
+* Formatting, for output, such as ``\x``
+* Execution timing using the ``\timing`` command
+* Input/output and editing commands, such as ``\copy``, ``\i``, and ``\o``
+* Automatic startup files, such as ``.psqlrc``
+* Substitutable parameters (variables), such as ``\set`` and ``\unset``
+* Access to the OS command line using ``\!``
+* Crosstab views with ``\crosstabview``
+* Conditional execution, such as ``\if``, ``\elif``, ``\else``, and ``\endif``
