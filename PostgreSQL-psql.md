@@ -178,7 +178,7 @@ psql -v tabname=mytab2 -f vartest.sql
 password file contains the usual five fields that we require when connecting, as shown here:
 ```
 host:port:dbname:user:password
-``
+```
 The password file is located using an environment variable named ``PGPASSFILE``. If ``PGPASSFILE`` is
 not set, a default filename and location must be searched for, as follows:
 * On *nix systems, look for ``~/.pgpass``.
