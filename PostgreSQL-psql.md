@@ -326,4 +326,5 @@ SELECT d.datname as "Name",
   JOIN pg_catalog.pg_tablespace t on d.dattablespace = t.oid 
  ORDER BY 1;
 **************************
+~# \set ECHO_HIDDEN false
 ```
