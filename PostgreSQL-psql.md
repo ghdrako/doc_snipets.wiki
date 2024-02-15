@@ -170,6 +170,15 @@ select surname, races.name, races.year, results.position
  order by position 
  limit :n;
 ```
+#### Connection string
+```
+~ psql -d dbname -h hostname -p port -U username
+
+~ psql -d postgresql://dim@localhost:5432/f1db 
+f1db# 
+~ psql -d "user=dim host=localhost port=5432 dbname=f1db" 
+f1db#
+```
 #### Execute scripy as single transaction
 ```
 psql -1 -f myscript.sql
