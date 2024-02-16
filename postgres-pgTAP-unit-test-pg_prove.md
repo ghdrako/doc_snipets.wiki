@@ -35,4 +35,5 @@ Straight from the pg_prove command-line tool for running and harnessing pg-TAP t
 ```
 ### integration with ci/cd
 * https://manpages.ubuntu.com/manpages/trusty/man1/pg_virtualenv.1.html
-the pg_virtualenv is a tool that creates a temporary PostgreSQL installation that will exist only while you’re running your tests.
+
+pg_virtualenv is a tool that creates a temporary PostgreSQL installation that will exist only while you’re running your tests.
