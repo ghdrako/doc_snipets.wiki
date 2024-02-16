@@ -1,3 +1,9 @@
+### Purpose
+#### Indexing for constraints
+When you declare a ``unique`` constraint, a ``primary key`` constraint or an ``exclusion constraint`` PostgreSQL creates an index for You. 
+
+
+
 #### Index types
 * **Balanced Tree (B-Tree)** -  default index PostgreSQL uses. Along with _equal-to(=)_ BTREE works well with the below operators as well:
   * ``<``
