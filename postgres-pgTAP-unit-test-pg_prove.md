@@ -33,4 +33,5 @@ Straight from the pg_prove command-line tool for running and harnessing pg-TAP t
  Files=5, Tests=216, 1 wallclock secs 9 ( 0.06 usr 0.02 sys + 0.08 cusr 0.07 csys = 0.23 CPU)
  Result: PASS You
 ```
+### integration with ci/cd
 the pg_virtualenv is a tool that creates a temporary PostgreSQL installation that will exist only while you’re running your tests.
