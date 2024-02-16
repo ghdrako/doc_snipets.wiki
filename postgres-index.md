@@ -161,3 +161,6 @@ means only for the INDEX and TABLE options. All the other forms of the REINDEX c
 be executed in a transaction block.
 The CONCURRENTLY option prevents the command from acquiring exclusive locks on the underlying
 table in a way similar to that of building a new index.
+
+### Indexing strategy
+check for time spent doing sequential scans of your data, with a filtr step, as that’s the part that a proper index might be able to optimize.
