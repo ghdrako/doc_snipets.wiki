@@ -21,3 +21,16 @@ SELECT results_eq(
   ARRAY[ 2, 3, 4, 5] 
 );  
 ```
+Straight from the pg_prove command-line tool for running and harnessing pg-TAP tests, we can see how it looks:
+```
+1 % pg_prove -U postgres tests/ 
+ tests/coltap.....ok 
+ tests/hastap.....ok 
+ tests/moretap....ok 
+ tests/pg73.......ok 
+ tests/pktap......ok 
+ All tests successful.
+ Files=5, Tests=216, 1 wallclock secs 9 ( 0.06 usr 0.02 sys + 0.08 cusr 0.07 csys = 0.23 CPU)
+ Result: PASS You
+```
+the pg_virtualenv is a tool that creates a temporary PostgreSQL installation that will exist only while you’re running your tests.
