@@ -1,4 +1,5 @@
 * http://jupyter-notebook.readthedocs.io/en/latest/index.html
+* https://jupyter4edu.github.io/jupyter-edu-book/
 
 Execute notebook:
 ```
