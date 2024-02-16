@@ -40,5 +40,5 @@ pg_virtualenv is a tool that creates a temporary PostgreSQL installation that wi
 
 ### Regression Tests
 The RegreSQL tool implements that idea. It ??nds SQL ??les in your code repos-itory and allows registering plan tests against them, and then it compares the results with what’s expected.
-
+### Instrumentation sql
 PostgreSQL implements the ``application_name`` parameter, which you can set in the connection string and with the ``SET`` command within your session. IT is then possible to have it reported in the server’s logs, and it’s also part of the system activity view ``pg_stat_activity``.
