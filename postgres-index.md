@@ -62,6 +62,15 @@ required to “adjust” what has changed in the meantime.
 CREATE INDEX CONCURRENTLY index_name ON table_name using btree (column);
 ```
 
+### Advenced indexes
+*  Multicolumn indexes 
+* Indexes and ORDER BY 
+* Combining multiple indexes 
+* Unique indexes 
+* Indexes on expressions 
+* Partial indexes 
+* Partial unique indexes 
+* Index-only scans
 
 ### Index information
 ```
