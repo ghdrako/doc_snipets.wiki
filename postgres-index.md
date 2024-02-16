@@ -1,8 +1,9 @@
-### Purpose
+
 #### Indexing for constraints
 When you declare a ``unique`` constraint, a ``primary key`` constraint or an ``exclusion constraint`` PostgreSQL creates an index for You. 
 
-
+#### Index Access Methods
+PostgreSQL implements several index Access Methods. An access method is a generic algorithm with a clean API that can be implemented for compatible data types. Each algorithm is well adapted to some use cases,
 
 #### Index types
 * **Balanced Tree (B-Tree)** -  default index PostgreSQL uses. Along with _equal-to(=)_ BTREE works well with the below operators as well:
