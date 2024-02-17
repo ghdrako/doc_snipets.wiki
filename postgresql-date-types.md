@@ -34,8 +34,8 @@ can view the parameters set in the ``postgresql.conf`` configuration file. In th
 result, we can see that the configuration for displaying the date is MDY (month/day/year).
 If we want to change this parameter globally, we have to edit the postgresql.conf file.
 ````
-Set DateStyle='ISO MDY' ;
-```
+set DateStyle='ISO MDY' ;
+
 select '12-31-2020'::date;
 date
 ------------
