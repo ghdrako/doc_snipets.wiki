@@ -6,3 +6,8 @@ SELECT now(), now();
 ```
 SELECT clock_timestamp(), clock_timestamp();
 ```
+* format - function simulate printf
+```
+select format('%s %s', forename, surname) as fullname
+  from users;
+```
