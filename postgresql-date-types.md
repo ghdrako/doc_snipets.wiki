@@ -29,7 +29,7 @@ select date::date,
                        interval '1 year') 
        as t(date);
 
-date │ dow │ day │ iso year │ week │ feb │ year │ leap ════════════╪═════╪═════╪══════════╪══════╪═════╪══════╪══════ 
+date │ dow │ day │ iso year │ week │ feb │ year │ leap 
 2000-01-01 │ 6 │ sat │ 1999 │ 52 │ 29 │ 2000 │ t 
 2001-01-01 │ 1 │ mon │ 2001 │ 1 │ 28 │ 2001 │ f 
 2002-01-01 │ 2 │ tue │ 2002 │ 1 │ 28 │ 2002 │ f 
@@ -44,6 +44,16 @@ date │ dow │ day │ iso year │ week │ feb │ year │ leap ═══�
  (11 rows) It
 ```
 By de??nition, ISO weeks start on Mondays and the ??rst week of a year contains January 4 of that year. In other words, the ??rst Thurs-day of a year is in week 1 of that year.
+
+```
+\set beginning '2017-04-01' 
+ \set months 3 
+Select name
+ From race
+ where date >= date :'beginning' 
+   and date < date :'beginning' 
+       + :months * interval '1 month';
+```
 #### Java jdbc exeute analyze
 ```
 final Statement st2 = connection.createStatement();
