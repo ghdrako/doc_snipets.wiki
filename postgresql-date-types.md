@@ -28,8 +28,22 @@ select date::date,
                        date '2010-01-01', 
                        interval '1 year') 
        as t(date);
-```
 
+date │ dow │ day │ iso year │ week │ feb │ year │ leap ════════════╪═════╪═════╪══════════╪══════╪═════╪══════╪══════ 
+2000-01-01 │ 6 │ sat │ 1999 │ 52 │ 29 │ 2000 │ t 
+2001-01-01 │ 1 │ mon │ 2001 │ 1 │ 28 │ 2001 │ f 
+2002-01-01 │ 2 │ tue │ 2002 │ 1 │ 28 │ 2002 │ f 
+2003-01-01 │ 3 │ wed │ 2003 │ 1 │ 28 │ 2003 │ f 
+2004-01-01 │ 4 │ thu │ 2004 │ 1 │ 29 │ 2004 │ t 
+2005-01-01 │ 6 │ sat │ 2004 │ 53 │ 28 │ 2005 │ f 
+2006-01-01 │ 7 │ sun │ 2005 │ 52 │ 28 │ 2006 │ f 
+2007-01-01 │ 1 │ mon │ 2007 │ 1 │ 28 │ 2007 │ f 
+2008-01-01 │ 2 │ tue │ 2008 │ 1 │ 29 │ 2008 │ t 
+2009-01-01 │ 4 │ thu │ 2009 │ 1 │ 28 │ 2009 │ f 
+2010-01-01 │ 5 │ fri │ 2009 │ 53 │ 28 │ 2010 │ f 
+ (11 rows) It
+```
+By de??nition, ISO weeks start on Mondays and the ??rst week of a year contains January 4 of that year. In other words, the ??rst Thurs-day of a year is in week 1 of that year.
 #### Java jdbc exeute analyze
 ```
 final Statement st2 = connection.createStatement();
