@@ -3,11 +3,12 @@
 
 *  https://www.postgresql.org/docs/current/view-pg-settings.html.
 
-
+#### Convert timestamp to date
 ```
 select DATE(CURRENT_TIMESTAMP);
 select CURRENT_TIMESTAMP::date;
 ```
+#### Extract from date
 
 ```
 select date::date, 
@@ -43,7 +44,7 @@ date │ dow │ day │ iso year │ week │ feb │ year │ leap
 2010-01-01 │ 5 │ fri │ 2009 │ 53 │ 28 │ 2010 │ f 
  (11 rows) It
 ```
-By de??nition, ISO weeks start on Mondays and the ??rst week of a year contains January 4 of that year. In other words, the ??rst Thurs-day of a year is in week 1 of that year.
+By definition, ISO weeks start on Mondays and the ??rst week of a year contains January 4 of that year. In other words, the first Thurs-day of a year is in week 1 of that year.
 
 ```
 \set beginning '2017-04-01' 
@@ -122,7 +123,7 @@ ORDER BY
     m;
 ```
 
-Convert to char
+#### Convert to char
 ```
 select to_date(20230219',YYYYMMDD');
 select to_timestamp('28 Oct 2020 09:36:47 am','DD Mon YYYY HH:MI:SS AM');
