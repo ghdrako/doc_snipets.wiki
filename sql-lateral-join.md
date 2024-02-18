@@ -70,7 +70,7 @@ FROM users u
       ON u.id = bp.user_id
 WHERE blog_number < 3;
 ```
-And here’s the lateral join:
+And here’s the left lateral join:
 ```
 SELECT id,
        title
@@ -85,7 +85,7 @@ FROM   users u
 ```
 For each row in users execute subquery after LATERAL keyword and limit the result of each subquery by logic ``LIMIT 2``. And append the result of each subquery to create the final output
 
-
+Clause is then written:``on true`` because we inject the join condition right into the subquery as a where clause.
 
 Limiting the window function results requires first ranking each blog post by user, then later limiting the result set (based on the ranking) from within the WHERE clause of the outer query. By contrast, in the lateral join, you limit the result set directly in the subquery:
 ```
