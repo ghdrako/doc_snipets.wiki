@@ -125,15 +125,21 @@ insert into posts_options (pk,title,options) values (7,'my lastpost','"enabled"=
 #### point type
 Find out the ten nearest circuits to Paris, France, which is at longi-tude 2.349014 and latitude 48.864716. That’s a kNN search with k = 10:
 ```
+select name, location, country 
+ from circuits 
+ order by point(lng,lat) <-> point(2.349014, 48.864716) 
+ limit 10;
+
 begin;
 alter table f1db.circuits add column position point;
 update f1db.circuits set position = point(lng,lat);
 create index on f1db.circuits using gist(position);
 commit;
-
-select name, location, country 
- from circuits 
- order by point(lng,lat) <-> point(2.349014, 48.864716) 
- limit 10;
+-- point type use effective GIST index
+explain (costs off, buffers, analyze) 
+ select name, location, country 
+   from circuits 
+  order by position <-> point(2.349014, 48.864716) 
+  limit 10;
 ```
 By default, the distance operator `<->` is defined only for geometric data types in PostgreSQL. Some extensions such as **pg_trgm** add to that list so that you may bene??t from a kNN index lookup in other situations, such as in queries using thelikeoperator, or even the regular expression operator~.
