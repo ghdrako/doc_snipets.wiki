@@ -1,0 +1,1 @@
+* https://darkcoding.net/software/a-very-small-rust-binary-indeed/
