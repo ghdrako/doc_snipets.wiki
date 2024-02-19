@@ -1,3 +1,5 @@
+* https://pgpedia.info/p/pg_init_privs.html - lista slownikow/tabel systemowych
+
 #### List databases
 ```
 select oid as database_id,
