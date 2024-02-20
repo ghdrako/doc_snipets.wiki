@@ -114,3 +114,8 @@ select season,
  from accidents 
  where season between 1974 and 1990
 ````
+
+### distinct on
+```
+select distinct on (driverid) 2 forename, surname 3 from results 4 join drivers using(driverid) 5 where position = 1;
+```
