@@ -119,3 +119,12 @@ select season,
 ```
 select distinct on (driverid) 2 forename, surname 3 from results 4 join drivers using(driverid) 5 where position = 1;
 ```
+The classic way to have a single result per driver in SQL would be to aggregate over them, creating a group per driver:
+```
+1 select forename, surname 2 from results join drivers using(driverid) 3 where position = 1 4 group by drivers.driverid;
+```
+### except operator
+Theexceptoperator is very useful for writing test cases, as it allows us to compute a di?ference in between two result sets. One way to use it is to store the result of running a query against a knownf i xtureor database content in an expected ??le.
+Then when you change a query, it’s easy to load your expected data set into the database and compare it with the result of running the new query.
+
+
