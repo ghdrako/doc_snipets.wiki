@@ -95,4 +95,17 @@ select date_trunc('year', date) as year,
  join races using(raceid) 
  group by date_trunc('year', date), driverid 
 ```
- 
+ ### grouping  set
+```
+group by rollup(drivers.surname, constructors.name);
+
+group by cube(drivers.surname, constructors.name);
+```
+### bar
+```
+select season, 
+       round(100.0 * accidents / participants, 2) as pct, 
+       repeat(text '■',  ceil(100*accidents/participants)::int  )  as bar 
+ from accidents 
+ where season between 1974 and 1990
+````
