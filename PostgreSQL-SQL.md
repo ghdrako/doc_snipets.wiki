@@ -84,7 +84,7 @@ with counts as
   where never_finished 
   order by races desc;
 ```
-### Filter
+### filter
 Aggregate ``filter(where …)`` syntax that allows us to update our computation only for those rows that pass the filter.
 ```
 select date_trunc('year', date) as year, 
