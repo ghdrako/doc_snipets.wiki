@@ -101,6 +101,11 @@ group by rollup(drivers.surname, constructors.name);
 
 group by cube(drivers.surname, constructors.name);
 ```
+the grouping set allow to run aggregates over more than one group at a time within a single query scan.
+```
+group by grouping sets((year, driverid), 
+                        (year, constructorid)) 
+```
 ### bar
 ```
 select season, 
