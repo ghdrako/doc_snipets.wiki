@@ -62,7 +62,37 @@ FROM a
 
 ```
 
+* https://pgdash.io/blog/postgres-tips-and-tricks.html
 
+### bool_and
+The ``bool_and``  aggregate starts true and remains true only if every row it sees evaluates to true.
 
-
-https://pgdash.io/blog/postgres-tips-and-tricks.html
+With that aggregate, it’s then possible to search for all drivers who failed to ??nish any single race they participated in over their whole career:
+```
+with counts as 
+ ( 
+ select driverid, forename, surname, 
+        count(*) as races, 
+        bool_and(position is null) as never_finished 
+   from drivers 
+   join results using(driverid) 
+   join races using(raceid) 
+  group by driverid 
+ ) 
+ select driverid, forename, surname, races 
+   from counts 
+  where never_finished 
+  order by races desc;
+```
+### Filter
+Aggregate ``filter(where …)`` syntax that allows us to update our computation only for those rows that pass the filter.
+```
+select date_trunc('year', date) as year, 
+      count(*) filter(where position is null) as outs, 
+      bool_and(position is null) as never_finished 
+ from drivers 
+ join results using(driverid) 
+ join races using(raceid) 
+ group by date_trunc('year', date), driverid 
+```
+ 
