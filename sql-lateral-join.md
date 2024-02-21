@@ -50,7 +50,7 @@ FROM   users u,
 ```
 
 This syntax implies that you are using an inner join, so the previous syntax is required if you’d like to use a left join.
-
+### Top-N Queries 
 In cases of one-to-many relationships, lateral joins can produce similar results to window functions, with the advantages of a cleaner syntax and improved performance.
 
 Consider a table relationship where every user can have zero or more blog posts, and you need to write a query that returns only two posts per user.
