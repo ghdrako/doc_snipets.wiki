@@ -135,6 +135,7 @@ True false
 ```
 ### Windows function
 * https://www.postgresql.org/docs/9.2/functions-window.html
+
 window functions only happens **after the where clause**, so you only get to see rows from the available result set of the query.
 #### array_agg
 The window definition ``over (order by x)`` actually means ``over (order by x rows between unbounded preceding and current row)``:
