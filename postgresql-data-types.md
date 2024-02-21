@@ -14,16 +14,17 @@ num_val::numeric(10,2)
 * https://www.postgresql.org/docs/current/functions-string.html
 * https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
 * https://www.postgresql.org/docs/current/textsearch.html
-text and varcharare the same thing as far as PostgreSQL is concerned, and character varyingis an alias for varchar. When using varchar(15) you’re basically telling PostgreSQL to manage a text column with a check constraint of 15 characters.
+
+``text`` and ``varchar`` are the same thing as far as PostgreSQL is concerned, and character varyingis an alias for ``varchar``. When using ``varchar(15)`` you’re basically telling PostgreSQL to manage a text column with a check constraint of 15 characters.
   
-* function asoverlay(),substring(),position()ortrim().
-* aggregates function as string_agg()
-* regular expression functions, including the very powerful regexp_split_to_table(). 
+* function as ``overlay(),substring(),position()ortrim()``.
+* aggregates function as ``string_agg()``
+* regular expression functions, including the very powerful ``regexp_split_to_table()``. 
 
 #### regularne expresiin
-* operator: ~,!~,~*and!~*.
+* operator: ``~``,``!~``,``~*``and``!~*``.
 
-Note that PostgreSQL also supports indexing for regular expressions thanks to its trigram extension: pg_trgm.
+Note that PostgreSQL also supports indexing for regular expressions thanks to its trigram extension: **pg_trgm**.
 
 ```
 regexp_split_to_table(themes, ',') 
