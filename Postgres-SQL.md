@@ -136,7 +136,7 @@ True false
 ### Windows function
 window functions only happens **after the where clause**, so you only get to see rows from the available result set of the query.
 #### array_agg
-The window de??nitionover (order by x)actually meansover (order by x rows between unbounded preceding and current row):
+The window definition ``over (order by x)`` actually means ``over (order by x rows between unbounded preceding and current row)``:
 ```
 -- both query are the same 
 select x, array_agg(x) over (order by x) 2 from generate_series(1, 3) as t(x);
