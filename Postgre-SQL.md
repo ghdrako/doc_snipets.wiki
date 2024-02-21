@@ -127,4 +127,9 @@ The classic way to have a single result per driver in SQL would be to aggregate 
 Theexceptoperator is very useful for writing test cases, as it allows us to compute a di?ference in between two result sets. One way to use it is to store the result of running a query against a knownf i xtureor database content in an expected ??le.
 Then when you change a query, it’s easy to load your expected data set into the database and compare it with the result of running the new query.
 
-
+### is distinct from and not distinct from
+Replace = and <> the difference is that null is equal null
+```
+Select null is distinct from null. Null=null;
+True false
+```
