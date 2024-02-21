@@ -95,8 +95,14 @@ potrzebne Guest Addition
 W konfiguracji vm-ki w udostepnione foldery
 
 
+Foldery maszyny i zaznaczyc Automatyczne montowanie i Ustaw na stale
 
-
+```
+Take effect after reboot or logout
+sudo adduser $USER vboxsf
+# On Suse it's 
+sudo usermod --append --groups vboxsf $USER
+```
 
 * https://medium.com/rahasak/boot2docker-vm-configs-b243207b0cd0
 
