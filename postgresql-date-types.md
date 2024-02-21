@@ -6,6 +6,7 @@
 we decorate the literal with its data type so that PostgreSQL doesn’t have to guess what it is.
 ```
 select date '2010-02-20';
+select timestamp '2024-10-01 00:00:00';
 ```
 #### Convert timestamp to date
 ```
