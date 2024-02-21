@@ -1,3 +1,5 @@
+* https://scapy.readthedocs.io/en/latest/introduction.html
+* https://scapy.readthedocs.io/en/latest/api/scapy.html
 * https://scapy.net/
 * https://github.com/secdev/scapy
 * https://wiki.sans.blue/Tools/pdfs/ScapyCheatSheet_v0.2.pdf
