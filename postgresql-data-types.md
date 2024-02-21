@@ -19,4 +19,21 @@ text and varcharare the same thing as far as PostgreSQL is concerned, and charac
 * function asoverlay(),substring(),position()ortrim().
 * aggregates function as string_agg()
 * regular expression functions, including the very powerful regexp_split_to_table(). 
-categories[1] as category, 12 categories[2] as subcategory 13                                       
+
+#### regularne expresiin
+* operator: ~,!~,~*and!~*.
+
+Note that PostgreSQL also supports indexing for regular expressions thanks to its trigram extension: pg_trgm.
+
+```
+regexp_split_to_table(themes, ',') 
+regexp_split_to_array(  regexp_split_to_table(themes, ','),  ' > ')
+
+```
+regexp_split_to_table() rozbija na wiersze
+regexp_split_to_array() rozbija na tablice a dostęp do elementow
+```
+categories[1] as category, 
+categories[2] as subcategory
+```   
+                                   
