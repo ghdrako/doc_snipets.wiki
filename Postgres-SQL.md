@@ -145,12 +145,23 @@ select x,
                       rows between unbounded preceding 
                       and current row) 
  from generate_series(1, 3) as t(x);
-
+x | array_agg 
+---+-----------
+1 | {1} 
+2 | {1,2} 
+3 | {1,2,3} 
+(3 rows)
 ```
 ```
 select x, 
        array_agg(x) over (rows between current row 
        and unbounded following) 
  from generate_series(1, 3) as t(x);
+x | array_agg 
+---+-----------
+1 | {1,2,3} 
+2 | {2,3} 
+3 | {3} 
+(3 rows) 
 ```
 
