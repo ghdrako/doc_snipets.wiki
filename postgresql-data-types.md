@@ -31,8 +31,8 @@ regexp_split_to_table(themes, ',')
 regexp_split_to_array(  regexp_split_to_table(themes, ','),  ' > ')
 
 ```
-regexp_split_to_table() rozbija na wiersze
-regexp_split_to_array() rozbija na tablice a dostęp do elementow
+``regexp_split_to_table()`` rozbija na wiersze
+``regexp_split_to_array()`` rozbija na tablice a dostęp do elementow
 ```
 categories[1] as category, 
 categories[2] as subcategory
