@@ -2,7 +2,11 @@
 * https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
 
 *  https://www.postgresql.org/docs/current/view-pg-settings.html.
-
+#### Decorated literal
+we decorate the literal with its data type so that PostgreSQL doesn’t have to guess what it is.
+```
+select date '2010-02-20';
+```
 #### Convert timestamp to date
 ```
 select DATE(CURRENT_TIMESTAMP);
