@@ -70,7 +70,7 @@ FROM users u
       ON u.id = bp.user_id
 WHERE blog_number < 3;
 ```
-And here’s the left lateral join:
+And here’s the left lateral join wbere we can use Limit clause:
 ```
 SELECT id,
        title
