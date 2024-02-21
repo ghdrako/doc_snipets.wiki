@@ -13,7 +13,7 @@ num_val::numeric(10,2)
 ###  Character and Text 
 * https://www.postgresql.org/docs/current/functions-string.html
 * https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
-
+* https://www.postgresql.org/docs/current/textsearch.html
 text and varcharare the same thing as far as PostgreSQL is concerned, and character varyingis an alias for varchar. When using varchar(15) you’re basically telling PostgreSQL to manage a text column with a check constraint of 15 characters.
   
 * function asoverlay(),substring(),position()ortrim().
