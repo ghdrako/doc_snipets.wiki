@@ -13,7 +13,10 @@ num_val::numeric(10,2)
 ###  Character and Text 
 * https://www.postgresql.org/docs/current/functions-string.html
 * https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
-text and varcharare the same thing as far as PostgreSQL is concerned, and character varyingis an alias for varchar. When using varchar(15) you’re basically telling PostgreSQL to manage a text column with acheckconstraint of 15 characters.
-  
 
+text and varcharare the same thing as far as PostgreSQL is concerned, and character varyingis an alias for varchar. When using varchar(15) you’re basically telling PostgreSQL to manage a text column with a check constraint of 15 characters.
+  
+* function asoverlay(),substring(),position()ortrim().
+* aggregates function as string_agg()
+* regular expression functions, including the very powerful regexp_split_to_table(). 
 categories[1] as category, 12 categories[2] as subcategory 13                                       
