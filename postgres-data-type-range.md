@@ -5,7 +5,7 @@
 Range types are a unique feature of PostgreSQL, managing two dimensions of data in a single column, and allowing advanced processing.
 
 The main example is the ``daterange`` data type, which stores as a single value a lower and an upper bound of the range as a single value. This allows PostgreSQL to implement a concurrent safe check against _overlapping_ ranges.
-````
+```
 create table rates 
  ( 
  currency text, 
