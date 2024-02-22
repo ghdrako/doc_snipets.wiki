@@ -37,4 +37,8 @@ regexp_split_to_array(  regexp_split_to_table(themes, ','),  ' > ')
 categories[1] as category, 
 categories[2] as subcategory
 ```   
-                                   
+  ####  encodings
+```   
+\l  -- list databases with encoding
+show client_encoding;
+```                             
