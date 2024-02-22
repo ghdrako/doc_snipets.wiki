@@ -11,6 +11,7 @@ On the other hand, if you don't use partitioning, and you have no check constrai
 
 #### Exclusion constraint
 * https://gist.github.com/fphilipe/0a2a3d50a9f3834683bf
+
 Exclusion constraints are used to define an expression returning a true/false result and only insert data if you get a false response. A true response will mean that this data already exists, so you can’t insert. A false response will mean the data does not yet exist and you can insert. Common uses for constraint exclusions are adding roles for a user that can only have one role or adding a calendar reservation for someone that already has that time booked.
 
 Exclusion constraints commonly work with the idea that we have a box and that box is either filled in or not. And the box is sized based on the data points, like a time range.
