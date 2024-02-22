@@ -1,0 +1,34 @@
+* https://www.postgresonline.com/journal/index.php?/archives/401-Multirange-types-in-PostgreSQL-14.html#extended
+* https://www.postgresql.org/docs/current/rangetypes.html
+* https://www.postgresql.org/docs/current/functions-range.html
+
+Range types are a unique feature of PostgreSQL, managing two dimensions of data in a single column, and allowing advanced processing.
+
+The main example is the ``daterange`` data type, which stores as a single value a lower and an upper bound of the range as a single value. This allows PostgreSQL to implement a concurrent safe check against _overlapping_ ranges.
+````
+create table rates 
+ ( 
+ currency text, 
+ validity daterange, 
+ rate numeric, 
+  exclude using gist (currency with =, validity with &&) 
+ );
+
+insert into rates(currency, validity, rate) 
+ select currency, 
+ daterange(date, 
+ lead(date) over(partition by currency 
+ order by date), 
+ '[)' 
+ ) 
+ as validity, 
+ rate 
+ from raw.rates 
+ order by date;
+
+```
+The ratę table registers the rate value for a currency and a validity period, and uses an exclusion constraint that guarantees non-overlapping validity period for any given currency:
+```
+1 exclude using gist (currency with =, validity with &&) This expression reads: exclude any tuple where the 
+```
+currency is=to an existing currency in our table And where the validityis overlapping with (&&) any existing validity in our table. This exclusion constraint is implemented in PostgreSQL using a GiST index.
