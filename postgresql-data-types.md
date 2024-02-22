@@ -38,7 +38,9 @@ categories[1] as category,
 categories[2] as subcategory
 ```   
   ####  encodings
+UTF8 Best choice
 ```   
 \l  -- list databases with encoding
 show client_encoding;
-```                             
+``` 
+  Be aware that not all combinations ofserver encodingandclient encodingmake sense.   thelatin1encoding on the client side if the server side dataset includes texts in incompatible encodings, PostgreSQL will issue an error.                       
