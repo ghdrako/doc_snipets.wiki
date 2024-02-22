@@ -61,3 +61,5 @@ select oprname,
  where oprname = '=' 
    and oprleft::regtype = 'bigint'::regtype;
 ```
+Short of that, we would have to use decorated literals for numbers in all our queries, writing:
+1 where grid = bigint '1' and position = bigint '1' 
