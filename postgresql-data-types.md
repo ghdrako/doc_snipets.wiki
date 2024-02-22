@@ -20,7 +20,9 @@ num_val::numeric(10,2)
 * function as ``overlay(),substring(),position()ortrim()``.
 * aggregates function as ``string_agg()``
 * regular expression functions, including the very powerful ``regexp_split_to_table()``. 
-
+```
+substring(comment.content from 1 for 25) || '…' 29 as content
+```
 #### regularne expresiin
 * operator: ``~``,``!~``,``~*``and``!~*``.
 
