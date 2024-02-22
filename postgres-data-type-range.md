@@ -29,6 +29,6 @@ insert into rates(currency, validity, rate)
 ```
 The ratę table registers the rate value for a currency and a validity period, and uses an exclusion constraint that guarantees non-overlapping validity period for any given currency:
 ```
-1 exclude using gist (currency with =, validity with &&) This expression reads: exclude any tuple where the 
+1 exclude using gist (currency with =, validity with &&) 
 ```
-currency is=to an existing currency in our table And where the validityis overlapping with (&&) any existing validity in our table. This exclusion constraint is implemented in PostgreSQL using a GiST index.
+This expression reads: exclude any tuple where the currency is=to an existing currency in our table And where the validityis overlapping with (&&) any existing validity in our table. This exclusion constraint is implemented in PostgreSQL using a GiST index.
