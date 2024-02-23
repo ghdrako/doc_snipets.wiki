@@ -83,9 +83,12 @@ characters.
 * https://www.postgresql.org/docs/devel/arrays.html
 * https://www.w3resource.com/PostgreSQL/postgresql-array-operators-and-functions.php
 
-PostgreSQL has built-in support for arrays, which are documented in the Arrays and the Array Functions and Operators chapters. As introduced above, what’s interesting with PostgreSQL is its ability to process array elements from SQL directly. This capability includes indexing facilities thanks to GIN indexing.
-Arrays can be used to denormalize data and avoid lookup tables. A good rule of Chapter 23 Denormalized Data Types| 194 thumb for using them that way is that you mostly use the array as a whole, even if you might at times search for elements in the array. Heavier processing is going to be more complex than a lookup table.
+PostgreSQL has built-in support for arrays with ability to process array elements from SQL directly. This capability includes indexing facilities thanks to GIN indexing.
+
+Arrays can be used to denormalize data and avoid lookup tables. A good rule of thumb for using them that way is that you mostly use the array as a whole, even if you might at times search for elements in the array. Heavier processing is going to be more complex than a lookup table.
+
 A classic example of a good use case for PostgreSQL arrays is user-defined tags.
+
 ### Range type
 * https://www.postgresql.org/docs/current/rangetypes.html
 ### Composite type
