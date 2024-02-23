@@ -177,7 +177,41 @@ select * from posts_options where options->'category'='Database';
 ```
 insert into posts_options (pk,title,options) values (7,'my lastpost','"enabled"=>"false"') ;
 ```
+#### XML data type
+ * https://www.postgresql.org/docs/current/datatype-xml.html
+ * https://www.postgresql.org/docs/current/functions-xml.html
+The best option when you need to process XML documents might be the XSLT transformation language for XML. PostgreSQL extension PL/XSLT allows writing stored procedurę in this language if you have to deal with XML documents .
+```
+create extension plxslt;
+CREATE OR REPLACE FUNCTION striptags(xml) RETURNS text 
+LANGUAGE xslt 
+ AS $$<?xml version="1.0"?> 
+ <xsl:stylesheet version="1.0" 
+ xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+ xmlns="http://www.w3.org/1999/xhtml" > 
 
+ <xsl:output method="text" omit-xml-declaration="yes"/> 
+
+ <xsl:template match="/"> 
+ <xsl:apply-templates/> 
+ </xsl:template> 
+ </xsl:stylesheet> 1
+ $$;
+```
+Usage
+```
+create table docs 
+ ( 
+ id serial primary key, 
+ content xml 
+ );
+insert into docs(content) 
+ values ('<?xml version="1.0"?> 
+ <html xmlns="http://www.w3.org/1999/xhtml"> 
+ <body>hello</body> 
+ </html>');
+  select id, striptags(content) 14 from docs;
+```
 #### JSON data type
 * https://github.com/ghdrako/doc_snipets/wiki/postgresql-jsonb-json
 
