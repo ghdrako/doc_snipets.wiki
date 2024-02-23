@@ -89,6 +89,19 @@ Arrays can be used to denormalize data and avoid lookup tables. A good rule of t
 
 A classic example of a good use case for PostgreSQL arrays is user-defined tags.
 
+
+* ``unnest()`` function  allows processing the array’s content as if it were just another relation.
+```
+select tag, count(*) 
+ from hashtag, unnest(hashtags) as t(tag) 
+ group by tag 
+ order by count desc 
+ limit 10;
+```
+```
+create index on hashtag using gin (hashtags);
+```
+Gin index access method allows PostgreSQL to index the contents of the arrays, the tags them-selves, rather than each array as an opaque value.
 ### Range type
 * https://www.postgresql.org/docs/current/rangetypes.html
 ### Composite type
