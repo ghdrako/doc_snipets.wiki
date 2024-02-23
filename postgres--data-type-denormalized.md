@@ -125,6 +125,26 @@ Gin index access method allows PostgreSQL to index the contents of the arrays, t
 * https://www.postgresql.org/docs/current/rangetypes.html
 ### Composite type
 * https://www.postgresql.org/docs/current/rowtypes.html
+```
+begin;
+ create type rate_t as  
+( 
+ currency text, 
+ validity daterange, 
+ value numeric 
+);
+ create table rate of rate_t 
+( 
+ exclude using gist (currency with =, validity with &&) 
+ );
+ insert into rate(currency, validity, value) 
+ select currency, validity, rate 
+   from rates;
+commit;
+```
+In advanced cases is usful build composite types 
+* Management ofStored Procedur?API 
+* Advanced use cases of array of composite types
 
 ### NoSQL data types:
 * hstore
