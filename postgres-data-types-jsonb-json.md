@@ -5,6 +5,17 @@
 * https://www.crunchydata.com/blog/state-of-json-in-postgres-2022
 * https://www.depesz.com/2022/04/06/waiting-for-postgresql-15-json_table/
 
+Use jsonb format. Json is only for backward compatibility. 
+```
+create table js(id serial primary key, extra jsonb);
+insert into js(extra) 
+ values ('[1, 2, 3, 4]'), 
+        ('[2, 3, 5, 8]'), 
+          ('{"key": "value"}');
+select * from js where extra @> '2';
+select * from js where extra @> '[2,4]';
+
+```
 ```
 select jsonb_pretty(data)
  from magic.cards
