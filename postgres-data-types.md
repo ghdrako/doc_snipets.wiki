@@ -65,3 +65,23 @@ select oprname,
 ```
 Short of that, we would have to use decorated literals for numbers in all our queries, writing:
 `` where grid = bigint '1' and position = bigint '1' ``
+#### unsigned number
+PostgreSQL does not have an unsigned integer data type explicitly,To simulate:
+* use constraints
+```
+CREATE TABLE my_table (
+    id SERIAL PRIMARY KEY,
+    unsigned_column INTEGER CHECK (unsigned_column >= 0)
+);
+```
+* use domain - reuse in tables
+```
+CREATE DOMAIN unsigned_int AS INTEGER
+CHECK (VALUE >= 0);
+
+CREATE TABLE another_table (
+    id SERIAL PRIMARY KEY,
+    positive_count unsigned_int
+);
+* using custom function tovalidste
+* using trigger
