@@ -1,6 +1,8 @@
+
+* https://www.postgresql.org/docs/current/datatype-json.html
+* https://www.postgresql.org/docs/current/functions-json.html
 * https://www.crunchydata.com/developers/playground/basics-of-jsonb
 * https://www.crunchydata.com/blog/state-of-json-in-postgres-2022
-* https://www.postgresql.org/docs/current/functions-json.html
 * https://www.depesz.com/2022/04/06/waiting-for-postgresql-15-json_table/
 
 ```
