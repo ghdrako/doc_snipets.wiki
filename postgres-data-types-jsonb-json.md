@@ -17,6 +17,10 @@ select * from js where extra @> '[2,4]';
 
 ```
 ```
+create index on js using gin (extra jsonb_path_ops);
+```
+
+```
 select jsonb_pretty(data)
  from magic.cards
  where data @> '{
