@@ -6,6 +6,8 @@
 
 * [DBeaver](http://dbeaver.jkiss.org/) - you can select databases, tables, etc to compare with each other
 
+In PostgreSQL, each database is an isolated environment. A connection string must pick a target database, and it’s not possible for one database to interact with objects from another one, because catalogs are kept separated. 
+
 There are several tools out there:
 
 (note that most of these tools can only compare structure, but not data)
