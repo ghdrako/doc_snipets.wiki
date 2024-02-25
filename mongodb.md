@@ -140,6 +140,22 @@ db.movies.aggregate(
 
 * $arrayElemAt ; {<array>, index] - zwraca wybrany element tablicy
 
+* $group grupowanie - dziala opytmalizator - czmienia kolejnosc lub scala kroki - wszystkie operacje 
+```
+db.movies.aggregate(
+[
+  {$group : 
+      {
+          _id : "$genres",
+          liczbaFilmow : {$count : {}}
+      }
+  },
+  {$sort : {liczbaFilmow : -1}}
+]    
+```
+
+
+* facet - bucketowanie
 
 #### Pobranie MongoDb Tools
 * https://www.mongodb.com/try/download/database-tools
