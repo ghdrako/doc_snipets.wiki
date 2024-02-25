@@ -107,6 +107,24 @@ db.movies.find({directed_by: "George Lucas"})
 ```
 
 operator $sort
+```
+db.movies.aggregate(
+    [ {$match : {directed_by: "George Lucas"}}, 
+      {$sort : {vote_average : -1}}  // sortowanie malejaco -1
+    ]
+    )
+```
+operator $limit
+
+Operator $project
+```
+db.movies.aggregate(
+    [ {$match : {directed_by: "George Lucas"}}, 
+      {$sort : {vote_average : -1}},
+      {$project : {title : 1}}
+    ]
+    )
+```
 
 Pobranie MongoDb Tools
 * https://www.mongodb.com/try/download/database-tools
