@@ -100,6 +100,10 @@ operator $match - taki sam jak find
 db.movies.aggregate(
     [ {$match : {directed_by: "George Lucas"}}]
     )
+
+to samo co
+
+db.movies.find({directed_by: "George Lucas"})
 ```
 
 Pobranie MongoDb Tools
