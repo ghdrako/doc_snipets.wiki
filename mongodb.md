@@ -207,9 +207,18 @@ mongostat - statystyki
 * Vs Code + plugin MongoDB
 
 #### Monitorowanie MongodB
-Narzedzia do Percona - mozna wpiac Nagiosa i Zabix-a
+Narzędzia do Percona - można wpiąć Nagiosa i Zabix-a
 
 #### Buckup MongoDB
 Percona open source - tylko linux Na windowsa tylko mongodump
 
 MongoDB university - szkolenia
+
+
+#### Skalowanie
+* Replikacja - kopia online (lag 1ms) - tryb master - slave (w mongo nazywane primary -secendary) Tylko jeden serwer master (primary) i tylko do tego serwera trafiają operacje zapisu.  Przy awarii zadziała mechanizm elekcji. Da się wymusić ze odczyt tylko z secondary, potwierdzanie zapisów przez secendary
+wc=0 (domyslna konfiguracja pod benchmarki ale gubily zapsy) - dane ginely zmienić wc=1. Aktualnie w 4.4 jest wc=1 (zapis potwierdzany na jeden serwer) a od 6 jest wc większościowy - czyli liczba węzłów/2+1
+
+Daje backup, patchowanie bezpieczne ,transakcje(wymaga replikacji - można oszukać ), elekcje w awarii.
+
+* Sharding
