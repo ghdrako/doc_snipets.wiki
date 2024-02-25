@@ -217,8 +217,51 @@ MongoDB university - szkolenia
 
 #### Skalowanie
 * Replikacja - kopia online (lag 1ms) - tryb master - slave (w mongo nazywane primary -secendary) Tylko jeden serwer master (primary) i tylko do tego serwera trafiają operacje zapisu.  Przy awarii zadziała mechanizm elekcji. Da się wymusić ze odczyt tylko z secondary, potwierdzanie zapisów przez secendary
-wc=0 (domyslna konfiguracja pod benchmarki ale gubily zapsy) - dane ginely zmienić wc=1. Aktualnie w 4.4 jest wc=1 (zapis potwierdzany na jeden serwer) a od 6 jest wc większościowy - czyli liczba węzłów/2+1
+wc=0 (domyślną konfiguracja pod benchmarki ale gubiły zapsy) - dane ginęły zmienić wc=1. Aktualnie w 4.4 jest wc=1 (zapis potwierdzany na jeden serwer) a od 6 jest wc większościowy - czyli liczba węzłów/2+1
 
 Daje backup, patchowanie bezpieczne ,transakcje(wymaga replikacji - można oszukać ), elekcje w awarii.
 
-* Sharding
+* Sharding 
+  * na samym szczycie jest query rooter - mongos - zapewnia przekierowanie zapytania i złączenie wyników z poszczególnych shard-ow - moze byc kilka mongosowe aby byc odpornym na awarie
+  * wydajność bez shardingu  to około 15 000IO/s na middle range serwer
+  * można dołożyć do shardu replica sety
+  * już może być więcej niż 20 węzłów
+
+Backup z logu tranzakcyjnego i backup 
+
+Full backup tylko z Query Router
+
+Backup nie lubi się z transakcyjnością - moze byc buckup niespojny
+
+
+Z boku czuwa nadzorca procesu - w ramach procesu config serwera - odpowiada za przechowywania informacji gdzie i jakie dane sie znajduja i przenoszenie fragmentu danych. Synchronizacja przez config serwer. Query rutery ciagna konfiguracje z config serwerow.
+
+Tryby
+- auto split auto balance - sam mongo rozdziela
+- manual ręcznie  sh.splitAt sh,moveChank
+- strefy - zakresy kluczy przypisane do serwerów
+
+
+#### Autoryzacja
+Na start utworzyc uzytkownika - tworzymy userow przypisanych do bazy danych. Ta baza danych moze stanowic przelotke do bazxy test. Baza admin bedzie tylko do administracji i da uprawnienia do innych baz danych. Alemoze sie autoryzowac w bazie test i dostac calkiem inne uprawnienia niz z bazy admin
+```
+use admin
+db.createUser
+```
+Role:
+adminAnyDB
+Sa wbudowane role jak i mozna stworzxyc wlasna role
+
+
+
+* ``--auth`` - flaga wlaczenie autoryzacji przy starcie bazy danych
+
+logowanie
+
+mongosh -u admin -p admin123
+
+
+db.users.find()
+
+
+bind.ip.all
