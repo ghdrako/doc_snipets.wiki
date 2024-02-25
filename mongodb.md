@@ -92,5 +92,18 @@ Każdy z etapów może występować dowolna ilość razy - tutaj np. 2 razy filt
 db.<col name>.agregate i dalej kroki 
 
 
+operator $match - taki sam jak find
+```
+{ $match : {query}}
+```
 
+Pobranie MongoDb Tools
+* https://www.mongodb.com/try/download/database-tools
+* https://github.com/rkaszczuk/MongoCourse/raw/master/0_Movies_Data/moviesBackup.zip
+Narzedzia do przegladania 
+* noSqlBooster - darmowe z ograniczeniami - najprostrzy w instalacji
+* Robo3T   -- nie rozwijany opensource darmowy (wykupilo Studio3T i zamknelo)
+* Studio3T - darmowe z ograniczeniami
+* Compass - darmowy ale ubogi
+* Vs Code + plugin MongoDB
 
