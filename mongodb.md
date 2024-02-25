@@ -153,8 +153,13 @@ db.movies.aggregate(
   {$sort : {liczbaFilmow : -1}}
 ]    
 ```
-
-
+* $unwind - rozpakowanie tablicy - np rozbicie tablicy gatunkow
+```
+db.movies.aggregate(
+[{$unwind : "$genres"}]
+)
+```
+Kazdy film nalezacy do tablicy gatunków - zostal rozbity na wiele filmow po kazdym gatunku
 * facet - bucketowanie
 
 #### Pobranie MongoDb Tools
