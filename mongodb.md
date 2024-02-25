@@ -50,6 +50,7 @@ db.me.find({"age" : 30})  # select * from me where age = 30;
 db.<colection>.find(<where>,<projection>)
 db.me.find({},{name : 1})  # domyślnie dorzuca tez id  select _id,name from me
 db.me.find({},{name : 1, _id : 0}) # wymuszamy by nie zwrócił id select name from me
+db.me.find({}, {name : 0})    # wszystkie pola oprocz name
 db.me.find({"name" : "Artur"}).sort("age")  # sortowanie select * from me order by age;
 db.me.find({"name" : "Artur"}).skip(10) 
 db.me.find({"name" : "Artur"}).limit(10) # select * from me limit 10
