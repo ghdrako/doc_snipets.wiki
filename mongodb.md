@@ -95,6 +95,11 @@ db.<col name>.agregate i dalej kroki
 operator $match - taki sam jak find
 ```
 { $match : {query}}
+
+
+db.movies.aggregate(
+    [ {$match : {directed_by: "George Lucas"}}]
+    )
 ```
 
 Pobranie MongoDb Tools
@@ -105,6 +110,14 @@ Pobranie MongoDb Tools
 mongoimport --db test --collection movies --jsonArray --drop movies.json
 ./mongoimport --db test --collection movies --jsonArray --drop movies.json
 ```
+*  `--jsonArray` - to nie sa pojedyncze jsony tylko tablica jsonow
+* `--drop` - kolekcja przed zaimportowaniem bedzie dropowana
+
+Inne 
+mongostat - statystyki
+
+
+
 Narzedzia do przegladania 
 * noSqlBooster - darmowe z ograniczeniami - najprostrzy w instalacji
 * Robo3T   -- nie rozwijany opensource darmowy (wykupilo Studio3T i zamknelo)
