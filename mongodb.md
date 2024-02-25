@@ -1,4 +1,17 @@
-#### Kolekcje
+## Instalacja
+* https://www.mongodb.com/try/download/community
+* https://www.mongodb.com/try/download/shell
+Start serwer
+```
+mdir \data\db
+mongod.exe --dbpath d:\test\mongodb\data
+```
+Connect client
+```
+mongosh
+```
+
+## Kolekcje
 
 ### Insert
 Dodanie do kolekcji me dokument ``address : {street : "Marszałkowska", city : "Warszawa"}``:
