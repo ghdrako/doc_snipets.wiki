@@ -92,7 +92,7 @@ Każdy z etapów może występować dowolna ilość razy - tutaj np. 2 razy filt
 db.<col name>.agregate i dalej kroki 
 
 
-operator $match - taki sam jak find
+* operator $match - taki sam jak find
 ```
 { $match : {query}}
 
@@ -106,7 +106,7 @@ to samo co
 db.movies.find({directed_by: "George Lucas"})
 ```
 
-operator $sort
+* operator $sort
 ```
 db.movies.aggregate(
     [ {$match : {directed_by: "George Lucas"}}, 
@@ -114,9 +114,9 @@ db.movies.aggregate(
     ]
     )
 ```
-operator $limit
+*  operator $limit
 
-Operator $project
+* Operator $project
 ```
 db.movies.aggregate(
     [ {$match : {directed_by: "George Lucas"}}, 
