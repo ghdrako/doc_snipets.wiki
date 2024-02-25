@@ -61,3 +61,13 @@ db.me.find({"name" : "Artur"}).limit(10) # select * from me limit 10
 
 ```
 #### Regex
+
+#### Warunki logiczne $and $or $exist
+```
+db.me.find({"filed" : {$exist : 1}})
+db.me.find({"filed" : {$exist : 0}})
+```
+
+
+#### findOne - zwraca pojedynczy losowy dokument spelniajacy filtr nie tworzac kursora
+
