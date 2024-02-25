@@ -89,7 +89,7 @@ kolekcja ---> filtr ---> projekcja ---> grupowania ---> filtrowania ---> out ---
 ```
 Każdy z etapów może występować dowolna ilość razy - tutaj np. 2 razy filtrowanie
 
-db.<col name>.agregate i dalej korki 
+db.<col name>.agregate i dalej kroki 
 
 
 
