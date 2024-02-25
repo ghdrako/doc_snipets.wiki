@@ -69,7 +69,7 @@ db.me.find({"filed" : {$exist : 0}})
 ```
 
 
-#### findOne - zwraca pojedynczy losowy dokument spelniajacy filtr nie tworzac kursora
+#### findOne - zwraca pojedynczy losowy dokument spełniający filtr nie tworząc kursora
 
 #### elemMatch
 ```
@@ -78,7 +78,19 @@ db.products.find({},($elemMatch : {"warehouses : {qty : {$lt : 10}}}})
 #### $unset
 Zmiana nazwy pola
 ```
-db.me.updateMany({},{$unset : { "name" : "imie"}}) # zmiana nazwy - obsluga polskich znakow
+db.me.updateMany({},{$unset : { "name" : "imie"}}) # zmiana nazwy - obsługa polskich znaków
 db.me.updateMany({},{$unset : { "age" : ""}}) # usuniecie pola
 ```
-### Agregacje
+### Agregacje - Agregation Pipeline
+- wzorowana na operatorze ``|`` w linux - pipeline
+- definiujemy pipeline przez który przejdą nasze dane (kolekcja)
+```
+kolekcja ---> filtr ---> projekcja ---> grupowania ---> filtrowania ---> out ---> kolekcja 2
+```
+Każdy z etapów może występować dowolna ilość razy - tutaj np. 2 razy filtrowanie
+
+db.<col name>.agregate i dalej korki 
+
+
+
+
