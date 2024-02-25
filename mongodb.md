@@ -100,6 +100,11 @@ operator $match - taki sam jak find
 Pobranie MongoDb Tools
 * https://www.mongodb.com/try/download/database-tools
 * https://github.com/rkaszczuk/MongoCourse/raw/master/0_Movies_Data/moviesBackup.zip
+
+```
+mongoimport --db test --collection movies --jsonArray --drop movies.json
+./mongoimport --db test --collection movies --jsonArray --drop movies.json
+```
 Narzedzia do przegladania 
 * noSqlBooster - darmowe z ograniczeniami - najprostrzy w instalacji
 * Robo3T   -- nie rozwijany opensource darmowy (wykupilo Studio3T i zamknelo)
