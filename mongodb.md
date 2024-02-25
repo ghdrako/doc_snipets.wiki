@@ -106,6 +106,8 @@ to samo co
 db.movies.find({directed_by: "George Lucas"})
 ```
 
+operator $sort
+
 Pobranie MongoDb Tools
 * https://www.mongodb.com/try/download/database-tools
 * https://github.com/rkaszczuk/MongoCourse/raw/master/0_Movies_Data/moviesBackup.zip
