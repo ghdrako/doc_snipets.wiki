@@ -125,8 +125,20 @@ db.movies.aggregate(
     ]
     )
 ```
+* Tworzenie nowego pola zysk jako roznica
+```
+db.movies.aggregate(
+    [ {$match : {directed_by: "George Lucas"}}, 
+      {$sort : {vote_average : -1}}, 
+      {$project : {zysk : {$subtract : ["$revenue.Amount" , "$budget.Amount"]}}}
+ 
+    ]
+    )
+```
 
-Pobranie MongoDb Tools
+* operator $addFields - dodanie pola do dokumentu
+
+#### Pobranie MongoDb Tools
 * https://www.mongodb.com/try/download/database-tools
 * https://github.com/rkaszczuk/MongoCourse/raw/master/0_Movies_Data/moviesBackup.zip
 
@@ -142,7 +154,7 @@ mongostat - statystyki
 
 
 
-Narzedzia do przegladania 
+#### Narzedzia do przegladania 
 * noSqlBooster - darmowe z ograniczeniami - najprostrzy w instalacji
 * Robo3T   -- nie rozwijany opensource darmowy (wykupilo Studio3T i zamknelo)
 * Studio3T - darmowe z ograniczeniami
