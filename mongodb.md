@@ -138,6 +138,9 @@ db.movies.aggregate(
 
 * operator $addFields - dodanie pola do dokumentu
 
+* $arrayElemAt ; {<array>, index] - zwraca wybrany element tablicy
+
+
 #### Pobranie MongoDb Tools
 * https://www.mongodb.com/try/download/database-tools
 * https://github.com/rkaszczuk/MongoCourse/raw/master/0_Movies_Data/moviesBackup.zip
