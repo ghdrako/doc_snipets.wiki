@@ -162,6 +162,27 @@ db.movies.aggregate(
 Kazdy film nalezacy do tablicy gatunków - zostal rozbity na wiele filmow po kazdym gatunku
 * facet - bucketowanie
 
+
+* $lookup - pseudo left join - doczytywanie danych - jedyny sposb na joinowanie w ramach jednej bazy danych
+  * wersja z rownoscia
+  * wersja z podagregacja - w sql join z podselectem  - podwojny $ tu wystepuje (jeszcze $$ jest w aggrArray)
+  W sharding problem z looupem jest duzy ruch miedzy serwerami - dlatego laczenie dziala dosc wolno
+
+* $out - zrzucanie wyniku dop kolekcji
+```
+{$out : "<nawa_nowej_kolekcji"}
+```
+
+
+Mongo ma mechanizmy aby nie pozwolić zabić bazy pojedynczym zapytaniem - odpowiednio zwalnia i limituje pamięć
+
+wersja 4.4 przestanie byc utrzymywana do konca roku. W wersji 6 działają lepiej transakcje i lepiej dzisla kompresja na zascd. Migracja - mongo udostępnia log migracji
+* https://www.mongodb.com/docs/manual/release-notes/6.0-upgrade-replica-set/
+
+
+Domyślnie napisuje dane w kolekcji. Jezelich chcemy dopisac operator $merge. Druga ocja sa widoki które nie utrwalaja dane
+ 
+
 #### Pobranie MongoDb Tools
 * https://www.mongodb.com/try/download/database-tools
 * https://github.com/rkaszczuk/MongoCourse/raw/master/0_Movies_Data/moviesBackup.zip
@@ -185,3 +206,10 @@ mongostat - statystyki
 * Compass - darmowy ale ubogi
 * Vs Code + plugin MongoDB
 
+#### Monitorowanie MongodB
+Narzedzia do Percona - mozna wpiac Nagiosa i Zabix-a
+
+#### Buckup MongoDB
+Percona open source - tylko linux Na windowsa tylko mongodump
+
+MongoDB university - szkolenia
