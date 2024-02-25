@@ -8,9 +8,9 @@ db.me.find({})   # SELECT * FROM me;
 #### Where
 ```
 { <field1>: <value1>, ... }
-```
-db.me.find({"age" : 30})  # select * from me where age = 30;
 
+db.me.find({"age" : 30})  # select * from me where age = 30;
+```
 #### projekcja
 ```
 db.<colection>.find(<where>,<projection>)
