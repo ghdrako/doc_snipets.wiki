@@ -71,3 +71,14 @@ db.me.find({"filed" : {$exist : 0}})
 
 #### findOne - zwraca pojedynczy losowy dokument spelniajacy filtr nie tworzac kursora
 
+#### elemMatch
+```
+db.products.find({},($elemMatch : {"warehouses : {qty : {$lt : 10}}}})
+```
+#### $unset
+Zmiana nazwy pola
+```
+db.me.updateMany({},{$unset : { "name" : "imie"}}) # zmiana nazwy - obsluga polskich znakow
+db.me.updateMany({},{$unset : { "age" : ""}}) # usuniecie pola
+```
+### Agregacje
