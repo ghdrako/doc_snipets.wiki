@@ -9,6 +9,8 @@ mongod.exe --dbpath d:\test\mongodb\data
 Connect client
 ```
 mongosh
+mongosh "mongodb://localhost:27017"
+mongosh "mongodb+srv://mycluster.a123b.mongodb.net/test" --
 ```
 
 ## Kolekcje
