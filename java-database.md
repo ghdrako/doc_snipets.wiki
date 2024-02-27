@@ -1,0 +1,2 @@
+* jooq
+* jdbi.org
