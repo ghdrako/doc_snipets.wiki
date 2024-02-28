@@ -20,7 +20,7 @@ A query has three basic parts: fields, operators, and values.
 ```
 assignee = currentUser()
 assignee=captainjoe
-created ~ "Kowalski"
+creator  = N140xxxx
 project = "TEST"
 created > startOfYear() 
 updated > startOfMonth()
