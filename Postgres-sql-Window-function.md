@@ -1,1 +1,1 @@
-https://www.postgresql.org/ docs/current/functions-window.html Learn
+https://www.postgresql.org/docs/current/functions-window.html Learn
