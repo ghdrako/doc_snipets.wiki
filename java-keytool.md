@@ -25,3 +25,32 @@ keytool -list -v -keystore cacerts.jks | grep 'Alias name:' | grep -i foo
 ```
 
 [KeyStore Explorer](http://keystore-explorer.sourceforge.net/) open source visual tool to manage keystores.
+
+
+#### Import certs to truststore
+```
+keytool -import -alias teiid -file public.cert -storetype JKS -keystore server.truststore
+keytool -import -alias ca -file somecert.cer -keystore cacerts -storepass changeit
+```
+
+#### Import cert/key to keystore
+Among free Oracle Javas, only later versions of j8 (with keystore.compat set in java.security) can read both JKS and P12 keystores without specifying the type. By default j7 and lower only do JKS, j9 and higher only P12.
+
+
+With your private key and public certificate, you need to create a PKCS12 keystore first, then convert it into a JKS.
+1. Create PKCS12 keystore from private key and public certificate.
+```
+openssl pkcs12 -export -in [my_certificate.crt] -inkey [my_key.key] \
+               -out [keystore.p12] -name [new_alias] -CAfile [my_ca_bundle.crt] \
+               -caname root
+```
+2. Convert PKCS12 keystore into a JKS keystore
+```
+
+keytool -importkeystore -deststorepass [new_keystore_pass] \
+        -destkeypass [new_key_pass] -destkeystore [keystore.jks] \
+        -srckeystore [keystore.p12] -srcstoretype PKCS12 \
+        -srcstorepass [pass_used_in_p12_keystore] \
+        -alias [alias_used_in_p12_keystore]
+```
+You may skip password in first step and set password in second step as "" i.e. -srcstorepass ""
