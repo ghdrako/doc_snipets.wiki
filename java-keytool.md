@@ -19,6 +19,7 @@ keytool -v -list -keystore <FileName>.jks
 show only specific alias
 ```
 keytool -list -keystore /path/to/keystore -alias foo
+keytool -list -v -keystore cacerts.jks | grep 'Alias name:' | grep -i foo
 ```
 
 [KeyStore Explorer](http://keystore-explorer.sourceforge.net/) open source visual tool to manage keystores.
