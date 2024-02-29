@@ -13,6 +13,14 @@ Index created on partitioned table will be created automatically for all partiti
 
 Unique index support global uniquess but must include partition key
 
+#### Limitation
+*  There is no facility available to create the matching indexes on all parti-tions automatically. Indexes must be added to each partition with sepa-rate commands. This also means that there is no way to create a primary key, unique constraint, or exclusion constraint spanning all partitions; it is only possible to constrain each leaf partition individually.
+* Since primary keys are not supported on partitioned tables, foreign keys referencing partitioned tables are not supported, nor are foreign key refer-ences from a partitioned table to some other table.
+* Using the ON CONFLICT clause with partitioned tables will cause an error, because unique or exclusion constraints can only be created on in-dividual partitions. There is no support for enforcing uniqueness (or an exclusion constraint) across an entire partitioning hierarchy.
+* An UPDATE that causes a row to move from one partition to another fails, because the new value of the row fails to satisfy the implicit partition constraint of the original partition.
+* Row triggers, if necessary, must be de??ned on individual partitions, not the partitioned table.
+
+
 ## Declarative partitioning
 
 ### Create partition table
