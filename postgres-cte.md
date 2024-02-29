@@ -43,7 +43,7 @@ with ins_posts as (
 Recursive CTEs A recursive CTE is a special construct that allows an auxiliary statement to reference itself and, therefore, join itself onto previously computed results. This is particularly useful when we need to join a table an unknown number of times, typically to “explode” a fl at tree structure. The traditional solution would involve some kind of iteration, probably by means of a cursor that iterates one tuple at a time over the whole resultset. However, with recursive CTEs, we can use a much cleaner and simpler approach. A recursive CTE is made by an auxiliary statement that is built on top of the following:
 *  A non-recursive statement, which works as a bootstrap statement and is executed when the auxiliary term is fi rst evaluated 
 *  A recursive statement, which can either reference the bootstrap statement or itself These
-DELETE 3 As
+
 ```
 select * from tags order by pk;
  pk | tag | parent 
