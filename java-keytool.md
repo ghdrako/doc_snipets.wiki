@@ -13,6 +13,7 @@ keytool -exportcert -alias androiddebugkey -keystore "C:\Users\userName\.android
 list the content of your keystore file (and alias name)
 ```
 keytool -v -list -keystore /path/to/keystore
+keytool -list -keystore "$JAVA_HOME/jre/lib/security/cacerts"
 keytool -v -list -keystore cacerts
 keytool -v -list -keystore <FileName>.jks
 ```
