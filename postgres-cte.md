@@ -21,7 +21,7 @@ with posts_author_1 as not materialized  (
 ```
 
 If we don’t specify any option, the default is NOT MATERIALIZED, and this could be a problem if we are migrating a database from a minor version to PostgreSQL 12. This is because the behavior of the query planner could change, and the performance could change too.
-#### Usage
+#### Usage move records
 The query  deletes all the records from the t_posts table that have their category as 'Database' and, in the same transaction, inserts all the records deleted in the delete_posts table, as we can see here:
 
 ```
@@ -38,6 +38,43 @@ SQL query that moves, in the same transaction, all the records that are present 
 with ins_posts as ( 
   insert into inserted_posts select * from t_posts returning pk) 
  delete from t_posts where pk in (select pk from ins_posts);
+```
+#### Batch update
+Only update those rows that actually have changed thanks to using a row comparatorin the update part of them CTE. Finally, note the usage of an anti-join in the insert part of them CTE in order to only insert data we didn’t have already.
+```
+with upd as 
+ ( 
+ update moma.artist 
+ set (name, bio, nationality, gender, begin, "end", wiki_qid, ulan) 
+ = (batch.name, batch.bio, batch.nationality, 
+    batch.gender, batch.begin, batch."end", 
+    batch.wiki_qid, batch.ulan) 
+ from batch 
+where batch.constituentid = artist.constituentid 
+ and (artist.name, artist.bio, artist.nationality, 
+      artist.gender, artist.begin, artist."end", 
+      artist.wiki_qid, artist.ulan) 
+ <> (batch.name, batch.bio, batch.nationality, 
+ batch.gender, batch.begin, batch."end", 
+ batch.wiki_qid, batch.ulan) 
+ returning artist.constituentid 
+ ), 
+ ins as 
+ ( 
+ insert into moma.artist 
+ select constituentid, name, bio, nationality, 
+ gender, begin, "end", wiki_qid, ulan 
+ from batch 
+ where not exists 
+ ( 
+ select 1 
+ from moma.artist 
+ where artist.constituentid = batch.constituentid 
+ ) 
+ returning artist.constituentid 
+ ) 
+ select (select count(*) from upd) as updates, 
+ (select count(*) from ins) as inserts;
 ```
 ####  Recursive CTE
 Recursive CTEs A recursive CTE is a special construct that allows an auxiliary statement to reference itself and, therefore, join itself onto previously computed results. This is particularly useful when we need to join a table an unknown number of times, typically to “explode” a fl at tree structure. The traditional solution would involve some kind of iteration, probably by means of a cursor that iterates one tuple at a time over the whole resultset. However, with recursive CTEs, we can use a much cleaner and simpler approach. A recursive CTE is made by an auxiliary statement that is built on top of the following:
