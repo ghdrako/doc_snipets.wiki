@@ -100,3 +100,18 @@ SELECT tt.tag|| ' -> ' || ct.tag, ct.pk , tt.level + 1 FROM tags ct JOIN tags_tr
 1 | Operating Systems  
 2 | Database -> PostgreSQL
 ```
+
+#### Insert
+```
+insert into geoname.neighbour 
+ with n as ( 
+ select isocode, 
+ regexp_split_to_table(neighbours, ',') as neighbour 
+ from raw.country 
+ ) 
+ select n.isocode, 
+ country.isocode 
+ from n 
+ join geoname.country 
+ on country.iso = n.neighbour;
+```
