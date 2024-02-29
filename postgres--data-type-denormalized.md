@@ -235,4 +235,7 @@ explain (costs off, buffers, analyze)
   order by position <-> point(2.349014, 48.864716) 
   limit 10;
 ```
-By default, the distance operator `<->` is defined only for geometric data types in PostgreSQL. Some extensions such as **pg_trgm** add to that list so that you may bene??t from a kNN index lookup in other situations, such as in queries using thelikeoperator, or even the regular expression operator~.
+By default, the distance operator `<->` is defined only for geometric data types in PostgreSQL. Some extensions such as **pg_trgm** add to that list so that you may bene??t from a kNN index lookup in other situations, such as in queries using thelikeoperator, or even the regular expression operator``~``.
+
+Using ``lateral left`` join lookup kNN search with order by ``... <-> ... limit K``. clause:
+The ``<->`` operator computes the distance in between its argument, and by using the ``limit 1`` clause we select the nearest known location
