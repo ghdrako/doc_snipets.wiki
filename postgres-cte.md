@@ -21,7 +21,7 @@ with posts_author_1 as not materialized  (
 ```
 
 If we don’t specify any option, the default is NOT MATERIALIZED, and this could be a problem if we are migrating a database from a minor version to PostgreSQL 12. This is because the behavior of the query planner could change, and the performance could change too.
-#### Usage move records
+#### Move records
 The query  deletes all the records from the t_posts table that have their category as 'Database' and, in the same transaction, inserts all the records deleted in the delete_posts table, as we can see here:
 
 ```
