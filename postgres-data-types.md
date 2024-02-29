@@ -45,7 +45,8 @@ UTF8 Best choice
 \l  -- list databases with encoding
 show client_encoding;
 ``` 
-  Be aware that not all combinations ofserver encodingandclient encodingmake sense.   thelatin1encoding on the client side if the server side dataset includes texts in incompatible encodings, PostgreSQL will issue an error.    
+  Be aware that not all combinations ofserver encodingandclient encodingmake sense.   thelatin1encoding on the client side if the server side dataset includes texts in incompatible encodings, PostgreSQL will issue an error.  
+  
 ### numbers
 * https://www.postgresql.org/docs/current/datatype-numeric.html     
 * integer, 32 bits signed numbers 
@@ -53,6 +54,8 @@ show client_encoding;
 * smallint, 16 bits signed numbers * * numeric, arbitrary precision numbers 
 * real, 32 bits floating point numbers with 6 decimal digits precision 
 * double precision, 64 bits floating point numbers with 15 decimal digits precision      
+* ``numeric (precision, scale)``, where the precision of a numeric is the total count of signif-icant digits in the whole number, and the scale of a numeric is the count of decimal digits in the fractional part. For example, 5.827 has a precision of 4 and a scale of 3.
+
 ```
 select oprname, 
  oprcode::regproc, 
