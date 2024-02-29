@@ -333,3 +333,5 @@ use a default partition where all the values that are not reflected in the mappi
 ```
 CREATE TABLE part_tags_default PARTITION OF part_tags default;
 ```
+### Indexing
+If define the indexes for the parent table. These indexes will automatically be propagated to child tables.
