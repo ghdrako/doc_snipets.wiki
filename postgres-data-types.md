@@ -23,7 +23,7 @@ num_val::numeric(10,2)
 ```
 substring(comment.content from 1 for 25) || '…' 29 as content
 ```
-#### regularne expresiin
+#### regular expresion
 * operator: ``~``,``!~``,``~*``and``!~*``.
 
 Note that PostgreSQL also supports indexing for regular expressions thanks to its trigram extension: **pg_trgm**.
@@ -33,8 +33,8 @@ regexp_split_to_table(themes, ',')
 regexp_split_to_array(  regexp_split_to_table(themes, ','),  ' > ')
 
 ```
-``regexp_split_to_table()`` rozbija na wiersze
-``regexp_split_to_array()`` rozbija na tablice a dostęp do elementow
+* ``regexp_split_to_table()`` rozbija na wiersze
+* ``regexp_split_to_array()`` rozbija na tablice a dostęp do elementow
 ```
 categories[1] as category, 
 categories[2] as subcategory
