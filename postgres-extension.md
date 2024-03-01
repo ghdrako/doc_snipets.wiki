@@ -38,7 +38,22 @@ $ sudo apt-get install postgresql-contrib-14
 ```
 create extension pg_trgm;
 ```
-list the object contained in the pg_trgm extension
+#### list the object contained in the pg_trgm extension
 ```
  \dx+ pg_trgm
 ```
+
+#### Viewing installed extensions
+```
+\dx
+
+SELECT x.extname, x.extversion, n.nspname  
+  FROM pg_extension x 
+  JOIN pg_namespace n  ON n.oid = x.extnamespace;
+```
+#### Altering an existing extension 
+The ``ALTER EXTENSION`` statement is very rich and complex and allows you to fully modify an existing extension. The statement allows four main changes to an existing extension:
+*  Upgrading the extension to a new version 
+*  Setting the schema of a relocatable extension 
+*  Adding a database object to the extension 
+*  Removing a database object from the extension
