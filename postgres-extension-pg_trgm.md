@@ -1,5 +1,7 @@
 * https://www.postgresql.org/docs/current/pgtrgm.html
+The PostgreSQL extension pg_trgm provides functions and operators for determining the similarity of alphanumeric text based on trigram matching, as well as index operator classes that support fast searching for similar strings.
 
+### Trigram Indexing
 B-tree, using the ``varchar_pattern_ops`` operator class, is able to index text queries for sentences that begin with ``search%``, but **cannot index** text queries for sentences that end in ``%search`` or contain ``%search%``:
 ```
 set enable_seqscan to 'off'; -- force Post-greSQL to use an index if it exists
