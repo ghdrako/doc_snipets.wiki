@@ -1,6 +1,6 @@
 * https://www.postgresql.org/docs/current/pgtrgm.html
 
-B-tree, using the ``varchar_pattern_ops`` operator class, is able to index text queries for sentences that begin with ``search%``, but cannot index text queries for sentences that end in ``%search`` or contain ``%search%``:
+B-tree, using the ``varchar_pattern_ops`` operator class, is able to index text queries for sentences that begin with ``search%``, but **cannot index** text queries for sentences that end in ``%search`` or contain ``%search%``:
 ```
 set enable_seqscan to 'off'; -- force Post-greSQL to use an index if it exists
 create index on categories using btree(title varchar_ pattern_ops);
