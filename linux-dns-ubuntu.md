@@ -14,7 +14,50 @@ Statyczna konfiguracja
 /etc/hosts
 ```
 
-#### Konfiguracja DNS za pomocą Netplan
+
+
+#### Konfiguracja DNS za pomocą Netplan (Ubuntu 22)
+* https://askubuntu.com/questions/1406827/how-to-set-dns-on-ubuntu-22-04-when-you-have-no-netplan-config
+DNS name resolution is provided by a service called ``systemd-resolved``. It offers DNS resolution via a D-Bus interface, the resolve NSS service (nss-resolve(8)), and a local DNS stub listener on ``127.0.0.53``. If you run the command, ``cat /etc/resolv.conf``, you’ll see that it lists 127.0.0.53 as the DNS server. 
+```
+/etc/resolv.conf -> /run/systemd/resolve/stub-resolv.conf
+```
+It caches DNS queries locally to resolve. If a query is not in the cache, then it will query any uplink DNS servers that have been delivered via DHCP or manually defined in your Netplan configuration file. To see what your uplink DNS servers are, run ``resolvectl status``
+```
+sudo mkdir /etc/systemd/resolved.conf.d/
+sudo vi /etc/systemd/resolved.conf.d/dns_servers.conf
+```
+```
+cat /etc/systemd/resolved.conf.d/dns_servers.conf
+[Resolve]
+DNS=8.8.8.8 1.1.1.1
+```
+```
+sudo systemctl restart systemd-resolved
+```
+
+
+```
+cat 01-netcfg.yaml file:
+
+network:
+  ethernets:
+    ensXX:
+      addresses:
+      - XXX.XXX.XXX.XX/XX
+      routes:
+      - to: default
+        via: YOUR_GATEWAY
+      nameservers:
+        addresses:
+        - YOUR_MAIN_DNS_IP
+        - OTHER_DNS_IPS
+        search:
+        - MACHINE_DOMAIN_NAME
+
+```
+
+
 ```
 /etc/netplan/01-netcfg.yaml
 ```
