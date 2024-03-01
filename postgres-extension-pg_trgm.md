@@ -21,3 +21,15 @@ create index on categories using gin (title gin_trgm_ ops);
 explain analyze select * from categories where title like 'Da%'; -- use index
 ```
 pg_trgm extension solves the access index for tables of all types of like and ilike queries;
+
+The pg_trgm extension comes with specific indexing algorithms to take care of searching for similarity. Moreover, it covers searching for **regular expressions** too.
+Here’s how to build our index:
+```
+create index on lastfm.track using gist(title gist_trgm_ops);
+explain (analyze, costs off) 
+ select artist, title 
+ from lastfm.track 
+ where title %> 'peas' 
+ order by title <-> 'peas' 
+ limit 5;
+```
