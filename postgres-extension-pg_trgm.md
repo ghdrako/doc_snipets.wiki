@@ -13,7 +13,28 @@ select show_trgm('tomy') as tomy,
        similarity('dim', 'tom');
 ```
 The similarity function returns a number that indicates how similar the two arguments are. The range of the result is zero (indicating that the two strings are completely dissimilar) to one (indicating that the two strings are identical).The default similarity threshold is 0.3 and you can tweak it by using the GUC setting ``pg_trgm.similarity_threshold``.
- 
+
+```
+select artist, title 
+ from lastfm.track 
+ where title % 'love' 
+ group by artist, title 
+ order by title <-> 'love' 
+ limit 10;
+``` 
+thepg_trgmextension introduce several New operator:
+*  The operator ``%`` reads similar to and involves comparing trigrams of both its leff and right arguments 
+*  The operator ``<->``computes the “distance” between the arguments,i.e.one minus the similarity() value.
+Trigrams are computed in a **case insensitive** way. 
+````
+select show_trgm('peace') as "peace", 
+       show_trgm('Peace') as "Peace";
+─[ RECORD 1 ]
+────────────────────────── 
+peace │ {" p"," pe",ace,"ce ",eac,pea}
+Peace │ {" p"," pe",ace,"ce ",eac,pea} 
+```
+
 ### Trigram Indexing
 B-tree, using the ``varchar_pattern_ops`` operator class, is able to index text queries for sentences that begin with ``search%``, but **cannot index** text queries for sentences that end in ``%search`` or contain ``%search%``:
 ```
