@@ -42,6 +42,11 @@ create extension pg_trgm;
 ```
  \dx+ pg_trgm
 ```
+#### list version extension installed in a database
+```
+SELECT name, version  FROM pg_available_extension_versions  WHERE name = 'pg_stat_statements';
+```
+
 
 #### Viewing installed extensions
 ```
