@@ -1,4 +1,5 @@
 * https://www.postgresql.org/docs/current/pgtrgm.html
+
 pg_trgm extension is an official extension and is included in the official PostgreSQL contribs package.
 
 The PostgreSQL extension pg_trgm provides functions and operators for determining the similarity of alphanumeric text based on trigram matching, as well as index operator classes that support fast searching for similar strings.
