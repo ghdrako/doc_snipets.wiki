@@ -49,6 +49,14 @@ select artist, title
 ```
 Find suggestion and limit to top 5 in  ordered by how close the titles are to the search term. 
 
+
+Comparing to regexp search its not return sny result is search string is mispealing
+```
+select artist, title 
+ from lastfm.track 
+ where title ~* 'peas';
+```
+This query returns
 ### Trigram Indexing
 B-tree, using the ``varchar_pattern_ops`` operator class, is able to index text queries for sentences that begin with ``search%``, but **cannot index** text queries for sentences that end in ``%search`` or contain ``%search%``:
 ```
