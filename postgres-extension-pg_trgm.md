@@ -13,7 +13,7 @@ create index on categories using btree(title varchar_ pattern_ops);
 explain analyze select * from categories where title like 'Da%'; -- use index
 explain analyze select * from categories where title like '%Da%'; -- not use index
 ```
-To improve this kind of search, we can use the pg_trgm extension, which is an off i cial extension and is included in the off i cial PostgreSQL contribs package. When we use this extension, PostgreSQL splits every word into a set of trigrams and makes a GIST or GIN index on it.
+To improve this kind of search, we can use the pg_trgm extension. When we use this extension, PostgreSQL splits every word into a set of trigrams and makes a GIST or GIN index on it.
 ```
 create extension pg_trgm;
 \dx+ pg_trgm
