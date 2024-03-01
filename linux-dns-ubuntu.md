@@ -67,4 +67,5 @@ cat /etc/resolv.conf
 
 ```
 nslookup example.com
+tcptraceroute example.com
 ```
