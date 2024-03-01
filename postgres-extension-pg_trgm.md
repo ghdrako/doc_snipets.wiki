@@ -39,7 +39,7 @@ Peace │ {" p"," pe",ace,"ce ",eac,pea}
 ```
 select artist, title 2 from lastfm.track 3 where title %> 'peace';
 ```
-The operator `%>` uses the ``word_similarity` ` function introduced above, and takes into account that its left operand is a longer string, and its right operand is a single word to search. We could use the ``<%`` operator, where left and right operands are used the other way round:word ``<%`` phrase.
+The operator `%>` uses the ``word_similarity`` function introduced above, and takes into account that its left operand is a longer string, and its right operand is a single word to search. We could use the ``<%`` operator, where left and right operands are used the other way round:word ``<%`` phrase.
 ```
 select artist, title 
  from lastfm.track 
@@ -47,6 +47,8 @@ select artist, title
  order by title <-> 'peas' 
  limit 5;
 ```
+Find suggestion and limit to top 5 in  ordered by how close the titles are to the search term. 
+
 ### Trigram Indexing
 B-tree, using the ``varchar_pattern_ops`` operator class, is able to index text queries for sentences that begin with ``search%``, but **cannot index** text queries for sentences that end in ``%search`` or contain ``%search%``:
 ```
