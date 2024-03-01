@@ -38,7 +38,7 @@ sudo systemctl restart systemd-resolved
 
 
 ```
-cat 01-netcfg.yaml file:
+cat 01-netcfg.yaml
 
 network:
   ethernets:
