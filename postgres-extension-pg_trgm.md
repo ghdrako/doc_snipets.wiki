@@ -33,3 +33,4 @@ explain (analyze, costs off)
  order by title <-> 'peas' 
  limit 5;
 ```
+This plan step is able to stop the index scan as soon as it has sent the first five rows, because the index scan is known to return them in order:
