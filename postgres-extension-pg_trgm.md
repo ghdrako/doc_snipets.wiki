@@ -27,7 +27,7 @@ thepg_trgmextension introduce several New operator:
 *  The operator ``%`` reads similar to and involves comparing trigrams of both its leff and right arguments 
 *  The operator ``<->``computes the “distance” between the arguments,i.e.one minus the similarity() value.
 Trigrams are computed in a **case insensitive** way. 
-````
+```
 select show_trgm('peace') as "peace", 
        show_trgm('Peace') as "Peace";
 ─[ RECORD 1 ]
