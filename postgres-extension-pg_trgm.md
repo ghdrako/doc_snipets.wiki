@@ -3,8 +3,17 @@ pg_trgm extension is an official extension and is included in the official Postg
 
 The PostgreSQL extension pg_trgm provides functions and operators for determining the similarity of alphanumeric text based on trigram matching, as well as index operator classes that support fast searching for similar strings.
 
- 
+### Trigrams, Similarity and Searches
+```
 
+select show_trgm('tomy') as tomy, 
+       show_trgm('Tomy') as "Tomy", 
+       show_trgm('tom torn') as "tom torn", 
+       similarity('tomy', 'tom'), 
+       similarity('dim', 'tom');
+```
+The similarity function returns a number that indicates how similar the two arguments are. The range of the result is zero (indicating that the two strings are completely dissimilar) to one (indicating that the two strings are identical).The default similarity threshold is 0.3 and you can tweak it by using the GUC setting ``pg_trgm.similarity_threshold``.
+ 
 ### Trigram Indexing
 B-tree, using the ``varchar_pattern_ops`` operator class, is able to index text queries for sentences that begin with ``search%``, but **cannot index** text queries for sentences that end in ``%search`` or contain ``%search%``:
 ```
