@@ -57,11 +57,11 @@ CREATE INDEX CONCURRENTLY index_name ON table_name using btree (column);
 ```
 
 ### Advenced indexes
-*  Multicolumn indexes 
+*  Multicolumn indexes - upto 32 columns
 * Indexes and ORDER BY 
 * Combining multiple indexes 
 * Unique indexes 
-* Indexes on expressions 
+* Indexes on expressions - In order to be used in an index, a user-defined function must be declared as ``IMMUTABLE``, which means its output must be the same for the very same input.
 * Partial indexes 
 * Partial unique indexes 
 * Index-only scans
