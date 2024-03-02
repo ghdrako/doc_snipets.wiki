@@ -61,6 +61,18 @@ SHOW debug_parallel_query ;
   * Materialize node - If a CTE join requires the materi-alization of a dataset
 
 
+
+#### Node cost
+Every node is associated with a cost, which is the estimation of how expensive, in terms of com-putational resources, the execution of the node will be. Of course, every node has a variable cost that depends on the type and quantity of the input, as well as the node type.
+PostgreSQL provides a list of costs, expressed in arbitrary units, for the main type of operations that a node can perform. Computing the cost of a node is, therefore, the computation of the cost of the single operations that the node performs multiplied by the number of times these operations are repeated, and this depends on the size of the data that the node has to evaluate.
+
+```
+SELECT name, setting  
+  FROM pg_settings  
+  WHERE name LIKE 'cpu%\_cost'  OR name LIKE '%page\_cost'  
+  ORDER BY setting DESC;
+```
+
 Data Access Algorithms:
 * **Full scan**
 There are two separate physical operations used by PostgreSQL to retrieve rows via indexes:
