@@ -37,6 +37,10 @@ Query procesing
 
 The DBA can only interact with the database in the optimization phase, trying to help PostgreSQL better understand the statement and optimize it correctly whenever PostgreSQL is not doing an optimal job 
 
+If the statement involves ***more than 12 table joins**, the optimizer does not iterate all the possibilities but rather executes a genetic algorithm to find a compromise way to access the data. The compromise is between the time spent in computing the path to the data and finding a not-too-bad access path.
+
+The optimizer divides the set of actions to pass to the executor in **nodes**; a node is an action to execute in order to provide the final or an intermediate result.
+
 Data Access Algorithms:
 * **Full scan**
 There are two separate physical operations used by PostgreSQL to retrieve rows via indexes:
