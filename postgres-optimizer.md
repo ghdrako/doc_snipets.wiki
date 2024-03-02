@@ -44,6 +44,23 @@ The optimizer divides the set of actions to pass to the executor in **nodes**; a
   * Parallel aggregations When the fi nal result set is made by the aggregation of different parallel subqueries, there must be a parallel aggregation, which is the aggregation of every single parallel part.
 This aggregation happens in different steps: fi rst, there is a Partial Aggregate node, done by every parallel process that produces a partial result set. After that, a Gather node (or Gather Merge) collects all the partial results and passes the whole set to the Finalize Aggregate node, which sequentially assembles the fi nal result.
 
+You can force PostgreSQL to perform a parallel plan, even if the preceding values are not satisf i ed, with an extra conf i guration parameter – ``debug_parallel_query`` – which is set to ``off`` by default:
+```
+SHOW min_parallel_table_scan_size;
+SHOW min_parallel_index_scan_size;
+SHOW debug_parallel_query ;
+```
+* Utility nodes - used in a plan to achieve the fi nal result.
+  * Sort node - statement involves an ordering of the result that is a clause such as ORDER BY
+  * Limit node - query has an output limitation, such as a LIMIT clause
+  * Append node - UNION ALL
+  * Distinct node - Union, Distinct
+  * GroupAggregate node - Group BY
+  * WindowAgg node - managing the tuple aggregation required by the window function. 
+  * CTEScan node responsible for the join between the CTE subquery and the real table.
+  * Materialize node - If a CTE join requires the materi-alization of a dataset
+
+
 Data Access Algorithms:
 * **Full scan**
 There are two separate physical operations used by PostgreSQL to retrieve rows via indexes:
