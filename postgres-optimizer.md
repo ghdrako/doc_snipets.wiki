@@ -10,17 +10,33 @@ default jest 100 powino byc co najmniej 1000
 select * from pg_stat_progress_create_index
 ```
 
-Query procesing
+### Query procesing
 * Parsing
 * Rewriting
 * Optimize the logical plan and convert it into an execution plan.
 * Execute (interpret) the plan and return results.
 
+#### Optimalize
 The DBA can only interact with the database in the optimization phase, trying to help PostgreSQL better understand the statement and optimize it correctly whenever PostgreSQL is not doing an optimal job 
 
 If the statement involves ***more than 12 table joins**, the optimizer does not iterate all the possibilities but rather executes a genetic algorithm to find a compromise way to access the data. The compromise is between the time spent in computing the path to the data and finding a not-too-bad access path.
 
 The optimizer divides the set of actions to pass to the executor in **nodes**; a node is an action to execute in order to provide the final or an intermediate result.
+
+#### Nodes that the optimizer uses
+* Sequential nodes
+  * Sequential Scan (Seq Scan) 
+  * Index Scan, Index-Only Scan, and Bitmap Index Scan 
+  * Nested Loop, Hash Join, and Merge Join 
+  * The Gather and Merge parallel nodes
+* Index nodes
+  * Index Scan - reads the chosen index, and from that, it goes seeking the tuples, reading again from the storage.
+  * Index-Only Scan - use when can extract all the required information directly from the index.
+  * Bitmap Index Scan - builds a memory bitmap of where tuples that satisfy the statement clauses are, and then this bitmap is used to locate those tuples. Bitmap Index Scan is usually associated with Bitmap Heap Scan
+* Join nodes
+  * Nested Loop: both tables are scanned in a sequential or in-dexed-based method and every tuple is checked to see whether there is a match.Nested Loop is not forced to perform a sequential scan on both tables, and, in fact, depending on the context, every table could be walked in a sequential or indexed-based access method.
+  *  Hash Join node: the inner table is mapped into a hash, which is a set of buckets containing the tuples of the table; the outer table is then walked and for every tuple extracted from the outer table, the hash is searched to see whether there is a match.
+  * 
 
 Data Access Algorithms:
 * **Full scan**
