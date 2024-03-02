@@ -36,8 +36,9 @@ The optimizer divides the set of actions to pass to the executor in **nodes**; a
 * Join nodes
   * Nested Loop: both tables are scanned in a sequential or in-dexed-based method and every tuple is checked to see whether there is a match.Nested Loop is not forced to perform a sequential scan on both tables, and, in fact, depending on the context, every table could be walked in a sequential or indexed-based access method.
   *  Hash Join node: the inner table is mapped into a hash, which is a set of buckets containing the tuples of the table; the outer table is then walked and for every tuple extracted from the outer table, the hash is searched to see whether there is a match.
-  * 
-
+  * Merge Join involves a step of sorting: both the tables are fi rst sorted by the join key(s), and then they are walked sequentially. For every tuple of the outer table, all the tuples that do match in the inner
+* Parallel nodes - setup time to distribute the job among parallel processes, as well as the time and resources needed to return the results of every single process.
+  * Gather nodes - A parallel execution plan always involves two types of Gather nodes: a plain Gather node and a Gather Merge node.
 Data Access Algorithms:
 * **Full scan**
 There are two separate physical operations used by PostgreSQL to retrieve rows via indexes:
