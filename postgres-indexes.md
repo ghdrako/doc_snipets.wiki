@@ -1,4 +1,4 @@
-An index in PostgreSQL can be built on a single column or multiple columns at once; PostgreSQL supports indexes with up to **32 columns**.
+An index in PostgreSQL can be built on a single column or multiple columns at once; PostgreSQL supports indexes with up to **32 columns**.It is important to note that, when creating multi-column indexes, you should always place the most selective columns first. PostgreSQL will consider a multi-column index from the first column onward, so if the first columns are the most selective, the index access method will be the cheapest.
 
 ```
 CREATE INDEX index_name ON table_name [USING method]
