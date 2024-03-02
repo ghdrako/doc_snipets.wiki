@@ -1,3 +1,5 @@
+An index in PostgreSQL can be built on a single column or multiple columns at once; PostgreSQL supports indexes with up to **32 columns**.
+
 ```
 CREATE INDEX index_name ON table_name [USING method]
 (
