@@ -56,9 +56,23 @@ SELECT x.extname, x.extversion, n.nspname
   FROM pg_extension x 
   JOIN pg_namespace n  ON n.oid = x.extnamespace;
 ```
-#### Altering an existing extension 
+### Altering an existing extension 
 The ``ALTER EXTENSION`` statement is very rich and complex and allows you to fully modify an existing extension. The statement allows four main changes to an existing extension:
 *  Upgrading the extension to a new version 
 *  Setting the schema of a relocatable extension 
 *  Adding a database object to the extension 
 *  Removing a database object from the extension
+
+#### upgrading
+```
+CREATE EXTENSION  pg_stat_statements WITH VERSION '1.6';
+ALTER EXTENSION pg_stat_statements  UPDATE TO '1.10';
+\dx pg_stat_statements
+```
+#### Moving a relocatable extension from one schema to another
+```
+ALTER EXTENSION pg_stat_statements SET SCHEMA my_schema;
+dx pg_stat_statements
+```
+That will move all the extension objects into the my_schema schema, which has to exist before the extension is relocated.
+
