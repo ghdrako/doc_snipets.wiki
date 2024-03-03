@@ -20,6 +20,10 @@ logging_collector = on Here,
 Here, the first line tells the cluster to send the produced logs to the standard error, but from there they are to be managed and stored by a dedicated process named the logging collector.
 
 
+The logging collector can be configured to place logs in the directory you desire, to name the log fi les as you wish, and to automatically rotate them. Log rotation is a quite common feature in every logging system and means that once a single log fi le has grown to a specif i ed size, or when enough time has passed, the fi le log is closed and a new one (with a different name) is created. For ex-ample, you can decide to automatically rotate your log fi les once a single fi le becomes 100 MB or every 2 days: the fi rst condition that happens triggers the rotation so that PostgreSQL produces a different log fi le at least every 2 days or every 100 MB of textual information.
+
+
+
 ### Auditing database access
 * Which privileges can be executed? (Auditing access)
 * Which SQL statements were executed? (Auditing SQL)
