@@ -17,7 +17,7 @@ To summarize, the two preceding parameters are somewhat inter-dependent: you nee
 log_destination = 'stderr' 
 logging_collector = on Here,
 ```
-
+Here, the first line tells the cluster to send the produced logs to the standard error, but from there they are to be managed and stored by a dedicated process named the logging collector.
 
 
 ### Auditing database access
