@@ -1,3 +1,25 @@
+PostgreSQL allows you to send logs to an external component named the ``syslog``. The idea is that there could be, in your own infrastructure, a component or a machine that is responsible for collecting logs from all the available services, including databases, web servers, application servers, and so on. T
+
+`syslog` can lost log entry. Postgres provide own solution``logging collector`` to store logs and its prefered. 
+
+``log_destination``  can assume one or more of the following values:
+* ``stderr`` means the cluster logs will be sent to the standard error of the postmaster process, which commonly means they will appear on the console from which the cluster has been started.
+* ``syslog`` means that the logs will be sent to an external syslog component.
+* ``csvlog`` means that the logs will be produced as comma-separated values, useful for the automatic analysis of logs (more on this later).
+* ``jsonlog`` means that the logs will be produced as JSON tuples, another format very useful for the automatic analysis of logs (more on this later).
+* ``eventlog`` is a particular component available only on Microsoft Windows platforms that collects the logs of a whole bunch of services.
+
+It is possible to set up the logging destination with multiple values, so that different destinations and types of logs will be produced. 
+
+``log_collector``, which is a boolean value that fires on a process (named the logging collector) that captures all the logs sent to the standard error and stores them where you want. In short, setting ``log_destination = stderr`` will force PostgreSQL to send all log messages to the standard error, which is the console from which the service has been launched. Usually, there is no attached console since the daemon is launched in the background, and moreover, not many people want to keep a console open just to see the log messages scrolling on the screen. For this reason, logging_collector = on enables the PostgreSQL logging capture process, which aims to read all the messages produced on the standard error and send them to an appropriate destination. Usually, the destination would be a text fi le, a Comma-Separated Values (CSV) fi le, or something else. Therefore, log_destination decides where PostgreSQL will emit the log messages, while logging_collector fi res a dedicat-ed process to capture those emitted log and send them elsewhere. It is important to note that a few logging destinations also require the logging collector to be turned on: cvslog and jsonlog require the logging_collector to be enabled.
+To summarize, the two preceding parameters are somewhat inter-dependent: you need to choose where to send the logs that PostgreSQL will always produce (log_destination), and in the case that you send them only (or also) to the standard error or to a custom format (like csvlog), you need to turn on a dedicated process (the logging_collector value) to catch any log entries and store them on disk. This means that your logging conf i guration will always be something like the following:
+```
+log_destination = 'stderr' 
+logging_collector = on Here,
+```
+
+
+
 ### Auditing database access
 * Which privileges can be executed? (Auditing access)
 * Which SQL statements were executed? (Auditing SQL)
