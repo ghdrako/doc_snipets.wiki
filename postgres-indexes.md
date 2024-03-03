@@ -31,7 +31,9 @@ author_size;
 #### Index usage
 * [FIND UNUSED INDEX](https://gist.github.com/jberkus/6b1bcaf7724dfc2a54f3) 
 ```
-SELECT indexrelname, idx_scan, idx_tup_read, idx_tup_fetch FROM pg_stat_user_indexes WHERE relname = 'posts';
+SELECT indexrelname, idx_scan, idx_tup_read, idx_tup_fetch 
+  FROM pg_stat_user_indexes 
+ WHERE relname = 'posts';
 ```
 #### Performance index creation 
 * https://www.cybertec-postgresql.com/en/postgresql-parallel-create-index-for-better-performance/
