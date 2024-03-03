@@ -6,11 +6,11 @@ The first row in the plan is always a node, and the other node rows are indented
 as a prefix **(->)**. The other lines in the plan provide information about the node they are **under**;
 therefore, in the preceding example, the Sort Key row is additional information to the Sort node.
 
-Another approach to distinguish node rows from additional information is to consider that every
-node line has the cost, rows, and width attributes in parentheses.
+Another approach to distinguish node rows from additional information is to consider that **every
+node line has the cost, rows, and width attributes in parentheses**.
 
 Once you have discovered the nodes of the query, you have to find out the very first node, which
-is usually the most indented one, and also the one with the lowest startup cost;
+is usually the most indented one, and also the one with the **lowest startup cost**;
 ```
 EXPLAIN ( FORMAT JSON ) SELECT * FROM categories;
 ```
