@@ -21,7 +21,7 @@ JSON format provides not only a different structure to the query plan but also a
 #### EXPLAIN ANALYZE
 The ANALYZE mode of EXPLAIN enhances the command by effectively running the query to explain. It prints out the best plan to execute the query and it runs the query, also reporting back some statistical information.
 
-While EXPLAIN can only estimate the costs of a node, the EXPLAIN ANALYZE provides feedback on the execution
+While ``EXPLAIN`` can only estimate the costs of a node, the ``EXPLAIN ANALYZE`` provides feedback on the execution
 time (expressed in milliseconds), the effective number of rows, and how many times a node has been executed (loops).
 
 ```
@@ -35,6 +35,24 @@ EXPLAIN ( ANALYZE ) SELECT * FROM categories ORDER BY title DESC;
 The option form of EXPLAIN ANALYZE is handy when you want to add other options to EXPLAIN,
 as shown in the following subsection.
 
+Explain opttions
+* VERBOSE ON
+```
+EXPLAIN (VERBOSE on) SELECT * FROM categories;
+```
+* SETTING ON
+```
+SET work_mem TO '32MB';
+EXPLAIN (SETTINGS on) SELECT * FROM posts ORDER BY created_on DESC;
+```
+* BUFFERS option deffault off
+```
+EXPLAIN (ANALYZE, BUFFERS on) SELECT * FROM posts;
+```
+* WAL option
+```
+EXPLAIN (ANALYZE on, WAL on, FORMAT yaml) INSERT INTO... 
+```
 #### auto_explain
 * https://www.postgresql.org/docs/current/auto-explain.html
 ```
