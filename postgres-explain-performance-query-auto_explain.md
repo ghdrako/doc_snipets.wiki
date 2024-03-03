@@ -36,16 +36,16 @@ The option form of EXPLAIN ANALYZE is handy when you want to add other options t
 as shown in the following subsection.
 
 Explain opttions
-* VERBOSE ON
+* VERBOSE option
 ```
 EXPLAIN (VERBOSE on) SELECT * FROM categories;
 ```
-* SETTING ON
+* SETTING option
 ```
 SET work_mem TO '32MB';
 EXPLAIN (SETTINGS on) SELECT * FROM posts ORDER BY created_on DESC;
 ```
-* BUFFERS option deffault off
+* BUFFERS option
 ```
 EXPLAIN (ANALYZE, BUFFERS on) SELECT * FROM posts;
 ```
