@@ -1,6 +1,7 @@
 * https://www.depesz.com/tag/unexplainable/
 * https://explain.depesz.com/
 * https://pganalyze.com/docs/explain/setup/google_cloud_sql/01_auto_explain_check
+* https://www.postgresql.org/docs/ current/using-explain.html
 
 The first row in the plan is always a node, and the other node rows are indented to the right and have an arrow
 as a prefix **(->)**. The other lines in the plan provide information about the node they are **under**;
@@ -54,11 +55,26 @@ EXPLAIN (ANALYZE, BUFFERS on) SELECT * FROM posts;
 EXPLAIN (ANALYZE on, WAL on, FORMAT yaml) INSERT INTO... 
 ```
 #### auto_explain
+* https://www.postgresql.org/docs/current/auto-explain.html
+
 auto-explain triggers when a running query is slower than a specif i ed thresh-old, and then dumps the execution plan of the query in the PostgreSQL logs. 
 
 The auto-explain module is configured via a set of ``auto_explain`` parameter options that can be inserted in the PostgreSQL configuration (the ``postgresql.conf`` file), but you need to remember that in order to activate the module, you need to restart the cluster.
 
-* https://www.postgresql.org/docs/current/auto-explain.html
+All the settings for auto-explain are named in the namespace auto_explain, therefore any pa-rameter has a prefix that starts with auto_explain.; the main settings are the following ones:
+* ``auto_explain.log_min_duration`` is the threshold of time a statement must take before it is logged. Any statement requiring more time than this setting will appear in the cluster logs with its EXPLAIN output.
+* ``auto_explain.log_format`` and ``auto_explain.log_level`` control the format of the out-put, in terms of text, JSON, YAML, XML and the level at which such output will be logged (e.g., INFO).
+* ``auto_explain.log_verbose``, if turned on, provides more verbose information in the out-put.
+* ``auto_explain.sample_rate`` is a value between 0 and 1 indicating the sampling rate of a session. For example, 0.5 means that one statement out of two will be logged.
+* ``auto_explain.log_nested_statements`` is a boolean value that determines whether “in-ner” statements have to be logged on their own. For example, if this option is turned on when logging a function call, statements that also happen inside the function will be logged and explained.
+* ``auto_explain.log_analyze`` is a boolean value that indicates whether the logged state-ment must also report EXPLAIN ANALYZE values, mainly the actual timing. Be aware that taking per-node timing information can be resource-demanding and thus can slow down the whole query. When this parameter is turned on, other settings can be turned on to provide the same information that EXPLAIN ANALYZE does:
+* ``auto_explain.log_buffers``, when turned on, provides information about the buffer’s utilization.
+* ``auto_explain.log_wal``, when turned on, provides information about the WAL produced by a query.
+* ``auto_explain.log_timing``, when turned on, provides per-node timing information.
+* ``auto_explain.log_triggers``, when turned on, provides information about trigger exe-cutions within a statement.
+* ``auto_explain.log_settings``, when turned on, reports settings different from the clus-ter-wide conf i guration.
+
+
 ```
 test=# LOAD 'auto_explain';
 test=# SET auto_explain.log_analyze TO on;
