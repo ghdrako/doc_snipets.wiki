@@ -74,6 +74,13 @@ All the settings for auto-explain are named in the namespace auto_explain, there
 * ``auto_explain.log_triggers``, when turned on, provides information about trigger exe-cutions within a statement.
 * ``auto_explain.log_settings``, when turned on, reports settings different from the clus-ter-wide conf i guration.
 
+In order to install and conf i gure the module, let’s start simple and add the following two settings to the cluster conf i guration in postgresql.conf:
+```
+session_preload_libraries = 'auto_explain' 
+auto_explain.log_min_duration = '100ms' 
+```
+The first line tells PostgreSQL to load the library related to the auto-explain module, while the second instruments the module to trigger whenever a query takes longer than 100 milliseconds to conclude. Of course, you can raise the query duration or lower it, depending on your needs.
+
 
 ```
 test=# LOAD 'auto_explain';
@@ -81,5 +88,6 @@ test=# SET auto_explain.log_analyze TO on;
 test=# SET auto_explain.log_min_duration TO 500;
 ```
 
-
+```
 session_preload_libraries = 'auto_explain';
+```
