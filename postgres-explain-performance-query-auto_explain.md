@@ -54,6 +54,10 @@ EXPLAIN (ANALYZE, BUFFERS on) SELECT * FROM posts;
 EXPLAIN (ANALYZE on, WAL on, FORMAT yaml) INSERT INTO... 
 ```
 #### auto_explain
+auto-explain triggers when a running query is slower than a specif i ed thresh-old, and then dumps the execution plan of the query in the PostgreSQL logs. 
+
+The auto-explain module is configured via a set of ``auto_explain`` parameter options that can be inserted in the PostgreSQL configuration (the ``postgresql.conf`` file), but you need to remember that in order to activate the module, you need to restart the cluster.
+
 * https://www.postgresql.org/docs/current/auto-explain.html
 ```
 test=# LOAD 'auto_explain';
