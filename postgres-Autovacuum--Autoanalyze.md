@@ -67,6 +67,7 @@ SET (autovacuum_analyze_threshold = <threshold rows>)
 ```
 
 #### Manual analyze
+* https://www.postgresql.org/docs/current/sql-analyze.html
 ANALYZE requires only a read lock on the target table, so it can run in parallel with other activity on the table
 ```
 ANALYZE [ VERBOSE ] [ table_name [ ( column_name [, ...] ) ] ]
