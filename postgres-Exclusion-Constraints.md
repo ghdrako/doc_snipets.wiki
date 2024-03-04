@@ -48,6 +48,34 @@ ALTER TABLE my_table
   EXCLUDE USING gist (product_id WITH =, applicable_period WITH &&)
 WHERE (user_id is null);
 ```
+```
+CREATE TABLE booking(
+    room integer PRIMARY KEY,
+    during tstzrange NOT NULL
+);
+CREATE EXTENSION btree_gist;
+
+ALTER TABLE booking ADD CONSTRAINT no_intersect
+    EXCLUDE USING gist(room WITH =, during WITH &&);
+-- Different rooms from different sections can be booked for the same periods of time:
+
+
+INSERT INTO booking(room, during) VALUES
+    (1, '[today 13:00,today 16:00)'::tstzrange),
+    (11, '[today 13:00,today 16:00)'::tstzrange);
+
+INSERT 0 2
+-- But you can’t book the same room for overlapping time ranges:
+
+
+INSERT INTO booking(room, during)
+    VALUES (1, '[today 14:00,today 18:00)'::tstzrange);
+
+ERROR:  duplicate key value violates unique constraint "booking_1_10_pkey"
+DETAIL:  Key (room)=(1) already exists.
+
+
+```
 
 ```
 CREATE EXTENSION btree_gist;
