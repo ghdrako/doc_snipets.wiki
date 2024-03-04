@@ -1,4 +1,4 @@
-Code of the function is passed to PostgreSQL as a string (') or `$$`.
+Code of the function is passed to PostgreSQL as a **string** (') or `$$`.
 
 ```
 CREATE OR REPLACE FUNCTION mysum(int, int)
