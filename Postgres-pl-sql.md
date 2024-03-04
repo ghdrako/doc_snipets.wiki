@@ -9,7 +9,21 @@ CREATE OR REPLACE FUNCTION mysum(int, int)
 RETURNS int AS
 '
     SELECT $1 + $2;
-' LANGUAGE 'sql';
+' LANGUAGE 'sql'; 
+-- two languages have assigned a meaning to $$. In Perl, as well as in Bash scripts, $$ represents the process ID.   
+CREATE OR REPLACE FUNCTION mysum(int, int)
+RETURNS int AS
+$$
+    SELECT $1 + $2;
+$$ LANGUAGE 'sql';
+--  
+CREATE OR REPLACE FUNCTION mysum(int, int)
+RETURNS int AS
+$body$
+    SELECT $1 + $2;
+$body$ LANGUAGE 'sql';
+
+
 ```
 
 
@@ -49,4 +63,16 @@ select album, duration
  where artist.name = 'Red Hot Chili Peppers';
 
 ```
-  
+ 
+###  Anonymous code blocks 
+don’t take parameters and are not permanently stored in the database since they don’t have names.
+```
+test=# DO
+$$
+    BEGIN
+        RAISE NOTICE 'current time: %', now();
+    END;
+$$ LANGUAGE 'plpgsql';
+NOTICE:  current time: 2022-11-10 11:18:08.640424+01
+DO
+```
