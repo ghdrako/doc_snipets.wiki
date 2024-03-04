@@ -1,3 +1,14 @@
+Code of the function is passed to PostgreSQL as a string (') or `$$`.
+
+```
+CREATE OR REPLACE FUNCTION mysum(int, int)
+RETURNS int AS
+'
+    SELECT $1 + $2;
+' LANGUAGE 'sql';
+```
+
+
 ```
 create or replace function get_all_albums 
 ( 
