@@ -1,3 +1,7 @@
+A function is part of a normal SQL statement and is not allowed to start or commit transactions.
+
+In contrast, a procedure can control transactions and even run multiple transactions one after the other. However, you cannot run it inside a SELECT statement. Instead, you have to invoke CALL.
+
 Code of the function is passed to PostgreSQL as a **string** (') or `$$`.
 
 ```
