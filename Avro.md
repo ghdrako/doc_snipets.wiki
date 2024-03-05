@@ -47,7 +47,7 @@ will read a whole column at a time; this can be costly in Avro.
 {
   "type": "record",
   "name": "CollectingFeeApproaching",
-  "namespace": "pl.events.deadline.notification.v1",
+  "namespace": "events.deadline.notification.v1",
   "fields": [
     {"name": "currency", "type": "string", "doc": "Waluta  wyliczeniowa. ISO 4217",
       "default": "PLN"
