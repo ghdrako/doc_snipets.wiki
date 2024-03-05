@@ -1,4 +1,4 @@
-
+* https://www.baeldung.com/debezium-intro
 * https://debezium.io/documentation/reference/2.2/operations/debezium-server.html
 * https://debezium.io/documentation/reference/stable/operations/debezium-server.html
 * https://medium.com/google-cloud/change-data-capture-with-debezium-server-on-gke-from-cloudsql-for-postgresql-to-pub-sub-d1c0b92baa98
