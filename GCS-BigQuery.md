@@ -74,12 +74,16 @@ An external table is a table that acts like a standard BigQuery table. The table
   * [Drive](https://cloud.google.com/bigquery/external-data-drive)
 
 #### Federated queries
+* https://cloud.google.com/bigquery/docs/cloud-sql-federated-queries
+
 A federated query is a way to send a query statement to an external database and get the result back as a temporary table. Federated queries use the BigQuery Connection API to establish a connection with the external database. In your standard SQL query, you use the EXTERNAL_QUERY function to send a query statement to the external database, using that database's SQL dialect. The results are converted to BigQuery standard SQL data types.
 
 You can use federated queries with the following external databases:
    * [Cloud Spanner](https://cloud.google.com/bigquery/docs/cloud-spanner-federated-queries)
    * [Cloud SQL](https://cloud.google.com/bigquery/docs/cloud-sql-federated-queries)
 
+#### Datastream
+*  https://cloud.google.com/datastream/docs/overview
 
 #### Expiration time
 Best practice: Configure the [default table expiration](https://cloud.google.com/bigquery/docs/updating-datasets#table-expiration) for your datasets, configure the [expiration time](https://cloud.google.com/bigquery/docs/managing-tables#updating_a_tables_expiration_time) for your tables, and configure the [partition expiration](https://cloud.google.com/bigquery/docs/managing-partitioned-tables#partition-expiration) for partitioned tables.
