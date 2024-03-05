@@ -1,6 +1,7 @@
 * https://www.postgresql.org/docs/current/catalogs-overview.html
 * https://pgpedia.info/version-charts/system-catalogue-tables.html
 * https://pgpedia.info/p/pg_init_privs.html - lista slownikow/tabel systemowych
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-system-catalog
 
 #### List databases
 ```
