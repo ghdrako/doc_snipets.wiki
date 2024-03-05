@@ -41,3 +41,32 @@ What happens when the schema file is lost?
 Typically, the data is unusable, which is less than ideal. Row storage is
 perfect for **CRUD-style workflows**, but many data-intense workflows
 will read a whole column at a time; this can be costly in Avro.
+
+
+```
+{
+  "type": "record",
+  "name": "CollectingFeeApproaching",
+  "namespace": "pl.events.deadline.notification.v1",
+  "fields": [
+    {"name": "currency", "type": "string", "doc": "Waluta  wyliczeniowa. ISO 4217",
+      "default": "PLN"
+    },
+    {"name": "amount", "type": {"type": "bytes", "logicalType": "decimal","precision": 15,"scale": 2}, "doc": "Kwota opłaty",
+      "default": "0"
+    },
+    {"name": "missingTransactionAmount", "type": {"type": "bytes", "logicalType": "decimal","precision": 15,"scale": 2}, "doc": "Brakująca wartość transakcji",
+      "default": "0"
+    },
+    {"name": "missingTransactions","type": "int", "doc": "Brakująca ilość transakcji",
+      "default": 0
+    },
+    {"name": "chargeCycleEndDate", "type": {"type": "int", "logicalType": "date"}, "doc": "Data końca cyklu opłaty"},
+    {"name": "withMobileTransactions","type": "boolean", "doc": "Flaga transakcyjności mobilnej mówiąca o tym, czy transakcyjność karty powiązana z opłatą uwzględnia transakcje mobilne",
+      "default": false
+    },
+    {"name": "pid","type": "string", "doc": "Identyfikator klienta"},
+    {"name": "cardNumber","type": "string", "doc": "Numer karty dla której wygenerowana została notyfikacja"}
+  ]
+}
+```
