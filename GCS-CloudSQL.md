@@ -2,7 +2,7 @@
 * https://cloud.google.com/sql/docs/postgres/db-versions - postgres version
 * https://cloud.google.com/sql/docs/postgres/manage-memory-usage-best-practices
 * https://cloud.google.com/sql/docs/postgres/best-practices
-
+* https://cloud.google.com/sql/docs/release-notes
 
 Cloud SQL automatically creates a VPC peering, so any attempts to login from another peered VPC will not work.
 Cloud SQL is running on VM in Google Managed Enviroment (VPC itd)
