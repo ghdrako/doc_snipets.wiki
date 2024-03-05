@@ -54,7 +54,8 @@ The columns blk_read_time and blk_write_time tracks the total number of millisec
 This column, stats_reset, simply shows a timestamp (with time zone) of the last time the stats mentioned in this row has been reset. A null value means they haven’t been reset since inception, or even possibly a crash of the database what may have wiped out these stats.
 
 
-#### pg_stat_bgwriter - info about Checkpoints and The Background Writer
+#### pg_stat_bgwriter 
+info about Checkpoints and The Background Writer
 * Checkpoints
 
 A checkpoint happens either on schedule (represented by the checkpoint_timeout parameter), or when the maximum amount of WAL files have been used since the last checkpoint, and needs to force a checkpoint. Either way, a checkpoint writes dirty buffers to disk, and there are four columns tracking it.
