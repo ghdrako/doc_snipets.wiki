@@ -72,3 +72,43 @@ The background writer is a separate process that writes dirty buffers to disk, w
 The column buffers_clean represents the number of buffers written to disk by the background process. When compared to buffers_checkpoint, it shows how much of the workload is handled by each process (with the added knowledge that background writer has the possibility of writing buffers multiple times if they change often, vs less frequently with a timed checkpoint).
 
 Maxwritten_clean represents the number of times the background writer reached the maximum number of pages to flush each time it runs (controlled with the bgwriter_lru_maxpages parameter).
+
+* Buffers in General
+
+The remaining columns show us the general buffer information, with buffers_backend being the number of buffers a backend had to write itself, instead of background writer or checkpointer, buffers_backend_fsync is a count of how many times a backend had to execute its own fsync call, and buffers_alloc shows the number of buffers that have been allocated in general.
+
+
+#### pg_stat_activity
+
+* General information
+
+The pg_stat_activity view shows a row for every connection to the database, and some basic information about it. The column datname represents the database the connection is actually connected to, pid is the Process ID of the connection on the database host itself, and usesysid and usename represent the database user connected.
+
+For the source of the client, client_addr is the IP address of the host the connection came from, null means it’s a local unix socket connection.
+
+* Timestamps
+
+There are four timestamp columns that show when certain things started: backend_start is when the connection was actually established, xact_start is when the current transaction started (null if the client has no open transaction), query_start is when the current or most recent query started, and state_change is the time when the state of the connection last changed.
+
+* Connection Status
+
+The final bits of pg_stat_activity cover the actual status of the connection. If the query is waiting on another to release locks, wait_event_type contains some information on what kind of wait event it is, and the column wait_event will show the wait event name. It’s a long list, but more information found at the [PostgreSQL documentation](https://www.postgresql.org/docs/current/static/monitoring-stats.html#WAIT-EVENT-TABLE).
+
+Finally, the column ‘state’ shows what state the current connection is in, such as active, idle, idle in transaction, and the query column will show the actual query being run, or most recently run.
+
+#### pg_lock
+The pg_locks table works hand in hand with pg_stat_activity if looking into query activity. Anytime a lock is made to a relation, that information is stored in pg_locks. Using the pid from pg_stat_activity, we can query pg_locks to see what relations a connection may have locks on, what kinds of locks those are, and whether or not the locks have been granted.
+
+The most important columns are ‘pid’, which matches the pid from pg_stat_activity, ‘relation’ which matches the OID from pg_class, ‘mode’ showing the name of the lock mode held, and ‘granted’ which states whether or not the lock in question has been granted.
+
+#### pg_stat_replication
+contains a row for every WAL sender process, containing information about its state, the location of the WAL files it’s working on, and the connection information of the standby host that is receiving the WAL data for replication.
+
+#### pg_stat_wal_receiver
+If the cluster is a standby, this will contain a single row showing statistics about the receiver process form the host.
+
+#### pg_stat_subscription
+If sending WAL data to a standby node, each row here will represent that subscription, and contain information about the status of the subscriptions.
+
+#### pg_replication_slots
+Contains a list of all the replication slots that exist on the cluster, and their current state.
