@@ -1,4 +1,8 @@
-* postgresql.org/docs/14/catalogs.html
+```
+select * from information_schema.tables where table_schema ('information_schema', 'pg_catalog')
+```
+
+* https://www.postgresql.org/docs/current/catalogs.html
 
 Metadata of all cluster objects (such as tables, indexes, data types, or functions) is stored in tables that belong to the system catalog. 
 * Each database has its own set of tables (and views) that describe the objects of this database. 
