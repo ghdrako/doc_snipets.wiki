@@ -113,3 +113,45 @@ If sending WAL data to a standby node, each row here will represent that subscri
 
 #### pg_replication_slots
 Contains a list of all the replication slots that exist on the cluster, and their current state.
+
+### Database Specific Metadata
+#### pg_stat_user_tables 
+contains statistics on user access to the table
+* Table Access Methods
+
+When clients access data from the table, it does so either directly or through indexes. The column ‘seq_scan’ counts the number of sequential scans the table received, and ‘seq_tup_read’ counts the number of tuples read through that process. The column ‘idx_scan’ counts how many times an index on the table was used to fetch data.
+
+* Table Tuple Activity
+
+We now have a handful of columns that count different activities on the table.
+
+‘n_tup_ins’ tracks the number of tuples inserted
+
+‘n_tup_upd’ tracks the number of tuples updated
+
+‘n_tup_del’ tracks the number of tuples deleted
+
+* Table Tuple State
+
+Due to updates and deletes, there could be dead tuples that are no longer active data, and the vacuum process will eventually free them up. The columns ‘n_tup_ins’ and ‘n_tup_ins’ tracks the number of tuples that are alive and dead, respectively. When dead tuples reach a certain point, an autovacuum will be launched, depending on the autovacuum settings.
+
+* Table Vacuum Activity
+
+Table maintenance is done through either VACUUM or AUTOVACUUM, and statistics are gathered through ANALYZE or AUTOANALYZE. The next four columns contain the dates for when each of these operations were last run: ‘last_vacuum’, ‘last_autovacuum’, ‘last_analyze’, ‘last_autoanalyze’.
+
+We also have four more convenient columns that simply count how many times the previous actions occur. Using these, we can see which tables get the most activity: ‘vacuum_count’, ‘autovacuum_count’, ‘analyze_count’, and ‘autoanalyze_count’.
+
+#### pg_statio_user_tables 
+contains I/O statistics for each table
+
+The I/O output is useful for helping understand how the data is being accessed under the covers. The column ‘heap_blks_read’ represents the number of disk blocks read for this table, and ‘heap_blks_hit’ represents the buffer blocks read from memory on this table. This is helpful to know if queries accessing the table constantly have to go to disk, or fetch the data from memory.
+
+Index stats on the table show the same information with the columns ‘idx_blks_read’ and ‘idx_blks_hit’.
+
+Lastly, if the table has any TOAST tables, the columns ‘toast_blks_hit’ and ‘toast_blks_read’ track toast tables, while ‘tdix_blks_read’ and ‘tdix_blks_read’ tracks the indexes on those toast tables.
+
+#### pg_stat_user_indexes
+shows how many times the index was scanned with the column ‘idx_scan’, how many tuples were read with ‘idx_tup_read’, and how many live rows were actually fetched with ‘idx_tup_fetch’.
+
+#### pg_statio_user_indexes
+‘idx_blks_read’, and ‘idx_blks_hit’, representing the number of blocks read from disk and from memory
