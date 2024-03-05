@@ -19,3 +19,5 @@ Diagram showing nesting boxes representing how connecting on a port gets you to 
 * https://medium.com/@hnasr/postgresql-process-architecture-f21e16459907
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/50a78f94-12a7-4b3c-bdd5-0c946f925437)
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/0c8d5a37-c1bc-4629-9c41-86fc95f5410b)
