@@ -1,3 +1,4 @@
+* https://cloud.google.com/pubsub/docs/release-notes
 * https://cloud.google.com/pubsub/docs/access-control
 ### Pub/Sub Concepts
 * Publishers
