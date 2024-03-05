@@ -11,6 +11,7 @@ Full refresh:
 Postgres:
 * https://debezium.io/documentation/reference/1.4/connectors/postgresql.html
 #### Debezium Server
+* https://debezium.io/documentation/reference/operations/debezium-server.html
 The Debezium server is a configurable, ready-to-use application that streams change events from a source database to a variety of messaging infrastructures.
 
 #### Postgres
