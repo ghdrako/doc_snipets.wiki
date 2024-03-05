@@ -15,3 +15,7 @@ The Debezium server is a configurable, ready-to-use application that streams cha
 
 #### Postgres
 * https://debezium.io/documentation/reference/stable/postgres-plugins.html
+* https://debezium.io/documentation/reference/stable/connectors/postgresql.html
+Debezium’s supported logical decoding plug-ins,
+* [decoderbufs](https://github.com/debezium/postgres-decoderbufs/blob/main/README.md) or
+* [pgoutput](https://github.com/postgres/postgres/blob/master/src/backend/replication/pgoutput/pgoutput.c)
