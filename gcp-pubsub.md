@@ -317,3 +317,6 @@ gcloud pubsub subscriptions seek \
 gcloud pubsub subscriptions create SUBSCRIPTION_ID \
   --enable-message-ordering
 ```
+
+#### Cloud Storage subscription
+You can now create [Cloud Storage](https://cloud.google.com/pubsub/docs/cloudstorage) subscriptions in Pub/Sub to write messages directly to an existing Cloud Storage bucket.
