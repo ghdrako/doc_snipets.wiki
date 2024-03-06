@@ -64,3 +64,8 @@ systemctl status
 systemd-cgtop
 cinf
 ```
+
+#### Dynamic library dependency
+```
+ldd /bin/ls
+```
