@@ -69,3 +69,9 @@ cinf
 ```
 ldd /bin/ls
 ```
+
+#### List open files
+```
+lsof
+ls /proc/<pid>/fd
+```
