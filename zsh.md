@@ -1,3 +1,5 @@
+* https://www.zsh.org/
+
 oh my zsh 
 * https://ohmyz.sh
 * https://www.ecb.torontomu.ca/guides/zsh-intro.pdf
