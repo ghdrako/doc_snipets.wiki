@@ -5,6 +5,9 @@
 * https://www.depesz.com/2020/04/17/waiting-for-postgresql-13-add-logical-replication-support-to-replicate-into-partitioned-tables/
 * http://amitkapila16.blogspot.com/2021/09/logical-replication-improvements-in.html
 
+Protocol
+* https://www.postgresql.org/docs/current/protocol-replication.html
+
 Discution on DDL replication:
 * https://www.postgresql.org/message-id/CAAD30U+pVmfKwUKy8cbZOnUXyguJ-uBNejwD75Kyo=OjdQGJ9g@mail.gmail.com
 
