@@ -10,6 +10,9 @@
 * https://argo-cd.readthedocs.io/en/stable/getting_started/
 * https://argo-cd.readthedocs.io/en/stable/user-guide/application_sources/
 
+#### Integration ADFS
+https://github.com/argoproj/argo-cd/issues/9579
+
 #### Wersje
 * https://argo-cd.readthedocs.io/en/stable/operator-manual/installation/#supported-versions
 
