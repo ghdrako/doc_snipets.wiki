@@ -54,6 +54,13 @@ EXPLAIN (ANALYZE, BUFFERS on) SELECT * FROM posts;
 ```
 EXPLAIN (ANALYZE on, WAL on, FORMAT yaml) INSERT INTO... 
 ```
+
+```
+EXPLAIN (analyze, verbose, costs, timing, buffers)
+```
+* verbose true will add some more information to the plan (such as column information). costs true will show information about costs. 
+* timing true is equally important, as it will provide us with good runtime data so that we can see where in the plan time gets lost. 
+*  buffers true, which can be very enlightening.
 #### auto_explain
 * https://www.postgresql.org/docs/current/auto-explain.html
 
