@@ -33,6 +33,6 @@ course, a plan may contain several leaf nodes( start with `->`) that are execute
 #enable_tidscan = on
 #enable_group_by_reordering = on
 ```
-They should only be used to speed up individual queries and not turn off things globally.
+This settings should only be used to speed up individual queries and not turn off things globally.
 
 partition-wise operations are turned off by default. This is done to reduce planning time. However, if you happen to run excessive analytic queries, it can make a lot of sense to turn those settings on.
