@@ -22,8 +22,6 @@ RETURNS int AS
 $body$
     SELECT $1 + $2;
 $body$ LANGUAGE 'sql';
-
-
 ```
 
 
@@ -63,6 +61,16 @@ select album, duration
  where artist.name = 'Red Hot Chili Peppers';
 
 ```
+
+#### function inlining
+```
+numeric AS
+$$
+   SELECT log(2, $1);
+$$
+LANGUAGE 'sql' IMMUTABLE;
+```
+
  
 ###  Anonymous code blocks 
 don’t take parameters and are not permanently stored in the database since they don’t have names.
