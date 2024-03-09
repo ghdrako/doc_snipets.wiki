@@ -320,6 +320,13 @@ CREATE TABLE part_tags_date_05_2020 PARTITION OF part_tags FOR VALUES FROM ('202
  ALTER TABLE part_tags DETACH PARTITION part_tags_date_05_2020 ;
 ```
 
+```
+ALTER TABLE t_data
+    DETACH PARTITION payments_3;
+ALTER TABLE t_data
+    ATTACH PARTITION payments_3
+    FOR VALUES WITH (MODULUS 12, REMAINDER 3);
+```
 #### Attach an already existing table to the parent table
 ```
 ALTER TABLE part_tags ATTACH PARTITION part_tags_already_exists FOR
