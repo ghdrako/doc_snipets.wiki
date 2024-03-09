@@ -229,6 +229,7 @@ CREATE TABLE partitioned_payments_hash(
 ) PARTITION BY HASH (customer_id);
 ```
 2. Create partitions:
+The goal is to have 12 partitions, so we use the hash value and do a modulo 12. The remainder will identify the partition
 ```
 CREATE TABLE payments_1 PARTITION OF partitioned_payments_hash
     FOR VALUES WITH (modulus 12, remainder 0);
