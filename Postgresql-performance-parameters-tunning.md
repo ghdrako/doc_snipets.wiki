@@ -104,6 +104,10 @@ Unlike  work_mem, however, only one of these maintenance operations can be execu
 
 The default value for  maintenance_work_mem  is 64MB.
 
+#### max_parallel_maintenance_workers
+* https://www.cybertec-postgresql.com/en/postgresql-parallel-create-index-for-better-performance
+PostgreSQL 11+ is able to build btree indexes in parallel. max_parallel_maintenance_workers controls the maximum number of worker processes that can be used by CREATE INDEX. As for every parallel operation, PostgreSQL will determine the number of workers based on table sizes. When indexing large tables, index creation can see drastic improvements.
+
 #### Temp_buffers
 The executor uses this area for storing temporary tables
 
