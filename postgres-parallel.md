@@ -24,3 +24,8 @@ EXPLAIN (COSTS OFF) SELECT count(*) FROM bar;
          ->  Partial Aggregate
                ->  Parallel Seq Scan on bar
 ```
+
+To ensure that there is always just one core at work, use the following command:
+```
+SET max_parallel_workers_per_gather TO 0;
+```
