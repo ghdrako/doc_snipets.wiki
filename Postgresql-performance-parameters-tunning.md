@@ -66,13 +66,22 @@ select p.*,case unit from pg_settings p where p.name in ('shared_buffers','wal_b
 
 ```
 ### Local Memory Area
+
 In PostgreSQL, each backend process allocates local memory for query processing; each area is divided into sub-areas whose sizes are either fixed or variable.
 
 The sub-areas are as follow.
 #### work_mem
+work_mem speed up grouping and sorting. 
+```
+SHOW work_mem ;
+SET work_mem TO default; -- 4MB
+SET work_mem TO '1 GB';
+```
+
+
 **work_mem can be applied to every subquery, so a query with 5 HASHJOINS might cost 5*work_mem**. And for worst-case scenarios, you should also think of multiple sessions consuming this amount (again a **reason to keep max_connections low**).
 
-The executor uses this area for sorting tuples by ORDER BY and DISTINCT operations. It also uses it for joining tables by merge-join and hash-join operations.
+The executor uses this area for sorting tuples by `ORDER BY` and DISTINCT operations. It also uses it for joining tables by merge-join and hash-join operations.
 
 This parameter specifies the amount of memory allocated for each worker process used for sorting and hashing. Increasing this value can improve query performance by allowing more data to be sorted or hashed in memory.
 
