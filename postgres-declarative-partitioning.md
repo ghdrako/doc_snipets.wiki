@@ -121,7 +121,8 @@ UPDATE data
               WHERE   payload = 5
               RETURNING *;
  SELECT * FROM negatives;
-   
+ DROP TABLE negatives
+ CREATE TABLE p_def PARTITION OF data DEFAULT; 
 ```
 2. Create partitions. It makes sense to create a few more partitions in advance::
 ```
