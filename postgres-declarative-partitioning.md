@@ -104,6 +104,25 @@ CREATE TABLE partitioned_payments(
      status varchar(255) DEFAULT NULL
 ) PARTITION BY RANGE (created_at);
 ```
+Example 3
+```
+CREATE TABLE data (
+   payload  integer
+ )  PARTITION BY RANGE (payload);
+CREATE TABLE negatives PARTITION
+  OF data FOR VALUES FROM (MINVALUE) TO (0);
+CREATE TABLE positives PARTITION
+  OF data FOR VALUES FROM (0) TO (MAXVALUE);
+INSERT INTO data VALUES (5);
+ SELECT * FROM positives;
+--move between partition
+UPDATE data
+              SET     payload = -10
+              WHERE   payload = 5
+              RETURNING *;
+ SELECT * FROM negatives;
+   
+```
 2. Create partitions. It makes sense to create a few more partitions in advance::
 ```
 CREATE TABLE payments_2020_1_1_7 PARTITION OF partitioned_payments
@@ -334,4 +353,15 @@ use a default partition where all the values that are not reflected in the mappi
 CREATE TABLE part_tags_default PARTITION OF part_tags default;
 ```
 ### Indexing
-If define the indexes for the parent table. These indexes will automatically be propagated to child tables.
+Postgres 11+ If define the indexes for the parent table. These indexes will automatically be propagated to child tablesa.
+
+### Moving rów between partitios
+PostgreSQL 11+ is able to move a row from one partition to the other. However, keep in mind that moving data between partitions may not be the best idea in general.
+
+### Default partition
+```
+CREATE TABLE p_def PARTITION OF data DEFAULT;
+```
+ All the data that doesn’t fit anywhere will end up in this default partition, which ensures that creating the right partition can never be forgotten.
+
+   
