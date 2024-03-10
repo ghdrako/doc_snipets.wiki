@@ -216,3 +216,32 @@ The ``BEGIN`` and ``COMMIT`` commands wrap the ``LOCK`` and ``DELETE`` commands 
 
 Another reason to use a single transaction is that we can always roll back if anything goes wrong
 
+#### JIT
+when JIT compilation is enabled, PostgreSQL will check your query, and if it happens to be time-consuming enough, highly optimized code for your query will be created on the fly (just-in-time).
+
+* Configuring JIT
+
+To use JIT, it has to be added at compile time (when running ./configure). The following configuration options are available:
+```
+ --with-llvm build with LLVM based JIT support
+...
+ LLVM_CONFIG path to llvm-config command
+```
+Some Linux distributions ship an extra package containing support for JIT. If you want to make use of JIT, make sure those packages are installed.
+Once you have made sure that JIT is available, the following configuration parameters will be available so that you can fine-tune JIT compilation for your queries:
+```
+#jit = on                         # allow JIT compilation
+#jit_provider = 'llvmjit'         # JIT implementation to use
+#jit_above_cost = 100000          # perform JIT compilation if
+                                  # available
+                                  # and query more expensive,
+                                  # -1 disables
+#jit_optimize_above_cost = 500000 # optimize JITed functions
+                                  # if query is
+                                  # more expensive, -1 disables
+#jit_inline_above_cost = 500000   # attempt to inline operators and
+                                  # functions if query is
+                                  # more expensive,
+                                  # -1 disables
+```
+`jit_above_cost` means that JIT is only considered if the expected cost is at least 100,000 units.
