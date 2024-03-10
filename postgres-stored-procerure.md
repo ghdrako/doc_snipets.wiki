@@ -1,0 +1,14 @@
+* https://www.postgresql.org/docs/15/sql-createlanguage.html
+```
+Description: define a new procedural language
+Syntax:
+CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ]
+  LANGUAGE name
+    HANDLER call_handler [ INLINE inline_handler ]
+  [ VALIDATOR valfunction ]
+CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ]
+  LANGUAGE name
+```
+* HANDLER: This function is actually the glue between PostgreSQL and any external language that you want to use. It is in charge of mapping PostgreSQL data structures to whatever is needed by thelanguage and helps pass the code around.
+* VALIDATOR: This is the police officer of the infrastructure. If it is available, it will be in charge of delivering tasty syntax errors to the end user. Many languages are able to parse code before actually executing it. PostgreSQL can use that and tell you whether a function is correct or not when you create it. Unfortunately, not all languages can do this, so in some cases, you will still be left with problems showing up at runtime.
+* INLINE: If this is present, PostgreSQL will be able to run anonymous code blocks utilizing this handler function.
