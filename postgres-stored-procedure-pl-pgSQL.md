@@ -92,7 +92,24 @@ $$ language plpgsql;
 select f_multiply_together(3,5,2);
 select f_multiply_together(12,4,9,8,1,333,1,87,5,2);
 ```
-
+```
+CREATE OR REPLACE FUNCTION investment_calculator(
+    IN v_amount numeric, IN v_interest numeric,
+    IN v_years int)
+RETURNS numeric AS
+$$
+  DECLARE
+    v_sum   ALIAS FOR $1;
+    v_result  numeric := 0;
+  BEGIN
+    v_result := v_amount
+     * pow(1 + v_interest, v_years);
+    RETURN v_result;
+  END;
+$$ LANGUAGE 'plpgsql';
+SELECT investment_calculator(1000, 0.1, 2);
+```
+We can name those parameters passed to a function and use them directly instead of using $1, and $2. What is also possible is to use aliases. v_sum can be used just like v_amount, so the effect of an alias and a named parameter is pretty much the same from a coding standpoint.
 #### Variadic unnest
 * https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS
 * https://www.postgresonline.com/journal/index.php?/archives/406-VARIADIC-Unnest.html
