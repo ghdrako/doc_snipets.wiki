@@ -19,3 +19,10 @@ The following options are available and are shipped along with the PostgreSQL co
 * PL/Perl and PL/PerlU
 * PL/Python
 * PL/Tcl and PL/TclU
+
+### trusted/untrasted language
+The idea is that a trusted language is restricted to the very core of the language, therefore, it is not possible to do the following:
+* Include libraries
+* Open network sockets
+* Perform system calls of any kind, which would include opening files
+Perl offers something called taint mode, which is used to implementacja this feature in PostgreSQL. Perl will automatically restrict itself to trusted mode and error out if a security violation is about to happen. In untrusted mode, everything is possible; therefore, only the superuser is allowed to run untrusted code.If you want to run trusted as well as untrusted code, you have to activate both languages, that is, plperl and plperlu (pltcl and pltclu, respectively).
