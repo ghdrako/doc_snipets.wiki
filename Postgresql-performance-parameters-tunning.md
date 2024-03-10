@@ -245,3 +245,9 @@ Once you have made sure that JIT is available, the following configuration param
                                   # -1 disables
 ```
 `jit_above_cost` means that JIT is only considered if the expected cost is at least 100,000 units.
+
+* running queries
+```
+SET jit TO off;
+SET jit TO on;
+```
