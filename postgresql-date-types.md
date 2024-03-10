@@ -14,6 +14,7 @@ select DATE(CURRENT_TIMESTAMP);
 select CURRENT_TIMESTAMP::date;
 ```
 #### Extract from date
+* https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-EXTRACT
 
 ```
 select date::date, 
