@@ -12,7 +12,7 @@ Terminology:
 * Replication Set - a collection of tables
 
 Architectural details:
-* pglogical works on a per-database level, not whole server level like physical streaming replication
+* pglogical works on a **per-database level**, not whole server level like physical streaming replication
 * One Provider may feed multiple Subscribers without incurring additional disk write overhead
 * One Subscriber can merge changes from several origins and detect conflict between changes with automatic and configurable conflict resolution (some, but not all aspects required for multi-master).
 * Cascading replication is implemented in the form of changeset forwarding.
