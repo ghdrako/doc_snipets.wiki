@@ -1,3 +1,7 @@
+
+* https://dzone.com/articles/logging-and-monitoring-in-a-docker-environment
+
+
 Containers write logs to the console (``stdout/stderr``). Docker then uses a **logging driver** to export container logs to chosen
 destinations. Due to the transient nature of Docker workloads, we should use log drivers to export the logs into a particular place and store and persist it.
 
