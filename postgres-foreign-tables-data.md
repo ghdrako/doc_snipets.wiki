@@ -1,5 +1,7 @@
 * https://www.postgresql.org/docs/current/ddl-foreign-data.html
 * https://www.postgresql.org/docs/current/sql-createforeigntable.html
+* https://wiki.postgresql.org/wiki/Foreign_data_wrappers
+
 List 
 ```
 \detr
