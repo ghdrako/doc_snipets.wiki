@@ -1,6 +1,8 @@
 * https://www.postgresql.org/docs/current/ddl-foreign-data.html
 * https://www.postgresql.org/docs/current/sql-createforeigntable.html
 * https://wiki.postgresql.org/wiki/Foreign_data_wrappers
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-postgres_fdw-file_fdw
+
 
 List 
 ```
