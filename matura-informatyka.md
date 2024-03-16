@@ -3,6 +3,7 @@
 * https://www.korepetycjezinformatyki.pl/baza-wiedzy/
 
 #### Arkusze
+* https://kursmaturainformatyka.pl/pl/blog/jak_wyglada_matura_z_informatyki_2023
 * https://arkusze.pl/informatyka-matura-poziom-rozszerzony/
 * https://cke.gov.pl/egzamin-maturalny/egzamin-w-starej-formule/arkusze/
 * https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/Informator_EM2023_informatyka.pdf
