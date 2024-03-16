@@ -81,4 +81,4 @@ Operator | Description | Example | Result
 <element | is contained by | ``42 <@ int4range(1,7)`` | f
 && | overlap (have points in common) | ``int8range(3,7) && int8range(4,12)`` | t
 << | strictly left of | ``int8range(1,10) << int8range(100,110)`` | t
->> |strictly right of | ``int8range(50,60) >> int8range(20,30)`` | t
+`>>` |strictly right of | ``int8range(50,60) >> int8range(20,30)`` | t
