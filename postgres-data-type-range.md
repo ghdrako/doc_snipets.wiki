@@ -68,11 +68,11 @@ INSERT INTO t_price_range (product_name, price, price_range)
 SELECT 17 <@ '[10, 19]'::int4range;
 ```
 Operator | Description | Example | Result
---- | --- | --- | - -- 
+--- | --- | --- | --- 
 = | equal | ``int4range(1,5) = '[1,4]'::int4range`` | t
 <> | not equal | ``numrange(1.1,2.2) <> numrange(1.1,2.3)`` | t
 < | less than | ``int4range(1,10) < int4range(2,3)`` | t
-> | greater than | ``int4range(1,10) > int4range(1,5)`` | t
+`> | greater than | ``int4range(1,10) > int4range(1,5)`` | t
 <= | less than or equal | ``numrange(1.1,2.2) <= numrange(1.1,2.2)`` | t
 >= | greater than or equal | ``numrange(1.1,2.2) >= numrange(1.1,2.0)`` | t
 @> | contains range | ``int4range(2,4) @> int4range(2,3)`` | t
