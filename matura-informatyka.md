@@ -9,7 +9,7 @@
 * https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/Informator_EM2023_informatyka.pdf
 * https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Materialy/Zbiory_zadan/Matura_Zbi%C3%B3r_zada%C5%84_Informatyka.pdf
 * https://binarnie.pl/microsfot-excel-a-matura-informatyki/
-* https://binarnie.pl/maturazinformatyki/
+* https://www.iws.edu.pl/ark/a_art
 #### Teoria
 * https://www.korepetycjezinformatyki.pl/teoria-z-informatyki/
 
