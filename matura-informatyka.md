@@ -1,14 +1,14 @@
 
 * https://www.korepetycjezinformatyki.pl/pewniaki-maturalne-informatyka/
 * https://www.korepetycjezinformatyki.pl/baza-wiedzy/
-
+* https://binarnie.pl/maturazinformatyki/
 #### Arkusze
 * https://kursmaturainformatyka.pl/pl/blog/jak_wyglada_matura_z_informatyki_2023
 * https://arkusze.pl/informatyka-matura-poziom-rozszerzony/
 * https://cke.gov.pl/egzamin-maturalny/egzamin-w-starej-formule/arkusze/
 * https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/Informator_EM2023_informatyka.pdf
 * https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Materialy/Zbiory_zadan/Matura_Zbi%C3%B3r_zada%C5%84_Informatyka.pdf
-
+* https://binarnie.pl/microsfot-excel-a-matura-informatyki/
 #### Teoria
 * https://www.korepetycjezinformatyki.pl/teoria-z-informatyki/
 
