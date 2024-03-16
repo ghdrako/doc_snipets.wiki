@@ -16,3 +16,4 @@
 #### Python
 * https://www.korepetycjezinformatyki.pl/matura-z-informatyki-dlaczego-python-jest-najlepszym-wyborem/
 * https://www.korepetycjezinformatyki.pl/przydatne-funkcje-w-jezyku-python/
+* https://www.korepetycjezinformatyki.pl/python/
