@@ -8,6 +8,10 @@ Extensions are mainly managed by three SQL statements: ``CREATE EXTENSION, DROP 
 
 #### Creating own extension
 * https://www.postgresql.org/docs/current/static/extend-pgxs.html
+
+Extension in Zig:
+* https://github.com/xataio/pgzx
+
 ```
 CREATE EXTENSION [ IF NOT EXISTS ] extension_name  
    [ WITH ] [ SCHEMA schema_name ]  
