@@ -77,8 +77,8 @@ Operator | Description | Example | Result
 `>=` | greater than or equal | ``numrange(1.1,2.2) >= numrange(1.1,2.0)`` | t
 @> | contains range | ``int4range(2,4) @> int4range(2,3)`` | t
 @> | contains element | ``'[2011-01-01,2011-03-01)'::tsrange @> '2011-01-10'::timestamp`` | t
-<@range | is contained by | ``int4range(2,4) <@ int4range(1,7)`` | t
-<element | is contained by | ``42 <@ int4range(1,7)`` | f
+<@ | range is contained by | ``int4range(2,4) <@ int4range(1,7)`` | t
+< | element is contained by | ``42 <@ int4range(1,7)`` | f
 && | overlap (have points in common) | ``int8range(3,7) && int8range(4,12)`` | t
 << | strictly left of | ``int8range(1,10) << int8range(100,110)`` | t
 `>>` |strictly right of | ``int8range(50,60) >> int8range(20,30)`` | t
