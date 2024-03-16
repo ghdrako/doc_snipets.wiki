@@ -9,6 +9,7 @@
 * https://www.korepetycjezinformatyki.pl/matura-z-informatyki-2021-zmiany-w-podstawie-programowej/
 
 #### Excel
+* https://www.korepetycjezinformatyki.pl/arkusz-kalkulacyjny/
 * https://www.korepetycjezinformatyki.pl/wykresy-w-excelu-tego-spodziewaj-sie-tez-na-maturze-z-informatyki/
 
 #### Python
