@@ -12,6 +12,11 @@ Extensions are mainly managed by three SQL statements: ``CREATE EXTENSION, DROP 
 Extension in Zig:
 * https://github.com/xataio/pgzx
 
+Extension in Rust:
+* https://github.com/pgcentralfoundation/pgrx
+* https://tembo.io/blog/postgres-extension-in-rust-pgmq
+* https://docs.rs/pgx/latest/pgx/
+
 ```
 CREATE EXTENSION [ IF NOT EXISTS ] extension_name  
    [ WITH ] [ SCHEMA schema_name ]  
