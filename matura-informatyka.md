@@ -1,4 +1,5 @@
 * https://www.korepetycjezinformatyki.pl/pewniaki-maturalne-informatyka/
+* https://www.korepetycjezinformatyki.pl/baza-wiedzy/
 #### Teoria
 * https://www.korepetycjezinformatyki.pl/teoria-z-informatyki/
 
