@@ -4,6 +4,9 @@
 
 #### Arkusze
 * https://arkusze.pl/informatyka-matura-poziom-rozszerzony/
+* https://cke.gov.pl/egzamin-maturalny/egzamin-w-starej-formule/arkusze/
+* https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/Informator_EM2023_informatyka.pdf
+* https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Materialy/Zbiory_zadan/Matura_Zbi%C3%B3r_zada%C5%84_Informatyka.pdf
 
 #### Teoria
 * https://www.korepetycjezinformatyki.pl/teoria-z-informatyki/
