@@ -42,5 +42,6 @@
 * https://www.korepetycjezinformatyki.pl/przydatne-funkcje-w-jezyku-python/
 * https://www.korepetycjezinformatyki.pl/python/
 * https://github.com/abixadamj/matura-inf-2019-rozszerzona
+* https://www.youtube.com/watch?v=lg4Ttk10OcA - odczyt pliku
 #### C++
 * https://github.com/Rytchet/matura2018
