@@ -31,6 +31,7 @@
 * https://www.korepetycjezinformatyki.pl/matura-z-informatyki-2021-zmiany-w-podstawie-programowej/
 * https://www.w3schools.com/sql/trysql.asp?filename=trysql_asc
 #### Excel
+* https://www.youtube.com/playlist?list=PLKmH7u1gA9hr0U59uCEDhr_G2Yn2yV0M5 kurs excel do matury
 * https://www.korepetycjezinformatyki.pl/arkusz-kalkulacyjny/
 * https://www.korepetycjezinformatyki.pl/wykresy-w-excelu-tego-spodziewaj-sie-tez-na-maturze-z-informatyki/
 * https://www.korepetycjezinformatyki.pl/tabele-przestawne-w-excelu/
