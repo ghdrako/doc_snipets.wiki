@@ -82,3 +82,42 @@ Operator | Description | Example | Result
 && | overlap (have points in common) | ``int8range(3,7) && int8range(4,12)`` | t
 << | strictly left of | ``int8range(1,10) << int8range(100,110)`` | t
 `>>` |strictly right of | ``int8range(50,60) >> int8range(20,30)`` | t
+
+#### Multirange
+A multirange consists of one or more ranges packed together in a single column.
+
+```
+test=# SELECT int4multirange('{(10, 20), (30, 40)}');
+  int4multirange
+-------------------
+ {[11,20),[31,40)}
+(1 row)
+test=# SELECT 33 <@ int4multirange('{(10, 20), (30, 40)}');
+ ?column?
+----------
+ t
+(1 row)
+test=# SELECT 25 <@ int4multirange('{(10, 20), (30, 40)}');
+ ?column?
+----------
+ f
+(1 row)
+```
+The contains operator (<@) works normally. We can also see that those ranges are simply passed to PostgreSQL as an ordinary array.
+Of course, we can also check whether ranges overlap with multiranges:
+```
+test=# SELECT int4multirange('{(10, 20), (30, 40)}')
+    && int4range(18, 32);
+ ?column?
+----------
+ t
+(1 row)
+```
+
+```
+test=# SELECT int4multirange('{(10, 20), (15, 30)}');
+ int4multirange
+----------------
+ {[11,30)}
+```
+ The database engine has figured out that those ranges are actually one. It folded those ranges into one big range.
