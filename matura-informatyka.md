@@ -5,8 +5,10 @@
 #### Materiały
 * https://github.com/wernexnrs/MATURA-INFORMATYKA
 * https://github.com/sszczep/Niezbednik-Maturzysty-Informatyka/tree/master/_notes/algorytmy
+* https://github.com/JakubSamulski/algorytmy_matura?tab=readme-ov-file
 #### Arkusze
 * https://github.com/Chr1skyy/Matura-Informatyka - z rozwiazaniami
+* https://github.com/breftejk/Matura-Informatyka - z rozwiazaniami
 * https://kursmaturainformatyka.pl/pl/blog/jak_wyglada_matura_z_informatyki_2023
 * https://arkusze.pl/informatyka-matura-poziom-rozszerzony/
 * https://cke.gov.pl/egzamin-maturalny/egzamin-w-starej-formule/arkusze/
