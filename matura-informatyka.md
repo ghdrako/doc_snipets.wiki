@@ -5,6 +5,7 @@
 #### Materiały
 * https://github.com/wernexnrs/MATURA-INFORMATYKA
 #### Arkusze
+* https://github.com/Chr1skyy/Matura-Informatyka - z rozwiazaniami
 * https://kursmaturainformatyka.pl/pl/blog/jak_wyglada_matura_z_informatyki_2023
 * https://arkusze.pl/informatyka-matura-poziom-rozszerzony/
 * https://cke.gov.pl/egzamin-maturalny/egzamin-w-starej-formule/arkusze/
