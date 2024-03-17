@@ -2,6 +2,8 @@
 * https://www.korepetycjezinformatyki.pl/pewniaki-maturalne-informatyka/
 * https://www.korepetycjezinformatyki.pl/baza-wiedzy/
 * https://binarnie.pl/maturazinformatyki/
+#### Materiały
+* https://github.com/wernexnrs/MATURA-INFORMATYKA
 #### Arkusze
 * https://kursmaturainformatyka.pl/pl/blog/jak_wyglada_matura_z_informatyki_2023
 * https://arkusze.pl/informatyka-matura-poziom-rozszerzony/
