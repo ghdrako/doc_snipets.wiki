@@ -4,6 +4,7 @@
 * https://binarnie.pl/maturazinformatyki/
 #### Materiały
 * https://github.com/wernexnrs/MATURA-INFORMATYKA
+* https://github.com/sszczep/Niezbednik-Maturzysty-Informatyka/tree/master/_notes/algorytmy
 #### Arkusze
 * https://github.com/Chr1skyy/Matura-Informatyka - z rozwiazaniami
 * https://kursmaturainformatyka.pl/pl/blog/jak_wyglada_matura_z_informatyki_2023
@@ -32,3 +33,6 @@
 * https://www.korepetycjezinformatyki.pl/matura-z-informatyki-dlaczego-python-jest-najlepszym-wyborem/
 * https://www.korepetycjezinformatyki.pl/przydatne-funkcje-w-jezyku-python/
 * https://www.korepetycjezinformatyki.pl/python/
+* https://github.com/abixadamj/matura-inf-2019-rozszerzona
+#### C++
+* https://github.com/Rytchet/matura2018
