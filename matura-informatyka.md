@@ -43,5 +43,6 @@
 * https://www.korepetycjezinformatyki.pl/python/
 * https://github.com/abixadamj/matura-inf-2019-rozszerzona
 * https://www.youtube.com/watch?v=lg4Ttk10OcA - odczyt pliku
+* https://www.youtube.com/watch?v=d2d1-qNsYZY&list=PLOYHgt8dIdoyhR1aXfcpVJvD_csTj5AFf - dane w roznych systemach liczbowych z plikow
 #### C++
 * https://github.com/Rytchet/matura2018
