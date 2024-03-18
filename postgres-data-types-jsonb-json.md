@@ -110,8 +110,7 @@ select jsonb_pretty(data)
 * ``->`` operator will help us to find a subtree and return this part.
 * `->>` operator help return Real value without enclosed as json document
 * ``jsonb_each`` function will loop over the subtree and return all elements as a composite type (the record data type).
-
-
+* jsonb_each_text function will do loop over the subtree and extract text. 
 
 ```
 create table post_json (jsondata jsonb);
