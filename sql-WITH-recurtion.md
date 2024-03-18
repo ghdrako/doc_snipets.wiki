@@ -1,3 +1,5 @@
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-with-recurtion-graph
+
 A recursive query is made up of two parts: the base case and the recursive case. The base case is where we want to start our query. The recursive case is the “loop” that will continue to run until some endpoint is reached.
 ```
 WITH RECURSIVE {name} AS (
