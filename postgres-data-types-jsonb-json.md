@@ -107,6 +107,9 @@ select jsonb_pretty(data)
 ```
 * ``@>`` operator reads contains and implements JSON searches, with support from a specialized GIN index if one has been created. 
 * ``jsonb_pretty()`` function does what we can expect from its name, and the query returns magic.cards rows that match the JSON criteria for given type, artist and colors key, all as a pretty printed JSON document.
+* ``->`` operator will help us to find a subtree and return this part.
+* `->>` operator help return Real value without enclosed as json document
+* ``jsonb_each`` function will loop over the subtree and return all elements as a composite type (the record data type).
 
 
 
