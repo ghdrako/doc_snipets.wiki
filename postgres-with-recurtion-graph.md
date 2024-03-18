@@ -1,3 +1,5 @@
+* https://github.com/ghdrako/doc_snipets/wiki/sql-WITH-recurtion
+
 #### Postgres recursion
 Recursively return numbers and a string concatenation
 ```
