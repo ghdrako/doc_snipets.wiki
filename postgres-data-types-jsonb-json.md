@@ -7,7 +7,7 @@
 
 Use jsonb format. Json is only for backward compatibility. Many functions and operators only exist for the binary representation. An example of such a function is jsonb_pretty, which improves the readability of the data. 
 #### Displaying and creating JSON documents
-* ``row_to_json`` function turn every row into one JSON document.
+* ``row_to_json`` function turn every rów into one JSON document .
 Often, we want the
 ``` 
 VALUES (1, 2, 3), (4, 5, 6);
@@ -23,6 +23,7 @@ SELECT row_to_json(x)
  {"column1":1,"column2":2,"column3":3}
  {"column1":4,"column2":5,"column3":6}
 ```
+* ``json_agg`` function turn entire set into one JSON document
 ```
 create table js(id serial primary key, extra jsonb);
 insert into js(extra) 
