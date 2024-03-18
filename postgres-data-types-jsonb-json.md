@@ -25,6 +25,64 @@ SELECT row_to_json(x)
 ```
 * ``json_agg`` function turn entire set into one JSON document
 ```
+SELECT json_agg(x) FROM (VALUES (1, 2, 3), (4, 5, 6)) AS x; 
+                 json_agg
+------------------------------------------
+ [{"column1":1,"column2":2,"column3":3}, +
+  {"column1":4,"column2":5,"column3":6}]
+(1 row)
+```
+* jsonb_pretty function helps us to properly format the output
+```
+SELECT jsonb_pretty(json_agg(x)::jsonb)
+    FROM   (VALUES (1, 2, 3), (4, 5, 6)) AS x;
+    jsonb_pretty
+-----------------------
+ [                    +
+     {                +
+         "column1": 1,+
+         "column2": 2,+
+         "column3": 3 +
+     },               +
+     {                +
+         "column1": 4,+
+         "column2": 5,+
+         "column3": 6 +
+     }                +
+ ]
+(1 row)
+```
+Keep in mind, the + symbols are again injected by psql and are not present in the result set sent by the database.
+```
+#### Turn json document into sql row
+* ``json_populate_record`` function helps us to map suitable JSON to the table:
+```
+CREATE TABLE t_json (x int, y int);
+SELECT *
+    FROM json_populate_record(NULL::t_json, '{"x":54,"y":65}');
+ x  | y
+----+----
+ 54 | 65
+(1 row)
+```
+The trick is to pass NULL as a parameter and cast it to the name of the table we want to map the document to, which is really powerful. If you have a table that matches your JSON document, at least partially, you are mostly done. It is really easy to insert data under those circumstances:
+```
+test=# INSERT INTO t_json
+    SELECT *
+    FROM  json_populate_record(NULL::t_json, 
+         '{"x":54,"y":65}');
+INSERT 0 1
+Here is proof that the data has been added:
+
+test=# SELECT * FROM t_json;
+ x  | y
+----+----
+ 54 | 65
+(1 row)  
+```
+#### Accessing a JSON document
+ 
+```
 create table js(id serial primary key, extra jsonb);
 insert into js(extra) 
  values ('[1, 2, 3, 4]'), 
