@@ -43,6 +43,8 @@ FROM    x;
 ^Cancel request sent
 ERROR:  canceling statement due to user request
     ß runs forever, we have to quit
+
+
 test=# WITH RECURSIVE x(n) AS (
     SELECT  1 AS n
     UNION
