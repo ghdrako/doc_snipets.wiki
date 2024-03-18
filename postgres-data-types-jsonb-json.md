@@ -53,7 +53,7 @@ SELECT jsonb_pretty(json_agg(x)::jsonb)
 (1 row)
 ```
 Keep in mind, the + symbols are again injected by psql and are not present in the result set sent by the database.
-```
+
 #### Turn json document into sql row
 * ``json_populate_record`` function helps us to map suitable JSON to the table:
 ```
