@@ -25,3 +25,6 @@ You can explicitly list the aggregates you want:
    WHERE country IN ('USA', 'Canada', 'Iran', 'Oman')
    GROUP BY GROUPING SETS ( (), region, country);
 ```
+
+The hash-based version (**MixedAggregate**) is faster then **GroupAggregate** to and is favored by the optimizer if there is enough memory to keep the hash needed for MixedAggregatein memory.
+ 
