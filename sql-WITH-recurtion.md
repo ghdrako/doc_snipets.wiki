@@ -61,6 +61,29 @@ START WITH
 CONNECT BY
         arg2 = PRIOR arg1
 ```
+#### Postgres recursion
+Recursively return numbers and a string concatenation
+```
+WITH RECURSIVE x(n) AS (
+    SELECT  1 AS n, 'a'::text AS dummy
+    UNION ALL
+    SELECT  n + 1, dummy || 'a'
+    FROM    x
+    WHERE   n < 5
+)
+SELECT
+FROM    x;
+ n | dummy
+---+-------
+ 1 | a
+ 2 | aa
+ 3 | aaa
+ 4 | aaaa
+ 5 | aaaaa
+(5 rows)
+```
+The SELECT statement before UNION ALL represents the **start/init condition of the recursion**. The part after contains **recursive call, and a condition to terminate.**
+
 #### Postgres Graph Database
 * https://www.dylanpaulus.com/posts/postgres-is-a-graph-database/
 To store a graph in Postgres we only need to create two tables: nodes and edges. The nodes table will store information about each entity, while the edges table will store information about the relationships between entities.
