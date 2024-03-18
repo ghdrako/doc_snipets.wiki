@@ -71,7 +71,7 @@ JOIN friend_of_friend ON nodes.id = friend_of_friend.next_node;
 ```
 In our example we want to start our query with Bob’s friends, so we find the edges where Bob (id: 1) is the previous_node. Then in the recursive case we continually join the edges table to itself until we reach the end of Bob’s graph (eg. when we reach friend_of_friend.next_node = NULL). Finally outside our recursive query we bring it all together. We need to query the nodes that are associated with the edges from the recursive query so we can get each of Bob’s friends’ names.
 
-#### Example PostgreSQL
+#### Example PostgreSQL (employee and manager) 
 ```
 SHOW search_path;
 SET search_path = cte_rec;
