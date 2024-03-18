@@ -1,6 +1,6 @@
 * https://github.com/ghdrako/doc_snipets/wiki/sql-WITH-recurtion
 
-#### Postgres recursion
+#### simple recursion
 Recursively return numbers and a string concatenation
 ```
 WITH RECURSIVE x(n) AS (
@@ -22,6 +22,42 @@ FROM    x;
 (5 rows)
 ```
 The SELECT statement before UNION ALL represents the **start/init condition of the recursion**. The part after contains **recursive call, and a condition to terminate.**
+
+#### UNION versus UNION ALL
+
+In any recursion, loops can happen. The problem is that if the loop is infinite, your query will not terminate and will run forever.
+
+UNION prevents such loops by preventing repeated calls using the same parameters.
+This difference is really important because it can protect us from bugs in the data by just skipping over instead of entering an infinite loop.
+
+```
+test=# WITH RECURSIVE x(n) AS (
+    SELECT  1 AS n
+    UNION ALL
+    SELECT  n
+    FROM    x
+    WHERE   n < 5
+)
+SELECT
+FROM    x;
+^Cancel request sent
+ERROR:  canceling statement due to user request
+    ß runs forever, we have to quit
+test=# WITH RECURSIVE x(n) AS (
+    SELECT  1 AS n
+    UNION
+    SELECT  n
+    FROM    x
+    WHERE   n < 5
+)
+SELECT
+FROM    x;
+ --
+ 1
+(1 row)
+```
+The first query never returns because we did not increment n, which leads to an identical recursive call. The second query exits quickly and returns just one row because PostgreSQL figures that it has seen those values before and can therefore terminate the recursion.
+ 
 
 #### Postgres Graph Database
 * https://www.dylanpaulus.com/posts/postgres-is-a-graph-database/
