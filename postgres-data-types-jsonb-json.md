@@ -32,7 +32,7 @@ SELECT json_agg(x) FROM (VALUES (1, 2, 3), (4, 5, 6)) AS x;
   {"column1":4,"column2":5,"column3":6}]
 (1 row)
 ```
-* jsonb_pretty function helps us to properly format the output
+* ``jsonb_pretty`` function helps us to properly format the output
 ```
 SELECT jsonb_pretty(json_agg(x)::jsonb)
     FROM   (VALUES (1, 2, 3), (4, 5, 6)) AS x;
