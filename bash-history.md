@@ -22,7 +22,19 @@ ctrl+G | Exit a crtl+R search
 5. If you accidentally skip backward past the command you wanted, `CTRL + SHIFT + R` will search forward to the next-most-recent match.
 
 
+#### Prepending a command to something in your history
+The `!!` command will execute the last command you ran, but with some other command in front of it.
+```
+apt-get install nginx # fails with a permission error
+sudo !!
+# this is the command that runs:
+sudo apt-get install nginx
+```
+After that previous command fails due to a lack of permissions, simply running sudo !! will rerun it with sudo prepended to the beginning
 
+##### Jumping to the beginning or end of the current line
+* `CTRL + A` - jump to the beginning of a line when editing,
+* `CTRL + E` - jump back to the end of a line
 
 
 * ``history``: This is a Bash command that allows you to view
