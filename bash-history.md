@@ -53,6 +53,9 @@ cat /dev/null > ~/.bash_history # clear file
 * HISTSIZE controls the maximum history kept in memory
 * HISTFILESIZE controls the maximum size of the history file that’s saved between shell sessions
 
+If you want to increase the amount of history that Bash keeps, increase both of the preceding in
+your shell’s configuration file.
+
 #### HISTSIZE
 ```
 $ echo $HISTSIZE
