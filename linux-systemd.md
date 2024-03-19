@@ -30,11 +30,21 @@ definitions for system startup services and those in ``/etc`` are for the servic
 * ```/run/systemd/system/```      Systemd unit files created at run time. This directory takes precedence over the directory with installed service unit files.
 * ```/etc/systemd/system/```      Systemd unit files created by systemctl enable as well as unit files added for extending a service. This directory takes precedence over the directory with runtime unit files.
 
+
+The two tools is use to interact with systemd are:
+* `systemctl`: Controls services (called ‘units’ in systemd nomenclature)
+* `journalctl`: Lets you work with system logs
+
+
 ### systemctl
 
 The systemctl utility is for controlling systemd
 
 #### Command:
+* `systemctl start <service>`: starts a service.
+* `systemctl stop <service>`: stops a service.
+* `systemctl restart <service>`: restarts a service.
+* `systemctl status <service>`: displays the current status of a service.
 
 * ``enable`` - start automatically on boot (when the system enters multi-user mode). Creates a symbolic link from our unit file to ``/etc/systemd/system/multi-user.target.wants/my-daemon.service``. ``multi-user.target`` was the target we specified in the unit file. So when the system reaches the multi-user level, systemd will start all services in that directory. Its define in configuration:
 ```
