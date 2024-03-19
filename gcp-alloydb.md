@@ -4,3 +4,4 @@ The Citus team also had a columnar data storage extension that's finally more pr
 Aurora Postgres and AlloyDB are fundamentally the same thing and involve taking the "top" portion of actual PostgreSQL (wire protocol, parser, query planner, etc) and attaching it to their own rebuilt storage layer. Since storage is the bottleneck, they can scale that out using their cloud architecture and make it seamless to the DB compute layer on top. Other open-source databases like Yugabyte also follow this approach with their own data layer implementation to add distribution and replication.
 
 https://cloud.google.com/alloydb/pricing
+https://cloud.google.com/alloydb/docs/columnar-engine/about
