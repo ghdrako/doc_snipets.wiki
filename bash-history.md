@@ -14,6 +14,14 @@ ctrl+R | Search for commands in your bash history
 ctrl+O | Run a command you found using a ctrl+R search
 ctrl+G | Exit a crtl+R search
 
+#### Searching through shell history
+1.  Press `CTRL + R` to invoke `reverse-i-search`.
+2. Type a part of the command you are looking for.
+3. Your shell will try to match the characters you type against your command history and come up with the closest, most recent match.
+4. Repeatedly press `CTRL + R` to step through the history. Press `ENTER` to select a command or `Esc` to exit this mode.
+5. If you accidentally skip backward past the command you wanted, `CTRL + SHIFT + R` will search forward to the next-most-recent match.
+
+
 
 
 
