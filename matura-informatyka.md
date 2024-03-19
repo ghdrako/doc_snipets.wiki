@@ -33,6 +33,7 @@
 * https://www.w3schools.com/sql/trysql.asp?filename=trysql_asc
 #### Excel
 * https://www.youtube.com/watch?v=cu3hCP27vMg&list=PLpEP9TjZ__-Fz_WgMlHaQTyfx2DzQcEeo
+* https://www.youtube.com/watch?v=DLeFmbbfvoI  - licz.jezeli licz.warunki
 * https://www.youtube.com/playlist?list=PLKmH7u1gA9hr0U59uCEDhr_G2Yn2yV0M5 kurs excel do matury
 * https://www.korepetycjezinformatyki.pl/arkusz-kalkulacyjny/
 * https://www.korepetycjezinformatyki.pl/wykresy-w-excelu-tego-spodziewaj-sie-tez-na-maturze-z-informatyki/
