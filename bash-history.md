@@ -50,6 +50,8 @@ cat /dev/null > ~/.bash_history # clear file
 ```
 
 ### Configuring Bash history settings with .bashrc
+* HISTSIZE controls the maximum history kept in memory
+* HISTFILESIZE controls the maximum size of the history file that’s saved between shell sessions
 
 #### HISTSIZE
 ```
