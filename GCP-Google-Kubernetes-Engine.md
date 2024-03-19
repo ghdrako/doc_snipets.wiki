@@ -1,3 +1,5 @@
+* https://www.youtube.com/watch?v=sDsWmdMniNs
+
 GKE is a management platform based on an open source orchestration protocol of the
 same name (Kubernetes) that essentially groups together your containers for easier
 discovery, tracking, debugging, and overall management.
