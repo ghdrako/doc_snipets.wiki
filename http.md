@@ -58,3 +58,8 @@ In other words, the 404 status code alone (without more context about the applic
 
 
 * [Server error responses](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (500 – 599)
+
+### HTTP versions
+* HTTP/1.0 and HTTP/1.1
+* HTTP/2
+* HTTP/3 and QUIC
