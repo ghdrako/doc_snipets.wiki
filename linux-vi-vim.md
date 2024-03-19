@@ -19,3 +19,29 @@
 * u – undo the last change.
 * CTRL+R – redo.
 * nX – where n is a number and X is a command, will execute X n times. For example, 3dd will delete three lines.
+
+
+#### Vim configuration
+```
+$cat $HOME/.vimrc:
+"This breaks compatibility with vi, saying that we want to use the
+benefits of vim
+set nocompatible
+" Enable syntax highlighting
+syntax on
+" Increase the command history to be very big
+set history=10000
+" Indent based on the previous line
+set autoindent
+" Make it so searches wrap around at the end of the file
+set wrapscan
+" Show the current mode in the command line
+set showmode
+" Displays partial commands in the last line
+set showcmd
+" Highlight searches
+set hlsearch
+" Use case insensitive search
+set ignorecase
+" Don't use case insensitive search use when using capital letters
+```
