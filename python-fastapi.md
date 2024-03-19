@@ -1,3 +1,8 @@
+FastAPI login in json: https://www.sheshbabu.com/posts/fastapi-structured-json-logging/
+
+
+
+
 * The FastAPI framework: pip install fastapi
 * The Uvicorn web server: pip install uvicorn
 * The HTTPie text web client: pip install httpie
