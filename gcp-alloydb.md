@@ -6,3 +6,4 @@ Aurora Postgres and AlloyDB are fundamentally the same thing and involve taking 
 * https://cloud.google.com/alloydb/pricing
 * https://cloud.google.com/alloydb/docs/columnar-engine/about
 * https://cloud.google.com/alloydb/docs/omni/omni-cli
+* https://cloud.google.com/alloydb/docs/cluster-create#gcloud
