@@ -115,3 +115,78 @@ Two common label options are topology.kubernetes.io/zone and kubernetes.io/hostn
 * kubernetes.io/hostname: Pods will be scheduled on the same hostname as a Pod that matches the expression.
 
 For podAntiAffinity, the opposite is true: Pods will not be scheduled in the same domain as the Pods that match the expression.
+
+```
+apiVersion: apps/v1
+kind: Deployment
+... 
+ spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: „{{ metadata_name }}”
+          matchLabelKeys:
+            - version
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: „{{ metadata_name }}”
+          matchLabelKeys:
+            - version
+Zdecydowanie brakowało rozkładania podow po zonach
+--
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: 
+  name: „{{ metadata_name }}”
+  namespace: „{{ metadata_namespace }}”
+spec: 
+  scaleTargetRef: 
+    apiVersion: apps/v1
+    kind: Deployment
+    name: „{{ metadata_name }}”
+  minReplicas: 2
+  maxReplicas: 10
+lościi:
+  scaleDown:
+    stabilizationWindowSeconds: 300
+    policies:
+    - type: Percent
+      value: 100
+      periodSeconds: 15 # nie znam specyfiki tej aplikacji ale czy mozliwosc zeskalowania do minimum nie jest zbyt brytalna ?
+  scaleUp:
+    stabilizationWindowSeconds: 60
+    policies:
+    - type: Percent
+      value: 100
+      periodSeconds: 15.   
+    - type: Pods
+      value: 2                  #przy zaproponowanych wartosciach policy po podach imo zbedne bo na start 100% z minReplicas to 2, a skoro select masz max to zawsze 100% aktualnej ilości jest wybierane
+      periodSeconds: 15
+    selectPolicy: Max
+  metrics: 
+  - type: Resource # zastanawial bym się nad uzyciem ContainerResource w celu analizy tylko kontenera aplikacji bez istio
+    resource: 
+      name: cpu
+      target: 
+        type: Utilization
+        averageUtilization: 80 
+-- 
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: 
+  name: „{{ metadata_name }}”
+  namespace: „{{ metadata_namespace }}”
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: „{{ metadata_name }}”
+PDB zdecydowanie potrzebne jest nam
+ 
+```
