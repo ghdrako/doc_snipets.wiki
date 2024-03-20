@@ -102,7 +102,7 @@ you should see that the Pod has been scheduled to the same
 node as the Pod named nginx
 
 #### topologyKey
-
+* https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
 Required as part of a affinity.podAffinity or affinity.podAntiAffinity spec section, the topologyKey field is used by the scheduler to determine the domain for Pod placement.
 
 The topologyKey domain is used to determine relative placement of the Pods being scheduled relative to the Pods identified by the ...labelSelector.matchExpressions section.
