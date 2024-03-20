@@ -2,7 +2,7 @@
 * https://www.densify.com/kubernetes-autoscaling/kubernetes-affinity/
 
 
-#### Pod affinity
+### Pod affinity
 
 Setting hard rules for the Pod to be scheduled to a node based on its name or label doesn’t suffice. Instead of alienating a Pod if a node is not present, affinity provides a **more flexible ruleset**, so applications can be **scheduled to a cluster environment that is constantly changing**.
 
@@ -87,7 +87,7 @@ Czyli pod ma byc uruchomiony na node z linux i fajnie by bylo jakby mial ssd ale
 
 The preferred attribute is optional for the scheduler. If there isn’t a node that matches this preference, then the Pod will still be scheduled. Also, you can specify a weight between 1 and 100 for each preferred rule, which the scheduler evaluates based on the total weight, based on the score of other priority functions for the node. Nodes with the highest total score will be prioritized.
 
-#### inter-Pod affinity
+### inter-Pod affinity
 In the same vein as node affinity is inter-Pod affinity, which is the
 preference for a node based on other Pods that are already on
 that node. To put it in simpler terms, if a Pod already exists on
