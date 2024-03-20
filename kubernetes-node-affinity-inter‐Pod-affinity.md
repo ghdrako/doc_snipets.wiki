@@ -1,5 +1,6 @@
 * https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 * https://www.densify.com/kubernetes-autoscaling/kubernetes-affinity/
+* https://kubernetes.io/docs/reference/labels-annotations-taints/
 
 
 ### Pod affinity
@@ -99,3 +100,18 @@ to that same node (the node with the nginx Pod on it)
 Just after you schedule the Pod,
 you should see that the Pod has been scheduled to the same
 node as the Pod named nginx
+
+#### topologyKey
+
+Required as part of a affinity.podAffinity or affinity.podAntiAffinity spec section, the topologyKey field is used by the scheduler to determine the domain for Pod placement.
+
+The topologyKey domain is used to determine relative placement of the Pods being scheduled relative to the Pods identified by the ...labelSelector.matchExpressions section.
+
+With podAffinity, a Pod will be scheduled in the same domain as the Pods that match the expression.
+
+Two common label options are topology.kubernetes.io/zone and kubernetes.io/hostname. Others can be found in the Kubernetes [Well-Known Labels, Annotations and Taints](https://kubernetes.io/docs/reference/labels-annotations-taints/) documentation.
+
+* topology.kubernetes.io/zone: Pods will be scheduled in the same zone as a Pod that matches the expression.
+* kubernetes.io/hostname: Pods will be scheduled on the same hostname as a Pod that matches the expression.
+
+For podAntiAffinity, the opposite is true: Pods will not be scheduled in the same domain as the Pods that match the expression.
