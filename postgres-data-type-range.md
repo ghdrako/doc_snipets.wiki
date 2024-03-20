@@ -3,6 +3,11 @@
 * https://www.postgresql.org/docs/current/functions-range.html
 
 Range types are a unique feature of PostgreSQL, managing two dimensions of data in a single column, and allowing advanced processing.range types come with implicit quality checks.
+Range types:
+* Time Ranges: You can use range data types to store time ranges, such as business hours, meeting times, or shifts.
+* Numeric Ranges: You can use range data types to store ranges of numeric values, such as temperature, age, or income ranges.
+* Geographic Ranges: You can use range data types to store geographic ranges, such as latitude and longitude ranges, or ranges of distances.
+* Text Ranges: You can use range data types to store ranges of text values, such as character or string ranges.
 
 The main example is the ``daterange`` data type, which stores as a single value a lower and an upper bound of the range as a single value. This allows PostgreSQL to implement a concurrent safe check against _overlapping_ ranges.
 ```
