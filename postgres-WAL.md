@@ -1,5 +1,29 @@
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-vacume
 * https://www.depesz.com/2011/07/14/write-ahead-log-understanding-postgresql-conf-checkpoint_segments-checkpoint_timeout-checkpoint_warning/
+
+#### WAL size
+```
+-- Postgres 10+
+select pg_size_pretty(sum(size)) from pg_ls_waldir();
+
+-- as superuser
+select * from pg_ls_dir('pg_xlog');
+
+select count(*) * pg_size_bytes(current_setting('wal_segment_size')) as total_size
+from pg_ls_dir('pg_xlog') as t(fname)
+where fname <> 'archive_status';
+
+--Alternatively you can use pg_stat_file() to return information about the files:
+
+select sum((pg_stat_file('pg_wal/'||fname)).size) as total_size
+from pg_ls_dir('pg_xlog') as t(fname);
+
+--Pg 10 also provides for pg_current_wal_flush_lsn(), pg_current_wal_insert_lsn(), pg_current_wal_lsn() which you can feed to pg_walfile_name()
+
+
+```
+
+
 ### WAL
 WAL entries are often smaller than the page size.
 Actions are recorded in WAL:
