@@ -123,7 +123,7 @@ kind: Deployment
  spec:
       topologySpreadConstraints:
         - maxSkew: 1
-          topologyKey: topology.kubernetes.io/zone
+          topologyKey: topology.kubernetes.io/zone   # Zdecydowanie brakowało rozkładania podow po zonach
           whenUnsatisfiable: ScheduleAnyway
           labelSelector:
             matchLabels:
@@ -138,7 +138,7 @@ kind: Deployment
               app: „{{ metadata_name }}”
           matchLabelKeys:
             - version
-Zdecydowanie brakowało rozkładania podow po zonach
+
 --
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -158,7 +158,7 @@ lościi:
     policies:
     - type: Percent
       value: 100
-      periodSeconds: 15 # nie znam specyfiki tej aplikacji ale czy mozliwosc zeskalowania do minimum nie jest zbyt brytalna ?
+      periodSeconds: 15         # nie znam specyfiki tej aplikacji ale czy mozliwosc zeskalowania do minimum nie jest zbyt brytalna ?
   scaleUp:
     stabilizationWindowSeconds: 60
     policies:
@@ -166,11 +166,11 @@ lościi:
       value: 100
       periodSeconds: 15.   
     - type: Pods
-      value: 2                  #przy zaproponowanych wartosciach policy po podach imo zbedne bo na start 100% z minReplicas to 2, a skoro select masz max to zawsze 100% aktualnej ilości jest wybierane
+      value: 2                  # przy zaproponowanych wartosciach policy po podach imo zbedne bo na start 100% z minReplicas to 2, a skoro select masz max to zawsze 100% aktualnej ilości jest wybierane
       periodSeconds: 15
     selectPolicy: Max
   metrics: 
-  - type: Resource # zastanawial bym się nad uzyciem ContainerResource w celu analizy tylko kontenera aplikacji bez istio
+  - type: Resource              # zastanawial bym się nad uzyciem ContainerResource w celu analizy tylko kontenera aplikacji bez istio
     resource: 
       name: cpu
       target: 
@@ -178,7 +178,7 @@ lościi:
         averageUtilization: 80 
 -- 
 apiVersion: policy/v1
-kind: PodDisruptionBudget
+kind: PodDisruptionBudget   # PDB zdecydowanie potrzebne jest nam
 metadata: 
   name: „{{ metadata_name }}”
   namespace: „{{ metadata_namespace }}”
@@ -187,6 +187,5 @@ spec:
   selector:
     matchLabels:
       app: „{{ metadata_name }}”
-PDB zdecydowanie potrzebne jest nam
- 
+
 ```
