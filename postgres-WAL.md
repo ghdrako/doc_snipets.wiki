@@ -5,11 +5,16 @@
 * script https://bucardo.org/check_postgres/
 * [pgmetrics](https://pgmetrics.io/)
 * [pgDash](https://pgdash.io/)
+* views
+```
+select * from pg_ls_waldir();
+select * FROM pg_stat_archiver;
+```
 
 #### WAL size
 ```
 -- Postgres 10+
-select * from pg_ls_waldir();
+
 
 select pg_size_pretty(sum(size)) from pg_ls_waldir();
 
