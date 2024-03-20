@@ -11,7 +11,7 @@ Setting hard rules for the Pod to be scheduled to a node based on its name or la
 
 Affinity enables the Kubernetes scheduler to place a pod either on a group of nodes or a pod relative to the placement of other pods. To control pod placements on a group of nodes, a user needs to use node affinity rules. In contrast, pod affinity or pod anti-affinity rules provide the ability to control pod placements relative to other pods. 
 
-Kubernetes Advanced Pod Scheduling Techniques
+#### Kubernetes Advanced Pod Scheduling Techniques
 
 
 Technique | Summary
