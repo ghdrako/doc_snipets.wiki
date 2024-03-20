@@ -129,6 +129,17 @@ functions (a body of function) can be changed 100% safely (without any unavailab
 It is not possible to return any value from the unnamed code blocks. If you want to return any value from
 anonymous blocks, then we might need to use any session-level variables, which need to be set inside the anonymous block, and access them from the outside of the blocks.
 * nested BEGIN... END block
+
+```
+DO $o$ 
+BEGIN  
+   RAISE NOTICE $i$ 
+      Hello   
+      World 
+   $i$;
+END;
+$o$;
+```
 ```
 DO
 $$
