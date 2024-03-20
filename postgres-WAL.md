@@ -8,6 +8,7 @@
 * [pgDash](https://pgdash.io/)
 * views
 ```
+select * from pg_settings where name like '%wal%';
 select * from pg_ls_waldir();
 select * FROM pg_stat_archiver;
 ```
