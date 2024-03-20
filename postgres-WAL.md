@@ -2,6 +2,7 @@
 * https://www.depesz.com/2011/07/14/write-ahead-log-understanding-postgresql-conf-checkpoint_segments-checkpoint_timeout-checkpoint_warning/
 
 #### WAL monitoring
+* https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-BACKUP
 * script https://bucardo.org/check_postgres/
 * [pgmetrics](https://pgmetrics.io/)
 * [pgDash](https://pgdash.io/)
