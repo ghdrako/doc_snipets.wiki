@@ -9,6 +9,8 @@
 #### WAL size
 ```
 -- Postgres 10+
+select * from pg_ls_waldir();
+
 select pg_size_pretty(sum(size)) from pg_ls_waldir();
 
 -- as superuser
