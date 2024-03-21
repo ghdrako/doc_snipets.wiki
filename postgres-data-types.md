@@ -46,7 +46,40 @@ UTF8 Best choice
 show client_encoding;
 ``` 
   Be aware that not all combinations ofserver encodingandclient encodingmake sense.   thelatin1encoding on the client side if the server side dataset includes texts in incompatible encodings, PostgreSQL will issue an error.  
-  
+#### format function
+```
+DO
+$$ DECLARE v_stmt TEXT:='';
+v_rec RECORD;
+BEGIN 
+ FOR v_rec IN (SELECT table_name FROM information_schema.tables WHERE table_ schema != 'pg_catalog' LIMIT 4) 
+ LOOP 
+  RAISE NOTICE '%', format('SELECT COUNT(*) FROM %I', v_rec.table_name);
+ END LOOP;
+END;
+$$;
+NOTICE: SELECT COUNT(*) FROM test_backup 
+NOTICE: SELECT COUNT(*) FROM test 
+NOTICE: SELECT COUNT(*) FROM big_table 
+NOTICE: SELECT COUNT(*) FROM "a table" 
+DO
+``` 
+used the format() function, where the string argument %I is replaced with the table names. Here, %I represents identifiers, such as column names, table names, or any other object names. The “format()” method provides several other options for constructing strings, such as generating fixed-length strings and reusing the arguments. Here is an example, where the format() function will reuse the given arguments in the string:
+```
+postgres=# DO 
+$$ 
+DECLARE
+ v_stmt TEXT:='';
+BEGIN
+ SELECT format('SELECT COUNT(%2$s) FROM %1$s WHERE %2$s=%L', 'table_name', 'column_name', 'literal_value') 
+ INTO v_stmt;
+ RAISE NOTICE '%', v_stmt;
+END;
+$$;
+NOTICE: SELECT COUNT(column_name) FROM table_name WHERE column_ name='literal_value' 
+DO 
+```
+In the preceding example, we reused the argument “column_name” in multiple places and used the third argument as a positional literal (%L).
 ### numbers
 * https://www.postgresql.org/docs/current/datatype-numeric.html     
 * integer, 32 bits signed numbers 
