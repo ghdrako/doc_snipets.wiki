@@ -369,6 +369,7 @@ vault secrets enable database
 
 ```
 ### Secret engine
+* https://developer.hashicorp.com/vault/docs/interoperability-matrix
 * https://developer.hashicorp.com/vault/docs/secrets
 * https://developer.hashicorp.com/vault/docs/secrets/kv
 * https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v1
@@ -377,7 +378,8 @@ vault secrets enable database
 * https://developer.hashicorp.com/vault/docs/secrets/gcp
 * https://developer.hashicorp.com/vault/docs/secrets/gcpkms
 
-
+#### Databases
+* https://developer.hashicorp.com/vault/docs/secrets/databases
 
 ### Integration with db (postgres)
 * https://learn.hashicorp.com/tutorials/vault/database-secrets?in=vault/db-credentials
@@ -386,6 +388,7 @@ vault secrets enable database
 
 ### Kubernetes auth method
 * https://developer.hashicorp.com/vault/docs/auth/kubernetes
+
 
 
 ### Recomended Patterns
