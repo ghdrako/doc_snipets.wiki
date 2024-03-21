@@ -2,8 +2,9 @@
 * https://www.builder.io/blog/htmx-vs-react
 
 Python:
-https://github.com/marty331/fasthtmx
+* https://github.com/marty331/fasthtmx
 
 * https://hypermedia.systems/book/part/htmx/
 * https://github.com/bigskysoftware/hypermedia-systems 
 * https://github.com/lassebomh/htmx-playground
+* https://htmx.org/essays/hypermedia-clients/
