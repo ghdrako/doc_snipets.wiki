@@ -80,6 +80,22 @@ NOTICE: SELECT COUNT(column_name) FROM table_name WHERE column_ name='literal_va
 DO 
 ```
 In the preceding example, we reused the argument “column_name” in multiple places and used the third argument as a positional literal (%L).
+
+#### Dealing with Null 
+String PostgreSQL treats an empty string (“) and NULL differently. An empty string is a string with zero characters, while NULL is not equal to any value including an empty string. In PostgreSQL, NULL and empty (“) strings are uncomparable.
+
+use the session-level setting ``transform_null_equals``. By setting this value to On ``IF v_data = NULL THEN`` worki With the help of the transform_null_equals parameter, PostgreSQL implicitly converts equality expressions containing NULL into expr IS NULL. This produces the desired results instead of an unknown value.
+
+PostgreSQL provides the IS DISTINCT FROM and IS NOT DISTINCT FROM equality statements, which allow comparison between two values and return a boolean value of true or false.
+Consider the following example:
+```
+postgres=# SELECT NULL IS DISTINCT FROM '';
+ ?column?
+---------- 
+t 
+(1 row)
+```
+
 ### numbers
 * https://www.postgresql.org/docs/current/datatype-numeric.html     
 * integer, 32 bits signed numbers 
