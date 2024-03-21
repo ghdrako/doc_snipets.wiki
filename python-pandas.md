@@ -1,0 +1,1 @@
+* https://www.askpython.com/python-modules/pandas/conditionally-grouping-values
