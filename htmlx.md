@@ -8,3 +8,4 @@ Python:
 * https://github.com/bigskysoftware/hypermedia-systems 
 * https://github.com/lassebomh/htmx-playground
 * https://htmx.org/essays/hypermedia-clients/
+* https://github.com/paveldedik/ludic framwork with htmlx
