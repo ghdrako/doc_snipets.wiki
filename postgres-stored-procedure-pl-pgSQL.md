@@ -544,6 +544,68 @@ SELECT
 To prevent users from the insert or update a row that not visible through the view, you use the ``WITH CHECK OPTION`` clause when creating the view.  ''WITH CASCADED CHECK OPTION'' -  checked the view-defining condition of view and also all the underlying views. To check the view-defining condition of the view that you insert or update, you use the ``WITH LOCAL CHECK OPTION``.
 
 ### Dynamic queries
+Dynamic SQL in plpgsql is written using the EXECUTE statement. The basic syntax of the EXECUTE statement is as follows:
+```
+EXECUTE statement_name [ INTO target ] [ USING expression [, ...] ];
+```
+The INTO clause is used to specify the target variable or variables for the result of the query. The USING clause is used to supply values for any parameters used in the SQL statement.
+
+```
+CREATE TABLE test_dynamic_sql (id int, name varchar);
+INSERT INTO test_dynamic_sql VALUES(1, 'test1');
+ – Create a function that uses dynamic SQL:
+CREATE OR REPLACE FUNCTION test_func_dynamic_sql(input_table_ name text) RETURNS TABLE(id integer, name text) AS $$ BEGIN  EXECUTE 'SELECT id, name FROM ' || input_table_name INTO id, name;
+ RETURN NEXT;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT * FROM test_func_dynamic_sql('test_dynamic_sql');
+ id | name 
+----+------- 
+1 | test1 
+(1 row)
+```
+EXECUTE statement constructs an SQL statement by concatenating the input parameter with a string containing the SELECT statement. The INTO clause is used to store the results of the query into the id and name variables.
+
+####  Dynamic Index Creation
+
+```
+CREATE OR REPLACE FUNCTION create_index(table_name text, column_name text, index_name text) 
+RETURNS void 
+AS 
+$$ 
+BEGIN  
+  EXECUTE 'CREATE INDEX ' || index_name || ' ON ' || table_name || '(' || column_name || ')';
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT create_index('sample_table', 'column1', 'sample_column1_index'); 
+```
+
+#### Dynamic Column Selection
+```
+CREATE OR REPLACE FUNCTION select_columns(table_name text, column_ names text[]) 
+RETURNS record 
+AS 
+$$ 
+DECLARE
+  rec record;
+BEGIN
+  EXECUTE 'SELECT ' || array_to_string(column_names, ', ') || ' FROM ' || table_name INTO rec;
+ RETURN rec;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT * FROM select_columns('employee_data', ARRAY['first_name', 'salary']) as foo(fname text, sal numeric);
+```
+#### sql injection preventing
+* Parameterized Queries: Use parameterized queries or prepared statements to separate data from SQL code. This approach ensures that user inputs are treated as values rather than executable code.
+* Quoting and Escaping: When constructing dynamic SQL, use proper quoting and escaping functions to handle user inputs securely. PostgreSQL provides functions like quote_literal and quote_ident to escape and quote input values. Also, quote_ nullable is useful when input values are null.
+```
+EXECUTE 'SELECT * FROM employees WHERE first_name = ' || quote_ literal(input_name);
+```
+
+
 ```
 -- A function that builds a part of dynamic SQL - return string
 CREATE OR REPLACE FUNCTION age_category_dyn (p_age text)
