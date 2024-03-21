@@ -604,11 +604,29 @@ SELECT * FROM select_columns('employee_data', ARRAY['first_name', 'salary']) as 
 ```
 EXECUTE 'SELECT * FROM employees WHERE first_name = ' || quote_ literal(input_name);
 `
+
+```
+CREATE FUNCTION my_func(my_age INT, my_id INT) RETURNS VOID
+AS $$
+BEGIN
+  EXECUTE 'UPDATE person SET age = $1 WHERE id = $2' USING my_age, my_id;
+END;                                              
+$$ LANGUAGE plpgsql
+```
 #### Prepared statements
 ```
 PREPARE dynamic_query(text) AS  SELECT * FROM employees WHERE last_name = $1;
 EXECUTE dynamic_query(input_last_name);
 ```
+```
+PREPARE rental_insert (INTEGER, INTEGER, TIMESTAMP, INTEGER) AS
+    INSERT INTO rental (rental_id, inventory_id, rental_date, customer_id)
+    VALUES ($1, $2, $3, $4);
+
+EXECUTE rental_insert(10001, 2019, '2023-06-01 09:00:00', 153);
+```
+
+
 #### Cursors
 PL/pgSQL supports cursors, which are a mechanism for traversing through the records of a result set.
 
