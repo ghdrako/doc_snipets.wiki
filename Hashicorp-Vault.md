@@ -368,6 +368,15 @@ vault secrets enable database
 
 
 ```
+### Secret engine
+* https://developer.hashicorp.com/vault/docs/secrets
+* https://developer.hashicorp.com/vault/docs/secrets/kv
+* https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v1
+* https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2
+#### GCP
+* https://developer.hashicorp.com/vault/docs/secrets/gcp
+* https://developer.hashicorp.com/vault/docs/secrets/gcpkms
+
 
 
 ### Integration with db (postgres)
