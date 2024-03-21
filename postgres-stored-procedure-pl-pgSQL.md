@@ -625,6 +625,15 @@ PREPARE rental_insert (INTEGER, INTEGER, TIMESTAMP, INTEGER) AS
 
 EXECUTE rental_insert(10001, 2019, '2023-06-01 09:00:00', 153);
 ```
+
+#### Parametrize statment with using
+* https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN
+The command string can use parameter values, which are referenced in the command as $1, $2, etc. These symbols refer to values supplied in the USING clause. This method is often preferable to inserting data values into the command string as text: it avoids run-time overhead of converting the values to text and back, and it is much less prone to SQL-injection attacks since there is no need for quoting or escaping. An example is:
+```
+EXECUTE 'SELECT count(*) FROM mytable WHERE inserted_by = $1 AND inserted <= $2'
+   INTO c
+   USING checked_user, checked_date;
+```
 Note that parameter symbols can only be used for data values — if you want to use dynamically determined table or column names, you must insert them into the command string textually. For example, if the preceding query needed to be done against a dynamically selected table, you could do this:
 ```
 EXECUTE 'SELECT count(*) FROM '
