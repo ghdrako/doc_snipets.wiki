@@ -121,6 +121,29 @@ select tag, count(*)
 create index on hashtag using gin (hashtags);
 ```
 Gin index access method allows PostgreSQL to index the contents of the arrays, the tags them-selves, rather than each array as an opaque value. Replacement for array is lookup table if array Will be inefficient. 
+
+####  Using in pg/plsql
+```
+DECLARE  my_array INTEGER[];
+```
+You can initialize an array with values using curly braces:
+```
+DECLARE  my_array INTEGER[] := '{1, 2, 3}';
+```
+You can access individual elements of an array using square brackets. 
+The following is a simple example:
+```
+postgres=# DO  
+$$  
+DECLARE  
+  my_array INTEGER[] := '{1, 2, 3}';
+  second_element INTEGER;
+BEGIN
+  second_element := my_array[2];
+  RAISE NOTICE 'second element from my array is: %', second_element;
+END;
+$$;
+```
 ### Range type
 * https://www.postgresql.org/docs/current/rangetypes.html
 ### Composite type
