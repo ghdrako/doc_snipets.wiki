@@ -6,3 +6,4 @@ https://github.com/marty331/fasthtmx
 
 * https://hypermedia.systems/book/part/htmx/
 * https://github.com/bigskysoftware/hypermedia-systems 
+* https://github.com/lassebomh/htmx-playground
