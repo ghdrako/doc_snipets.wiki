@@ -603,7 +603,18 @@ SELECT * FROM select_columns('employee_data', ARRAY['first_name', 'salary']) as 
 * Quoting and Escaping: When constructing dynamic SQL, use proper quoting and escaping functions to handle user inputs securely. PostgreSQL provides functions like quote_literal and quote_ident to escape and quote input values. Also, quote_ nullable is useful when input values are null.
 ```
 EXECUTE 'SELECT * FROM employees WHERE first_name = ' || quote_ literal(input_name);
+`
+#### Prepared statements
 ```
+PREPARE dynamic_query(text) AS  SELECT * FROM employees WHERE last_name = $1;
+EXECUTE dynamic_query(input_last_name);
+```
+#### Cursors
+PL/pgSQL supports cursors, which are a mechanism for traversing through the records of a result set.
+
+
+
+
 
 
 ```
