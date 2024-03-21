@@ -625,8 +625,21 @@ PREPARE rental_insert (INTEGER, INTEGER, TIMESTAMP, INTEGER) AS
 
 EXECUTE rental_insert(10001, 2019, '2023-06-01 09:00:00', 153);
 ```
-
-
+Note that parameter symbols can only be used for data values — if you want to use dynamically determined table or column names, you must insert them into the command string textually. For example, if the preceding query needed to be done against a dynamically selected table, you could do this:
+```
+EXECUTE 'SELECT count(*) FROM '
+    || quote_ident(tabname)
+    || ' WHERE inserted_by = $1 AND inserted <= $2'
+   INTO c
+   USING checked_user, checked_date;
+```
+A cleaner approach is to use format()'s %I specification to insert table or column names with automatic quoting:
+```
+EXECUTE format('SELECT count(*) FROM %I '
+   'WHERE inserted_by = $1 AND inserted <= $2', tabname)
+   INTO c
+   USING checked_user, checked_date;
+```
 #### Cursors
 PL/pgSQL supports cursors, which are a mechanism for traversing through the records of a result set.
 
