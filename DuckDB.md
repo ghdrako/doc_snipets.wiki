@@ -2,8 +2,29 @@
 * https://www.infoq.com/articles/analytical-data-management-duckdb/
 * https://www.youtube.com/watch?v=egN4TwVyJss
 
+#### Query json
+* https://www.pgrs.net/2024/03/21/duckdb-as-the-new-jq/
+
 Project with duckdb
 * https://github.com/davidgasquez/awesome-duckdb
+```
+% curl 'https://api.github.com/orgs/golang/repos' > repos.json
+% duckdb -c \
+  "select license->>'key' as license, count(*) as count \
+  from 'repos.json' \
+  group by 1 \
+  order by count desc"
+┌──────────────┬───────┐
+│   license    │ count │
+│   varchar    │ int64 │
+├──────────────┼───────┤
+│ bsd-3-clause │    23 │
+│ apache-2.0   │     5 │
+│              │     2 │
+└──────────────┴───────┘
+```
+
+
 
 [DuckDB](https://duckdb.org/) is an open source in-process SQL [OLAP](https://en.wikipedia.org/wiki/Online_analytical_processing) database management system. DuckDB can be thought of as “SQLite for analytics” - you can embed it in virtually any codebase and run it in virtually any environment with minimal complexity.
 
