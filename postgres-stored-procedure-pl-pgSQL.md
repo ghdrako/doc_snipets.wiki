@@ -603,7 +603,7 @@ SELECT * FROM select_columns('employee_data', ARRAY['first_name', 'salary']) as 
 * Quoting and Escaping: When constructing dynamic SQL, use proper quoting and escaping functions to handle user inputs securely. PostgreSQL provides functions like quote_literal and quote_ident to escape and quote input values. Also, quote_ nullable is useful when input values are null.
 ```
 EXECUTE 'SELECT * FROM employees WHERE first_name = ' || quote_ literal(input_name);
-`
+```
 
 ```
 CREATE FUNCTION my_func(my_age INT, my_id INT) RETURNS VOID
