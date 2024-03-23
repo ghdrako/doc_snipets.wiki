@@ -1,3 +1,6 @@
+
+* https://acbart.github.io/python-sneks/
+* https://github.com/acbart/python-sneks/tree/master/lessons
 * https://pynative.com/python-exercises-with-solutions/
 * https://pynative.com/useful-python-tips-and-tricks-every-programmer-should-know/
 * https://realpython.com/
