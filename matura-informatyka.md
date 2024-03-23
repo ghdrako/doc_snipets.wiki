@@ -3,7 +3,7 @@
 * https://www.korepetycjezinformatyki.pl/baza-wiedzy/
 * https://binarnie.pl/maturazinformatyki/
 #### Materiały
-* https://github.com/wernexnrs/MATURA-INFORMATYKA
+* https://github.com/wernexnrs/MATURA-INFORMATYKA - dobre
 * https://github.com/sszczep/Niezbednik-Maturzysty-Informatyka/tree/master/_notes/algorytmy
 * https://github.com/JakubSamulski/algorytmy_matura?tab=readme-ov-file
 * https://github.com/informacja/Matura
