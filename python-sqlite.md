@@ -1,3 +1,5 @@
+* https://remusao.github.io/posts/few-tips-sqlite-perf.html
+
 ```
 import sqlite3
 with con = sqlite3.connect("database.sqlite"):
