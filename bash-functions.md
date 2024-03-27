@@ -247,6 +247,22 @@ around x
 ```
 
 ### Recursive function
+* Recursive functions are slow under bash.
+* Avoid using recursive functions if possible
+```
+factorial() {
+  if [ $1 -eq 0 ]; then
+    echo 1
+  else
+    local subfactorial=$(factorial $(( $1 - 1 )))
+    echo $(( $1 subfactorial ))
+  fi
+}
+result=$(factorial 5)
+echo "Factorial of 5 is $result"
+```
+
+
 ```
 #!/bin/bash
  
@@ -285,8 +301,7 @@ factorial(){
 factorial $1
 ```
 
-* Recursive functions are slow under bash.
-* Avoid using recursive functions if possible
+
 
 
 ### Redirection  function definition
