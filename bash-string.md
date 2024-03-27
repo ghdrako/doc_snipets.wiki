@@ -15,6 +15,11 @@ echo "$VariableName"
 ```
 
 #### String length
+String Length: Determine the length of a string using `${variable}`.
+```
+length=${message}
+```
+
 ```
 ${#string} # Identify String Length inside Bash Shell Script
 
@@ -78,6 +83,14 @@ Note: echo ${arr} is the same as echo ${arr[0]}
 
 ```
 #### Extract a substring from a string
+Substring Extraction: Extract part of a string using
+```
+${variable:start:length}.
+message="Hello, World!"
+echo ${message:0:5} 
+Outputs: Hello
+```
+
 ```
 ${string:position} # Extract substring from $string at $position
 ${string:position:length} # Extract $length of characters substring from $string starting from $position
