@@ -1,4 +1,5 @@
 ### CASE Statement
+The case statement is used for multi-way branching based on the value of an expression.
 ```
 case <variable> in
  <pattern 1>)
