@@ -2,12 +2,15 @@
 ```
 case <variable> in
  <pattern 1>)
-   <commands>
+   <code to execute if expression matches pattern1>
    ;;
  <pattern 2>)
-   <other commands>
+   <code to execute if expression matches pattern2>
    ;;
- esac
+ )
+   <code to execute if none of the patterns match>
+  ;;
+esac
 ```
 ```
 case "$Variable" in
