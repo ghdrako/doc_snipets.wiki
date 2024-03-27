@@ -1,10 +1,17 @@
 ## WHILE loop
-
+Repeats a block of code as long as a specified condition is true.
 ```
 while true
 do
   curl -I -vk https://blaataap.com
   sleep 1
+done
+```
+```
+count=1
+while [ $count -le 5 ]; do
+  echo "Iteration $count"
+  ((count++))
 done
 ```
 #### One liner while
@@ -16,6 +23,14 @@ $ while [ 1 ]; do foo; sleep 2; done
 $ nohup bash -c "while true; do foo ; done
 ```
 ## UNTIL loop
+Repeats a block of code until a specified condition becomes true.
+```
+count=1
+until [ $count -gt 5 ]; do
+echo "Iteration $count"
+((count++))
+done
+```
 ```
 until [ ]; do foo; sleep 2; done
 until ((0)); do foo; sleep 2; done
@@ -254,6 +269,15 @@ done
 ```
 
 ### Break Statement
+Terminates the loop prematurely.
+```
+for i in {1..10}; do
+if [ $i -eq 5 ]; then
+break
+fi
+echo "Iteration $i"
+done
+```
 ```
 for element in Hydrogen Helium Lithium Beryllium; do
   if [[ "$element" == 'Lithium' ]]; then
@@ -266,6 +290,15 @@ echo 'All Done!'
 ```
 
 ### Continue Statement
+Skips the rest of the loop's code and moves to the next iteration.
+```
+for i in {1..5}; do
+  if [ $i -eq 3 ]; then
+    continue
+  fi
+  echo "Iteration $i"
+done
+```
 ```
 for i in {1..5}; do
   if [[ "$i" == '2' ]]; then
