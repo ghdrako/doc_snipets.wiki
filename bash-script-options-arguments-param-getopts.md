@@ -6,7 +6,7 @@
 Gengetopt is a tool to generate C code to parse the command line arguments argc and argv that are part of every C or C++ program. The generated code uses the C library function getopt_long to perform the actual command line parsing.
 
 #### getopts
-getopts is a command that comes built-in with Bash. getopts is a built-in Bash command for parsing short options (single-letter options) in a script.
+getopts is a command that comes built-in with Bash. getopts is a built-in Bash command for parsing **short options (single-letter options)** in a script.
 
 ```
 while getopts ":a:b:" option; do
@@ -132,6 +132,8 @@ Some options (-x, -v) are standalones. They are either present, or not. Some opt
 There are two basic approaches to writing an option processing loop: either write the loop yourself from scratch (we'll call this a "manual loop"), or use the shell's getopts command to assist with option splitting.
 
 ### Manual loop
+For more complex scripts or long options, case statements can be used to parse command-line options.
+
 ```
 #!/bin/sh
 # POSIX
