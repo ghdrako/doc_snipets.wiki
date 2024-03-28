@@ -1,3 +1,12 @@
+#### Processing Multiple Files
+Bash scripts can process multiple files using wildcards or loops.
+```
+for file in .txt; do
+  echo "Processing file: $file"
+done
+```
+
+
 #### Reading Input from Files
 Bash scripts can read data from files using commands like `cat, read, or <`.
 ```
@@ -63,7 +72,7 @@ cut -d',' -f2 data.csv
 
 
 
-Dobieranie danych/łaczenie z passwd i shadow
+#### Dobieranie danych/łaczenie z passwd i shadow
 ```
 grep '^nobody' /etc/passwd | { \
 read -d':' user shadow uid gid gecos home shell; \
