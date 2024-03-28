@@ -10,18 +10,22 @@ getopts is a command that comes built-in with Bash. getopts is a built-in Bash c
 
 ```
 while getopts ":a:b:" option; do
-case "$option" in
-a)
-echo "You chose option 'a' with value: $OPTARG"
-;;
-b)
-echo "You chose option 'b' with value: $OPTARG"
-;;
-\?)
-echo "Invalid option: -$OPTARG"
-exit 1
-;;
-esac
+  case "$option" in
+  a)
+    echo "You chose option 'a' with value: $OPTARG"
+    ;;
+  b)
+    echo "You chose option 'b' with value: $OPTARG"
+    ;;
+  \?)
+    echo "Invalid option: -$OPTARG"
+    exit 1
+    ;;
+  :)
+    echo "Option -$OPTARG requires an argument."
+    exit 1
+    ;;
+  esac
 done
 - Execution:
 ./getopts_example.sh -a apple -b banana
