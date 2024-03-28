@@ -81,6 +81,12 @@ echo "$user | $shadow | $uid | $gid | $gecos | $home | $shell" \
 nobody | x | 65534 | 65534 | nobody | /nonexistent | /usr/sbin/nologin
 ```
 
+#### Handling Binary Input
+Binary input, such as images or executables, can be read using commands like hexdump or od.
+```
+hexdump -C binary_file.bin
+```
+
 #### mapfile
 mapfile is also known as readarray, but they are the same command. Added in bash
 v4, mapfile reads a file into an array (list) and has options to read only -n count
