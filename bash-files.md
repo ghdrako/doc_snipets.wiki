@@ -1,3 +1,42 @@
+#### Reading Input from Files
+Bash scripts can read data from files using commands like `cat, read, or <`.
+```
+filename: read_file_example.sh
+filename="example.txt"
+while IFS= read -r line; do
+  echo "Line read from file: $line"
+done < "$filename"
+```
+```
+filename: read_file_example.sh
+filename="example.txt"
+while read -r line; do
+echo "Line read from file: $line"
+done < "$filename"
+```
+#### Handling Input Streams
+Input streams refer to data provided to a script through mechanisms like command substitution ($(command)), pipelines (|), or process substitution (<(command)).
+* Example using Command Substitution:
+```
+result=$(ls -l)
+echo "List of files: $result"
+```
+
+* Example using Pipelines:
+```
+cat example.txt | grep "keyword"
+```
+
+* Reading Specific Columns from Input
+For structured data, awk or cut commands are useful for extracting specific columns.
+```
+cat data.csv | awk -F',' '{print $2}'
+cut -d',' -f2 data.csv
+```
+
+
+
+
 ```
 grep '^nobody' /etc/passwd | { \
 read -d':' user shadow uid gid gecos home shell; \
