@@ -69,3 +69,31 @@ if grep -qi "kernel" /tmp/output.txt; then
      mail -s "KERNEL UPDATED" user@example.com < /tmp/output.txt
 fi
 ```
+#### Example
+Define a function to handle errors
+```
+handle_error() {
+echo "Error occurred at line $1: $2"
+exit $3
+}
+```
+Set up trap to call handle_error function on error (ERR signal)
+```
+trap 'handle_error $LINENO "$BASH_COMMAND" $?' ERR
+```
+Example function that may encounter an error
+```
+divide() {
+local dividend=$1
+local divisor=$2
+Check for division by zero
+(( divisor == 0 )) && { echo "Error: Division by zero"; exit 1; }
+result=$((dividend / divisor))
+echo "Result of division: $result"
+}
+```
+Example usage
+```
+echo "Attempting division"
+divide 10 0
+```
