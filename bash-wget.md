@@ -5,6 +5,14 @@ wget --content-disposition https://github.com/mirror/wget/archive/v1.20.tar.gz
 
 curl -LO https://github.com/mirror/wget/archive/v1.20.tar.gz
 ```
+```
+echo "Downloading file..."
+wget -q --show-progress https://example.com/large_file.zip
+echo "Download complete."
+```
+
+
+
 ### Types of Files
 ```
 wget -A gif,jpg    # download only the files ending with ‘gif’ or ‘jpg’
