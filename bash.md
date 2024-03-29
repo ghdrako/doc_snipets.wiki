@@ -27,7 +27,7 @@ source ~/.profile
 ```
 running the ``$SHELL -l`` command would "apply" those changes. Running ``source ~/.profile`` would do so similarly without starting a new shell, except any variables or functions in your config that are not overwritten will remain set as they were initially.
 
-#### Special variables
+### Built-in variables:
 Parameter Name | Usage | Description
 -- | -- | --
 0 | "$0" | Contains the name, or the path, of the script.  This is not always reliable.
@@ -41,7 +41,7 @@ Parameter Name | Usage | Description
 \_ | "$_" | Expands to the last argument of the last command that was executed.
 
 
-### Built-in variables:
+
 ```
 echo "Last program's return value: $?"
 echo "Script's PID: $$"
