@@ -184,3 +184,19 @@ Remove blank lines from a file and save output to new file
 ```
 grep . filename > newfilename
 ```
+
+#### Exit codes
+* 0: Match found.
+* 1: No match found.
+* 2: Error (bad regex, file issues, etc.)
+
+```
+grep "search_pattern" file.txt
+if [ $? -eq 0 ]; then
+echo "Pattern found!"
+elif [ $? -eq 1 ]; then
+echo "Pattern not found."
+else
+echo "An error occurred during the search."
+fi
+```
