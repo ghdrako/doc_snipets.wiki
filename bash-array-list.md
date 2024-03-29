@@ -93,6 +93,7 @@ letters=( "A""B""C""D""E" )
 b=${letters:3} # wszystkie od 3 wlacznie czyli od D
 echo "${b}"
 DE
+```
 
 
 
