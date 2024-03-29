@@ -5,7 +5,13 @@ for file in .txt; do
   echo "Processing file: $file"
 done
 ```
-
+```
+files=(*.txt) # Store all .txt files in the current directory
+for file in "${files[@]}"; do
+  echo "Processing: $file"
+  # Add commands to process each file
+done
+```
 
 #### Reading Input from Files
 Bash scripts can read data from files using commands like `cat, read, or <`.
