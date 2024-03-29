@@ -1,4 +1,4 @@
-
+#### Log function
 ```
 log() {
   local message="$1"
@@ -36,4 +36,19 @@ log_warning() {
 log_error() {
   echo "$(date '+%Y-%m-%d %H:%M:%S') - ERROR: $1" >> script.log
 }
+```
+
+#### Rotating Log Files
+```
+log_file="script.log"
+max_logs=5
+if [ -f "$log_file" ]; then
+  mv "$log_file" "$log_file.1"
+fi
+ls -1 "$log_file". | sort -r -n | tail -n +$max_logs | xargs -I {} rm -- {}
+```
+
+#### Integration with Syslog
+```
+logger -p user.notice "Script executed successfully."
 ```
