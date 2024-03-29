@@ -1,4 +1,5 @@
 * http://molk.ch/tips/gnu/bash/rematch.html
+* https://www.regular-expressions.info/
 
 #### Globbing vs. Regular Expressions:
 Bash supports both globbing (pattern matching with '*' and `?`,`+`,`!`) and regular expressions.
