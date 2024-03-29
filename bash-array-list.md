@@ -114,6 +114,13 @@ unset -v 'mylist[-1]' # bash v4.3+
 #unset -v "mylist[${#mylist[*]}-1]" # Older
 declare -p mylist
 ```
+#### Append and Delete
+```
+colors=("Red" "Green" "Blue")
+colors+=("Yellow") Append an element
+unset colors[1] Delete an element
+```
+
 #### Delete slice
 ```
 echo -e "\nDelete element 2 using unset (dumped before and after):"
