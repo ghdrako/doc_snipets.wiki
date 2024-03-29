@@ -21,7 +21,40 @@ if ! [[ "${filename}" =~ [^\.]+\.html$ ]]; then
 fi
 ```
 
+#### Matching Numbers
+```
+number="12345"
+if [[ "$number" =~ ^[0-9]+$ ]]; then
+  echo "Input is a valid number."
+fi
+```
+#### Matching Email Addresses:
+```
+email="user@example.com"
+if [[ "$email" =~ ^([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+)\.([a-zA-Z]{2,})$ ]]; then
+  echo "Valid email address."
+fi
+```
 
+#### Capture Groups:
+Use parentheses () to capture parts of the matched text.
+```
+log_entry="Error: File not found (file.txt)"
+if [[ "$log_entry" =~ Error: (.+) ]]; then
+error_message="${BASH_REMATCH[1]}"
+echo "Error message: $error_message"
+fi
+```
+#### Case-Insensitive Matching:
+- Option: Use the nocasematch option for case-insensitive matching.
+```
+shopt -s nocasematch
+input="AbCdEf"
+if [[ "$input" =~ ^abcd ]]; then
+  echo "Matched case-insensitively."
+fi
+shopt -u nocasematch Disable nocasematch option
+```
 #### BASH_REMATCH Array
 ```
 [[ "abcdef" =~ (b)(.)(d)e ]]
