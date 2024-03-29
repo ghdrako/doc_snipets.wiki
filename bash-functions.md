@@ -1,5 +1,7 @@
 * https://www.gnu.org/software/bash/manual/bash.html#Shell-Functions
 * https://www.linuxjournal.com/content/return-values-bash-functions
+* https://www.tldp.org/LDP/abs/html/functions.html
+* http://mywiki.wooledge.org/BashGuide/Functions
 
 As with a bash keyword or builtin, the shell **doesn’t need to create a separate process to run the function**. That
 makes a function **more efficient **than calling a separate command binary or shell script.
