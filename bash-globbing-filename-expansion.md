@@ -46,3 +46,12 @@ Archive a Specific Date Range
 mkdir daily_backups
 tar -czf "daily_backups/backup_$(date +%Y-%m-%d).tar.gz" log_2023-11-??.txt
 ```
+
+Check integrity of backup files
+```
+for backup in *.zip; do
+  if ! zip -T "$backup"; then # Check zip integrity with '-T'
+    echo "WARNING: Corrupted backup found: $backup"
+  fi
+done
+```
