@@ -33,7 +33,7 @@ shopt -u nocasematch # Turns off case-insensitive matching
 rm -rf **/temp_* # Delete all files/folders starting with "temp_" recursively
 ```
 
-Replaces 'project_data' with 'final_data' in filenames
+Replaces 'project_data' with 'final_data' in filenames using ${variable/text/replace}
 ```
 # Renaming with Pattern Matching
 for file in project_data_*.csv; do
