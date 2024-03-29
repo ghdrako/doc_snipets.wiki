@@ -95,4 +95,38 @@ echo "Unknown file type!"
 ;;
 esac
 ```
-
+#### Multiple Matches per Pattern
+Using the ‘or’ operator (|) lets you combine patterns under a single case branch:
+```
+case "$response" in
+yes | y | YES | Yes)
+echo "Affirmative!"
+;;
+n | no | NO)
+echo "Negative!"
+;;
+*)
+echo "Please enter yes or no."
+;;
+esac
+```
+#### Nested Case Statements
+Decision trees! Place another case within a pattern’s code for a second layer of decision-making:
+```
+case "$1" in
+  start)
+    case "$2" in
+      production)
+        run_production_server
+        ;;
+      test)
+        run_test_server
+        ;;
+      *)
+        echo "Specify environment ('production' or 'test')"
+        ;;
+    esac
+    ;;
+# More primary options....
+esac
+```
