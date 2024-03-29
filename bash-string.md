@@ -200,6 +200,7 @@ $ if [[ "file.jpg" = *.jp?(e)g ]]; then echo "is jpg"; fi
 ```
 
 #### Pattern Matching - regular expression
+* https://github.com/ghdrako/doc_snipets/wiki/bash-regexp
 ```
 $ if [[ "file.jpg" =~ .*\.jpe?g ]]; then echo "is jpg"; fi
 is jpg
