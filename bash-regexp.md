@@ -1,5 +1,9 @@
 * http://molk.ch/tips/gnu/bash/rematch.html
 
+#### Globbing vs. Regular Expressions:
+Bash supports both globbing (pattern matching with and `?`) and regular expressions.
+* https://github.com/ghdrako/doc_snipets/wiki/bash-string
+
 #### Pattern Matching in Bash
 ```
 [[ string =~ regex ]]
