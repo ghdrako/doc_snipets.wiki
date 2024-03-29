@@ -74,5 +74,23 @@ case $CIRCLE_BRANCH in
         ;;
 esac
 ```
-
+```
+file_to_process="report.pdf"
+case "$file_to_process" in
+*.txt)
+echo "Processing a text file..."
+;;
+*.pdf)
+echo "Converting PDF to text..."
+pdftotext "$file_to_process"
+;;
+*.zip)
+echo "Extracting archive..."
+unzip "$file_to_process"
+;;
+*)
+echo "Unknown file type!"
+;;
+esac
+```
 
