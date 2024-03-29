@@ -32,3 +32,17 @@ shopt -u nocasematch # Turns off case-insensitive matching
 ```
 rm -rf **/temp_* # Delete all files/folders starting with "temp_" recursively
 ```
+
+Replaces 'project_data' with 'final_data' in filenames
+```
+# Renaming with Pattern Matching
+for file in project_data_*.csv; do
+ mv "$file" "${file/project_data/final_data}"
+done
+```
+
+Archive a Specific Date Range
+```
+mkdir daily_backups
+tar -czf "daily_backups/backup_$(date +%Y-%m-%d).tar.gz" log_2023-11-??.txt
+```
