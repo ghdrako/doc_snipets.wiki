@@ -204,6 +204,16 @@ echo "$arg"
 done
 }
 ```
+Validate argument in function
+```
+function create_backup() {
+if [ -z "$1" ]; then # Missing filename?
+echo "Error: please provide a filename."
+return 1
+fi
+# ...rest of your backup creation logic
+}
+```
 
 ### Array FUNCNAME
 . There is an array variable named ``FUNCNAME`` that holds the call stack of the functions that have been invoked. Element
