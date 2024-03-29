@@ -39,6 +39,7 @@ log_error() {
 ```
 
 #### Rotating Log Files
+* implementation
 ```
 log_file="script.log"
 max_logs=5
@@ -49,11 +50,15 @@ ls -1 "$log_file". | sort -r -n | tail -n +$max_logs | xargs -I {} rm -- {}
 ```
 
 
-Apache's [rotatelogs](https://httpd.apache.org/docs/2.4/programs/rotatelogs.html):
+* Apache's [rotatelogs](https://httpd.apache.org/docs/2.4/programs/rotatelogs.html):
 ```
 <your_program> 2>&1 | rotatelogs <opts> <logfile> <rotation_criteria>
 
 ```
+
+* https://github.com/ghdrako/doc_snipets/wiki/bash-logrotate
+
+
 #### Integration with Syslog
 ```
 logger -p user.notice "Script executed successfully."
