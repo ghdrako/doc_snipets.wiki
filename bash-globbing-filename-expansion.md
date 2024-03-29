@@ -1,4 +1,5 @@
 * https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html
+*  http://tldp.org/LDP/abs/html/patterns.html
 ```
 for file in *.jpg; do
 convert "$file" "${file%.jpg}.png"
