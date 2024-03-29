@@ -1,5 +1,15 @@
 * http://molk.ch/tips/gnu/bash/rematch.html
 
+#### Pattern Matching in Bash
+```
+[[ string =~ regex ]]
+```
+```
+input="Hello123"
+if [[ "$input" =~ ^[A-Za-z]+$ ]]; then
+echo "Input contains only letters."
+fi
+```
 ```
 if ! [[ "${filename}" =~ [^\.]+\.html$ ]]; then
   echo -e "\n\"${filename}\": must have .html extension" >&2
@@ -8,7 +18,7 @@ fi
 ```
 
 
-### BASH_REMATCH Array
+#### BASH_REMATCH Array
 ```
 [[ "abcdef" =~ (b)(.)(d)e ]]
 
