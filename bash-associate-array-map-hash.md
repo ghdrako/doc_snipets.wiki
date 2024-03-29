@@ -78,6 +78,14 @@ for key in "${!myhash[@]}"; do
 done
 ```
 
+```
+numbers=(1 2 3 4 5)
+for ((i=0; i<${numbers[@]}; i++)); do
+  numbers[i]=$((numbers[i] + 2))
+done
+```
+
+
 #### Slice
 ```
 # Handle slices (subsets) of the hash
