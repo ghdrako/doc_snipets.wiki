@@ -140,8 +140,18 @@ echo func_result
 #Output:
 #some result
 ```
-
-
+#### Returning Text Values
+While usually, functions communicate using a numerical return code (return [number]), they can also send back text:
+```
+function get_system_info() {
+  os_name=$(uname -s)
+  kernel_version=$(uname -r)
+  output="Operating System: $os_name Kernel: $kernel_version"
+  echo "$output" # Return the text output
+}
+info=$(get_system_info) # Capture the entire output in a variable
+echo "$info"
+```
 ### Dynamic Scoping
 If you declare a local variable in a function and then that function
 calls another function, the second function will see the first function’s local variable and not the global variable of the same name.
