@@ -19,8 +19,10 @@ done < "$filename"
 ```
 filename: read_file_example.sh
 filename="example.txt"
+line_no=1
 while read -r line; do
-echo "Line read from file: $line"
+  echo "Line read from file: $line"
+  ((line_no++))
 done < "$filename"
 ```
 
