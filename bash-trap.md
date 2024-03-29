@@ -111,3 +111,8 @@ cleanup_on_interrupt() {
   Cleanup tasks before exiting on interrupt
   echo "Interrupt signal received. Cleaning up..."
 }
+```
+
+```
+trap 'log_error "Unexpected error occurred."; graceful_exit 1' ERR
+```
