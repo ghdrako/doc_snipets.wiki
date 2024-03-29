@@ -97,3 +97,17 @@ Example usage
 echo "Attempting division"
 divide 10 0
 ```
+
+
+Trap signals like SIGINT (Ctrl+C) to perform cleanup operations before exiting.
+```
+graceful_exit() {
+  Cleanup tasks if needed
+  exit "$1"
+}
+
+trap 'cleanup_on_interrupt; graceful_exit 130' INT
+cleanup_on_interrupt() {
+  Cleanup tasks before exiting on interrupt
+  echo "Interrupt signal received. Cleaning up..."
+}
