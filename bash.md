@@ -9,9 +9,8 @@ alias
 shopt
 shopt -s cdspell # enable Bash to correct minormisspelling int its default directories when use cd command
 shopt -s checkjobs # list any stopped job that remains when you clse the shell
-
-
 ```
+
 ### Bash header
 ```  
 #!/usr/bin/env bash   
@@ -39,8 +38,6 @@ Parameter Name | Usage | Description
 \$ | $ | Expands to the PID (process ID number) of the current shell.
 \! | $! | Expands to the PID of the command most recently executed in the background.
 \_ | "$_" | Expands to the last argument of the last command that was executed.
-
-
 
 ```
 echo "Last program's return value: $?"
