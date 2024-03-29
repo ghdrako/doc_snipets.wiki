@@ -112,7 +112,7 @@ cleanup_on_interrupt() {
   echo "Interrupt signal received. Cleaning up..."
 }
 ```
-
+Logging Errors on Exit
 ```
 trap 'log_error "Unexpected error occurred."; graceful_exit 1' ERR
 ```
