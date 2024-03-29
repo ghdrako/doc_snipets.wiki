@@ -111,6 +111,7 @@ echo "Please enter yes or no."
 esac
 ```
 #### Nested Case Statements
+* https://www.tldp.org/LDP/abs/html/nestedloops.html
 Decision trees! Place another case within a pattern’s code for a second layer of decision-making:
 ```
 case "$1" in
