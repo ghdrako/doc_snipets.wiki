@@ -114,5 +114,9 @@ cleanup_on_interrupt() {
 ```
 Logging Errors on Exit
 ```
+log_error() {
+  local error_message="$1"
+  echo "Error: $error_message" >> error_log.txt
+}
 trap 'log_error "Unexpected error occurred."; graceful_exit 1' ERR
 ```
