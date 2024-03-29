@@ -17,7 +17,7 @@ myhash[e]='four' # Insertion 5, note, not 4
 myhash[f]='five by five' # 6 Note spaces
 myhash[g]='six' # Insertion 7
 # OR
-#myhash=([a]=foo [b]=bar [c]=baz [d]="three" [e]="four" [f]="five by five" [g]="six")
+myhash=([a]=foo [b]=bar [c]=baz [d]="three" [e]="four" [f]="five by five" [g]="six")
 ```
 
 ```
