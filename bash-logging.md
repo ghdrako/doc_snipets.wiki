@@ -28,15 +28,12 @@ fi
 #### Logging Levels
 ```
 log_info() {
-echo "$(date '+%Y-%m-%d %H:%M:%S') - INFO: $1" >>
-script.log
+  echo "$(date '+%Y-%m-%d %H:%M:%S') - INFO: $1" >> script.log
 }
 log_warning() {
-echo "$(date '+%Y-%m-%d %H:%M:%S') - WARNING: $1"
->> script.log
+  echo "$(date '+%Y-%m-%d %H:%M:%S') - WARNING: $1" >> script.log
 }
 log_error() {
-echo "$(date '+%Y-%m-%d %H:%M:%S') - ERROR: $1" >>
-script.log
+  echo "$(date '+%Y-%m-%d %H:%M:%S') - ERROR: $1" >> script.log
 }
 ```
