@@ -17,3 +17,16 @@ find . -type f ! -name ".*" # # Find non-hidden files (those NOT starting with '
 mkdir project_{a,b,c} # Creates directories project_a, project_b, project_c
 touch report_{01..05}.txt # Creates report_01.txt through report_05.txt
 ```
+
+#### Case-Insensitive matching
+By default, wildcard matches are case-sensitive. To get around this (use carefully!)
+* shopt Command:
+```
+shopt -s nocasematch # Turns on case-insensitive matching
+shopt -u nocasematch # Turns off case-insensitive matching
+```
+#### Matching across Directories (Caution!)
+* Globstar (`**`) (Bash 4.0+) Enables recursive wildcard matching through subdirectories. Use carefully due to performance impact on large directories.
+```
+rm -rf **/temp_* # Delete all files/folders starting with "temp_" recursively
+```
