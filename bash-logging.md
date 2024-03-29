@@ -48,6 +48,12 @@ fi
 ls -1 "$log_file". | sort -r -n | tail -n +$max_logs | xargs -I {} rm -- {}
 ```
 
+
+Apache's [rotatelogs](https://httpd.apache.org/docs/2.4/programs/rotatelogs.html):
+```
+<your_program> 2>&1 | rotatelogs <opts> <logfile> <rotation_criteria>
+
+```
 #### Integration with Syslog
 ```
 logger -p user.notice "Script executed successfully."
