@@ -11,6 +11,7 @@ Guide
 Tools
 * https://www.shellcheck.net/
 * https://github.com/koalaman/shellcheck - run directly in your terminal
+* https://explainshell.com/
 
 ```
 # sprawdzenie zaleznosci
