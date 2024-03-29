@@ -25,7 +25,11 @@ mylist+=("six") # mylist[6]
 # OR APPEND, note the "+" and we're assuming foo was already assigned
 #mylist+=(bar baz three four "five by five" six
 ```
-
+#### Access element
+```
+Accessing Elements:
+- Syntax: ${array_name[index]}
+```
 ```
 # initialize the names array
 names[0]="john"
