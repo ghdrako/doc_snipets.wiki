@@ -19,7 +19,7 @@ myhash[g]='six' # Insertion 7
 # OR
 myhash=([a]=foo [b]=bar [c]=baz [d]="three" [e]="four" [f]="five by five" [g]="six")
 ```
-
+#### Accessing
 ```
 declare -a score
 score[alex]="1"
