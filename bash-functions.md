@@ -178,6 +178,22 @@ Output
 Hello Joe
 ```
 
+Arguments as array
+```
+function print_items() {
+  local items_array=("$@") # Access all passed arguments as an array
+  for item in "${items_array[@]}"; do
+    echo $item
+  done
+}
+my_items=("apple" "banana" "orange")
+print_items "${my_items[@]}"
+```
+Note: It’s essential to pass arrays with `"${array_name[@]}"` syntax
+(including quotes and [@]) to preserve any elements containing spaces.
+```
+
+
 Show all arguments
 ```
 function Tell_All {
