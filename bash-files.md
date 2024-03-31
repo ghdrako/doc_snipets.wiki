@@ -23,6 +23,14 @@ for file in "${files[@]}"; do
 done
 ```
 
+#### CSV Processing
+```
+while IFS=, read -r name email phone; do
+echo "Name: $name, Email: $email"
+done < contacts.csv
+```
+
+
 #### Reading Input from Files
 Bash scripts can read data from files using commands like `cat, read, or <`.
 ```
