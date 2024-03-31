@@ -1,5 +1,6 @@
 #### Log function
 ```
+log_file="/var/log/my_backup.log"
 log() {
   local message="$1"
   local log_file="script.log"
