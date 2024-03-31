@@ -60,6 +60,14 @@ ls -1 "$log_file". | sort -r -n | tail -n +$max_logs | xargs -I {} rm -- {}
 * https://github.com/ghdrako/doc_snipets/wiki/bash-logrotate
 
 
+
+### Syslog
+Most Linux systems have a logging daemon (rsyslogd or syslog-ng)
+configured to:
+*  Categorize Logs: Messages tagged with facilities (auth, cron, user, etc.) and severity levels (info, warn, crit)
+* Route Log Traffic: To different files, network targets, even databases.
+
+
 #### Integration with Syslog
 * Linux Logging Basics - Syslog, rsyslog, Journald: https://linux-audit.com/linux-logging-basics/
 * The logger command on Linux https://man7.org/linux/man-pages/man1/logger.1.html
@@ -70,3 +78,20 @@ logger -t my_script "Starting data import process" # '-t' adds a tag
 ```
 logger -p user.notice "Script executed successfully."
 ```
+
+#### Using logger Effectively
+1. Set Message Priority:
+```
+logger -p user.notice "Script initiated archival process"
+```
+See man logger for priority levels.
+1. Tagging (Important!):
+```
+logger -t disk_cleanup -s "Cleaned 10.5GB of old log files"
+# '-s' also prints to STDOUT, great for live status display
+```
+Tags give you log filters to see just your script’s output
+#### Centralized Logging
+For multiple machines, send logs over the network:
+* Remote Syslog Server: Can receive messages over UDP, TCP (reliable, use for mission-critical stuff). Your rsyslog config defines which messages it accepts.
+* ELK/EFK or Graylog: Popular log aggregation platforms. Great when lots of different sources need management, analysis, and dashboards.
