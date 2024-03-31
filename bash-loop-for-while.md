@@ -1,6 +1,12 @@
 ## WHILE loop
 Repeats a block of code as long as a specified condition is true.
 ```
+while [ condition ]; do
+# Code to execute while the condition is true
+done
+```
+Examples
+```
 while true
 do
   curl -I -vk https://blaataap.com
