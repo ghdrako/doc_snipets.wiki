@@ -20,6 +20,15 @@ while [ $count -le 5 ]; do
   ((count++))
 done
 ```
+Using external commands
+```
+while ! ping -c1 google.com > /dev/null; do # Repeat until 'ping' succeeds
+  echo "Waiting for internet connection..."
+  sleep 5
+done
+```
+
+
 #### One liner while
 ```
 $ while true; do foo ; done
