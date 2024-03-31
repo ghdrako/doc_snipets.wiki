@@ -1,5 +1,15 @@
 #### Processing Multiple Files
 Bash scripts can process multiple files using wildcards or loops.
+
+```
+for file in *.txt; do
+  while read line; do
+    # Process each line of the file
+  done < "$file"
+done
+```
+
+
 ```
 for file in *.txt; do
   echo "Processing file: $file"
