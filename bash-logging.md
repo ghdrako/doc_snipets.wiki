@@ -26,6 +26,8 @@ if [ "$DEBUG" = true ]; then
 fi
 ```
 #### Logging Levels
+* Linux Logging Basics - Syslog, rsyslog, Journald: https://linux-audit.com/linux-logging-basics/
+* The logger command on Linux https://man7.org/linux/man-pages/man1/logger.1.html
 ```
 log_info() {
   echo "$(date '+%Y-%m-%d %H:%M:%S') - INFO: $1" >> script.log
