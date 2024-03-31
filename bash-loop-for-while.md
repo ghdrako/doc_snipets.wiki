@@ -27,7 +27,27 @@ while ! ping -c1 google.com > /dev/null; do # Repeat until 'ping' succeeds
   sleep 5
 done
 ```
-
+User Input Validation
+```
+while true; do # Use 'break' to exit within the loop
+  read -p "Enter a number greater than 10: " number
+  if [ $number -gt 10 ]; then
+    break
+  fi
+  echo "Invalid input, please try again."
+done
+```
+Monitoring
+```
+while : # ':' is always true - use with care!
+do
+  disk_usage=$(df -h / | awk '{print $5}' | tail -n1 | cut -d '%' -f 1)
+  if [ $disk_usage -gt 85 ]; then
+    echo "Low disk space alert!" | mail -s "Disk Warning" admin@example.com
+  fi
+  sleep 300 # Check every 5 minutes
+done
+```
 
 #### One liner while
 ```
