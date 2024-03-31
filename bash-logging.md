@@ -39,7 +39,7 @@ log_error() {
 }
 ```
 
-#### Rotating Log Files
+### Rotating Log Files
 * implementation
 ```
 log_file="script.log"
@@ -56,10 +56,18 @@ ls -1 "$log_file". | sort -r -n | tail -n +$max_logs | xargs -I {} rm -- {}
 <your_program> 2>&1 | rotatelogs <opts> <logfile> <rotation_criteria>
 
 ```
-
+#### logrotate
 * https://github.com/ghdrako/doc_snipets/wiki/bash-logrotate
 
-
+Example `logrotate` config snippet for your Script:
+```
+/var/log/my_script.log {
+daily
+rotate 14 # Keep 2 weeks of history
+compress
+missingok # No fuss if the log file isn't there yet
+}
+```
 
 ### Syslog
 Most Linux systems have a logging daemon (rsyslogd or syslog-ng)
