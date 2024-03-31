@@ -50,6 +50,19 @@ do
   sleep 300 # Check every 5 minutes
 done
 ```
+```
+while true; do
+if ps -ef | grep -q "my_long_running_process.py"; then
+echo "$(date) - Process is running"
+else
+echo "$(date) - Process has stopped! Sending alert..."
+# ... Your notification actions here ...
+fi
+sleep 60 # Check every minute
+done
+```
+
+
 Reading Files Line-by-Line
 ```
 while read -r line; do
