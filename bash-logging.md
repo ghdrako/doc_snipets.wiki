@@ -27,8 +27,6 @@ if [ "$DEBUG" = true ]; then
 fi
 ```
 #### Logging Levels
-* Linux Logging Basics - Syslog, rsyslog, Journald: https://linux-audit.com/linux-logging-basics/
-* The logger command on Linux https://man7.org/linux/man-pages/man1/logger.1.html
 ```
 log_info() {
   echo "$(date '+%Y-%m-%d %H:%M:%S') - INFO: $1" >> script.log
@@ -63,6 +61,12 @@ ls -1 "$log_file". | sort -r -n | tail -n +$max_logs | xargs -I {} rm -- {}
 
 
 #### Integration with Syslog
+* Linux Logging Basics - Syslog, rsyslog, Journald: https://linux-audit.com/linux-logging-basics/
+* The logger command on Linux https://man7.org/linux/man-pages/man1/logger.1.html
+This command-line tool standardizes sending messages to your system’s logging facility (syslogd on most Linux systems).
+```
+logger -t my_script "Starting data import process" # '-t' adds a tag
+```
 ```
 logger -p user.notice "Script executed successfully."
 ```
