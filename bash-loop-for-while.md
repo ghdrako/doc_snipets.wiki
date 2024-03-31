@@ -1,4 +1,5 @@
 ## WHILE loop
+*  http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_09_02.html
 Repeats a block of code as long as a specified condition is true.
 ```
 while [ condition ]; do
