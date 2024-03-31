@@ -50,6 +50,13 @@ do
   sleep 300 # Check every 5 minutes
 done
 ```
+Reading Files Line-by-Line
+```
+while read -r line; do
+  echo "Processing line: $line"
+done < input_file.txt
+```
+
 
 #### One liner while
 ```
