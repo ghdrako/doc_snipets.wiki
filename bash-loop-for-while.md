@@ -80,6 +80,7 @@ $ while [ 1 ]; do foo; sleep 2; done
 $ nohup bash -c "while true; do foo ; done
 ```
 ## UNTIL loop
+Until: The loop body runs while the condition remains false. Great for retry logic.
 Repeats a block of code until a specified condition becomes true.
 ```
 count=1
@@ -87,6 +88,20 @@ until [ $count -gt 5 ]; do
 echo "Iteration $count"
 ((count++))
 done
+```
+```
+attempts=0
+until [ $attempts -ge 5 ]; do # 'until' is like 'while' but the logic is inverted
+  rsync -avz /data/ remote_host:/backup/
+  if [ $? -eq 0 ]; then
+    echo "Backup successful!"
+    break
+  fi
+  attempts=$(( attempts + 1 ))
+  echo "Backup failed. Retrying. (Attempt $attempts of 5)"
+  sleep 30
+done
+
 ```
 ```
 until [ ]; do foo; sleep 2; done
