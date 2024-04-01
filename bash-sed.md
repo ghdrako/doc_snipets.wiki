@@ -80,7 +80,7 @@ sed 's/:/;/g' data.txt # Replaces *all* colons with semicolons in each line
 ```
 
 #### Numbered Replacements:
-````
+```
 sed 's/\([0-9]\{3\}\)-\([0-9]\{4\}\)/(\2) \1/' phone_data.txt
 ```
 * Uses capture groups () and backreferences (\1, \2) to reformat phone numbers!
