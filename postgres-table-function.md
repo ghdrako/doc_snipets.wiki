@@ -1,1 +1,1 @@
-https://www.postgresql.org/docs/16/tablefunc.html
+https://www.postgresql.org/docs/current/tablefunc.html
