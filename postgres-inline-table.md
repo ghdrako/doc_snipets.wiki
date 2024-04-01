@@ -1,4 +1,10 @@
 ```
+WITH  vals (k,v) AS (VALUES (0,-9999), (1, 100)) 
+SELECT * FROM vals;
+```
+
+
+```
 SELECT f.*
   FROM films f, (VALUES('MGM', 'Horror'), ('UA', 'Sci-Fi')) AS t (studio, kind)
   WHERE f.studio = t.studio AND f.kind = t.kind;
