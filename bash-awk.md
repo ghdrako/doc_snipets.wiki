@@ -1,3 +1,4 @@
+* https://pubs.opengroup.org/onlinepubs/9699919799/utilities/awk.html
 * https://www.grymoire.com/Unix/Awk.html
 * https://www.grymoire.com/Unix/Awk.html#uh-22
 * https://earthly.dev/blog/awk-examples/
