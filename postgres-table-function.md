@@ -1,0 +1,1 @@
+https://www.postgresql.org/docs/16/tablefunc.html
