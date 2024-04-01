@@ -1,3 +1,5 @@
+* https://www.gnu.org/software/gawk/
+* https://invisible-island.net/mawk/
 extensions in Gawk:
 
 * Namespaces—Once Awk offered user-defined functions, this Gawk extension allowed even more sharing and growth. As in C++ or Java, namespaces in Awk prevent clashes between function names or other symbols defined in different functions.
