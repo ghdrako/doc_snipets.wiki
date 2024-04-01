@@ -69,7 +69,7 @@ while read -r line; do
   echo "Processing line: $line"
 done < input_file.txt
 ```
-
+while read is extremaly slow is that the shell is required to make a system call for every byte. It cannot read a large buffer from the pipe, because the shell must not read more than one line from the input stream and therefore must compare each character against a newline. Use awk,sed,pert for processing large files
 
 #### One liner while
 ```
