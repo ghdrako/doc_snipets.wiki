@@ -1,5 +1,6 @@
 * https://github.com/moldabekov/chess-sed/blob/master/chess.sed
 *  https://www.grymoire.com/Unix/Sed.html
+*  https://www.gnu.org/software/sed/manual/sed.html
 ### sed
 When invoke the sed command, an execution cycle refers
 to various options that are specified and executed until the end of the
