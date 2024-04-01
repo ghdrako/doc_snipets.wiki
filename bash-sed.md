@@ -1,4 +1,5 @@
 * https://github.com/moldabekov/chess-sed/blob/master/chess.sed
+*  https://www.grymoire.com/Unix/Sed.html
 ### sed
 When invoke the sed command, an execution cycle refers
 to various options that are specified and executed until the end of the
@@ -20,7 +21,13 @@ the ``p`` option causes the matching line to be printed again.
 sed –n ̎/123/,/five/p̎ numbers.txt # match two patterns and print everything between the lines that match
 ```
 
-### SUBSTITUTING STRING PATTERNS
+#### SUBSTITUTING STRING PATTERNS
+
+```
+s/old/new/
+```
+
+
 ```
 x=abc
 echo $x |sed s/abc/def/
@@ -39,6 +46,54 @@ output if you use the terminal p (print) instruction:
 ```
 $ echo abcdefabc |sed -n s/abc//gp
 ```
+
+#### Addresses for Selective Editing
+```
+sed '/WARNING/ s/required/urgent/' data.txt
+```
+* The Address Part: /WARNING/ limits the substitution only to lines containing the word ‘WARNING’.
+* Output: Other lines are now passed through unmodified
+
+####  Deleting Lines
+```
+sed '/^INFO/d' data.txt
+```
+* d is for delete: The address /^INFO/ matches lines starting with ‘INFO’
+* Output: Our ‘INFO’ line vanishes; error messages remain.
+
+#### Line Numbers:
+```
+sed '3d' data.txt # Deletes the 3rd line
+```
+#### Ranges:
+```
+sed '1,5 s/\[.*\]//g' data.txt # Removes [Code 127]-like parts from lines 1 to 5
+```
+
+#### ‘g’ Flag for Global Replace:
+```
+sed 's/:/;/g' data.txt # Replaces *all* colons with semicolons in each line
+```
+
+#### Numbered Replacements:
+````
+sed 's/\([0-9]\{3\}\)-\([0-9]\{4\}\)/(\2) \1/' phone_data.txt
+```
+* Uses capture groups () and backreferences (\1, \2) to reformat phone numbers!
+#### The ‘y’ Command (Translation):
+```
+sed 'y/abc/XYZ/' data.txt # Replaces each 'a' -> 'X', 'b' -> 'Y', etc.
+```
+#### Saving Changes - The ‘-i’ Option
+* Use with Caution: sed -i 's/foo/bar/g' my_file.txt edits the file directly
+* Backups First: sed -i.bak 's/foo/bar/g' my_file.txt is safer (creates my_file.txt.bak)
+#### Multi-Command ‘sed’ Scripts
+```
+sed -e 's/ERROR/CRITICAL/g' \
+-e '/Code/d' data.txt
+```
+* -e is for specifying multiple commands
+* Each line is basically a mini ‘sed’ program on its own. Order matters!
 
 Command Syntax
 ```
