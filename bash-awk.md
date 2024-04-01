@@ -1,3 +1,4 @@
+* https://en.wikipedia.org/wiki/AWK
 * https://pubs.opengroup.org/onlinepubs/9699919799/utilities/awk.html
 * https://github.com/onetrueawk/awk
 * https://www.grymoire.com/Unix/Awk.html
