@@ -54,6 +54,10 @@ sed '/WARNING/ s/required/urgent/' data.txt
 * The Address Part: /WARNING/ limits the substitution only to lines containing the word ‘WARNING’.
 * Output: Other lines are now passed through unmodified
 
+#### Addresses with Multiple Matches:
+```
+sed '/ERROR/,/WARNING/ s/required/urgent/' data.txt
+```
 ####  Deleting Lines
 ```
 sed '/^INFO/d' data.txt
