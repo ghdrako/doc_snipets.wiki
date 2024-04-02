@@ -1,4 +1,5 @@
 * https://blog.peerdb.io/exploring-versions-of-the-postgres-logical-replication-protocol
+* https://github.com/PeerDB-io/peerdb
 * https://www.postgresql.fastware.com/blog/inside-logical-replication-in-postgresql
 * https://www.postgresql.org/docs/current/logical-replication.html
 * https://www.depesz.com/2017/02/07/waiting-for-postgresql-10-logical-replication/
