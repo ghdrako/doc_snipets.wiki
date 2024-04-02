@@ -6,6 +6,17 @@
 * https://www.depesz.com/2020/04/17/waiting-for-postgresql-13-add-logical-replication-support-to-replicate-into-partitioned-tables/
 * http://amitkapila16.blogspot.com/2021/09/logical-replication-improvements-in.html
 
+
+Logical replication directly reads from the [write-ahead log](https://www.postgresql.org/docs/current/wal-intro.html) (WAL), recording every database change, avoiding the need to intercept queries or periodically read the table. These changes are filtered, serialized and then sent to the standby servers where they can be applied.
+
+Logical replication started by only allowing streaming of committed transactions. It then evolved to support in-flight transactions followed by [two-phase commits](https://www.postgresql.org/docs/current/two-phase.html) and then parallel apply of in-flight transactions.
+
+#### Components of logical replication:
+1. [Replication Slot](https://www.postgresql.org/docs/current/logicaldecoding-explanation.html#LOGICALDECODING-REPLICATION-SLOTS): A replication slot on the primary server is what reads changes from the WAL and passes it to the output plugin to be serialized and sent to the standby server (or ETL tool) to be applied. Periodically, the standby server sends a message to the primary to confirm that it has read the WAL to a certain point, at which point the slot can advance.
+
+2. [Publication](https://www.postgresql.org/docs/current/logical-replication-publication.html): A publication is essentially a filter on the WAL changes. Publications are very powerful and can filter out schemas, tables and even particular columns of tables. You can also choose to publish inserts and not updates and also apply custom logic to filter out certain rows. When a standby starts reading from a replication slot, a set of publications are passed as input.
+
+
 Protocol
 * https://www.postgresql.org/docs/current/protocol-replication.html
 
