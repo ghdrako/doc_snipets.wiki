@@ -1,5 +1,6 @@
 * https://blog.peerdb.io/exploring-versions-of-the-postgres-logical-replication-protocol
 * https://github.com/PeerDB-io/peerdb
+* https://medium.com/event-driven-utopia/8-practical-use-cases-of-change-data-capture-8f059da4c3b7
 * https://www.postgresql.fastware.com/blog/inside-logical-replication-in-postgresql
 * https://www.postgresql.org/docs/current/logical-replication.html
 * https://www.depesz.com/2017/02/07/waiting-for-postgresql-10-logical-replication/
@@ -21,8 +22,18 @@ Logical replication started by only allowing streaming of committed transactions
 
 4. [Output plugins](https://www.postgresql.org/docs/current/logicaldecoding-explanation.html#LOGICALDECODING-EXPLANATION-OUTPUT-PLUGINS): The replication slot passes raw WAL change data to an output plugin which serializes it to a stream of messages. This helps with the interoperability of logical replication as the message format is independent of the underlying database version or configuration. The de-facto output plugin is a Postgres project called pgoutput but other plugins like wal2json and decoderbufs enjoy support among the community.
 
-Protocol
+#### Protocol
 * https://www.postgresql.org/docs/current/protocol-replication.html
+* https://www.postgresql.org/docs/current/protocol-logical-replication.html#PROTOCOL-LOGICAL-REPLICATION-PARAMS
+
+##### proto_version
+Protocol version. Currently versions 1, 2, 3, and 4 are supported. A valid version is required.
+* Version 2 is supported only for server version 14 and above, and it allows streaming of large in-progress transactions.
+* Version 3 is supported only for server version 15 and above, and it allows streaming of two-phase commits.
+* Version 4 is supported only for server version 16 and above, and it allows streams of large in-progress transactions to be applied in parallel.
+
+
+
 
 Discution on DDL replication:
 * https://www.postgresql.org/message-id/CAAD30U+pVmfKwUKy8cbZOnUXyguJ-uBNejwD75Kyo=OjdQGJ9g@mail.gmail.com
