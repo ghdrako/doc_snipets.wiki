@@ -28,6 +28,8 @@ Logical replication started by only allowing streaming of committed transactions
 * https://www.postgresql.org/docs/current/protocol-replication.html
 * https://www.postgresql.org/docs/current/protocol-logical-replication.html#PROTOCOL-LOGICAL-REPLICATION-PARAMS
 * https://www.postgresql.org/docs/current/protocol-logicalrep-message-formats.html
+* https://postgrespro.ru/docs/postgresql/16/protocol-logical-replication?lang=en
+* https://postgrespro.ru/docs/postgrespro/16/protocol-logicalrep-message-formats?lang=en
 ##### proto_version
 Protocol version. Currently versions 1, 2, 3, and 4 are supported. A valid version is required.
 * Version 2 is supported only for server version 14 and above, and it allows streaming of large in-progress transactions.
