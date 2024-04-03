@@ -1,3 +1,14 @@
+### PeerDB
+* https://blog.peerdb.io/benchmarking-postgres-replication-peerdb-vs-airbyte
+
+### Airbyte
+* https://airbyte.com/
+
+### Fivetan
+https://www.fivetran.com/
+
+### Debezium
+
 * https://www.baeldung.com/debezium-intro
 * https://debezium.io/documentation/reference/2.2/operations/debezium-server.html
 * https://debezium.io/documentation/reference/stable/operations/debezium-server.html
