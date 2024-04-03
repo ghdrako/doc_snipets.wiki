@@ -1,7 +1,7 @@
 * https://wiki.postgresql.org/wiki/Foreign_data_wrappers
-* https://postgrespro.ru/docs/postgrespro/16/fdwhandler?lang=en
-* https://postgrespro.ru/docs/postgrespro/16/fdw-functions?lang=en - Foreign Data Wrapper Functions 
-* https://postgrespro.ru/docs/postgrespro/16/fdw-callbacks?lang=en - Foreign Data Wrapper Callback Routines
+* https://postgrespro.ru/docs/postgrespro/16/fdwhandler?lang=en -  Writing a Foreign Data Wrapper
+  * https://postgrespro.ru/docs/postgrespro/16/fdw-functions?lang=en - Foreign Data Wrapper Functions 
+  * https://postgrespro.ru/docs/postgrespro/16/fdw-callbacks?lang=en - Foreign Data Wrapper Callback Routines
 
 
 Foreign data wrappers allow us to access data that is hosted on an external database as if it were kept in a normal local table. We can connect PostgreSQL to various data sources, we can connect PostgreSQL to another PostgreSQL server, or we can connect PostgreSQL to another data source that can be relational or non-relational. Once the foreign data wrapper is connected, PostgreSQL is able to read the remote table as if it were local. A complete list of foreign data wrappers available for PostgreSQL is available at https://wiki.postgresql.org/wiki/Foreign_data_wrappers.
