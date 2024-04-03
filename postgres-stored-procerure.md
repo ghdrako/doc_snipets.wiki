@@ -1,4 +1,5 @@
 * https://www.postgresql.org/docs/15/sql-createlanguage.html
+* https://postgrespro.ru/docs/postgrespro/16/plhandler?lang=en - Writing a Procedural Language Handler 
 ```
 Description: define a new procedural language
 Syntax:
