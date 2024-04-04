@@ -343,6 +343,9 @@ ENV NAME Rafal
 ```
 #### Warstwy - AUFS limit 42 warstwy
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/ad071b28-bffc-491e-988f-b57db3933828)
+
+
 ```
 cat /home/docker/myimage.tar | docker import - <image name>
 ```
