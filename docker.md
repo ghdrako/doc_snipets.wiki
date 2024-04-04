@@ -242,6 +242,7 @@ docker stats running
 ```
 docker container run -d --name nginx-test --cpu-shares 512 --memory 128M -p 8080:80 nginx
 docker container update --cpu-shares 512 --memory 128M nginx-test  # modify to running container
+docker run -it --memory="1g" -cpus="1.0" ubuntu # run ubuntu container set limit memory 1GB and acces to 1 CPU
 ```
 
 #### Container Lifecycle
