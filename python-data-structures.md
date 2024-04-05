@@ -109,6 +109,8 @@ Set
 colors={("r","g","b"),("y","m","c"),("b","w")}
 print(("b","w") in colors) # True
 ```
+
+Note Tuples can be only hashable if all its elements are hashable as well. For example tuple contain list cannot be use as key in dictionary or element in set because list is mutable - not hashable
 #### sequence packing
 In Python, a sequence of comma separated objects without parentheses is packed
 into a tuple. 
