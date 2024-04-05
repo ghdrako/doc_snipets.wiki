@@ -85,6 +85,9 @@ echo "After executing function: var1: $var1, var2: $var2"
 
 
 ### Return Values
+* https://www.linuxjournal.com/content/return-values-bash-functions
+
+
 Bash functions, unlike functions in most programming languages do not allow you to return a value to the caller. When a bash function ends its return value is its status: zero for success, non-zero for failure. To return values, you can set a global variable with the result, or use command substitution, or you can pass in the name of a variable to use as the result variable.
 
 
