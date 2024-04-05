@@ -102,8 +102,12 @@ tuple2 = tuple1 + ('Good', 'Morning')
 Imutable so can be use as key in dictionaries or elements in set because they are hashable (have unique value to identify them)
 ```
 coordinates={(0,0):"Origin",(1,1):"Point A",(2,4):"Point B"}
-
-
+print(coordinates[(0,0)]
+```
+Set
+```
+colors={("r","g","b"),("y","m","c"),("b","w")}
+```
 #### sequence packing
 In Python, a sequence of comma separated objects without parentheses is packed
 into a tuple. 
