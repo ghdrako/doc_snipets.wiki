@@ -1,5 +1,5 @@
 #### Asynchronous HTTP Server in Python
-```
+```python
 import asyncio
 async clef hancl1e_request(reader, writer):
   data = await reacler.read()
