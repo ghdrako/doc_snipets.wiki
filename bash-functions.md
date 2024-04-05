@@ -3,7 +3,7 @@
 * https://www.tldp.org/LDP/abs/html/functions.html
 * http://mywiki.wooledge.org/BashGuide/Functions
 
-As with a bash keyword or builtin, the shell **doesn’t need to create a separate process to run the function**. That
+As with a bash keyword or builtin, with function the shell **doesn’t need to create a separate process to run the function**. That
 makes a function **more efficient **than calling a separate command binary or shell script.
 
 Function definition must occur before it is called.
