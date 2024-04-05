@@ -107,6 +107,7 @@ print(coordinates[(0,0)]
 Set
 ```
 colors={("r","g","b"),("y","m","c"),("b","w")}
+print(("b","w") in colors) # True
 ```
 #### sequence packing
 In Python, a sequence of comma separated objects without parentheses is packed
