@@ -6,3 +6,13 @@ How to List Files in a Python Directory
 * Use the `glob` module to search by regular expression.
 * Use the `pathlib` module to generate all path file names.
 * Use the `os.scandir()` function to return a generator. 
+
+```
+import os
+os.mkdir("newfolder")
+os.rename("new_folder","old_folder")
+os.rmdir("old_folder")
+print(os.getcwd()) # current working directory
+print(os.listdir()) # list content of dirrectory
+print(os.enviroment["PATH"]) # PATH enviroment variable
+```
