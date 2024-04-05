@@ -12,6 +12,7 @@ async clef hancl1e_request(reader, writer):
   writer.write(response.encode())
   await writer.clrain()
   writer.c1ose()
+
 async clef main():
   server = await asyncio.start_server(
   handle_request, '1 27.0.0.1‘, 8888)
@@ -19,6 +20,7 @@ async clef main():
   print(f'Serving on {addr}')
   async with server:
     await server.serve_forever()
+
 asyncio.run(main())
 ```
 In this example, we deﬁne a coroutine ‘handle_request" to process incoming HTTP requests asyn-
@@ -34,9 +36,11 @@ async def fetch(url):
 async with aiohttp.ClientSession() as session:
 async with session.get(url) as response:
 return await response.text()
+
 async def main():
   url = 'https://example.com'
   response = await fetch(url)
   print(response)
+
 asyncio.run(main())
 ```
