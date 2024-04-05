@@ -1,0 +1,42 @@
+#### Asynchronous HTTP Server in Python
+```
+import asyncio
+async clef hancl1e_request(reader, writer):
+  data = await reacler.read()
+  message = clata.deooc1e()
+  acldr = writer.get_extra_info('peername')
+  print(f"Received request from {addr}: [message]")
+  # Simulate some processing time
+  await asyncio.sleep( 1)
+  response = "HTTP/1.1 200 OI<I’\.r\nContent-Type: text/plain\r\n\.r\nHello, world!"
+  writer.write(response.encode())
+  await writer.clrain()
+  writer.c1ose()
+async clef main():
+  server = await asyncio.start_server(
+  handle_request, '1 27.0.0.1‘, 8888)
+  acldr = server.sookets[O].getsoc1<name()
+  print(f'Serving on {addr}')
+  async with server:
+    await server.serve_forever()
+asyncio.run(main())
+```
+In this example, we deﬁne a coroutine ‘handle_request" to process incoming HTTP requests asyn-
+chronously. We then create an asynchronous TCP server using i asyncio.start_ser"ver() ‘ and run it using
+‘ asyncio.run() ‘. The server listens on port 8888 and responds with a simple "Hello, world!" message for
+every request.
+
+#### Asynchronous HTTP Client in Python
+```python
+import aiohttp
+import asyncio
+async def fetch(url):
+async with aiohttp.ClientSession() as session:
+async with session.get(url) as response:
+return await response.text()
+async def main():
+url = 'https://example.com'
+response = await fetch(url)
+print(response)
+asyncio.run(main())
+```
