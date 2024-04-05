@@ -77,6 +77,19 @@ print(list5)
 print(list1)
 ```
 
+List functions
+* len(list)
+* min(list)
+* max(list)
+* sum(list)
+* sorted(list) # return new list sorted in ascending order
+* reversed(list) # return reversed iterator
+* list.count(element) # number of times element appear on list
+* list.extend(iterable) 
+* list.clear() # remove elements from list
+
+
+
 ### Tuples
 ```
 tuple1 = ('Machine', 'Learning', 'with', 'Python', '1.0.0')
