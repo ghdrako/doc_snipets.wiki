@@ -105,6 +105,8 @@ function Summer {
   }
 }
 ```
+
+#### Return value as global variable
 ```
 my_function () {
   echo "some result"
@@ -129,6 +131,9 @@ echo $func_result
 #Output:
 #some result
 
+
+#### use local variables in your functions
+* with use command substitution
 my_function () {
   local func_result="some result"
   echo "$func_result"
@@ -140,6 +145,21 @@ echo func_result
 #Output:
 #some result
 ```
+#### function that accepts a variable name as part of its command line and then set that variable to the result of the function
+```
+function myfunc()
+{
+    local  __resultvar=$1
+    local  myresult='some value'
+    eval $__resultvar="'$myresult'"
+}
+
+myfunc result
+echo $result
+```
+Since we have the name of the variable to set stored in a variable, we can't set the variable directly, we have to use eval to actually do the setting. The eval statement basically tells bash to interpret the line twice, the first interpretation above results in the string result='some value' which is then interpreted once more and ends up setting the caller's variable.
+
+When you store the name of the variable passed on the command line, make sure you store it in a local variable with a name that won't be (unlikely to be) used by the caller (which is why I used __resultvar rather than just resultvar).
 #### Returning Text Values
 While usually, functions communicate using a numerical return code (return [number]), they can also send back text:
 ```
@@ -152,6 +172,45 @@ function get_system_info() {
 info=$(get_system_info) # Capture the entire output in a variable
 echo "$info"
 ```
+
+If you don't, and the caller happens to choose the same name for their result variable as you use for storing the name, the result variable will not get set. For example, the following does not work:
+```
+# doesn't work !!! poniewaz zmienna w funkcji ma taka sama nazwe jak nazwa zmiennej w jej wywolaniu
+function myfunc()
+{
+    local  result=$1
+    local  myresult='some value'
+    eval $result="'$myresult'"
+}
+
+myfunc result
+echo $result
+```
+The reason it doesn't work is because when eval does the second interpretation and evaluates result='some value', result is now a local variable in the function, and so it gets set rather than setting the caller's result variable.
+
+
+#### functions that combine both result variables and command substitution:
+```
+function myfunc()
+{
+    local  __resultvar=$1
+    local  myresult='some value'
+    if [[ "$__resultvar" ]]; then
+        eval $__resultvar="'$myresult'"
+    else
+        echo "$myresult"
+    fi
+}
+
+myfunc result
+echo $result
+result2=$(myfunc)
+echo $result2
+```
+Here, if no variable name is passed to the function, the value is output to the standard output
+
+
+
 ### Dynamic Scoping
 If you declare a local variable in a function and then that function
 calls another function, the second function will see the first function’s local variable and not the global variable of the same name.
