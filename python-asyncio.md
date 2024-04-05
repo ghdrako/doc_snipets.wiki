@@ -35,8 +35,8 @@ async with aiohttp.ClientSession() as session:
 async with session.get(url) as response:
 return await response.text()
 async def main():
-url = 'https://example.com'
-response = await fetch(url)
-print(response)
+  url = 'https://example.com'
+  response = await fetch(url)
+  print(response)
 asyncio.run(main())
 ```
