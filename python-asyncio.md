@@ -1,22 +1,27 @@
+* Asynchronous I/O Operations: Operations that allow the program to continue executing while waiting for I/O operations to complete, improving performance and scalability.
+* Coroutines: Special functions that can pause and resume their execution, allowing for asynchronous programming in Python.  They are deﬁned using the  `async` keyword and can be paused using the `await` keyword. 
+* Event Loop: A mechanism that manages the execution of asynchronous tasks and handles I/O events, ensuring efﬁcient resource utilization.  The event loop is the central component of asyncio, responsible for coordinating and executing asynchronous tasks. It continuously polls for I/O events and schedules tasks for execution, ensuring efﬁcient resource utilization and responsiveness.
+*  Futures: Futures represent the result of asynchronous operations that have not yet completed. They allow you to track the progress of asynchronous tasks and retrieve their results once they are ﬁnished.
+
 #### Asynchronous HTTP Server in Python
 ```python
 import asyncio
-async clef hancl1e_request(reader, writer):
-  data = await reacler.read()
-  message = clata.deooc1e()
-  acldr = writer.get_extra_info('peername')
+async def handle_request(reader, writer):
+  data = await reader.read()
+  message = data.decode()
+  addr = writer.get_extra_info('peername')
   print(f"Received request from {addr}: [message]")
   # Simulate some processing time
   await asyncio.sleep( 1)
-  response = "HTTP/1.1 200 OI<I’\.r\nContent-Type: text/plain\r\n\.r\nHello, world!"
+  response = "HTTP/1.1 200 OI<I’\r\nContent-Type: text/plain\r\n\r\nHello, world!"
   writer.write(response.encode())
-  await writer.clrain()
+  await writer.drain()
   writer.c1ose()
 
-async clef main():
+async def main():
   server = await asyncio.start_server(
   handle_request, '1 27.0.0.1‘, 8888)
-  acldr = server.sookets[O].getsoc1<name()
+  addr = server.sookets[O].getsockname()
   print(f'Serving on {addr}')
   async with server:
     await server.serve_forever()
@@ -57,6 +62,22 @@ async def main():
     print(f‘Response from {url}: {data}')
 asyncio.run(main())
 ```
+
+```python
+import asyncio
+import aiohttp
+async def fetch_data(url):
+  async with aiohttp.ClientSession() as session:
+  async with session.get(url) as response:
+    return await response.text()
+async def main():
+  urls = ['http://example.com', 'http://example.org', 'http:/’/example.net']
+  tasks = [fetch_data(url) for url in urls]
+  results = await asyncio.gather(*tasks)
+  for url, data in zip(urls, results):
+    print(f'Data from [url}: {data}')
+asyncio.run(main())
+
 
 Asynchronous Context Managers for Resource Cleanup
 ```python
