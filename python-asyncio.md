@@ -69,6 +69,23 @@ async def write_to_ﬁle(ﬁlename, data):
       print(f"Error writing to ﬁle {ﬁlename]: {e]")
 ```
 
+``` python
+# Example: Asynchronous TCP server using asyncio
+import asyncio
+async def hand1e_client(reader, writer):
+  data = await reader.read()
+  message = data.decode()
+  addr = writer.get_extra_info('peername')
+  print(f"Received request from {addr}: [message]")
+  writer.write(data)
+  await writer.drain()
+  writer.close()
+async def main():
+  server = await asyncio.start_server(handle_client, '1 27.0.0.1‘, 8080)
+  async with server:
+    await server.serve_forever()
+asyncio.run(main())
+```
 
 
 
