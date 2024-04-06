@@ -69,7 +69,7 @@ async def write_to_ﬁle(ﬁlename, data):
       print(f"Error writing to ﬁle {ﬁlename]: {e]")
 ```
 
-``` python
+```python
 # Example: Asynchronous TCP server using asyncio
 import asyncio
 async def hand1e_client(reader, writer):
