@@ -33,14 +33,27 @@ every request.
 import aiohttp
 import asyncio
 async def fetch(url):
-async with aiohttp.ClientSession() as session:
-async with session.get(url) as response:
-return await response.text()
-
+  try:
+    async with aiohttp.ClientSession() as session:
+    async with session.get(url) as response:
+    return await response.text()
+  except aiohttp.ClientError as e:
+    print(f"Error fetching data from {url}: {e}")
 async def main():
   url = 'https://example.com'
   response = await fetch(url)
   print(response)
 
+asyncio.run(main())
+```
+
+```
+import asyncio
+import utils
+async def main():
+  urls = ['http://example.com‘, 'http://example.org', 'http://example.net']
+  for url in urls:
+    data = await utils.fetch_data(url)
+    print(f‘Response from {url}: {data}')
 asyncio.run(main())
 ```
