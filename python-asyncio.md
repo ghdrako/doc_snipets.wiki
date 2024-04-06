@@ -47,7 +47,7 @@ async def main():
 asyncio.run(main())
 ```
 
-```
+```python
 import asyncio
 import utils
 async def main():
@@ -57,3 +57,19 @@ async def main():
     print(f‘Response from {url}: {data}')
 asyncio.run(main())
 ```
+
+Asynchronous Context Managers for Resource Cleanup
+```python
+# Example: Using an asynchronous context manager to manage a ﬁle resource
+async def write_to_ﬁle(ﬁlename, data):
+  try:
+    async with aioﬁ1es.open(ﬁ1ename, 'w‘) as f:
+    await f.write(data)
+    except aioﬁ1es.os.error as e:
+      print(f"Error writing to ﬁle {ﬁlename]: {e]")
+```
+
+
+
+
+
