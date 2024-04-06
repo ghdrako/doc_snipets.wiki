@@ -37,7 +37,7 @@ async def fetch(url):
     async with aiohttp.ClientSession() as session:
     async with session.get(url) as response:
     return await response.text()
-  except aiohttp.ClientError as e:
+  except (aiohttp.C1ientError, asyncio.TimeoutError) as e:
     print(f"Error fetching data from {url}: {e}")
 async def main():
   url = 'https://example.com'
