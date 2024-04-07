@@ -3,6 +3,11 @@
 * Event Loop: A mechanism that manages the execution of asynchronous tasks and handles I/O events, ensuring efﬁcient resource utilization.  The event loop is the central component of asyncio, responsible for coordinating and executing asynchronous tasks. It continuously polls for I/O events and schedules tasks for execution, ensuring efﬁcient resource utilization and responsiveness.
 *  Futures: Futures represent the result of asynchronous operations that have not yet completed. They allow you to track the progress of asynchronous tasks and retrieve their results once they are ﬁnished.
 
+
+* 'asyncio.run' is a simple function introduced in Python 3.7 that allows you to run the top-level entry point for an asyncio program. It creates and manages the event loop for you, making it easy to execute asynchronous coroutines.
+* 'asyncio.gather' is a utility function that allows you to concurrently execute multiple coroutines and gather their results. It waits for all coroutines to complete and returns their results as a list in the same order as they were passed.
+* 'asyncio.wait' is utility function that allows you to concurrently execute multiple coroutines, but it provides more control over the execution ﬂow compared to ‘ asyncio.gather ‘ . It returns two sets of coroutines: one set representing tasks that completed successfully and another set representing tasks that encountered exceptions.
+
 #### Asynchronous HTTP Server in Python
 ```python
 import asyncio
@@ -28,10 +33,7 @@ async def main():
 
 asyncio.run(main())
 ```
-In this example, we deﬁne a coroutine ‘handle_request" to process incoming HTTP requests asyn-
-chronously. We then create an asynchronous TCP server using i asyncio.start_ser"ver() ‘ and run it using
-‘ asyncio.run() ‘. The server listens on port 8888 and responds with a simple "Hello, world!" message for
-every request.
+In this example, we deﬁne a coroutine 'handle_request' to process incoming HTTP requests asynchronously. We then create an asynchronous TCP server using i asyncio.start_ser"ver() ‘ and run it using ‘ asyncio.run() ‘. The server listens on port 8888 and responds with a simple "Hello, world!" message for every request.
 
 #### Asynchronous HTTP Client in Python
 ```python
