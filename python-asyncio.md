@@ -8,7 +8,10 @@
 * `asyncio.run` is a simple function introduced in Python 3.7 that allows you to run the top-level entry point for an asyncio program. It creates and manages the event loop for you, making it easy to execute asynchronous coroutines.
 * `asyncio.gather` is a utility function that allows you to concurrently execute multiple coroutines and gather their results. It waits for all coroutines to complete and returns their results as a list in the same order as they were passed.
 * `asyncio.wait` is utility function that allows you to concurrently execute multiple coroutines, but it provides more control over the execution ﬂow compared to ‘ asyncio.gather ‘ . It returns two sets of coroutines: one set representing tasks that completed successfully and another set representing tasks that encountered exceptions.
-* 'asyncio.create_task' is a utility function that creates a task for a coroutine and schedules it for execution on the event loop. It is commonly used to convert coroutines into tasks and manage their execution.
+* `asyncio.create_task` is a utility function that creates a task for a coroutine and schedules it for execution on the event loop. It is commonly used to convert coroutines into tasks and manage their execution.
+
+* `async` : Used to deﬁne asynchronous functions (coroutines), indicating that they may contain `await` expressions.
+* `await` : Used inside async functions to pause execution until an asynchronous operationcompletes, without blocking the event loop.
 
 #### Asynchronous HTTP Server in Python
 ```python
@@ -81,7 +84,8 @@ async def main():
   for url, data in zip(urls, results):
     print(f'Data from [url}: {data}')
 asyncio.run(main())
-
+```
+`fetch_data(url)` is an asynchronous coroutine that fetches data from a URL using the aiohttp library. Inside the `main()` coroutine, we iterate through a list of URLs and await the result of each `fetch_data()` call. The "await" keyword ensures that each HTTP request is executed asynchronously, allowing for concurrent execution of multiple requests without blocking.
 
 Asynchronous Context Managers for Resource Cleanup
 ```python
