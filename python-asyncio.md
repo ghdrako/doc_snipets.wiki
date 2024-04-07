@@ -116,7 +116,29 @@ async def main():
     await server.serve_forever()
 asyncio.run(main())
 ```
-
-
+#### Chaining Asynchronous Operations: Handling Multiple Requests Simultaneously
+Chaining asynchronous operations involves executing multiple asynchronous tasks sequentially, where the result of one operation serves as input for the next operation. This chaining allows for efﬁcient handling of dependencies between asynchronous tasks, enabling complex workﬂows to be executed concurrently.
+```python
+import aiohttp
+import asyncio
+async def fetch_data(url):
+async with aiohttp.ClientSession() as session:
+async with session.get(ur1) as response:
+return await response.text()
+async def chain_requests(urls):
+results = []
+for url in urls:
+data = await fetch_c1ata(url)
+results.append(c1ata)
+next_url = parse_data(data) # Example: Extract next URL from response data
+ifnext_url:
+next_c1ata = await fetch_c1ata(next_url)
+results.append(next_c1ata)
+return results
+async def n1ain():
+urls = ['http://exan1ple.con1‘, 'http://exan1ple.org', 'http://example.net']
+results = await chain_requests(ur1s)
+print(results)
+```
 
 
