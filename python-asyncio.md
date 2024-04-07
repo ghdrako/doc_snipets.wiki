@@ -1,12 +1,14 @@
+
 * Asynchronous I/O Operations: Operations that allow the program to continue executing while waiting for I/O operations to complete, improving performance and scalability.
 * Coroutines: Special functions that can pause and resume their execution, allowing for asynchronous programming in Python.  They are deﬁned using the  `async` keyword and can be paused using the `await` keyword. 
 * Event Loop: A mechanism that manages the execution of asynchronous tasks and handles I/O events, ensuring efﬁcient resource utilization.  The event loop is the central component of asyncio, responsible for coordinating and executing asynchronous tasks. It continuously polls for I/O events and schedules tasks for execution, ensuring efﬁcient resource utilization and responsiveness.
-*  Futures: Futures represent the result of asynchronous operations that have not yet completed. They allow you to track the progress of asynchronous tasks and retrieve their results once they are ﬁnished.
+*  Futures: Represent the result of asynchronous operations that have not yet completed. They allow you to track the progress of asynchronous tasks and retrieve their results once they are ﬁnished.
 
-
+#### Asyncio function:
 * `asyncio.run` is a simple function introduced in Python 3.7 that allows you to run the top-level entry point for an asyncio program. It creates and manages the event loop for you, making it easy to execute asynchronous coroutines.
 * `asyncio.gather` is a utility function that allows you to concurrently execute multiple coroutines and gather their results. It waits for all coroutines to complete and returns their results as a list in the same order as they were passed.
 * `asyncio.wait` is utility function that allows you to concurrently execute multiple coroutines, but it provides more control over the execution ﬂow compared to ‘ asyncio.gather ‘ . It returns two sets of coroutines: one set representing tasks that completed successfully and another set representing tasks that encountered exceptions.
+* 'asyncio.create_task' is a utility function that creates a task for a coroutine and schedules it for execution on the event loop. It is commonly used to convert coroutines into tasks and manage their execution.
 
 #### Asynchronous HTTP Server in Python
 ```python
