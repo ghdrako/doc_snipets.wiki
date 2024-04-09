@@ -1,4 +1,4 @@
-Remove service
+#### Remove service
 * https://superuser.com/questions/513159/how-to-remove-systemd-services
 ```
 systemctl stop [servicename]
