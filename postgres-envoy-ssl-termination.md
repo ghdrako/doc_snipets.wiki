@@ -1,5 +1,7 @@
 
 #### Envoy
+* https://academy.tetrate.io/courses/envoy-fundamentals
+* https://www.envoyproxy.io/docs/envoy/v1.22.0/configuration/best_practices/best_practices
 * https://codilime.com/blog/envoy-configuration/
 * https://www.envoyproxy.io/docs/envoy/latest/operations/cli
 * https://www.envoyproxy.io/
