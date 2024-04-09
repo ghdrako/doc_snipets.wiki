@@ -1,3 +1,18 @@
+Remove service
+* https://superuser.com/questions/513159/how-to-remove-systemd-services
+```
+systemctl stop [servicename]
+systemctl disable [servicename]
+rm /etc/systemd/system/[servicename]
+rm /etc/systemd/system/[servicename] # and symlinks that might be related
+rm /usr/lib/systemd/system/[servicename] 
+rm /usr/lib/systemd/system/[servicename] # and symlinks that might be related
+systemctl daemon-reload
+systemctl reset-failed
+```
+
+
+
 * https://docs.fedoraproject.org/en-US/quick-docs/understanding-and-administering-systemd/
 * https://www.computernetworkingnotes.com/linux-tutorials/systemd-units-explained-with-types-and-states.html
 
