@@ -1,3 +1,6 @@
+* https://doc.rust-lang.org/book/
+* https://www.scotto.me/blog/rust-101/
+
 * https://darkcoding.net/software/a-very-small-rust-binary-indeed/
 
 * https://www.sheshbabu.com/posts/rust-error-handling/
