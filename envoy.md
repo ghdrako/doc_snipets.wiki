@@ -1,4 +1,4 @@
-Build
+#### Build
 * https://www.envoyproxy.io/docs/envoy/latest/start/building
 
 
@@ -24,7 +24,7 @@ $ bazel build ... --stripopt=--strip-all -c opt //source/exe:envoy-static.stripp
 lmk if that helps - the dev docs are due some update in the near future
 
 
-
+#### Envoy
 
 [Envoy](https://www.envoyproxy.io/docs/envoy/latest/intro/intro) is a programmable L3/L4 and L7 proxy that powers today’s service mesh solutions including [Istio](https://istio.io/), [AWS App Mesh](https://aws.amazon.com/app-mesh/), [Consul Connect](https://www.consul.io/docs/connect/index.html), etc. At Envoy’s core lie several filters that provide a rich set of features for observing, securing, and routing network traffic to microservices.
 
