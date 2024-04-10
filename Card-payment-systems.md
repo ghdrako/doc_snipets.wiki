@@ -1,0 +1,1 @@
+* https://www.hps-worldwide.com/blog/2023-spark-matrix-card-management-systems-quadrant-knowledge-solutions
