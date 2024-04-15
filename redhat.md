@@ -1,5 +1,6 @@
 #### Version
 * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9
+* https://www.cyberciti.biz/faq/how-do-i-determine-rhel-version/
 ```
 # redhat version
 cat /etc/redhat-release
