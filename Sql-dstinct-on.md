@@ -6,3 +6,55 @@ The first point is that whatever you put in the ON (), must come first in the th
 
 ```SELECT DISTINCT ON (a) a, b, c FROM a_table ORDER BY a, b```
 The results are then filtered, so that for each of the distinct entities, only the first row is actually returned.
+
+```
+CREATE TABLE example (
+    id               INT,
+    person_id        INT,
+    address_id       INT,
+    effective_date   DATE
+);
+
+INSERT INTO
+    example (id, person_id, address_id, effective_date)
+VALUES
+    (1, 2, 1, '2000-01-01'),  -- Moved to first house
+    (5, 2, 2, '2004-08-19'),  -- Went to uni
+    (9, 2, 1, '2007-06-12'),  -- Moved back home
+
+    (2, 4, 3, '2007-05-18'),  -- Moved to first house
+    (3, 4, 4, '2016-02-09')   -- Moved to new house
+;
+
+SELECT DISTINCT ON (person_id)
+    *
+FROM
+    example
+ORDER BY
+    person_id,
+    effective_date DESC
+;
+
+
+```
+
+This will order the results so that all the records for each person are contiguous, ordered from the most recent record to the oldest. Then, for each person, on the first record is returned. Thus, giving the most recent address for each person.
+```
+Step 1 : Apply the ORDER BY...
+
+ id | person_id | address_id | effective_date
+----+-----------+------------+----------------
+  9 |      2    |      1     |  '2007-06-12'
+  5 |      2    |      2     |  '2004-08-19'
+  1 |      2    |      1     |  '2000-01-01'
+  3 |      4    |      4     |  '2016-02-09'
+  2 |      4    |      3     |  '2007-05-18'
+
+Step 2 : filter to just the first row per person_id
+
+ id | person_id | address_id | effective_date
+----+-----------+------------+----------------
+  9 |      2    |      1     |  '2007-06-12'
+  3 |      4    |      4     |  '2016-02-09'
+
+```
