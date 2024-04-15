@@ -1,5 +1,7 @@
 ## Copy
-
+```
+Copy (select * from customers limit 5) to stdout with Cs header;
+```
 COPY command is very efficient in bulk loading of data
 
 COPY has two main operating modes:
