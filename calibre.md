@@ -3,3 +3,4 @@
 
 
 shift+alt+t  - ukrywa boczny panel
+alt+enter - przelaczenie z full srcreen to window 
