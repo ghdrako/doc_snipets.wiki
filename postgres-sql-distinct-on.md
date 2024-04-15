@@ -12,6 +12,7 @@ DISTINCT ON can be combined with ORDER BY. Leading expressions in ORDER BY must 
 ```
 SELECT DISTINCT ON (a) a, b, c FROM a_table ORDER BY a, b;
 
+--  get last row group by multiple columns
 SELECT DISTINCT ON (1,2,3,4)
        sp.game_id, sportsbook_id, spread_type, spread_duration, game_update_count
 FROM   spreads sp
