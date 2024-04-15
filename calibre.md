@@ -1,0 +1,1 @@
+shift+alt+T  - ukrywa boczny panel
