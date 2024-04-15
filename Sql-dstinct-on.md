@@ -10,7 +10,16 @@ The first point is that whatever you put in the ON (), must come first in the th
 DISTINCT ON can be combined with ORDER BY. Leading expressions in ORDER BY must be in the set of expressions in DISTINCT ON, but you can rearrange order among those freely.
 
 ```
-SELECT DISTINCT ON (a) a, b, c FROM a_table ORDER BY a, b
+SELECT DISTINCT ON (a) a, b, c FROM a_table ORDER BY a, b;
+
+SELECT DISTINCT ON (1,2,3,4)
+       sp.game_id, sportsbook_id, spread_type, spread_duration, game_update_count
+FROM   spreads sp
+LEFT   JOIN schedule sch USING (game_id)
+WHERE  date >= '2012-01-01'
+AND    date <= '2012-01-02'
+ORDER  BY 4,3,2,1, game_update_count DESC;
+
 ```
 The results are then filtered, so that for each of the distinct entities, only the first row is actually returned.
 
