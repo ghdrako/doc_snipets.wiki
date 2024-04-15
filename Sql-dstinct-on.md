@@ -58,3 +58,26 @@ Step 2 : filter to just the first row per person_id
   3 |      4    |      4     |  '2016-02-09'
 
 ```
+
+[DISTINCT ON](https://www.postgresql.org/docs/current/sql-select.html#SQL-DISTINCT) is typically simplest and fastest for this in PostgreSQL.
+(For performance optimization for certain workloads see below.)
+```
+SELECT DISTINCT ON (customer)
+       id, customer, total
+FROM   purchases
+ORDER  BY customer, total DESC, id;
+Or shorter (if not as clear) with ordinal numbers of output columns:
+
+SELECT DISTINCT ON (2)
+       id, customer, total
+FROM   purchases
+ORDER  BY 2, 3 DESC, 1;
+```
+
+If total can be null, add NULLS LAST:
+```
+ORDER  BY customer, total DESC NULLS LAST, id;
+```
+Works either way, but you'll want to [match existing indexes](https://dba.stackexchange.com/q/254731/3684)
+
+db<>fiddle [here](https://dbfiddle.uk/?rdbms=postgres_13&fiddle=bf589b26f6e9fe8cdf3c6ca6e045eb6d)
