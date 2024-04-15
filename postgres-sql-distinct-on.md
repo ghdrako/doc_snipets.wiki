@@ -1,4 +1,6 @@
 ### Distinct on
+* https://stackoverflow.com/questions/3800551/select-first-row-in-each-group-by-group/7630564#7630564
+
 
 DISTINCT ON is a PostgreSQL extension of the standard, where only DISTINCT on the whole SELECT list is defined.
 
