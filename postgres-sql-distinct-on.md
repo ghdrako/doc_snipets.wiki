@@ -9,6 +9,8 @@ DISTINCT ON ( expression [, ...] ) keeps only the first row of each set of rows 
 
 The first point is that whatever you put in the ON (), must come first in the the ORDER By. 
 
+Jeśli nie zostanie podana klauzula order y pierwszy wiersz zostanie wybrany losowo. 
+
 DISTINCT ON can be combined with ORDER BY. Leading expressions in ORDER BY must be in the set of expressions in DISTINCT ON, but you can rearrange order among those freely.
 
 ```
