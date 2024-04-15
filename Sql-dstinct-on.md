@@ -66,8 +66,9 @@ SELECT DISTINCT ON (customer)
        id, customer, total
 FROM   purchases
 ORDER  BY customer, total DESC, id;
+```
 Or shorter (if not as clear) with ordinal numbers of output columns:
-
+```
 SELECT DISTINCT ON (2)
        id, customer, total
 FROM   purchases
