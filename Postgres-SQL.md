@@ -178,4 +178,17 @@ x | array_agg
 3 | {3} 
 (3 rows) 
 ```
-
+#### Ordered Set Aggregates
+* mode()
+* PERCENTILE_CONT()
+* PERCENTILE_DISC()
+```
+SELECT {ordered_set_function} WITHIN GROUP (ORDER BY {order_column})
+FROM {table};
+```
+```
+SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY base_msrp) AS median
+from products;
+```
+The reason we use 0.5 is because the median is the 50th percentile, which is 0.5 as a
+fraction. 
