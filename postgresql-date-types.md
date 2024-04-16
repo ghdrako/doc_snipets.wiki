@@ -327,4 +327,18 @@ select d::date as month,
                       )
        as t(d);
 ```
-When you attach an interval to a date or timestamp in PostgreSQL then the number of days in that interval adjusts to the specific calendar entry you’ve picked. Otherwise, an interval of a month is considered to be 30 days. 
+When you attach an interval to a date or timestamp in PostgreSQL then the number of days in that interval adjusts to the specific calendar entry you’ve picked. Otherwise, an interval of a month is considered to be 30 days.
+
+Interwal otrzymam jak odejmiemy dwa znaczniki czasowe od siebie
+```
+Select TIMESTAMP '2024-03-01 00:00:00' - TIMESTAMP '2024-02-01' as deys_in_febuaryn;
+
+29 days
+```
+
+Odejmujac dwie daty otrzymamy liczbę dni
+```
+Select DATE '2024-03-01' - DATE '2024-02-01' as deys_in_febuaryn;
+
+29
+```
