@@ -29,3 +29,6 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 
 #### pgstattuple — obtain tuple-level statistics
 * https://www.postgresql.org/docs/current/pgstattuple.html
+
+#### pg_failover_slots
+https://github.com/EnterpriseDB/pg_failover_slots
