@@ -32,6 +32,7 @@ Debezium’s supported logical decoding plug-ins,
 * [decoderbufs](https://github.com/debezium/postgres-decoderbufs/blob/main/README.md) or
 * [pgoutput](https://github.com/postgres/postgres/blob/master/src/backend/replication/pgoutput/pgoutput.c)
 #### Debezium sink options:
+* https://infinitelambda.com/postgres-cdc-debezium-google-pubsub/
 ​​Debezium provides a ready-to-use application that streams change events from a source database to messaging infrastructure like 
 * Amazon Kinesis, 
 * Google Cloud Pub/Sub, 
