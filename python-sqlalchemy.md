@@ -42,3 +42,12 @@ top_cities_data = pd.read_sql_query(query, engine)
 
 ax = top_cities_data.plot.bar('city', y=['female', 'male'], title='Number of Customers by Gender and City')
 ```
+#### Writing Data to the Database Using Python
+Pandas DataFrame can be write data back to the database using the Pandas to_sql(…) function, which requires two parameters: the name of the
+table to write to and the connection. Best of all, the to_sql(…) function also creates the target table for us by inferring column types using a DataFrame's data types.
+
+```
+top_cities_data.to_sql('top_cities_data', engine,
+index=False, if_exists='replace')
+```
+
