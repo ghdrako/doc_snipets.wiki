@@ -31,3 +31,9 @@ The Debezium server is a configurable, ready-to-use application that streams cha
 Debezium’s supported logical decoding plug-ins,
 * [decoderbufs](https://github.com/debezium/postgres-decoderbufs/blob/main/README.md) or
 * [pgoutput](https://github.com/postgres/postgres/blob/master/src/backend/replication/pgoutput/pgoutput.c)
+#### Debezium sink options:
+​​Debezium provides a ready-to-use application that streams change events from a source database to messaging infrastructure like 
+* Amazon Kinesis, 
+* Google Cloud Pub/Sub, 
+* Apache Pulsar or 
+* Redis (Stream)
