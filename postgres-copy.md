@@ -38,6 +38,8 @@ WITH (FORMAT csv);
 
 COPY is not usable by unprivileged users. To deal with this, psql provides its own COPY replacement command, named ``\copy``, that streams the content (in either direction) with regard to files accessible to the psql client. This way, the user is able to exploit COPY without needing any particular server privilege like ``pg_write_server``.
 
+
+psql  allows for the COPY command to be called remotely using the psql-specific `\copy` instruction, which invokes `COPY`.
 ```
 \COPY
 ( SELECT * FROM forum.categories
@@ -45,6 +47,33 @@ WHERE pk % 2 = 1 )
 TO '/tmp/categories.odd.csv'
 WITH (FORMAT csv);
 ```
+```
+\copy (SELECT * FROM customers LIMIT 5) TO 'my_file.csv' WITH CSV HEADER;
+```
+* `\copy` is invoking the Postgres `COPY ... TO STDOUT...` command to output the data.
+* `(SELECT * FROM customers LIMIT 5)` is the query that we want to copy.
+* `TO 'my_file.csv'` indicates that psql should save the output from standard into my_file.csv.
+* The `WITH CSV HEADER` parameters add header to export.
+
+\copy  does not allow for commands with new lines. A simple way around this is to create a view containing your data before the \copy command and drop the view after your \copy command has finished. 
+```
+CREATE TEMP VIEW customers_sample AS (
+SELECT *
+FROM customers
+LIMIT 5
+);
+\copy customers_sample TO 'my_file.csv' WITH CSV HEADER
+DROP VIEW customers_sample;
+```
+#### Configuring COPY and \copy
+There are several options to configure the COPY and \copy commands:
+* FORMAT format_name can be used to specify the format. The options for format_name are csv, text, or binary. Alternatively, you can simply specify CSV or BINARY without the FORMAT keyword, or not specify the format at all and let the output default to a text file format.
+* DELIMITER 'delimiter_character' can be used to specify the delimiter character for CSV or text files (for example ',' for CSV files, or '|' for pipe-separated files)
+* NULL 'null_string' can be used to specify how null values should be represented (for example, ' ' if blanks represent null values, or 'NULL' if that's how missing values should be represented in the data).
+* HEADER specifies that the header should be output.
+* QUOTE 'quote_character' can be used to specify how fields with special characters (for example, a comma in a text value within a CSV file) can be wrapped in quotes so that they are ignored by COPY.
+* ESCAPE 'escape_character' specifies the character that can be used to escape the following character.
+* ENCODING 'encoding_name' allows specification of the encoding, which is particularly useful when you are dealing with foreign languages that contain special characters or user input.
 
 
 
