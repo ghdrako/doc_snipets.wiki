@@ -15,6 +15,7 @@ Kafka Connect operates as a separate service besides the Kafka broker.
 #### Debezium Server
 * https://github.com/debezium/debezium-examples/tree/main/kinesis
 * https://github.com/debezium/debezium-examples/tree/main/debezium-server/debezium-server-sink-pubsub
+
 The Debezium server is a configurable, ready-to-use application that streams change events from a source database to a variety of messaging infrastructures.
 
 #### Debezium Engine
