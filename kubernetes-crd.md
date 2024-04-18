@@ -9,6 +9,9 @@ list all custom resource definitions installed on your cluster
 $ kubectl get crd
 addons.k3s.cattle.io 2022-01-23T12:48:31Z 
 helmcharts.helm.cattle.io 2022-01-23T12:48:31Z
+
+$ kubectl api-resources | grep addons
+
 ```
 output comes in the form of `<object>.<group>`. We canexecute commands like `kubectl get addons`, `kubectl get helmcharts`.
 
