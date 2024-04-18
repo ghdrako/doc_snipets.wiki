@@ -11,5 +11,5 @@
 #### jdbc to pubsub
 * https://cloud.google.com/dataflow/docs/guides/templates/provided/jdbc-to-pubsub
 
-#### json to table transform in oracle
+#### json to table transform in oracle JSON_TABLE
 https://rmauro.dev/oracle-json-table-transforming-json-into-relational-format/
