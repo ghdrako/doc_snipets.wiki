@@ -71,5 +71,6 @@ type: virtual
 
 ```
 kubectl apply -f router-CRD.yaml
+kubectl apply - f example-router.yaml
 kubectl get routers
 ```
