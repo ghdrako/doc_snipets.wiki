@@ -166,3 +166,7 @@ kubectl get deploy sampleginex -o yaml|less # show synch deployment
 ```
 kubectl rollout restart sts argocd-application-controller -n argocd
 ```
+when using helm
+```
+kubectl rollout restart deploy argocd-application-controller -n argocd
+```
