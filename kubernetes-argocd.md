@@ -19,6 +19,47 @@
 #### Wersje
 * https://argo-cd.readthedocs.io/en/stable/operator-manual/installation/#supported-versions
 
+Argo CD implements a Kubernetes concept called a Controller which executes a non-terminating control loop for managing and monitoring the
+desired state of at least one resource. Based on a defined configuration, the controller will ensure that the current state matches the desired state.
+
+Argo CD makes use of several Custom Resources and their properties are the primary vehicle to enable end users to manage their Kubernetes resources using GitOps based principles. The use of Kubernetes Controllers and Custom Resource are fundamental to the overall Argo CD architecture.
+
+Argo CD implements a microservices based architecture, there is no single Argo CD component, but instead multiple distributed systems that act in
+a coordinated fashion.
+
+#### Custom Resources:
+* Applications
+* AppProjects
+* ApplicationSets
+
+Argo CD interacts with the Kubernetes cluster using these CRDs. This, effectively,makes these CRDs your interface for managing your Kubernetes cluster/clusters.
+
+#### Application Controller / ApplicationSet Controller
+The Application Controller and ApplicationSet Controller are both Kubernetes
+Operators (and by definition, also controllers) that continuously monitor the
+state of Application and ApplicationSet resources and compare the live
+state in the Kubernetes cluster to the desired state from source repositories. In
+addition to strictly monitoring for Custom Resources, they are also responsible
+for performing lifecycle events associated with the content that they are
+reconciling.
+
+#### Repository Server
+The Repository Server maintains a local cache of the remote content source that will be translated into Kubernetes manifests. It is responsible for
+generating resources based on parameters including:
+* Repository type
+* Repository source location
+* Path within the repository
+* Template tool specific parameters
+In addition, Custom plugins are also executed within this component as they can influence the generation of the Kubernetes resources.
+#### API Server
+The API server is a gRPC/REST based server that exposes services for managing key configurations that are integral to the platform including:
+* Application management and status reporting
+* Invocation of Application operations including syncing, rollback and additional user defined actions
+* Cluster and repository management
+* RBAC enforcement
+
+
+
 Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes. One of the core components of Argo CD is called application controller, which in practice observes continuously the running applications and compares the current application state against the desired target state, for which the source of
 truth is a Git repository. The following uses cases are empowered with Argo CD:
 • Automated deployment: After any Git commit action, or CI pipeline run and a manual sync
