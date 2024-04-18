@@ -29,6 +29,29 @@ a coordinated fashion.
 
 #### Custom Resources:
 * Applications
+```
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bgd-app
+  namespace: argocd                                                     <---- namespace argo instalation
+  spec:
+    destination:
+      namespace: bgd                                                    <----- target namespace 
+      server: https://kubernetes.default.svc                            <----- target cluster
+    project: default                                                    <----- Installing the application in Argo CD’s default project
+    source:
+      repoURL: https://github.com/gitops-cookbook/gitops-cookbook-sc.git <--- manifest repo with yaml
+      path: ch07/bgd                                                     <--- path to manifest
+      targetRevision: main                                               <--- branch
+    syncPolicy:                                                          <--- Starts the synchronization policy configuration section  Without this we would synchronise manualy: argocd app sync bgd-app
+      automated: {}                                                      <--- Argo CD automatically syncs the repo
+```
+```
+kubectl apply -f manual-bgd-app.yaml
+```
+the application is registered as an Argo CD application.
+
 * AppProjects
 * ApplicationSets
 
@@ -170,3 +193,43 @@ when using helm
 ```
 kubectl rollout restart deploy argocd-application-controller -n argocd
 ```
+
+#### Pruning
+By default, Argo CD will not delete (prune) any resource when it detects that it is no longer
+available in Git, and it will be in an OutOfSync status. If you want Argo CD to delete these
+resources, you can do it in two ways.
+The first way is by manually invoking a sync with the -prune option:
+```
+argocd app sync --prune
+```
+The second way is letting Argo CD delete pruned resources automatically by setting the prune
+attribute to true in the automated section:
+```
+syncPolicy:
+  automated:
+    prune: true     <---- Enables automatic pruning
+```
+####  self-healing
+Argo CD is configured not to correct any drift made manually in the cluster. For example, Argo
+CD will let the execution of a kubectl patch directly in the cluster change any configuration
+parameter of the application. Argo change status to OutOfSync as the application and
+the definition in the Git repository diverges.
+
+Argo CD will not roll back to correct this drift as the selfHeal property default is set to
+false.
+
+```
+syncPolicy:
+  automated:
+    prune: true
+    selfHeal: true  <----  correct any drift
+```
+#### Manifest (yaml)
+Argo CD supports several different ways in which Kubernetes manifests can be defined:
+* Kustomize
+* Helm
+* Ksonnet
+* Jsonnet
+
+Argo CD detects a Kustomize project if there are any of the following files: kustomization.yaml,
+kustomization.yml, or Kustomization.
