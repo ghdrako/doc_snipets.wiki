@@ -16,6 +16,7 @@ Kafka Connect operates as a separate service besides the Kafka broker.
 * https://github.com/debezium/debezium-examples/tree/main/kinesis
 * https://github.com/debezium/debezium-examples/tree/main/debezium-server/debezium-server-sink-pubsub
 * https://infinitelambda.com/postgres-cdc-debezium-google-pubsub/
+* https://stackoverflow.com/questions/72614792/how-to-apply-debezium-cdc-events-from-pub-sub-onto-a-database
 
 The Debezium server is a configurable, ready-to-use application that streams change events from a source database to a variety of messaging infrastructures.
 
