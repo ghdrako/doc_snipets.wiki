@@ -162,3 +162,7 @@ kubectl get deploy sampleginex -o yaml|less # show synch deployment
 * For easy access, use ``kubectl port-foward`` to define a port on the kubect client machine
 * Alternatively, use the Nodeport Service type to define a port on the cluster nodes
 
+#### Restart Application Controler
+```
+kubectl rollout restart sts argocd-application-controller -n argocd
+```
