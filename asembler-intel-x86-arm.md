@@ -16,3 +16,6 @@ If you like to learn by example (most of these are not great, but good enough to
 * https://github.com/TheAlgorithms/AArch64_Assembly
 
 * https://www.nand2tetris.org/ - As a good refresher on assembly and compilers 
+
+OpenSecurityTraining2 has some Assembly courses
+* https://p.ost2.fyi/courses 
