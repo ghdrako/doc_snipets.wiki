@@ -2,7 +2,8 @@
 * https://github.github.com/gfm/
 * https://leanpub.com/lfm/read
 * https://commonmark.org/
- Markdown is not regulated and maintained by a standards committee, so the different versions or flavors are inconsistent.
+
+Markdown is not regulated and maintained by a standards committee, so the different versions or flavors are inconsistent.
 Markdown was created by John Gruber with the goal of simplifying
 HTML, and while others adopted and adjusted it to best fit their needs,
 slightly different versions of the standard called “flavors” were created
@@ -31,6 +32,7 @@ many static site generators that support them, like Asciidoctor or Sphinx.
 #### MDX4 format and tools like Docusaurus5
 * https://mdxjs.com/
 * https://docusaurus.io/
+
 MDX combines Markdown's simplicity with JSX's (a syntax extension to JavaScript)
 interactive capabilities, allowing the use of React components within
 Markdown files for advanced features. Docusaurus is an open source tool
