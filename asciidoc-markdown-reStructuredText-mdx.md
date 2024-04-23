@@ -1,3 +1,18 @@
+#### Markdown
+* https://github.github.com/gfm/
+* https://leanpub.com/lfm/read
+* https://commonmark.org/
+ Markdown is not regulated and maintained by a standards committee, so the different versions or flavors are inconsistent.
+Markdown was created by John Gruber with the goal of simplifying
+HTML, and while others adopted and adjusted it to best fit their needs,
+slightly different versions of the standard called “flavors” were created
+like GitHub Flavored Markdown1, Leanpub Flavoured Markdown2, or
+CommonMark3. CommonMark is a standardized specification of the
+Markdown syntax, aiming to provide a more consistent and unambiguous
+definition of Markdown compared to the various versions that exist.
+
+
+
 AsciiDoc and reStructuredText are two markup languages besides
 Markdown that are often discussed in relation to documentation. They
 both provide more semantic richness and are based on standards, so they
