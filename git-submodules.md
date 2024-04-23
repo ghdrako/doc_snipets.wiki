@@ -1,3 +1,11 @@
+Problems with submodules
+* if added via ssh protocol, users without ssh configured for their git account can’t clone them - so always use https-protocol to add a submodule
+• submodules easily get in a “detached head” state
+• at least git on windows has authentication problems with submodules (use of pageant helps)
+
+
+
+
 * https://git-scm.com/book/en/v2/Git-Tools-Submodules
 
 A Git submodule is essentially a reference to another Git repository. It allows you to include a specific commit or branch of an external repository as a subdirectory within your own Git repository. This subdirectory is managed as a separate Git repository in its own right.
