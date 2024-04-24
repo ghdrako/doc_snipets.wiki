@@ -66,6 +66,47 @@ addition to strictly monitoring for Custom Resources, they are also responsible
 for performing lifecycle events associated with the content that they are
 reconciling.
 
+#### [ApplicationSet controller](https://github.com/argoproj-labs/applicationset)
+Automation and greater flexibility managing [Argo CD](https://argo-cd.readthedocs.io/en/stable/) Applications across a large number of clusters and within monorepos, plus it makes self-service usage possible on multitenant Kubernetes clusters.
+
+The ApplicationSet controller provides:
+* The ability to use a single Kubernetes manifest to target multiple Kubernetes clusters with Argo CD
+* The ability to use a single Kubernetes manifest to deploy multiple applications from one or multiple Git repositories with Argo CD
+* Improved support for monorepos: in the context of Argo CD, a monorepo is multiple Argo CD Application resources defined within a single Git repository
+* Within multitenant clusters, improves the ability of individual cluster tenants to deploy applications using Argo CD (without needing to involve privileged cluster administrators in enabling the destination clusters/namespaces)
+
+```
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: guestbook
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+  - list:
+      elements:
+      - cluster: engineering-dev
+        url: https://1.2.3.4
+      - cluster: engineering-prod
+        url: https://2.4.6.8
+      - cluster: finance-preprod
+        url: https://9.8.7.6
+  template:
+    metadata:
+      name: '{{.cluster}}-guestbook'
+    spec:
+      project: my-project
+      source:
+        repoURL: https://github.com/infra-team/cluster-deployments.git
+        targetRevision: HEAD
+        path: guestbook/{{.cluster}}
+      destination:
+        server: '{{.url}}'
+        namespace: guestbook
+```
+
+
 #### Repository Server
 The Repository Server maintains a local cache of the remote content source that will be translated into Kubernetes manifests. It is responsible for
 generating resources based on parameters including:
