@@ -66,6 +66,12 @@ addition to strictly monitoring for Custom Resources, they are also responsible
 for performing lifecycle events associated with the content that they are
 reconciling.
 
+#### App of Apps
+* https://argo-cd.readthedocs.io/en/stable/operator-manual/cluster-bootstrapping/#app-of-apps-pattern
+Create Argo CD Application that deploys other Argo CD Applications.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/d4b8cfc4-d2dc-4bc4-b80e-90bf4d162220)
+
+This was a precursor to ApplicationSets.
 #### [ApplicationSet controller](https://github.com/argoproj-labs/applicationset)
 Automation and greater flexibility managing [Argo CD](https://argo-cd.readthedocs.io/en/stable/) Applications across a **large number of clusters and within monorepos**, plus it makes self-service usage possible on multitenant Kubernetes clusters.
 
@@ -105,6 +111,14 @@ spec:
         server: '{{.url}}'
         namespace: guestbook
 ```
+
+#### Generators
+* https://www.redhat.com/en/blog/getting-started-with-applicationsets
+The ApplicationSet [controller](https://argocd-applicationset.readthedocs.io/en/stable/#introduction) is made up of “generators”. These “generators” instruct the ApplicationSet how to generate Applications by the provided repo or repos, and it also instructs where to deploy the Application.
+* List Generator - generates Argo CD Application manifests based on a fixed list. 
+* Cluster Generator
+* Git Generator
+
 
 
 #### Repository Server
