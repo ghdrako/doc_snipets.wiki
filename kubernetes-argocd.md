@@ -55,12 +55,12 @@ the application is registered as an Argo CD application.
 * AppProjects
 * ApplicationSets
 
-Argo CD interacts with the Kubernetes cluster using these CRDs. This, effectively,makes these CRDs your interface for managing your Kubernetes cluster/clusters.
+Argo CD interacts with the Kubernetes cluster using these **CRDs**. This, effectively,makes these CRDs your interface for managing your Kubernetes cluster/clusters.
 
 #### Application Controller / ApplicationSet Controller
-The Application Controller and ApplicationSet Controller are both Kubernetes
+The **Application Controller** and **ApplicationSet Controller** are both Kubernetes
 Operators (and by definition, also controllers) that continuously monitor the
-state of Application and ApplicationSet resources and compare the live
+state of **Application and ApplicationSet resources** and compare the live
 state in the Kubernetes cluster to the desired state from source repositories. In
 addition to strictly monitoring for Custom Resources, they are also responsible
 for performing lifecycle events associated with the content that they are
@@ -85,15 +85,11 @@ The API server is a gRPC/REST based server that exposes services for managing ke
 
 Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes. One of the core components of Argo CD is called application controller, which in practice observes continuously the running applications and compares the current application state against the desired target state, for which the source of
 truth is a Git repository. The following uses cases are empowered with Argo CD:
-• Automated deployment: After any Git commit action, or CI pipeline run and a manual sync
-trigger, the Argo CD controller will push the desired state from the Git repository into the cluster
-in an automated manner. This is achieved while using the Argo Events automation framework
-(https://argoproj.github.io/argo-events/) or a manual user request.
-• Observability: Argo CD offers a UI, CLI, and Argo CD Notifications engine (https://
-argocd-notifications.readthedocs.io/en/stable/) with which we can
+• Automated deployment: After any Git commit action, or CI pipeline run and a manual sync trigger, the Argo CD controller will push the desired state from the Git repository into the cluster in an automated manner. This is achieved while using the Argo Events automation framework (https://argoproj.github.io/argo-events/) or a manual user request.
+• Observability: Argo CD offers a UI, CLI, and Argo CD Notifications engine (https://argocd-notifications.readthedocs.io/en/stable/) with which we can
 identify whether the state of the application state is in sync with the desired state in Git.
-• Multi-tenancy: The ability to manage and deploy to multiple clusters with Role Based Access
-Control (RBAC) policies for authorization.
+• Multi-tenancy: The ability to manage and deploy to multiple clusters with Role Based Access Control (RBAC) policies for authorization.
+
 The Argo project is a family of many tools, as you saw previously, which includes the following:
 * Argo CD (https://argoproj.github.io/cd )
 * Argo Rollouts (https://argoproj.github.io/rollouts)
