@@ -67,7 +67,7 @@ for performing lifecycle events associated with the content that they are
 reconciling.
 
 #### [ApplicationSet controller](https://github.com/argoproj-labs/applicationset)
-Automation and greater flexibility managing [Argo CD](https://argo-cd.readthedocs.io/en/stable/) Applications across a ** large number of clusters** and **within monorepos**, plus it makes self-service usage possible on multitenant Kubernetes clusters.
+Automation and greater flexibility managing [Argo CD](https://argo-cd.readthedocs.io/en/stable/) Applications across a **large number of clusters and within monorepos**, plus it makes self-service usage possible on multitenant Kubernetes clusters.
 
 The ApplicationSet controller provides:
 * The ability to use a single Kubernetes manifest to target multiple Kubernetes clusters with Argo CD
