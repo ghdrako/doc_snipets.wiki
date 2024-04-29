@@ -17,17 +17,15 @@ Changes can be consumed using the streaming protocol (logical replication slots)
 
 * format version 2 produces a JSON object per tuple. Optional JSON object for beginning and end of transaction. Also, there are a variety of options to include properties.
 
-
 ```
 postgressql.conf
 wal_level = logical
 max_replication_slots = 1
 max_wal_senders = 1
 ```
-```
-pg_hba.conf
 
 ```
+pg_hba.conf
 local  replication  myrep  <IP address>/0  trust
 local  replication  myre                  trust
 ```
