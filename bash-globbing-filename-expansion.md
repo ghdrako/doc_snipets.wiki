@@ -1,6 +1,26 @@
 * https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html
 * http://tldp.org/LDP/abs/html/patterns.html
 * https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html
+
+#### Globbing 
+File globbing supports multiple different matching mechanisms, similar to regular expressions:
+* Matching specific characters from options written inside brackets, e.g., `[ab]` (a or b)
+* Matching characters from a sequence written inside brackets, e.g., `[0-9]` to match a number character or `[a-d]` to match a, b, c, or d
+* Caret (`^`) character to negate the selection
+* Dollar sign (`$`) to denote the end of the name
+* Choosing between several patterns using `(PATTERN|PATTERN2)`
+
+Examples
+Pattern | Explanation
+`backup-*.gzip` | Match all files starting with backup- that have .gzip file extension.
+`[ab]*` | Match all files that start with either a or b.
+`[^ab]*` | Match all files that don’t start with a or b.
+`*.???` | Match all files whose file extension has exactly three characters.
+`(*.???|*.??)` | Match all files whose file extension has exactly two or three characters.
+
+
+
+
 ```
 for file in *.jpg; do
 convert "$file" "${file%.jpg}.png"
