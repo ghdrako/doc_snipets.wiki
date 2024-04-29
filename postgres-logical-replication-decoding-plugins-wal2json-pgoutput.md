@@ -47,7 +47,7 @@ $ pg_recvlogical -d postgres --slot test_slot --drop-slot
 ```
 
 ### Read from wal2json using sql
-#### version 1
+##### version 1
 ```
 SELECT data FROM pg_logical_slot_get_changes('test_slot', NULL, NULL, 'pretty-print', '1', 'add-msg-prefixes', 'wal2json');
 SELECT 'stop' FROM pg_drop_replication_slot('test_slot');
