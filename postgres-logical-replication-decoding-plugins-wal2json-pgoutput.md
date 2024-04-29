@@ -37,7 +37,7 @@ UPDATE AND DELETE is ased on REPLICA IDENTITY
 * https://github.com/eulerto/wal2json#readme
 * https://www.postgresql.org/docs/current/datatype-pg-lsn.html
 
-Changes can be consumed using the streaming protocol (logical replication slots) or by a special SQL API.
+Changes can be consumed using the streaming protocol (logical replication slots) or by a special SQL API. To generate a message event per action (commit per row) To reduce database loads
 
 * format version 1 produces a JSON object per transaction. All of the new/old tuples are available in the JSON object. Also, there are options to include properties such as transaction timestamp, schema-qualified, data types, and transaction ids.
 
@@ -59,9 +59,16 @@ local  replication  myre                  trust
 * Create slot
 ```
 $ pg_recvlogical -h sever -U user@server -d mydb --slot logical_slot --create-slot -P wal2json
+```
 * Start slot and send changes as output to console
 ```
 $ pg_recvlogical -d mydb --slot logical_slot --start -o pretty-print=1 -o add-msg-prefixes=wal2json -f -
+```
+
+* Unnecessary changes can be filtered out ( --start add-tables=social.* )
+```
+pg_recvlogical -h ['host'] -d ['dbname'] -p ['port'] --slot ['name_slot] -U ['user'] --start add-tables=social.* -o include-types=0 
+-o include-timestamp=true
 ```
 
 ```
@@ -90,3 +97,12 @@ SELECT 'stop' FROM pg_drop_replication_slot('test_slot');
 SELECT data FROM pg_logical_slot_get_changes('test_slot', NULL, NULL, 'format-version', '2', 'add-msg-prefixes', 'wal2json');
 SELECT 'stop' FROM pg_drop_replication_slot('test_slot');
 ```
+
+A word of caution
+* Big transactions issues ( more than 1GB of memory )
+* Wal2Json can not handle too big transaction unless the use of option write-in-chunks but the json is not well formed
+
+Monitoring interfaces
+* pg_stat_replication
+* pg_replication_slots
+* pg_stat_activity
