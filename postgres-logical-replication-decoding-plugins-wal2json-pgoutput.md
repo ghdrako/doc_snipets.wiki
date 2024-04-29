@@ -1,6 +1,14 @@
 * https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins
 * https://www.postgresql.org/docs/current/logicaldecoding-output-plugin.html - make your own plugin
 
+
+An output plugins receives data from the WAL. The plugin then decides what information to keep and how to present that information to you.
+
+ 
+
+For example, new row data is always sent from the WAL to the output plugin. However, wal2json [chooses not to](https://github.com/eulerto/wal2json/issues/30) output new row data for an UPDATE if the table has no primary key. test_decoding, on the other hand, will publish that row. But test_decoding is not JSON formatted with name/value pairs.
+
+
 ### test_decoding
 test_decoding: Available on Postgres 9.4+. Though created to be just an example of an output plugin, [test_decoding](https://www.postgresql.org/docs/current/logicaldecoding-example.html) is still useful if your consumer supports it (e.g. [Qlik replicate](https://www.qlik.com/us/products/qlik-replicate)).
 ### Decoderbufs
