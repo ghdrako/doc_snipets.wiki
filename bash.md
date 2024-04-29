@@ -425,6 +425,13 @@ alias ping='ping -c 5' # Redefine command `ping` as alias to send only 5 packets
 
 alias -p # Print all aliases
 ```
+
+An alias will take precedence over external programs and even built-in
+commands. That means we can also overshadow standard utilities like `cd` or `ls`
+and replace them with something else.
+
+
+
 ### WHILE loop
 ```
 while [ true ]
