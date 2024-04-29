@@ -1,4 +1,5 @@
 * https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins
+* https://www.postgresql.org/docs/current/logicaldecoding-output-plugin.html - make your own plugin
 
 ### Decoderbufs
 * https://github.com/debezium/postgres-decoderbufs/blob/main/README.md
@@ -12,6 +13,11 @@ They are for different purposes. pgoutput is for use with logical replication be
 When a row is changed in a Postgres table, that change is recorded in the WAL. If logical decoding is enabled, the record of that change is passed to the output plugin. The output plugin changes that record from the WAL format to the plugin’s format (e.g. a JSON object). Then the reformatted change exits Postgres via a replication slot. Finally, there’s the consumer. A consumer is any application of your choice that connects to Postgres and receives the logical decoding output.
 
 Logical decoding can only output information about DML (data manipulation) events in Postgres, that is INSERT, UPDATE, and DELETE. DDL (data definition) changes like CREATE TABLE, ALTER ROLE, and DROP INDEX are not emitted by logical decoding.
+
+UPDATE AND DELETE is ased on REPLICA IDENTITY
+```
+ REPLICA IDENTITY { DEFAULT | USING INDEX index_name | FULL | NOTHING }
+```
 
 * https://github.com/eulerto/wal2json
 * https://github.com/eulerto/wal2json#readme
