@@ -19,6 +19,8 @@ Pattern | Explanation
 `*.???` | Match all files whose file extension has exactly three characters.
 `(*.???|*.??)` | Match all files whose file extension has exactly two or three characters.
 
+The asterisk character (*) will by default not match any hidden files starting with a dot.
+
 
 
 
