@@ -1,11 +1,15 @@
 * https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins
 * https://www.postgresql.org/docs/current/logicaldecoding-output-plugin.html - make your own plugin
 
+### test_decoding
+test_decoding: Available on Postgres 9.4+. Though created to be just an example of an output plugin, [test_decoding](https://www.postgresql.org/docs/current/logicaldecoding-example.html) is still useful if your consumer supports it (e.g. [Qlik replicate](https://www.qlik.com/us/products/qlik-replicate)).
 ### Decoderbufs
 * https://github.com/debezium/postgres-decoderbufs/blob/main/README.md
 ### Pgoutput
 * https://github.com/postgres/postgres/blob/master/src/backend/replication/pgoutput/pgoutput.c
 They are for different purposes. pgoutput is for use with logical replication between PostgreSQL databases, wal2json is for getting a JSON representation of data modifications for use with third-party applications.
+
+Available since Postgres 10. pgoutput is used by Postgres to support [logical replication](https://www.postgresql.org/docs/current/logical-replication-architecture.html), and is supported by some consumers for decoding (e.g. [Debezium](https://debezium.io/)).
 
 ### wal2json
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/2b7f9dd7-bbeb-43ea-974d-11ce23d065f9)
