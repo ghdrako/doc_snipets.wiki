@@ -11,6 +11,8 @@ They are for different purposes. pgoutput is for use with logical replication be
 
 When a row is changed in a Postgres table, that change is recorded in the WAL. If logical decoding is enabled, the record of that change is passed to the output plugin. The output plugin changes that record from the WAL format to the plugin’s format (e.g. a JSON object). Then the reformatted change exits Postgres via a replication slot. Finally, there’s the consumer. A consumer is any application of your choice that connects to Postgres and receives the logical decoding output.
 
+Logical decoding can only output information about DML (data manipulation) events in Postgres, that is INSERT, UPDATE, and DELETE. DDL (data definition) changes like CREATE TABLE, ALTER ROLE, and DROP INDEX are not emitted by logical decoding.
+
 * https://github.com/eulerto/wal2json
 * https://github.com/eulerto/wal2json#readme
 * https://www.postgresql.org/docs/current/datatype-pg-lsn.html
@@ -34,11 +36,16 @@ local  replication  myrep  <IP address>/0  trust
 local  replication  myre                  trust
 ```
 ### Read wal2json using pg_recvlogical
+* Create slot
 ```
-$ pg_recvlogical -h mydb -U user@server -d mydb --slot logical_slot --create-slot -P wal2json
-$ pg_recvlogical -d mydb --slot logical_slot --create-slot -P wal2json
+$ pg_recvlogical -h sever -U user@server -d mydb --slot logical_slot --create-slot -P wal2json
+* Start slot and send changes as output to console
+```
 $ pg_recvlogical -d mydb --slot logical_slot --start -o pretty-print=1 -o add-msg-prefixes=wal2json -f -
+```
 
+```
+$ pg_recvlogical -d mydb --slot logical_slot --create-slot -P wal2json
 ```
 ```
 CREATE ROLE rep_user WITH LOGIN PASSWORD '******' REPLICATION;
@@ -48,7 +55,8 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO rep_user;
 #### Drop slot
 ##### version 1
 ```
-$ pg_recvlogical -d postgres --slot test_slot --drop-slot
+$ pg_recvlogical -d postgres --slot logical_slot --drop-slot
+* pg_recvlogical -h server -U user@server -d mydb --slot logical_slot --drop-slot
 ```
 
 ### Read from wal2json using sql
