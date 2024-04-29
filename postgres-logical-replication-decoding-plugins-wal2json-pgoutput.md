@@ -1,4 +1,11 @@
 * https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins
+
+### Decoderbufs
+* https://github.com/debezium/postgres-decoderbufs/blob/main/README.md
+### Pgoutput
+* https://github.com/postgres/postgres/blob/master/src/backend/replication/pgoutput/pgoutput.c
+They are for different purposes. pgoutput is for use with logical replication between PostgreSQL databases, wal2json is for getting a JSON representation of data modifications for use with third-party applications.
+
 ### wal2json
 * https://github.com/eulerto/wal2json
 * https://github.com/eulerto/wal2json#readme
@@ -33,7 +40,13 @@ CREATE ROLE rep_user WITH LOGIN PASSWORD '******' REPLICATION;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO rep_user;
 ```
 
-#### Drping slot
+#### Drop slot
 ```
 $ pg_recvlogical -d postgres --slot test_slot --drop-slot
+```
+
+### Read from wal2json using sql
+```
+SELECT data FROM pg_logical_slot_get_changes('test_slot', NULL, NULL, 'pretty-print', '1', 'add-msg-prefixes', 'wal2json');
+SELECT 'stop' FROM pg_drop_replication_slot('test_slot');
 ```
