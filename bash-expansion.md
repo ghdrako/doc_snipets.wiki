@@ -111,6 +111,14 @@ You may be tempted to use external applications such as sed, awk, cut, perl or o
 
 ###  Brace Expansion { }
 Used to generate arbitrary strings
+
+
+Creating multiple files with different names, but the same extension
+```
+> touch {file1,file2,file3}.txt ①
+> ls
+file1.txt file2.txt file3.txt
+```
 ```
 echo {1..10} # => 1 2 3 4 5 6 7 8 9 10
 echo {a..z} # => a b c d e f g h i j k l m n o p q r s t u v w x y z
