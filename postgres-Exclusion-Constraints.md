@@ -1,4 +1,7 @@
 * https://www.postgresql.org/docs/current/ddl-constraints.html
+* [Explaining PostgreSQL xclusion constraints](https://www.youtube.com/watch?v=M58MR1vqnAk&lc=UgzVh8loRMNVswDJMg94AaABAg.9sqtPRpOSyZ9ss5YBwLqXD)
+* [blog post about EXCLUDE USING gist... WITH](https://www.cybertec-postgresql.com/en/postgresql-exclude-beyond-unique/) exclusion constraints
+* https://www.cybertec-postgresql.com/en/exclusion-constraints-in-postgresql-and-a-tricky-problem/
 
 #### Parameter constraint_exclusion
 constraint_exclusion [on|off]
