@@ -12,6 +12,7 @@ File globbing supports multiple different matching mechanisms, similar to regula
 
 Examples
 Pattern | Explanation
+------  | -------------
 `backup-*.gzip` | Match all files starting with backup- that have .gzip file extension.
 `[ab]*` | Match all files that start with either a or b.
 `[^ab]*` | Match all files that don’t start with a or b.
