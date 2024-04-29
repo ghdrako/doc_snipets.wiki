@@ -41,6 +41,7 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO rep_user;
 ```
 
 #### Drop slot
+##### version 1
 ```
 $ pg_recvlogical -d postgres --slot test_slot --drop-slot
 ```
@@ -48,5 +49,10 @@ $ pg_recvlogical -d postgres --slot test_slot --drop-slot
 ### Read from wal2json using sql
 ```
 SELECT data FROM pg_logical_slot_get_changes('test_slot', NULL, NULL, 'pretty-print', '1', 'add-msg-prefixes', 'wal2json');
+SELECT 'stop' FROM pg_drop_replication_slot('test_slot');
+```
+##### version 2
+```
+SELECT data FROM pg_logical_slot_get_changes('test_slot', NULL, NULL, 'format-version', '2', 'add-msg-prefixes', 'wal2json');
 SELECT 'stop' FROM pg_drop_replication_slot('test_slot');
 ```
