@@ -35,8 +35,9 @@ local  replication  myre                  trust
 ```
 ### Read wal2json using pg_recvlogical
 ```
-$ pg_recvlogical -d mydb --slot test_slot --create-slot -P wal2json
-$ pg_recvlogical -d mydb --slot test_slot --start -o pretty-print=1 -o add-msg-prefixes=wal2json -f -
+$ pg_recvlogical -h mydb -U user@server -d mydb --slot logical_slot --create-slot -P wal2json
+$ pg_recvlogical -d mydb --slot logical_slot --create-slot -P wal2json
+$ pg_recvlogical -d mydb --slot logical_slot --start -o pretty-print=1 -o add-msg-prefixes=wal2json -f -
 
 ```
 ```
