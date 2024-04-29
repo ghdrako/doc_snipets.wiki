@@ -7,6 +7,9 @@
 They are for different purposes. pgoutput is for use with logical replication between PostgreSQL databases, wal2json is for getting a JSON representation of data modifications for use with third-party applications.
 
 ### wal2json
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/2b7f9dd7-bbeb-43ea-974d-11ce23d065f9)
+
+
 * https://github.com/eulerto/wal2json
 * https://github.com/eulerto/wal2json#readme
 * https://www.postgresql.org/docs/current/datatype-pg-lsn.html
