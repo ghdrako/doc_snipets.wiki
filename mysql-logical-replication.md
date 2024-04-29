@@ -1,0 +1,1 @@
+* https://github.com/shyiko/mysql-binlog-connector-java
