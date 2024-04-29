@@ -11,6 +11,12 @@
 * http://amitkapila16.blogspot.com/2021/09/logical-replication-improvements-in.html
 
 
+
+
+**One requirement of logical replication is that schema, table and columns have the same name on the publisher and the subscriber. So logical replication within the same database is not possible. **
+
+
+
 Logical replication directly reads from the [write-ahead log](https://www.postgresql.org/docs/current/wal-intro.html) (WAL), recording every database change, avoiding the need to intercept queries or periodically read the table. These changes are filtered, serialized and then sent to the standby servers where they can be applied.
 
 Logical replication started by only allowing streaming of committed transactions. It then evolved to support in-flight transactions followed by [two-phase commits](https://www.postgresql.org/docs/current/two-phase.html) and then parallel apply of in-flight transactions.
