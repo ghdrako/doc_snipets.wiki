@@ -1,6 +1,7 @@
 * https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins
 * https://www.postgresql.org/docs/current/logicaldecoding-output-plugin.html - make your own plugin
 
+Output plugins transform the data from the write-ahead log's internal representation into the format the consumer of a replication slot desires.
 
 An output plugins receives data from the WAL. The plugin then decides what information to keep and how to present that information to you.
 
