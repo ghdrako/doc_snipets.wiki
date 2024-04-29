@@ -192,7 +192,9 @@ postgres=# \dRp+
 ```
 The display table command (`\d`) now shows the column lists specified for the publication the table is a member of. The display publication command (`\dRp+`) now shows the column lists specified for the table.
 
-
+```
+select * from pg_catalog.pg_publication;
+```
 
 #### Subscription
 ```
@@ -201,6 +203,13 @@ CREATE SUBSCRIPTION subscription_name
 CONNECTION ‘conninfo’
 PUBLICATION publication_name [, ...]
 [ WITH ( subscription_parameter [= value] [, ... ] ) ]
+```
+```
+CREATE SUBSCRIPTION mysub
+       CONNECTION <conn stuff>
+       PUBLICATION foo
+       WITH (slot_name=my_slot, create_slot=false);
+
 ```
 
 ```
