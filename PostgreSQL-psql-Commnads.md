@@ -225,3 +225,17 @@ ALTER TABLE ONLY TEST
 alter table TEST drop constraint IF exists con_id;
 
 ```
+
+#### gexec
+Use quote_ident(), or format() with %I, instead. These apply correct escaping as necessary.
+```
+postgres=# SELECT format('GRANT SELECT ON TABLE %I TO someuser;', tablename) FROM pg_tables WHERE tablename~'^pgbench';
+format 
+-----------------------------------------------------
+GRANT SELECT ON TABLE pgbench_accounts TO someuser;
+GRANT SELECT ON TABLE pgbench_branches TO someuser;
+
+postgres=# gexec
+GRANT
+GRANT
+```
