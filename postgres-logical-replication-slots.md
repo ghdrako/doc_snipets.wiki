@@ -1,5 +1,6 @@
 * https://techcommunity.microsoft.com/t5/azure-database-for-postgresql/change-data-capture-in-postgres-how-to-use-logical-decoding-and/ba-p/1396421
 * https://www.postgresql.org/docs/current/logicaldecoding-explanation.html
+* https://www.postgresql.org/docs/current/logicaldecoding-walsender.html
 
 Logical decoding outputs data changes as a stream. That stream is called a [logical replication slot](https://www.postgresql.org/docs/current/logicaldecoding-explanation.html#LOGICALDECODING-REPLICATION-SLOTS).
 
