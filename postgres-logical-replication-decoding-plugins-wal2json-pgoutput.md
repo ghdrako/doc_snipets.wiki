@@ -8,7 +8,7 @@ They are for different purposes. pgoutput is for use with logical replication be
 
 ### wal2json
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/2b7f9dd7-bbeb-43ea-974d-11ce23d065f9)
-
+When a row is changed in a Postgres table, that change is recorded in the WAL. If logical decoding is enabled, the record of that change is passed to the output plugin. The output plugin changes that record from the WAL format to the plugin’s format (e.g. a JSON object). Then the reformatted change exits Postgres via a replication slot. Finally, there’s the consumer. A consumer is any application of your choice that connects to Postgres and receives the logical decoding output.
 
 * https://github.com/eulerto/wal2json
 * https://github.com/eulerto/wal2json#readme
