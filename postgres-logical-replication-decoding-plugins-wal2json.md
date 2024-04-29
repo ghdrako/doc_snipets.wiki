@@ -32,3 +32,8 @@ $ pg_recvlogical -d mydb --slot test_slot --start -o pretty-print=1 -o add-msg-p
 CREATE ROLE rep_user WITH LOGIN PASSWORD '******' REPLICATION;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO rep_user;
 ```
+
+#### Drping slot
+```
+$ pg_recvlogical -d postgres --slot test_slot --drop-slot
+```
