@@ -106,3 +106,8 @@ Monitoring interfaces
 * pg_stat_replication
 * pg_replication_slots
 * pg_stat_activity
+
+### DBLog Framework
+* https://netflixtechblog.com/dblog-a-generic-change-data-capture-framework-69351fb9099b
+
+DBLog is a Java-based framework, able to capture changes in real-time and to take dumps. Dumps are taken in chunks so that they interleave with real-time events and don’t stall real-time event processing for an extended period of time. Dumps can be taken any time, via a provided API. This allows downstream consumers to capture the full database state initially or at a later time for repairs.
