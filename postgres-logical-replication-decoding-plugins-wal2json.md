@@ -1,6 +1,7 @@
 * https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins
 ### wal2json
 * https://github.com/eulerto/wal2json
+* https://github.com/eulerto/wal2json#readme
 ```
 postgressql.conf
 wal_level = logical
