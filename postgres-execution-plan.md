@@ -1,3 +1,6 @@
+To build a plan, the optimizer uses _transformation rules_, _heuristics_, and _cost-based_ optimization algorithms. A _rule_ converts a plan into another plan with better cost. For example, filter and project operations reduce the size of the dataset and therefore should be executed as early as possible; a _rule_ might reorder operations so that filter and project operations are executed sooner. An _optimization algorithm_ chooses the plan with the lowest cost estimate. However, the number of possible plans (called the plan space) for a query containing several operations is huge—far too large for the algorithm to consider every single possible plan. After all, time spent choosing the correct algorithm contributes to the total execution time of the query. _Heuristics_ are used to reduce the number of plans evaluated by the optimizer.
+
+
 Since PG uses one process per connection and the LLVM JIT code is process specific the code can't be shared amongst all connections to the DB.
 
 Plans themselves suffer from this since they are in memory data structures not designed to be shared amongst different processes.
