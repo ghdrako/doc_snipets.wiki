@@ -2,6 +2,13 @@
 * https://devhints.io/bash
 * https://explainshell.com/
 
+
+##### Fix command
+shell built-in `fc` (fix command) will take you to a default text editor configured in the shell with the last command as the text. Edit it
+and save it in order to execute it again.
+
+
+
 #### Modifing bash
 ```
 umask  # change default permissions used when creating a file
