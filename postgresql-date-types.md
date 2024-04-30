@@ -3,6 +3,8 @@
 
 *  https://www.postgresql.org/docs/current/view-pg-settings.html.
 
+
+#### Convert timestamp to date prevent using index
 Wrong | good
 ----- | ----
 scheduled_departure ::date BETWEEN '2023-08-17' AND '2023-08-18' | scheduled_departure >='2023-08-17'  AND scheduled_departure <'2023-08-19'
