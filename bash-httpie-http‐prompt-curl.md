@@ -1,3 +1,6 @@
+* https://http-prompt.com/
+* https://curlie.io/ - brings HTTPie-like interface to curl for performance and compatibility reasons
+
 * https://github.com/httpie/httpie
 * https://httpie.io/
 Install
