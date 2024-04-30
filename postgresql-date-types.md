@@ -2,6 +2,7 @@
 * https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
 
 *  https://www.postgresql.org/docs/current/view-pg-settings.html.
+
 Wrong | good
 ----- | ----
 scheduled_departure ::date BETWEEN '2023-08-17' AND '2023-08-18' | scheduled_departure >='2023-08-17'  AND scheduled_departure <'2023-08-19'
