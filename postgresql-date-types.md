@@ -9,7 +9,7 @@ Wrong | good
 ----- | ----
 scheduled_departure ::date BETWEEN '2023-08-17' AND '2023-08-18' | scheduled_departure >='2023-08-17'  AND scheduled_departure <'2023-08-19'
 update_ts::date=CURRENT_DATE | update_ts>= CURRENT_DATE AND update_ts< CURRENT_DATE +1
-
+coalesce(actual_departure, scheduled_departure)  BETWEEN '2023-08-17' AND '2023-08-18' | (actual_departure  BETWEEN '2023-08-17' AND '2023-08-18')  OR (actual_departure IS NULL  AND scheduled_departure BETWEEN '2023-08-17' AND '2023-08-18')
 
 #### Decorated literal
 we decorate the literal with its data type so that PostgreSQL doesn’t have to guess what it is.
