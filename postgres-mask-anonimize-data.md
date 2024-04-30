@@ -4,3 +4,4 @@
 * https://github.com/rpobulic/pg-mask
 * https://www.cybertec-postgresql.com/en/products/data-masking-for-postgresql/
 * https://github.com/TonicAI/masquerade
+* https://github.com/haard/datamask
