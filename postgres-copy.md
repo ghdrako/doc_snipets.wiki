@@ -65,6 +65,14 @@ LIMIT 5
 \copy customers_sample TO 'my_file.csv' WITH CSV HEADER
 DROP VIEW customers_sample;  -- TEMP VIEW is deleted automaticaly in end of session
 ```
+* https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-META-COMMANDS-COPY
+Another way to obtain the same result as `\copy ...` to is to use the SQL `COPY ... TO STDOUT` command and terminate it with `\g filename` or `\g |program`. Unlike `\copy`, this method allows the command to span multiple lines; also, variable interpolation and backquote expansion can be used.
+
+
+
+
+
+
 #### Configuring COPY and \copy
 There are several options to configure the COPY and \copy commands:
 * FORMAT format_name can be used to specify the format. The options for format_name are csv, text, or binary. Alternatively, you can simply specify CSV or BINARY without the FORMAT keyword, or not specify the format at all and let the output default to a text file format.
