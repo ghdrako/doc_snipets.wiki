@@ -120,3 +120,62 @@ SET level = users.level + 1;
 the downside of ``MERGE's`` handling of concurrency is that when you concurrently INSERT, so at the same time as you're executing the MERGE statement, there is another INSERT going on, then MERGE might not notice that. MERGE would go into its INSERT logic, and then it would get a unique violation.
 
 In contrast  with ``INSERT ON CONFLICT``, the way it's designed with its speculative insertions, **guarantees that you either get an INSERT or an UPDATE and that is true even if there are concurrent inserts. You might want to choose INSERT ON CONFLICT if you need the guarantee.**
+
+
+
+Monitoring 
+```
+WITH new_employees AS (
+    SELECT * FROM (VALUES
+        ('George', 'Sales',    'Manager',   1000),
+        ('Jane',   'R&D',      'Developer', 1200)
+    ) AS t(
+         name,      department, role,       salary
+    )
+)
+INSERT INTO employees (name, department, role, salary)
+SELECT name, department, role, salary
+FROM new_employees
+ON CONFLICT (name) DO UPDATE SET
+    department = EXCLUDED.department,
+    role = EXCLUDED.role,
+    salary = EXCLUDED.salary
+RETURNING *;
+
+  name  │ department │   role    │ salary
+────────┼────────────┼───────────┼────────
+ George │ Sales      │ Manager   │   1000
+ Jane   │ R&D        │ Developer │   1200
+INSERT 0 2
+
+WITH new_employees AS (
+    SELECT * FROM (VALUES
+        ('George', 'Sales',    'Manager',   1000),
+        ('Jane',   'R&D',      'Developer', 1200)
+    ) AS t(
+         name,      department, role,       salary
+    )
+)
+INSERT INTO employees (name, department, role, salary)
+SELECT name, department, role, salary
+FROM new_employees
+ON CONFLICT (name) DO UPDATE SET
+    department = EXCLUDED.department,
+    role = EXCLUDED.role,
+    salary = EXCLUDED.salary
+RETURNING *, (xmax = 0) AS inserted;
+
+  name  │ department │   role    │ salary │ inserted
+────────┼────────────┼───────────┼────────┼──────────
+ Jane   │ R&D        │ Developer │   1200 │ t
+ George │ Sales      │ Manager   │   1000 │ f
+INSERT 0 2
+```
+
+Te last statement includes the calculated field inserted that uses the special column xmax to determine how many rows were inserted. From the data returned by the command, you can spot that a new row was inserted for "Jane", but "George" was already in the table, so the row was updated.
+
+The xmax column is a [special system column](https://www.postgresql.org/docs/current/ddl-system-columns.html):
+
+    The identity (transaction ID) of the deleting transaction, or zero for an undeleted row version.
+
+In PostgreSQL, when a row is updated, the previous version is deleted, and xmax holds the ID of the deleting transaction. When the row is inserted, no previous row is deleted, so xmax is zero. This "trick" is cleverly using this behavior to distinguish between updated and inserted rows.
