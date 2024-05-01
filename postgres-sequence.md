@@ -15,6 +15,10 @@ Sequence Functions:
 * **currval(regclass) -> bigint**
   * It gives the latest used value for a specific sequence.
   * It gives session level value, and in case nextval is not initiated, then it will give an error.
+```
+SELECT currval('sale_id_seq');
+ERROR:  currval of sequence "sale_id_seq" is not yet defined in this session
+```
   * It also needs USAGE and UPDATE privileges on the sequence.
 * **setval (regclass, bigint [, boolean ]) → bigint**
   * This function can set a custom value for the sequence.
