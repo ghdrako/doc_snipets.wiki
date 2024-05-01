@@ -36,3 +36,37 @@ select setval(‘test_schema.test_seq’,99,false)
   * Determines the last value used in the particular session.
   * It gives session level value, and in case nextval is not initiated, then it will give an error.
   * This function is identical to currval, except that instead of taking the sequence name as an argument, it refers to whichever sequence nextval was most recently applied to in the current session. (Reference: PostgreSQL Community Sequences).
+
+
+In PostgreSQL 10 the view [pg_sequences](https://www.postgresql.org/docs/current/view-pg-sequences.html) was added to provide easy access to information about sequences:
+```
+SELECT * FROM pg_sequences WHERE sequencename = 'sale_id_seq';
+─[ RECORD 1 ]─┬────────────
+schemaname    │ public
+sequencename  │ sale_id_seq
+sequenceowner │ db
+data_type     │ integer
+start_value   │ 1
+min_value     │ 1
+max_value     │ 2147483647
+increment_by  │ 1
+cycle         │ f
+cache_size    │ 1
+last_value    │ 155
+```
+
+Another way to get the current value of a sequence is using the undocumented function pg_sequence_last_value:
+```
+db=# SELECT pg_sequence_last_value('sale_id_seq');
+ pg_sequence_last_value
+────────────────────────
+                   155
+```
+You can also query a sequence, just like you would a table:
+```
+db=# SELECT * FROM sale_id_seq;
+
+ last_value │ log_cnt │ is_called
+────────────┼─────────┼───────────
+        155 │      10 │ t
+```
