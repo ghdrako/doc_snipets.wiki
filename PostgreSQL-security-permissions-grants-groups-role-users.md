@@ -794,3 +794,23 @@ With SE-PostgreSQL in 9.1:
 
 Postgres 10 SCRAM-SHA-256
 Postgres 11 SCRAM-SHA-256-PLUS
+
+#### Grant acces to specific columns
+```
+db=> SELECT * FROM users;
+ id │ username │ personal_id │   password_hash
+────┼──────────┼─────────────┼───────────────────
+  1 │ haki     │ 12222227    │ super-secret-hash
+
+db=> GRANT SELECT (id, username) ON users TO analyst;  -- grant aces only to id,username columns
+
+db=> SELECT * FROM users;
+ERROR:  permission denied for table users
+
+db=> SELECT id, username, personal_id FROM users;
+ERROR:  permission denied for table users
+
+db=> SELECT id, username FROM users;
+ id │ username
+────┼──────────
+  1 │ haki
