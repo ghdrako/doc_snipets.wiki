@@ -1,3 +1,6 @@
+merge: https://github.com/ghdrako/doc_snipets/wiki/postgres-sql-merge
+
+
 #### INSERT .. ON CONFLICT
 
 
