@@ -2,10 +2,10 @@
 * https://stackoverflow.com/questions/3800551/select-first-row-in-each-group-by-group/7630564#7630564
 
 
-DISTINCT ON is a PostgreSQL extension of the standard, where only DISTINCT on the whole SELECT list is defined.
+`DISTINCT ON` is a PostgreSQL extension of the standard, where only `DISTINCT` on the whole SELECT list is defined.
 
 
-DISTINCT ON ( expression [, ...] ) keeps only the first row of each set of rows where the given expressions evaluate to equal. [...] Note that the "first row" of each set is unpredictable unless ORDER BY is used to ensure that the desired row appears first. [...] The DISTINCT ON expression(s) must match the leftmost ORDER BY expression(s).
+`DISTINCT ON ( expression [, ...] )` keeps only the first row of each set of rows where the given expressions evaluate to equal. [...] Note that the "first row" of each set is unpredictable unless ORDER BY is used to ensure that the desired row appears first. [...] The DISTINCT ON expression(s) must match the leftmost ORDER BY expression(s).
 
 The first point is that whatever you put in the ON (), must come first in the the ORDER By. 
 
