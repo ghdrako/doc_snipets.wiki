@@ -7,6 +7,9 @@ upsert: https://github.com/ghdrako/doc_snipets/wiki/postgres-upsert
 
 Starting from PostgreSQL 15 preferable to use the MERGE statement as it is present in SQL 2003 ANSI.
 
+* SQL MERGE doesn't technically require a UNIQUE INDEX in contrast to INSERT ..ON CONFLICT
+* is not atomic operation
+
 ```
 select * from categories;
 pk | title | description
