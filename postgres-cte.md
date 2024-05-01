@@ -101,7 +101,7 @@ SELECT tt.tag|| ' -> ' || ct.tag, ct.pk , tt.level + 1 FROM tags ct JOIN tags_tr
 2 | Database -> PostgreSQL
 ```
 
-#### Insert
+#### Insert using cte
 ```
 insert into geoname.neighbour 
  with n as ( 
