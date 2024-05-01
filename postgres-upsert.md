@@ -1,12 +1,13 @@
-merge: https://github.com/ghdrako/doc_snipets/wiki/postgres-sql-merge
+merge(Postgres 15+): https://github.com/ghdrako/doc_snipets/wiki/postgres-sql-merge
 
 
-#### INSERT .. ON CONFLICT
+#### INSERT .. ON CONFLICT (postgres 9.5+)
+* UPSERT is **atomic** in its insert-or-update
 
 
 * https://www.postgresql.org/docs/current/sql-insert.html
 
-In PostgreSQL, the UPSERT statement does not exist as in other DBMSes. An ``UPSERT`` statement
+In PostgreSQL, the UPSERT statement does not exist as in other DBMSes. An ``UPSERT - UPdate inSET`` statement
 is used when we want to insert a new record on top of the existing record or update an existing
 record. To do this in PostgreSQL, we can use the ``ON CONFLICT`` keyword:
 ```
@@ -42,6 +43,13 @@ It gets replaced with this statement:
 ```
 UPDATE set tag_pk=tag_pk+1 where tag_pk=1 and post_pk=2
 ```
+
+In an upsert statement in PostgreSQL, `EXCLUDED` is a special table that is used to reference the values that were proposed for insertion in the INSERT statement.
+
+The `EXCLUDED` table has the same columns as the table being inserted into, and its values are the values that would have been inserted if the INSERT statement had not encountered a conflict.
+
+The `EXCLUDED` table is not a physical table that is stored on disk but rather a virtual table that is created and used during the execution of an `INSERT ... ON CONFLICT` statement in PostgreSQL and exists only in memory during the execution of the `INSERT ... ON CONFLICT` statement.
+
 
 
 
