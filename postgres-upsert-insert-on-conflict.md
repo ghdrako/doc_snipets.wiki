@@ -123,7 +123,9 @@ In contrast  with ``INSERT ON CONFLICT``, the way it's designed with its specula
 
 
 
-Monitoring 
+#### Monitoring 
+* https://stackoverflow.com/a/39204667/2000875
+* https://hakibenita.com/postgresql-unknown-features
 ```
 WITH new_employees AS (
     SELECT * FROM (VALUES
