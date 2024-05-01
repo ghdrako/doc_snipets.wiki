@@ -55,7 +55,7 @@ WITH (FORMAT csv);
 * `TO 'my_file.csv'` indicates that psql should save the output from standard into my_file.csv.
 * The `WITH CSV HEADER` parameters add header to export.
 
-\copy  does not allow for commands with new lines. A simple way around this is to create a view containing your data before the \copy command and drop the view after your \copy command has finished. 
+`\copy`  does **not allow for commands with new lines**. A simple way around this is to create a view containing your data before the `\copy` command and drop the view after your `\copy` command has finished. 
 ```
 CREATE TEMP VIEW customers_sample AS (
 SELECT *
@@ -63,7 +63,7 @@ FROM customers
 LIMIT 5
 );
 \copy customers_sample TO 'my_file.csv' WITH CSV HEADER
-DROP VIEW customers_sample;
+DROP VIEW customers_sample;  -- TEMP VIEW is deleted automaticaly in end of session
 ```
 #### Configuring COPY and \copy
 There are several options to configure the COPY and \copy commands:
