@@ -43,4 +43,28 @@ There are several standard types of forks.
 The first bit is set for pages that contain only up-to-date row versions. Vac-uum skips such pages because there is nothing to clean up. Besides, when a transaction tries to read a row from such a page, there is no point in checking its visibility, so an index-only scan can be used. The second bit is set for pages that contain only frozen row versions. I will use the term freeze map to refer to this part of the fork.
 Visibility map files have the ``_vm`` suffix
 
+#### TOAST
+A page size of 8KB is used for storing tuples, indexes, and queries execution plan.
+A row or tuple cannot extend across multiple pages, but there are no restrictions on the size of individual database rows.
+
+The Oversized-Attribute Storage Technique (TOAST) mechanizm ensures that a tuple does not surpass the size of the default page size by storing oversized attributes separately. Therefore, the **block size serves as an absolute maximum limit for row size**.
+
+```
+\d+ book.author_list
+```
+In output in column storage we can see ``plain`` or ``extend``. 
+```
+select relname, relfilenode, reltoastrelid from pg_class where relname = 'author_list'; 
+ # Following the Output of the above command
+ relname  | relfilenode | reltoastrelid
+ -------------+-------------+---------------
+ author_list | 24581 | 24584
+```
+* 24581 is OID of regularne table
+* 24584 is OID of TOAST
+```
+\d+ pg_toast.pg_toast_24581;
+select chunk_id, chunk_seq, length(chunk_data) from pg_toast.pg_toast_24581;
+```
+
 ### Logical storage
