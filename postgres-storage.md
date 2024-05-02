@@ -66,5 +66,18 @@ select relname, relfilenode, reltoastrelid from pg_class where relname = 'author
 \d+ pg_toast.pg_toast_24581;
 select chunk_id, chunk_seq, length(chunk_data) from pg_toast.pg_toast_24581;
 ```
+#### Logs
+```
+# Verify the log directory and current log file
+ SELECT pg_current_logfile();
+ # Execution output of the above SQL
+ pg_current_logfile 
+ ------------------------
+ log/postgresql-Sat.csv
+```
+```
+# Verify the Log enteries
+ cat /pg_data/log/postgresql-Sat.csv
+```
 
 ### Logical storage
