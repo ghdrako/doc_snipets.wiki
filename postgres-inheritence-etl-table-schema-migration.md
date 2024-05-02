@@ -47,7 +47,8 @@ INSERT INTO books.book_list (id, author_name, book_id, book_name) VALUES (1, 'RE
  (2 rows)
 # select the data from Parent Table
  select * from books.author;
- id | author_name ----+------------- 
+ id | author_name 
+----+------------- 
  1 | TEST 
  1 | REST 
 (2 rows)
