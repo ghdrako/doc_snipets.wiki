@@ -21,3 +21,5 @@ There are several standard types of forks.
 * The `visibility map` can quickly show whether a page needs to be vacuumed or frozen. For this purpose, it provides two bits for each table page.
 The first bit is set for pages that contain only up-to-date row versions. Vac-uum skips such pages because there is nothing to clean up. Besides, when a transaction tries to read a row from such a page, there is no point in checking its visibility, so an index-only scan can be used. The second bit is set for pages that contain only frozen row versions. I will use the term freeze map to refer to this part of the fork.
 Visibility map files have the ``_vm`` suffix
+
+### Logical storage
