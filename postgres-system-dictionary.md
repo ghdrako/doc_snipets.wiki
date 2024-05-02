@@ -3,6 +3,16 @@
 * https://pgpedia.info/p/pg_init_privs.html - lista slownikow/tabel systemowych
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-system-catalog
 
+
+Note: In PostgreSQL, A new database is initialized with a pre-defined set of schemas and those are:
+public: A default Schema; Tables will get created in public schema by default if the schema detail is not provided during the table creation.
+* `information_schema`: Contains information about the database objects defined in the current database
+* `pg_catalog`: Stores the metadata information about the database and cluster
+* `pg_toast`: Hold TOAST storage for large tables.
+
+
+
+
 #### List databases
 ```
 select oid as database_id,
