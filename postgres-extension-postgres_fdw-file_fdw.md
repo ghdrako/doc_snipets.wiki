@@ -65,3 +65,48 @@ CREATE SEQUENCE aoc;
 * https://www.postgresql.org/docs/current/file-fdw.html
 * https://dbaclass.com/article/how-to-access-csv-files-on-file-system-using-file_fdw_in_postgres/
 * https://pgpedia.info/f/file_fdw.html
+
+#### mysql_fdw
+```
+# Verify the installed extension in PostgreSQL database
+ select * from pg_extension
+# Create mysql_fdw extension I PostgreSQL database
+ CREATE EXTENSION mysql_fdw
+ # Verify the above installed extension
+ select * from pg_extension
+# Create Foreign Data Wrapper server on PostgreSQL database server
+ CREATE SERVER SOURCE_MYSQL_SRV FOREIGN DATA WRAPPER mysql_fdw options (host 'mysql_srv.local', port '3306');
+ # Verify Foreign Data Wrapper server
+ select * from pg_foreign_server;
+# Configure User mapping for Foreign Data Wrapper server on the PostgreSQL database server
+ CREATE USER MAPPING FOR pgfdwusr server source_mysql_srv OPTIONS (username 'myfdwusr', password 'Welcome@2023');
+ # Verify user mapping for Foreign Data Wrapper server
+ select * from pg_user_mappings; 
+# Authorize user for Foreign server access
+ GRANT USAGE ON FOREIGN SERVER source_mysql_src TO pgfdwusr;
+# Import the target schema from source schema
+ IMPORT FOREIGN SCHEMA workorder FROM SERVER source_mysql_srv INTO workorder_src;
+# Insert sample data in the source MySQL database system
+ INSERT INTO workorder.action(action_id, first_name, last_name) VALUES(201, 'Bob', 'Builder');
+
+```
+
+Note: Any new object, for example a table created under a source scheme, will not be reflected in the target scheme unless the scheme is re-imported.
+
+```
+# Create table action_mod on source MySql Database system
+CREATE TABLE `action_mod` ( `action_id` smallint unsigned NOT NULL AUTO_INCREMENT, `first_name` varchar(45) NOT NULL, `last_name` varchar(45) NOT NULL, `last_update` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, PRIMARY KEY (`action_id`), KEY `idx_action_mod_last_name` (`last_name`) ) ENGINE=InnoDB AUTO_INCREMENT=202 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+# Verify the table action_mod on the source MySQL Database system
+select TABLE_CATALOG, TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE from   information_schema.tables  where TABLE_SCHEMA='WORKORDER';
+```
+
+```
+# Import the target schema from source schema
+IMPORT FOREIGN SCHEMA workorder LIMIT TO (action_mod) FROM SERVER source_mysql_srv INTO workorder_src;
+
+# Verify the table action_mod on the Target system post reimport operation
+select TABLE_CATALOG, TABLE_SCHEMA, TABLE_NAME, TABLE_TYPE from   information_schema.tables  where TABLE_SCHEMA='workorder_src';
+```
+in addition to ``IMPORT FOREIGN SCHEMA``, we can also use ``CREATE FOREIGN TABLE`` to further granularize the source and target import based on the specific tables.
