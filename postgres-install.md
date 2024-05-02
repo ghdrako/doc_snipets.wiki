@@ -1,6 +1,9 @@
 #### Binary install
-1.  # cat /etc/os-release 
+1. 
+```
+cat /etc/os-release 
 NAME="Red Hat Enterprise Linux"
+```
 2. Follow instruction https://www.postgresql.org/download
 3. https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/
 4. Install
