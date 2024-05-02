@@ -1,4 +1,4 @@
-* postgresql.org/docs/14/storage-file-layout.html
+* https://postgresql.org/docs/14/storage-file-layout.html
 
 `Relation` - postgres term describe tables, index
 
