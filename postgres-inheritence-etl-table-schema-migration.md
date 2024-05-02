@@ -81,3 +81,4 @@ id | author_name
  2 | MOON
 (4 rows)
 ```
+`ONLY` clause indicates that the query only retrieves the output from the author table.
