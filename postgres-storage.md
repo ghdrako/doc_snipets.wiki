@@ -8,6 +8,21 @@ db # show data directory
 var/lib/pgsql/15/data
 ```
 
+Change location
+1. Stop server
+2. Create New dir
+```
+mkdir /pg_data ; chown postgres:postgres /pg_data
+```
+3. Move data
+```
+rsync -av /var/lib/pgsql/15/data/ /pg_data
+```
+4. Modify config
+5. Start server
+
+
+
 `Relation` - postgres term describe tables, index
 
 In Postgresql, all these objects are referred to by the generic term `relation`.
