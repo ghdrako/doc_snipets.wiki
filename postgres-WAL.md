@@ -186,3 +186,6 @@ SELECT pg_current_wal_lsn();
 
 The WAL file name is in the format TTTTTTTTXXXXXXXXYYYYYYYY. Here 'T' is the timeline, 'X' is the high 32-bits from the LSN, and 'Y' is the low 32-bits of the LSN.
 
+```
+SELECT pg_switch_wal()
+```
