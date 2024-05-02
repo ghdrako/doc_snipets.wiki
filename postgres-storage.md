@@ -2,6 +2,9 @@
 
 
 ### Physical storage
+All the data needed for your PostgreSQL database cluster is stored within the cluster’s data directory and is controlled by PGDATA variable. The common location of the data directory for the RHEL-based system is ``/var/lib/pgsql/15/data``
+
+
 `Relation` - postgres term describe tables, index
 
 In Postgresql, all these objects are referred to by the generic term `relation`.
