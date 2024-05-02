@@ -1,5 +1,7 @@
 * https://postgresql.org/docs/14/storage-file-layout.html
 
+
+### Physical storage
 `Relation` - postgres term describe tables, index
 
 In Postgresql, all these objects are referred to by the generic term `relation`.
@@ -14,8 +16,8 @@ You can change 1GB limit when building Postgresql (./configure --with-segsize).
 
 There are several standard types of forks.
 * The `main fork` represents actual data: table rows or index rows. This fork is available for any relations (except for views, which contain no data). Files of the main fork are named by their numeric IDs, which are stored as relfilenode values in the pg_class table.
-* The `initialization fork` is available only for unlogged tables (created with the UNLOGGED clause) and their indexes. Such objects are the same as regular ones, except that any actions performed on them are not written into the write-ahead log. It has the same name as the main fork, but with the _init suffix:
-* The `free space map` keeps track of available space within pages.Its volume changes all the time, growing after vacuuming and getting smaller when new row versions appear. The free space map is used to quickly fi nd a page that can accommodate new data being inserted. All files related to the free space map have the _fsm suffix. Initially, no such files are created; they appear only when necessary. The easiest way to get them is to vacuum a table.
+* The `initialization fork` is available only for unlogged tables (created with the ``UNLOGGED`` clause) and their indexes. Such objects are the same as regular ones, except that any actions performed on them are not written into the write-ahead log. It has the same name as the main fork, but with the _init suffix:
+* The `free space map` keeps track of available space within pages.Its volume changes all the time, growing after vacuuming and getting smaller when new row versions appear. The free space map is used to quickly fi nd a page that can accommodate new data being inserted. All files related to the free space map have the ``_fsm`` suffix. Initially, no such files are created; they appear only when necessary. The easiest way to get them is to vacuum a table.
 * The `visibility map` can quickly show whether a page needs to be vacuumed or frozen. For this purpose, it provides two bits for each table page.
-The f i rst bit is set for pages that contain only up-to-date row versions. Vac-uum p. ���skips such pages because there is nothing to clean up. Besides, when a transaction tries to read a row from such a page, there is no point in checking its visibility, so an index-only scan can be used. p. ��� The second bit v. �.�is set for pages that contain only frozen row versions. I will use the term freeze p. ���map to refer to this part of the fork.
-Visibility map f i les have the _vm suf f i x
+The first bit is set for pages that contain only up-to-date row versions. Vac-uum skips such pages because there is nothing to clean up. Besides, when a transaction tries to read a row from such a page, there is no point in checking its visibility, so an index-only scan can be used. The second bit is set for pages that contain only frozen row versions. I will use the term freeze map to refer to this part of the fork.
+Visibility map files have the ``_vm`` suffix
