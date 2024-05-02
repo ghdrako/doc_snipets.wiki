@@ -42,6 +42,22 @@ SELECT indexrelname, idx_scan, idx_tup_read, idx_tup_fetch
  WHERE relname = 'posts';
 ```
 * `idx_scan` how many times index used
+
+#### Verify the progress of the create index script
+```
+SELECT l.relation::regclass,
+       l.transactionid, 
+       l.mode, 
+       l.GRANTED, 
+       s.query, 
+       s.query_start, 
+       age(now(), s.query_start) AS "age", 
+       s.pid 
+ FROM pg_stat_activity s JOIN pg_locks l 
+   ON l.pid = s.pid 
+WHERE mode= 'ShareUpdateExclusiveLock' 
+ORDER BY s.query_start;
+```
 #### Performance index creation 
 * https://www.cybertec-postgresql.com/en/postgresql-parallel-create-index-for-better-performance/
 The best tuning method for creating indexes is a very high value for ``maintenance_work_mem``.
