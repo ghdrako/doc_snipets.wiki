@@ -12,7 +12,10 @@ select oid as database_id,
 from pg_database
 order by oid;
 ```
-
+#### Namespace
+```
+SELECT * FROM pg_catalog.pg_namespace ORDER BY nspname;
+```
 #### Database size
 ```
 SELECT sum(pg_database_size(datname)) from pg_database;
