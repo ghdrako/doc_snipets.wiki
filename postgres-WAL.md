@@ -170,6 +170,18 @@ Transactions in PostgreSQL create WAL records which are ultimately appended to t
 
 The LSN is a 64-bit integer, representing a position in the write-ahead log stream. This 64-bit integer is split into two segments (high 32 bits and low 32 bits). It is printed as two hexadecimal numbers separated by a slash (XXXXXXXX/YYZZZZZZ). The 'X' represents the high 32-bits of the LSN and ‘Y’ is the high 8 bits of the lower 32-bits section. The 'Z' represents the offset position in the file. Each element is a hexadecimal number. The 'X' and 'Y' values are used in the second part of the WAL file on a default PostgreSQL deployment.
 
+```
+# Verify the current LSN from Primary server  
+SELECT pg_current_wal_lsn();
+# Verify the LAST Receive and Replay LSN from Delay Standby server 
+ select now(), 
+        pg_is_in_recovery(),
+        pg_is_wal_replay_paused(), 
+        pg_last_wal_receive_lsn(), 
+        pg_last_wal_replay_lsn();
+```
+``pg_wal_lsn_diff()`` function indicates the replication lag in bytes between the primary server and the standby server.
+
 #### WAL File
 
 The WAL file name is in the format TTTTTTTTXXXXXXXXYYYYYYYY. Here 'T' is the timeline, 'X' is the high 32-bits from the LSN, and 'Y' is the low 32-bits of the LSN.
