@@ -29,7 +29,7 @@ pgbench_tellers         10
 pgbench_accounts        100000
 pgbench_history         0
 ```
-By default, pgbench will create the tables above with the number of rows shown above. This creates a simple 16MB database.
+By default, pgbench will create the tables above with the number of rows shown above (100 000 rows) . This creates a simple 16MB database.
 
 Since we will be using pgbench to measure changes in performance, a small 16MB database will not be enough to stress our instance. This is where the ``-s`` (scaling) option comes into play.
 
