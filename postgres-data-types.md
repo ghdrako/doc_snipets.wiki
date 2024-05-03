@@ -1,3 +1,5 @@
+#### Conversion types
+
 Type Conversion Using CAST and :: operator
 ```
 CAST(date_col AS TEXT)
