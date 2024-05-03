@@ -1,10 +1,15 @@
 ## Copy
 ```
+psql -U postgres -d mydb -c "COPY customers TO 'customers.csv' CSV HEADER;"
+
+```
+
+```
 copy (select * from customers limit 5) to stdout with csv header;
 ```
-COPY command is very efficient in bulk loading of data
+``COPY`` command is very efficient in bulk loading of data
 
-COPY has two main operating modes:
+``COPY`` has two main operating modes:
 * ``COPY TO`` pulls data out of a table and sends it to a file on the filesystem or to another external application or process.
 * ``COPY FROM`` loads data from a file on the filesystem or an external application and inserts it into a specified table.
 
@@ -36,7 +41,7 @@ done' $CODE$
 WITH (FORMAT csv);
 ```
 
-COPY is not usable by unprivileged users. To deal with this, psql provides its own COPY replacement command, named ``\copy``, that streams the content (in either direction) with regard to files accessible to the psql client. This way, the user is able to exploit COPY without needing any particular server privilege like ``pg_write_server``.
+``COPY`` is not usable by unprivileged users. To deal with this, psql provides its own COPY replacement command, named ``\copy``, that streams the content (in either direction) with regard to files accessible to the psql client. This way, the user is able to exploit COPY without needing any particular server privilege like ``pg_write_server``.
 
 
 psql  allows for the COPY command to be called remotely using the psql-specific `\copy` instruction, which invokes `COPY`.
