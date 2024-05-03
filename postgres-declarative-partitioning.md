@@ -321,6 +321,7 @@ SELECT p.relname AS partition_name,
   JOIN pg_class AS p ON p.oid = t.relid;
 ```
 #### Attach a new partition
+create the new regular table with the desired schema and partition constraints, and then use the ALTER TABLE command with the ATTACH PARTITION option to attach it to the partitioned table. 
 ```
 CREATE TABLE part_tags_date_05_2020 PARTITION OF part_tags FOR VALUES FROM ('2020-05-01') TO ('2020-05-30');
 ```
@@ -337,6 +338,7 @@ ALTER TABLE t_data
     FOR VALUES WITH (MODULUS 12, REMAINDER 3);
 ```
 #### Attach an already existing table to the parent table
+
 ```
 ALTER TABLE part_tags ATTACH PARTITION part_tags_already_exists FOR
 VALUES FROM ('1970-01-01') TO ('2019-12-31');
