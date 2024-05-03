@@ -18,3 +18,20 @@ DB-API 2.0 specification described by PEP 249
 * close()-This closes the database connection. Note that this does not automatically call commit(). If you just close your database connection without calling commit() first, your changes will be lost!
 
 2. Cursor Objects — Database Queries
+
+
+```
+import psycopg2  
+# Connect to the PostgreSQL database  
+conn = psycopg2.connect(  host="192.168.187.134",  database="mydb",  user="myusr",  password="mypassword"  )  print(" ## Connected to PostgreSQL database! MYDB ## ")  
+print()  # Create a cursor object to interact with the database  
+cur = conn.cursor()  
+print(" ## Select dataset from sales table! ## ")  
+print("----------------------------------------------")  # Execute a SQL query  
+cur.execute("SELECT * FROM sales")  # Fetch the results of the 
+query  rows = cur.fetchall()  # Print the results  for 
+row in rows:  
+  print(row)  # Close the cursor and database connection  
+cur.close()  
+conn.close()
+```
