@@ -347,6 +347,15 @@ This greatly simplifies the process of adjusting permissions.
 
 Use the ``WITH GRANT OPTION`` clause to ensure that normal users can pass on permissions to others, which has the advantage of being able to reduce the workload of the administrators quite significantly.
 
+
+#### List table/view level permission
+```
+SELECT   table_name,  gran
+tee,  privilege_type  FROM   
+information_schema.table_privileges where table_name='table_name' ;
+```
+#### List procedurę level permission
+
 ### Handling column-level security
 ```
 GRANT  SELECT (id)  ON t_useful TO paul;  
