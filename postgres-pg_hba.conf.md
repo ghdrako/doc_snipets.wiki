@@ -1,3 +1,5 @@
+Use to specify and limit connections to the server from particular IP addresses or ranges. By utilizing this well-established feature, the server’s attack surface is effectively minimized, ensuring that access remains confined to trusted sources and contributing to enhanced overall security.
+
 By default, this file is located in the ``PGDATA`` directory.
 
  HBA - Host-Based Authentication
