@@ -73,6 +73,7 @@ To dump a single table named mytab
 ```
 pg_dump -t mytab mydb > “/opt/mydb_dump.sql”
 pg_dump -U postgres -Fc -t sales mydb > sales.dump
+pg_restore -U postgres -t sales -d newdb sales.dump
 ```
 To dump the database with the log file using user test
 ```
