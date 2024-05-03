@@ -12,3 +12,11 @@ ALTER TABLE sales   ALTER COLUMN order_date TYPE DATE  USING order_date::date;
 ```
 
 ``order_date::date`` is the conversion expression applied to each value in the order_date column to cast it into the desired date format. This method is particularly useful for handling more intricate data type conversions.
+* drop column
+```
+ALTER TABLE product_suppliers  DROP COLUMN address;
+```
+* Add a unique constraint
+```
+ALTER TABLE products  ADD CONSTRAINT unique_product_name UNIQUE (product_name);
+```
