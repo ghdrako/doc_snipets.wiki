@@ -17,10 +17,11 @@ yum install postgresql-contrib-13.7-2.module+el8.6.0+15347+b8eabcef.x86_64
 # CREATE DATABASE example;
 ```
 ### 2. Setting up the pgbench sample database
+By default, pgbench will create the tables above with the number of rows shown above (100 000 rows) . This creates a simple 16MB database.
 ```
-pgbench -U ebkadm -h 127.0.0.1 -p 5432 -i -s 50 example
-$ pgbench -i -s 50 example  # -i (initialize) option
+pgbench -i postgres
 ```
+
 ```
 table                   # of rows
 ---------------------------------
@@ -29,8 +30,10 @@ pgbench_tellers         10
 pgbench_accounts        100000
 pgbench_history         0
 ```
-By default, pgbench will create the tables above with the number of rows shown above (100 000 rows) . This creates a simple 16MB database.
-
+```
+pgbench -U ebkadm -h 127.0.0.1 -p 5432 -i -s 50 example
+$ pgbench -i -s 50 example  # -i (initialize) option
+```
 Since we will be using pgbench to measure changes in performance, a small 16MB database will not be enough to stress our instance. This is where the ``-s`` (scaling) option comes into play.
 
 The ``-s`` option is used to multiply the number of rows entered into each table. In the command above, we entered a "scaling" option of 50. This told pgbench to create a database with 50 times the default size.
@@ -39,7 +42,9 @@ What this means is our pgbench_accounts table now has 5,000,000 records. It also
 
 ### 3. Establishing a baseline
 ```
-
+pgbench -c 200 -j 10 -T 60 -U postgres -h 192.168.187.134 -p 5432 postgres
+```
+```
 # pgbench -U ebkadm -h 127.0.0.1 -p 5432 -c 10 -j 2 -t 10000 example
 starting vacuum...end.
 transaction type: <builtin: TPC-B (sort of)>
