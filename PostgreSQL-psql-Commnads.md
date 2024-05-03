@@ -227,7 +227,7 @@ alter table TEST drop constraint IF exists con_id;
 ```
 
 #### gexec
-Use quote_ident(), or format() with %I, instead. These apply correct escaping as necessary.
+Use ``quote_ident()``, or ``format()`` with ``%I``, instead. These apply correct escaping as necessary.
 ```
 postgres=# SELECT format('GRANT SELECT ON TABLE %I TO someuser;', tablename) FROM pg_tables WHERE tablename~'^pgbench';
 format 
