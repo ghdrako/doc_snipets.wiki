@@ -666,6 +666,21 @@ SELECT rolname FROM pg_roles;
 \du  #  listing the existing roles
 
 ```
+### Predefined roles
+Role | Description
+---- | ----
+pg_read_all_stats | Allows reading statistical information.
+pg_stat_scan_tables | Allows to execute monitoring functions that may take ACCESS SHARE locks on tables.
+pg_write_all_data | Allows writing data to any table.
+pg_read_all_data | Allows reading data to any table.
+pg_execute_server_program | Allows execution of server-side programs using the COPY.
+pg_signal_backend | Enables signalling specific backends, useful for debugging and process management.
+pg_monitor | Provides access to monitoring functions, allowing the role to view system views related to performance.
+pg_read_server_files | A role that able to read files on the server.
+pg_write_server_files | A role that able to write files on the server.
+pg_database_owner | Automatically assigned to the role that creates a database. Allows the role to modify or drop the database.
+pg_checkpoint | Allows execution of checkpoints.
+pg_read_all_settings | Allows reading all configuration settings.
 
 ### Public schema and public role
 
