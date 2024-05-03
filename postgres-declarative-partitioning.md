@@ -310,7 +310,16 @@ QUERY PLAN
 ```
 
 ### Maintenance partition 
-
+#### List partition
+use the ``pg_partition_tree`` function to get the list of partition names in the table:
+```
+# Verify the partitioned tab
+SELECT p.relname AS partition_name,  
+       pg_get_expr(p.relpartbound, p.oid) AS partition_bound, 
+       pg_get_partkeydef(p.oid) AS partition_key  
+  FROM pg_partition_tree('sales') AS t  
+  JOIN pg_class AS p ON p.oid = t.relid;
+```
 #### Attach a new partition
 ```
 CREATE TABLE part_tags_date_05_2020 PARTITION OF part_tags FOR VALUES FROM ('2020-05-01') TO ('2020-05-30');
