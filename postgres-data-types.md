@@ -1,4 +1,13 @@
 #### Conversion types
+The CAST operator is especially useful when working with complex data types, such as arrays and JSON objects.
+```
+CREATE TABLE   string_data (  id SERIAL PRIMARY KEY,  string_value VARCHAR(20)  );
+INSERT INTO string_data (string_value) VALUES ('123'), ('456'), ('789');
+SELECT pg_typeof(string_value) FROM string_data;
+SELECT id, CAST(string_value AS numeric) AS numeric_value FROM string_data;
+```
+
+`pg_typeof()` function Check the data type of column
 
 Type Conversion Using CAST and :: operator
 ```
