@@ -1,7 +1,7 @@
 ## Copy
 ```
 psql -U postgres -d mydb -c "COPY customers TO 'customers.csv' CSV HEADER;"
-
+psql -U postgres -d postgres -c "COPY employees FROM 'path/to/employees.csv' CSV HEADER;" 
 ```
 
 ```
