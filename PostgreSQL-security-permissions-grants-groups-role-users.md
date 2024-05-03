@@ -322,7 +322,7 @@ FROM pg_namespace n
 JOIN pg_roles 
 ON n.nspowner = pg_roles.oid;
 ```
-
+The output ``{postgres=UC/postgres,test=UC/postgres}`` suggests that both the postgres and test roles have the USAGE and CREATE privileges on the schemas being inspected. The format of the output is an access control list (ACL) where ``UC`` stands for ``USAGE`` and ``CREATE``.
 
 ### Working with tables security
 ```
