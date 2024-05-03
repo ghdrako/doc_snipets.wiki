@@ -109,12 +109,12 @@ set intervalstyle to 'postgres_verbose';
 \setenv EDITOR '/Applications/Emacs.app/Contents/MacOS/bin/emacsclient -nw'
 ```
 
-we have three di?ferent settings to play with here:
+we have three different settings to play with here:
 *  ``\set [ name [ value [ ... ] ] ]`` - sets the psql variable name to value, or if more than one value is given, to the concatenation of all of them. If only one argument is given, the variable is set with an empty value. To unset a variable, use the ``\unset`` command.
 * ``\setenv name [ value ]`` - sets the environment variable name to value, or if the value is not supplied, unsets the environment variable.
 * ``\pset [ option [ value ] ]`` - command sets options affecting the output of query result tables.
-option indicates which option is to be set. The semantics ofvaluevary de-pending on the selected option. For some options, omittingvaluecauses theoptiontobetoggledorunset, as describedunder theparticularoption.
-If no such behavior is mentioned, then omittingvaluejust results in the current setting being displayed.
+option indicates which option is to be set. The semantics of value vary depending on the selected option. For some options, omitting value causes the option to be toggledorunset, as described under the particular option.
+If no such behavior is mentioned, then omitting value just results in the current setting being displayed.
 
 ```
 # Client version
@@ -191,6 +191,16 @@ or in script:
 BEGIN
 ...
 COMMIT
+```
+#### Quit psql inscript
+```
+psql -U <username> -d <database_name> -c "\q"
+```
+Script example
+```
+#!/bin/bash 
+ psql -U postgres -d mydb -c "SELECT SUM(amount) FROM sales WHERE product_name = 'Product A';" > sales_total.txt  cat sales_total.txt | awk '{print $1}'  
+psql -U postgres -d mydb -c "\q"
 ```
 ### Execute script to exit in first error
 The default mode for the psql script tool is to continue processing when it finds an error.
