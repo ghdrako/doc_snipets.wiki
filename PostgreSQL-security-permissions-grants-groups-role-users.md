@@ -307,7 +307,7 @@ CREATE permissions on the public schema are assigned to bookkeeper.
 
 The joe role can now change the name of its table.
 
-#### Fetch schema-level privileges
+#### List schema-level privileges
 ```
 SELECT   
 n.nspname AS schema_name, 
