@@ -241,6 +241,19 @@ There are two choices here:
 ```
 ALTER DATABASE <db_name> owner to <new_owner>
 ```
+
+#### List database level privilages
+```
+SELECT   
+  datname AS database_name,  
+  pg_roles.rolname AS owner,  
+  datacl AS privileges  
+FROM pg_database 
+ JOIN   pg_roles 
+ON pg_database.datdba = pg_roles.oid;
+```
+
+
 ### Adjusting schema-level permissions
 ```
 CREATE TABLE t_broken (id int);  # allowed for joe
