@@ -169,7 +169,7 @@ select surname, races.name, races.year, results.position
  order by position 
  limit :n;
 ```
-The query in the report.sql??le uses the:'name'variable syntax. Using:name would be missing the quotes around the literal value injected, and:''allows one to remedy this even with values containing spaces. psqlalso supports :"variable"notation for double-quoting values, which is used for dynamic SQL when identi??ers are a parameter (column name or table names).
+The query in the report.sql file uses the:'name'variable syntax. Using:name would be missing the quotes around the literal value injected, and:''allows one to remedy this even with values containing spaces. psqlalso supports :"variable"notation for double-quoting values, which is used for dynamic SQL when identi??ers are a parameter (column name or table names).
 
 When running psql for reports, it might be good to have a specifc setup. In this example, you can see I’ve been using the ``--no-psqlrc`` switch to be sure we’re not loading my usual interactive setup
 #### Connection string
