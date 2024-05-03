@@ -350,12 +350,16 @@ Use the ``WITH GRANT OPTION`` clause to ensure that normal users can pass on per
 
 #### List table/view level permission
 ```
-SELECT   table_name,  gran
-tee,  privilege_type  FROM   
-information_schema.table_privileges where table_name='table_name' ;
+SELECT   table_name,  grantee,  privilege_type  
+FROM  information_schema.table_privileges 
+where table_name='table_name' ;
 ```
 #### List procedurę level permission
-
+```
+SELECT   specific_name,  grantee,  privilege_type  
+FROM   information_schema.routine_privileges
+where specific_name='routine_name' ;
+```
 ### Handling column-level security
 ```
 GRANT  SELECT (id)  ON t_useful TO paul;  
