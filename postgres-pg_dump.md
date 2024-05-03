@@ -63,6 +63,7 @@ psql -d newdb -f “/opt/mydb_dump.sql”
 To dump a database into a custom-format archive file:
 ```
 pg_dump -Fc mydb > “/opt/mydb_dump.dump”
+
 ```
 To reload an archive file into a (freshly created) database named newdb:
 ```
@@ -71,6 +72,7 @@ pg_restore -d newdb “/opt/mydb_dump.dump”
 To dump a single table named mytab
 ```
 pg_dump -t mytab mydb > “/opt/mydb_dump.sql”
+pg_dump -U postgres -Fc -t sales mydb > sales.dump
 ```
 To dump the database with the log file using user test
 ```
