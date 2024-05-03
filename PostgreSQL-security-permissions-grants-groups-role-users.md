@@ -247,7 +247,7 @@ ALTER DATABASE <db_name> owner to <new_owner>
 SELECT   
   datname AS database_name,  
   pg_roles.rolname AS owner,  
-  datacl AS privileges  
+  datacl AS privileges  -- access control list
 FROM pg_database 
  JOIN   pg_roles 
 ON pg_database.datdba = pg_roles.oid;
@@ -306,6 +306,23 @@ GRANT CREATE ON SCHEMA public TO bookkeeper;
 CREATE permissions on the public schema are assigned to bookkeeper.
 
 The joe role can now change the name of its table.
+
+#### Fetch schema-level privileges
+```
+SELECT   
+n.nspname AS schema_name, 
+pg_roles.rolname AS owner,  
+CASE  
+WHEN has_schema_privilege(n.nspname, 'USAGE') THEN 'USAGE'  
+WHEN has_schema_privilege(n.nspname, 'CREATE') THEN 'CREATE'  
+WHEN has_schema_privilege(n.nspname, 'CREATE TEMPORARY TABLE') THEN 'CREATE TEMPORARY TABLE'  
+WHEN has_schema_privilege(n.nspname, 'CREATE ON SCHEMA') THEN 'CREATE ON SCHEMA'  -- Add more WHEN clauses for other privileges as needed  
+ELSE NULL END AS privileges,  n.nspacl AS acl  
+FROM pg_namespace n  
+JOIN pg_roles 
+ON n.nspowner = pg_roles.oid;
+```
+
 
 ### Working with tables security
 ```
