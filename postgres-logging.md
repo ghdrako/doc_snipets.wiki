@@ -1,6 +1,14 @@
 PostgreSQL allows you to send logs to an external component named the ``syslog``. The idea is that there could be, in your own infrastructure, a component or a machine that is responsible for collecting logs from all the available services, including databases, web servers, application servers, and so on. T
 
 `syslog` can lost log entry. Postgres provide own solution``logging collector`` to store logs and its prefered. 
+```
+show logging_collector;
+# Enable logging collector  
+ALTER SYSTEM SET logging_collector = 'on';
+# or in postgres.conf file
+```
+
+
 
 ``log_destination``  can assume one or more of the following values:
 * ``stderr`` means the cluster logs will be sent to the standard error of the postmaster process, which commonly means they will appear on the console from which the cluster has been started.
