@@ -166,7 +166,7 @@ As the DB is operating, blocks of data are first written serially and synchronou
 When Postgres needs to make a change to data, it first records this change in the Write-Ahead-Log (WAL) and **fsyncs** the WAL to the disk. Fsync is a system call that guarantees that the data that was written has actually been written fully to persistent storage, not just stored in the filesystem cache.
 ```
 ALTER SYSTEM SET fsync = 'on'; # Enable wal_sync_method setting to fsync
-ALTER SYSTEM SET wal_sync_method = 'fsync';
+ALTER SYSTEM SET wal_sync_method = 'fsync'; # Options may include fdatasync, open_datasync, fsync, fsync_writethrough, open_sync
 ```
 By default fsync is enable. 
 
