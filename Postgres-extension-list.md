@@ -54,6 +54,14 @@ Data checksums are a mechanism to ensure the integrity of data stored in Postgre
 
 * verify if is instaled
 ```
+$ psql -Axtc 'show data_checksums'
+data_checksums|off
+
+$ pg_controldata | grep -E 'state|checksum'
+Database cluster state: in production
+Data page checksum version: 0
+```
+```
 systemctl stop postgresql-15      
 pg_checksums --check -D /path/to/data_directory
 systemctl start postgresql-15
