@@ -6,7 +6,19 @@ PostgreSQL stores transaction log information in the ``pg_wal`` (in PostgreSQL 9
 
 In PostgreSQL 15, the WAL system uses a segmented architecture for improved performance and reliability. Each WAL segment is a fixed-size file on disk (default is 16 MB), and the WAL files are written sequentially in a circular buffer.
 
-
+#### WAL configuration
+```
+SHOW wal_level;   
+SHOW max_wal_size;   
+SHOW min_wal_size;
+```
+#### Checkpoint configuration
+```
+SHOW checkpoint_timeout;  
+SHOW checkpoint_warning;   
+SHOW checkpoint_completion_target;  
+SHOW checkpoint_flush_after;
+```
 #### WAL monitoring
 * https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-BACKUP
 * script https://bucardo.org/check_postgres/
