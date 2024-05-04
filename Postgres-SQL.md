@@ -30,11 +30,12 @@ select * from table where a ~ '...' or b ~ '...' or c ~ '...
 select u from pg_user u limit 1; -- Pg has ROW datatype(s) – basically single value which contains many fields 
 (akepka,16384,f,t,f,f,********,,)
 select u.* from pg_user u where u::text ~ '22';
-
-
-
-
 ````
+### sort for every column in table
+```
+SELECT * FROM t_test ORDER BY t_test
+```
+sorting by the “table”. What that means is that we're sorting by every column (so in our case, ORDER BY a, b).
 ### move data from table to other table
 ````
 with x as (
