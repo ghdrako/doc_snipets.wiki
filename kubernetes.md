@@ -1,7 +1,7 @@
 * https://github.com/kubernetes
 * https://kubernetes.io/docs/home/
 * https://github.com/learnk8s/free-kubernetes
-
+* https://kubernetes.io/blog/
 
 Master node:
 * **API server**: Exposes the Kubernetes API. It is the frontend of the control plane. In example kubectl transform commands to API request to kube apiserver and convert respons to kubectl response
