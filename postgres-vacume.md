@@ -100,7 +100,12 @@ SELECT relname, last_vacuum, last_autovacuum FROM pg_stat_user_tables;
 [pg_stat_progress_vacuum](https://www.postgresql.org/docs/10/static/progress-reporting.html)
 ```
 
-
+```
+# Install pgstattuple extension  
+CREATE EXTENSION pgstattuple;  
+# Identify dead tuples  
+select * from pgstattuple('testings');
+```
 
 
 ### Troubleshooting
