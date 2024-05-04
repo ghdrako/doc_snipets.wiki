@@ -53,3 +53,19 @@ monitor_table_size.sh:
  # Get table sizes in MB
  psql -U your_username -d your_database -c "SELECT schemaname, tablename, pg_size_pretty(pg_total_relation_size(schemaname || '.' || tablename)) AS size FROM pg_tables ORDER BY pg_total_relation_size(schemaname || '.' || tablename) DESC;" >> /path/to/table_sizes.log
 ```
+Monitor replication lag
+```
+monitor_replication_lag.sh:
+#!/bin/bash
+ # Get replication lag in bytes
+ psql -U your_username -d your_database -c "SELECT
+ pg_is_in_recovery() AS is_slave,
+ pg_last_wal_receive_lsn() AS receive_lsn,
+ pg_last_wal_replay_lsn() AS replay_lsn,
+ pg_last_wal_receive_lsn() = pg_last_wal_replay_lsn() AS is_synced,
+ EXTRACT(EPOCH FROM now()) - EXTRACT(EPOCH FROM pg_last_xact_replay_timestamp()) AS replication_lag_seconds,
+ pg_wal_lsn_diff(pg_last_wal_receive_lsn(), pg_last_wal_replay_lsn()) AS replication_lag_bytes
+ FROM
+ pg_stat_replication;» >> /path/to/replication_lag.log
+
+```
