@@ -38,6 +38,15 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 * https://www.cybertec-postgresql.com/en/postgresql-creating-checksums-for-tables/
 
 Data checksums are a mechanism to ensure the integrity of data stored in PostgreSQL. When enabled, PostgreSQL calculates and stores checksums for each block of data in the database. During reads, the checksums are recalculated, and any discrepancy indicates possible data corruption. This helps in early detection of issues, providing a higher level of data reliability. Enabling data checksums is especially valuable in critical production environments where data integrity is paramount, offering an additional layer of protection against silent data corruption.
+
+ The tool is able to do three modes now in total:
+
+* ``check``, the default if nothing is specified and what pg_verify_checksums was already able to do. This mode scans all the relation file blocks, reporting any mismatch.
+* ``enable``, which enables data checksums. This rewrites all the relation file blocks, and finishes the operation by updating the control file. Note that this can be take time depending on the size of the instance, and that the tool has no parallel mode.
+* ``disables`` which disables data checksums by only updating the control file.
+
+
+
 * verify if is instaled
 ```
 systemctl stop postgresql-15      
@@ -52,6 +61,8 @@ SHOW data_checksums;
 ```
 systemctl stop postgresql-15 
 pg_checksums --enable -D /var/lib/pgsql/15/data/  
+# to report progres use
+$ pg_checksums --enable --progress
 systemctl start postgresql-15
 ```
 * Once checksums are enabled, subsequent calls to ``pg_checksums --check`` can successfully verify the integrity of data pages.
