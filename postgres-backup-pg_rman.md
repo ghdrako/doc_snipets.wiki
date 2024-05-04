@@ -4,3 +4,16 @@
 * [pg_dump](https://github.com/ghdrako/doc_snipets/wiki/postgres-pg_dump) - logical backup
 * pg_backrest
 * [barman](http://www.pgbarman.org/)
+
+### Physical backup
+#### rsync
+rsync is a widely used utility for efficiently synchronizing files and directories between different locations. It can be utilized for physical backups by copying the PostgreSQL data directory to a backup location. The basic rsync command 
+for backing up a PostgreSQL data directory would be: rsync -avz --
+progress /path/to/pg/data/ /path/to/bkp/location/ This command re
+cursively copies the files and directories from the PostgreSQL data directory to the backup location while preserving file permissions, ownership, and timestamps.
+
+#### pg_basebackup
+A built-in tool provided by PostgreSQL for taking base backups at the file level. It performs a streaming backup of the entire database cluster, including data files and transaction logs. To use pg_basebackup, you 
+would typically execute a command like. pg_basebackup -D 
+/path/to/bkp/location -Ft -X stream This command instructs pg_base
+backup to stream the backup in the tar format (-Ft) to the specified backup location (-D). The -X stream option ensures that the backup is streamed rather than written to a file on the server.
