@@ -34,6 +34,7 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 * https://github.com/EnterpriseDB/pg_failover_slots
 
 #### pg_checksum (Postgres 12+)
+* https://www.crunchydata.com/blog/fun-with-pg_checksums
 * https://www.postgresql.org/docs/current/app-pgchecksums.html
 * https://www.cybertec-postgresql.com/en/postgresql-creating-checksums-for-tables/
 
