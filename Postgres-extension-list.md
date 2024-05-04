@@ -37,10 +37,9 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 Data checksums are a mechanism to ensure the integrity of data stored in PostgreSQL. When enabled, PostgreSQL calculates and stores checksums for each block of data in the database. During reads, the checksums are recalculated, and any discrepancy indicates possible data corruption. This helps in early detection of issues, providing a higher level of data reliability. Enabling data checksums is especially valuable in critical production environments where data integrity is paramount, offering an additional layer of protection against silent data corruption.
 * verify if is instaled
 ```
-# Stop PostgreSQL service  
-systemctl stop postgresql-15    
-# Execute the checksum  
+systemctl stop postgresql-15      
 pg_checksums --check -D /path/to/data_directory
+systemctl start postgresql-15
 ```
 Or
 ```
