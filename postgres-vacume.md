@@ -16,6 +16,10 @@ This is why Postgres has the [autovacuum](https://www.postgresql.org/docs/curren
 ``` 
 VACUUM VERBOSE table; 
 ```
+```
+ALTER TABLE testings SET (autovacuum_enabled = true);
+```
+
 Monitoring autovacume
 ```
 SELECT * FROM pg_stat_progress_vacuum
