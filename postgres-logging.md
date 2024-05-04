@@ -5,13 +5,13 @@ PostgreSQL allows you to send logs to an external component named the ``syslog``
 show logging_collector;
 # Enable logging collector  
 ALTER SYSTEM SET logging_collector = 'on';
-# or in postgres.conf file
+# or in postgresql.conf file
 SHOW log_rotation_size;
 ALTER SYSTEM SET log_rotation_size = '100 MB';
 SHOW log_rotation_age;
 ALTER SYSTEM SET log_rotation_age = '1d';
 
-SELECT pg_reload_conf(); -- if change postgres.conf
+SELECT pg_reload_conf(); -- if change postgresql.conf
 ```
 
 
