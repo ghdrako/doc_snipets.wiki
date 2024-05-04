@@ -164,6 +164,14 @@ Write Ahead Log (WAL)  (also called redo logs or transaction logs in other produ
 As the DB is operating, blocks of data are first written serially and synchronously as WAL files, then some time later, usually a very short time later, written to the DB data files. Once the data contained in these WAL files has been flushed out to their final destination in the data files, they are no longer needed by the primary.
 
 When Postgres needs to make a change to data, it first records this change in the Write-Ahead-Log (WAL) and **fsyncs** the WAL to the disk. Fsync is a system call that guarantees that the data that was written has actually been written fully to persistent storage, not just stored in the filesystem cache.
+```
+ALTER SYSTEM SET fsync = 'on'; # Enable wal_sync_method setting to fsync
+ALTER SYSTEM SET wal_sync_method = 'fsync';
+```
+By default fsync is enable. 
+
+Disabling fsync boosts insertion speed, but at the expense of data durability. Re-enabling fsync with the open_sync option strikes a balance, providing a compromise between performance and data safety. It is crucial to consider these results when configuring fsync based on the specific requirements and priorities of your application.
+
 
 At some future point, the database will issue a **CHECKPOINT**, which flushes all of the modified buffers to disk and stores the changes permanently in the data directory. When a CHECKPOINT has been completed, the database records the WAL position at which this occurs and knows that all of this data up to this point has been successfully written to disk. (It is worth noting that any changes that are written to disk via the CHECKPOINT already had their contents recorded previously in the WAL stream, so this is just a way of ensuring that the changes recorded by the WAL data are in fact applied to the actual on-disk relation files.)
 
