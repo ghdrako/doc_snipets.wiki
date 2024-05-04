@@ -4,6 +4,7 @@
 ### Locks
 ```
 select relation::regclass, * from pg_locks;
+SELECT pid,  MODE,  locktype,  relation::regclass,  page,  tuple  FROM pg_locks  WHERE pid in ('508499',  '508335');
 ````
 
 ```
