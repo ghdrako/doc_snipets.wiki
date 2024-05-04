@@ -20,6 +20,8 @@ SHOW checkpoint_completion_target;
 SHOW checkpoint_flush_after;
 ```
 #### WAL monitoring
+Monitor database performance metrics such as transaction throughput, checkpoint frequency, and disk I/O.
+
 * https://www.postgresql.org/docs/current/functions-admin.html#FUNCTIONS-ADMIN-BACKUP
 * script https://bucardo.org/check_postgres/
 * [pgmetrics](https://pgmetrics.io/)
@@ -30,6 +32,8 @@ select * from pg_settings where name like '%wal%';
 select * from pg_ls_waldir();
 select * FROM pg_stat_archiver;
 ```
+
+Use tools like ``pg_stat_bgwriter__ and ``pg_stat_progress_vacuum`` to analyze the checkpoint activity and vacuuming process.
 
 #### WAL size
 ```
