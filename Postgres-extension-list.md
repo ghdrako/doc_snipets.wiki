@@ -76,7 +76,7 @@ systemctl stop postgresql-15 # or pg_ctl stop --mode=fast
 pg_checksums --enable -D /var/lib/pgsql/15/data/  
 # to report progres use
 $ pg_checksums --enable --progress
-systemctl start postgresql-15
+systemctl start postgresql-15. # pg_ctl start
 ```
 * Once checksums are enabled, subsequent calls to ``pg_checksums --check`` can successfully verify the integrity of data pages.
 
