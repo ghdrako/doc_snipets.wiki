@@ -78,5 +78,9 @@ pg_checksums --enable -D /var/lib/pgsql/15/data/
 $ pg_checksums --enable --progress
 systemctl start postgresql-15. # pg_ctl start
 ```
-* Once checksums are enabled, subsequent calls to ``pg_checksums --check`` can successfully verify the integrity of data pages.
+* Once checksums are enabled, subsequent calls to ``pg_checksums --check`` can successfully verify the integrity of data pages. The cluster musy be shut down
 
+* Disable data checksum 
+```
+time pg_checksums --disable
+```
