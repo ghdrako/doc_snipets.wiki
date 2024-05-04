@@ -67,5 +67,13 @@ monitor_replication_lag.sh:
  pg_wal_lsn_diff(pg_last_wal_receive_lsn(), pg_last_wal_replay_lsn()) AS replication_lag_bytes
  FROM
  pg_stat_replication;» >> /path/to/replication_lag.log
-
+```
+Long running query
+```
+monitor_long_running_queries.sh:
+ #!/bin/bash
+ # Set the threshold for long-running queries in seconds
+ THRESHOLD=60
+ # Log queries exceeding the threshold
+ psql -U your_username -d your_database -c "SELECT * FROM pg_stat_activity WHERE state = 'active' AND now() - pg_stat_activity.query_start >= interval '$THRESHOLD seconds';" >> /path/to/long_running_queries.log
 ```
