@@ -37,6 +37,8 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 * https://www.postgresql.org/docs/current/app-pgchecksums.html
 * https://www.cybertec-postgresql.com/en/postgresql-creating-checksums-for-tables/
 
+**Only checksum the actual table and index data files used by Postgres**, but there are other parts of the system that are not checked. Not the system catalogs, nor things like the free space map - only the data itself.
+
 ##### Enablechecksum when creating a new Postgres cluster. 
 When you invoke the initdb program, add the ``--data‑checksums`` flag (or ``-k`` if you prefer obscure arguments), and your shiny new Postgres cluster will have data checksums enabled.
 ##### Enable checksum on existing luster using pg_checksum
