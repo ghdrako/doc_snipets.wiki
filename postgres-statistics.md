@@ -8,3 +8,8 @@ track_counts = on
 ```
 SELECT * FROM pg_stat_all_tables WHERE relname = 'testings';
 ```
+* Analyzing statistics
+```
+ANALYZE <Table_Name>;
+VACUUM ANALYZE <Table_Name>; -- command to perform both vacuuming and analysis simultaneously.
+```
