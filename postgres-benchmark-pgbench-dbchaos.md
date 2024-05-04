@@ -1,3 +1,6 @@
+Some of the commonly used tools for benchmarking PostgreSQL include pgbench, HammerDB, Apache JMeter, pgBadger, pg_stat_statements, and pgreplay.
+
+### pgbench
 * https://www.cloudbees.com/blog/tuning-postgresql-with-pgbench
 * https://www.postgresql.org/docs/current/pgbench.html
 * https://www.systutorials.com/docs/linux/man/1-pgbench/
