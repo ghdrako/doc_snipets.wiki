@@ -18,6 +18,10 @@ This extension has been validated with PostgresSQL 9.5, 9.6, 10, 11 and 12
 * A connection is considered inactive if its state is either idle, idle in transaction, idle in transaction (aborted) or disabled.
 * A connection is considered old if its state stayed the same during more than 5 minutes.
 
+If the ``pg_cancel_backend`` command does not terminate the query, we can escalate to a more forceful termination by executing the following command:  
+```
+SELECT pg_terminate_backend(<PID>);
+`````
 
 ```
 WITH inactive_connections AS (
