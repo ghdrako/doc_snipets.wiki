@@ -37,6 +37,9 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 * https://www.postgresql.org/docs/current/app-pgchecksums.html
 * https://www.cybertec-postgresql.com/en/postgresql-creating-checksums-for-tables/
 
+##### Enablechecksum when creating a new Postgres cluster. 
+When you invoke the initdb program, add the ``--data‑checksums`` flag (or ``-k`` if you prefer obscure arguments), and your shiny new Postgres cluster will have data checksums enabled.
+##### Enable checksum on existing luster using pg_checksum
 Data checksums are a mechanism to ensure the integrity of data stored in PostgreSQL. When enabled, PostgreSQL calculates and stores checksums for each block of data in the database. During reads, the checksums are recalculated, and any discrepancy indicates possible data corruption. This helps in early detection of issues, providing a higher level of data reliability. Enabling data checksums is especially valuable in critical production environments where data integrity is paramount, offering an additional layer of protection against silent data corruption.
 
  The tool is able to do three modes now in total:
