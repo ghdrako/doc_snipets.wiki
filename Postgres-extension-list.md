@@ -72,7 +72,7 @@ SHOW data_checksums;
 ```
 * Enable data checksums
 ```
-systemctl stop postgresql-15 
+systemctl stop postgresql-15 # or pg_ctl stop --mode=fast
 pg_checksums --enable -D /var/lib/pgsql/15/data/  
 # to report progres use
 $ pg_checksums --enable --progress
