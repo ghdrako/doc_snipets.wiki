@@ -46,3 +46,10 @@ to show the I/O caused by your relations. Or for the number of accesses and scan
 ```
 SELECT * FROM pg_stat_user_tables;
 ```
+Show table size
+```
+monitor_table_size.sh:
+ #!/bin/bash
+ # Get table sizes in MB
+ psql -U your_username -d your_database -c "SELECT schemaname, tablename, pg_size_pretty(pg_total_relation_size(schemaname || '.' || tablename)) AS size FROM pg_tables ORDER BY pg_total_relation_size(schemaname || '.' || tablename) DESC;" >> /path/to/table_sizes.log
+```
