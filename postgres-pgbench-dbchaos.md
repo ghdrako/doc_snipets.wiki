@@ -44,6 +44,8 @@ What this means is our pgbench_accounts table now has 5,000,000 records. It also
 ```
 pgbench -c 200 -j 10 -T 60 -U postgres -h 192.168.187.134 -p 5432 postgres
 ```
+The test was run in simple query mode with 200 clients and 10 threads. The benchmark was executed for a duration of 60 seconds.
+
 ```
 # pgbench -U ebkadm -h 127.0.0.1 -p 5432 -c 10 -j 2 -t 10000 example
 starting vacuum...end.
