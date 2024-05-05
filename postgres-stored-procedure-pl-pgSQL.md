@@ -659,17 +659,38 @@ postgres=# DO
  $$ 
 DECLARE v_rec RECORD;
 BEGIN 
-FOR v_rec IN (SELECT * FROM many_rows_table) 
-LOOP 
-  IF v_rec IS NOT NULL THEN
-    RAISE NOTICE 'Found record %', v_rec;
-    EXIT;
-  END IF;
-END LOOP;
+  FOR v_rec IN (SELECT * FROM many_rows_table) 
+  LOOP 
+   ...
+  END LOOP;
 END;
 $$;
 ```
 
+Using cursors can help reduce the response time when dealing with large datasets, as it allows the user to fetch a small, manageable number of records at a time. This is particularly useful when rendering data in a dashboard with pagination, where only a certain number of records are displayed at once. Cursors also allow for processing of the data as needed, rather than returning the entire result set at once to the client.
+
+##### CURSOR Attributes
+
+* FOUND Attribute returns true if the last operation on the cursor found a row, and false otherwise.
+```
+DO 
+$$ 
+DECLARE  
+  v_cur CURSOR FOR SELECT * FROM many_rows_table;
+  v_rec many_rows_table%ROWTYPE;
+BEGIN  
+  OPEN v_cur;
+  FETCH v_cur INTO v_rec;
+  IF FOUND THEN
+    RAISE NOTICE 'Row found.';
+  ELSE
+    RAISE NOTICE 'No rows found.';
+  END IF;
+  CLOSE v_cur;
+END;
+$$;
+
+```
 
 
 ```
