@@ -713,9 +713,14 @@ $$;
 Unlike other database engines where cursors have to be explicitly closed, in PL/pgSQL cursors will be automatically closed when the transaction ends or when there is an exception in the current execution block. The implicit transactions will also be closed when their task is done. To monitor the current active transaction in PostgreSQL, we can use the PostgreSQL system catalog table “pg_cursors” , which provides insight into the details of opened cursors:
 ```
 postgres=# \d pg_cursors
+SELECT name, creation_time FROM pg_cursors; 
 ```
 
 PL/pgSQL provides holdable cursors, as well as scrollable cursors that must be explicitly set when creating external triggers.
+##### SCROLL Cursor
+PL/pgSQL provides the option to use scrollable cursors, which allow you to move back and forth through the result set. This is particularly useful for applications that require random access to the results, such as when implementing search functionality. To use a scrollable cursor, you must declare it with the SCROLL keyword and then open it with the OPEN statement. Once the cursor is open, you can fetch rows using the FETCH statement and then move forward or backward through the result set using the MOVE statement. Finally, you must close the cursor using the CLOSE statement.
+
+
 
 
 
