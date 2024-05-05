@@ -651,6 +651,9 @@ EXECUTE format('SELECT count(*) FROM %I '
 ```
 #### Cursors
 PL/pgSQL supports cursors, which are a mechanism for traversing through the records of a result set.
+
+##### Implicit cursor
+FOR LOOP to iterate over the SQL statement, which creates an implicit cursor in PostgreSQL and iterates over the result set.
 ```
 postgres=# DO 
  $$ 
@@ -666,6 +669,9 @@ END LOOP;
 END;
 $$;
 ```
+
+
+
 ```
 -- A function that builds a part of dynamic SQL - return string
 CREATE OR REPLACE FUNCTION age_category_dyn (p_age text)
