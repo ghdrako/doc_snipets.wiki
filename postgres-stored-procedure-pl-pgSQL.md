@@ -738,6 +738,29 @@ postgres# FETCH NEXT FROM v_cur;
 ```
 By using ``FETCH NEXT`` or ``MOVE BACKWARD``, we can control the amount of result sets, which we retrieve from the cursor.. If it is not possible to keep the transaction open for pagination, then we should use ``WITH HOLD`` cursors. These cursors hold the cursor data pointer even after the transaction is closed.
 
+**“SCROLL” cursors should only be used for read-only operations.**
+##### NO SCROLL Cursor
+With the NO SCROLL cursor, the data pointer cannot be moved backward. This cursor not only traverses the rows but also allows the traversed rows to be updated/ deleted using DML statements like UPDATE/DELETE.
+
+
+If the SCROLL behavior of the cursor is not defined, PL/pgSQL will determine whether it should be SCROLL or NO SCROLL.
+If the SQL is executing FOR UPDATE, then the cursor will be set to “NO SCROLL.” If the SQL is read-only, then the cursor will automatically be set to “SCROLL.”
+
+```
+postgres=# BEGIN WORK;
+postgres=*# DO 
+$$ 
+DECLARE 
+  v_cur NO SCROLL CURSOR FOR SELECT * FROM scroll_test FOR UPDATE;
+BEGIN 
+  OPEN v_cur;
+END;
+$$;
+postgres=# FETCH NEXT FROM v_cur;
+postgres=# DELETE FROM scroll_test WHERE CURRENT OF v_cur;
+postgres=# FETCH NEXT FROM v_cur;
+postgres=# END
+```
 
 ```
 -- A function that builds a part of dynamic SQL - return string
