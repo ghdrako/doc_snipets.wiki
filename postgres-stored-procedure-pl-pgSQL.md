@@ -708,6 +708,16 @@ BEGIN
 END;
 $$;
 ```
+##### Monitor Cursors
+
+Unlike other database engines where cursors have to be explicitly closed, in PL/pgSQL cursors will be automatically closed when the transaction ends or when there is an exception in the current execution block. The implicit transactions will also be closed when their task is done. To monitor the current active transaction in PostgreSQL, we can use the PostgreSQL system catalog table “pg_cursors” , which provides insight into the details of opened cursors:
+```
+postgres=# \d pg_cursors
+```
+
+PL/pgSQL provides holdable cursors, as well as scrollable cursors that must be explicitly set when creating external triggers.
+
+
 
 ```
 -- A function that builds a part of dynamic SQL - return string
