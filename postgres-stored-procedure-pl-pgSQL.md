@@ -691,7 +691,7 @@ END;
 $$;
 ```
 To opposit You can use `IF NOT FOUND THEN`
-* ROWCOUNT Attribute returns the number of rows processed by the last FETCH or MOVE statement. You can use the GET DIAGNOSTICS command’s ROW_COUNT item as an alternative for this
+* ``ROWCOUNT`` Attribute returns the number of rows processed by the last FETCH or MOVE statement. You can use the GET DIAGNOSTICS command’s ROW_COUNT item as an alternative for this
 ```
 DO 
 $$ 
