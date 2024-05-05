@@ -117,10 +117,18 @@ unnest function  is variadic so can take an unlimited number of arguments
 #### RETURN Type
 Return Type | Structure | Usage 
 --- | --- | ---
-returns | Custom record type returns a single row with a custom structure 
+returns | Custom record type |  returns a single row with a custom structure 
 returns setOF | Custom record type | returns a set of rows, each of which is a record with a specific structure 
 returns table | Custom table type | returns a set of rows, each of which has columns defined by the table type Out parameters Custom record type | returns a single row with a custom structure
 ##### RETURNS TABLE
+```
+CREATE OR REPLACE FUNCTION <function_name> 
+RETURNS TABLE (col1 type, col2...)
+ AS $$ BEGIN
+  RETURN QUERY <your select query>;
+END;
+$$ LANGUAGE plpgsql;
+```
 ```
 $$ CREATE OR REPLACE FUNCTION get_users_return_TABLE() 
 RETURNS TABLE (id INTEGER, username VARCHAR)
