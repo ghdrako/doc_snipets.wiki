@@ -225,15 +225,13 @@ $$
 <<parent>>
 DECLARE
 v_var1 INT := 1;
-Chapter 2 pL/pgSQL VariabLeS
-17
 BEGIN
-DECLARE
-v_var1 INT := 10;
-BEGIN
-RAISE NOTICE 'Parent v_var1 %', parent.v_var1;
-RAISE NOTICE 'Local v_var1 %', v_var1;
-END;
+  DECLARE
+    v_var1 INT := 10;
+  BEGIN
+    RAISE NOTICE 'Parent v_var1 %', parent.v_var1;
+    RAISE NOTICE 'Local v_var1 %', v_var1;
+  END;
 END;
 $$;
 ```
