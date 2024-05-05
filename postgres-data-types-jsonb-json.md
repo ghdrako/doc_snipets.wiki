@@ -6,6 +6,35 @@
 * https://www.depesz.com/2022/04/06/waiting-for-postgresql-15-json_table/
 
 **Use jsonb format**. Json is only for backward compatibility. Many functions and operators only exist for the binary representation. An example of such a function is jsonb_pretty, which improves the readability of the data.
+
+#### JSON use cases
+* Storing Flexible Schema Data - For example, a survey application that collects answers from users could store the answers in JSON format,
+* Storing Metadata - For example, an image gallery application could store metadata for each image in JSON format
+```
+CREATE TABLE images (  id SERIAL PRIMARY KEY,  metadata JSONB );
+INSERT INTO images (metadata) VALUES ('{"resolution": "1920x1080", "size": "2MB", "created_at": "2022-01-01"}');
+postgres=# SELECT metadata->>'resolution' as resolution, metadata->>'size' as size FROM images;
+ resolution | size
+ ------------+------
+ 1920x1080 | 2MB
+ (1 row)
+```
+* Storing Configuration Data
+```
+CREATE TABLE configurations (  id SERIAL PRIMARY KEY,  data JSONB );
+I
+INSERT INTO configuration VALUES ('{"development": {"database": {"host": "localhost", "port": 5432}}, "production": {"database": {"host": "example.com", "port": 5432}}}');
+
+postgres=# SELECT data->'development'->'database'->'host' as dev_ host, 
+                  data->'production'->'database'->'host' as prod_host 
+             FROM configurations;
+ dev_host | prod_host
+ -------------+---------------
+ "localhost" | "example.com"
+ (1 row) This
+
+```
+
 #### JSON operator
 ```
 CREATE TABLE test_table (  id SERIAL PRIMARY KEY,  data JSON );
@@ -18,7 +47,7 @@ SELECT pg_typeof(data->'name') as name, pg_typeof(data->'age') as age FROM test_
 (1 row) 
 
 ```
-The -> operator gets the object field by key.
+The ``->`` operator gets the object field by key.
 If you want to use the result to type cast to any other data type like INT for further purposes, it does not allow with the ``->`` operator as it returns a key:
 ```
 postgres=# SELECT (data->'name')::varchar as name, (data->'age')::int as age FROM test_table;
