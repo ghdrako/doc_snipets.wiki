@@ -671,7 +671,7 @@ Using cursors can help reduce the response time when dealing with large datasets
 
 ##### CURSOR Attributes
 
-* FOUND Attribute returns true if the last operation on the cursor found a row, and false otherwise.
+* ``FOUND`` Attribute returns true if the last operation on the cursor found a row, and false otherwise.
 ```
 DO 
 $$ 
@@ -689,9 +689,25 @@ BEGIN
   CLOSE v_cur;
 END;
 $$;
-
 ```
-
+To opposit You can use `IF NOT FOUND THEN`
+* ROWCOUNT Attribute returns the number of rows processed by the last FETCH or MOVE statement. You can use the GET DIAGNOSTICS command’s ROW_COUNT item as an alternative for this
+```
+DO 
+$$ 
+DECLARE  
+  v_cur CURSOR FOR SELECT * FROM many_rows_table;
+  v_rec many_rows_table%ROWTYPE;
+  num_rows int;
+BEGIN   
+  OPEN v_cur;
+  MOVE FORWARD ALL FROM v_cur;
+  GET DIAGNOSTICS num_rows = ROW_COUNT;
+  RAISE NOTICE 'Number of rows fetched: %', num_rows;
+  CLOSE v_cur;
+END;
+$$;
+```
 
 ```
 -- A function that builds a part of dynamic SQL - return string
