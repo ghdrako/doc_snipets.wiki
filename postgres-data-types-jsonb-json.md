@@ -377,6 +377,15 @@ FROM (
 	SELECT first_name, last_name FROM employees LIMIT 10
 ) AS truncated_employees;
 ```
+#### Building JSON
+Use ``json_object`` to build the json string using a text array:
+```
+postgres=# SELECT json_object('{"id", "1", "name", "foo", "exp", "4"}');
+ json_object
+ -------------------------------------------
+ {"id" : "1", "name" : "foo", "exp" : "4"} 
+(1 row)
+```
 ### Extracting data from JSONB data
 ```
 SELECT 
