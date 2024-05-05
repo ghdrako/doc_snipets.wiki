@@ -6,7 +6,7 @@
 * https://www.depesz.com/2022/04/06/waiting-for-postgresql-15-json_table/
 
 **Use jsonb format**. Json is only for backward compatibility. Many functions and operators only exist for the binary representation. An example of such a function is jsonb_pretty, which improves the readability of the data.
-
+#### JSON operator
 ```
 CREATE TABLE test_table (  id SERIAL PRIMARY KEY,  data JSON );
 INSERT INTO test_table (data) VALUES ('{"name": "my_name", "age": 30}');
