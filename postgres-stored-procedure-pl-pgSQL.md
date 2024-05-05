@@ -651,7 +651,21 @@ EXECUTE format('SELECT count(*) FROM %I '
 ```
 #### Cursors
 PL/pgSQL supports cursors, which are a mechanism for traversing through the records of a result set.
-
+```
+postgres=# DO 
+ $$ 
+DECLARE v_rec RECORD;
+BEGIN 
+FOR v_rec IN (SELECT * FROM many_rows_table) 
+LOOP 
+  IF v_rec IS NOT NULL THEN
+    RAISE NOTICE 'Found record %', v_rec;
+    EXIT;
+  END IF;
+END LOOP;
+END;
+$$;
+```
 ```
 -- A function that builds a part of dynamic SQL - return string
 CREATE OR REPLACE FUNCTION age_category_dyn (p_age text)
