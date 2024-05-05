@@ -119,8 +119,17 @@ Return Type | Structure | Usage
 --- | --- | ---
 returns | Custom record type returns a single row with a custom structure 
 returns setOF | Custom record type | returns a set of rows, each of which is a record with a specific structure 
-returns taBle | Custom table type | returns a set of rows, each of which has columns defined by the table type Out parameters Custom record type | returns a single row with a custom structure
-
+returns table | Custom table type | returns a set of rows, each of which has columns defined by the table type Out parameters Custom record type | returns a single row with a custom structure
+##### RETURNS TABLE
+```
+$$ CREATE OR REPLACE FUNCTION get_users_return_TABLE() 
+RETURNS TABLE (id INTEGER, username VARCHAR)
+ AS $$ BEGIN
+  RETURN QUERY SELECT user_id, name FROM users;
+END;
+$$ LANGUAGE plpgsql;
+SELECT * FROM get_users_return_TABLE();
+```
 
 
 ### Testing
