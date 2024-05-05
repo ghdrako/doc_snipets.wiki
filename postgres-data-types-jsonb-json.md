@@ -5,7 +5,33 @@
 * https://www.crunchydata.com/blog/state-of-json-in-postgres-2022
 * https://www.depesz.com/2022/04/06/waiting-for-postgresql-15-json_table/
 
-**Use jsonb format**. Json is only for backward compatibility. Many functions and operators only exist for the binary representation. An example of such a function is jsonb_pretty, which improves the readability of the data. 
+**Use jsonb format**. Json is only for backward compatibility. Many functions and operators only exist for the binary representation. An example of such a function is jsonb_pretty, which improves the readability of the data.
+
+```
+CREATE TABLE test_table (  id SERIAL PRIMARY KEY,  data JSON );
+INSERT INTO test_table (data) VALUES ('{"name": "my_name", "age": 30}');
+SELECT data->'name' as name, data->'age' as age FROM test_table; -- operator ->
+SELECT pg_typeof(data->'name') as name, pg_typeof(data->'age') as age FROM test_table;
+ name | age 
+------+------ 
+ json | json 
+(1 row) 
+
+```
+The -> operator gets the object field by key.
+If you want to use the result to type cast to any other data type like INT for further purposes, it does not allow with the ``->`` operator as it returns a key:
+```
+postgres=# SELECT (data->'name')::varchar as name, (data->'age')::int as age FROM test_table;
+ERROR: cannot cast type json to integer LINE 1: ...ECT (data->'name')::varchar as name, (data->'age')::int as a...
+```
+You can use the ``->>`` operator when you have a use case like this. This operator gets the field in text format so that you can type cast to an allowed type as required:
+```
+postgres=# SELECT (data->>'name')::varchar as name, (data->>'age')::int as age FROM test_table;
+ name | age 
+---------+----- 
+my_name | 30 
+(1 row)
+```
 #### Displaying and creating JSON documents
 * ``row_to_json`` function turn every rów into one JSON document .
 Often, we want the
@@ -23,6 +49,35 @@ SELECT row_to_json(x)
  {"column1":1,"column2":2,"column3":3}
  {"column1":4,"column2":5,"column3":6}
 ```
+
+In addition to the ``->`` and ``->>`` operators, PostgreSQL provides several other operators for working with JSON data, including ``#>``, ``#>>``, and ``@>``. These operators allow users to extract specific fields, navigate nested JSON structures, and perform comparisons.
+
+``#>`` and ``#>>`` operators are used to get the fields from any array of values in a JSON string.
+```
+postgres=# INSERT INTO test_table(data) VALUES ('{"name":["foo","bar"], "age":[40,50]}');
+postgres=# SELECT data#>'{name,0}' as name, data#>'{age,0}' as age FROM test_table WHERE id=2;
+ name | age
+ -------+-----
+ "foo" | 40
+ (1 row) 
+postgres=# SELECT pg_typeof(data#>'{name,0}') as name, pg_ typeof(data#>'{age,0}') as age FROM test_table WHERE id=2;
+ name | age
+ ------+------
+ json | json
+ (1 row) 
+postgres=# SELECT data#>>'{name,0}' as name, data#>>'{age,0}' as age FROM test_table WHERE id=2;
+name | age
+ ------+-----
+ foo | 40
+ (1 row) 
+
+postgres=# SELECT pg_typeof(data#>>'{name,0}') as name, pg_ typeof(data#>>'{age,0}') as age FROM test_table WHERE id=2;
+ name | age
+ ------+------
+ text | text 
+(1 row)
+```
+
 * ``json_agg`` function turn entire set into one JSON document
 ```
 SELECT json_agg(x) FROM (VALUES (1, 2, 3), (4, 5, 6)) AS x; 
