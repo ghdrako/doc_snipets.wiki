@@ -34,6 +34,16 @@ postgres=# SELECT data->'development'->'database'->'host' as dev_ host,
  (1 row) This
 
 ```
+* Storing User Preferences - For example, a social media application could store each user’s preferences for news feed content and notification settings in JSON format.
+```
+CREATE TABLE user_preferences (  id SERIAL PRIMARY KEY,  preferences JSONB );
+INSERT INTO user_preferences (preferences) VALUES ('{"news_feed": {"show_images": true, "show_videos": true}, "notifications": {"email": true, "push": false}}');
+postgres=# SELECT preferences->'news_feed'->'show_images' as show_images, preferences->'notifications'->'email' as email FROM user_preferences;
+show_images | email
+ -------------+-------
+ true | true 
+(1 row)
+```
 
 #### JSON operator
 ```
