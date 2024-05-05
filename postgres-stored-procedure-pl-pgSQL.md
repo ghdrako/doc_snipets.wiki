@@ -718,9 +718,24 @@ SELECT name, creation_time FROM pg_cursors;
 
 PL/pgSQL provides holdable cursors, as well as scrollable cursors that must be explicitly set when creating external triggers.
 ##### SCROLL Cursor
-PL/pgSQL provides the option to use scrollable cursors, which allow you to move back and forth through the result set. This is particularly useful for applications that require random access to the results, such as when implementing search functionality. To use a scrollable cursor, you must declare it with the SCROLL keyword and then open it with the OPEN statement. Once the cursor is open, you can fetch rows using the FETCH statement and then move forward or backward through the result set using the MOVE statement. Finally, you must close the cursor using the CLOSE statement.
+PL/pgSQL provides the option to use scrollable cursors, which allow you to **move back and forth** through the result set. This is particularly useful for applications that require random access to the results, such as when implementing search functionality. To use a scrollable cursor, you must declare it with the ``SCROLL`` keyword and then open it with the ``OPEN`` statement. Once the cursor is open, you can fetch rows using the ``FETCH`` statement and then move forward or backward through the result set using the ``MOVE`` statement. Finally, you must close the cursor using the CLOSE statement.
 
-
+```
+postgres# BEGIN WORK;
+DO 
+$$ 
+DECLARE 
+  v_cur SCROLL CURSOR FOR SELECT * FROM scroll_test;
+BEGIN 
+  OPEN v_cur;
+END;
+$$;
+postgres# FETCH NEXT FROM v_cur;
+postgres# FETCH NEXT FROM v_cur;
+postgres# MOVE BACKWARD 1 IN v_cur;
+postgres# MOVE BACKWARD 1 IN v_cur;
+postgres# FETCH NEXT FROM v_cur;
+```
 
 
 
