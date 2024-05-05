@@ -44,7 +44,17 @@ show_images | email
  true | true 
 (1 row)
 ```
+* Storing NoSQL-like Data - For example, a document-oriented database could use JSON to store data in a document format while still taking advantage of PostgreSQL’s powerful indexing and querying capabilities.
+```
+CREATE TABLE documents (  id SERIAL PRIMARY KEY,  content JSONB );
+INSERT INTO documents (content) VALUES ('{"title": "My document", "content": "This is my document text", "metadata": {"tags": ["postgresql", "json"], "views": 100}}');
 
+postgres=# SELECT content->>'title' as title, content->> 'content' as content, content#>'{metadata,tags}' as tags, content#>>'{metadata,views}' as views FROM documents;
+ title | content | tags |  views
+ -------------+--------------------------+------------------------+ ------- 
+ My document | This is my document text | ["postgresql", "json"] |  100
+ (1 row)
+```
 #### JSON operator
 ```
 CREATE TABLE test_table (  id SERIAL PRIMARY KEY,  data JSON );
