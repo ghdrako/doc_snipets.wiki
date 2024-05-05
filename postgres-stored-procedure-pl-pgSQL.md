@@ -761,6 +761,55 @@ postgres=# DELETE FROM scroll_test WHERE CURRENT OF v_cur;
 postgres=# FETCH NEXT FROM v_cur;
 postgres=# END
 ```
+##### WITH HOLD Cursors
+Option “WITH HOLD” cursors  allow the cursor data and pointer to be held even after the transaction is closed. This is useful when dealing with pagination or when you need to preserve the cursor state across multiple transactions.
+
+“WITH HOLD” cursors because they won’t close automatically until we close the session.
+```
+postgres=# DO 
+$$ 
+BEGIN
+EXECUTE 'DECLARE cur CURSOR WITH HOLD FOR select * from scroll_test;';
+END;
+$$;
+ postgres=# FETCH NEXT FROM cur; 
+
+```
+
+
+Currently, PL/pgSQL anonymous blocks do not support the creation of “WITH HOLD” cursors, unlike SCROLL and NO SCROLL cursors. To create these cursors, you must use named functions or procedures. Alternatively, you can create “WITH HOLD” cursors using a dynamic SQL EXECUTE statement approach in annonymous block. 
+
+
+#####  Refcursors 
+PL/pgSQL supports reference cursors, which allow you to create a cursor and open it and then pass or return the cursor to another function as an input argument. This means that you can easily pass the cursor data pointer between multiple function calls, which improves code reusability and maintainability. These cursors can be created, opened, and passed or returned as input arguments to other functions.
+```
+postgres=# CREATE OR REPLACE FUNCTION test_refcursor(rf REFCURSOR) 
+RETURNS VOID 
+AS 
+$$ 
+DECLARE v_rec RECORD;
+BEGIN 
+  LOOP 
+    FETCH rf INTO v_rec;
+    RAISE NOTICE 'Record %', v_rec;
+    -- print only one record and exit the loop EXIT WHEN FOUND;
+  END LOOP;
+END;
+$$ LANGUAGE PLPGSQL;
+
+
+postgres=# DO 
+$$  
+DECLARE 
+  v_cur REFCURSOR;
+BEGIN
+  OPEN v_cur FOR SELECT * FROM scroll_test;
+  PERFORM test_refcursor(v_cur);
+END;
+$$;
+```
+
+
 
 ```
 -- A function that builds a part of dynamic SQL - return string
