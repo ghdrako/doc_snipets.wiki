@@ -350,6 +350,15 @@ values (
     ]'
 );
 ```
+#### JSON query path 
+You can use json_path_query to retrieve all JSON items returned by the JSON path corresponding to the provided JSON value:
+```
+postgres=# SELECT jsonb_path_query(emp_data, '$.languages.special') FROM profiles_json;
+ jsonb_path_query
+ --------------------------------------------
+ ["brailey", "some_other_special_langugae"] 
+(1 row)
+```
 #### jsonb_to_recordset
 Using jsonb_to_recordset, we can turn a array into a set of records:
 ```
