@@ -38,7 +38,7 @@ We can define the parameters as follows:
 * ``IN``: Input parameters (if omitted, this is the default option)
 * ``OUT``: Output parameters
 * ``INOUT``: Input/output parameters
-
+### Functions
 [Function volatility categories](https://www.postgresql.org/docs/current/xfunc-volatility.html):
 * VOLATILE - can do everything, including modifying the database. It can return different results on successive calls with the same arguments.  A query using a volatile function will re-evaluate the function at every row where its value is needed. Example ``now()`` return current date and time 
 * STABLE -  cannot modify the database and is guaranteed to return the same results given the same arguments for all rows within a single statement. This category allows the optimizer to optimize multiple calls of the function to a single call. It is safe to use an expression containing such a function in an index scan condition. Example ``lower(string_expression)``
@@ -114,6 +114,14 @@ We can name those parameters passed to a function and use them directly instead 
 * https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS
 * https://www.postgresonline.com/journal/index.php?/archives/406-VARIADIC-Unnest.html
 unnest function  is variadic so can take an unlimited number of arguments
+#### RETURN Type
+Return Type | Structure | Usage 
+--- | --- | ---
+returns | Custom record type returns a single row with a custom structure 
+returns setOF | Custom record type | returns a set of rows, each of which is a record with a specific structure 
+returns taBle | Custom table type | returns a set of rows, each of which has columns defined by the table type Out parameters Custom record type | returns a single row with a custom structure
+
+
 
 ### Testing
 https://pgtap.org/
