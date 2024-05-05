@@ -736,7 +736,7 @@ postgres# MOVE BACKWARD 1 IN v_cur;
 postgres# MOVE BACKWARD 1 IN v_cur;
 postgres# FETCH NEXT FROM v_cur;
 ```
-
+By using ``FETCH NEXT`` or ``MOVE BACKWARD``, we can control the amount of result sets, which we retrieve from the cursor.. If it is not possible to keep the transaction open for pagination, then we should use ``WITH HOLD`` cursors. These cursors hold the cursor data pointer even after the transaction is closed.
 
 
 ```
