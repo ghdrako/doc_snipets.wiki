@@ -10,7 +10,15 @@
 Index types use with JSON
 1. GIN (Generalized Inverted Index): This index is used to index the keys and values of JSON data. It can be used for simple lookups, as well as for more complex queries that involve nested JSON structures.
 2. GIST (Generalized Search Tree): This index is used to index the entire JSON data object. It can be used for more complex queries that involve searching for specific values within the JSON data.
-
+```
+CREATE INDEX profile_data_idx ON profiles_json USING gin(emp_data);
+EXPLAIN ANALYZE SELECT * FROM profiles_json WHERE emp_data ? 'visa_usa';
+```
+You can also create the index on JSON members instead of the keys:
+```
+postgres=# CREATE INDEX profile_data_name_idx2 ON profiles_json ( (emp_ data->>'name') );
+postgres=# EXPLAIN ANALYZE SELECT * FROM profiles_json WHERE emp_data ->> 'name' = 'foo';
+```
 
 
 #### JSON use cases
