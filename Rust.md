@@ -1,5 +1,6 @@
 * https://doc.rust-lang.org/book/
 * https://www.scotto.me/blog/rust-101/
+* https://google.github.io/comprehensive-rust/
 
 * https://darkcoding.net/software/a-very-small-rust-binary-indeed/
 
