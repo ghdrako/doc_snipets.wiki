@@ -2,8 +2,10 @@
 
 A connection pool is a cache of database connections, usually local to a specific process. Its main advantage is improved performance – there’s a certain amount of overhead inherent to opening a new database connection in both the client and the server. After finishing with a connection, by checking it back into a pool instead of discarding it, the connection can be reused next time one is needed within the application. Connection pooling is built into many database adapters
 
+## HAProxy or another load balancer
 
-
+## PgCat pooler with sharding
+* https://github.com/postgresml/pgcat
 
 ## PgBouncer
 * https://www.pgbouncer.org/
@@ -15,7 +17,10 @@ pgbouncer is a PostgreSQL connection pooler. Any target application can be conne
 
 pgBouncer działa jako niezależny proxy po stronie klienta, który jest odpowiedzialny za zarządzanie połączeniami dla wielu klientów i aplikacji. Rożni sie to w porównaniu z bibliotekami używanymi wewnątrz aplikacji typu HikariCP dla java które służą do pulowania połączeń wewnątrz aplikacji. pgBouncer może działać jednocześnie z biblioteka do pulowania.
 
-
+It has a few modes of operation:
+* Session pooling: A connection is assigned when a client opens a connection and unassigned when the client closes it.
+* Transaction pooling: Connections are assigned only for the duration of a transaction, and may be shared around them. This comes with a limitation that applications cannot use features that change the “global” state of a connection like SET, LISTEN/NOTIFY, or prepared statements [4](https://brandur.org/postgres-connections#footnote-4).
+* Statement pooling: Connections are assigned only around individual statements. This only works of course if an application gives up the use of transactions, at which point it’s losing a big advantage of using Postgres in the first place.
 
 
 
