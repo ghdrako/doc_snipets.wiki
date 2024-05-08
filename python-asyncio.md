@@ -1,3 +1,6 @@
+* https://jacobpadilla.com/articles/recreating-asyncio
+* https://jacobpadilla.com/articles/handling-asyncio-tasks
+
 
 * Asynchronous I/O Operations: Operations that allow the program to continue executing while waiting for I/O operations to complete, improving performance and scalability.
 * Coroutines: Special functions that can pause and resume their execution, allowing for asynchronous programming in Python.  They are deﬁned using the  `async` keyword and can be paused using the `await` keyword. 
