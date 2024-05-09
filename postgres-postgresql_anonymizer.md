@@ -1,4 +1,15 @@
-https://postgresql-anonymizer.readthedocs.io/en/stable/
+* https://postgresql-anonymizer.readthedocs.io/en/stable/
+* https://postgresql-anonymizer.readthedocs.io/en/latest/dynamic_masking/
+
+PostgreSQL Anonymizer works by creating a new schema and building a "mask" over the original data using views. These views are identical to the original tables but replace sensitive data with fake data. The masked user is only granted access to the new schema and not the original one, so they can only see the obscured data​.
+
+However, there are several limitations and issues with the dynamic masking feature:
+* It only works with one schema at a time. If you need to mask data in multiple schemas, you would have to use the `anon.anonymize()` function or the `anon.dump()` function which work fine with multiple schemas​
+* It can be slow with some queries, especially if you try to join 2 tables on a masked key using hashing or pseudonymization​
+* It can cause issues with graphic tools like DBeaver or pgAdmin, which might directly query the original table instead of being "redirected" by the masking engine to the masked view. To view the masked data with a graphic tool, you might need to either run a SQL query like SELECT * FROM table_name or navigate to the masked view in the database navigator​
+
+
+
 #### Install as extension in instance
 ```
 ALTER DATABASE foo SET session_preload_libraries = 'anon';
