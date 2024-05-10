@@ -1,6 +1,7 @@
 * https://postgresql-anonymizer.readthedocs.io/en/stable/
 * https://postgresql-anonymizer.readthedocs.io/en/latest/dynamic_masking/
 * https://postgresql-anonymizer.readthedocs.io/en/latest/masking_functions/
+* https://access.crunchydata.com/documentation/postgresql-anonymizer/1.3.1/
 
 PostgreSQL Anonymizer works by creating a new schema and building a "mask" over the original data using views. These views are identical to the original tables but replace sensitive data with fake data. The masked user is only granted access to the new schema and not the original one, so they can only see the obscured data​.
 
@@ -9,11 +10,31 @@ However, there are several limitations and issues with the dynamic masking featu
 * It can be slow with some queries, especially if you try to join 2 tables on a masked key using hashing or pseudonymization​
 * It can cause issues with graphic tools like DBeaver or pgAdmin, which might directly query the original table instead of being "redirected" by the masking engine to the masked view. To view the masked data with a graphic tool, you might need to either run a SQL query like SELECT * FROM table_name or navigate to the masked view in the database navigator​
 
+#### Static masking:
+* 'anon.anonymize_database()' - permanently remove the PII from a database -  destroy the original data
+You can also use anonymize_table() and anonymize_column() to remove data from a subset of the database.
 
+##### Dynamic masking
+You can hide the PII from a role by declaring it as a “MASKED”. Other roles will still access the original data.
 
-* 'anon.anonymize_database()'
-
-
+##### Declare a masked user
+```
+=# CREATE ROLE skynet LOGIN;
+=# SECURITY LABEL FOR anon ON ROLE skynet IS 'MASKED';
+```
+##### Anonymous Dumps
+* https://postgresql-anonymizer.readthedocs.io/en/latest/anonymous_dumps/
+```
+pg_dump_anon.sh -h localhost -p 5432 -U bob bob_db > dump.sql
+```
+or experimental
+```
+pg_dump foo \
+        --user dump_anon \
+        --no-security-labels \
+        --extension pgcatalog.plpgsql \
+        --file=foo_anonymized.sql
+```
 
 #### Install as extension in instance
 ```
