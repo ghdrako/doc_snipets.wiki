@@ -11,6 +11,10 @@ However, there are several limitations and issues with the dynamic masking featu
 
 
 
+* 'anon.anonymize_database()'
+
+
+
 #### Install as extension in instance
 ```
 ALTER DATABASE foo SET session_preload_libraries = 'anon';
