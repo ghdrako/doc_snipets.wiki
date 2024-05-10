@@ -33,6 +33,12 @@ https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 #### pg_failover_slots
 * https://github.com/EnterpriseDB/pg_failover_slots
 
+
+#### pg_sample
+pg_sample - extract a small, sample dataset from a larger PostgreSQL database while **maintaining referential integrity**.
+* https://github.com/mla/pg_sample
+
+
 #### pg_checksum (Postgres 12+)
 * https://www.crunchydata.com/blog/fun-with-pg_checksums
 * https://www.postgresql.org/docs/current/app-pgchecksums.html
