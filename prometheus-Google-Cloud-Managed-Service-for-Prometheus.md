@@ -57,3 +57,8 @@ spec:
   - port: metrics
     interval: 5s
 ```
+
+```
+fetch prometheus_target
+| metric 'prometheus.googleapis.com/custom_collector_cpu_usage/gauge'
+```
