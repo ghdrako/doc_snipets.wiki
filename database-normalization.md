@@ -1,0 +1,29 @@
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/00558577-86d8-4ee7-b591-a904a1f0c0e2)
+
+#### Steps to normalization
+Normalization operates on specific assumptions. Before initiating the normalization process, it is
+crucial to validate the accuracy of these assumptions.
+*  ensure that there is only one fact per column.  For instance, a full_name column where users can input both first and last names contains multiple strings that could constitute separate facts. As this information could be used separately in different parts of the business process, it is preferable to split it into separate columns
+* check that no data were lost during the transition to tabular form, especially in the case of unstructured data, such as text.
+* remove data that can be derived, deduced, or calculated from other fields unless needed for performance reasons.
+* each table must have a primary key. A primary key is defined as the minimal set of columns that contain a unique combination of values for each row in the table, allowing for the distinct identification of each record.
+
+#### First normal form and repeating groups
+Putting data into table form and identifying and removing repeating groups. This can be done by splitting the original
+table into several tables—one for the primary data and one for each repeating group.
+First, we remove each distinct set of repeating group columns and relocate them to a new table. It is
+essential to include the primary key of the core table in each new table, serving as a cross-reference.
+In the repeating group tables, this is referred to as a foreign key since it is the primary key of a foreign
+table. It is crucial to determine if the sequence of the repeated groups holds business value and to add
+a sequence column accordingly.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/79706a94-1c1a-4714-bab4-c273b173a650)
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/dc5e94e1-3bd5-421d-aef6-0d350815d182)
+
+After defining the new tables, we assign relevant names to them and identify the new primary key for
+each table. Identifying this new key may be the most challenging aspect of the normalization process. If
+we cannot find a new set of columns uniquely identifying each record, we can create a new unique key.
+Following this first step, our tables are technically in the first form of normalization, also known as
+the first normal form; this means that all data of the same kind are held in the same place, and the
+repeating groups are now only limited by the maximum number of possible rows in their own table.
+
+#### 
