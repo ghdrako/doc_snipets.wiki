@@ -2,6 +2,10 @@
 * https://cloud.google.com/stackdriver/docs/managed-prometheus#gmp-data-collection
 * https://cloud.google.com/stackdriver/docs/managed-prometheus
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/144bc1df-640d-45d5-b890-c035ddefbe93)
+
+
+
 You can use Managed Service for Prometheus in one of four modes: 
 * with [managed data collection](https://cloud.google.com/stackdriver/docs/managed-prometheus/setup-managed), 
 * with [self-deployed data collection](https://cloud.google.com/stackdriver/docs/managed-prometheus/setup-unmanaged), 
