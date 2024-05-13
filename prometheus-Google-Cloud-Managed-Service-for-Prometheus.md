@@ -14,7 +14,17 @@ Managed collection runs Prometheus-based collectors as a Daemonset and ensures s
 
 Operation of Prometheus—generating scrape configurations, scaling ingestion, scoping rules to the right data, and so forth—is fully handled by the Kubernetes operator. Scraping and rules are configured by using lightweight custom resources (CRs).
 
-Quering CloudMonitoring by Grafana using PromQL
+#### Enable manage Collection 
+* https://cloud.google.com/stackdriver/docs/managed-prometheus/setup-managed
+Managed collection is enabled by default for the following:
+* [GKE Autopilot clusters](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview) running GKE version 1.25 or greater.
+* [GKE Standard clusters](https://cloud.google.com/kubernetes-engine/docs/concepts/choose-cluster-mode#why-standard) running GKE version 1.27 or greater. You can override this default when creating the cluster; see [Disable managed collection](https://cloud.google.com/stackdriver/docs/managed-prometheus/setup-managed#disable-mgdcoll-gke).
+
+If you are running in a GKE environment that does not enable managed collection by default, then see [Enable managed collection manually](https://cloud.google.com/stackdriver/docs/managed-prometheus/setup-managed#enable-mgdcoll-gke-manual).
+
+Managed collection on GKE is automatically upgraded when new in-cluster component versions are released.
+
+#### Quering CloudMonitoring by Grafana using PromQL
 * https://cloud.google.com/stackdriver/docs/managed-prometheus/query
 * https://cloud.google.com/monitoring/promql
 * https://cloud.google.com/stackdriver/docs/managed-prometheus/best-practices/ingest-and-query
