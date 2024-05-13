@@ -1,5 +1,8 @@
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/00558577-86d8-4ee7-b591-a904a1f0c0e2)
 
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/13167022-d0bf-4e9e-8157-3992b69b9dea)
+
 #### Steps to normalization
 Normalization operates on specific assumptions. Before initiating the normalization process, it is
 crucial to validate the accuracy of these assumptions.
