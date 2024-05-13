@@ -34,18 +34,18 @@ Debezium Kafka Connect configuration for PostgreSQL
 ```
 {
 "name": "visits-connector",
-"config": {
-"connector.class":
-"io.debezium.connector.postgresql.PostgresConnector",
-"database.hostname": "postgres",
-"database.port": "5432",
-"database.user": "postgres",
-"database.password": "postgres",
-"database.dbname" : "postgres",
-"database.server.name": "dbserver1",
-"schema.include.list": "dedp_schema",
-"topic.prefix": "dedp"
-}
+  "config": {
+    "connector.class":
+    "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "postgres",
+    "database.password": "postgres",
+    "database.dbname" : "postgres",
+    "database.server.name": "dbserver1",
+    "schema.include.list": "dedp_schema",
+    "topic.prefix": "dedp"
+  }
 }
 
 ```
