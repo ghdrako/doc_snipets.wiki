@@ -10,6 +10,13 @@
 ### Architecture
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/2b9d6947-ed07-446e-b9f9-4113f34a276a)
 
+Implementation Debezium
+* Kafka Connect
+* Debezium Embedded Engine and 
+* Debezium Server
+
+
+
 #### Kafka Connect is a framework and runtime for implementing and operating:
 * Source connectors such as Debezium that send records into Kafka
 * Sink connectors that propagate records from Kafka topics to other systems
