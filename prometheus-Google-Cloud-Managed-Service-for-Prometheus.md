@@ -35,3 +35,25 @@ Managed collection on GKE is automatically upgraded when new in-cluster componen
 * https://cloud.google.com/stackdriver/docs/managed-prometheus/query
 * https://cloud.google.com/monitoring/promql
 * https://cloud.google.com/stackdriver/docs/managed-prometheus/best-practices/ingest-and-query
+
+
+#### PodMonitoring
+* https://github.com/GoogleCloudPlatform/prometheus-engine/blob/v0.4.3-gke.0/doc/api.md#podmonitoring
+```
+# The content of this page is licensed under the Creative Commons Attribution 4.0
+# License, and code samples are licensed under the Apache 2.0 License
+
+apiVersion: monitoring.googleapis.com/v1
+kind: PodMonitoring
+metadata:
+  name: flask-example
+  labels:
+    app.kubernetes.io/name: flask-example
+spec:
+  selector:
+    matchLabels:
+      app: flask-example
+  endpoints:
+  - port: metrics
+    interval: 5s
+```
