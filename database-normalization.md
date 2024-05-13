@@ -26,4 +26,28 @@ Following this first step, our tables are technically in the first form of norma
 the first normal form; this means that all data of the same kind are held in the same place, and the
 repeating groups are now only limited by the maximum number of possible rows in their own table.
 
-#### 
+#### Second normal form
+##### Identifying determinants
+Upon further examination of our data, we may discover that the content of one column influences
+other columns in the table, meaning they are determinants of the other columns.
+
+Determinants are not necessarily single columns; they can also be a combination of columns. 
+For
+instance, the first_name and last_name columns can determine the birth_date, gender,
+and all personally identifiable information columns in a table. In the second step, we need to identify
+any determinants besides the primary key and the columns they influence. Next, establish a new
+table for each determinant and its associated columns. Assign a suitable name for the new table and
+use the determinant column as the new primary key. In the original table, eliminate the determined
+columns, retaining only the determinants to act as a foreign key used as a reference between tables.
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/078aaf60-bb84-4901-b280-c27c1c3f9f10)
+
+#### Third normal form (3NF)
+Many texts recommend beginning by identifying the determinants that are part of the table’s primary
+key. Once these determinants are moved to new tables, the table reaches its second normal form
+(2NF). However, the 2NF is merely a stage in the process, as we also need to relocate all determinants
+that are not part of the primary key. After addressing all determinants, our tables will be in their 3NF.
+
+In more complex scenarios, where every column in the table is part of the primary key or where
+tables contain time-dependent data, other normalization forms are used. However, the 3NF is usually
+enough to achieve a robust data model.
