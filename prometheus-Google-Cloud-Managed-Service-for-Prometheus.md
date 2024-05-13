@@ -16,6 +16,9 @@ Operation of Prometheus—generating scrape configurations, scaling ingestion, s
 
 #### Enable manage Collection 
 * https://cloud.google.com/stackdriver/docs/managed-prometheus/setup-managed
+* https://cloud.google.com/stackdriver/docs/managed-prometheus/setup-managed#enable-mgdcoll-gke
+
+
 Managed collection is enabled by default for the following:
 * [GKE Autopilot clusters](https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview) running GKE version 1.25 or greater.
 * [GKE Standard clusters](https://cloud.google.com/kubernetes-engine/docs/concepts/choose-cluster-mode#why-standard) running GKE version 1.27 or greater. You can override this default when creating the cluster; see [Disable managed collection](https://cloud.google.com/stackdriver/docs/managed-prometheus/setup-managed#disable-mgdcoll-gke).
