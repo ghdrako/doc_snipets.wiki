@@ -8,6 +8,8 @@
 
 
 ### Architecture
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/2b9d6947-ed07-446e-b9f9-4113f34a276a)
+
 #### Kafka Connect is a framework and runtime for implementing and operating:
 * Source connectors such as Debezium that send records into Kafka
 * Sink connectors that propagate records from Kafka topics to other systems
@@ -27,3 +29,25 @@ The Debezium server is a configurable, ready-to-use application that streams cha
 #### Debezium Engine
 library embedded into your custom Java applications.
 
+#### Example
+Debezium Kafka Connect configuration for PostgreSQL
+```
+{
+"name": "visits-connector",
+"config": {
+"connector.class":
+"io.debezium.connector.postgresql.PostgresConnector",
+"database.hostname": "postgres",
+"database.port": "5432",
+"database.user": "postgres",
+"database.password": "postgres",
+"database.dbname" : "postgres",
+"database.server.name": "dbserver1",
+"schema.include.list": "dedp_schema",
+"topic.prefix": "dedp"
+}
+}
+
+```
+It defines the connection parameters, all the schemas to include in the watching operation, and finally the prefix for the created topic for each synchronized table. As a result, if there is a `dedp_schema.events` table, the connector will write all the changes to the `dedp.dedp_schema.events`
+topic.
