@@ -1,3 +1,7 @@
+In dbt, models are a fundamental concept. A model, in this context, is a file composed of a
+SQL statement that processes data, applies transformations, and yields a resulting dataset.
+
+
 Following a typical DBT data
 transformation flow, there will be three layers in our model’s directory:
 staging, intermediate, and marts.
