@@ -24,6 +24,15 @@ are. Marts can be described as subsets of data inside your data platform,
 oriented to specific domains or departments, such as finance, marketing,
 logistics, customer service, etc.
 
+dbt’s convention is to create a subfolder for the staging, intermediate, and marts layers in models folder.
+
+
+#### Defining sources
+* https://docs.getdbt.com/guides/best-practices/how-we-structure/2-staging
+in staging models we will need to create a so-called source to reference sources.
+
+
+
 ```
 dbt run
 dbt run --full-refresh # need in BigQuery
