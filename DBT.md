@@ -90,4 +90,5 @@ revision: 0.9.2
 #### Repozytorim pakietów dla dbt
 * https://hub.getdbt.com/
 
-
+#### dbt Cloud
+* https://github.com/PacktPublishing/Fundamentals-of-Analytics-Engineering/blob/main/chapter_8/guides/setting_up_dbt_cloud.md.
