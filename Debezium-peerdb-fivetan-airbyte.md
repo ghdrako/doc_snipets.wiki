@@ -3,6 +3,7 @@
 
 ### Airbyte
 * https://airbyte.com/
+* https://github.com/PacktPublishing/Fundamentals-of-Analytics-Engineering/blob/main/chapter_8/guides/setting_up_airbyte_cloud.md
 
 ### Fivetan
 https://www.fivetran.com/
