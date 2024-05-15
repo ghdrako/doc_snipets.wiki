@@ -5,6 +5,8 @@ Following a typical DBT data
 transformation flow, there will be three layers in our model’s directory:
 staging, intermediate, and marts.
 #### staging layer
+* https://docs.getdbt.com/guides/best-practices/how-we-structure/2-staging
+
  our initial modular building blocks. In this layer, we have
 the models responsible for extracting the data from our sources. Typically
 here, we have already some data cleaning, data standardization, and
