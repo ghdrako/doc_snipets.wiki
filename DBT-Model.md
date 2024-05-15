@@ -1,3 +1,5 @@
+*  https://docs.getdbt.com/guides/best-practices/how-we-style/1-how-we-style-our-dbt-models
+
 Following a typical DBT data
 transformation flow, there will be three layers in our model’s directory:
 staging, intermediate, and marts.
@@ -13,7 +15,8 @@ data transformations, as well as data consolidation from multiple sources,
 creating varied intermediate tables that will serve distinct purposes;
 #### marts layer
 * https://docs.getdbt.com/best-practices/how-we-structure/4-marts
- Depending on your data modeling technique, marts brings
+
+Depending on your data modeling technique, marts brings
 together all modular pieces to give a broader vision of the entities your
 company cares about. If, for example, we choose a dimensional modeling
 technique, inside marts layers is where your fact - occurrences that keep
@@ -29,7 +32,7 @@ dbt run
 dbt run --full-refresh # need in BigQuery
 ```
 
-#### Materialization
+#### Materializing models
 *  https://docs.getdbt.com/docs/build/materializations
 
 By default, dbt materializes the data as a view. Views do not contain data, only SQL. This means that
@@ -53,7 +56,8 @@ The four different model types:
 ##### Ephemeral models
 Ephemeral models are essentially just CTEs (common table expressions) in SQL. They do not exist anywhere on the database and can only be referenced within dbt. 
 ##### Incremental models
-*  https://docs.getdbt.com/docs/build/incremental-models
+* https://docs.getdbt.com/docs/build/incremental-models
+* https://docs.getdbt.com/terms/dimensional-modeling.
 
 Processing only new records based on a unique identifier.
 
