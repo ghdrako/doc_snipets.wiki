@@ -30,7 +30,12 @@ The four different model types:
 * Ephemeral
 * Incremental
 
+##### Ephemeral models
 Ephemeral models are essentially just CTEs (common table expressions) in SQL. They do not exist anywhere on the database and can only be referenced within dbt. 
+##### Incremental models
+*  https://docs.getdbt.com/docs/build/incremental-models
+
+Processing only new records based on a unique identifier.
 
 Incremental models materialize as a table; however, they are configured to allow dbt to insert or update records since the last time dbt ran. This is useful when you are working with large volumes of data and you don’t want to have to reload it every time. You are still limited to only writing SELECT statements; however, dbt compiles that into the commands that need to be run. In other systems, you would need to write the UPSERT or MERGE logic, but dbt makes it simple for you. 
 
@@ -112,3 +117,6 @@ S.product_id,
 S.date,
 P.product_name
 ```
+
+#### Dimentional modeling
+*  https://docs.getdbt.com/terms/dimensional-modeling
