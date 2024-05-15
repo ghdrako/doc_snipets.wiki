@@ -101,3 +101,26 @@ Even
 though the changes on the INSTRUCTOR table are rolled back,
 the AUDIT_TRAIL table will continue to contain a record of the
 attempted UPDATE operation.
+
+```
+create or replace trigger trg_mrs_debet_przekladka
+after insert or update on mrs_debet_przekladka 
+for each row
+declare
+    --v_row mrs_debet_przekladka%rowtype;
+    --v_hist mrs_debet_przekladka_hist%rowtype;
+begin
+insert into mrs_debet_przekladka_hist (
+  nr_karty_zastrz
+  ,nr_karty        
+  ,numrach         
+  ,dt_ins          
+  ,dt_upd )         
+values (
+   :new.nr_karty_zastrz
+  ,:new.nr_karty
+  ,:new.numrach
+  ,:new.dt_ins
+  ,:new.dt_upd);
+end;
+```
