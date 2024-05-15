@@ -1,4 +1,5 @@
 *  https://docs.getdbt.com/guides/best-practices/how-we-style/1-how-we-style-our-dbt-models
+*  https://docs.getdbt.com/guides/best-practices/how-we-style/2-how-we-style-our-sql
 
 Following a typical DBT data
 transformation flow, there will be three layers in our model’s directory:
