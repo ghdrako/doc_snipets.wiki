@@ -1,15 +1,19 @@
 Following a typical DBT data
 transformation flow, there will be three layers in our model’s directory:
 staging, intermediate, and marts.
-* **staging layer**: our initial modular building blocks. In this layer, we have
+#### staging layer
+ our initial modular building blocks. In this layer, we have
 the models responsible for extracting the data from our sources. Typically
 here, we have already some data cleaning, data standardization, and
 minor transformations;
-* **intermediate layer**: models between the staging layer and the mart’s
+#### intermediate layer
+ models between the staging layer and the mart’s
 layer. Built on top of our staging models, and are used to have extensive
 data transformations, as well as data consolidation from multiple sources,
 creating varied intermediate tables that will serve distinct purposes;
-* **marts layer**: Depending on your data modeling technique, marts brings
+#### marts layer
+* https://docs.getdbt.com/best-practices/how-we-structure/4-marts
+ Depending on your data modeling technique, marts brings
 together all modular pieces to give a broader vision of the entities your
 company cares about. If, for example, we choose a dimensional modeling
 technique, inside marts layers is where your fact - occurrences that keep
