@@ -118,5 +118,5 @@ S.date,
 P.product_name
 ```
 
-#### Dimentional modeling
+#### Dimensional modeling
 *  https://docs.getdbt.com/terms/dimensional-modeling
