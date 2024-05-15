@@ -26,10 +26,13 @@ Port | Protocol | Description
 15020 | HTTP | Merged Prometheus telemetry from Istio agent, Envoy, and application
 15090 | HTTP | Envoy Prometheus telemetry
 
-
-
-
-
+In istio-proxy
+```
+- name: ISTIO_META_POD_PORTS
+  value: [  {"name":"http","containerPort":9538,"protocol":"TCP"}  ]
+- name: ISTIO_PROMETHEUS_ANNOTATIONS
+  value: '{"scrape":"true","path":"/metrics","port":"9538"}'
+```
 
 
 
