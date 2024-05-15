@@ -1,7 +1,3 @@
-In dbt, models are a fundamental concept. A model, in this context, is a file composed of a
-SQL statement that processes data, applies transformations, and yields a resulting dataset.
-
-
 Following a typical DBT data
 transformation flow, there will be three layers in our model’s directory:
 staging, intermediate, and marts.
@@ -23,15 +19,6 @@ customers, products, and geography, that can describe those facts - tables
 are. Marts can be described as subsets of data inside your data platform,
 oriented to specific domains or departments, such as finance, marketing,
 logistics, customer service, etc.
-
-dbt’s convention is to create a subfolder for the staging, intermediate, and marts layers in models folder.
-
-
-#### Defining sources
-* https://docs.getdbt.com/guides/best-practices/how-we-structure/2-staging
-in staging models we will need to create a so-called source to reference sources.
-
-
 
 ```
 dbt run
@@ -81,3 +68,47 @@ models:
 
 #### Snapshots
 Snapshots are sort of their own thing in dbt, but similar in ways to the materializations we just reviewed. Snapshots are materialized as a table and used when you need to track history over time. Essentially, these transformations implement a Type-2 slowly changing dimension (SCD). That means whenever a change is detected between the source and the target, a new row is created in the target rather than just overriding the existing value. As seen in the project structure overview earlier in this chapter, snapshots live separately from everything else since they have some unique qualities about them. 
+
+#### Macros
+user-defined function(UDF) to apply VAT to the retail price, depending on the product category
+```
+CREATE FUNCTION apply_vat(price FLOAT, product_category INT)
+RETURNS FLOAT64
+AS (
+CASE
+WHEN product_category = 1 THEN price * 1.09
+WHEN product_category = 2 THEN price * 1.21
+WHEN product_category = 3 THEN price
+ELSE price * 1.21
+END
+);
+```
+in dbt we can use macro to do this:
+```
+{% macro apply_vat(price_column, product_category_column) %}
+CASE
+WHEN {{ product_category_column }} = 1 THEN {{ price_column }} *
+1.09
+WHEN {{ product_category_column }} = 2 THEN {{ price_column }} *
+1.21
+WHEN {{ product_category_column }} = 3 THEN {{ price_column }}
+ELSE {{ price_column }} * 1.21
+END
+{% endmacro %}
+```
+macro using
+```
+SELECT
+S.product_id,
+S.date,
+P.product_name,
+{{ apply_vat('retail_price_excl_vat', 'product_category') }} -
+S.avg_selling_price as avg_discount_amount_incl_vat
+FROM {{ ref('daily_selling_prices') }} as S
+LEFT JOIN {{ ref('Products') }} as P
+ON S.product_id = P.id
+GROUP BY
+S.product_id,
+S.date,
+P.product_name
+```
