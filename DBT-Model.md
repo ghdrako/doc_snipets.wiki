@@ -24,6 +24,22 @@ logistics, customer service, etc.
 dbt run
 dbt run --full-refresh # need in BigQuery
 ```
+
+#### Materialization
+*  https://docs.getdbt.com/docs/build/materializations
+
+By default, dbt materializes the data as a view. Views do not contain data, only SQL. This means that
+when you query the view, you are executing its SQL, which can, in turn, reference a table or another
+view, repeating the process.
+In dbt, a common guideline is to initially materialize staging models as views. This approach is favored
+because views offer a real-time snapshot of the underlying data, ensuring that the most current data is
+always presented. However, as the complexity and volume of data increase, the performance of these
+views can degrade, especially if the transformations they perform are resource-intensive. When this
+performance issue becomes noticeable, it’s advisable to switch the materialization of these models from
+views to tables. This change can significantly improve performance when querying the materialized
+models since no transformations are required (as was the case with views).
+
+
 The four different model types:
 * Table
 * View (default)
