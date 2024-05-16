@@ -397,4 +397,14 @@ __scrape_timeout__ | The target’s timeout (experimental)
 __meta_ | Special labels set set by the Service Discovery mechanism
 __tmp | Special prefix used to temporarily store label values before discarding them
 
-
+##### Available actions
+* keep/drop
+The keep and drop actions allow us to filter out targets and metrics based on whether our label values match the provided regex.
+* labelkeep/labeldrop
+The labelkeep and labeldrop actions allow for filtering the label set itself.
+* replace
+Replace is the default action for a relabeling rule if we haven’t specified one; it allows us to overwrite the value of a single label by the contents of the replacement field.
+* hashmod
+The hashmod action provides a mechanism for horizontally scaling Prometheus.
+* labelmap
+The labelmap action is used to map one or more label pairs to different label names.
