@@ -371,13 +371,14 @@ https://docs.seldon.io/projects/seldon-core/en/latest/analytics/analytics.html
 ```
 
 #### Relabeling
+* https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/
 ##### Prometheus labels
 Labels are sets of key-value pairs that allow us to characterize and organize what’s actually being measured in a Prometheus metric.
 
 For example, when measuring HTTP latency, we might use labels to record the HTTP method and status returned, which endpoint was called, and which server was responsible for the request.
 
 ##### Internal labels
-* https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/
+
 Prometheus also provides some <em>internal</em> labels for us. These 
 begin with two underscores and are removed after all relabeling steps 
 are applied; that means they will not be available unless we explicitly 
