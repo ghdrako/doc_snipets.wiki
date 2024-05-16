@@ -2,6 +2,17 @@
 
 
 ### Data model
+
+#### Metrics
+Every metric has – at a minimum – a name that identifies it. This name can contain letters, digits, underscores, and/or colons. To be valid, it must match the [a-zA-Z_:][a-zA-Z0-9_:]* regex. Additionally, metrics may also include a HELP text and a TYPE field. These are optional but highly
+recommended to improve usability.
+```
+A full metric that’s been exposed to Prometheus may look like this:
+# HELP mastering_prometheus_readers_total Number of readers of thisbook
+# TYPE mastering_prometheus_readers_total counter
+mastering_prometheus_readers_total 123467890
+```
+
 Every metric has a metric name to identify it and can have one or many key/value pairs called labels.
 ```
 <metric name>{<label name>=<label value>, ...}
