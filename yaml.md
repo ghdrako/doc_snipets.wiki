@@ -22,6 +22,11 @@ Enforcing strings
 ```
 b: !str 2015-04-05
 ```
+Boolean value
+```
+ingress:
+  enable: true
+```
 #### YAML Sequences
 Simple sequence(list)
 ```
@@ -61,7 +66,7 @@ deployment:
     - name: SERVICE_NAME
       value: MY_SERVICE
 ```
-
+env is set to a list of objects containing the name and value fields. 
 #### YAML Array
 YAML array is a list of similar values nested under a key that’s represented by a name. Each value starts with a hyphen symbol followed by a space. 
 ```
