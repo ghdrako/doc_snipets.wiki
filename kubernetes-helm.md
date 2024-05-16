@@ -12,6 +12,48 @@ search for RPM packages to deploy to Fedora.
 
 Helm Chart Repository
 
+
+
+Run Chart
+```
+helm install [NAME] [CHART] [flags]
+```
+* The NAME parameter is the name you would like to give your Helm release. A release captures the Kubernetes resources that were installed with a chart and tracks an application’s life cycle. We will explore how releases work throughout this chapter.
+* The CHART parameter is the name of the Helm chart that is installed. Charts from a repository can be installed using <repo name>/<chart name>.
+* The flags option in helm install allows you to further customize the installation. flags allows users to define and override values, specify the namespace to work against, and more.
+
+List parameters
+```
+helm show values bitnami/wordpress --version 12.1.6
+```
+Create file with modified parameters
+```
+$cat wordpress-values.yaml
+wordpressUsername: helm-user
+wordpressPassword: my-password
+wordpressEmail: helm-user@example.com
+wordpressFirstName: Helm_is
+wordpressLastName: Fun
+wordpressBlogName: Learn Helm!
+service:
+type: NodePort
+```
+Run installation
+```
+$ helm install wordpress bitnami/wordpress --values=wordpress-
+values.yaml --namespace chapter3 --version 12.1.6
+```
+Get a list of the Kubernetes resources that were created as part of the installation
+```
+$ helm get manifest wordpress --namespace chapter3
+```
+view the list of releases in the chapter3 namespace:
+```
+$ helm list --namespace chapter3
+```
+
+
+
 ```
 helm install redis bitnami/redis --namespace=redis
 helm upgrade redis bitnami/redis --namespace=redis
