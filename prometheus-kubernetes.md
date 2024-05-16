@@ -113,7 +113,7 @@ annotations:
     prometheus.io/scrape: "true"
     prometheus.io.scheme: "https"
     prometheus.io/path: "/metrics"
-    prometheus.io/port: "9
+    prometheus.io/port: "9191"
 ```
 This would mean that the corresponding Kubernetes object will be scraped thanks to the annotation prometheus.io/scrape value of true, that the metrics can be reached at port 9191 at path /metrics. It is worth noticing that the name of the annotation can be anything you want. To showcase this, we’ll then use the followings:
 ```
@@ -369,3 +369,31 @@ https://docs.seldon.io/projects/seldon-core/en/latest/analytics/analytics.html
           target_label: kubernetes_pod_name
 
 ```
+
+#### Relabeling
+##### Prometheus labels
+Labels are sets of key-value pairs that allow us to characterize and organize what’s actually being measured in a Prometheus metric.
+
+For example, when measuring HTTP latency, we might use labels to record the HTTP method and status returned, which endpoint was called, and which server was responsible for the request.
+
+##### Internal labels
+* https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/
+Prometheus also provides some <em>internal</em> labels for us. These 
+begin with two underscores and are removed after all relabeling steps 
+are applied; that means they will not be available unless we explicitly 
+configure them to.
+
+Some of these special labels available to us are
+Label name | Description
+-- | --
+__name__ | The scraped metric’s name
+__address__ | host:port of the scrape target
+__scheme__ | URI scheme of the scrape target
+__metrics_path__ | Metrics endpoint of the scrape target
+__param_<name> | is the value of the first URL parameter passed to the target
+__scrape_interval__ | The target’s scrape interval (experimental)
+__scrape_timeout__ | The target’s timeout (experimental)
+__meta_ | Special labels set set by the Service Discovery mechanism
+__tmp | Special prefix used to temporarily store label values before discarding them
+
+
