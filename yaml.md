@@ -23,7 +23,12 @@ Enforcing strings
 b: !str 2015-04-05
 ```
 #### YAML Sequences
-Simple sequence
+Simple sequence(list)
+```
+servicePorts:
+  - 8080
+  - 8443
+```
 ```
  array:
    - 132
@@ -46,6 +51,17 @@ Sequence of sequences
    - [1, 2, 3]
    - [4, 5, 6]
 ```
+
+list of objects:
+```
+deployment:
+  env:
+    - name: MY_VAR
+      value: MY_VALUE
+    - name: SERVICE_NAME
+      value: MY_SERVICE
+```
+
 #### YAML Array
 YAML array is a list of similar values nested under a key that’s represented by a name. Each value starts with a hyphen symbol followed by a space. 
 ```
