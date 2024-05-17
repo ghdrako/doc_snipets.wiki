@@ -6,6 +6,47 @@
 * https://kevinfeng.github.io/post/kubernetes-sd-in-prometheus/ - przeczytac !!!
 * https://rtfm.co.ua/en/kubernetes-monitoring-with-prometheus-exporters-a-service-discovery-and-its-roles/#pod_role - przeczytac !!!
 
+## Install on k8
+#### Create Namespace
+Prometheus and Alert Manager components, e.g., Prometheus Server,
+will be deployed as Kubernetes objects (e.g., pods, services, etc.) and will
+also be created under the monitoring namespace.
+```
+$kubectl create namespace monitoring
+```
+### ClusterRole and ClusterRoleBinding
+create a cluster role and binding. Kubernetes
+resources access is regulated via role-based access control (RBAC). RBAC
+uses the rbac.authorization.k8s.io API to manage authorization. In the
+RBAC API, a cluster role contains rules that represent a set of permissions
+on the Kubernetes cluster. A cluster role will be used to provide access to
+the following:
+* Non-resource endpoints (like /healthz)
+* Cluster-scoped resources (like nodes)
+* Namespaced resources (like pods) across all namespaces (needed to run ``kubectl get pods --all-namespaces``, for example)
+Cluster role binding grants the permissions defined in a cluster role
+to a user or set of users. It holds a list of subjects (users, groups, or service
+accounts) and a reference to the role being granted. Permissions can be
+granted within a namespace cluster-wide using a cluster role binding. 
+```
+$kubectl create -f clusterRole.yaml
+```
+#### Create a Config Map
+A config map will be used to decouple any configuration artifacts
+from image content and alerting rules, which will be mounted to the
+Prometheus container in the /etc/prometheus as prometheus.yaml and
+prometheus.rules files.
+```
+kubectl create -f config-map.yaml
+```
+#### Create a Prometheus Deployment
+```
+$kubectl apply -f prometheus-deployment.yaml -n monitoring
+```
+
+
+
+## Monitoring k8
 ### static config
 ```
     global:
