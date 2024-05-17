@@ -256,11 +256,14 @@ The preceding query runs ``rate(http_requests_total[5m])`` every minute (1m) for
 
 The resolution can be omitted, such as in ``[30m:]``. In this case, the global evaluation interval is used as resolution.
 
-#### The offset modifier
-The offset modifier allows you to query data in the past. This means that we can offset the query time of an instant or range vector selector relative to the current time. It is applied on a per-selector basis, which means that offsetting one selector but not another effectively unlocks the ability to compare current behavior with past behavior for each of the matched time series. To use this modifier, we need to specify it right after the selector and add the offset time.
+#### The offset modifier - Select Past/Historical Data
+The `offset` modifier allows you to query data in the past. This means that we can offset the query time of an instant or range vector selector relative to the current time. It is applied on a per-selector basis, which means that offsetting one selector but not another effectively unlocks the ability to compare current behavior with past behavior for each of the matched time series. To use this modifier, we need to specify it right after the selector and add the offset time.
 
 Example
 ```
+jvm_memory_bytes_used Offset 7d
+jvm_memory_bytes_used[1m] Offset 7d
+jvm_memory_bytes_used {instance =~ "10.1.150.150.*"}[1m] Offset 7d
 http_requests_total{code="200"}[2m] offset 1h
 ```
 
