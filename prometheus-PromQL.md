@@ -206,9 +206,11 @@ A range vector selector is similar to an instant vector selector, but it returns
 
 To define a range vector selector query, you have to set an instant vector selector and append a range using square brackets ``[ ]``.
 
+Note the **range vector cannot be directly graphed**, but can be viewed in the console
 Range vectors are always used with the ``rate`` function, for example:
 ```
 rate(process_cpu_seconds_total[1m])
+
 ```
 DURATIONS
 Abbreviation | Unit
@@ -222,7 +224,9 @@ y | Years
 
 Example
 ```
+jvm_memory_bytes_used [1m]
 http_requests_total{code="200"}[2m]
+jvm_memory_bytes_used{area="heap", instance="10.1.150.150:30000",job="federate",exported_job="federate"}[1m]
 ```
 
 #### Subqueries
