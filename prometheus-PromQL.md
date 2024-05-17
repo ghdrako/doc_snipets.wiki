@@ -462,7 +462,7 @@ the ``unless`` logical operator will return the elements from the first expressi
 statement.
 
 #### Aggregation operators
-
+* https://prometheus.io/docs/prometheus/latest/querying/operators/#aggregation-operators
 Operator | Description | Requirements
 -------- | ----------- | ------------
 sum | Sums the elements |  
@@ -483,6 +483,23 @@ The operators that require a parameter (such as count_values, bottomk, topk, and
 rate - funkcja okresla szybkość jak przyrasta licznik w okineczasowym - srednia na sekunde w danym oknie czasowym. Sosuje sie na couterze bo on 
 increase - jaki jest max w oknie czasowymw oknie czasow
 ```
+sum(jvm_memory_bytes_used)
+sum by (area) (jvm_memory_bytes_used)  # group the data by area
+sum by (job) (jvm_memory_bytes_used)
+sum by (area, job) (jvm_memory_bytes_used)
+topk(2, sum by (area, job) (jvm_memory_bytes_used)) #  find out the top two jobs and area that are consuming the most memory
+bottomk(2, sum by (area, job) (jvm_memory_bytes_used)) #  bottom area and two jobs consuming the least memory
+```
+Until now, we have aggregated the instant vector, which actually
+aggregated the single latest timestamped value and did not take into
+consideration the range of data generated.
+
+
+Range vectors return a range of all data collected, so the vector cannot be directly used in the aggregation operators. We will first have to use the varied functions offered by PromQL to fetch the most relevant data point from the range. Relevance depends on the characteristics of the data. 
+*  https://prometheus.io/docs/prometheus/latest/querying/functions/
+```
+avg_over_time(jvm_memory_bytes_used[1m])
+TOPK(5, AVG by (area, job) (avg_over_time(jvm_memory_bytes_used[5m]))) # return all data in the last five minutes, average it per range, and then further use the AVG aggregation operator to find the average value of memory consumed grouped by area and job. Then we use topK to return the top five areas and jobs with maximum memory used. 
 sum by (app) (rate(message_executiuon_tiome_secound_count[1m]))   - to daje srednio na sekunde - czli przyrost w oknie czasowym
 sum by (app) (increase(message_executiuon_tiome_secound_count[1m])) - przyrost w zdefiniowanym oknie tutaj okno jest w 1 minucie
 ```
@@ -494,6 +511,62 @@ sum by (handler) (rate(http_requests_total[5m]))
 #### Functions https://prometheus.io/docs/prometheus/latest/querying/functions/
 PromQL has almost 50 different functions for a variety of use cases, such as math; sorting; counter, gauge and histogram manipulation; label transformations; aggregations over time; type conversions; and finally, date and time functions.
 
+
+#### Logical and Arithmetic Operators
+* https://prometheus.io/docs/prometheus/latest/querying/operators/
+
+PromQL enables us to apply varied operators on the result sets, allowing us to combine different datasets so as to compare and derive meaningful insights.
+
+Use Case 1: Let’s begin with a use case wherein we compare current data with the historical data collected seven days back to identify any rise
+in memory consumed.
+
+As shown in the following query, we use the comparison operator `>` between the two result sets to identify the labeled data where consumption
+is more than it was seven days before:
+```
+jvm_memory_bytes_used > 1 * (jvm_memory_bytes_used offset 7d)
+```
+As can be seen, we have simply used the operator between the
+previously fetched two vectors. We can use any selector criteria to select
+the data, and then can use the operators to do the needful; in this case
+we are comparing and identifying the ones where the consumption has
+increased
+
+Use Case 2: As we know, the data returned by the metric jvm_memory_
+bytes_used is in bytes. In this use case, we will use a scalar arithmetic
+operation to convert the value to megabytes. The following query uses the
+multiplication operator to multiply the value by 0.000001 to convert it to
+megabytes:
+```
+jvm_memory_bytes_used * 0.000001
+```
+Use Case 3: Let’s now use two different metrics’ data. In this use case,
+we will consider the jvm_memory_bytes_usage metric along with jvm_
+memory_bytes_committed. We will use the subtraction operator to identify
+the bytes remaining to consume, and further use scalar multiplication to
+convert the data into megabytes. The following query enables us to find the
+difference and returns the data in megabytes:
+```
+(jvm_memory_bytes_committed - jvm_memory_bytes_used) * 0.000001
+```
+
+Use Case 4: Next, let’s apply an aggregation operator to the output of
+Use Case 3 to return area- and job-wise bytes remaining. Use the following
+query; we also use the scalar multiplier on the final output to convert it to
+megabytes:
+```
+sum by (area,job) (jvm_memory_bytes_committed - jvm_memory_bytes_used) * 0.000001
+```
+We can also apply topk to return the top two with maximum bytes
+remaining, as in the following query:
+```
+TOPK(2, sum by (job) (jvm_memory_bytes_committed - jvm_memory_bytes_used) )* 0.000001
+```
+Use Case 5: we have simply used the OR operator between the two outputs,
+and it returns the expected output. The output returns rows where either
+the “job” value is jira or the “exported_job” value is jira
+```
+(jvm_memory_bytes_used {job="jira"}) or (jvm_memory_bytes_used{exported_job="jira"})
+```
 #### Istio metrics
 istio_requests_total
 ```
