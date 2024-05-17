@@ -137,11 +137,18 @@ histograms to calculate the 0.9 quantile (which is also known as the 90th
 percentile) latency.
 
 ### Selectors
+#### Filter by labels
 Limiting by labels is done using **selectors**.
 
 For example:
 ```
 process_resident_memory_bytes{job="node"}
+jvm_memory_bytes_used {area="heap"}
+jvm_memory_bytes_used {area!="heap"}
+jvm_memory_bytes_used {job=~"fed.+"} #  where the “Job” label values begin with fed are selected
+jvm_memory_bytes_used {job!~"fed.+"} #  fetches all data except those where the “Job” label value begins with fed
+jvm_memory_bytes_used {job=~"f.+|j.+"}
+jvm_memory_bytes_used {area=~"heap|nonheap"} # where the “area” label value is either heap or nonheap
 ```
 is a selector that will return all time series with the name ``process_resident_ memory_bytes`` and a ``job`` label of ``node``. This particular selector is most properly called an _instant vector selector_, as it returns the values of the given time series at a given instant. _Vector_ here basically means a one-dimensional list, as a selector can return zero or more time series, and each time series will have one sample. The ``job="node"`` is called a _matcher_, and you can have many matchers in one selector that are ANDed together.
 
@@ -169,13 +176,16 @@ Operators ``=~ and !~`` are PromQL matchers for this operation and they both acc
 
 Prometheus provides a way to negate the regex matcher, by using ``!~``. This matcher excludes results that match the expression and allows all the remaining time series.
 
-
+#### Filter by multiple labels
 Example multiple matchers
 ```
 {mode="idle", mode="iowait", mode="irq", mode="nice", mode="softirq", mode="steal", mode="user", mode="system"}
 ```
 ```
 node_filesystem_size_bytes{job="node",mountpoint=~"/run/.*",mountpoint!~"/run/user/.*"}
+jvm_memory_bytes_used {instance=~"10.1.150.12:8080",area!~"heap", job=~'j.+'}
+jvm_memory_bytes_used {area=~"heap|nonheap", job=~'j.+'} # “job” starts with J and “area” = heap or “area” = nonheap
+
 ```
 Internally, the metric name is stored in a label called ``__name__`` so ``process_resident_ memory_bytes{job="node"}`` is syntactic sugar for ``{name="process_resident_memory_bytes",job="node"}``.
 
