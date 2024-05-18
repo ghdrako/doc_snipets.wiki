@@ -1,1 +1,2 @@
-https://ziglang.org/
+* https://ziglang.org/
+* https://codeberg.org/ziglings
