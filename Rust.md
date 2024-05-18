@@ -10,5 +10,5 @@
 #### learning excercise
 * [https://github.com/rust-lang/rustlings](https://github.com/rust-lang/rustlings)
 * https://rust-exercises.com/
-
+* https://anssipiirainen.com/post/learning-rust/
 
