@@ -6,3 +6,9 @@
 
 * https://www.sheshbabu.com/posts/rust-error-handling/
 * https://www.sheshbabu.com/posts/rust-module-system/
+
+#### learning excercise
+* [https://github.com/rust-lang/rustlings](https://github.com/rust-lang/rustlings)
+* https://rust-exercises.com/
+
+
