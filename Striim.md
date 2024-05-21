@@ -2,7 +2,7 @@
 * https://www.striim.com/docs/en/postgresql-cdc.html
 * https://www.striim.com/docs/en/postgresql-cdc.html#postgresql-setup-for-schema-evolution
 
-Github
+### Github
 * https://github.com/striim/doc-downloads
 
 Using [Schema evolution](https://www.striim.com/docs/en/pipelines.html#schema-evolution) with PostgreSQL Reader requires a tracking table in the source database. To create this table, run pg_ddl_setup.sql, which you can find in Striim/conf/DDLCaptureScripts or download from https://github.com/striim/doc-downloads.
