@@ -1,3 +1,4 @@
+Analiza przyrostow nie uwzglednia operacji update i delety kompesnsuja sie z insertami
 
 ```
 #Each row in PostgreSQL is one event. To calculate the event size in PostgreSQL, we run the following queries 
