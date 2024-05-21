@@ -7,8 +7,8 @@ oracle | postgresql | desc
 ``len(col_str)``  | ``lenght(col_str)`` | dlugosc stringu
 ``123 \|\| 456`` -> 123456  | ``123 \|\| 456`` -> Error  | concatenation
 ``nvl(MY_FIELD,'N/A')`` | ''coalesce(MY_FIELD,'N/A')'' | default value
-'' is not equal to NULL | '' is equal to NULL | empty string
-upper(description) like '%DISCUSS%'  |  description ilike '%DISCUSS%' | case-insensitive like query 
- substr(tag,20) |substring(tag from 0 for 20) | first 20 characters of the tag string
-automonous transaction | supported | [unsupported](https://github.com/ghdrako/doc_snipets/wiki/postgres-autonomous-transaction)
-alter table test add c4 varchar2(10) default 'd1' not null; | alter table test add c4 varchar(10) not null default 'd1'; | add defalut column not null
+` is not equal to NULL` | `is equal to NULL` | empty string
+`upper(description) like '%DISCUSS%'`  |  `description ilike '%DISCUSS%'` | case-insensitive like query 
+ `substr(tag,20)` |`substring(tag from 0 for 20)` | first 20 characters of the tag string
+`automonous transaction` | unsupported | [unsupported](https://github.com/ghdrako/doc_snipets/wiki/postgres-autonomous-transaction)
+`alter table test add c4 varchar2(10) default 'd1' not null;` | `alter table test add c4 varchar(10) not null default 'd1';` | add defalut column not null
