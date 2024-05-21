@@ -1,3 +1,14 @@
-https://www.striim.com/
+* https://www.striim.com/
 * https://www.striim.com/docs/en/postgresql-cdc.html
 * https://www.striim.com/docs/en/postgresql-cdc.html#postgresql-setup-for-schema-evolution
+
+Github
+* https://github.com/striim/doc-downloads
+
+Using [Schema evolution](https://www.striim.com/docs/en/pipelines.html#schema-evolution) with PostgreSQL Reader requires a tracking table in the source database. To create this table, run pg_ddl_setup.sql, which you can find in Striim/conf/DDLCaptureScripts or download from https://github.com/striim/doc-downloads.
+
+* https://community.striim.com/recipes-53/stream-data-from-postgresql-to-google-bigquery-with-striim-cloud-part-1-109
+
+* https://github.com/striim/recipes/tree/main/striim-on-kubernetes
+
+* https://github.com/striim/recipes/tree/main/striim-postgres-cdc
