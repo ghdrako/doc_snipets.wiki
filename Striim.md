@@ -12,3 +12,5 @@ Using [Schema evolution](https://www.striim.com/docs/en/pipelines.html#schema-ev
 * https://github.com/striim/recipes/tree/main/striim-on-kubernetes
 
 * https://github.com/striim/recipes/tree/main/striim-postgres-cdc
+
+* https://community.striim.com/knowledge-base
