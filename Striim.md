@@ -16,3 +16,7 @@ Using [Schema evolution](https://www.striim.com/docs/en/pipelines.html#schema-ev
 * https://community.striim.com/knowledge-base
 
 * https://community.striim.com/cool-content-33/cdc-best-practices-with-a-read-once-stream-anywhere-pattern-119
+
+Commandline
+* https://www.striim.com/docs/platform/en/create-application-----end-application.html
+* https://www.striim.com/docs/platform/en/posapp.html
