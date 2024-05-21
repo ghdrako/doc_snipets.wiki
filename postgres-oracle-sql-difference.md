@@ -11,3 +11,4 @@ oracle | postgresql | desc
 upper(description) like '%DISCUSS%'  |  description ilike '%DISCUSS%' | case-insensitive like query 
  substr(tag,20) |substring(tag from 0 for 20) | first 20 characters of the tag string
 automonous transaction | supported | [unsupported](https://github.com/ghdrako/doc_snipets/wiki/postgres-autonomous-transaction)
+alter table test add c4 varchar2(10) default 'd1' not null; | alter table test add c4 varchar(10) not null default 'd1'; | add defalut column not null
