@@ -134,13 +134,13 @@ The `relabel_configs` and `metric_relabel_configs` blocks is where most of the m
 
 A `<relabel_config>` consists of seven fields. These are:
 * source_labels
-* separator (default = ;)
+* separator (default = `;`)
 * target_label -  defines to which label the replacement should be written
 
-* regex (default = (.*))
+* regex (default = `(.*)`) - match everything
 * modulus
-* replacement (default = $1)
-* action (default = replace)
+* replacement (default = `$1`)
+* action (default = `replace`)
 
 
 ```
