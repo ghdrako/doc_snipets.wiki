@@ -287,3 +287,20 @@ relabel_configs:
     target_label: label_name
     replacement: $1
 ```
+##### Change the Endpoint Scraped Based on Target Labels
+```
+relabel_configs:
+  - source_labels: [path]
+    target_label: __metrics_path__
+    replacement: /$1/metrics
+```
+block with default values
+```
+relabel_configs:
+  - source_labels: [path]
+    action: replace
+    regex: (.+)
+    target_label: __metrics_path__
+    replacement: /$1/metrics
+```
+So if our target had a label path=/mypath/scrape, the actual path Prometheus would scrape would be /mypath/scrape/metrics. 
