@@ -149,7 +149,12 @@ Prometheus always scrape pod only on port 15020
 - action: labelmap
   regex: __meta_kubernetes_pod_label_(.+)
 ```
-
+```
+- action: keep
+  source_labels: [__name__]
+  regexp: '(api_|http_).*'
+```
+Filtrujemy metryki i zachowujemy tylko jesli maja w nazwie prefix api_ lub http_
 
 * replace -  is the default action for a relabeling rule if we haven’t specified one; it allows us to overwrite the value of a single label by the contents of the replacement field.
 ```
