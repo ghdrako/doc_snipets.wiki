@@ -6,6 +6,12 @@
 #### Metrics
 Every metric has – at a minimum – a name that identifies it. This name can contain letters, digits, underscores, and/or colons. To be valid, it must match the [a-zA-Z_:][a-zA-Z0-9_:]* regex. Additionally, metrics may also include a HELP text and a TYPE field. These are optional but highly
 recommended to improve usability.
+
+* The HELP line just provides some arbitrary information on what the metric is intended to represent, which can be helpful to consumers of your Prometheus data when determining if a particular metric is relevant to them.
+* The TYPE line indicates what type of metric your metric is. The type doesn’t affect how the data is stored in Prometheus’s TSDB at all – it’s all the same under the hood.
+
+
+
 ```
 A full metric that’s been exposed to Prometheus may look like this:
 # HELP mastering_prometheus_readers_total Number of readers of thisbook
