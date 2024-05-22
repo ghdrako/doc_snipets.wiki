@@ -23,6 +23,18 @@ haproxy_http_responses_total{
   ....
 }
 ```
+Metric name is also label 
+```
+{
+  __name__="haproxy_http_responses_total"
+  env="acc",
+  job="haproxy"
+  ....
+}
+
+```
+
+
 ##### Relabeling
 * https://relabeler.promlabs.com/  - relabeling visalizer
 * https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/
