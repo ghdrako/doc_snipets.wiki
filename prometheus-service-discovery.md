@@ -15,15 +15,15 @@ Internal labels
 
 Label name | Description
 -- | --
-__name__ | The scraped metric’s name
-__address__ | host:port of the scrape target
-__scheme__ | URI scheme of the scrape target
-__metrics_path__ | Metrics endpoint of the scrape target
-__param_<name> | is the value of the first URL parameter passed to the target
-__scrape_interval__ | The target’s scrape interval (experimental)
-__scrape_timeout__ | The target’s timeout (experimental)
-__meta_ | Special labels set set by the Service Discovery mechanism
-__tmp | Special prefix used to temporarily store label values before discarding them
+`__name__` | The scraped metric’s name
+`__address__` | host:port of the scrape target
+`__scheme__` | URI scheme of the scrape target
+`__metrics_path__` | Metrics endpoint of the scrape target
+`__param_<name>` | is the value of the first URL parameter passed to the target
+`__scrape_interval__` | The target’s scrape interval (experimental)
+`__scrape_timeout__` | The target’s timeout (experimental)
+`__meta_` | Special labels set set by the Service Discovery mechanism
+`__tmp` | Special prefix used to temporarily store label values before discarding them
 
 Relabeling rules can be found in multiple parts of a Prometheus config file.
 * First off, the relabel_configs key can be found as part of a scrape job definition. These relabeling steps are applied before the scrape occurs and only have access to labels added by Prometheus’ Service Discovery. They allow us to filter the targets returned by our SD mechanism, as well as manipulate the labels it sets.
