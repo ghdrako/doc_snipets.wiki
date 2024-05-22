@@ -93,6 +93,9 @@ A `<relabel_config>` consists of seven fields. These are:
 * action (default = replace)
 
 #### Available actions
+
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/b399125c-d0ed-48c6-a40c-d858103b5861)
+
 * keep/drop - allow us to filter out targets and metrics based on whether our label values match the provided regex.
 ```
 my_custom_counter_total{server="webserver01",subsystem="kata"} 192  1644075074000
