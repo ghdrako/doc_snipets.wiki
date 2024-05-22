@@ -304,3 +304,20 @@ relabel_configs:
     replacement: /$1/metrics
 ```
 So if our target had a label path=/mypath/scrape, the actual path Prometheus would scrape would be /mypath/scrape/metrics. 
+
+#### Renaming a Label
+ you have a label instance and you want to rename it to node
+```
+relabel_configs:
+  - source_labels: [instance]
+    target_label: node
+```
+block with default values
+```
+relabel_configs:
+  - source_labels: [instance]
+    action: replace
+    regex: (.+)
+    target_label: node
+    replacement: $1
+```
