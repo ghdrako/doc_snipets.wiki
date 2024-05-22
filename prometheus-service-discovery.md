@@ -55,7 +55,11 @@ Processing labels
 
 
 
-Internal labels
+##### Internal labels (Metalabels)
+
+Metalables start with `__` belong to 2 categories. First how target will be scraped and manipulate them to change behavior of scrape target.
+The second group is informetion and depend on service discovery mehanism.
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/ecc09eac-d2d9-4d07-8032-349111858428)
 
 Label name | Description
 -- | --
@@ -68,6 +72,10 @@ Label name | Description
 `__scrape_timeout__` | The target’s timeout (experimental)
 `__meta_` | Special labels set set by the Service Discovery mechanism
 `__tmp` | Special prefix used to temporarily store label values before discarding them
+
+
+Metalables start with `__` and 
+
 
 Relabeling rules can be found in multiple parts of a Prometheus config file.
 * First off, the relabel_configs key can be found as part of a scrape job definition. These relabeling steps are applied before the scrape occurs and only have access to labels added by Prometheus’ Service Discovery. They allow us to filter the targets returned by our SD mechanism, as well as manipulate the labels it sets.
