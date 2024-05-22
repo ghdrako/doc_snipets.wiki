@@ -129,6 +129,14 @@ keep specific metric names
   regex: “testing|staging”
   action: drop
 ```
+```
+- source_labels: [__address__]
+  action: replace
+  regex: ([^:]+):.*
+  replacement: $1:15020
+  target_label: __address__
+```
+Prometheus always scrape pod only on port 15020
 
 * replace -  is the default action for a relabeling rule if we haven’t specified one; it allows us to overwrite the value of a single label by the contents of the replacement field.
 ```
