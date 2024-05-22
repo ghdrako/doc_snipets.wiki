@@ -10,6 +10,78 @@ of <type>_sd_configs – for example, kubernetes_sd_configs or azure_sd_configs.
 #### Kubernetes service discovery
 
 ##### Relabeling
+
+Internal labels
+
+Label name | Description
+-- | --
+__name__ | The scraped metric’s name
+__address__ | host:port of the scrape target
+__scheme__ | URI scheme of the scrape target
+__metrics_path__ | Metrics endpoint of the scrape target
+__param_<name> | is the value of the first URL parameter passed to the target
+__scrape_interval__ | The target’s scrape interval (experimental)
+__scrape_timeout__ | The target’s timeout (experimental)
+__meta_ | Special labels set set by the Service Discovery mechanism
+__tmp | Special prefix used to temporarily store label values before discarding them
+
+Relabeling rules can be found in multiple parts of a Prometheus config file.
+* First off, the relabel_configs key can be found as part of a scrape job definition. These relabeling steps are applied before the scrape occurs and only have access to labels added by Prometheus’ Service Discovery. They allow us to filter the targets returned by our SD mechanism, as well as manipulate the labels it sets.
+
+* Once the targets have been defined, the metric_relabel_configs steps are applied after the scrape and allow us to select which series we would like to ingest into Prometheus’ storage.
+
+* Finally, the write_relabel_configs block applies relabeling rules to the data just before it’s sent to a remote endpoint. This can be used to filter metrics with [high cardinality](https://grafana.com/blog/2022/02/28/how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/?pg=blog&plcmt=body-txt) or route metrics to specific remote_write targets.
+
+
+##### The base <relabel_config> block
+
+A `<relabel_config>` consists of seven fields. These are:
+* source_labels
+* separator (default = ;)
+* target_label -  defines to which label the replacement should be written
+
+* regex (default = (.*))
+* modulus
+* replacement (default = $1)
+* action (default = replace)
+
+#### Available actions
+* keep/drop - allow us to filter out targets and metrics based on whether our label values match the provided regex.
+```
+my_custom_counter_total{server="webserver01",subsystem="kata"} 192  1644075074000
+my_custom_counter_total{server="sqldatabase",subsystem="kata"} 14700  1644075074000
+```
+After concatenating the contents of the subsystem and server labels, we could drop the target which exposes webserver-01 by using the following block
+```
+- source_labels: [subsystem, server]
+  separator: "@"
+  regex: "kata@webserver"
+  action: "drop"
+```
+keep specific metric names
+```
+- source_labels: [__name__]
+  regex: “my_custom_counter_total|my_custom_counter_sum|my_custom_gauge”
+  action: keep
+```
+```
+- source_labels: [__meta_kubernetes_namespace]
+  regex: “testing|staging”
+  action: drop
+```
+
+* replace -  is the default action for a relabeling rule if we haven’t specified one; it allows us to overwrite the value of a single label by the contents of the replacement field.
+```
+- action: replace
+  source_labels: [__meta_kubernetes_pod_name,__meta_kubernetes_pod_container_port_number]
+  separator: ":"
+  target_label: address
+```
+The above snippet will concatenate the values stored in __meta_kubernetes_pod_name and __meta_kubernetes_pod_container_port_number. The extracted string would then be set written out to the target_label and might result in {address="podname:8080}.
+
+
+
+
 In Prometheus, there are two types of relabeling: standard relabeling and metric relabeling. They both
 serve distinct purposes and occur at different times in the process of performing a scrape.
 Metric relabeling happens after a scrape occurs, but before the time series are stored in their chunks.
