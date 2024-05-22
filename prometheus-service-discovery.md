@@ -12,6 +12,17 @@ of <type>_sd_configs – for example, kubernetes_sd_configs or azure_sd_configs.
 
 * https://docs.victoriametrics.com/sd_configs/#kubernetes_sd_configs
 
+
+metrics in prometheus are identified by 
+* name
+* ley/value pair (labels)
+```
+haproxy_http_responses_total{
+  env="acc",
+  job="haproxy"
+  ....
+}
+```
 ##### Relabeling
 * https://relabeler.promlabs.com/  - relabeling visalizer
 * https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/
