@@ -4,6 +4,7 @@
 
 
 
+
 Each service discovery provider can be configured within a scrape job within a section named in the pattern
 of <type>_sd_configs – for example, kubernetes_sd_configs or azure_sd_configs.
 
@@ -12,6 +13,7 @@ of <type>_sd_configs – for example, kubernetes_sd_configs or azure_sd_configs.
 * https://docs.victoriametrics.com/sd_configs/#kubernetes_sd_configs
 
 ##### Relabeling
+* https://relabeler.promlabs.com/  - relabeling visalizer
 * https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/
 
 Source of labels
