@@ -58,7 +58,7 @@ Processing labels
 ##### Internal labels (Metalabels)
 
 Metalables start with `__` belong to 2 categories. First how target will be scraped and manipulate them to change behavior of scrape target.
-The second group is informetion and depend on service discovery mehanism.
+The second group is informetion and depend on service discovery mehanism. Metalabels will be lost or replace to target normal labels to use farther.
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/ecc09eac-d2d9-4d07-8032-349111858428)
 
 Label name | Description
