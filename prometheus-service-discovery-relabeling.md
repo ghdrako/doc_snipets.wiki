@@ -23,7 +23,8 @@ haproxy_http_responses_total{
   ....
 }
 ```
-Metric name is also label 
+Note: Prometheus creates the label `__name__` for every metric with the name of the metric as the value.
+Metric name is also label. 
 ```
 {
   __name__="haproxy_http_responses_total"
@@ -33,6 +34,16 @@ Metric name is also label
 }
 
 ```
+
+##### Metrics
+
+Metrics are scraped as plaintext lines from every target in the format:
+```
+metric_name{label_name=label_value,...} metric_value [timestamp]
+```
+metric_name always exists, there can be 0 or more label_name/label_value pairs, metric_value is always a number, and there can be an optional timestamp. 
+
+
 
 
 ##### Relabeling
@@ -101,8 +112,7 @@ Label name | Description
 `__meta_` | Special labels set set by the Service Discovery mechanism
 `__tmp` | Special prefix used to temporarily store label values before discarding them
 
-
-Metalables start with `__` and 
+**Any target labels that start with two underscores get dropped after the relabel step. Any remaining labels are added to every metric scraped from the target.**
 
 
 Relabeling rules can be found in multiple parts of a Prometheus config file.
@@ -112,6 +122,10 @@ Relabeling rules can be found in multiple parts of a Prometheus config file.
 
 * Finally, the write_relabel_configs block applies relabeling rules to the data just before it’s sent to a remote endpoint. This can be used to filter metrics with [high cardinality](https://grafana.com/blog/2022/02/28/how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/?pg=blog&plcmt=body-txt) or route metrics to specific remote_write targets.
 
+
+`relabel_configs` is an array of configuration settings applied to every target discovered by Prometheus before the target's metrics are scraped.
+
+The `relabel_configs` and `metric_relabel_configs` blocks is where most of the magic happens in tailoring Prometheus to your monitoring needs. It offers the flexibility to filter, modify, or otherwise manipulate targets and labels before they are scraped.
 
 ##### The base <relabel_config> block
 
@@ -127,6 +141,31 @@ A `<relabel_config>` consists of seven fields. These are:
 * modulus
 * replacement (default = $1)
 * action (default = replace)
+
+
+```
+relabel_configs:
+  - source_labels: [label_name,...]
+    separator: ;
+    regex: (.+)
+    target_label: label_name
+    replacement: $1
+    action: replace
+```
+1. source_labels: These are the input labels to the transformation. The values of these labels are concatenated using the separator and matched against the regex.
+2. separator: A string to join multiple source label values together. Default value is ;.
+3. regex: The regular expression against which the source_labels are matched. Default value is (.*), which matches everything
+4. arget_label: The label to be updated or created based on the replacement.
+5. replacement: The value to use to replace the value of the target_label. $1 refers to the first matching group from the regex. Default value is $1.
+6. action: The operation to be performed. There are a few actions. Common ones are replace (default), keep, drop, and labelmap. See the [documentation for more options](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config).
+
+Not all of the fields are required, and most of them have a default setting. Fields that are not changed from a default value simply left out.
+
+The two sections relabel_configs and metric_relabel_configs have the same syntax, so they are often explained at the same time. However they cover two different things.
+* relabel_configs lets you manipulate targets. So you can drop specific targets and rearrange the targets labels before they are ingested into Prometheus.
+* metric_relabel_configs lets you manipulate individual metrics and can let you drop, or metrics and metric labels before they are saved.
+
+
 
 #### Available actions
 
