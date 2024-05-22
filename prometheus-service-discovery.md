@@ -79,6 +79,9 @@ Relabeling rules can be found in multiple parts of a Prometheus config file.
 
 ##### The base <relabel_config> block
 
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/b20009c0-08b9-47b0-87b6-b2c293faba65)
+
+
 A `<relabel_config>` consists of seven fields. These are:
 * source_labels
 * separator (default = ;)
