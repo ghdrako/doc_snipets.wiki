@@ -9,8 +9,10 @@ of <type>_sd_configs – for example, kubernetes_sd_configs or azure_sd_configs.
 
 #### Kubernetes service discovery
 
-##### Relabeling
+* https://docs.victoriametrics.com/sd_configs/#kubernetes_sd_configs
 
+##### Relabeling
+* https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/
 Internal labels
 
 Label name | Description
