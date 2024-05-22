@@ -38,6 +38,9 @@ Metric name is also label
 ##### Relabeling
 * https://relabeler.promlabs.com/  - relabeling visalizer
 * https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/
+* https://www.youtube.com/watch?v=QufG6rjbsOM
+
+**After relabeling, metrics must be unique**
 
 Source of labels
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/7097c62a-57b7-4b07-91f0-ef873ed48605)
