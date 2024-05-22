@@ -18,7 +18,31 @@ Source of labels
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/7097c62a-57b7-4b07-91f0-ef873ed48605)
 
 
+Section of relabeling in config
+```
+# A list of scrape configurations.
+scrape_configs:
+    - job_name: "some scrape job"
+    ...
+ 
+    # List of target relabel configurations.
+    relabel_configs:
+    [ - <relabel_config> ... ]
 
+    # List of metric relabel configurations.
+    metric_relabel_configs:
+    [ - <relabel_config> ... ]
+
+# Settings related to the remote write.
+remote_write:
+    url: https://remote-write-endpoint.com/api/v1/push 
+    ...
+
+    # List of remote write relabel configurations.
+    write_relabel_configs:
+    [ - <relabel_config> ... ]
+
+```
 Internal labels
 
 Label name | Description
