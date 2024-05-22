@@ -270,14 +270,14 @@ During this stage of relabeling, Prometheus takes the value of the jobLabel labe
 service and places it in the job label on the Prometheus scrape target. 
 
 ##### Scrape Targets Based on Specific Labels
-block | block with default values
------ | ------------
+
 ```
 relabel_configs:
   - source_labels: [env]
     action: keep
     regex: production
-``` |
+``` 
+block with default values
 ```
 relabel_configs:
   - source_labels: [env]
