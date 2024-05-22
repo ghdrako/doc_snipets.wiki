@@ -213,6 +213,11 @@ kubectl logs <pod name>
 kubectl logs <pod name> -c <container name> # if more then one contener in pod
 kubctl exec -it <pod name> bash  # exec bash console on running pod container
 kubectl exec admin-boot-6c58c789c6-nt5qw --namespace app -c istio-proxy -- ls
+kubectl annotate pods foo description='my frontend'
+kubectl annotate --overwrite pods foo description='my frontend running nginx'
+kubectl annotate pods --all description='my frontend running nginx' # Update all pods in the namespace
+kubectl annotate pods foo description-                              # removing an annotation named 'description' if it exists
+kubectl annotate pod/<pod name> prometheus.io/path- -n acp          # remove annotation
 ```
 
 #### Drill information from documentation
