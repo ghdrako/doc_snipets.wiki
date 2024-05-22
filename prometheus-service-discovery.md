@@ -48,6 +48,13 @@ alerting:
 
 
 ```
+
+Processing labels
+![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/61784c99-364f-4ee2-9fde-7f7c4e9bd0dd)
+
+
+
+
 Internal labels
 
 Label name | Description
