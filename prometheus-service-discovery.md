@@ -42,6 +42,11 @@ remote_write:
     write_relabel_configs:
     [ - <relabel_config> ... ]
 
+#
+alerting:
+  alert_relabeling_config:
+
+
 ```
 Internal labels
 
