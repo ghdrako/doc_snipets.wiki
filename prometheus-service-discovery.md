@@ -130,6 +130,13 @@ keep specific metric names
   action: drop
 ```
 ```
+- source_labels: [__meta_kubernetes_pod_container_name]
+  action: keep
+  regex: 'istio-proxy'
+```
+Prometheus bedzie skrapowal tylko pody z kontenerem istio-proxy
+
+```
 - source_labels: [__address__]
   action: replace
   regex: ([^:]+):.*
@@ -137,6 +144,12 @@ keep specific metric names
   target_label: __address__
 ```
 Prometheus always scrape pod only on port 15020
+
+```
+- action: labelmap
+  regex: __meta_kubernetes_pod_label_(.+)
+```
+
 
 * replace -  is the default action for a relabeling rule if we haven’t specified one; it allows us to overwrite the value of a single label by the contents of the replacement field.
 ```
