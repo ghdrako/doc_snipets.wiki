@@ -269,3 +269,16 @@ action: replace
 During this stage of relabeling, Prometheus takes the value of the jobLabel label on the discovered
 service and places it in the job label on the Prometheus scrape target. 
 
+##### Scrape Targets Based on Specific Labels
+block | block with default values
+----- | ------------
+`relabel_configs:`
+  `- source_labels: [env]`
+    `action: keep`
+    `regex: production` | `relabel_configs:`
+  `- source_labels: [env]`
+    `action: keep`
+    `separator: ;`
+    `regex: production`
+    `target_label: label_name`
+    `replacement: `
