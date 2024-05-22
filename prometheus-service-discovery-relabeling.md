@@ -272,13 +272,18 @@ service and places it in the job label on the Prometheus scrape target.
 ##### Scrape Targets Based on Specific Labels
 block | block with default values
 ----- | ------------
-`relabel_configs:`
-  `- source_labels: [env]`
-    `action: keep`
-    `regex: production` | `relabel_configs:`
-  `- source_labels: [env]`
-    `action: keep`
-    `separator: ;`
-    `regex: production`
-    `target_label: label_name`
-    `replacement: `
+```
+relabel_configs:
+  - source_labels: [env]
+    action: keep
+    regex: production
+``` |
+```
+relabel_configs:
+  - source_labels: [env]
+    action: keep
+    separator: ;
+    regex: production
+    target_label: label_name
+    replacement: $1
+```
