@@ -3,6 +3,16 @@
 * https://linuxczar.net/blog/2017/06/15/prometheus-histogram-2/ 
 * https://grafana.com/grafana/dashboards/8670-cluster-cost-utilization-metrics/
 
+#### exporter
+The term “exporter” in Prometheus refers to any application that runs independently to expose metrics from some other data source that is not exposing Prometheus metrics natively.
+*  https://prometheus.io/docs/instrumenting/exporters/
+#### node exporter
+Node Exporter is only useful for systems with *NIX kernels (e.g., Linux, FreeBSD, MacOS, etc.). For Windows systems, a similar – but separate – exporter exists called the Windows Exporter (https://github.com/prometheus-community/windows_exporter).
+
+In Linux systems, a /proc directory exists that contains a plethora of information about the state of the machine. 
+
+The Node Exporter primarily retrieves data through the /proc pseudo-filesystem. There are a few exceptions – such as the hwmon collector, which collects data from /sys/class/hwmon – but most collectors leverage the Prometheus procfs library (https://github.com/prometheus/procfs) to pull data from /proc and convert it to Prometheus metrics.
+
 
 
 Most monitoring systems use a pushing mechanism where clients (applications /servers) are responsible for pushing their metric data to a centralized collection platform (server). In contrast to a “push” mechanic system, Prometheus is relying on targets (applications/servers) providing simple HTTP endpoints that its data retrieval workers can pull/scrape from.
