@@ -2,6 +2,7 @@
 * https://medium.com/@murat.bilal/monitoring-postgresql-with-grafana-and-prometheus-in-docker-7fe6a36ef7b1
 * https://github.com/Vonng/pg_exporter
 * https://github.com/timescale/pg_prometheus
+* https://github.com/free/sql_exporter
 
 
 ### pg_prometheus 
