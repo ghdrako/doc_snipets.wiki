@@ -4,6 +4,8 @@
 * https://github.com/timescale/pg_prometheus
 
 
+### pg_prometheus - extension for PostgreSQL that defines a Prometheus metric samples data type and provides several storage formats for storing Prometheus data.
+
 #### Exporting PostgreSQL metrics
 1.  Install the pg_prometheus extension on the PostgreSQL instance.
 ```
