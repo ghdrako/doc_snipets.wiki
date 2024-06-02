@@ -1,3 +1,7 @@
+* https://nelsoncode.medium.com/how-to-monitor-posgresql-with-prometheus-and-grafana-docker-36d216532ea2
+* https://medium.com/@murat.bilal/monitoring-postgresql-with-grafana-and-prometheus-in-docker-7fe6a36ef7b1
+
+
 #### Exporting PostgreSQL metrics
 1.  Install the pg_prometheus extension on the PostgreSQL instance.
 ```
