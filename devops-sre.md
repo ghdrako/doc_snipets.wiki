@@ -1,3 +1,5 @@
+* https://devopsdays.org/
+
 SRE is an engineering function that can also be described as a specific
 implementation of DevOps that focuses specifically on building and
 running reliable systems, whereas DevOps is a set of practices that is
