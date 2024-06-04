@@ -148,6 +148,10 @@ network_nameN:
 ```
 Each service will need at least a container image definition or a directory where its Dockerfile is located.
 
+compose ``links`` and ``docker run --link`` are deprecated and should be replaced by a custom network. 
+
+
+
 ### Section
 * **version** - latest syntax version is 3. Currently, the version key is **only informative**, added for backward compatibility. If some keys are not allowed in the current Compose release, we will be warned, and those keys will be ignored. At the time of writing this book, Compose
 YAML files** do not require this version key**.
