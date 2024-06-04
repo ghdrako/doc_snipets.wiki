@@ -202,7 +202,8 @@ Dynamic names will be used for the service containers, but we can use the `conta
 ### Network
 Docker Compose creates a single network by default `<project_name>_default`, and each container connects to this network. In addition, containers can connect to other containers using hostnames. 
 
-Dzięki mechanizmowi DNS, który Docker Compose automatycznie konfiguruje dla usług w domyślnej sieci, można bezpośrednio używać nazw usług zdefiniowanych w pliku docker-compose.yml do komunikacji między kontenerami. Lepiej sprawdzic poleceniem 'docker network inspect <project_name>_default' jak nazywaja sie kontenery. Nazwa moze byc <nazwa_projektu>_<nazwa uslugi>
+Dzięki mechanizmowi DNS, który Docker Compose automatycznie konfiguruje dla usług w domyślnej sieci, można bezpośrednio używać nazw usług zdefiniowanych w pliku docker-compose.yml do komunikacji między kontenerami. 
+Lepiej sprawdzic poleceniem 'docker network inspect <project_name>_default' jak nazywaja sie kontenery. Nazwa moze byc <nazwa_projektu>_<nazwa uslugi>
 
 ##### Lista sieci
 ```
@@ -211,6 +212,7 @@ docker network ls
 ##### Lista kontenerow polaczonych do sieci
 ```
 docker network inspect <project_name>_default
+docker network inspect <project_name>_<custom_name>
 ```
 
 ``docker-compose.yaml`` file in the webapp folder:
