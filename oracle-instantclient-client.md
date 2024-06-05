@@ -5,7 +5,8 @@
 * https://stackoverflow.com/questions/55036608/oracle-database-installer-in-linux-ins-10102-installer-initialization-failed
 ```
 yum install libnsl
-export CV_ASSUME_DISTID=OEL7.8
+export CV_ASSUME_DISTID=OEL7.8  # workerand Client 19 on rh 8
+mount -o remount,exec /tmp      # java is executet form tmp dir
 ```
 
 
