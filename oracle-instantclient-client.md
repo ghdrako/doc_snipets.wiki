@@ -3,6 +3,7 @@
 * https://dba010.com/tag/19c/
 * https://javarevisited.blogspot.com/2012/03/javalangunsatisfiedlinkerror-no-dll-in.html#axzz5hSglKlPs
 * https://stackoverflow.com/questions/55036608/oracle-database-installer-in-linux-ins-10102-installer-initialization-failed
+* https://stackoverflow.com/questions/27717312/sqlplus-error-while-loading-shared-libraries-libsqlplus-so-cannot-open-shared
 
 ```
 sudo dnf install libaio libaio-devel unzip glibc
