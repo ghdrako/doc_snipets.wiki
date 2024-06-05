@@ -36,6 +36,8 @@ ORACLE_BASE=/u01/app/oracle
 ```
 ```
 ./runInstaller -silent -responseFile /tmp/client_install.rsp
+sudo /u01/app/oraInventory/orainstRoot.sh
+sudo /u01/app/oracle/product/19.0.0/client_1/root.sh
 ```
 Minimal configuration to execute client tools in .bashrc
 ```
@@ -44,7 +46,10 @@ $ export LD_LIBRARY_PATH="$ORACLE_HOME"
 $ export PATH="$ORACLE_HOME/bin:$PATH"
 $ sudo sh -c "echo /u01/app/oracle/product/19.0.0/client_1/lib > /etc/ld.so.conf.d/oracle-client.conf";sudo ldconfig
 ```
-
+```
+sqlplus -v
+sqlplus username/password@//your_host:1421/SERVICE_NAME
+```
 
 
 ### Instant client
