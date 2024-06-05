@@ -1,6 +1,8 @@
 ### Client 
 * https://www.martinberger.com/2020/05/install-oracle-19c-rdbms-on-oracle-linux-8-avoid-warning-ins-08101-unexpected-error-while-executing-the-action-at-state-supportedoscheck/
 * https://dba010.com/tag/19c/
+* https://javarevisited.blogspot.com/2012/03/javalangunsatisfiedlinkerror-no-dll-in.html#axzz5hSglKlPs
+* https://stackoverflow.com/questions/55036608/oracle-database-installer-in-linux-ins-10102-installer-initialization-failed
 ```
 yum install libnsl
 export CV_ASSUME_DISTID=OEL7.8
