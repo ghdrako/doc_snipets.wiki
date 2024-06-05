@@ -1,3 +1,13 @@
+### Client 
+* https://www.martinberger.com/2020/05/install-oracle-19c-rdbms-on-oracle-linux-8-avoid-warning-ins-08101-unexpected-error-while-executing-the-action-at-state-supportedoscheck/
+```
+export CV_ASSUME_DISTID=OEL7.8
+```
+
+
+
+
+### Instant client
 #### How do you specify the location of your TNSNAMES.ORA file?
 
 The Oracle website has the answer:
