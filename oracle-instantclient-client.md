@@ -10,6 +10,13 @@ mount -o remount,exec /tmp      # java is executet form tmp dir
 ```
 
 
+Minimal configuration to execute client tools
+```
+$ export ORACLE_HOME=/opt/oracle/instantclient_11_1
+$ export LD_LIBRARY_PATH="$ORACLE_HOME"
+$ export PATH="$ORACLE_HOME:$PATH"
+```
+
 
 
 ### Instant client
