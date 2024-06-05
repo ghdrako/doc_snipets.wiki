@@ -39,7 +39,7 @@ ORACLE_BASE=/u01/app/oracle
 ```
 Minimal configuration to execute client tools
 ```
-$ export ORACLE_HOME=/opt/oracle/instantclient_11_1
+$ export ORACLE_HOME=/u01/app/oracle/product/19.0.0/client_1
 $ export LD_LIBRARY_PATH="$ORACLE_HOME"
 $ export PATH="$ORACLE_HOME:$PATH"
 ```
