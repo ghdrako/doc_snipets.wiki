@@ -42,6 +42,7 @@ Minimal configuration to execute client tools
 $ export ORACLE_HOME=/u01/app/oracle/product/19.0.0/client_1
 $ export LD_LIBRARY_PATH="$ORACLE_HOME"
 $ export PATH="$ORACLE_HOME:$PATH"
+sudo sh -c "echo /u01/app/oracle/product/19.0.0/client_1/lib > /etc/ld.so.conf.d/oracle-instantclient.conf";sudo ldconfig
 ```
 
 
