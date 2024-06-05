@@ -24,7 +24,16 @@ yum install libnsl
 export CV_ASSUME_DISTID=OEL7.8  # workerand Client 19 on rh 8
 mount -o remount,exec /tmp      # java is executet form tmp dir
 ```
-
+```
+Edytuj plik client_install.rsp, aby odpowiednio ustawić ścieżki instalacyjne:
+plaintext
+ 
+oracle.install.client.installType=Administrator
+UNIX_GROUP_NAME=oinstall
+INVENTORY_LOCATION=/u01/app/oraInventory
+ORACLE_HOME=/u01/app/oracle/product/19.0.0/client_1
+ORACLE_BASE=/u01/app/oracle
+```
 ```
 ./runInstaller -silent -responseFile /tmp/client_install.rsp
 ```
