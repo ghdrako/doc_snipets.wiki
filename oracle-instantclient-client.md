@@ -26,7 +26,7 @@ mount -o remount,exec /tmp      # java is executet form tmp dir
 ```
 
 ```
-/runInstaller -silent -responseFile /tmp/client_install.rsp
+./runInstaller -silent -responseFile /tmp/client_install.rsp
 ```
 Minimal configuration to execute client tools
 ```
