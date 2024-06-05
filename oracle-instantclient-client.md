@@ -3,13 +3,31 @@
 * https://dba010.com/tag/19c/
 * https://javarevisited.blogspot.com/2012/03/javalangunsatisfiedlinkerror-no-dll-in.html#axzz5hSglKlPs
 * https://stackoverflow.com/questions/55036608/oracle-database-installer-in-linux-ins-10102-installer-initialization-failed
+
+```
+sudo dnf install libaio libaio-devel unzip glibc
+sudo groupadd oinstall
+ 
+ 
+sudo groupadd dba
+sudo useradd -g oinstall -G dba oracle
+sudo passwd oracle
+sudo mkdir -p /u01/app/oracle/product/19.0.0/client_1
+sudo chown -R oracle:oinstall /u01
+sudo chmod -R 775 /u01
+mkdir /tmp/oracle_install
+```
+
+
 ```
 yum install libnsl
 export CV_ASSUME_DISTID=OEL7.8  # workerand Client 19 on rh 8
 mount -o remount,exec /tmp      # java is executet form tmp dir
 ```
 
-
+```
+/runInstaller -silent -responseFile /tmp/client_install.rsp
+```
 Minimal configuration to execute client tools
 ```
 $ export ORACLE_HOME=/opt/oracle/instantclient_11_1
