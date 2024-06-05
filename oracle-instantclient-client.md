@@ -25,9 +25,9 @@ export CV_ASSUME_DISTID=OEL7.8  # workerand Client 19 on rh 8
 mount -o remount,exec /tmp      # java is executet form tmp dir
 ```
 ```
+Template pliku client_install.rsp w rozpakowanym archiwum klienta skopiwac do /tmp
 Edytuj plik client_install.rsp, aby odpowiednio ustawić ścieżki instalacyjne:
-plaintext
- 
+
 oracle.install.client.installType=Administrator
 UNIX_GROUP_NAME=oinstall
 INVENTORY_LOCATION=/u01/app/oraInventory
