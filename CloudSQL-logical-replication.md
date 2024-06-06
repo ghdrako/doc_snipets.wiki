@@ -1,7 +1,8 @@
 Resource
 * https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication
 * https://cloud.google.com/sql/docs/postgres/replication/configure-replication-from-external
-
+* https://www.2ndquadrant.com/en/resources-old/pglogical/pglogical-docs/
+* https://wiki.postgresql.org/images/7/7b/Pglogical-tallinn-2016-petr-jelinek.pdf
 
 
 ###  Setup pglogical https://github.com/2ndQuadrant/pglogical
