@@ -36,7 +36,7 @@ A replication slot ensures that the publisher will retain the WAL logs that are 
 
 As mentioned earlier, each (active) subscription receives changes from a replication slot on the remote (publishing) side.
 
-Additional table synchronization slots are normally transient, created internally to perform initial table synchronization, and dropped automatically when they are no longer needed.
+Additional **table synchronization slots** are normally transient, created internally to perform initial table synchronization, and dropped automatically when they are no longer needed.
 
 Normally, the remote replication slot is created automatically when the subscription is created during CREATE SUBSCRIPTION, and it is dropped automatically when the subscription is dropped during DROP SUBSCRIPTION.
 
