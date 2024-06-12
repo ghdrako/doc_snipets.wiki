@@ -15,6 +15,7 @@
 
 
 
+
 **One requirement of logical replication is that schema, table and columns have the same name on the publisher and the subscriber. So logical replication within the same database is not possible.**
 
 
