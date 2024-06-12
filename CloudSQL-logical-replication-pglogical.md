@@ -7,7 +7,7 @@ Resource
 
 
 * https://www.percona.com/blog/how-to-start-logical-replication-in-postgresql-for-specific-tables-based-on-a-pg_dump/
-
+* https://www.googlecloudcommunity.com/gc/Databases/Issue-with-Setting-Up-Logical-Replication-and-Decoding-on-GCP/m-p/754054
 
 ###  Setup pglogical https://github.com/2ndQuadrant/pglogical
 
