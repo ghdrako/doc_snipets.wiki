@@ -275,3 +275,6 @@ table in a way similar to that of building a new index.
 
 ### Indexing strategy
 check for time spent doing sequential scans of your data, with a filtr step, as that’s the part that a proper index might be able to optimize.
+
+### Avoid index
+If a column is of a numeric type, it can be modified by adding zero to its value. For example, the condition attr1+0=p_value will block the usage of an index on column attr1. For any data type, the coalesce() function will always block the usage of indexes, so assuming attr2 is not nullable, the condition can be modified to something like coalesce(t1.attr2, '0')=coalesce(t2.attr2, '0').
