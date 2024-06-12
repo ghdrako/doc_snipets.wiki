@@ -24,3 +24,10 @@ A logical replication slot knows nothing about the state of the receiver(s). Onl
 * An unconsumed slot is a **threat to your Postgres instance’s availability**. If a slot’s stream isn’t being consumed, Postgres will hold on to all the WAL files for those unconsumed changes. This can lead to storage full or transaction ID wraparound.
 * Postgres has a table called [pg_replication_slots](https://www.postgresql.org/docs/current/view-pg-replication-slots.html) that tracks the state of all replication slots.
 * consumer is any application that can connect to Postgres and ingest the logical decoding stream in ex pg_recvlogical
+
+#### Replication sets
+Replication sets provide a mechanism to control which tables in the database will be replicated and which actions on those tables will be replicated.
+
+Each replicated set can specify individually if INSERTs, UPDATEs, DELETEs and TRUNCATEs on the set are replicated. Every table can be in multiple replication sets and every subscriber can subscribe to multiple replication sets as well. The resulting set of tables and actions replicated is the union of the sets the table is in. The tables are not replicated until they are added into a replication set.
+
+There are three preexisting replication sets named "default", "default_insert_only" and "ddl_sql". The "default" replication set is defined to replicate all changes to tables in it. The "default_insert_only" only replicates INSERTs and is meant for tables that don't have primary key (see [Limitations](https://github.com/2ndQuadrant/pglogical#primary-key-required) section for details). The "ddl_sql" replication set is defined to replicate schema changes specified by pglogical.replicate_ddl_command
