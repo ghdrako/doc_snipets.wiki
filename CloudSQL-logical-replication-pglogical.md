@@ -105,7 +105,9 @@ ORDER BY age;
 #### Slow initial load
 * https://www.percona.com/blog/how-to-start-logical-replication-in-postgresql-for-specific-tables-based-on-a-pg_dump/
 * https://github.com/2ndQuadrant/pglogical/issues/325
- overcame some of my issues with taking a slightly different approach:
+
+
+overcame some of my issues with taking a slightly different approach:
 
 * After importing the schema into the subscriber - drop all of the foreign key constraints. This will allow you to manually sync each table which provides a few benefits - it's typically faster and it's easier/quicker to recover from unexpected errors because you don't have to resync every table if you run into problems
 * Tweak your PG config on provider+subscriber. Specifically, look into tuning max_wal_size, checkpoint_timeout and synchronous_commit. Excessive checkpoints are very expensive.
