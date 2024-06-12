@@ -6,7 +6,6 @@ Resource
 * https://wiki.postgresql.org/images/7/7b/Pglogical-tallinn-2016-petr-jelinek.pdf
 
 
-* https://www.percona.com/blog/how-to-start-logical-replication-in-postgresql-for-specific-tables-based-on-a-pg_dump/
 * https://www.googlecloudcommunity.com/gc/Databases/Issue-with-Setting-Up-Logical-Replication-and-Decoding-on-GCP/m-p/754054
 
 ###  Setup pglogical https://github.com/2ndQuadrant/pglogical
@@ -103,38 +102,16 @@ WHERE state <> 'idle'
 ORDER BY age;
 ```
 
+#### Slow initial load
+* https://www.percona.com/blog/how-to-start-logical-replication-in-postgresql-for-specific-tables-based-on-a-pg_dump/
+* https://github.com/2ndQuadrant/pglogical/issues/325
+ overcame some of my issues with taking a slightly different approach:
 
+* After importing the schema into the subscriber - drop all of the foreign key constraints. This will allow you to manually sync each table which provides a few benefits - it's typically faster and it's easier/quicker to recover from unexpected errors because you don't have to resync every table if you run into problems
+* Tweak your PG config on provider+subscriber. Specifically, look into tuning max_wal_size, checkpoint_timeout and synchronous_commit. Excessive checkpoints are very expensive.
+* Create a new subscription with synchronize_data := 'false'
+* Manually resync each table: select * from pglogical.alter_subscription_resynchronize_table('subscription_name', 'table_name');
 
-### Set up native PostgreSQL logical replication https://www.postgresql.org/docs/current/logical-replication.html
-0. Create a replication user on replicate side
-```
-CREATE USER replication_user WITH REPLICATION
-IN ROLE cloudsqlsuperuser LOGIN PASSWORD 'secret';
+Once you have synced all tables individually, you can add the foreign keys back to the tables. You may also try dropping indexes on the subscriber and re-creating them once all tables are in sync.
 
-# for existing user
-ALTER USER existing_user WITH REPLICATION;
-```
-1. logical decoding must be enabled on the primary instance
-```
-cloudsql.logical_decoding=on
-```
-2. Create a table with data to replicate
-```
-CREATE TABLE native_test (id SERIAL PRIMARY KEY, data text);
-INSERT INTO native_test (data) VALUES ('apple'), ('banana'), ('cherry');
-```
-The table must also be created on the replica instance
-
-3. Create a publication on the primary instance
-```
-CREATE PUBLICATION pub FOR TABLE native_test;
-
-```
-4. Create a subscription on the replica instance
-```
-CREATE SUBSCRIPTION sub
-    CONNECTION 'host=<primary-ip> port=5432 dbname=postgres user=replication_user password=replicapassword'
-    PUBLICATION pub;
-
-```
-Creating the subscription on the replica instance requires the cloudsqlsuperuser role. 
+Also - make sure your instances are not I/O bound. We have found that some tables (for some unknown reason) are very I/O instensive+slow, and others are fast.
