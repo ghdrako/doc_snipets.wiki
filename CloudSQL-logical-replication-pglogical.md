@@ -6,6 +6,9 @@ Resource
 * https://wiki.postgresql.org/images/7/7b/Pglogical-tallinn-2016-petr-jelinek.pdf
 
 
+* https://www.percona.com/blog/how-to-start-logical-replication-in-postgresql-for-specific-tables-based-on-a-pg_dump/
+
+
 ###  Setup pglogical https://github.com/2ndQuadrant/pglogical
 
 Terminology:
