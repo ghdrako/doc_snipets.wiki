@@ -89,6 +89,19 @@ SELECT pglogical.create_subscription(
 SELECT * FROM pglogical.show_subscription_status('test_sub');
 -- SELECT pglogical.wait_for_subscription_sync_complete('subscription1');
 ```
+
+Monitor initial load
+```
+SELECT datname, pid, state, query, age(clock_timestamp(), query_start) AS age 
+FROM pg_stat_activity
+WHERE state <> 'idle' 
+    AND query NOT LIKE '% FROM pg_stat_activity %' 
+    AND query LIKE 'COPY%'
+ORDER BY age;
+```
+
+
+
 ### Set up native PostgreSQL logical replication https://www.postgresql.org/docs/current/logical-replication.html
 0. Create a replication user on replicate side
 ```
