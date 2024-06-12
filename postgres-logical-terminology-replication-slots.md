@@ -2,6 +2,7 @@
 * https://www.postgresql.org/docs/current/logicaldecoding-explanation.html
 * https://www.postgresql.org/docs/current/logicaldecoding-walsender.html
 
+#### Replication slot 
 Logical decoding outputs data changes as a stream. That stream is called a [logical replication slot](https://www.postgresql.org/docs/current/logicaldecoding-explanation.html#LOGICALDECODING-REPLICATION-SLOTS).
 
 A slot represents a stream of changes that can be replayed to a client in the order they were made on the origin server.
