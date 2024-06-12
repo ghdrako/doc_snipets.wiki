@@ -2,6 +2,19 @@
 * https://www.postgresql.org/docs/current/logicaldecoding-explanation.html
 * https://www.postgresql.org/docs/current/logicaldecoding-walsender.html
 * https://www.postgresql.org/docs/current/protocol-replication.html
+
+
+#### Subscription
+It defines the connection to another database and set of publications (one or more) to which it wants to subscribe.A subscriber node may have multiple subscriptions.  It is possible to define multiple subscriptions between a single publisher-subscriber pair.
+
+Each subscription will receive changes via one replication slot.  Additional replication slots may be required for the initial synchronization of pre-existing table data, which will be dropped at the end of data synchronization.
+
+When a subscription is created, the subscription information will be added to the pg_subscription catalog table
+```
+SELECT oid, subdbid, subname, subconninfo, subpublications FROM pg_subscription;
+```
+
+
 #### Replication slot 
 Logical decoding outputs data changes as a stream. That stream is called a [logical replication slot](https://www.postgresql.org/docs/current/logicaldecoding-explanation.html#LOGICALDECODING-REPLICATION-SLOTS).
 
