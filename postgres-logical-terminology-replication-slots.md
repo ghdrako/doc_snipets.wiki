@@ -10,22 +10,25 @@ It defines the connection to another database and set of publications (one or mo
 
 Each subscription will receive changes via one replication slot.  Additional replication slots may be required for the initial synchronization of pre-existing table data, which will be dropped at the end of data synchronization.
 
-When a subscription is created, the subscription information will be added to the pg_subscription catalog table
+When a subscription is created, the subscription information will be added to the `pg_subscription` catalog table
 ```
 SELECT oid, subdbid, subname, subconninfo, subpublications FROM pg_subscription;
 ```
 The subscriber will connect to the publisher and get the list of tables that the publisher is publishing.
 
-The subscriber connects to the publisher and creates a replication slot, whose information is available in pg_replication_slots:
+The subscriber connects to the publisher and creates a **replication slot**, whose information is available in `pg_replication_slots`:
 ```
 SELECT slot_name, plugin, type, datoid, database, temporary, active, 
 active_pid, restart_lsn, confrm_flush_lsn FROM pg_replication_slots;
 ```
 
-Subscribers add the subscription stats information to pg_stat_subscription
+Subscribers add the subscription stats information to `pg_stat_subscription`
 ```
 SELECT subid, subname, received_lsn FROM pg_stat_subscription;
 ```
+
+The initial part of the CREATE SUBSCRIPTION command will be completed and returned to the user. The remaining work will be done in the background by the replication launcher, walsender, apply worker, and tablesync worker after the CREATE SUBSCRIPTION command is completed.
+
 
 
 #### Replication slot 
