@@ -117,3 +117,59 @@ overcame some of my issues with taking a slightly different approach:
 Once you have synced all tables individually, you can add the foreign keys back to the tables. You may also try dropping indexes on the subscriber and re-creating them once all tables are in sync.
 
 Also - make sure your instances are not I/O bound. We have found that some tables (for some unknown reason) are very I/O instensive+slow, and others are fast.
+
+#### Automatic assignment of replication sets for new tables
+
+The event trigger facility can be used for describing rules which define replication sets for newly created tables.
+
+Example:
+```
+CREATE OR REPLACE FUNCTION pglogical_assign_repset()
+RETURNS event_trigger AS $$
+DECLARE obj record;
+BEGIN
+    FOR obj IN SELECT * FROM pg_event_trigger_ddl_commands()
+    LOOP
+        IF obj.object_type = 'table' THEN
+            IF obj.schema_name = 'config' THEN
+                PERFORM pglogical.replication_set_add_table('configuration', obj.objid);
+            ELSIF NOT obj.in_extension THEN
+                PERFORM pglogical.replication_set_add_table('default', obj.objid);
+            END IF;
+        END IF;
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE EVENT TRIGGER pglogical_assign_repset_trg
+    ON ddl_command_end
+    WHEN TAG IN ('CREATE TABLE', 'CREATE TABLE AS')
+    EXECUTE PROCEDURE pglogical_assign_repset();
+Automatic assignment of replication sets for new tables
+
+The event trigger facility can be used for describing rules which define replication sets for newly created tables.
+
+Example:
+
+CREATE OR REPLACE FUNCTION pglogical_assign_repset()
+RETURNS event_trigger AS $$
+DECLARE obj record;
+BEGIN
+    FOR obj IN SELECT * FROM pg_event_trigger_ddl_commands()
+    LOOP
+        IF obj.object_type = 'table' THEN
+            IF obj.schema_name = 'config' THEN
+                PERFORM pglogical.replication_set_add_table('configuration', obj.objid);
+            ELSIF NOT obj.in_extension THEN
+                PERFORM pglogical.replication_set_add_table('default', obj.objid);
+            END IF;
+        END IF;
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE EVENT TRIGGER pglogical_assign_repset_trg
+    ON ddl_command_end
+    WHEN TAG IN ('CREATE TABLE', 'CREATE TABLE AS')
+    EXECUTE PROCEDURE pglogical_assign_repset();
+```
