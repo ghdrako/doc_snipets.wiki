@@ -8,7 +8,7 @@
 #### Subscription
 It defines the connection to another database and set of publications (one or more) to which it wants to subscribe.A subscriber node may have multiple subscriptions.  It is possible to define multiple subscriptions between a single publisher-subscriber pair.
 
-Each subscription will receive changes via one replication slot.  Additional replication slots may be required for the initial synchronization of pre-existing table data, which will be dropped at the end of data synchronization.
+Each subscription will receive changes via one **replication slot**.  Additional replication slots may be required for the initial synchronization of pre-existing table data, which will be dropped at the end of data synchronization.
 
 When a subscription is created, the subscription information will be added to the `pg_subscription` catalog table
 ```
@@ -32,6 +32,19 @@ The initial part of the CREATE SUBSCRIPTION command will be completed and return
 
 
 #### Replication slot 
+A replication slot ensures that the publisher will retain the WAL logs that are needed by the replicas even when they are disconnected from the subscriber.
+
+As mentioned earlier, each (active) subscription receives changes from a replication slot on the remote (publishing) side.
+
+Additional table synchronization slots are normally transient, created internally to perform initial table synchronization, and dropped automatically when they are no longer needed.
+
+Normally, the remote replication slot is created automatically when the subscription is created during CREATE SUBSCRIPTION, and it is dropped automatically when the subscription is dropped during DROP SUBSCRIPTION.
+
+Replication slots provide an automated way to ensure that the primary does not remove WAL segments until they have been received by all standbys.
+
+
+
+
 Logical decoding outputs data changes as a stream. That stream is called a [logical replication slot](https://www.postgresql.org/docs/current/logicaldecoding-explanation.html#LOGICALDECODING-REPLICATION-SLOTS).
 
 A slot represents a stream of changes that can be replayed to a client in the order they were made on the origin server.
@@ -54,9 +67,11 @@ A logical replication slot knows nothing about the state of the receiver(s). Onl
 * Postgres has a table called [pg_replication_slots](https://www.postgresql.org/docs/current/view-pg-replication-slots.html) that tracks the state of all replication slots.
 * consumer is any application that can connect to Postgres and ingest the logical decoding stream in ex pg_recvlogical
 
-#### Replication sets
+#### Replication sets (pglogical)
 Replication sets provide a mechanism to control which tables in the database will be replicated and which actions on those tables will be replicated.
 
 Each replicated set can specify individually if INSERTs, UPDATEs, DELETEs and TRUNCATEs on the set are replicated. Every table can be in multiple replication sets and every subscriber can subscribe to multiple replication sets as well. The resulting set of tables and actions replicated is the union of the sets the table is in. The tables are not replicated until they are added into a replication set.
 
-There are three preexisting replication sets named "default", "default_insert_only" and "ddl_sql". The "default" replication set is defined to replicate all changes to tables in it. The "default_insert_only" only replicates INSERTs and is meant for tables that don't have primary key (see [Limitations](https://github.com/2ndQuadrant/pglogical#primary-key-required) section for details). The "ddl_sql" replication set is defined to replicate schema changes specified by pglogical.replicate_ddl_command
+There are three preexisting replication sets named "default", "default_insert_only" and "ddl_sql". The "default" replication set is defined to replicate all changes to tables in it. The "default_insert_only" only replicates INSERTs and is meant for tables that don't have primary key (see [Limitations](https://github.com/2ndQuadrant/pglogical#primary-key-required) section for details). The "ddl_sql" replication set is defined to replicate schema changes specified by` pglogical.replicate_ddl_command`
+
+#### Proces
