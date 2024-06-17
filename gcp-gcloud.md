@@ -189,3 +189,15 @@ kubectl get replicaset
 kubectl scale --replicas=3 rs/hello-server-34fds    # scale replcaset
 gcloud container clusters delete [CLUSTER-NAME]
 ```
+
+#### Trouble shooting
+```
+REQUESTS_CA_BUNDLE=/usr/local/share/ca-certificates/ca-bundle.pem
+HTTPLIB2_CA_CERTS=/usr/local/share/ca-certificates/ca-bundel.pem
+
+$ gcloud config list
+...
+custom_ca_certs_file = /usr/local/share/ca-certificates/ca-bundel.pem
+...
+
+```
