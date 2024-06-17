@@ -1,4 +1,26 @@
 ```
+$ set -o pipefail
+$ seq 1 1000000 | head -1
+1
+$ echo $?
+141
+```
+kod 141 to pipefail z kernela
+
+https://tldp.org/LDP/lpg/node20.html
+
+6.3.5 The Infamous SIGPIPE Signal
+On a last note, pipes must have a reader and a writer. If a process tries to write to a pipe that has no reader, it will be sent the SIGPIPE signal from the kernel. This is imperative when more than two processes are involved in a pipeline.
+```
+$ set -o pipefail
+$ seq 1 10 | head -10
+1
+$ echo $?
+0
+```
+
+
+```
 A  pipeline is a sequence of one or more commands separated by one of the control operators | or |&.  The
     format for a pipeline is:
 
