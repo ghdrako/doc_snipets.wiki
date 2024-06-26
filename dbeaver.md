@@ -5,5 +5,5 @@ Click on Tables -> Views Tables -> Select All tables in right window Right click
 Filter - add table to filter
 
 
-Right Click on Connection -> Tools --> Session Manager
-                                   --> Lock Manager
+Right Click on Connection -> Tools --> Session Manager/Lock Manager
+                                
