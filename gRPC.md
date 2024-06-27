@@ -1,4 +1,5 @@
-[gRPC](https://grpc.io)
+* [gRPC](https://grpc.io)
+* https://kmcd.dev/posts/grpc-the-bad-parts/
 
 RPC google protocol using:
 * PROTO BUFFER - serialisation format to marshal/unmarshall
