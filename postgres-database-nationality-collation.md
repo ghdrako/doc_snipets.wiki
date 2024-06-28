@@ -244,3 +244,8 @@ ORDER BY icol.pos;
    1 | C
 (1 row)
 ```
+
+
+```
+update pg_database set encoding = pg_char_to_encoding('SQL_ASCII') where datname = 'mytable'
+```
