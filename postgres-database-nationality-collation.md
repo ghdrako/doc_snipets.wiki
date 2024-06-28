@@ -5,6 +5,14 @@
 ```
 CREATE DATABASE ebkdb WITH OWNER postgres ENCODING 'UTF8' LC_COLLATE = 'pl_PL.UTF-8' LC_CTYPE = 'pl_PL.UTF-8' TEMPLATE template0;
 ```
+Show encoding of your database
+```
+SELECT pg_encoding_to_char(encoding)
+FROM pg_database
+WHERE datname = 'yourdb';
+```
+
+
 ```
 select datname, datcollate from pg_database; -- SHOW COLLATION;
 SHOW COLLATION LIKE 'utf32%';
