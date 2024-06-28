@@ -251,3 +251,7 @@ update pg_database set encoding = pg_char_to_encoding('SQL_ASCII') where datname
 ```
 
 #### [How to solve UTF8 invalid byte sequence copy errors on a restore, when the source database is encoded in UTF8?](https://dba.stackexchange.com/questions/4777/how-to-solve-utf8-invalid-byte-sequence-copy-errors-on-a-restore-when-the-sourc)
+
+
+#### Null character
+* https://confluence.atlassian.com/stashkb/database-migration-to-postgresql-fails-invalid-byte-sequence-for-encoding-utf8-0x00-696386363.html
