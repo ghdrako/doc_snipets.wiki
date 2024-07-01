@@ -26,3 +26,8 @@ Multiversion concurrency as flawer of Snapshot Isolation control implies that at
 ### Query optimizer
 * https://xuanwo.io/2024/02-what-i-talk-about-when-i-talk-about-query-optimizer-part-1/
 * https://news.ycombinator.com/item?id=39176797
+
+### WAL
+* https://notes.eatonphil.com/2024-07-01-a-write-ahead-log-is-not-a-universal-part-of-durability.html
+### MVCC
+* https://notes.eatonphil.com/2024-05-16-mvcc.html
