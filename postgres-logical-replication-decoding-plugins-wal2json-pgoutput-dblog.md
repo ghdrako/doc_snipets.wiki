@@ -1,5 +1,10 @@
 * https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins
 * https://www.postgresql.org/docs/current/logicaldecoding-output-plugin.html - make your own plugin
+* https://www.enterprisedb.com/postgres-tutorials/postgres-13-logicaldecodingworkmem-and-how-it-saves-your-server-going-out-memory
+
+
+logical_decoding_work_mem - parametr 64 MB  - jasie nie mieści to spliting on disk - aby buforować niezatwierdzone tranzakcje
+
 
 Output plugins transform the data from the write-ahead log's internal representation into the format the consumer of a replication slot desires.
 
