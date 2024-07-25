@@ -43,6 +43,10 @@ SELECT indexrelname, idx_scan, idx_tup_read, idx_tup_fetch
 ```
 * `idx_scan` how many times index used
 
+The PostgreSQL catalog view `pg_stat_all_indexes` shows the total number of index uses (scans, reads, and fetches) since the last statistics reset.
+Note that some primary key indexes are never used for data retrieval; however, they are vital for data integrity and should not be removed.
+
+
 #### Verify the progress of the create index script
 ```
 SELECT l.relation::regclass,
