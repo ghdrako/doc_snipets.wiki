@@ -6,7 +6,7 @@
 * https://stackoverflow.com/questions/27717312/sqlplus-error-while-loading-shared-libraries-libsqlplus-so-cannot-open-shared
 
 ```
-sudo dnf install libaio libaio-devel unzip glibc
+sudo dnf install libaio libaio-devel unzip glibc libnsl make
 sudo groupadd oinstall
  
  
