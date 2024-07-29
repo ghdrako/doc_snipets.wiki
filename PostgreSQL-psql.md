@@ -181,6 +181,17 @@ f1db#
 ~ psql -d "user=dim host=localhost port=5432 dbname=f1db" 
 f1db#
 ```
+
+```
+$ psql -Atx -U taop -d taop -h localhost -p 5432 -c 'select current_date'
+2019-09-04
+
+$ psql -Atx postgresql://taop@localhost:5432/taop -c 'select current_date'
+2019-09-04
+
+$ psql -Atx "host=localhost port=5432 dbname=taop user=taop" -c 'select current_date' 
+2019-09-04
+```
 #### Execute scripy as single transaction
 ```
 psql -1 -f myscript.sql
