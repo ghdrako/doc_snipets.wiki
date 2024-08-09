@@ -16,7 +16,8 @@ When you perform an in-place major version upgrade, Cloud SQL retains your datab
     * https://cloud.google.com/database-migration/docs/postgres/api-connection-profiles
     * 
   *  exporting data from the current instance and importing that data into a new instance running the later version of PostgreSQL
-
+### Upgrade in place
+Cloud SQL publishes error logs to projects/PROJECT_ID/logs/cloudsql.googleapis.com%2Fpostgres-upgrade.log.
 
 
 ### Migration export/import way
