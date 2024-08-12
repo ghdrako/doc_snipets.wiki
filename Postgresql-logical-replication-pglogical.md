@@ -41,6 +41,17 @@ Parameters:
 * `force_text_transfer` - force the provider to replicate all columns using a text representation (which is slower, but may be used to change the type of a replicated column on the subscriber), default is false
 
 
+### Tabela local_sync_status
+* `sync_kind`  'd' - data 's' - structure
+* `status` 
+  * `r` (ready) - synchronizacja zakonczona
+  * `i` (initializing) - synchronizacja inicjalizowana
+  * `d` (data sync in progres) - synchronizacja danych w toku
+  * `s` (structure sync in progres) - synchronizacja struktur w toku
+  * `f` (sync failed) - synchronizacja nie powiodla sie
+
+
+
 
 
 ### Logica replication lag
