@@ -42,7 +42,7 @@ Parameters:
 
 
 ### Tabela local_sync_status
-* `sync_kind`  'd' - data 's' - structure
+* `sync_kind`  `d` - data `s` - structure
 * `status` 
   * `r` (ready) - synchronizacja zakonczona
   * `i` (initializing) - synchronizacja inicjalizowana
