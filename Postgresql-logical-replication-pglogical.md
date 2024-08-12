@@ -4,6 +4,7 @@
 ### Debuging pglogical
 * https://cloud.google.com/alloydb/docs/omni/switchover-failover
 * https://kuzaxak.dev/posts/2024/03/23/pg-pglogical-debugging/
+* https://satya-dba.blogspot.com/2022/09/pglogical-replication-between-aurora.html
 
 Logical replication is a method that we can use to replicate data based on the concept of identity
 replication. REPLICA IDENTITY is a parameter present in table management commands (such
