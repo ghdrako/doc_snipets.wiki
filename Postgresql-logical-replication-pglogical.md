@@ -1,8 +1,9 @@
 * https://www.postgresql.org/docs/current/logical-replication
 * https://github.com/2ndQuadrant/pglogical
 * https://github.com/2ndQuadrant/pglogical/blob/REL2_x_STABLE/internals-doc/OUTPUT.md
+### Debuging pglogical
 * https://cloud.google.com/alloydb/docs/omni/switchover-failover
-
+* https://kuzaxak.dev/posts/2024/03/23/pg-pglogical-debugging/
 
 Logical replication is a method that we can use to replicate data based on the concept of identity
 replication. REPLICA IDENTITY is a parameter present in table management commands (such
