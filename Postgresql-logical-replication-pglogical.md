@@ -1,6 +1,7 @@
 * https://www.postgresql.org/docs/current/logical-replication
 * https://github.com/2ndQuadrant/pglogical
 * https://github.com/2ndQuadrant/pglogical/blob/REL2_x_STABLE/internals-doc/OUTPUT.md
+* https://cloud.google.com/alloydb/docs/omni/switchover-failover
 
 
 Logical replication is a method that we can use to replicate data based on the concept of identity
@@ -23,6 +24,22 @@ logical decoding process that reverses the physical information in a logical inf
 available through a publication mechanism. The primary will then start a publication process,
 and the replica will start a subscription process that, by connecting to the primary’s publication,
 is able to pass the decoded instructions directly to the query executor of the replica machine.
+
+### Create subscription option
+```
+pglogical.create_subscription(subscription_name name, provider_dsn text, replication_sets text[], synchronize_structure boolean, synchronize_data boolean, forward_origins text[], apply_delay interval)
+```
+Parameters:
+* `subscription_name` - name of the subscription, must be unique
+* `provider_dsn` - connection string to a provider
+* `replication_sets` - array of replication sets to subscribe to, these must already exist, default is "{default,default_insert_only,ddl_sql}"
+* `synchronize_structure` - specifies if to synchronize structure from provider to the subscriber, default false
+* `synchronize_data` - specifies if to synchronize data from provider to the subscriber, default true.
+* `forward_origins` - array of origin names to forward, currently only supported values are empty array meaning don't forward any changes that didn't originate on provider node (this is useful for two-way replication between the nodes), or "{all}" which means replicate all changes no matter what is their origin, default is "{all}"
+* `apply_delay` - how much to delay replication, default is 0 seconds
+* `force_text_transfer` - force the provider to replicate all columns using a text representation (which is slower, but may be used to change the type of a replicated column on the subscriber), default is false
+
+
 
 
 ### Logica replication lag
