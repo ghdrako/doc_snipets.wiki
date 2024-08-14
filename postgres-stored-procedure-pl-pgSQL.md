@@ -571,7 +571,55 @@ Dynamic SQL in pl/pgsql is written using the ``EXECUTE`` statement. The basic sy
 ```
 EXECUTE statement_name [ INTO target ] [ USING expression [, ...] ];
 ```
-The ``INTO`` clause is used to specify the target variable or variables for the result of the query. The USING clause is used to supply values for any parameters used in the SQL statement.
+The ``INTO`` clause is used to specify the target variable or variables for the result of the query. The `USING` clause is used to supply values for any parameters used in the SQL statement.
+
+```
+CREATE OR REPLACE FUNCTION test_func_dynamic_sql(input_table_name text)
+RETURNS TABLE(id integer, name text)
+AS $$
+BEGIN
+  EXECUTE 'SELECT id, name FROM ' || input_table_name INTO id, name;
+  RETURN NEXT;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT * FROM test_func_dynamic_sql('test_dynamic_sql');
+```
+
+Dynamic index creation
+```
+CREATE OR REPLACE FUNCTION create_index(table_name text, column_name text,index_name text)
+RETURNS void AS $$
+BEGIN
+  EXECUTE 'CREATE INDEX ' || index_name || ' ON ' || table_name || '(' || column_name || ')';
+END;
+$$ LANGUAGE plpgsql;
+```
+
+
+Dynamic column selection
+```
+CREATE OR REPLACE FUNCTION select_columns(table_name text, column_names text[])
+RETURNS record AS $$
+DECLARE
+  rec record;
+BEGIN
+  EXECUTE 'SELECT ' || array_to_string(column_names, ', ') || ' FROM ' || table_name INTO rec;
+  RETURN rec;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT * FROM select_columns('employee_data', ARRAY['first_name',
+'salary']) as foo(fname text, sal numeric);
+```
+
+Preventing SQL Injection
+```
+EXECUTE 'SELECT * FROM employees WHERE first_name = ' || quote_literal(input_name);
+```
+
+
+
 
 ```
 CREATE TABLE test_dynamic_sql (id int, name varchar);
