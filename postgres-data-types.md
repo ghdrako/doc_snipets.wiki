@@ -16,6 +16,17 @@ date_col::text
 CAST(val AS INTEGER)
 num_val::numeric(10,2)  
 ```
+
+
+
+In PL/pgsql we CAST data two way.
+* Using `Cast()` Function: `CAST(value as cast_data_type)`
+* Using Cast Operator (`::`) : `value::cast_data_type`
+
+`CURRENT_TIMESTAMP::DATE` it means,`cast(CURRENT_TIMESTAMP as DATE)`
+
+
+
 ### boolean
 * Use `is` to test against literały ``true,false or null`` rather than `=`
 * ``distinct from`` and ``not distinct from`` operators
