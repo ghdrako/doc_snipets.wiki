@@ -567,6 +567,18 @@ SELECT
 To prevent users from the insert or update a row that not visible through the view, you use the ``WITH CHECK OPTION`` clause when creating the view.  ''WITH CASCADED CHECK OPTION'' -  checked the view-defining condition of view and also all the underlying views. To check the view-defining condition of the view that you insert or update, you use the ``WITH LOCAL CHECK OPTION``.
 
 ### Dynamic queries
+
+
+
+The rule of thumb for dynamic SQL: pass values/parameters through $x placeholders with the using clause. Inject identifiers (table names, column names) using %I of the format() function. So your code should be:
+```
+execute format('select 1 from schema.%I where id = $1', 'table_'||tablesuffix)
+  using id --<< passes the value of the variable id as the value for $1
+  into exists;
+```
+
+
+
 Dynamic SQL in pl/pgsql is written using the ``EXECUTE`` statement. The basic syntax of the EXECUTE statement is as follows:
 ```
 EXECUTE statement_name [ INTO target ] [ USING expression [, ...] ];
