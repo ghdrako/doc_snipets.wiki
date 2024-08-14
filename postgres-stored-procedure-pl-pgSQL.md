@@ -586,6 +586,52 @@ $$ LANGUAGE plpgsql;
 SELECT * FROM test_func_dynamic_sql('test_dynamic_sql');
 ```
 
+#### Dynamic table creation
+```
+CREATE OR REPLACE FUNCTION create_dynamic_table(table_name text,columns jsonb)
+RETURNS void AS $$
+DECLARE
+  column_rec record;
+  column_def text;
+  sql_stmt text;
+BEGIN
+  -- Create column definitions
+  FOR column_rec IN SELECT * FROM jsonb_each_text(columns)
+  LOOP
+    column_def := column_rec.key || ' ' || column_rec.value;
+    IF sql_stmt IS NULL THEN sql_stmt := column_def;
+    ELSE sql_stmt := sql_stmt || ', ' || column_def;
+    END IF;
+  END LOOP;
+  -- Execute dynamic SQL to create the table
+  EXECUTE 'CREATE TABLE ' || table_name || '(' || sql_stmt || ')';
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT create_dynamic_table('customer_data', '{"name": "text","age": "integer"}');
+
+```
+
+#### Dynamic query building
+It uses CASE statements to add conditions only if their corresponding input
+isn’t null.
+```
+CREATE OR REPLACE FUNCTION search_records(id int, name text, city text,
+state text)
+RETURNS TABLE(v_id integer, v_name text, v_city text, v_state text)
+AS $$
+BEGIN
+  EXECUTE 'SELECT id, name, city, state FROM records WHERE TRUE' ||
+    CASE WHEN name IS NOT NULL THEN ' AND name = ' || quote_literal(name) ELSE '' END ||
+    CASE WHEN city IS NOT NULL THEN ' AND city = ' || quote_literal(city) ELSE '' END ||
+    CASE WHEN state IS NOT NULL THEN ' AND state = ' || quote_literal(state) ELSE '' END
+  INTO v_id, v_name, v_city, v_state;
+  RETURN NEXT;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT * FROM search_records(1, 'foo', 'LA', 'California');
+```
 Dynamic index creation
 ```
 CREATE OR REPLACE FUNCTION create_index(table_name text, column_name text,index_name text)
