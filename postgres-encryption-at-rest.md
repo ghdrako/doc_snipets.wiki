@@ -1,5 +1,5 @@
 * https://stackoverflow.com/questions/45848457/postgresql-database-encryption-at-rest
-
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-crypto-sha256
 
 Encryption can be done at 3 different layers (client-application, storage-device, data-base-itself).
 
