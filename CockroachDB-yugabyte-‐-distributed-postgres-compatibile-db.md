@@ -1,10 +1,12 @@
+#### CockroachDB
 * https://github.com/cockroachdb/cockroach
-* https://www.yugabyte.com/
 * https://db-engines.com/en/system/CockroachDB%3BYugabyteDB
+ 
 CockroachDB is wire-compatible with PostgreSQL
 
 
 #### YubabyteDB
+* https://www.yugabyte.com/
 ![obraz](https://github.com/user-attachments/assets/6da57955-cbf5-4ef9-8b7e-22091de1ce79)
 
 In YugabyteDB, operations are logically divided into two primary
