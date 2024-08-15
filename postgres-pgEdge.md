@@ -1,4 +1,5 @@
 * https://www.pgedge.com/
+
 pgEdge offers sophisticated HA solutions to ensure that PostgreSQL
 databases remain operational and accessible with minimal downtime. A
 standout feature of pgEdge is its automated failover mechanism, which
