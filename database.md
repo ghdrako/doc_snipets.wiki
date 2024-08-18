@@ -1,3 +1,7 @@
+#### Build
+* https://blog.sylver.dev/series/build-your-sqlite
+
+#### Ranking:
 * https://db-engines.com/en/ranking
 
 * https://www.youtube.com/channel/UCHnBsf2rH-K7pn09rb3qvkA
