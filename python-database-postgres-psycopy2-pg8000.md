@@ -134,7 +134,6 @@ print(cur.fetchall())
 * https://pypi.org/project/pg8000/
 ```
 #!/bin/python
-
 import pg8000
 # declare an empty connection array                                                
 conn = []
@@ -143,24 +142,22 @@ num_subtrans = 200
 # create multiple connections                                                      
 for x in range(num_trans):
   conn.append(pg8000.connect('edb', 'localhost', None, 54321, 'postgres', 'password'))   
-# open some subtransactions from each connection and perform 4000 inserts from each 
-# subtransaction                                                                   
-for x in range(num_trans):                                                             
-  conn[x].autocommit=False                                                           
-  cursor = conn[x].cursor()                                                          
-
-print "Running transaction: ", x                                                   
-
-for y in range(num_subtrans):                                                          
-  cursor.execute("INSERT INTO t1 (a) SELECT (repeat(%s, 100)) FROM generate_series(1, 4000)", ('a'))                                                                                       
-  cursor.execute("SAVEPOINT a1")
-  input = raw_input("Should we commit? (y/n) : ")                                                                                                                                  if  input.lower() in ['y', 'yes']:                                                   
-   for x in range(num_trans):                                                          
-    cursor = conn[x].cursor()                                                       
-    cursor.execute("commit")                                                  
-  else:                                                                               
-  for x in range(num_trans):                                                          
-    cursor = conn[x].cursor()                                                       
-    cursor.execute("rollback")
-
+  # open some subtransactions from each connection and perform 4000 inserts from each 
+  # subtransaction                                                                   
+  for x in range(num_trans):                                                             
+    conn[x].autocommit=False                                                           
+    cursor = conn[x].cursor()                                                          
+    print "Running transaction: ", x                                                   
+    for y in range(num_subtrans):                                                          
+      cursor.execute("INSERT INTO t1 (a) SELECT (repeat(%s, 100)) FROM generate_series(1, 4000)", ('a'))                                                                                       
+      cursor.execute("SAVEPOINT a1")
+      input = raw_input("Should we commit? (y/n) : ")   
+      if  input.lower() in ['y', 'yes']:                                                                                                                                                      
+        for x in range(num_trans):                                                          
+          cursor = conn[x].cursor()                                                       
+          cursor.execute("commit")                                                  
+      else:                                                                               
+        for x in range(num_trans):                                                          
+          cursor = conn[x].cursor()                                                       
+          cursor.execute("rollback")
 ```
