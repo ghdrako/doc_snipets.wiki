@@ -449,11 +449,13 @@ Without defining key replikated table can only proces insert statement. Delete a
 
 #### Show slots
 * [pg_logical_slot_get_changes](https://pgpedia.info/p/pg_logical_slot_get_changes.html)
-
-
-
-
-
+* [pg_logical_slot_peek_changes()](https://pgpedia.info/p/pg_logical_slot_peek_changes.html), 
+* [pg_logical_slot_get_binary_changes()](https://pgpedia.info/p/pg_logical_slot_get_binary_changes.html), 
+* [pg_logical_slot_peek_binary_changes()](https://pgpedia.info/p/pg_logical_slot_peek_binary_changes.html)
+```
+SELECT data FROM pg_logical_slot_get_changes('striim_slot', NULL, NULL, 'pretty-print', '1'); 
+SELECT data FROM pg_logical_slot_peek_changes('striim_slot', NULL, NULL, 'pretty-print', '1');
+```
 
 
 
