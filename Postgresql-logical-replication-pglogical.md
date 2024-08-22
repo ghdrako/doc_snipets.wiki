@@ -444,6 +444,24 @@ subscriber.
 Without defining key replikated table can only proces insert statement. Delete and update are not allowed.
 
 
+
+
+
+#### Show slots
+* [pg_logical_slot_get_changes](https://pgpedia.info/p/pg_logical_slot_get_changes.html)
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### Declarative partitioning
 
 #### List partitioning
