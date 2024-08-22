@@ -3,7 +3,7 @@
 * https://www.enterprisedb.com/postgres-tutorials/postgres-13-logicaldecodingworkmem-and-how-it-saves-your-server-going-out-memory
 
 
-`logical_decoding_work_mem` - parametr 64 MB  - jasie nie mieści to spliting on disk - aby buforować niezatwierdzone tranzakcje - po rollback-u sa wyrzucane a po commicie zmiany sa emitowane.
+`logical_decoding_work_mem` - parametr 64 MB  - jasie nie mieści to spliting on disk - aby buforować niezatwierdzone tranzakcje - po rollback-u sa wyrzucane a po commicie zmiany sa emitowane. Specifies the maximum amount of memory to be used by logical decoding, before some of the decoded changes are written to local disk. 
 
 
 Output plugins transform the data from the write-ahead log's internal representation into the format the consumer of a replication slot desires.
