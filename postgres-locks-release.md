@@ -1,11 +1,15 @@
 * https://stackoverflow.com/questions/10317114/postgresql-drop-table-doesnt-work
+* https://eric.nz/posts/postgres-table-lock/
+* https://www.citusdata.com/blog/2018/02/15/when-postgresql-blocks/
+* https://www.crunchydata.com/blog/one-pid-to-lock-them-all-finding-the-source-of-the-lock-in-postgres
 
 
 ```
 -- gets you the PID
 SELECT pid, relname FROM pg_locks l JOIN pg_class t ON l.relation = t.oid AND t.relkind = 'r' WHERE t.relname = 'YOUR_TABLE_NAME'
-
--- what actually kills the PID ...it is select statement but it kills the job!
+-- cancel the running query
+SELECT pg_cancel_backend(PID);
+-- if cancel not work end the process and its associated database connection
 SELECT pg_terminate_backend(YOUR_PID_FROM_PREVIOUS_QUERY);
 ```
 If PID is null:
