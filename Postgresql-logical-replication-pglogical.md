@@ -455,6 +455,12 @@ Without defining key replikated table can only proces insert statement. Delete a
 ```
 SELECT data FROM pg_logical_slot_get_changes('striim_slot', NULL, NULL, 'pretty-print', '1'); 
 SELECT data FROM pg_logical_slot_peek_changes('striim_slot', NULL, NULL, 'pretty-print', '1');
+
+-- Peak changes (does not consume changes)
+SELECT pg_logical_slot_peek_binary_changes('test_slot_v1', NULL, NULL, 'publication_names', 'cdc', 'proto_version', '1');
+
+-- Get changes (consumes changes)
+SELECT pg_logical_slot_get_binary_changes('test_slot_v1', NULL, NULL, 'publication_names', 'cdc', 'proto_version', '1');
 ```
 
 
