@@ -23,3 +23,6 @@ Using [Schema evolution](https://www.striim.com/docs/en/pipelines.html#schema-ev
 
 ### Filtering data
 * https://www.striim.com/docs/en/filtering-data-in-a-source.html
+
+### Switching between initial load and replication load
+https://www.striim.com/docs/platform/en/switching-from-initial-load-to-continuous-replication.html
