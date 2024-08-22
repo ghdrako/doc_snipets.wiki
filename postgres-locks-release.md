@@ -29,7 +29,21 @@ Could not drop table. Could not reboot the database so tested a few things until
 * alter table foo drop column id;
 * drop table foo;
 
+### [proactive locks manage](https://www.crunchydata.com/blog/one-pid-to-lock-them-all-finding-the-source-of-the-lock-in-postgres#getting-proactive-about-locks)
+#### [Logging lock_waits](https://www.crunchydata.com/blog/one-pid-to-lock-them-all-finding-the-source-of-the-lock-in-postgres#logging-lock_waits)
 
+You can log any time your query is waiting on a lock by turning on log_lock_waits. Lock_waits in your logs can be a good indicator that processes are being contentious. There is virtually no overhead on enabling this and it’s very safe for production databases. This is set to “on” by default on Crunchy Bridge clusters:
+```
+log_lock_waits = on
+```
+#### [Set a lock timeout](https://www.crunchydata.com/blog/one-pid-to-lock-them-all-finding-the-source-of-the-lock-in-postgres#set-a-lock-timeout)
+
+We generally recommend clients set a lock_timeout within a session so that it will cancel the transaction and relinquish any locks it was holding after a certain period of time. This helps to prevent other processes from getting caught up behind them in a chain.
+```
+ALTER SYSTEM SET lock_timeout = '10s';
+```
+
+Find the source of the lock
 ```
 WITH sos AS (
 	SELECT array_cat(array_agg(pid),
