@@ -40,6 +40,7 @@ Object-based storage is accessible programmatically versus block storage which c
 **Object Lifecycle Management (OLM)** that allows you to define conditions for your data that, when met,
 will automatically move your data to a lower storage class to help reduce monthly bills.
 * https://cloud.google.com/storage/docs/lifecycle
+* https://cloud.google.com/storage/docs/control-data-lifecycles
 
 ### Storage Classes
 Storage Class  | gsutil Name | min duration | avaliability   | description
