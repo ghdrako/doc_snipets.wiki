@@ -44,7 +44,16 @@ will automatically move your data to a lower storage class to help reduce monthl
 
 ### Bucket protection
 * [Soft delete](https://cloud.google.com/storage/docs/soft-delete) provides default bucket-level protection for your data from accidental or malicious deletion by preserving all recently deleted objects for a specified period of time. You can restore the deleted objects within this duration. For more information on how to restore soft-deleted objects, see [Use soft-deleted objects](https://cloud.google.com/storage/docs/use-soft-deleted-objects).
+```
+gcloud storage ls gs://BUCKET_NAME --soft-deleted --recursive
+gcloud storage restore gs://BUCKET_NAME/OBJECT_NAME
+gcloud storage restore gs://BUCKET_NAME/OBJECT_NAME#GENERATION_NUMBER
+gcloud storage restore gs://BUCKET_NAME/** \
+      --async --deleted-after-time=DELETED_AFTER_TIME \
+      --deleted-before-time=DELETED_BEFORE_TIME
 
+```
+#GENERATION_NUMBER
 * [Bucket Lock](https://cloud.google.com/storage/docs/bucket-lock): A retention policy that specifies a retention period can be [placed on a bucket](https://cloud.google.com/storage/docs/using-bucket-lock#set-policy). Each object in the bucket must reach the specified age before it can be deleted or replaced.
 
 * [Object Retention Lock](https://cloud.google.com/storage/docs/object-lock): A retention configuration that specifies a retain-until date and time can be [set for an individual object](https://cloud.google.com/storage/docs/using-object-lock). The object cannot be deleted or replaced until after the specified date and time.
