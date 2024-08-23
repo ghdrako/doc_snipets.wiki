@@ -39,7 +39,7 @@ Object-based storage is accessible programmatically versus block storage which c
 
 **Object Lifecycle Management (OLM)** that allows you to define conditions for your data that, when met,
 will automatically move your data to a lower storage class to help reduce monthly bills.
-
+* https://cloud.google.com/storage/docs/lifecycle
 
 ### Storage Classes
 Storage Class  | gsutil Name | min duration | avaliability   | description
@@ -236,3 +236,7 @@ for file in walk(BUCKET_NAME, prefix=PREFIX):
     if search(temp, PATTERN):
         print(file.name)
 ```
+
+#### lock retention policies
+* https://cloud.google.com/storage/docs/using-bucket-lock
+* https://cloud.google.com/storage/docs/using-object-lock
