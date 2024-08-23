@@ -10,7 +10,7 @@
 * https://www.naturalreaders.com/
 #### konwersacja
 * https://gliglish.com/intl/pl - rozmowa z botem i mozna wyrac scenariusz np witanie sie, sytuacje zyciowe
-chatgpt
+* chatgpt
 
 ----
 * https://www.engvid.com/
