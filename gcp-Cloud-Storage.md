@@ -42,6 +42,19 @@ will automatically move your data to a lower storage class to help reduce monthl
 * https://cloud.google.com/storage/docs/lifecycle
 * https://cloud.google.com/storage/docs/control-data-lifecycles
 
+### Bucket protection
+* [Soft delete](https://cloud.google.com/storage/docs/soft-delete) provides default bucket-level protection for your data from accidental or malicious deletion by preserving all recently deleted objects for a specified period of time. You can restore the deleted objects within this duration. For more information on how to restore soft-deleted objects, see [Use soft-deleted objects](https://cloud.google.com/storage/docs/use-soft-deleted-objects).
+
+* [Bucket Lock](https://cloud.google.com/storage/docs/bucket-lock): A retention policy that specifies a retention period can be [placed on a bucket](https://cloud.google.com/storage/docs/using-bucket-lock#set-policy). Each object in the bucket must reach the specified age before it can be deleted or replaced.
+
+* [Object Retention Lock](https://cloud.google.com/storage/docs/object-lock): A retention configuration that specifies a retain-until date and time can be [set for an individual object](https://cloud.google.com/storage/docs/using-object-lock). The object cannot be deleted or replaced until after the specified date and time.
+
+* An [object hold](https://cloud.google.com/storage/docs/object-holds) can be [placed on individual objects](https://cloud.google.com/storage/docs/holding-objects#set-object-hold) to prevent anyone from deleting or replacing the object until the hold is removed.
+
+* [Object Versioning](https://cloud.google.com/storage/docs/object-versioning) can be enabled on a bucket in order to retain older versions of objects. When the live version of an object is deleted or replaced, it becomes noncurrent if versioning is enabled on the bucket. If you accidentally delete a live object version, you can [restore the noncurrent version](https://cloud.google.com/storage/docs/using-versioned-objects#restore) of it back to the live version.
+
+
+
 ### Storage Classes
 Storage Class  | gsutil Name | min duration | avaliability   | description
 -------------  | ----------- | ------------ | -------------  | ------------
