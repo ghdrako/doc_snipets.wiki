@@ -45,9 +45,14 @@ will automatically move your data to a lower storage class to help reduce monthl
 ### Bucket protection
 * [Soft delete](https://cloud.google.com/storage/docs/soft-delete) provides default bucket-level protection for your data from accidental or malicious deletion by preserving all recently deleted objects for a specified period of time. You can restore the deleted objects within this duration. For more information on how to restore soft-deleted objects, see [Use soft-deleted objects](https://cloud.google.com/storage/docs/use-soft-deleted-objects).
 ```
+# Enable/disable
+gcloud storage buckets update gs://BUCKET_NAME --soft-delete-duration=SOFT_DELETE_DURATION
+gcloud storage buckets update gs://BUCKET_NAME --clear-soft-delete
+# using
 gcloud storage ls gs://BUCKET_NAME --soft-deleted --recursive
 gcloud storage restore gs://BUCKET_NAME/OBJECT_NAME
 gcloud storage restore gs://BUCKET_NAME/OBJECT_NAME#GENERATION_NUMBER
+# bulk restore many ojects
 gcloud storage restore gs://BUCKET_NAME/** \
       --async --deleted-after-time=DELETED_AFTER_TIME \
       --deleted-before-time=DELETED_BEFORE_TIME
