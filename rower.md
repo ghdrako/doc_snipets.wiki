@@ -1,0 +1,1 @@
+* https://velomapa.pl/szlaki/velo-baltica-eurovelo-10-13-r10#map=11.08/53.922/14.2625
