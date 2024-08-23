@@ -75,6 +75,10 @@ gsutil versioning get gs://BUCKET_NAME
   Retention periods are measured in seconds
 
 #### Retention policy locks
+
+* https://cloud.google.com/storage/docs/using-bucket-lock
+* https://cloud.google.com/storage/docs/using-object-lock
+
 Set [lock a retention policy](https://cloud.google.com/storage/docs/using-bucket-lock#lock-bucket) on a bucket prevent the policy from ever being removed or the retention period from ever being reduced (although you can still increase the retention period). If you try to remove or reduce the policy duration of a locked bucket, you get a **400 BadRequestException** error. Once a retention policy is locked, you cannot delete the bucket until every object in the bucket has met the retention period.
 
 **Locking a retention policy is irreversible** - delete the entire bucket in order to "remove" the policy after all objects in it that have fulfilled their retention period. 
@@ -237,6 +241,3 @@ for file in walk(BUCKET_NAME, prefix=PREFIX):
         print(file.name)
 ```
 
-#### lock retention policies
-* https://cloud.google.com/storage/docs/using-bucket-lock
-* https://cloud.google.com/storage/docs/using-object-lock
