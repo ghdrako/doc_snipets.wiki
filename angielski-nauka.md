@@ -8,5 +8,9 @@
 #### wymowa
 * https://youglish.com/pronounce/account/english - znajduje wymowe slowka w filmie na youtub
 * https://www.naturalreaders.com/
+#### konwersacja
+* https://gliglish.com/intl/pl - rozmowa z botem i mozna wyrac scenariusz np witanie sie, sytuacje zyciowe
+chatgpt
+
 ----
 * https://www.engvid.com/
