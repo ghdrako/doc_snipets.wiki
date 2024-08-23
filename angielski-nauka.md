@@ -11,8 +11,8 @@
 * https://www.naturalreaders.com/
 #### konwersacja AI
 * https://gliglish.com/intl/pl - rozmowa z botem i można wybrać scenariusz np witanie sie, sytuacje życiowe. Poprawi nas jka powiemy nieprawidlowo
-#### konwersacje
 * chatgpt
+#### konwersacje
 * https://web.tutlo.com
 #### Gramatyka
 * https://test-english.com/
