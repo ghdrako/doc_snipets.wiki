@@ -1,6 +1,7 @@
 #### slownictwo
 * https://www.oxfordlearnersdictionaries.com/wordlists/
 * https://www.oxfordlearnersdictionaries.com/text-checker/ - wkejamy text i koloruje na jaki poziomie jest dane slowko
+* https://www.nytimes.com/column/learning-word-of-the-day
 ----
 #### artykuly
 * https://www.newsinlevels.com/
@@ -11,6 +12,8 @@
 #### konwersacja
 * https://gliglish.com/intl/pl - rozmowa z botem i można wybrać scenariusz np witanie sie, sytuacje życiowe. Poprawi nas jka powiemy nieprawidlowo
 * chatgpt
-
+#### Gramatyka
+* https://test-english.com/
+* duolingo
 ----
 * https://www.engvid.com/
