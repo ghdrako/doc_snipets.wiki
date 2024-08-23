@@ -14,6 +14,8 @@
 * chatgpt
 #### konwersacje
 * https://web.tutlo.com
+ratalnie co  miesiąc, umowa jest na dwa lata
+jest określona ilość godzin w miesiącu do odbycia zajęć
 #### Gramatyka
 * https://test-english.com/
 * duolingo
