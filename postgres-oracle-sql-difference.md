@@ -13,3 +13,4 @@ oracle | postgresql | desc
 `automonous transaction` | unsupported | [unsupported](https://github.com/ghdrako/doc_snipets/wiki/postgres-autonomous-transaction)
 `alter table test add c4 varchar2(10) default 'd1' not null;` | `alter table test add c4 varchar(10) not null default 'd1';` | add defalut column not null
 sysdate | current_date | current date
+ROWID | ctid | physical address of a table row
