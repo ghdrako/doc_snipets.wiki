@@ -47,6 +47,11 @@ echo ${Foo:-"DefaultValueIfFooIsMissingOrEmpty"}  # => DefaultValueIfFooIsMissin
 ```
 # Remove $postfix from $name
 name="${name%$postfix}"
+
+# Rename extension .ok in all files
+for f in *.ok; do mv "$f" "${f%.ok}"  ; done
+
+
 #Remove suffix
 string=${string%$suffix}; 
 ```
