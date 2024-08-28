@@ -12,6 +12,6 @@ oracle | postgresql | desc
  `substr(tag,20)` |`substring(tag from 0 for 20)` | first 20 characters of the tag string
 `automonous transaction` | unsupported | [unsupported](https://github.com/ghdrako/doc_snipets/wiki/postgres-autonomous-transaction)
 `alter table test add c4 varchar2(10) default 'd1' not null;` | `alter table test add c4 varchar(10) not null default 'd1';` | add defalut column not null
-sysdate | current_date | current date
-ROWID | ctid | physical address of a table row
-alter table t add column c typ char(1) | alter table t add c char(1) | add column to table
+`sysdate` | `current_date` | current date
+`ROWID` | `ctid` | physical address of a table row
+`alter table t add column c typ char(1);` | `alter table t add c char(1);` | add column to table
