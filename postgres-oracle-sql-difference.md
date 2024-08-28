@@ -14,4 +14,4 @@ oracle | postgresql | desc
 `alter table test add c4 varchar2(10) default 'd1' not null;` | `alter table test add c4 varchar(10) not null default 'd1';` | add defalut column not null
 `sysdate` | `current_date` | current date
 `ROWID` | `ctid` | physical address of a table row
-`alter table t add column c typ char(1);` | `alter table t add c char(1);` | add column to table
+`alter table t add column c  char(1);` | `alter table t add c char(1);` | add column to table
