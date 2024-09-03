@@ -1,5 +1,8 @@
 * [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
 
+Creating logical backups of your PostgreSQL database
+
+
 
 ``-t`` - what table include
 ```
@@ -119,6 +122,9 @@ $ pg_dump -Fc mydb > db.dump
 # To dump a database into a directory-format archive:
 $ pg_dump -Fd mydb -f dumpdir
 
+
+
+#### Dump in parallel
 # To dump a database into a directory-format archive in parallel with 5 worker jobs:
 $ pg_dump -Fd mydb -j 5 -f dumpdi
 
