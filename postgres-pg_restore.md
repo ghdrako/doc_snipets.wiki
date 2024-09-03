@@ -16,6 +16,8 @@ pg_restore -d target_database /path/to/the/backup.dbbackup
 * `-C` or `--create`: Creates the target database before restoring the data.  If the database already exists, pg_restore will exit with an error unless the `--if-exists` option is also specified.
 * `-j` or `--jobs`: Specifies the number of concurrent jobs for parallel restoration.
 * `--if-exists`: This option is used with the -C option. It tells pg_restore to ignore errors if the database being created already exists. If the database exists, pg_restore will proceed with the restore without attempting to create it again.
+* `-t` or `--table` to restore only specific tables, 
+* `-n` or `--schema` to restore specific schemas
 Example
 ```
 pg_restore -U postgres -W -C -c --if-exists -d postgres /tmp/ecommerce_backup.tar
