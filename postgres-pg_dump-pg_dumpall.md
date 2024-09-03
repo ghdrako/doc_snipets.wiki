@@ -1,3 +1,10 @@
+
+### pg_dumpall
+
+The key difference between pg_dump and pg_dumpall is that pg_dumpall includes cluster-level objects like user roles and permissions while pg_dump focuses on a single database. 
+
+### pg_dump
+
 * [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
 
 Creating logical backups of your PostgreSQL database
