@@ -18,6 +18,7 @@ pg_restore -d target_database /path/to/the/backup.dbbackup
 * `--if-exists`: This option is used with the -C option. It tells pg_restore to ignore errors if the database being created already exists. If the database exists, pg_restore will proceed with the restore without attempting to create it again.
 * `-t` or `--table` to restore only specific tables, 
 * `-n` or `--schema` to restore specific schemas
+* `-l` or `--list`: to view the table of contents of the backup file,
 Example
 ```
 pg_restore -U postgres -W -C -c --if-exists -d postgres /tmp/ecommerce_backup.tar
