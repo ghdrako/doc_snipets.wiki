@@ -19,6 +19,11 @@ pg_restore -d target_database /path/to/the/backup.dbbackup
 * `-t` or `--table` to restore only specific tables, 
 * `-n` or `--schema` to restore specific schemas
 * `-l` or `--list`: to view the table of contents of the backup file,
+
+Display a list of all the objects in the backup file
+```
+pg_restore -l ecommerce_backup.tar
+```
 Example
 ```
 pg_restore -U postgres -W -C -c --if-exists -d postgres /tmp/ecommerce_backup.tar
