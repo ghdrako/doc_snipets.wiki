@@ -12,6 +12,16 @@ pg_restore -d target_database /path/to/the/backup.dbbackup
 ```
 * `-d` ``--dbname``: specifies the target database to restore to. By default, pg_restore creates a new database with the same name as the original database.
 * `-F`: specifies the backup format. The default format is plain text (`-Fp`), but you can also use binary (`-Fc`) or directory (`-Fd`) formats.
+* `-c` or `--clean`: Drops database objects before recreating them. This ensures a clean restoration.
+* `-C` or `--create`: Creates the target database before restoring the data.  If the database already exists, pg_restore will exit with an error unless the `--if-exists` option is also specified.
+* `-j` or `--jobs`: Specifies the number of concurrent jobs for parallel restoration.
+
+Example
+```
+pg_restore -U postgres -W -C -c --if-exists -d postgres /tmp/ecommerce_backup.tar
+```
+
+
 
 
 #### Restore to recreated identical database
