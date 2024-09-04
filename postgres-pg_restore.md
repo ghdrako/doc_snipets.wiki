@@ -79,6 +79,12 @@ pg_dump "sslmode=verify-ca sslrootcert=server-ca.pem sslcert=client-cert.pem ssl
 pg_restore -d "sslmode=verify-ca sslrootcert=server-ca.pem sslcert=client-cert.pem sslkey=client-key.pem hostaddr=<ip> port=5432 user=ebkadm dbname=ebkdb"  ebkdb.dmp
 ```
 
+
+#### Restoring from zip
+```
+zcat dumpfile.gz | pg_restore -d db_name
+```
+
 #### Performance
 PG_RESTORE | always use tuning for postgres.conf and format-directory and -j options
 ```
