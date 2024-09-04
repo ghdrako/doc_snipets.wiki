@@ -84,10 +84,11 @@ PG_RESTORE | always use tuning for postgres.conf and format-directory and -j opt
 ```
 work_mem = 32MB
 shared_buffers = 4GB
-maintenance_work_mem = 2GB
+maintenance_work_mem = 2GB --4GB
 full_page_writes = off
 autovacuum = off
 wal_buffers = -1
+max_wal_size = 4GB
 
 time pg_restore -j 8 --format=d -C -d postgres /tmp/newout.dir/
 ```
