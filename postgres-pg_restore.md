@@ -20,10 +20,35 @@ pg_restore -d target_database /path/to/the/backup.dbbackup
 * `-n` or `--schema` to restore specific schemas
 * `-l` or `--list`: to view the table of contents of the backup file,
 
-Display a list of all the objects in the backup file
+#### Reorder restore or change to specified objects
+Generate list object in backup
 ```
-pg_restore -l ecommerce_backup.tar
+pg_restore -l ecommerce_backup.dmp >  db.list
 ```
+Edit list in example remove or change order tables
+Semicolons start a comment, and the numbers at the start of lines refer to the internal archive ID assigned to each item.
+
+Lines in the file can be commented out, deleted, and reordered. For example:
+```
+10; 145433 TABLE map_resolutions postgres
+;2; 145344 TABLE species postgres
+;4; 145359 TABLE nt_header postgres
+6; 145402 TABLE species_records postgres
+;8; 145416 TABLE ss_old postgres
+```
+could be used as input to pg_restore and would only restore items 10 and 6, in that order:
+```
+$ pg_restore -L db.list db.dump
+```
+
+
+#### Restoring single table
+-t <nazwa_tabeli>
+-n <nazwa schematu>
+```
+pg_restore -d "sslmode=verify-ca sslrootcert=server-ca.pem sslcert=client-cert.pem sslkey=client-key.pem hostaddr=10.90.251.13 port=5432 user=ebkadm password=ebkadm dbname=ebkdb3" -t profile_funkcje_slw -n ebk -vvv /mnt/disks/sdb/ebkdb20240904a.dmp
+```
+
 Example
 ```
 pg_restore -U postgres -W -C -c --if-exists -d postgres /tmp/ecommerce_backup.tar
