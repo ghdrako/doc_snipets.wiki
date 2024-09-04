@@ -361,3 +361,8 @@ SELECT d.datname as "Name",
 **************************
 ~# \set ECHO_HIDDEN false
 ```
+
+#### Time
+```
+psql -d db -c '\timing' -c 'select 1'
+```
