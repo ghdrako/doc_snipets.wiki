@@ -78,3 +78,16 @@ pg_dump "sslmode=verify-ca sslrootcert=server-ca.pem sslcert=client-cert.pem ssl
 
 pg_restore -d "sslmode=verify-ca sslrootcert=server-ca.pem sslcert=client-cert.pem sslkey=client-key.pem hostaddr=<ip> port=5432 user=ebkadm dbname=ebkdb"  ebkdb.dmp
 ```
+
+#### Performance
+PG_RESTORE | always use tuning for postgres.conf and format-directory and -j options
+```
+work_mem = 32MB
+shared_buffers = 4GB
+maintenance_work_mem = 2GB
+full_page_writes = off
+autovacuum = off
+wal_buffers = -1
+
+time pg_restore -j 8 --format=d -C -d postgres /tmp/newout.dir/
+```
