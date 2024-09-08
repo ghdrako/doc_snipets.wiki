@@ -31,10 +31,9 @@ ls -l /tmp/data/pg_twophase/
 ```
 File name is generate as hex(transaction ID)
 
-
 When the server was restarted it recover transactiom save in this folder.
 
-
+If you don’t wish to recover a prepared transaction, you may simply delete the corresponding file under the pg_twophase folder.
 
 #### Configure
 In PostgreSQL, by default, max_prepared_transactions is set to 0 in postgresql.conf file; i.e. it is disabled. If you want to use prepared transactions, it is recommended to set this value to max_connections. On the standby server in a synchronous streaming replication setup however, you’d want to be more generous and set the value a little higher than “max_connections” as otherwise you risk the standby not accepting any queries.
