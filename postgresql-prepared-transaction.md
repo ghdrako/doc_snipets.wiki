@@ -16,6 +16,23 @@ Creating a prepared transaction is a four step process:
 * PREPARE TRANSACTION
 * COMMIT or ROLLBACK PREPARED
 
+##### Example
+```
+BEGIN;
+CREATE TABLE foo(firstCol INT);
+INSERT INTO foo VALUES(27);
+PREPARE TRANSACTION 'foo_insert';
+SELECT * FROM pg_prepared_xacts;
+COMMIT PREPARED 'foo_insert';
+```
+When a server is stopped (or it crashes) with one or more active prepared transaction(s), it creates one file each for every active prepared transaction under pg_twophase folder within the data directory
+```
+ls -l /tmp/data/pg_twophase/
+```
+File name is generate as hex(transaction ID)
+
+
+When the server was restarted it recover transactiom save in this folder.
 
 
 
