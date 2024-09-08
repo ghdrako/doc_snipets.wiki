@@ -64,3 +64,6 @@ Once identified, you can either use the [ROLLBACK PREPARED](https://www.rockdata
 COMMIT PREPARED <gid_from_above>;
 ROLLBACK PREPARED <gid_from_above>;
 ```
+
+#### Cavits
+The real issue is that an orphaned prepared transaction continues to hold key system resources which may include locks, or keeping alive a transaction ID that may hold back vacuum from cleaning up dead tuples that are no longer visible to any other transaction except for this orphaned prepared transaction.
