@@ -20,9 +20,12 @@ oracle | postgresql | desc
 `::` or function `CAST`  `selet '123':INTEGER;`| `selet cast('123' as number) from dual;`| rzutowanie typow
 `LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wynikow zapytan
 
+
+#### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html
-Types conversion
+
+
 Postgres | Oracle
 -------- | --------
 boolean | NUMBER(1) 0/1 CHAR(1) T/F
