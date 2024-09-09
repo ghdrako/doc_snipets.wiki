@@ -25,7 +25,6 @@ Types conversion
 Postgres | Oracle
 -------- | --------
 boolean | NUMBER(1) 0/1 CHAR(1) T/F
-        | NUMBER
 bigint / int8 | int
 character varying(s) | varchar2(s)
 character(s) | char(s)
