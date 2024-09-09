@@ -19,3 +19,20 @@ oracle | postgresql | desc
 `STRING_AGG`` | LISTAGG` | f. analityczna
 `::` or function `CAST`  `selet '123':INTEGER;`| `selet cast('123' as number) from dual;`| rzutowanie typow
 `LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wynikow zapytan
+
+
+Types conversion
+Postgres | Oracle
+-------- | --------
+boolean | NUMBER(1) 0/1 CHAR(1) T/F
+        | NUMBER
+bigint / int8 | int
+character varying(s) | varchar2(s)
+character(s) | char(s)
+integer / int4 | int
+numeric / decimal | number
+numeric(p,s) / decimal(p,s) | number(p,s)
+numeric(p) / decimal(p) | numeric(p,0)
+real | float
+xml | xmltype
+
