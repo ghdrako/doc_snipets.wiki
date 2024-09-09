@@ -1,4 +1,5 @@
 * https://www.postgresql.org/docs/current/pgupgrade.html
+* https://www.crunchydata.com/blog/examining-postgres-upgrades-with-pg_upgrade
 ```
 pg_upgrade --clone
 ```
