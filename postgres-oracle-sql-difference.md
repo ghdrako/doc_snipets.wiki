@@ -26,7 +26,7 @@ Postgres | Oracle
 -------- | --------
 boolean | NUMBER(1) 0/1 CHAR(1) T/F
 bigint / int8 | int
-character varying(s) | varchar2(s)
+character varying(s) , bpchar(s) | varchar2(s)
 character(s) | char(s)
 integer / int4 | int
 numeric / decimal | number
