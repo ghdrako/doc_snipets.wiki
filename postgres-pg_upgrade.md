@@ -1,11 +1,11 @@
 * https://www.postgresql.org/docs/current/pgupgrade.html
 * https://www.crunchydata.com/blog/examining-postgres-upgrades-with-pg_upgrade
 
-Weryfikacja prze dprerequisits
+#### Weryfikacja prze dprerequisits
 1. Nie ma prepared tranactions
 
 
-
+#### Upgrade
 ```
 pg_upgrade --clone
 ```
