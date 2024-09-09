@@ -15,4 +15,4 @@ oracle | postgresql | desc
 `sysdate` | `current_date` | current date
 `ROWID` | `ctid` | physical address of a table row
 `alter table t add column c  char(1);` | `alter table t add c char(1);` | add column to table
-create table t(id serial primary key);| create sequence seq start with 1; create table t(id number primary key); insert into t(id) values(seq.NEXVAL);| autoincrementacja
+`create table t(id serial primary key);`| `create sequence seq start with 1; create table t(id number primary key); insert into t(id) values(seq.NEXVAL);`| autoincrementacja
