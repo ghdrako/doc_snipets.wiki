@@ -1104,19 +1104,19 @@ ERROR: invalid transaction termination
 ```
 
 [The documentation](https://www.postgresql.org/docs/current/plpgsql-transactions.html) says:
-
     Transaction control is only possible in CALL or DO invocations from the top level or nested CALL or DO invocations without any other intervening command. For example, if the call stack is CALL proc1() → CALL proc2() → CALL proc3(), then the second and third procedures can perform transaction control actions. But if the call stack is CALL proc1() → SELECT func2() → CALL proc3(), then the last procedure cannot do transaction control, because of the SELECT in between.
 
 There are some other, undocumented, restrictions:
 
-*     You cannot start a transaction explicitly with BEGIN and commit it inside a transaction. So the following will fail:
+* You cannot start a transaction explicitly with BEGIN and commit it inside a transaction. So the following will fail:
+
 ```
     START TRANSACTION;
     CALL procedure_with_commit();
 ```
-    This may be improved in future releases.
+This may be improved in future releases.
 
-*    All procedures in the call stack must be written in PL/pgSQL:
+* All procedures in the call stack must be written in PL/pgSQL:
 ```
     CREATE PROCEDURE b() LANGUAGE plpgsql
        AS 'BEGIN PERFORM 42; COMMIT; END;';
