@@ -1132,3 +1132,24 @@ This may be improved in future releases.
 As it is, transaction control inside PostgreSQL procedures is somewhat limited.
 
 If you violate any of these rules, you will get the error message you describe in your question. You will probably have to handle transactions in the application rather than in the procedure — perhaps splitting the procedure into smaller parts makes this possible.
+
+
+#### IF statement
+```
+IF condition or expression THEN  -- Code block to execute when condition is true END IF;
+```
+PL/pgSQL uses SQL’s SPI interface to perform conditional evaluation. This means that internally it forms a SELECT statement around the given condition, executes it, and returns in the form of boolean. That is, the “1=1” will be converted into the SQL statement “SELECT 1=1” , and the result will be placed in the IF statement.
+Statment |conversion
+-------- | ---------
+IF (1 = 1) ORDER BY 1 THEN | “SELECT 1=1 ORDER BY 1”
+IF (select count(*) from test) < 1 THEN | SELECT (SELECT count(*) FROM test) < 1
+
+ Note If conditional statements are placed inside loop statements, there will be a rapid context switch between the pl/pgSQl and SQl engines. this can result in increased resource utilization. If possible, avoid placing conditional expressions inside a huge number of iterations.
+
+```
+IF EXISTS(SELECT * FROM test) 
+THEN
+  RAISE NOTICE 'table is not empty';
+END IF;
+```
+Optimal way of checking the table is empty. Dont scan whole table but (stops returning records from SELECT *) the process whenever it finds any single record in the table.
