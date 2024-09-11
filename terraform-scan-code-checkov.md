@@ -7,6 +7,12 @@ super jak precommit option - pewnosc ze secrety nie znajda sie w repozytorium
 checkov -d . | echo $? na calym katalogu i czy jakas polica jest naruszona
 
 
+Feature
+- comand line
+- vcode plugin
+- github action
+
+
 Other tools:
 * veracode
 * https://snyk.io/
