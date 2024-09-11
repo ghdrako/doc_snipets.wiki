@@ -1,5 +1,6 @@
 * https://opentofu.org/ - fork
 * https://www.runatlantis.io/guide/testing-locally.html - gitops for terraform
+* https://developer.hashicorp.com/terraform/tutorials
 
 #### Terraform Core
 **Terraform Core** - uses RPCs to communicate with Terraform plugins and offers multiple ways to discover and load plugins for use.
