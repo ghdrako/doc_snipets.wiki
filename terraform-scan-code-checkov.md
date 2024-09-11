@@ -1,8 +1,18 @@
 Infra code check terraform/docker/ansible
-
-
 * https://www.checkov.io/
 * https://github.com/bridgecrewio/checkov
-sentinel 
+* https://www.checkov.io/5.Policy%20Index/all.html
 
 super jak precommit option - pewnosc ze secrety nie znajda sie w repozytorium
+checkov -d . | echo $? na calym katalogu i czy jakas polica jest naruszona
+
+
+Other tools:
+* veracode
+* https://snyk.io/
+* sentinel
+
+
+ 
+
+
