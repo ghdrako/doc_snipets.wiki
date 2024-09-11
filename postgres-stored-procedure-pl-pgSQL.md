@@ -1136,7 +1136,9 @@ If you violate any of these rules, you will get the error message you describe i
 
 #### IF statement
 ```
-IF condition or expression THEN  -- Code block to execute when condition is true END IF;
+IF condition or expression
+ THEN  -- Code block to execute when condition is true 
+END IF;
 ```
 PL/pgSQL uses SQL’s SPI interface to perform conditional evaluation. This means that internally it forms a SELECT statement around the given condition, executes it, and returns in the form of boolean. That is, the “1=1” will be converted into the SQL statement “SELECT 1=1” , and the result will be placed in the IF statement.
 Statment |conversion
