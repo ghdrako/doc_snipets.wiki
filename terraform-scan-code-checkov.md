@@ -1,4 +1,4 @@
-Infra code check terraform/docker/ansible
+Infra code check terraform/docker/ansible/helm
 * https://www.checkov.io/
 * https://github.com/bridgecrewio/checkov
 * https://www.checkov.io/5.Policy%20Index/all.html
