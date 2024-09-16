@@ -9,6 +9,11 @@ To reach their file system, you need to access it over network
 ```
 
 ```
+wsl --version
+wsl --upgrade
+```
+
+```
 wsl -l -v
 wsl.exe --list --verbose --all
 wsl.exe --list –running
