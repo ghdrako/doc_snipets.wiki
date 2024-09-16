@@ -51,9 +51,10 @@ wsl.exe --update --rollback  # wycofanie updatu
 ```
 
 ### Resource setting
+* https://learn.microsoft.com/pl-pl/windows/wsl/wsl-config#wslconf
 Vmmem - proces allocate dynamic cpu and ram to docker desctop. To limit resouce use instruction below:
 
-creating a .wslconfig file in your user profile folder, [as described in the docs](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#configure-global-options-with-wslconfig).
+creating a `.wslconfig` file in your user profile folder, [as described in the docs](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#configure-global-options-with-wslconfig).
 ```
 New-Item "$env:USERPROFILE\.wslconfig" -ItemType File -Value "[wsl2]
 memory=8GB # Limits VM memory in WSL 2 to 8 GB"
