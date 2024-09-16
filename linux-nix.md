@@ -1,1 +1,0 @@
-* https://xeiaso.net/talks/2024/nix-docker-build/
