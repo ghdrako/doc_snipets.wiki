@@ -52,7 +52,8 @@ wsl.exe --update --rollback  # wycofanie updatu
 
 ### Resource setting
 * https://learn.microsoft.com/pl-pl/windows/wsl/wsl-config#wslconf
-Vmmem - proces allocate dynamic cpu and ram to docker desctop. To limit resouce use instruction below:
+
+**Vmmem** - proces allocate dynamic cpu and ram to docker desctop. To limit resouce use instruction below:
 
 creating a `.wslconfig` file in your user profile folder, [as described in the docs](https://docs.microsoft.com/en-us/windows/wsl/wsl-config#configure-global-options-with-wslconfig).
 ```
