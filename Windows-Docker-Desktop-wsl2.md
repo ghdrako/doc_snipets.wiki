@@ -350,6 +350,20 @@ default = root
 [boot]
 command = apt update && apt upgrade -y
 ```
+
+Enable systemd:
+```
+[boot]
+systemd=true
+
+```
+After change wsl.conf we need restart wsl:
+```
+wsl --shutdown
+```
+
+
+
 ***
 ### Setting Global  Settings - .wslconfig
 
