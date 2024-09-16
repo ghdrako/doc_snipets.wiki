@@ -10,7 +10,7 @@ To reach their file system, you need to access it over network
 
 ```
 wsl --version
-wsl --upgrade
+wsl --update
 ```
 
 ```
