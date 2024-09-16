@@ -43,6 +43,7 @@ Restart-Computer -Force
 ```
 Install-Package -Name docker -ProviderName DockerMsftProvider -Update 
 
+wsl.exe --version
 wsl.exe --update
 wsl.exe --update --status
 wsl.exe --update --rollback  # wycofanie updatu
