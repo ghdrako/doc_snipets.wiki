@@ -360,6 +360,9 @@ systemd=true
 After change wsl.conf we need restart wsl:
 ```
 wsl --shutdown
+wsl # start domysnej dystrybucji
+wsl -d <dystrybucja>
+wsl -d Ubuntu
 ```
 
 
