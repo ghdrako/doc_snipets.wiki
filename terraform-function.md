@@ -1,6 +1,5 @@
 * https://www.terraform.io/docs/configuration/functions.html.
-* https://build5nines.com/terraform-functions-and-expressions-explained/?mkt_tok=ODQ1LVpMRi0xOTEAAAGVn81ozw7v3BwTs-ZkIZKip7PpDak8q4rzJ7RMNpCKDclEMr82ULucOon7fwe4nMeWG_HzqZ9b-BXrNxKYDFQdPJNBTcalkjYLCcLPbNJ6tjkFVExB-KWkeMWj
-
+* https://build5nines.com/terraform-functions-and-expressions-explained/
 
 **terraform console**
 
