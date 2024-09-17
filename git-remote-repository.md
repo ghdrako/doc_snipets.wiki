@@ -16,6 +16,7 @@ git clone <url git repo> <inny katalog> # # pobieze repozytorium z url-a i zapis
 git remote show  # zwroci origin
 git remore show origin # zwroci url repozytorium zdalnego
 ```
+![image](https://github.com/user-attachments/assets/0624a52f-5147-4c85-be19-cf3931f4ef2f)
 
 
 ```
