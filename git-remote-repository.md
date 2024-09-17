@@ -17,12 +17,21 @@ git remote show  # zwroci origin
 git remore show origin # zwroci url repozytorium zdalnego
 ```
 ![image](https://github.com/user-attachments/assets/0624a52f-5147-4c85-be19-cf3931f4ef2f)
+
 Domysnym branchem lokalnym i zdalnym jest master. Zdalny branch jest sledzony przez lokalny.
 
 ```
 git clone -o moj_serwer  # domyślna nazwa serwera będzie moj_serwer
 git remote show  # zwroci  moj_serwer
 ```
+
+Klonowac mozemy za pomoca sciezki shh lub https. Zeby uzyc ssh trzeba wyge erowac sobie klucz publiczn i prywatny najlepiej bez hasla i umiescic klucz publiczny w zdalnym repozytorium na swoim koncie. Jesli sa nadal problemy i pyta o haslo
+```
+export GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no -i <sciezka do klucz prywatnego>
+git clone ...
+```
+
+
 
 Do pobierania zmian ze zdalnych repozytoriów służy polecenie `git fetch` - aktualizuje stan naszych zdalnych gałęzi.
 
