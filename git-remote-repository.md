@@ -71,6 +71,13 @@ git push
 # create new branch locally
 git checkout -b <branch-name>
 
+##### push
+```
+git push <remote> <src_branch>:<dest_branch>  # pelna skladnia
+git push <remote> <branch>                     # wersja skrocona gdy <src_branch> jest taki <dest_branch>
+git push origin master
+```
+
 # push local branch to remote server and create remote branch
 git push -u <remote-name> <branch-name>
 # or If you want to have a different name for the remote branch than the local one
