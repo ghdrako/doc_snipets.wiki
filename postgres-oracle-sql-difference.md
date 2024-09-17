@@ -18,7 +18,7 @@ oracle | postgresql | desc
 `ALTER TABLE tbl_name ALTER COLUMN col_name TYPE integer USING (NULLIF(col_name, '')::integer);` |`ALTER TABLE <table_name> MODIFY (<column_name> <new_Type>)` | modify column typ from text to integer
 `ALTER TABLE tbl_name ALTER COLUMN col_name TYPE varchar (11), ALTER COLUMN col_name2 TYPE varchar (11),ALTER COLUMN col_name3 TYPE varchar (11);` | `ALTER TABLE place MODIFY (street_name VARCHAR2(20), county VARCHAR2(20), city VARCHAR2(20))` | modify multiple column typ/size
 `create table t(id serial primary key);`| `create sequence seq start with 1; create table t(id number primary key); insert into t(id) values(seq.NEXVAL);`| autoincrementacja
-`STRING_AGG`` | LISTAGG` | f. analityczna
+`STRING_AGG` | `LISTAGG` | f. analityczna
 `::` or function `CAST`  `selet '123':INTEGER;`| `selet cast('123' as number) from dual;`| rzutowanie typow
 `LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wynikow zapytan
 
