@@ -11,10 +11,19 @@ origin/master
 ```
 *Origin* - nie ma w gicie szczególnego znaczenia - to domyślna nazwa zdalnego serwera nadawana kiedy używamy ``git clone``
 ```
-git clone -o moj_serwer  # domyślna nazwa serwera będzie moj_serwer
+git clone <url git repo> # pobieze repozytorium z url-a i zapisze w katalogu w ktorym orginalni jest to repozytorium
+git clone <url git repo> <inny katalog> # # pobieze repozytorium z url-a i zapisze w katalogu wskazanym
+git remote show  # zwroci origin
+git remore show origin # zwroci url repozytorium zdalnego
 ```
 
-Do pobierania zmian ze zdalnych repozytoriów służy polecenie git fetch - aktualizuje stan naszych zdalnych gałęzi.
+
+```
+git clone -o moj_serwer  # domyślna nazwa serwera będzie moj_serwer
+git remote show  # zwroci  moj_serwer
+```
+
+Do pobierania zmian ze zdalnych repozytoriów służy polecenie `git fetch` - aktualizuje stan naszych zdalnych gałęzi.
 
 git fetch wykonuje dwie rzeczy:
 * pobiera commity, które są w zdalnym repozytorium, ale których brakuje w naszym lokalnym repozytorium i...
