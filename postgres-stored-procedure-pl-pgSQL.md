@@ -1155,3 +1155,6 @@ THEN
 END IF;
 ```
 Optimal way of checking the table is empty. Dont scan whole table but (stops returning records from SELECT *) the process whenever it finds any single record in the table.
+
+#### Debuging, instrumenting, logging
+* https://www.cybertec-postgresql.com/en/debugging-pl-pgsql-get-stacked-diagnostics/
