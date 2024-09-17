@@ -6,6 +6,8 @@
 * https://garnix.io/blog/hosting-nixos
 * https://gvolpe.com/blog/nixos-server/
 * https://search.nixos.org/packages
+
+### Shell
 #### immediately use any program packaged with Nix, without installing it permanently
 ```
 nix-shell with the -p (--packages) option to specify that we need
