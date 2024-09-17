@@ -1,3 +1,6 @@
+Note! Python’s random module is not a secure source of random data. It is a pseudorandom generator seeded with the current system time. It is trivial to generate all of the possible passwords this script could have made for the past year or more. The passwords it provides should not be used for anything, except maybe throwaway testing. The correct thing you want is the [Python secrets module](https://docs.python.org/3/library/secrets.html).
+
+
 ```
 import random
 
