@@ -17,7 +17,7 @@ git remote show  # zwroci origin
 git remore show origin # zwroci url repozytorium zdalnego
 ```
 ![image](https://github.com/user-attachments/assets/0624a52f-5147-4c85-be19-cf3931f4ef2f)
-
+Domysnym branchem lokalnym i zdalnym jest master. Zdalny branch jest sledzony przez lokalny.
 
 ```
 git clone -o moj_serwer  # domyślna nazwa serwera będzie moj_serwer
