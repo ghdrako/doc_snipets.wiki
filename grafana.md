@@ -19,7 +19,7 @@ stack.
 * **k6** is a load testing tool that provides both a packaged tool
 
 
-
+Grafana actually requires a SQL database to store things like settings, user account information, dashboard layouts, and other configuration data. One way that Grafana stays self-contained is by shipping with a lightweight file-based database called SQLite.
 
 #### Connecting Grafana to a Data Source
 ```
@@ -44,6 +44,25 @@ volumes:
 * https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/
 * Grafana visualizes data but doesn’t actually store it – it relies on external data sources to provide the actual data and a way to retrieve it.
 * Time series panel is the most frequently used visualization in most Grafana deployments
+
+#### Data sources
+A data source in Grafana is a plugin that provides a connection to the application or service that contains the data. It’s important to note that data sources must provide a query interface in order for Grafana to retrieve data. It has to provide some sort of API or interface that lets you ask 
+for the specific data you want. 
+
+ Data sources allow query data but  also format the results of your query in a way that Grafana can 
+understand. Grafana expects all data to be formatted in a single, specific way regardless 
+of how the data is actually stored or formatted originally. So the data source plugin has 
+to take the source data and manipulate it so that it matches the format that Grafana 
+expects. The internal format Grafana uses to represent data is called a data frame, 
+which is based on the Apache Arrow project. 
+
+Types of data sources:
+ • Time series databases: InfluxDB, Prometheus, Graphite
+ • Relational databases: MySQL, PostgreSQL
+ • Logs: Loki, Elasticsearc
+
+
+Prometheus -  Prometheus exposes its metric query interface via HTTP, by default on port 9090. 
 #### Dashboards
 * https://grafana.com/grafana/dashboards/
 * https://play.grafana.org/  - przyklady dashbordow
