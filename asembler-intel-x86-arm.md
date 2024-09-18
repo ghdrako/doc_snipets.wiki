@@ -7,6 +7,7 @@
 * RISC-V: https://riscv.org/technical/specifications/
 
 #### Intel
+* https://shikaan.github.io/assembly/x86/guide/2024/09/08/x86-64-introduction-hello.html
 * x86: [https://www.intel.com/content/www/us/en/developer/articles/t...](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)
 * web format: http://x86.dapsen.com/
 
