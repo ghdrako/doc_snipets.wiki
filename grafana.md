@@ -39,9 +39,15 @@ volumes:
 - “${PWD-.}/prometheus:/etc/prometheus”
 ```
 
+
+#### Visualization
+* https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/
+Grafana visualizes data but doesn’t actually store it – it relies on external data sources to provide the actual data and a way to retrieve it.
+
+
 #### Dashboards
 * https://grafana.com/grafana/dashboards/
-
+* https://play.grafana.org/  - przyklady dashbordow
 #### Plugins
 
 #### Monitoring Linux
