@@ -59,6 +59,9 @@ columns, retaining only the determinants to act as a foreign key used as a refer
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/078aaf60-bb84-4901-b280-c27c1c3f9f10)
 
 #### Third normal form (3NF)
+For a database to be normalized into the third normal form, it should already
+be in 2NF and should have no transitive functional dependencies.
+
 Many texts recommend beginning by identifying the determinants that are part of the table’s primary
 key. Once these determinants are moved to new tables, the table reaches its second normal form
 (2NF). However, the 2NF is merely a stage in the process, as we also need to relocate all determinants
