@@ -12,6 +12,14 @@ crucial to validate the accuracy of these assumptions.
 * each table must have a primary key. A primary key is defined as the minimal set of columns that contain a unique combination of values for each row in the table, allowing for the distinct identification of each record.
 
 #### First normal form and repeating groups
+The first normal form requires each table cell to have only one value and the records to be unique
+
+![obraz](https://github.com/user-attachments/assets/f4b07ea1-8e91-4d5c-8e59-1c46a287997e)
+![obraz](https://github.com/user-attachments/assets/deae35da-2c6b-46e0-acb9-da0de5dde94a)
+In the preceding table, it is possible to find unique records using a combination
+of {Name, Phone, Sport} fields.
+
+
 Putting data into table form and identifying and removing repeating groups. This can be done by splitting the original
 table into several tables—one for the primary data and one for each repeating group.
 First, we remove each distinct set of repeating group columns and relocate them to a new table. It is
