@@ -41,6 +41,8 @@ the first normal form; this means that all data of the same kind are held in the
 repeating groups are now only limited by the maximum number of possible rows in their own table.
 
 #### Second normal form
+In order to normalize a database into the second normal form, it should already be in 1NF and should have single-column primary key.
+
 ##### Identifying determinants
 Upon further examination of our data, we may discover that the content of one column influences
 other columns in the table, meaning they are determinants of the other columns.
