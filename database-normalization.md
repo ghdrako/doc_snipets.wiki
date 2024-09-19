@@ -14,8 +14,11 @@ crucial to validate the accuracy of these assumptions.
 #### First normal form and repeating groups
 The first normal form requires each table cell to have only one value and the records to be unique
 
+* Befor normalization
 ![obraz](https://github.com/user-attachments/assets/f4b07ea1-8e91-4d5c-8e59-1c46a287997e)
+* After - table in 1NF
 ![obraz](https://github.com/user-attachments/assets/deae35da-2c6b-46e0-acb9-da0de5dde94a)
+
 In the preceding table, it is possible to find unique records using a combination
 of {Name, Phone, Sport} fields.
 
