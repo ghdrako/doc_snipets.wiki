@@ -1,3 +1,8 @@
+* Aaron Francis' "High Performance SQLite" course at https://highperformancesqlite.com/
+* Stephen Margheim's "SQLite on Rails" - [the how and why of optimal performance](https://fractaledmind.github.io/2024/04/15/sqlite-on-rails-the-how-and-why-of-optimal-performance/) 
+* Oldmoe - https://oldmoe.blog/
+* https://wafris.org/blog/rearchitecting-for-sqlite
+
 * https://gitlab.com/Screwtapello/sqlite-schema-diagram
 * https://sqlite.org/quirks.html
 * https://misfra.me/2022/sqlite-automatic-indexes/
