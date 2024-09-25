@@ -32,6 +32,7 @@ gcloud sql backups describe BACKUP_ID --instance INSTANCE_NAME
 ```
 
 #### Restore from buckup after delete instance
+* https://geko.cloud/en/gcp-cloud-sql-recover-database/
 * https://www.googlecloudcommunity.com/gc/Databases/Can-t-restore-backup-from-deleted-postgres-database/td-p/495720
 ```
 - name: Restore snapshot of temp instance to staging instance
@@ -44,4 +45,10 @@ echo STAGING_RESTORE_OPERATION_NAME=$(curl -sS -X POST \
 
 - name: Wait for database restore staging instance operations to finish
 run: gcloud sql operations wait ${{ env.STAGING_RESTORE_OPERATION_NAME }} --project=${{ env.STAGING_INSTANCE_PROJECT }} --timeout=1200 --quiet
+```
+
+Short time after delete instance is posible to restore from backup
+```
+gcloud sql backups list --instance=deleted-db-name --project your-project-name
+gcloud sql backups restore <backup-ID> --restore-instance=new-db-from-scratch-name --project your-project
 ```
