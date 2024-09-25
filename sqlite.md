@@ -21,3 +21,5 @@
 * https://fly.io/blog/all-in-on-sqlite-litestream/ 
 #### Continous Replication to backet and restor to other dbfile
 * https://litestream.io/getting-started/
+#### Vacume
+* https://www.sqlite.org/dbstat.html
