@@ -19,3 +19,5 @@
 #### trade-offs:
 * https://blog.wesleyac.com/posts/consider-sqlite
 * https://fly.io/blog/all-in-on-sqlite-litestream/ 
+#### Continous Replication to backet and restor to other dbfile
+* https://litestream.io/getting-started/
