@@ -23,3 +23,5 @@
 * https://litestream.io/getting-started/
 #### Vacume
 * https://www.sqlite.org/dbstat.html
+#### Commit
+* https://www.sqlite.org/atomiccommit.html
