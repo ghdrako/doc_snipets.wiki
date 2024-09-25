@@ -17,3 +17,5 @@ mydb.commit()
 mycr.execute("insert into login values(...)")
 mydb.close()
 ```
+### Use sqlite as dbm
+* https://docs.python.org/3.13/library/dbm.html#module-dbm.sqlite3
