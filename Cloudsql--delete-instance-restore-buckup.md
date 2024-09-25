@@ -1,4 +1,11 @@
 * https://geko.cloud/en/gcp-cloud-sql-recover-database/
+
+#### Prevent delete instance
+* https://cloud.google.com/sql/docs/postgres/deletion-protection
+```
+gcloud sql instances create [INSTANCE_NAME] --deletion-protection
+gcloud sql instances patch [INSTANCE_NAME]  --no-deletion-protection
+```
 #### Delete instance
 All data on an instance, including backups, is permanently lost when that instance is deleted. To preserve your data, [export it to Cloud Storage](https://cloud.google.com/sql/docs/postgres/import-export) before you delete it.
 ```
