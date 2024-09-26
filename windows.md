@@ -11,6 +11,11 @@ wmic memorychip list full     # szczegółowe informacje o zainstalowanej pamię
 ### Sesje
 ```
 Query User
+
+qwinsta
+qwinsta /?
+
+rwinsta /?     # reset an RDP session
 ```
 
 
