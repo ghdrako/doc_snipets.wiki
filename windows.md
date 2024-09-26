@@ -8,6 +8,12 @@ systeminfo | findstr /C:”Total Physical Memory” #  tylko fizyczną wielkosć
 wmic memorychip get capacity  # wynikiem będzie ilość fizycznej pamięci RAM z podziałem na ilość kości, jakie mamy zamontowane.
 wmic memorychip list full     # szczegółowe informacje o zainstalowanej pamięci RAM (w tym jej model, czy S/N) 
 ```
+### Sesje
+```
+Query User
+```
+
+
 ### Update polityk
 ```
 gpupdate /force i restart
