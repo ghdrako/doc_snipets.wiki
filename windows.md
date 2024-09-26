@@ -1,3 +1,13 @@
+### Ilosc ramu i cpu
+* https://spece.it/informacje-o-pamieci-ram-w-wierszu-polecen/
+
+systeminfo
+systeminfo | findstr „Memory” 
+systeminfo | findstr /C:”Total Physical Memory” #  tylko fizyczną wielkosć RAMu
+
+wmic memorychip get capacity  # wynikiem będzie ilość fizycznej pamięci RAM z podziałem na ilość kości, jakie mamy zamontowane.
+wmic memorychip list full     # szczegółowe informacje o zainstalowanej pamięci RAM (w tym jej model, czy S/N) 
+
 ### Update polityk
 ```
 gpupdate /force i restart
