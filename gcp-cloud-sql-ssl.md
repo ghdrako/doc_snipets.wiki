@@ -11,3 +11,17 @@ resource "google_sql_database_instance" "postgres_instance" {
   }
 }
 ```
+
+In clinet 
+```
+The default sslmode is the require(theoretically),
+however you can define the followings:
+“require” (default), “verify-full”, “verify-ca”, and “disable”
+
+So the configuration should be similar like this:
+backend “pg” {
+conn_str =
+
+"postgres://<username>:<password>@<pqdn or IP>/<database:name>?sslmode=require"
+  }
+```
