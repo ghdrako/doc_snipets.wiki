@@ -101,10 +101,48 @@ The ‘–‘ in the ‘mkdir‘ command ensures that arguments following it
 are treated as operands even if they begin with a ‘-‘. This guards
 against filenames that might appear as options.
 
- za pomocą mkdir -- "$dir", zapewniając bezpieczeństwo w przypadku, gdy nazwa zaczyna się od myślnika.
+ za pomocą `mkdir -- "$dir"`, zapewniając bezpieczeństwo w przypadku, gdy nazwa zaczyna się od myślnika.
 
 
 
+### Handling Sensitive Data Securely
+Avoid hardcoding sensitive information. Instead, leverage environment variables, secure storage mechanisms,and access controls.
+#### Environment Variables
+```
+export DB_PASSWORD="my_secure_password"
+```
+
+```
+#!/bin/bash
+
+echo "Connecting to database with password: ${DB_PASSWORD}"
+```
+#### Using Configuration Files with Restricted Access
+```
+#!/bin/bash
+
+source /etc/my_sensitive_config.conf
+
+echo "Connecting to database with password: ${DB_PASSWORD}"
+```
+
+#### Using Secret Management Tools
+1. Ustawienie serwera Vault:
+```
+vault server -config=/path/to/config.hcl
+```
+2. Przechowywanie sekretów:
+```
+vault kv put secret/db_password value="my_secure_password"
+```
+3. Uzyskiwanie sekretów w skryptach:
+```
+#!/bin/bash
+
+export VAULT_ADDR='http://127.0.0.1:8200'
+
+vault kv get -format=json secret/db_password | jq -r '.data.data.value'
+```
 
 
 ### managing sensitive data
@@ -114,6 +152,21 @@ Restrictive permission
 ```
 chmod 700 script.sh
 ```
+
+#### Handling command exit code
+```
+#!/bin/bash
+
+mkdir /secure/dir
+
+if [[ $? -ne 0 ]]; then
+    echo "Failed to create directory."
+    exit 1
+fi
+```
+
+
+
 
 ###  Security vulnerabilities
 
