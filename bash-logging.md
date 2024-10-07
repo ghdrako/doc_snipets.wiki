@@ -46,7 +46,19 @@ sudo journalctl --since "24 hours ago" -n 100  # -n <number>: Aby ograniczyć li
 ```
 
 
+#### Log with mail notification
+```
+#!/bin/bash
 
+RECIPIENT="admin@example.com"
+
+log_and_notify() {
+    local message="$1"
+    echo "$(date +'%Y-%m-%d %H:%M:%S') $message" | mail -s "Script Alert" "$RECIPIENT"
+}
+
+log_and_notify "Anomaly detected in script execution."
+```
 
 
 #### Log function
