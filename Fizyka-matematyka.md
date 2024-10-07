@@ -6,6 +6,7 @@
 
 Siła odsrodkow
 * https://ilf.fizyka.pw.edu.pl/podrecznik/1/1/6
+* https://www.youtube.com/watch?v=Jp30MHfXHJc
 
 Zasada zach energi
 * https://zpe.gov.pl/a/zasada-zachowania-energii-mechanicznej-i-jej-zastosowanie/DckXX5kPU
