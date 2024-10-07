@@ -4,7 +4,7 @@
 
 
 
-
+Po dodaniu tego fragmentu na początku skryptu, wszystkie komunikaty wypisywane przez skrypt (w tym błędy) będą zapisywane do `/var/log/myscript.log` i jednocześnie będą wyświetlane w konsoli.
 ```
 #!/bin/bash
 
