@@ -48,7 +48,7 @@ fi
 ```
  the `-f` test ensures the input is a valid file.
 
-### Race condition
+#### Race condition
 Safe a script checks for the existence of a file before creating it using flock
 
 ```
