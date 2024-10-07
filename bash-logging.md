@@ -12,8 +12,8 @@ log_file="/var/log/myscript.log"
 
 exec > >(tee -a "$log_file") 2>&1
 ```
-1 Definiuje zmienną log_file: `log_file="/var/log/myscript.log"` - ustawia lokalizację pliku logu, w którym będą zapisywane logi.
-2 Przekierowuje standardowe wyjście i błąd:
+1. Definiuje zmienną log_file: `log_file="/var/log/myscript.log"` - ustawia lokalizację pliku logu, w którym będą zapisywane logi.
+2. Przekierowuje standardowe wyjście i błąd:
 
   *  `exec > >(tee -a "$log_file")`: Używa polecenia exec, aby przekierować standardowe wyjście (stdout) do procesu tee, który zapisuje wszystkie wyjścia do pliku oraz jednocześnie wyświetla je na standardowym wyjściu.
   * `-a` oznacza, że dane będą dopisywane do pliku (jeśli plik już istnieje).
