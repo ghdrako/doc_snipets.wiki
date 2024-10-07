@@ -3,3 +3,4 @@
 * Andrzej Dragan
 
 * https://www.youtube.com/@paweguzik3685/featured
+* https://ilf.fizyka.pw.edu.pl/podrecznik/1/1/6
