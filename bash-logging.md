@@ -18,6 +18,34 @@ exec > >(tee -a "$log_file") 2>&1
    * `-a` oznacza, że dane będą dopisywane do pliku (jeśli plik już istnieje).
    *  `2>&1`: Przekierowuje standardowy błąd (stderr) do standardowego wyjścia (stdout), co oznacza, że zarówno błędy, jak i normalne komunikaty będą zapisywane do tego samego pliku logu.
 
+#### Logging to file and system log
+```
+#!/bin/bash
+
+LOG_TAG="MyScript"
+LOG_FILE="/var/log/myscript.log"
+
+log_message() {
+    local message="$1"
+    echo "$(date +'%Y-%m-%d %H:%M:%S') $message" | tee -a "$LOG_FILE" | logger -t "$LOG_TAG"
+}
+
+log_message "Script execution started."
+
+# Script operations...
+
+log_message "Script execution completed."
+```
+
+```
+sudo journalctl --since "24 hours ago"
+sudo journalctl --since "24 hours ago" --follow  # --follow: Aby na bieżąco śledzić nowe wpisy w logach
+sudo journalctl -u my_service.service --since "24 hours ago" # -u <unit>: Aby wyświetlić logi dla konkretnej usługi (np. my_service.service)
+sudo journalctl --since "24 hours ago" -n 100  # -n <number>: Aby ograniczyć liczbę wyświetlanych wpisów, możesz użyć opcji -n
+```
+
+
+
 
 
 #### Log function
