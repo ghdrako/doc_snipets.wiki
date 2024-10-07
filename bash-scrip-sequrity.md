@@ -55,6 +55,54 @@ safe_filename=$(echo "$filename" | tr -cd '[:alnum:]._-')
 
 echo "Sanitized filename: $safe_filename"
 ```
+The 'tr' command is used to remove any characters from the input filename that are not alphanumeric, dots,underscores, or hyphens, ensuring the filename is safe to use.
+
+4. Combining Validation and Sanitization
+```
+#!/bin/bash
+
+valid_username_regex="^[a-zA-Z0-9]{1,32}$"
+
+read -p "Enter username: " username
+read -p "Enter filename: " filename
+
+# Check if username is valid
+if [[ $username =~ $valid_username_regex ]]; then
+    echo "Username is valid."
+else
+    echo "Invalid username. Please enter a valid alphanumeric username."
+    exit 1
+fi
+
+# Sanitize filename input
+safe_filename=$(echo "$filename" | tr -cd '[:alnum:]._-')
+echo "Sanitized filename: $safe_filename"
+
+```
+5. Avoiding Command Injection
+```
+#!/bin/bash
+
+# Read user input
+read -p "Enter directory name: " dir
+
+# Validate directory name
+if [[ $dir =~ ^[a-zA-Z0-9_-]+$ ]]; then
+    echo "Valid directory name."
+else
+    echo "Invalid directory name."
+    exit 1
+fi
+
+# Safely create a directory
+mkdir -- "$dir"
+```
+The ‘–‘ in the ‘mkdir‘ command ensures that arguments following it
+are treated as operands even if they begin with a ‘-‘. This guards
+against filenames that might appear as options.
+
+ za pomocą mkdir -- "$dir", zapewniając bezpieczeństwo w przypadku, gdy nazwa zaczyna się od myślnika.
+
 
 
 
