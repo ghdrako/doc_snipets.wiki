@@ -19,6 +19,7 @@ exec > >(tee -a "$log_file") 2>&1
    *  `2>&1`: Przekierowuje standardowy błąd (stderr) do standardowego wyjścia (stdout), co oznacza, że zarówno błędy, jak i normalne komunikaty będą zapisywane do tego samego pliku logu.
 
 #### Logging to file and system log
+Usage of the `logger` command sends messages to the syslog system within the script execution
 ```
 #!/bin/bash
 
