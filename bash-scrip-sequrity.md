@@ -1,0 +1,76 @@
+### Securing input
+ the script checks if the input is non-empty and
+contains only valid characters (alphanumeric characters,
+underscores, hyphens, and dots). Quoting the variable expansion
+ensures that special characters do not break out of the intended
+context.
+```
+#!/bin/bash
+
+echo "Enter the filename to delete:"
+read filename
+
+if [[ -n $filename && $filename =~ ^[A-Za-z0-9._-]+$ ]]; then
+    rm "$filename"
+else
+    echo "Invalid filename."
+fi
+
+```
+
+### managing sensitive data
+sensitive data such as passwords, API keys, and personal information
+
+Restrictive permission
+```
+chmod 700 script.sh
+```
+
+###  Security vulnerabilities
+
+#### Command Injection Attacks
+If user inputs are
+not validated and sanitized appropriately, an attacker can inject
+malicious commands, potentially gaining unauthorized access to the
+system or executing harmful operations.
+
+```
+#!/bin/bash
+
+echo "Enter filename:"
+read filename
+
+if [[ -f "$filename" ]]; then
+    cat "$filename"
+else
+    echo "File does not exist."
+fi
+```
+ the `-f` test ensures the input is a valid file.
+
+### Race condition
+Safe a script checks for the existence of a file before creating it using flock
+
+```
+#!/bin/bash
+
+(
+    flock -n 200 || exit 1
+
+    if [[ ! -e /tmp/myfile ]]; then
+        touch /tmp/myfile
+    fi
+) 200>/tmp/myfile.lock
+```
+In this script, flock ensures that the operations on /tmp/myfile are atomic, preventing race conditions.
+
+Blokada pliku:
+* Skrypt otacza swoją główną logikę blokadą pliku. Korzysta z polecenia flock -n 200, gdzie 200 to numer deskryptora pliku, który jest używany do blokady.
+* Opcja `-n` oznacza, że jeśli nie uda się zablokować pliku (np. ponieważ inny proces już go zablokował), skrypt natychmiast zakończy się (exit 1), zamiast czekać na zwolnienie blokady.
+
+Sprawdzanie istnienia pliku:
+* Skrypt sprawdza, czy plik /tmp/myfile istnieje przy pomocy warunku [[ ! -e /tmp/myfile ]].
+* Jeśli plik nie istnieje, tworzy go poleceniem touch /tmp/myfile.
+
+Blokowanie pliku na deskryptorze 200:
+* Deskryptor 200 jest powiązany z plikiem blokady /tmp/myfile.lock. Dzięki temu tylko jeden proces może mieć dostęp do tego pliku na raz.
