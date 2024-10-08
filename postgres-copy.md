@@ -1,3 +1,5 @@
+* https://www.postgresql.org/docs/current/sql-copy.html
+
 ## Copy
 ```
 psql -U postgres -d mydb -c "COPY customers TO 'customers.csv' CSV HEADER;"
