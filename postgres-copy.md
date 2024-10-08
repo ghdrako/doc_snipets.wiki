@@ -1,5 +1,20 @@
 * https://www.postgresql.org/docs/current/sql-copy.html
 
+### \copy
+```
+\copy { table | ( query ) } { from | to } { 'filename' } [ [ with ] ( option [, ...] ) ]
+```
+`WITH DELIMITER ',' CSV HEADER;` – Specifying that this file’s delimiter will be a comma and that it does contain a header.
+
+
+ `-c` option to supply a command to psql
+```
+psql -c "\copy sample FROM '/home/MyUser/data/TableName.csv' WITH (FORMAT CSV)"
+psql -c "\copy sample FROM /home/MyUser/data/TableName.csv WITH (DELIMITER ',')"
+```
+
+
+
 ## Copy
 ```
 psql -U postgres -d mydb -c "COPY customers TO 'customers.csv' CSV HEADER;"
