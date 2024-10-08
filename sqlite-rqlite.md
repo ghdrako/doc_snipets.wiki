@@ -28,3 +28,5 @@
 * https://www.sqlite.org/dbstat.html
 #### Commit
 * https://www.sqlite.org/atomiccommit.html
+### internals
+* Btree index https://www.sqlite.org/src/artifact/620ab4c7235f4357
