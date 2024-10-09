@@ -102,7 +102,42 @@ a=$( expr 10 - 3 )
 echo $a # 7
 ```
 
+### let
+let evaluates the expression in a manner similar to the double parentheses syntax
+```
+# Perform addition
+let result=5+3
+echo $result
+# Output: 8
+
+# Perform multiplication
+let result=10*2
+echo $result
+# Output: 20
+
+# Initialize value
+value=0
+
+# Increment value by 1
+let value++
+echo $value
+# Output: 1
+
+# Decrement value by 1
+let value--
+echo $value
+# Output: 0
+```
 ### BC
+The shell natively handles only integer arithmetic. For floating-point
+operations, bc (Basic Calculator)
+```
+# Perform division with two decimal places
+result=$(echo "scale=2; 5 / 3" | bc)
+echo $result
+# Output: 1.66
+```
+By setting the scale parameter, we can specify the number of decimal places.
 ```
 echo "12+5" | bc
 echo "10^2" | bc
