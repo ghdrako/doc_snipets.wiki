@@ -34,6 +34,9 @@ source ~/.profile
 running the ``$SHELL -l`` command would "apply" those changes. Running ``source ~/.profile`` would do so similarly without starting a new shell, except any variables or functions in your config that are not overwritten will remain set as they were initially.
 
 ### Variables
+Case Sensitivity: Variable names in shell scripts are case-sensitive.
+This means that VAR and var are considered two distinct variables.
+
 Variables in shell scripting can be categorized
 into two main types:
 * shell (local) variables and
