@@ -3,6 +3,8 @@
 * https://www.oxfordlearnersdictionaries.com/text-checker/ - wkejamy text i koloruje na jaki poziomie jest dane slowko
 * https://www.nytimes.com/column/learning-word-of-the-day
 ----
+### ksiazki
+* https://bilinguator.com/pl/search?select-lingua1=en&select-lingua2=pl
 #### artykuly
 * https://www.newsinlevels.com/
 * https://breakingnewsenglish.com/
