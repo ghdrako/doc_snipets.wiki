@@ -14,3 +14,16 @@ if [ "$CURRENT_USAGE" -gt "$THRESHOLD" ]; then
     # Send an alert (this can be customized to send an email or other notification)
 fi
 ```
+#### User Account Check
+```
+#!/bin/bash
+
+# Define the number of days of inactivity
+DAYS_INACTIVE=30
+
+# Find and list user accounts with last login older than the specified number of days
+echo "Listing user accounts inactive for more than $DAYS_INACTIVE days..."
+
+# List users who have not logged in for more than DAYS_INACTIVE days
+lastlog -b "$DAYS_INACTIVE"
+````
