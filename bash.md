@@ -57,6 +57,24 @@ export variable_name
 ```
 The variable name would now be accessible in any child processes
 of the current shell session.
+
+### Multiline variables
+To correctly handle multi-line strings, use a combination of single quotes for literal strings or double
+quotes with embedded variables and escape sequences
+```
+#!/bin/bash
+
+# Define multi-line text
+multi_line_text="
+This is line one.
+This is line two, and this is line three.
+"
+
+# Echo the multi-line text
+echo "$multi_line_text"
+
+```
+
 ### Built-in variables:
 Parameter Name | Usage | Description
 -- | -- | --
