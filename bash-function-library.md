@@ -119,3 +119,37 @@ math_add() {
 # Function: math_subtract
 # Subtracts the second number from the
 ```
+### Check dependency
+```
+#!/bin/bash
+
+# math_utils.sh
+# Provides basic mathematical operations and dependency checks
+
+# Function: check_dependency
+# Checks if a command exists
+# Usage: check_dependency command
+check_dependency() {
+    command -v "$1" &>/dev/null
+}
+
+# Function: math_divide
+# Divides the first number by the second
+# Usage: math_divide num1 num2
+math_divide() {
+    local num1=$1
+    local num2=$2
+    
+    if ! check_dependency "bc"; then
+        echo "Error: bc is not installed." >&2
+        return 1
+    fi
+    
+    if [ "$num2" -eq 0 ]; then
+        echo "Error: Division by zero is not allowed." >&2
+        return 1
+    fi
+
+    echo "scale=2; $num1 / $num2" | bc
+}
+```
