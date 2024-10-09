@@ -7,3 +7,6 @@
 
 #### Distributed system
 * https://www.youtube.com/watch?v=R2Aa4PivG0g
+
+#### testing
+* https://matklad.github.io/2021/05/31/how-to-test.html
