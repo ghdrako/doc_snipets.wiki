@@ -4,7 +4,8 @@ The shell allows arithmetic expressions to be evaluated, as one of the
 * the let builtin, or 
 * the -i option to the declare builtin. 
 
-
+### shell expansions -  double parentheses syntax
+A more modern and convenient way to perform arithmetic operations is using the double parentheses syntax.
 _Arithmetic expansion_ allows the evaluation of an arithmetic expression and the substitution of the result. The format for arithmetic expansion is:
 ```
 $(( expression ))
@@ -14,6 +15,35 @@ $(( expression ))
 a=5
 b=7
 c=$((a+b))
+
+# Perform addition
+result=$((5 + 3))
+echo $result
+# Output: 8
+
+# Perform multiplication
+result=$((10 * 2))
+echo $result
+# Output: 20
+
+# Perform arithmetic operation with precedence
+result=$((1 + 2 * 3))
+echo $result
+# Output: 7
+
+
+# Initialize value
+value=0
+
+# Increment value by 1
+((value++))
+echo $value
+# Output: 1
+
+# Decrement value by 1
+((value--))
+echo $value
+# Output: 0
 ```
 ## Aritmetics
 ```
@@ -49,7 +79,19 @@ dist=$(( dist * 4 ))
 if (( OTHERVAL * 10 <= VAL / 5 )) ; then ...
 ```
 ### EXPR
+The expr command evaluates expressions and prints the result.
 Basic arithmetic using expr
+```
+# Perform addition
+result=$(expr 5 + 3)
+echo $result
+# Output: 8
+
+# Perform multiplication (escape the asterisk)
+result=$(expr 10 \* 2)
+echo $result
+# Output: 20
+```
 ```
 expr 5 + 4
 expr "5 + 4"
