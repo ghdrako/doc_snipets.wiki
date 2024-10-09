@@ -27,3 +27,21 @@ echo "Listing user accounts inactive for more than $DAYS_INACTIVE days..."
 # List users who have not logged in for more than DAYS_INACTIVE days
 lastlog -b "$DAYS_INACTIVE"
 ````
+
+```
+#!/bin/bash
+
+# Define the URL to get the JSON data
+url="http://api.example.com/data"
+
+# Fetch the JSON data
+json_data=$(curl -s "$url")
+
+# Extract specific fields using jq
+name=$(echo "$json_data" | jq -r '.name')
+version=$(echo "$json_data" | jq -r '.version')
+
+# Display the extracted fields
+echo "Name: $name"
+echo "Version: $version"
+```
