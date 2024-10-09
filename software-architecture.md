@@ -1,0 +1,9 @@
+* https://www.youtube.com/watch?v=rX0ItVEVjHc
+* https://www.youtube.com/watch?v=_muY4HjSqVw
+
+#### Data Orjented Design
+* https://www.dataorienteddesign.com/dodbook/
+* https://www.youtube.com/watch?v=rX0ItVEVjHc
+
+#### Distributed system
+* https://www.youtube.com/watch?v=R2Aa4PivG0g
