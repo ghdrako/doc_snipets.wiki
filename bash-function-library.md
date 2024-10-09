@@ -58,7 +58,14 @@ count_vowels() {
 }
 
 ```
-usage 
+#### Using library
+To source a library file, we use the `source` command or the shorthand `.` operator. The syntax is straightforward:
+```
+source /path/to/library.sh
+# or equivalently
+. /path/to/library.sh
+```
+Example
 ```
 #!/bin/bash
 
