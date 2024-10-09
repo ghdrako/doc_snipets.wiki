@@ -147,6 +147,7 @@ Brace expansion is performed before any other expansions, and any characters spe
 
 
 ### Command expansion / substitution
+Command substitution can be performed using either backticks  or the `$()` syntax.
 ```
 mkdir textfiles
 cp `ls *txt` textfiles
@@ -157,7 +158,7 @@ rm `cat remove_list.txt`
 # Make dir and copy files
 mkdir *sh $HOME/backup-shell-scripts  
 ```
-alternatively
+Prefered modern way:
 ```
 current_date=$(date)
 ```
