@@ -156,3 +156,8 @@ rm `cat remove_list.txt`
 
 # Make dir and copy files
 mkdir *sh $HOME/backup-shell-scripts  
+```
+alternatively
+```
+current_date=$(date)
+```
