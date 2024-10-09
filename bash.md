@@ -33,6 +33,30 @@ source ~/.profile
 ```
 running the ``$SHELL -l`` command would "apply" those changes. Running ``source ~/.profile`` would do so similarly without starting a new shell, except any variables or functions in your config that are not overwritten will remain set as they were initially.
 
+### Variables
+Variables in shell scripting can be categorized
+into two main types:
+* shell (local) variables and
+* environment variables.
+
+Shell (Local) Variables: These variables are defined within the
+context of a shell and are only accessible within the shell session
+where they were created. They remain in existence for the duration
+of the shell session or until explicitly unset.
+
+Environment Variables: These variables are inherited by any child
+processes or subshells spawned from the original shell session. They
+provide a means to influence the behavior of these child processes
+and stand as a means for communication between the different
+processes.
+
+To promote a local variable to an environment variable, the export
+command is used.
+```
+export variable_name
+```
+The variable name would now be accessible in any child processes
+of the current shell session.
 ### Built-in variables:
 Parameter Name | Usage | Description
 -- | -- | --
