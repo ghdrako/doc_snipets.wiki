@@ -71,7 +71,9 @@ gcloud auth revoke serviceaccount@testproject.iam.gserviceaccount.com
 ```
 gcloud auth revoke --all
 ```
-
+```
+gcloud config set account serviceaccount@testproject.iam.gserviceaccount.com
+```
 
 
 ### Inpersonate service accout  - use service account when we don't have key
