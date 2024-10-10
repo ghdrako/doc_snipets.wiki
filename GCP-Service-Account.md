@@ -63,8 +63,14 @@ gcloud iam service-accounts keys delete KEY_ID --iam-account=SERVICE_ACCOUNT # d
 gcloud auth activate-service-account <service-accout-name> --key-file=key.json
 gcloud auth list
 ```
+###
+```
+gcloud auth revoke serviceaccount@testproject.iam.gserviceaccount.com
+```
 
-
+```
+gcloud auth revoke --all
+```
 
 
 
