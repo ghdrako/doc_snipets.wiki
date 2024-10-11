@@ -5,3 +5,4 @@
 
 #### Install
 * https://www.youtube.com/watch?app=desktop&v=_9yem5dJt2E
+* https://www.sfml-dev.org/tutorials/2.6/start-vc.php
