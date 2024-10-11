@@ -21,7 +21,7 @@ oracle | postgresql | desc
 `STRING_AGG` | `LISTAGG` | f. analityczna
 `::` or function `CAST`  `selet '123':INTEGER;`| `selet cast('123' as number) from dual;`| rzutowanie typow
 `LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wynikow zapytan
-`ALTER TABLE table_name RENAME TO new_table_name;` | `ALTER TABLE table_name RENAME TO new_table_name;' | rename table
+`ALTER TABLE table_name RENAME TO new_table_name;` | `ALTER TABLE table_name RENAME TO new_table_name;' `alter table ebk.jeden rename to temp_jeden;`| rename table
 
 #### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
