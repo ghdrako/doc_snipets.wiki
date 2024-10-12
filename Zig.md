@@ -3,7 +3,15 @@
 * https://jstrieb.github.io/posts/c-reflection-zig/
 * https://github.com/ratfactor/ziglings
 
+* https://pedropark99.github.io/zig-book/
 * https://ziglearn.org/chapter-0/
+
+
+* Zig Language Reference: https://ziglang.org/documentation/master/;
+* Zig Standard Library Reference: https://ziglang.org/documentation/master/std/;
+* Zig Guide: https://zig.guide/;
+* Karl Seguin Blog: https://www.openmymind.net/;
+
 
 #### memory allocators
 * https://www.youtube.com/watch?v=vHWiDx_l4V0&ab_channel=ZigSHOWTIME
