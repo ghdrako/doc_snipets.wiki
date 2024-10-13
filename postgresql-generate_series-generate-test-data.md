@@ -1,3 +1,37 @@
+```
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    firstname VARCHAR(100) NOT NULL,
+    lastname VARCHAR(100) NOT NULL
+);
+
+--generate 1 million random users
+
+postgres=# DO $$
+DECLARE
+    i INT;
+    user_email TEXT; 
+    firstname TEXT;
+    lastname TEXT;
+BEGIN
+    FOR i IN 1..1000000 LOOP
+        -- Generate random first and last names
+        firstname := LOWER(SUBSTRING(md5(random()::text), 1, 8));  -- 8-character random string
+        lastname := LOWER(SUBSTRING(md5(random()::text), 1, 8));   
+
+        -- Generate random email
+        user_email := LOWER(SUBSTRING(md5(random()::text), 1, 8)) || '@example.com';
+
+        -- Insert the generated email, first name, and last name, and skip duplicates
+        INSERT INTO users (email, firstname, lastname)
+        VALUES (user_email, firstname, lastname)
+        ON CONFLICT (email) DO NOTHING;  
+    END LOOP;
+END $$;
+
+
+```
 * https://www.timescale.com/blog/how-to-create-lots-of-sample-time-series-data-with-postgresql-generate_series/
 * https://www.timescale.com/blog/generating-more-realistic-sample-time-series-data-with-postgresql-generate_series/
  
