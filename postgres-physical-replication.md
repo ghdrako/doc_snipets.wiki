@@ -20,6 +20,8 @@ Default value `` wal_level=replica`` is for physical replication and `` wal_leve
 #### Streaming replication
 The idea behind streaming replication is to copy the WAL files from the primary server to another (replica) server.
 
+Streaming replication works by continuously transferring Write-Ahead Log (WAL) data from the primary server to the standby server in real-time, keeping the standby's database nearly identical to the primary.
+
 The replica server will be in a state of continuous recovery, and it continuously executes the WAL
 that is passed by the primary machine; this way, the replica machine binarily replicates the data
 of the primary machine through the WAL.
