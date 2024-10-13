@@ -214,7 +214,7 @@ The WAL file name is in the format TTTTTTTTXXXXXXXXYYYYYYYY. Here 'T' is the tim
 SELECT pg_switch_wal()
 ```
 
-#### WAL
+#### WAL Structure
 ```
 pg_waldump /var/lib/postgresql/data/pg_wal/000000010000000000000001
 ```
