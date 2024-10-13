@@ -84,6 +84,11 @@ pg_restore -d "sslmode=verify-ca sslrootcert=server-ca.pem sslcert=client-cert.p
 ```
 zcat dumpfile.gz | pg_restore -d db_name
 ```
+```
+pg_dump -U username -d database_name | gzip > backup_file.sql.gz
+gunzip -c backup_file.sql.gz | pg_restore -U username -d database_name
+```
+
 
 #### Performance
 PG_RESTORE | always use tuning for `postgres.conf` and format-directory and `-j` options
@@ -99,7 +104,3 @@ max_wal_size = 4GB
 time pg_restore -j 8 --format=d -C -d postgres /tmp/newout.dir/
 ```
 
-```
-pg_dump -U username -d database_name | gzip > backup_file.sql.gz
-gunzip -c backup_file.sql.gz | pg_restore -U username -d database_name
-```
