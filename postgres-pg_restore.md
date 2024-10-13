@@ -104,3 +104,7 @@ max_wal_size = 4GB
 time pg_restore -j 8 --format=d -C -d postgres /tmp/newout.dir/
 ```
 
+restore from a custom-format file with multiple jobs running in parallel:
+```
+pg_restore -U username -d database_name -j 4 backup_file.custom
+```
