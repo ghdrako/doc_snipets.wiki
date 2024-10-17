@@ -80,6 +80,7 @@ monitor_long_running_queries.sh:
 
 #### Monitoring progres operations
 * https://www.postgresql.org/docs/current/progress-reporting.html
+
 operation | view
 --------  | ------
 ANALYZE  | pg_stat_progress_analyze
