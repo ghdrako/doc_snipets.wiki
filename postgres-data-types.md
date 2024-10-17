@@ -1,4 +1,6 @@
 * https://www.postgresql.org/docs/current/datatype.html
+* https://tableplus.com/blog/2018/06/postgresql-data-types.html
+* http://www.cheat-sheets.org/saved-copy/postgresql-cheat-sheet.pdf
 
 #### Conversion types
 The CAST operator is especially useful when working with complex data types, such as arrays and JSON objects.
