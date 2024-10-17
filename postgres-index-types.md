@@ -1,4 +1,5 @@
 * https://www.postgresql.org/docs/current/indexes.html
+* https://www.youtube.com/playlist?list=PLWhC0zeznqkla9TwsihDz--n5c0Ik6YgS
 
 #### Index types
 * **Balanced Tree (B-Tree)** -  default index PostgreSQL uses. Along with _equal-to(=)_ BTREE works well with the below operators as well:
