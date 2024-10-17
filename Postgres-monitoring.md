@@ -77,3 +77,14 @@ monitor_long_running_queries.sh:
  # Log queries exceeding the threshold
  psql -U your_username -d your_database -c "SELECT * FROM pg_stat_activity WHERE state = 'active' AND now() - pg_stat_activity.query_start >= interval '$THRESHOLD seconds';" >> /path/to/long_running_queries.log
 ```
+
+#### Monitoring progres operations
+* https://www.postgresql.org/docs/current/progress-reporting.html
+operation | view
+--------  | ------
+ANALYZE  | pg_stat_progress_analyze
+CLUSTER or VACUUM FULL |  pg_stat_progress_cluster
+COPY | pg_stat_progress_copy
+CREATE INDEX or REINDEX | pg_stat_progress_create_index
+VACUUM | pg_stat_progress_vacuum
+pg_basebackup | pg_stat_progress_basebackup
