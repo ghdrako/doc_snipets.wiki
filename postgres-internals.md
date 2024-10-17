@@ -7,3 +7,6 @@
 
 ### BTree
 * https://github.com/postgres/postgres/blob/REL_12_STABLE/src/include/access/nbtree.h#L405-L423
+
+### LSN
+* https://pgpedia.info/l/LSN-log-sequence-number.html
