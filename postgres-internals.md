@@ -2,6 +2,9 @@
 * https://www.interdb.jp/pg/
 * https://www.postgresql.org/files/developer/tour.pdf (old)
 * https://momjian.us/main/writings/pgsql/internalpics.pdf
+* https://patshaughnessy.net/2014/10/13/following-a-select-statement-through-postgres-internals
+* https://patshaughnessy.net/2014/11/11/discovering-the-computer-science-behind-postgres-indexes
+
 #### Docs
 * https://www.postgresql.org/docs/current/internals.html
 * https://www.postgresql.org/docs/current/wal-internals.html
