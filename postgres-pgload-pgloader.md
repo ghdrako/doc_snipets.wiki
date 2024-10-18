@@ -1,4 +1,5 @@
 * https://pgloader.io/
+* https://pgloader.readthedocs.io/en/latest/
 
 pgLoader is a highly efficient and flexible data migration tool that simplifies the process of transferring data into PostgreSQL from a wide range of sources, including other databases (such as MySQL or SQLite), CSV files, and other structured formats. One of pgLoader's strengths is its ability to automate tasks such as schema discovery, data type conversion, and even index creation, making it an indispensable tool for database administrators and developers handling migrations.
 
