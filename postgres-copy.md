@@ -1,5 +1,18 @@
 * https://www.postgresql.org/docs/current/sql-copy.html
 
+```
+ [ [ WITH ] 
+          [ BINARY ]
+          [ OIDS ]
+          [ DELIMITER [ AS ] 'delimiter' ]
+          [ NULL [ AS ] 'null string' ]
+          [ CSV [ HEADER ]
+                [ QUOTE [ AS ] 'quote' ] 
+                [ ESCAPE [ AS ] 'escape' ]
+                [ FORCE QUOTE column [, ...] ]
+```
+
+
 ### \copy
 ```
 \copy { table | ( query ) } { from | to } { 'filename' } [ [ with ] ( option [, ...] ) ]
