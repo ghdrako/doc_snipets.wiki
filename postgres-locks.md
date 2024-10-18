@@ -3,7 +3,29 @@
 
 #### DDL locks and timout
 * https://xata.io/blog/migrations-and-exclusive-locks
+```
+SELECT *, pg_sleep(30) FROM users; -- simulate a long-running query that acquires an ACCESS SHARE lock on the users table
+ALTER TABLE users ADD COLUMN AGE integer --  DDL statement blocks while trying to acquire an ACCESS EXCLUSIVE lock on the same table
+```
+This ALTER TABLE statement attempts to acquire an ACCESS EXCLUSIVE lock on the users table but is unable to do so until the SELECT statement completes and releases its ACCESS SHARE lock.
 
+The problem is that any other statements that require a lock on the users table are now queued behind this ALTER TABLE statement, including other SELECT statements that only require ACCESS SHARE locks.
+
+This means that the table is effectively blocked for reads and writes until the ALTER TABLE statement completes. SELECTs and UPDATEs will queue up behind it, unable to execute. If there is a long-running query that prevents the ALTER TABLE from acquiring the lock, then reads and writes will be blocked for the duration of that query.
+
+To identify this we can use the pg_blocking_pids function in combination with pg_backend_pid to find the process ID of the blocked processes. 
+
+Solution
+
+Postgres provides the lock_timeout setting to control how long statements should wait to acquire locks before giving up.
+
+By setting a lock_timeout on the ALTER TABLE statement it's possible to prevent other queries from queueing behind it for an unacceptable length of time
+```
+SET lock_timeout TO '1000ms'
+
+ALTER TABLE users ADD COLUMN age INTEGER
+```
+DDL statements in migration sessions should always set lock_timeout to an appropriate value for the application; values of less than 2 seconds are common. This ensures that reads and writes won't queue behind a blocked DDL statement and cause application downtime.
 
 ### Locks
 ```
