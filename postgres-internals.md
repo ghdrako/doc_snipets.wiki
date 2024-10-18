@@ -8,6 +8,7 @@
 #### Docs
 * https://www.postgresql.org/docs/current/internals.html
 * https://www.postgresql.org/docs/current/wal-internals.html
+* https://www.fullstackpython.com/postgresql.html
 
 ### BTree
 * https://github.com/postgres/postgres/blob/REL_12_STABLE/src/include/access/nbtree.h#L405-L423
