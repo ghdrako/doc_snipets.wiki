@@ -1,3 +1,5 @@
+* https://postgresql.itversity.com/05_partitioning_tables_and_indexes/03_list_partitioning.html
+
  PostgreSQL does not support join between partition-leafs and non-partition tables before merging.
 
 * https://www.postgresql.org/docs/current/ddl-partitioning.html
