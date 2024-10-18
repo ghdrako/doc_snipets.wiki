@@ -6,6 +6,7 @@
 ```
 `WITH DELIMITER ',' CSV HEADER;` – Specifying that this file’s delimiter will be a comma and that it does contain a header.
 
+`WITH CSV DELIMITER ',' NULL '' ESCAPE'\'` - spacje sa traktowane jako null np gdy ladujemy do pola typu data CSV jest potrzebne bo mozna uzyc ESCAPE aby \ nie byl traktowany jako znak secjalny inaczej \; nie bedzie separatorem
 
  `-c` option to supply a command to psql
 ```
