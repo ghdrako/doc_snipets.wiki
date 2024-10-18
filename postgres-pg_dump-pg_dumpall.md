@@ -134,10 +134,11 @@ $ pg_dump -Fc mydb > db.dump
 
 # To dump a database into a directory-format archive:
 $ pg_dump -Fd mydb -f dumpdir
+```
 
 
-
-#### Dump in parallel
+#### Dump in parallel - performance - only directory-format
+```
 # To dump a database into a directory-format archive in parallel with 5 worker jobs:
 $ pg_dump -Fd mydb -j 5 -f dumpdi
 
