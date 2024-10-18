@@ -7,6 +7,7 @@
 The key difference between pg_dump and pg_dumpall is that pg_dumpall includes cluster-level objects like user roles and permissions while pg_dump focuses on a single database. 
 
 ### pg_dump
+* global objects such as roles and tablespaces are **excluded** from the dump
 ```
 pg_dump -Fc | gzip -9 -c > dumpfile.gz
 ```
