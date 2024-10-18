@@ -101,6 +101,7 @@ pg_restore \
 
 
 #### Using gcloud sql import/export
+* https://cloud.google.com/sql/docs/postgres/import-export/import-export-sql#gcloud
 **The export sql command does not contain triggers or stored procedures, but does contain views**. To export triggers and/or stored procedures, use the [pg_dump](https://www.postgresql.org/docs/current/static/app-pgdump.html) tool.
 
 ```
