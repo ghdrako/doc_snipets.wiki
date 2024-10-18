@@ -15,6 +15,15 @@ A tree object represents one level of directory information. It records blob ide
 * Commits
 A commit object holds metadata for each change introduced into the repository, including the author, committer, commit date, and log message. Each commit points to a tree object that captures, in one complete snapshot, the state of the repository at the time the commit was performed. The initial commit, or root commit, has no parent. Most commits have one commit parent, although later in the book we explain how a commit can reference more than one parent.
 
+```
+git log # get commit id  - 40 characters
+git cat-file -p <commit id> # get directory id
+git cat-file -p <directory id> # get files id - blob id
+git cat-file -p <file id> # show file content
+```
+
+
+
 * Tags
 A tag object assigns an arbitrary yet presumably human readable name to a specific object, usually a commit. 
 
