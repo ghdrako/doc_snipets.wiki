@@ -1,0 +1,1 @@
+* https://pgcopydb.readthedocs.io/en/latest/
