@@ -85,3 +85,12 @@ DuckDB is optimized for read operations and can also perform updates in a transa
 DuckDB has a vectorized query engine, enabling small batches of data to be analyzed simultaneously via processors supporting SIMD (Simultaneous Instruction on Multiple Data). These small batches are optimized for locality to the CPU, utilizing the L1/L2/L3 caches which have the lowest latency, as opposed to only using main memory.
 
 The SQL engine is extremely thoroughly tested and aims to support PostgreSQL-style SQL, along with some special analytical functions and custom syntax that’s helpful for analysts. You get [window functions](https://duckdb.org/docs/sql/window_functions), [statistical sampling](https://duckdb.org/docs/sql/samples), a good [math library](https://duckdb.org/docs/sql/functions/numeric), and even support for [working with nested data](https://duckdb.org/docs/sql/functions/nested).
+
+
+
+### Using duckdb to transfer data tp ostgresql
+To import from a Salesforce Bulk Export CSV (for example) into a postgres table is a few lines of SQL
+
+``` INSERT INTO pgdb.accounts ( id, created_at, updated_at ) SELECT "Id", "CreatedDate"::TIMESTAMP, "UpdatedDate"::TIMESTAMP FROM read_csv('/path/to/file.csv') WHERE "Id" NOT IN (SELECT id FROM pgdb.accounts) ```
+
+The path can be in a cloud storage provider as well, which is really nice. You can do updates which join from the postgres db or the other CSV files (or a MySQL database) as well. The data transforms (casting to timestamp, uuid, etc.) have been super handy along with all the other SQL niceties that you get
