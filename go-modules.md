@@ -30,3 +30,8 @@ go mod edit --replace external_folder_module_name= ../pathItsLocated
 
 $ go mod edit -replace github.com/pselle/bar=/Users/pselle/Projects/bar
 ```
+
+go vet - kompilacja na sucho
+
+
+W dokumentacji biblioteki sa informacje jaka wersja biblioteka jaka ma podatnosc i ostrzega przed tym. Sumy kontrolne bibliotek w go serverze.
