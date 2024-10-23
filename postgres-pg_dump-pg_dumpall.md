@@ -6,8 +6,13 @@
 
 The key difference between pg_dump and pg_dumpall is that pg_dumpall includes cluster-level objects like user roles and permissions while pg_dump focuses on a single database. 
 
+Generally need to run `pg_dump` on each database individually, plus `pg_dumpall -g` to save all of your globals, plus back up any configuration files like pg_hba.conf or postgresql.conf that aren't saved by either pg_dump or by pg_dumpall.
+
 ### pg_dump
 * global objects such as roles and tablespaces are **excluded** from the dump
+
+
+
 ```
 pg_dump -Fc | gzip -9 -c > dumpfile.gz
 ```
@@ -15,6 +20,11 @@ pg_dump -Fc | gzip -9 -c > dumpfile.gz
 * [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
 
 Creating logical backups of your PostgreSQL database
+
+##### Cavits
+Backing up large databases with pg_dump can be very slow, and restoring them can be very slow, too. Because pg_dump holds an MVCC snapshot while it's running, the lengthy backup can be a problem not only in terms of resource utilization, but also because it could result in database bloat that you subsequently need to clean up with VACUUM or, if things get real bad, [maybe even with VACUUM FULL](https://rhaas.blogspot.com/2014/03/vacuum-full-doesnt-mean-vacuum-but.html).
+
+if you use pg_dump to dump a database and later try to restore that dump on a newer version of the database, you may get errors. If you take the dump using the version of pg_dump that matches the server version where you intend to restore, this problem shouldn't happen, but if you try to restore an existing, older dump on a new version, it can, and sometimes I ended up doing that, and having to manually adjust the dump to get it to restore.
 
 
 
