@@ -58,13 +58,14 @@ Min(0-59)
 0 2 * * sun  [ $(date +%d) -le 07 ] && /script/script.sh # execute on first sunday of every month
 0 */4 * * * /scripts/script.sh  # execute on every four hours
 ```
-Schedule a cron to execute on every 30 Seconds.
+#### Schedule a cron to execute on every 30 Seconds.
 
 To schedule a task to execute every 30 seconds is not possible by time parameters, But it can be done by schedule same cron twice as below.
 ```
 * * * * * /scripts/script.sh
 * * * * *  sleep 30; /scripts/script.sh
 ```
+#### Multiple tasks
 To configure multiple tasks with single cron, Can be done by separating tasks by the semicolon ( ; ).
 ```
 * * * * * /scripts/script.sh; /scripts/scrit2.sh
