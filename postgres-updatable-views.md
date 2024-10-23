@@ -28,6 +28,9 @@ PostgreSQL checks all nested view when we modify the data in the  table.
 * http://rhaas.blogspot.com/2012/03/security-barrier-views.html
 * https://www.postgresql.org/docs/current/rules-privileges.html
 
+Simple view are not safe to restrict access to data. Always use View with SECURITY BARRIER
+
+
 ```
 create table emp (name text, jobtitle text, department text);
 insert into emp values ('Robert Haas', 'Senior Database Architect', 'EnterpriseDB'), 
