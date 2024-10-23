@@ -66,9 +66,10 @@ To schedule a task to execute every 30 seconds is not possible by time parameter
 * * * * *  sleep 30; /scripts/script.sh
 ```
 #### Multiple tasks
-To configure multiple tasks with single cron, Can be done by separating tasks by the semicolon ( ; ).
+To configure multiple tasks with single cron, Can be done by separating tasks by the semicolon ( ; ) or (&&).
 ```
 * * * * * /scripts/script.sh; /scripts/scrit2.sh
+0 12 * * * /ścieżka/do/skrypt1.sh && /ścieżka/do/skrypt2.sh # Skrypt skrypt2.sh uruchomi się tylko wtedy, gdy skrypt1.sh zakończy się sukcesem (kod wyjścia 0).
 ```
 Schedule tasks to execute on yearly ( @yearly  timestamp is similar to “0 0 1 1 *”. It will execute a task on the first minute of every year
 ```
