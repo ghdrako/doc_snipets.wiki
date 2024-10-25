@@ -9,7 +9,21 @@
 
 The first point is that whatever you put in the ON (), must come first in the the ORDER By. 
 
-Jeśli nie zostanie podana klauzula order by pierwszy wiersz zostanie wybrany losowo. 
+**Jeśli nie zostanie podana klauzula order by pierwszy wiersz zostanie wybrany losowo.** Wiec w wiekszosci przypadkow dinstinct on nie ma sensu bez klauzuli order by.
+
+Wyswietli informację o najmniejszej fakturze dla każdego typu faktury 
+```
+SELECT DISTINCT ON (typ) *
+FROM faktury
+ORDER BY typ, kwota;
+```
+a jajwieksza
+```
+SELECT DISTINCT ON (typ) *
+FROM faktury
+ORDER BY typ, kwota DESC;
+```
+
 
 DISTINCT ON can be combined with ORDER BY. Leading expressions in ORDER BY must be in the set of expressions in DISTINCT ON, but you can rearrange order among those freely.
 
