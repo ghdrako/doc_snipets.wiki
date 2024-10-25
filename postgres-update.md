@@ -13,3 +13,14 @@ FROM pracownicy p
 WHERE pracownicy.nazwisko = 'Kowalski'
 AND p.nazwisko = 'Nowak';
 ```
+
+Opcjonalna klauzula RETURNING pozwala na zwrócenie poszczególnych kolumn lub całych rekordów
+które zostały zmodyfikowane
+```
+UPDATE pracownicy
+SET imie = p.imie
+FROM pracownicy p
+WHERE pracownicy.nazwisko = 'Kowalski'
+AND p.nazwisko = 'Sienkiewicz'
+RETURNING *;
+```
