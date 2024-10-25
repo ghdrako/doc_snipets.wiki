@@ -1,4 +1,6 @@
 * http://postgis.net/
+
+
 PostGIS dodaje dodatkowe typy (geometria, geografia, raster i inne) do bazy danych PostgreSQL.
 Dodaje również funkcje, operatory i rozszerzenia indeksów, które mają zastosowanie do tych typów
 przestrzennych. Te dodatkowe funkcje, operatory, powiązania indeksów i typy zwiększają moc bazy
