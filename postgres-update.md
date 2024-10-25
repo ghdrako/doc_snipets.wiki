@@ -1,0 +1,15 @@
+Są dwa sposoby modyfikacji danych w tabeli za pomocą wartości pobranych z innej tabeli. Pierwszy z
+nich to podzapytanie w klauzuli SET
+```
+UPDATE pracownicy
+SET imie = (select imie from pracownicy where nazwisko = 'Nowak')
+WHERE nazwisko = 'Kowalski';
+```
+Drugi sposób to użycie klauzuli FROM
+```
+UPDATE pracownicy
+SET imie = p.imie
+FROM pracownicy p
+WHERE pracownicy.nazwisko = 'Kowalski'
+AND p.nazwisko = 'Nowak';
+```
