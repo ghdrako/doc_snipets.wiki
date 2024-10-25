@@ -44,6 +44,10 @@ the first normal form; this means that all data of the same kind are held in the
 repeating groups are now only limited by the maximum number of possible rows in their own table.
 
 #### Second normal form
+2NF mowi ze każda tabela powinna przechowywać dane dotyczące tylko konkretnej klasy obiektów. Normalizując do 2NF, wydzielić należy zbiór atrybutów (kolumn) który jest zależny tylko od klucza głównego. Wszystkie atrybuty informacyjne (nie należące do klucza), muszą zawierać
+informacje o elementach tej konkretnej klasy (encji, tabeli) a nie żadnej innej. Kolumny opisujące inne obiekty, powinny trafić do właściwych encji (tabel) w których te obiekty będziemy przechowywać.
+
+
 In order to normalize a database into the second normal form, it should already be in 1NF and should have single-column primary key.
 
 ##### Identifying determinants
@@ -62,6 +66,8 @@ columns, retaining only the determinants to act as a foreign key used as a refer
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/078aaf60-bb84-4901-b280-c27c1c3f9f10)
 
 #### Third normal form (3NF)
+W 3NF kazda kolumna informacyjna nie należąca do klucza nie zależy też od innej kolumny informacyjnej, nie należącej do klucza. Czyli każdy niekluczowy argument jest bezpośrednio zależny tylko od klucza głównego a nie od innej kolumny. Np kolumny Kwota_netto,Kwota_brutto,Vat. Pole Kwota_brutto zalezy od Kwota_netto i Vat wiec moze zostac usunieta bez utraty informacji. Czesta łamie sie swiadomie 3NF w przypadku czasochlonych wyliczen zeby zaoszczedzic czas.
+
 For a database to be normalized into the third normal form, it should already
 be in 2NF and should have no transitive functional dependencies.
 
