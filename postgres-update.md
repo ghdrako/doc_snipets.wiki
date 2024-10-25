@@ -21,6 +21,6 @@ UPDATE pracownicy
 SET imie = p.imie
 FROM pracownicy p
 WHERE pracownicy.nazwisko = 'Kowalski'
-AND p.nazwisko = 'Sienkiewicz'
+AND p.nazwisko = 'Nowak'
 RETURNING *;
 ```
