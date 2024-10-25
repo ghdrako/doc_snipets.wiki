@@ -24,3 +24,14 @@ WHERE pracownicy.nazwisko = 'Kowalski'
 AND p.nazwisko = 'Nowak'
 RETURNING *;
 ```
+
+Jak w przypadku polecenia UPDATE są dwa sposoby na usuwanie danych w jednej tabeli z użyciem
+wartości w drugiej tabeli - użycie podzapytania w klauzuli WHERE lub użycie opcjonalnej klauzuli
+USING.
+```
+DELETE FROM pracownicy
+USING place
+WHERE place.stanowisko = pracownicy.stanowisko
+AND place.stawka < 4.5
+RETURNING *;
+```
