@@ -331,7 +331,7 @@ cd $DIR || { echo "cd to $DIR failed." ;  exit ; }
 ### IF structure
 ``[`` is a Bash builtin, while ``[[`` is a Bash keyword
 
-
+#### [...]
 
 ```
 if [ $Name != $USER ]
@@ -369,6 +369,19 @@ if [ "$Name" == "Daniya" ] || [ "$Name" == "Zach" ]
 then
     echo "This will run if $Name is Daniya OR Zach."
 fi
+
+#### [[ ... ]]
+`[[ ... ]]` is more robust than `[ ... ]` because it handles special characters
+and logical operators more gracefully. It avoids issues like word
+splitting and allows for advanced features such as regex-style pattern
+matching (==, !=). Unlike [ ... ], it does not require special quoting
+for variables containing spaces.
+
+`[[ ... ]]` is specific to Bash and not available in all shells. In POSIX-
+compliant scripts, `[ ... ]` should be used.Inside `[[ ... ]]`, pattern matching
+works without needing * to be quoted, whereas `[ ... ]` requires careful
+quoting to avoid globbing and expansion.
+
 
 # There is also the `=~` operator, which tests a string against a Regex pattern:
 Email=me@example.com
