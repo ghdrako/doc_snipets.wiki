@@ -1,3 +1,5 @@
+* https://github.com/ghdrako/doc_snipets/wiki/bash-rsync
+
 rsync
 Rsync umożliwia skopiowanie na inną maszynę kompletu katalogów, podkatalogów oraz plików zawartych w określonej ścieżce
 
