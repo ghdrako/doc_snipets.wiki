@@ -1,5 +1,11 @@
 * https://mywiki.wooledge.org/BashGuide/InputAndOutput
 
+Treat process output as a file so we dont't need use temp files
+```
+diff <(ls) <(ls -a)
+```
+
+
 Process Substitution operator, which comes in two forms: ``<(cmd)`` and ``>(cmd)``. It's a convenient way to get the benefits of temporary files or named pipes without having to create them yourself. Whenever you think you need a temporary file to do something, process substitution might be a better way to handle it.
 
 The ``>()`` form is relatively rare, and we won't cover it here, because it'll just confuse things. Once you understand how ``<()`` works, ``>()`` just does the same thing in reverse (writing instead of reading).
