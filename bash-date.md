@@ -1,6 +1,11 @@
+
+### -I[FMT], --iso-8601[=FMT]
+FMT='date' for date only (the default), 'hours', 'minutes', 'seconds', or 'ns' for date and time to the indicated precision.
 ```
 $ touch file-$(date -I)
 file-2024-10-28
+$ touch file-$(date -Iseconds)
+file-2024-10-28T22:09:07+01:00
 ```
 
 ### Date
