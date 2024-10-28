@@ -1,3 +1,7 @@
+```
+$ touch file-$(date -I)
+file-2024-10-28
+```
 * Bash 4.2 added printf %(datefmt)T
 * There are two special arguments, 
   * ``-1``, which means “now,” and 
