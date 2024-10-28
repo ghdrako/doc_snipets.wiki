@@ -2,6 +2,15 @@
 * http://redsymbol.net/articles/bash-exit-traps/
 
 
+Signal | Send
+------ | -----
+SIGINT | ctrl-c
+SIGTERM | kill
+SIGKILL | kill -9
+SIGHUP | kill -HUP  often interpreted as "reload config", e.g. by nginx
+
+SIGSTOP & SIGKILL canot be ignored
+
 ```
 trap [options] "[arguments]" [signals]
 ```
