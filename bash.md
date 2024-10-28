@@ -399,6 +399,22 @@ fi
 ```
 
 ```
+# check string pattern matching
+input="hello123"
+if [[ $input == hello* ]]; then
+echo "The input starts with 'hello'"
+else
+echo "The input does not start with 'hello'"
+fi
+```
+```
+number=10
+if [[ $number -gt 5 && $number -lt 20 ]]; then
+echo "The number is between 5 and 20"
+fi
+```
+
+```
 # Is the length of the variable zero? i.e., empty or null
 if [[ -z "$VAR" ]]; then
 echo empty
