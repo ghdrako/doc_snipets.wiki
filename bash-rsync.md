@@ -1,3 +1,5 @@
+* https://github.com/ghdrako/doc_snipets/wiki/linux-rsync
+
 #### Syntax
 The rsync utility expressions take the following form:
 ```
