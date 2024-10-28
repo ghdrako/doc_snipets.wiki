@@ -25,6 +25,11 @@ else
   # Optionally add logic to send an email or alert
 fi
 ```
+```
+cd /some/path && echo "Success" || echo "Failure"
+```
+
+
 Dependency checking
 ```
 #!/bin/bash
