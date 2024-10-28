@@ -25,3 +25,8 @@ switch to the service process instead of keeping the Bash script in
 memory.Why no return to script: Once the new process is started, the
 original script is completely replaced, so any commands after exec are
 not run.
+
+exec can also be used to redirect file descriptors, like exec > logfile.txt,
+which redirects standard output to a file.If no command is provided
+after exec, it can be used to redirect or manipulate input/output
+without replacing the current process.
