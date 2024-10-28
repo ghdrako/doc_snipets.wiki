@@ -131,6 +131,10 @@ echo $value
 
 ## Floating-point aritmetics
 
+In Bash, expressions like `$((1.5 + 2.3))` will throw an error because
+Bash does not support floating-point arithmetic natively. Instead, you
+must rely on external tools like `bc` and `awk`.
+
 ### BC
 The shell natively handles only integer arithmetic. For floating-point
 operations, bc (Basic Calculator)
