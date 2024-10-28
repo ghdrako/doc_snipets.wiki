@@ -1,3 +1,9 @@
+#### Documentation
+* https://tldp.org/guides.html
+* https://tldp.org/docs.html#howto
+* https://tldp.org/docs.html#faq
+* https://tldp.org/manpages/man.html
+
 Filesystem:
 * https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html
 
