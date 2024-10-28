@@ -2,6 +2,7 @@
 * https://devhints.io/bash
 * https://explainshell.com/
 
+* https://tldp.org/guides.html
 
 ##### Fix command
 shell built-in `fc` (fix command) will take you to a default text editor configured in the shell with the last command as the text. Edit it
