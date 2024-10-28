@@ -4,15 +4,15 @@ Within a repository, Git maintains two primary data structures, the object store
 The object store is designed to be efficiently copied during a clone operation as part of the mechanism that supports a fully distributed Version Control System. The index is transitory information, is private to a repository, and can be created or modified on demand as needed.
 
 #### Object Store
-Git places only four types of objects in the object store: the blobs, trees, commits, and tags. These four atomic objects form the foundation of Git’s higher level data structures.
+Git places only four types of objects in the object store: the** blobs, trees, commits, and tags**. These four atomic objects form the foundation of Git’s higher level data structures.
 
-* Blobs
+* **Blobs**
 Each version of a file is represented as a blob. Blob, a contraction of “binary large object,” is a term that’s commonly used in computing to refer to some variable or file that can contain any data and whose internal structure is ignored by the program. A blob is treated as being opaque. A blob holds a file’s data but does not contain any metadata about the file or even its name.
 
-* Trees
+* **Trees**
 A tree object represents one level of directory information. It records blob identifiers, path names, and a bit of metadata for all the files in one directory. It can also recursively reference other (sub)tree objects and thus build a complete hierarchy of files and subdirectories.
 
-* Commits
+* **Commits**
 A commit object holds metadata for each change introduced into the repository, including the author, committer, commit date, and log message. Each commit points to a tree object that captures, in one complete snapshot, the state of the repository at the time the commit was performed. The initial commit, or root commit, has no parent. Most commits have one commit parent, although later in the book we explain how a commit can reference more than one parent.
 
 ```
@@ -24,7 +24,7 @@ git cat-file -p <file id> # show file content
 
 
 
-* Tags
+* **Tags**
 A tag object assigns an arbitrary yet presumably human readable name to a specific object, usually a commit. 
 
 #### Index
