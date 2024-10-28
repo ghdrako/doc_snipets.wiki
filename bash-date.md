@@ -2,6 +2,33 @@
 $ touch file-$(date -I)
 file-2024-10-28
 ```
+
+### Date
+```
+
+date +%D # 04/02/17
+
+date +%Y-%m-%d # 2017-04-02
+
+date +%Y-%m-%d': '%A # 2017-04-02: Sunday
+
+dt=$(/bin/date +"%Y%m%d" -d "2 day ago")
+
+date +%Y:%m:%d -d "yesterday"
+
+ $(date +%Y:%m:%d -d "10 days ago") or $(date +%Y:%m:%d -d "10 day ago")
+ 
+ date --date='-1 day'
+ 
+ YESTERDAY=`TZ=GMT+24 date +%d-%m-%Y`;
+ echo $YESTERDAY;
+
+```
+
+
+
+
+
 * Bash 4.2 added printf %(datefmt)T
 * There are two special arguments, 
   * ``-1``, which means “now,” and 
