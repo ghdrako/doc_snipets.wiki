@@ -1,6 +1,7 @@
 * https://www.putorius.net/using-trap-to-exit-bash-scripts-cleanly.html
 * http://redsymbol.net/articles/bash-exit-traps/
 
+### Send signals
 
 Signal | Send
 ------ | -----
@@ -11,8 +12,18 @@ SIGHUP | kill -HUP  often interpreted as "reload config", e.g. by nginx
 
 SIGSTOP & SIGKILL canot be ignored
 
+### Trap signals
+
+Events you can trap
+* unix signal (INT,TERM etc)
+* script exiting (EXIT)
+* every line of code (DEBUG)
+* function returns (RETURN)
+
+
 ```
 trap [options] "[arguments]" [signals]
+trap command event
 ```
 **Arguments** are the commands trap executes upon detecting a signal. Unless the command is only one word, it should be enclosed with quotation marks `" "`. If the argument contains more than one command, separate them with a semicolon `;`.
 
@@ -26,7 +37,7 @@ pseudo-signal provided by bash, called `EXIT`, that you can [trap](http://www.gn
 
 ```
 cleanup() {
-  # do the cleanup
+  # do the cleanup in ex. rm -fr $TEMPDIR
 }
 
 trap cleanup EXIT
