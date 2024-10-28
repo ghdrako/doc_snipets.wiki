@@ -297,27 +297,6 @@ grep "^foo.*bar$" file.txt | grep -v "baz"
 fgrep "foobar" file.txt
 
 ```
-### Date
-```
-
-date +%D # 04/02/17
-
-date +%Y-%m-%d # 2017-04-02
-
-date +%Y-%m-%d': '%A # 2017-04-02: Sunday
-
-dt=$(/bin/date +"%Y%m%d" -d "2 day ago")
-
-date +%Y:%m:%d -d "yesterday"
-
- $(date +%Y:%m:%d -d "10 days ago") or $(date +%Y:%m:%d -d "10 day ago")
- 
- date --date='-1 day'
- 
- YESTERDAY=`TZ=GMT+24 date +%d-%m-%Y`;
- echo $YESTERDAY;
-
-```
 
 
 ### Condition
