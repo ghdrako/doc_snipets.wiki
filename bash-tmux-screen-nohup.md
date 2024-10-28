@@ -1,3 +1,12 @@
+#### nohup
+By default,`nohup` appends all output to a file named `nohup.out`.
+```
+# Run a command with nohup and send its output to a file
+nohup python3 long_running_script.py &
+# Run a command with nohup, discarding both stdout and stderr
+nohup python3 long_running_script.py > /dev/null 2>&1 &
+```
+
 #### Tmux
 * https://hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/
 All commands in tmux are triggered by a **prefix key** followed by a **command key**
