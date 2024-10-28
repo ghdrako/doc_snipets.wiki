@@ -128,6 +128,9 @@ let value--
 echo $value
 # Output: 0
 ```
+
+## Floating-point aritmetics
+
 ### BC
 The shell natively handles only integer arithmetic. For floating-point
 operations, bc (Basic Calculator)
@@ -152,4 +155,11 @@ echo "e(3)" | bc -l #exponential^value as output
 echo "ibase=2;1111" | bc -l # Convert Decimal to Octal
 echo "ibase=2;1111" | bc -l # Convert Binary to Decimal
 echo "ibase=2;obase=8;10" | bc -l # Convert Binary to Octal
+```
+### awk
+```
+num1=1.5
+num2=2.3
+result=$(echo "$num1 $num2" | awk '{print $1 + $2}')
+echo "Result using awk: $result"
 ```
