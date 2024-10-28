@@ -16,6 +16,21 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 ```
+```
+#!/bin/# Try to change to a directory
+cd /some/nonexistent/directory
+# Check the exit status of the last command
+if [ $? -eq 0 ]; then
+echo "Directory changed successfully."
+else
+echo "Failed to change directory."
+fi
+```
+
+```
+cd /some/path && echo "Success" || echo "Failure"
+```
+
 #### Conditional Execution
 Use && and || operators for conditional execution based on the success or failure of commands.
 ```
