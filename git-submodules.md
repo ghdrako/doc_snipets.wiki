@@ -1,3 +1,7 @@
+* https://www.cyberdemon.org/2024/03/20/submodules.html
+
+
+
 Problems with submodules
 * if added via ssh protocol, users without ssh configured for their git account can’t clone them - so always use https-protocol to add a submodule
 • submodules easily get in a “detached head” state
