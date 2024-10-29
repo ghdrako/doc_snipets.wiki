@@ -137,8 +137,8 @@ $ git commit -am 'Add DbConnector module'
 git push origin master
 ```
 
-***
-### Cloning a Project with Submodules
+
+#### Cloning a Project with Submodules
 Whenever [you are cloning a Git repository](https://devconnected.com/how-to-clone-a-git-repository/) having submodules, you need to execute an extra command in order for the submodules to be pulled.
 
 ```
@@ -152,7 +152,7 @@ $ git clone --recursive https://github.com/chaconinc/MainProject
 $ git clone --recurse-submodules https://github.com/chaconinc/MainProject
 ```
 
-pulling a Git submodule in our colleague Git repository detached the HEAD at a given commit.
+#### pulling a Git submodule in our colleague Git repository detached the HEAD at a given commit.
 
 The submodule is always set to have its HEAD detached at a given commit by default : as the main repository is not tracking the changes of the submodule, it is only seen as a specific commit from the submodule repository.
 
@@ -161,7 +161,7 @@ In submodule dir:
 git fetch
 ```
 
-Automatyczne pobieranie zmian dla wszyskich podmodułów
+#### Automatyczne pobieranie zmian dla wszyskich podmodułów
 ```
 git submodule update --remote DbConnector  # domysnie aktualizujemy na podstawie gałęzi master
 ```
@@ -170,7 +170,7 @@ git config -f .gitsubmodules submodule.DbConnector.branch stable
 git submodule update --remote
 ```
 
-### Update a Git Submodule
+#### Update a Git Submodule
 ```
 $ git submodule update --remote --merge
 ```
@@ -180,7 +180,7 @@ Using the “–remote” command, you will be able to update your existing Git 
 When using this command, your detached HEAD will be updated to the newest commit in the submodule repository.
 
 
-### Fetch new submodule commits
+#### Fetch new submodule commits
 ```
 $ cd repository/submodule 
 
@@ -201,7 +201,7 @@ $ git commit -m "Added new commits from the submodule repository"
 $ git push
 ```
 
-### Remove Git submodules
+#### Remove Git submodules
 ```
 $ git submodule deinit <submodule>
 
@@ -230,9 +230,7 @@ git push
 git push recursive-submodules=on-demand
 ```
 
-
-
-###  Executing a command on every submodule
+####  Executing a command on every submodule
 ```
 git submodule foreach 'git reset --hard'
 # including nested submodules
