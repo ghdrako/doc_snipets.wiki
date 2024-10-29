@@ -24,7 +24,7 @@ local repo that has a reference to a submodule - update the submodule's referenc
 There's a core command to set index entries directly.
 ```
 git update-index --cacheinfo 160000,<new_SHA_here>,path
-
+```
 
 * 160000 is the mode for a submodule entry in the Git index.
 * <new_SHA_here> should be replaced with the desired commit SHA-1 hash.
