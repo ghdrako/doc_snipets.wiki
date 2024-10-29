@@ -89,6 +89,7 @@ when the host repository is updated.
 
 Submodules allow you to keep a Git repository as a subdirectory of another Git repository. This lets you clone another repository into your project and keep your commits separate.
 
+#### Add submodule to project 
 1. Add a Git submodule to your main project. *git submodule add*:  
 ```
 git submodule add <remote_url> <destination_folder>  # desctination folder is optional
