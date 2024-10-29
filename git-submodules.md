@@ -9,26 +9,17 @@ automatic update submodule after pull/chackout | `submodule.recurse true` | conf
 shwow which commits were added/removed in git diff/git status| `status.submoduleSummary true` <br/> `diff .submodule log` | config option
 
 
-
-
-
-Problems with submodules
+### Problems with submodules
 * if added via ssh protocol, users without ssh configured for their git account can’t clone them - so always use https-protocol to add a submodule
-• submodules easily get in a “detached head” state
-• at least git on windows has authentication problems with submodules (use of pageant helps)
+* submodules easily get in a “detached head” state
+* at least git on windows has authentication problems with submodules (use of pageant helps)
 
-
-
-
-* https://git-scm.com/book/en/v2/Git-Tools-Submodules
-
-A Git submodule is essentially a reference to another Git repository. It allows you to include a specific commit or branch of an external repository as a subdirectory within your own Git repository. This subdirectory is managed as a separate Git repository in its own right.
-Submodules are very static and only track specific commits. Submodules do not track git refs or branches and are not automatically updated
-when the host repository is updated.
-
+### Update the reference of the submodule in your main repository without pulling or fetching the submodule's content to your local machine
 
 * https://stackoverflow.com/questions/68862399/is-it-possible-to-update-a-submodule-sha-without-pulling
 * https://stackoverflow.com/questions/33514642/how-can-i-set-a-submodule-to-point-to-a-specific-commit-without-fetching-it
+
+#### First option:
 local repo that has a reference to a submodule - update the submodule's reference to a more recent SHA without pulling the submodule's contents from the remote 
 
 There's a core command to set index entries directly.
@@ -59,8 +50,7 @@ git update-index --cacheinfo 160000,2764a900748fbed7453f5839cb983503cee346d1,sub
 ```
 And finally follow it up with git commit as usual.
 
-
-Inna opcja jest:
+#### Second option:
 1. Edit the .gitmodules File:
 
 Open the .gitmodules file in your main repository, and specify the commit or reference of the submodule directly. For example:
@@ -87,6 +77,15 @@ Commit the change in your main repository to record the updated submodule refere
     git push
 ```
 This way, you update the reference of the submodule in your main repository without pulling or fetching the submodule's content to your local machine. Users who clone or update your main repository will receive the submodule reference associated with the specified commit, but they won't fetch the actual submodule content until they run git submodule update.
+
+
+### Submodules using
+* https://git-scm.com/book/en/v2/Git-Tools-Submodules
+
+A Git submodule is essentially a reference to another Git repository. It allows you to include a specific commit or branch of an external repository as a subdirectory within your own Git repository. This subdirectory is managed as a separate Git repository in its own right.
+Submodules are very static and only track specific commits. Submodules do not track git refs or branches and are not automatically updated
+when the host repository is updated.
+
 
 Submodules allow you to keep a Git repository as a subdirectory of another Git repository. This lets you clone another repository into your project and keep your commits separate.
 
