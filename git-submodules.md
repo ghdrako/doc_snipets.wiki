@@ -6,7 +6,7 @@ add submodule to repo | `git submodule add https://github.com/<remote_path> ./<l
 download submodule | `git submodule update --init` | cloning repository **doesn't** download its submodules
 update submodule | `git submodule update` | `git pull` and `git checkout` **don't** update submodules. Use command **every single time** you switch branch or pull and it puts the submodule in **detached HEAD state**
 automatic update submodule after pull/chackout | `submodule.recurse true` | config option
-shwow which commits were added/removed in git diff/git status| `status.submoduleSummary true` <\br> `diff .submodule log` | config option
+shwow which commits were added/removed in git diff/git status| `status.submoduleSummary true` <br/> `diff .submodule log` | config option
 
 
 
