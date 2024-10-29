@@ -1,5 +1,13 @@
 * https://www.cyberdemon.org/2024/03/20/submodules.html
 
+action | command | comment
+------ | -------- | ---------
+add submodule to repo | `git submodule add https://github.com/<remote_path> ./<local_path>` | git will store the commit ID and URL of submodule
+download submodule | `git submodule update --init` | cloning repository **doesn't** download its submodules
+update submodule | `git submodule update` | `git pull` and `git checkout` **don't** update submodules. Use command **every single time** you switch branch or pull and it puts the submodule in **detached HEAD state**
+
+
+
 
 
 Problems with submodules
