@@ -307,6 +307,7 @@ git branch -M main  # change local name of branch to main in ex because github c
 
 git checkout branch1 #przełacz wskaznik HEAD na branch1           
 git log --graph
+git reflog <branch-name> # lista zmian na branchu
 ```           
        
 ```
