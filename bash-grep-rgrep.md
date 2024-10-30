@@ -2,7 +2,8 @@
 #### rgrep - recursive grep
 W wielu systemach rgrep to alias na grep -R
 
-
+#### grep alternatives
+ack,ag,ripgrep
 
 ```
 grep -iw "jest" plik # wyszukanie bez rozroznienia wielkosci liter (-i) 
