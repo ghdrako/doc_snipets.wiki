@@ -139,10 +139,10 @@ four   *  five*   *      *
 echo ̎̎ | awk ̍
 BEGIN { x = 10 } 
 {
-  if (x % 2 == 0) }
+  if (x % 2 == 0) {
       print ̎x is even̎
   }
-  else }
+  else {
       print ̎x is odd̎
   }
 }
