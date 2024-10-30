@@ -74,6 +74,10 @@ grep –o –b one columns4.txt
 grep –r abc /etc
 ```
 ### Add context to results
+* `-B n` before
+* `-A n` after
+* `-C n` context
+
 ```
 grep -n "#" *.md  # add line number in result
 
