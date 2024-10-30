@@ -5,11 +5,10 @@ W wielu systemach rgrep to alias na grep -R
 #### grep alternatives
 ack,ag,ripgrep
 
-```
-grep -iw "jest" plik # wyszukanie bez rozroznienia wielkosci liter (-i) 
-                     # dokladnego dopasowania slowa(-w)jest. 
-                     # Aby zostalo dopasowane musi miec spacje lub znak interpunkcyjny po jednej ze stron
-```
+
+
+
+
 ### Grep
 ```
 grep <pattern> a.txt
@@ -18,6 +17,14 @@ grep <pattern> *.txt
 
 grep -r <pattern> ./* # scan files in current dir and subdirs 
 ```
+
+```
+grep -iw "jest" plik # wyszukanie bez rozroznienia wielkosci liter (-i) 
+                     # dokladnego dopasowania slowa(-w)jest. 
+                     # Aby zostalo dopasowane musi miec spacje lub znak interpunkcyjny po jednej ze stron
+```
+
+
 
 ```
 # two command do the same
