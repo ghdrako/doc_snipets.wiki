@@ -102,7 +102,7 @@ grep --color "\.com" *.md # escape - not interprete as special
 grep --color "##*" *.md # glob wildcard character
 grep --color "(.*)" *.md # glob wildcard character
 ```
-Extended syntax -E - not need escape special character
+### Extended syntax -E - not need escape special character - using regexp like egrep
 ```
 grep --color -E "https?" *.md # s match zero or one time ? - match http and https
 grep --color -E "https+" *.md # s match one or more times + - match  https
