@@ -59,6 +59,7 @@ grep –e -abc -e comment *sh
 ABC4.sh:# ABC in a comment
 abc3.sh:ends with -abc
 ```
+* The ``-a`` option search binaries: treat binaries as textinstead of ignoring it
 * The ``-i`` option performs a case insensitive match
 * The ``-v`` option “inverts” the matching string
 * The ``-l`` option lists only the filenames that contain a successful match
