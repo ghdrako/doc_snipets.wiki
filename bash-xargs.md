@@ -5,12 +5,16 @@
 ```
 xargs [options] [command [initial-arguments]]
 ```
+
+xargs take the line from stdin and convert them into command line arguments
+
+
 Some of the commonly used options include:
 
 * -a file: read items from a file instead of standard input.
 * -I replace-str: replace occurrences of replace-str in the initial-arguments with the input item.
-* -n num: use at most num arguments per command line.
-* -P max-procs: run up to max-procs processes at once.
+* -n num: use at most num arguments per command line. -n 1 - run separate program for every input
+* -P max-procs: run up to max-procs  parallel processes at once.
 
 ```
 ls *.png | xargs -I {} convert {} {}.jpg
@@ -42,6 +46,11 @@ The most common usage of xargs is to use it with the [find](https://shapeshed.co
 ```
 find /tmp -mtime +14 | xargs rm
 ```
+
+```
+find . -name '*.txt' | xargs sed -i s/foo/bar/g
+```
+
 
 ### xargs v exec
 
