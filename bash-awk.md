@@ -7,11 +7,26 @@
 * https://ferd.ca/awk-in-20-minutes.html
 * https://ketancmaheshwari.github.io/posts/2020/05/24/SMC18-Data-Challenge-4.html
 
+
+Sprawdzenie czy wiersze maja dlugosc inna niz 1600 bajtow
 ```
 cat esextrac10a.txt|awk '{ print length }'|grep -v 1600
 ```
 
 ### AWK
+
+#### AWK program structure
+```
+BEGIN {...}
+CONDITION { action }    # do action to line matching condition
+CONDITION { action }
+END {...}
+```
+
+```
+awk -F, '{print $3}'
+awk '{s+=$3} END {print s}' # sum numbers in 3rd column
+awk '{ lenght($0)>80 {print}'
 
 ```
 # running accumulators for multiple types of things - how many processes each user has
