@@ -27,7 +27,7 @@ END {...}
 awk -F, '{print $3}'
 awk '{s+=$3} END {print s}' # sum numbers in 3rd column
 awk '{ lenght($0)>80 {print}'
-
+```
 ```
 # running accumulators for multiple types of things - how many processes each user has
 ps aux|awk '{count[$1]++} END { for (u in count) { print u, ": ", count[u]}}'
