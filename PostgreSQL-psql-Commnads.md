@@ -102,13 +102,23 @@ Select version(); - Check Postgres server version
 
 ````
 ------------------
-### Output
+### Output query to CSV
 ------------------
 ````
 \pset format csv - format outpu as csv
 select ...      
 
 ````
+Export select to csv file
+```
+\o output.csv
+\pset format csv
+SELECT ....
+```
+or
+```
+psql -c "SELECT ..." --csv > output.csv
+```
 -------------------
 ### Tables
 -------------------
