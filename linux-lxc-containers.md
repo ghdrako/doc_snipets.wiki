@@ -5,3 +5,4 @@ lxc-start -n testcontainer             # start
 lxc-attach -n testcontainer            # attach to execute command
 lxc-stop -n testcontainer              # stop
 lxc-destroy -n testcontainer           # destroy
+```
