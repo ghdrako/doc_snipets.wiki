@@ -1,4 +1,4 @@
-* https://www.postgresql.org/about/news/postgresql-17-released-2936/
+* https://www.postgresql.org/docs/17/release-17.html
 * https://www.postgresql.fastware.com/blog/postgresql-17-and-trends-and-innovations-to-watch
 ### Improvments:
 #### logical replication [pg_createsubscriber](https://www.postgresql.org/docs/current/app-pgcreatesubscriber.html)
