@@ -6,14 +6,20 @@ allows users to create a new logical replica from a physical standby server. The
 #### Support for MERGE PARTITIONS and SPLIT PARTITIONS
 Two new commands: MERGE PARTITIONS and SPLIT PARTITIONS merge or split several partitions. Limitation: It works as a single process and holds the ACCESS EXCLUSIVE LOCK on the parent table during all operations. This is why the new DDL commands are not advisable for large partitioned tables under a high load.
 #### Add support for incremental file system backup
-Backup capabilities are expanded, with [pg_basebackup](https://www.postgresql.org/docs/current/continuous-archiving.html#BACKUP-INCREMENTAL-BACKUP) supporting incremental backups and the new [pg_combinebackup](https://www.postgresql.org/docs/current/app-pgcombinebackup.html#APP-PGCOMBINEBACKUP-LIMITATIONS) utility enabling full backup reconstruction. 
+Backup capabilities are expanded, with [pg_basebackup](https://www.postgresql.org/docs/current/continuous-archiving.html#BACKUP-INCREMENTAL-BACKUP) supporting incremental backups and the new [pg_combinebackup](https://www.postgresql.org/docs/current/app-pgcombinebackup.html#APP-PGCOMBINEBACKUP-LIMITATIONS) utility enabling full backup reconstruction. A new background worker named summarize_wal needs to be enabled to collect WAL.
 
 
 #### Enable the failover of logical slots 
 Enabling the failover of logical replication slots in PostgreSQL enhances the robustness and reliability of logical replication setups by allowing logical slots to be transferred and maintained across different database instances.
 
+#### Vacuum improvements
+Improvements is the new memory management system for vacuum processes, which reduces memory usage by up to 20 times, accelerating operations and freeing resources
+* Faster index cleanup and reduce its memory usage - This is achieved by changing the mechanism to remove dead tuples during vacuum to use TID store to collect dead tuples from the heap and use them to clean up the index
+* Reduced WAL sync and write time
+* The freezing and pruning steps in the vacuum process has been combined to produce a single WAL record
+* Reduced WAL volume
+* Vacuuming of relations with no indexes are optimized by reducing the steps by marking them LP_UNUSED directly
 
-* One of the standout improvements is the new memory management system for vacuum processes, which reduces memory usage by up to 20 times, accelerating operations and freeing resources.
 * High-concurrency workloads also beneﬁt from up to twice the write throughput, thanks to optimisations in write-ahead log (WAL) processing. *
 * PostgreSQL 17 introduces a streaming I/O interface, speeding up sequential scans and ANALYZE operations.
 * Expanded JSON capabilities, including the new JSON_TABLE function, which converts JSON data into relational tables. 
