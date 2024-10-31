@@ -4,6 +4,15 @@
 * https://cloud.google.com/solutions/optimizing-monitoring-troubleshooting-vacuum-operations-postgresql ( do pobrania pdf)
 * https://www.depesz.com/2022/03/13/is-my-autovacuum-configured-properly/#more-4059
 
+VACUUM and ANALYZE can be executed concurrently
+```
+VACUUM ANALYZE table1;
+```
+
+Running `VACUUM` on psql and using the `vacuumdb` command have the same effect.
+
+By default, autovacuum is enabled and will perform VACUUM and ANALYZE operations on tables in the database that have a lot of unused space.
+
 Vacuuming detects dead tuples based on the **database horizon**.
 
 Way Postgres implements changes to rows in a table:
