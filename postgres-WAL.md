@@ -272,3 +272,6 @@ This WAL output provides a detailed view of the database operations, allowing fo
 
 ### pg_resetwal
 pg_resetwal command that can be used to remove WAL files, for example, in case they become corrupted.
+
+### pg_controldata 
+pg_controldata can be used to check control information about WAL and timelines in a PostgreSQL database cluster.
