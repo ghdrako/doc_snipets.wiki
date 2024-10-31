@@ -1,5 +1,5 @@
 * https://www.postgresql.org/about/news/postgresql-17-released-2936/
-
+* https://www.postgresql.fastware.com/blog/postgresql-17-and-trends-and-innovations-to-watch
 ### Improvments:
 #### logical replication [pg_createsubscriber](https://www.postgresql.org/docs/current/app-pgcreatesubscriber.html)
 allows users to create a new logical replica from a physical standby server. The main advantage of this tool over a common logical replication setup is the initial data copy, which can take longer on large databases and have side effects, like autovacuum issues, due to the long-running transaction to copy data from one server to another. This tool will also help reduce the catchup phase.
