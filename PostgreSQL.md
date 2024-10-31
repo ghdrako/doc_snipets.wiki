@@ -81,3 +81,9 @@ psql < backup/all.sql
 initdb --lc-collate=pl_PL.UTF-8 --lc-ctype=pl_PL.UTF-8 --encoding=UTF-8 -D $PGDATA`
  pg_controldata .
 ```
+
+### pg_ctl stop
+*  `-m` option allows you to select the shutdown method: `smart`, `fast` (default), or `immediate`.
+* `fast` and `immediate` force disconnection without waiting for the client to disconnect. 
+* The "immediate" mode immediately interrupts all server processes without any cleanup action, so the crash recovery cycle starts the next time the server starts. Changes to the PostgreSQL configuration file will take effect the next time the server starts, regardless of mode.
+* `-t` option allows you to specify the number of seconds before the 'pg_ctl stop' operation 
