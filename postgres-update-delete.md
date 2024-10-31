@@ -25,9 +25,15 @@ AND p.nazwisko = 'Nowak'
 RETURNING *;
 ```
 
-Jak w przypadku polecenia UPDATE są dwa sposoby na usuwanie danych w jednej tabeli z użyciem
-wartości w drugiej tabeli - użycie podzapytania w klauzuli WHERE lub użycie opcjonalnej klauzuli
-USING.
+Jak w przypadku polecenia UPDATE są dwa/trzy sposoby na usuwanie danych w jednej tabeli z użyciem
+wartości w drugiej tabeli - użycie podzapytania w klauzuli `WHERE` lub użycie opcjonalnej klauzuli
+`USING`.
+
+```
+DELETE FROM xxx WHERE id IN (SELECT id FROM yyy);
+DELETE FROM xxx WHERE EXISTS (SELECT id FROM yyy WHERE xxx.id=yyy.id); 
+DELETE FROM xxx USING yyy WHERE xxx.id = yyy.id;
+```
 ```
 DELETE FROM pracownicy
 USING place
