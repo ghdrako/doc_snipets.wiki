@@ -1,5 +1,16 @@
 * https://www.postgresql.org/about/news/postgresql-17-released-2936/
-Improvments:
+
+### Improvments:
+#### logical replication [pg_createsubscriber](https://www.postgresql.org/docs/current/app-pgcreatesubscriber.html)
+allows users to create a new logical replica from a physical standby server. The main advantage of this tool over a common logical replication setup is the initial data copy, which can take longer on large databases and have side effects, like autovacuum issues, due to the long-running transaction to copy data from one server to another. This tool will also help reduce the catchup phase.
+#### Support for MERGE PARTITIONS and SPLIT PARTITIONS
+Two new commands: MERGE PARTITIONS and SPLIT PARTITIONS merge or split several partitions. Limitation: It works as a single process and holds the ACCESS EXCLUSIVE LOCK on the parent table during all operations. This is why the new DDL commands are not advisable for large partitioned tables under a high load.
+#### Add support for incremental file system backup
+Backup capabilities are expanded, with [pg_basebackup](https://www.postgresql.org/docs/current/continuous-archiving.html#BACKUP-INCREMENTAL-BACKUP) supporting incremental backups and the new (pg_combinebackup)[https://www.postgresql.org/docs/current/app-pgcombinebackup.html#APP-PGCOMBINEBACKUP-LIMITATIONS] utility enabling full backup reconstruction. 
+#### Enable the failover of logical slots 
+Enabling the failover of logical replication slots in PostgreSQL enhances the robustness and reliability of logical replication setups by allowing logical slots to be transferred and maintained across different database instances.
+
+
 * One of the standout improvements is the new memory management system for vacuum processes, which reduces memory usage by up to 20 times, accelerating operations and freeing resources.
 * High-concurrency workloads also beneﬁt from up to twice the write throughput, thanks to optimisations in write-ahead log (WAL) processing. *
 * PostgreSQL 17 introduces a streaming I/O interface, speeding up sequential scans and ANALYZE operations.
@@ -7,5 +18,5 @@ Improvments:
 * Adds support for parallel BRIN index builds and SIMD (single instruction/multipledata) to boost computational performance.
 * The update enhances bulk data exports, with the COPY command offering up to double the speed for large exports. A new ON_ERROR option allows imports to continue despite insert errors, streamlining data migration 
 * Introduces a new TLS option (sslnegotiation) for direct handshakes using ALPN, while the pg_maintain role grants users maintenance permissions without full superuser access. 
-* Backup capabilities are expanded, with pg_basebackup supporting incremental backups and the new pg_combinebackup utility enabling full backup reconstruction. 
+* 
 * Monitoring tools are bolstered with EXPLAIN now tracking local I/O times.
