@@ -49,6 +49,10 @@ When we delete a user, we really only want to clear the author_id column in the 
 I initially encountered this problem while converting a database to use composite primary keys in preparation for migrating to Citus [2], and it required adding custom triggers for every single foreign key we created. Now it can be handled entirely by Postgres!
 ```
 
+#### Logical replication improvements
+* https://www.postgresql.fastware.com/blog/postgresql-15-and-beyond#log-repl
+Row filtering and column filtering were added to logical replication, both with server-side compression.
+
 #### MERGE(https://www.postgresql.org/docs/15/sql-merge.html)
 * https://www.postgresql.org/docs/15/transaction-iso.html#XACT-READ-COMMITTED - wyszukac MERGE
 
