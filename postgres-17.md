@@ -7,6 +7,8 @@ allows users to create a new logical replica from a physical standby server. The
 Two new commands: MERGE PARTITIONS and SPLIT PARTITIONS merge or split several partitions. Limitation: It works as a single process and holds the ACCESS EXCLUSIVE LOCK on the parent table during all operations. This is why the new DDL commands are not advisable for large partitioned tables under a high load.
 #### Add support for incremental file system backup
 Backup capabilities are expanded, with [pg_basebackup](https://www.postgresql.org/docs/current/continuous-archiving.html#BACKUP-INCREMENTAL-BACKUP) supporting incremental backups and the new [pg_combinebackup](https://www.postgresql.org/docs/current/app-pgcombinebackup.html#APP-PGCOMBINEBACKUP-LIMITATIONS) utility enabling full backup reconstruction. 
+
+
 #### Enable the failover of logical slots 
 Enabling the failover of logical replication slots in PostgreSQL enhances the robustness and reliability of logical replication setups by allowing logical slots to be transferred and maintained across different database instances.
 
