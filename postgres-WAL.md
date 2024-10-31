@@ -269,3 +269,6 @@ rmgr: Heap        len (rec/tot):    203/   203, tx:       1739, lsn: 0/01938F78,
 
 This WAL output provides a detailed view of the database operations, allowing for analysis of transaction flow, data modifications, and system activities. It's particularly useful for understanding database behavior, troubleshooting, and in some cases, for point-in-time recovery.
 ```
+
+### pg_resetwal
+pg_resetwal command that can be used to remove WAL files, for example, in case they become corrupted.
