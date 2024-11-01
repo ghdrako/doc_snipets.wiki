@@ -12,7 +12,7 @@ with posts_author_1 as materialized  (
    where username='enrico_pirozzi') 
 select pk,title from posts_author_1;
 ```
- The query written here materializes a temporary resultset, as happened automatically in previous versions of PostgreSQL. If we write the query with the NOT MATERIALIZE option, PostgreSQL will not materialize any temporary resultset. Behavior like i i linę views  :
+ The query written here materializes a temporary resultset, as happened automatically in previous versions of PostgreSQL. If we write the query with the NOT MATERIALIZE option, PostgreSQL will not materialize any temporary resultset. Behavior like inline views  :
 ```
 with posts_author_1 as not materialized  (
  select p.* from posts p  inner join users u on p.author=u.pk
