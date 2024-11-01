@@ -31,13 +31,15 @@ oracle | postgresql | desc
 Postgres | Oracle
 -------- | --------
 boolean | NUMBER(1) 0/1 CHAR(1) T/F
-bigint / int8 | int
-character varying(s) , bpchar(s) | varchar2(s)
+bigint / int8 | int , number(18,0)
+character varying(s) , bpchar(s) | varchar2(s) ,character(s)
 character(s) | char(s)
-integer / int4 | int
+integer / int4 | int, number(9,0)
 numeric / decimal | number
 numeric(p,s) / decimal(p,s) | number(p,s)
 numeric(p) / decimal(p) | numeric(p,0)
 real | float
 xml | xmltype
 
+* Oracle ROWID format OOOOOO.FFF.BBBBBB.RRR <object nr>.<file nr>.<block nr>.<row nr> - unikalny w skali bazy, określa fizyczna lokalizacje wiersza
+* ctid <block nr>.<register nr> unikalny tylko w tabeli - nie określa lokalizacji wiersza
