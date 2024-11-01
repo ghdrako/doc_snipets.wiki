@@ -7,12 +7,12 @@
 
 Note: In PostgreSQL, A new database is initialized with a pre-defined set of schemas and those are:
 public: A default Schema; Tables will get created in public schema by default if the schema detail is not provided during the table creation.
-* `information_schema`:Views in information_schema are based on pg_catalog.INFORMATION_SCHEMA data dictionary is SQL standard. Contains information about the database objects defined in the current database. An information schema, named information_schema, contains information about **tables, columns, users, and other aspects of the database**. Because the information schema does not contain information specific to the database management software, the system catalog should be checked for more detailed information.And pg_catalog is much faster!!!!
+* `information_schema`:Views in information_schema are based on pg_catalog.INFORMATION_SCHEMA data dictionary is SQL standard and doesn't change between postgres versions. Contains information about the database objects defined in the current database. An information schema, named information_schema, contains information about **tables, columns, users, and other aspects of the database**. Because the information schema does not contain information specific to the database management software, the system catalog should be checked for more detailed information.And pg_catalog is much faster!!!!
 * `pg_catalog`: Stores the metadata information about the database and cluster. Updated when ANALYZE or VACUM are performed. Catalogs in pg_catalog are typically prefixed with 'pg_' in example pg_database. 
 * `pg_toast`: Hold TOAST storage for large tables.
 
 
-
+User information is created in the global area of the database cluster and is common to all databases in the cluster. Settings, such as whether each user is allowed to connect and whether operations on individual objects are allowed, can be set on each database. However, CREATE USER is a user creation for a database cluster, not an operation on individual database.
 
 #### List databases
 ```
