@@ -5,14 +5,14 @@
 * https://www.postgresql.org/message-id/CAJ2%2BuGUYptunbADng2ywqq_pKuKSFS8aTpoLiLJz-9-qhWqcSw%40mail.gmail.com
 
 ### MATERIALIZED and NOT MATERIALIZED
-If we want to perform a CTE that materializes a temporary resultset, we have to add the materialized keyword:
+If we want to perform a CTE that materializes a temporary resultset, we have to add the `materialized` keyword:
 ```
 with posts_author_1 as materialized  (
   select p.* from posts p  inner join users u on p.author=u.pk  
    where username='enrico_pirozzi') 
 select pk,title from posts_author_1;
 ```
- The query written here materializes a temporary resultset, as happened automatically in previous versions of PostgreSQL. If we write the query with the NOT MATERIALIZE option, PostgreSQL will not materialize any temporary resultset. Behavior like inline views  :
+ The query written here materializes a temporary resultset, as happened automatically in previous versions of PostgreSQL. If we write the query with the `NOT MATERIALIZE` option, PostgreSQL will not materialize any temporary resultset. Behavior like inline views  :
 ```
 with posts_author_1 as not materialized  (
  select p.* from posts p  inner join users u on p.author=u.pk
@@ -20,7 +20,8 @@ with posts_author_1 as not materialized  (
  select pk,title from posts_author_1;
 ```
 
-If we don’t specify any option, the default is NOT MATERIALIZED, and this could be a problem if we are migrating a database from a minor version to PostgreSQL 12. This is because the behavior of the query planner could change, and the performance could change too.
+If we don’t specify any option, the default is `NOT MATERIALIZED`, and this could be a problem if we are migrating a database from a minor version to PostgreSQL 12. This is because the behavior of the query planner could change, and the performance could change too.
+
 #### Move records
 The query  deletes all the records from the t_posts table that have their category as 'Database' and, in the same transaction, inserts all the records deleted in the delete_posts table, as we can see here:
 
