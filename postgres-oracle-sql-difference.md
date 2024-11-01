@@ -22,7 +22,7 @@ oracle | postgresql | desc
 `::` or function `CAST`  `selet '123':INTEGER;`| `selet cast('123' as number) from dual;`| rzutowanie typow
 `LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wynikow zapytan
 `ALTER TABLE table_name RENAME TO new_table_name;` | `ALTER TABLE table_name RENAME TO new_table_name;' `alter table ebk.jeden rename to temp_jeden;`| rename table
-
+SELECT ROWNUM, * FROM employees; | SELECT ROW_NUMBER() OVER () AS rownum, * FROM employees; |
 #### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html
@@ -32,8 +32,8 @@ Postgres | Oracle
 -------- | --------
 boolean | NUMBER(1) 0/1 CHAR(1) T/F
 bigint / int8 | int , number(18,0)
-character varying(s) , bpchar(s) | varchar2(s) ,character(s)
-character(s) | char(s)
+character varying(s) , bpchar(s) | varchar2(s) ,character varying 
+character(s) | char(s) character(s)
 integer / int4 | int, number(9,0)
 numeric / decimal | number
 numeric(p,s) / decimal(p,s) | number(p,s)
@@ -43,3 +43,45 @@ xml | xmltype
 
 * Oracle ROWID format OOOOOO.FFF.BBBBBB.RRR <object nr>.<file nr>.<block nr>.<row nr> - unikalny w skali bazy, określa fizyczna lokalizacje wiersza
 * ctid <block nr>.<register nr> unikalny tylko w tabeli - nie określa lokalizacji wiersza
+
+
+PCTFREE  - fillfactor
+
+```
+CREATE TABLE distributors (
+did integer,
+name varchar(40),
+UNIQUE(name) WITH (fillfactor=70)
+)
+WITH (fillfactor=70);
+```
+
+Virtual Column in Oracle
+```
+CREATE TABLE employees (
+id NUMBER,
+first_name VARCHAR2(10),
+salary NUMBER(9,2),
+commission NUMBER(3),
+salary2 NUMBER GENERATED ALWAYS AS
+(ROUND(salary*(1+commission/100),2)) VIRTUAL
+);
+```
+Postgres 12
+```
+CREATE TABLE employees (
+id bigint,
+first_name varchar(10),
+salary double precision,
+commission integer,
+salary2 double precision generated always as
+(ROUND((salary*(1+commission/100))::numeric,2)) STORED
+);
+```
+
+Tabele w Oraclu z defaulta przechowywane sa z duzej litery a w postgres z malej.
+
+Oracle pozwala na
+```
+SELECT * FROM test HAVING count(*) > 3 GROUP BY i;
+```
