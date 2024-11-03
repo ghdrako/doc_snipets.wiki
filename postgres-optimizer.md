@@ -1,8 +1,21 @@
 ### default_statistics_target 
 * https://postgresqlco.nf/doc/en/param/default_statistics_target/
+Parametr kontroluje ilość danych statystycznych zbieranych przez system o tabelach i indeksach podczas analizy (czyli procesu gromadzenia danych statystycznych na potrzeby optymalizacji zapytań). Określa domyślną liczbę histogramów i próbki wartości, które PostgreSQL gromadzi dla każdej kolumny podczas wykonywania komendy `ANALYZE`. Wyższa wartość parametru może prowadzić do bardziej precyzyjnych planów zapytań, ale zwiększa czas analizy. Domyslna wartosc to 100 ale można ją ustawić w zakresie od 0 do 10 000. Dla kolumn o niejednolitym rozkladzie wartosc ta nalezy zwiekszyc.
 
 default jest 100 powino byc co najmniej 1000
 
+Parametr można ustawić globalnie, dla konkretnej tabeli lub dla konkretnej kolumny:
+* Globalnie (postgresql.conf)
+```
+default_statistics_target = 200
+```
+Po zmianie restart lub wymuszenie ponownego wczytania konfiguracji `SELECT pg_reload_conf()`
+* Dla kolumny
+```
+ALTER TABLE nazwa_tabeli ALTER COLUMN nazwa_kolumny SET STATISTICS 200;
+```
+
+The amount of information stored in `pg_statistic` by `ANALYZE`, in particular the maximum number of entries in the `most_common_vals` and `histogram_bounds arrays` for each column, can be set on a column-by-column basis using the ALTER TABLE SET STATISTICS command, or globally by setting the [default_statistics_target](https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-DEFAULT-STATISTICS-TARGET) configuration variable. Raising the limit might allow more accurate planner estimates to be made, particularly for columns with irregular data distributions, at the price of consuming more space in `pg_statistic` and slightly more time to compute the estimates. Conversely, a lower limit might be sufficient for columns with simple data distributions.
 
 #### Monitor progres operation
 * https://pgpedia.info/p/pg_stat_progress_create_index.html
