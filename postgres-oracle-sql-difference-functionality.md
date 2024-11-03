@@ -23,6 +23,8 @@ oracle | postgresql | desc
 `LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wynikow zapytan
 `ALTER TABLE table_name RENAME TO new_table_name;` | `ALTER TABLE table_name RENAME TO new_table_name;' `alter table ebk.jeden rename to temp_jeden;`| rename table
 SELECT ROWNUM, * FROM employees; | SELECT ROW_NUMBER() OVER () AS rownum, * FROM employees; |
+brak | synonymes,hints | 
+
 #### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html
