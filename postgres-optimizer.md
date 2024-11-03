@@ -38,7 +38,10 @@ WHERE attrelid = 'pgbench_tellers'::regclass
 ```
 ALTER TABLE nazwa_tabeli ALTER COLUMN nazwa_kolumny SET STATISTICS 200;
 ```
-
+* Dla sesji
+```
+SET default_statistics_target TO 10;
+```
 The amount of information stored in `pg_statistic` by `ANALYZE`, in particular the maximum number of entries in the `most_common_vals` and `histogram_bounds arrays` for each column, can be set on a column-by-column basis using the ALTER TABLE SET STATISTICS command, or globally by setting the [default_statistics_target](https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-DEFAULT-STATISTICS-TARGET) configuration variable. Raising the limit might allow more accurate planner estimates to be made, particularly for columns with irregular data distributions, at the price of consuming more space in `pg_statistic` and slightly more time to compute the estimates. Conversely, a lower limit might be sufficient for columns with simple data distributions.
 
 #### Monitor progres operation
