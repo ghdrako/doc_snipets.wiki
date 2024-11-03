@@ -1,7 +1,20 @@
 ### default_statistics_target 
 * https://postgresqlco.nf/doc/en/param/default_statistics_target/
 Parametr kontroluje ilość danych statystycznych zbieranych przez system o tabelach i indeksach podczas analizy (czyli procesu gromadzenia danych statystycznych na potrzeby optymalizacji zapytań). Określa domyślną liczbę histogramów i próbki wartości, które PostgreSQL gromadzi dla każdej kolumny podczas wykonywania komendy `ANALYZE`. Wyższa wartość parametru może prowadzić do bardziej precyzyjnych planów zapytań, ale zwiększa czas analizy. Domyslna wartosc to 100 ale można ją ustawić w zakresie od 0 do 10 000. Dla kolumn o niejednolitym rozkladzie wartosc ta nalezy zwiekszyc.
+```
+# SHOW default_statistics_target;
+100
+# SELECT stavalues1
+             FROM [pg_statistic](https://pgpedia.info/p/pg_statistic.html)
+            WHERE starelid = 'foo'::regclass\gx {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101}
+# SET default_statistics_target TO 10;
+# ANALYZE foo;
+# SELECT stavalues1
+             FROM [pg_statistic](https://pgpedia.info/p/pg_statistic.html)
+            WHERE starelid = 'foo'::regclass\gx
+{1,11,21,31,41,51,61,71,81,91,101}
 
+```
 default jest 100 powino byc co najmniej 1000
 
 Parametr można ustawić globalnie, dla konkretnej tabeli lub dla konkretnej kolumny:
@@ -10,6 +23,17 @@ Parametr można ustawić globalnie, dla konkretnej tabeli lub dla konkretnej kol
 default_statistics_target = 200
 ```
 Po zmianie restart lub wymuszenie ponownego wczytania konfiguracji `SELECT pg_reload_conf()`
+* Dla tabeli
+```
+SELECT format(
+          'ALTER TABLE %s ALTER %I SET STATISTICS 1000',
+          attrelid::regclass,
+          attname
+       )
+FROM pg_attribute
+WHERE attrelid = 'pgbench_tellers'::regclass
+  AND attnum > 0 \gexec
+```
 * Dla kolumny
 ```
 ALTER TABLE nazwa_tabeli ALTER COLUMN nazwa_kolumny SET STATISTICS 200;
