@@ -1,5 +1,11 @@
 window functions
 * https://www.postgresql.org/docs/current/functions-window.html
+````
+ SELECT *
+   FROM …
+QUALIFY ROW_NUMBER() OVER(PARTITION BY … ORDER BY …) <= 3
+```
+The example is a top-n per group query: it returns the first three rows for each partition.
 
 ```
 SELECT {columns},
