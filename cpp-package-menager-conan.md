@@ -1,0 +1,1 @@
+* https://docs.conan.io/2/
