@@ -2,6 +2,7 @@
 * https://kubernetes.io/docs/home/
 * https://github.com/learnk8s/free-kubernetes
 * https://kubernetes.io/blog/
+* https://www.youtube.com/watch?v=HlAXp0-M6SY&t=718s - prezentacja z Tetris
 
 Master node:
 * **API server**: Exposes the Kubernetes API. It is the frontend of the control plane. In example kubectl transform commands to API request to kube apiserver and convert respons to kubectl response
