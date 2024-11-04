@@ -21,3 +21,7 @@ Analiza logu callgrinda:
 ```
 kcachegrind imc_mewa_in_20201109_stdcall.log
 ```
+Analiza logu massif:
+```
+ms_print imc_mewa_in_20201109_stdmass.log
+```
