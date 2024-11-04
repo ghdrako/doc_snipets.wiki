@@ -18,3 +18,4 @@ iconv program converts the encoding of characters in inputfile from one coded ch
 ```
 iconv -f ISO-8859-2 -t UTF-8//TRANSLIT -o out.txt in.txt
 ```
+Opcja `//TRANSLIT` próbuje zamienić nieobsługiwane znaki na najbardziej zbliżone odpowiedniki, ale czasami je pominie.
