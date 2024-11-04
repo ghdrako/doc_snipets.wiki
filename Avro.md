@@ -1,3 +1,9 @@
+* [Avro Java](https://avro.apache.org/docs/1.8.2/gettingstartedjava.html)
+* [Dokumentacja schema Avro](https://docs.oracle.com/database/nosql-12.1.3.2/GettingStartedGuide/avroschemas.html)
+* [Narzędzie do generowanie schemy AVRO z JSONa](https://toolslick.com/generation/metadata/avro-schema-from-json)
+* [JSON Formatter](https://jsonformatter.org/)
+
+
 **Avro is row-based**, so it stores all the fields for each record together. This makes it the best choice for situations where all the fields for a record need to be accessed together. 
 
 Avro stores data in a **binary format** and data definitions in a **JSON dictionary**. It puts both the data and the schema together in a single file or message, so everything a program needs to process the data is in one place. Unlike similar systems like Protocol Buffers, **Avro clients don’t need generated code to read messages**. This makes Avro an excellent choice for **scripted languages**. 
