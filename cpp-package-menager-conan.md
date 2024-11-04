@@ -12,7 +12,7 @@ $ conan --version
 ```
 #### Configure
 Domyślnie Conan tworzy nam podkatalog z Konfiguracją / Danymi Paczek / wszystkimi swoimi danymi w podfolderze .conan w katalogu domowym.
-<html><body>
+
 1. Sprawdzenie gdzie jest zapisana konfiguracja Conana:
 ```
 $ conan config 
