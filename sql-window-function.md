@@ -7,6 +7,19 @@ QUALIFY ROW_NUMBER() OVER(PARTITION BY … ORDER BY …) <= 3
 ```
 The example is a top-n per group query: it returns the first three rows for each partition.
 
+Classic solution without QUALIFY
+```
+SELECT *
+  FROM (SELECT *
+             , ROW_NUMBER() OVER(PARTITION BY … ORDER BY …) AS rn
+          FROM …
+       ) AS sq
+ WHERE sq.rn <= 3
+```
+
+
+
+Example prefix phone number
 ```
 SELECT {columns},
 {window_func} OVER (PARTITION BY {partition_key} ORDER BY {order_key})
