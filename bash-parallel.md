@@ -66,7 +66,7 @@ echo "$LIST_OF_FILES" | xargs -P 8 -I{} gzip -9 {}
 ### parallel
 * [Parallel Video Tutorial](https://www.youtube.com/playlist?list=PL284C9FF2488BC6D1)
 * [Parallel Tutorial](https://www.gnu.org/software/parallel/parallel_tutorial.html)
-* [GNU Parallel 2018](https://zenodo.org/record/1146014/files/GNU_Parallel_2018.pdf?download=1)
+* [GNU Parallel 2018 PDF](https://zenodo.org/record/1146014/files/GNU_Parallel_2018.pdf?download=1)
 * https://www.gnu.org/software/parallel/parallel_design.html#pipepart-vs-pipe
 * https://thenybble.de/posts/json-analysis/
 * https://linux.die.net/man/1/pigz
