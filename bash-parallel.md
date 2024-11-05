@@ -1,4 +1,43 @@
+### 
+* '&&' - and
+* '||' - or
+```
+command1 && command2 #  command2 is not executed when command1 has returned an error
+command1 ; command2  # both command execute no matter exit code
+command1 ; command2 & command3 # second comand execute in backgroud 
+{ command1 ; command2 ; } & command3 
 
+``` 
+
+### using &
+* https://urmaul.com/blog/running-bash-commands-in-parallel/
+```
+for stuff in things
+do
+( something
+  with
+  stuff ) &
+done
+wait # for all the something with stuff
+
+```
+### xargs -P
+```
+xargs -P <n> allows you to run <n> commands in parallel.
+``
+While -P is a nonstandard option, both the GNU (Linux) and macOS/BSD implementations support it.
+
+The following example:
+* runs at most 3 commands in parallel at a time,
+* with additional commands starting only when a previously launched process terminates.
+```
+time xargs -P 3 -I {} sh -c 'eval "$1"' - {} <<'EOF'
+sleep 1; echo 1
+sleep 2; echo 2
+sleep 3; echo 3
+echo 4
+EOF
+```
 
 
 ### parallel
