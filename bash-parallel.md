@@ -19,8 +19,28 @@ do
   stuff ) &
 done
 wait # for all the something with stuff
+```
 
 ```
+#!/bin/bash
+
+echo "Started at `date +%Y-%m-%d\ %H:%M:%S`"
+{
+    echo "Starting job 1"
+    sleep 5
+    echo "Finished job 1"
+} &
+{
+    echo "Starting job 2"
+    sleep 5
+    echo "Finished job 2"
+} &
+wait
+echo "Finished at `date +%Y-%m-%d\ %H:%M:%S`"
+```
+
+
+
 ## xargs 
 ``xargs -P <n>`` allows you to run ``<n>`` commands in parallel.
 
@@ -37,10 +57,6 @@ EOF
 # to process a large file by spliting it into smaller parts using xargs
 cat bigfile.txt | xargs -n 10000 -P 10 process_lines.sh
 ```
-```
-# to execute multiple commands in parallel using parallel
-parallel ::: 'command1' 'command2' 'command3'
-```
 
 ```
 LIST_OF_FILES=$(find . -name "*.txt")
@@ -53,13 +69,21 @@ echo "$LIST_OF_FILES" | xargs -P 8 -I{} gzip -9 {}
 * https://www.gnu.org/software/parallel/parallel_design.html#pipepart-vs-pipe
 * https://thenybble.de/posts/json-analysis/
 * https://linux.die.net/man/1/pigz
-
+#### Install
+```
+sudo apt-get install parallel
+````
 Syntax:
 ```
 parallel ::: prog1 prog2
 ```
 
 Example:
+
+```
+# to execute multiple commands in parallel using parallel
+parallel ::: 'command1' 'command2' 'command3'
+```
 ```
 $ find . -type f -name '*.doc' | parallel gzip --best
 ```
@@ -83,4 +107,5 @@ keep our output in the original order, so we add the --keep-order argument. The 
 parallel -a '<file>' --pipepart --keep-order --line-buffer --block 100M --recend '}\n' "jq '<query>'"
 ```
 
-
+### sem - parallel with semaphores
+* https://www.gnu.org/software/parallel/sem.html
