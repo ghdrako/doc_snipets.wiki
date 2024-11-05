@@ -14,7 +14,7 @@ Ctrl+F - Wyszukiwanie w gridzie
 
 
 #### Import data
-menu kontekstowe na tabeli - import data. Wizard dla generacji pliku ctl sla sqldeveloper, External table or inserts na podstawie pliku tekstowego.
+menu kontekstowe na **tabeli** - import data. Wizard dla generacji pliku ctl sla sqldeveloper, External table or inserts na podstawie pliku tekstowego.
                                           Jesli plik xls to wizard dla Excela
 
 
