@@ -24,8 +24,8 @@ wait # for all the something with stuff
 ### xargs -P
 ```
 xargs -P <n> allows you to run <n> commands in parallel.
-``
-While -P is a nonstandard option, both the GNU (Linux) and macOS/BSD implementations support it.
+```
+While `-P` is a nonstandard option, both the GNU (Linux) and macOS/BSD implementations support it.
 
 The following example:
 * runs at most 3 commands in parallel at a time,
