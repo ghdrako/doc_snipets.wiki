@@ -10,7 +10,7 @@ gcloud iam service-accounts create SERVICE_ACCOUNT_NAME \
 gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
     --member="serviceAccount:SERVICE_ACCOUNT_NAME@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
     --role="roles/viewer"
-
+```
 2. Pobranie pliku JSON z kluczem konta usługi:
   * W trakcie tworzenia konta usługi lub później można wygenerować klucz prywatny (plik JSON) dla tego konta. Ten plik zawiera dane potrzebne do autoryzacji, takie jak private_key_id, client_email, client_id, client_x509_cert_url, oraz private_key.
 ```
