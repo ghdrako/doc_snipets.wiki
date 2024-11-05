@@ -21,15 +21,9 @@ done
 wait # for all the something with stuff
 
 ```
-### xargs -P
-```
-xargs -P <n> allows you to run <n> commands in parallel.
-```
-While `-P` is a nonstandard option, both the GNU (Linux) and macOS/BSD implementations support it.
+## xargs 
+``xargs -P <n>`` allows you to run ``<n>`` commands in parallel.
 
-The following example:
-* runs at most 3 commands in parallel at a time,
-* with additional commands starting only when a previously launched process terminates.
 ```
 time xargs -P 3 -I {} sh -c 'eval "$1"' - {} <<'EOF'
 sleep 1; echo 1
@@ -39,6 +33,19 @@ echo 4
 EOF
 ```
 
+```
+# to process a large file by spliting it into smaller parts using xargs
+cat bigfile.txt | xargs -n 10000 -P 10 process_lines.sh
+```
+```
+# to execute multiple commands in parallel using parallel
+parallel ::: 'command1' 'command2' 'command3'
+```
+
+```
+LIST_OF_FILES=$(find . -name "*.txt")
+echo "$LIST_OF_FILES" | xargs -P 8 -I{} gzip -9 {}
+```
 
 ### parallel
 * [Parallel Video Tutorial](https://www.youtube.com/playlist?list=PL284C9FF2488BC6D1)
@@ -77,28 +84,3 @@ parallel -a '<file>' --pipepart --keep-order --line-buffer --block 100M --recend
 ```
 
 
-## xargs 
-``xargs -P <n>`` allows you to run ``<n>`` commands in parallel.
-
-```
-time xargs -P 3 -I {} sh -c 'eval "$1"' - {} <<'EOF'
-sleep 1; echo 1
-sleep 2; echo 2
-sleep 3; echo 3
-echo 4
-EOF
-```
-
-```
-# to process a large file by spliting it into smaller parts using xargs
-cat bigfile.txt | xargs -n 10000 -P 10 process_lines.sh
-```
-```
-# to execute multiple commands in parallel using parallel
-parallel ::: 'command1' 'command2' 'command3'
-```
-
-```
-LIST_OF_FILES=$(find . -name "*.txt")
-echo "$LIST_OF_FILES" | xargs -P 8 -I{} gzip -9 {}
-```
