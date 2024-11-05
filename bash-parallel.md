@@ -1,3 +1,9 @@
+
+
+
+### parallel
+* [Parallel Video Tutorial](https://www.youtube.com/playlist?list=PL284C9FF2488BC6D1)
+* [Parallel Tutorial](https://www.gnu.org/software/parallel/parallel_tutorial.html)
 * https://www.gnu.org/software/parallel/parallel_design.html#pipepart-vs-pipe
 * https://thenybble.de/posts/json-analysis/
 * https://linux.die.net/man/1/pigz
