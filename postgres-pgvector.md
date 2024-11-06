@@ -26,8 +26,20 @@ Indexes
 * https://github.com/pgvector/pgvector#hnsw
 * https://github.com/pgvector/pgvector#ivfflat
 
+for [IVFFlat](https://github.com/pgvector/pgvector#ivfflat) indexes, it is best to create the index after the table has some data. For HNSW indexes, there is no training step like with IVFFlat, so the index can be made without any data in the table. [HNSW](https://github.com/pgvector/pgvector#hnsw) has better query performance than IVFFlat.
+
+```
+CREATE INDEX ON documents USING hnsw (embedding vector_cosine_ops);
+
+--find the closest 5 elements to a given query
+SELECT * FROM documents ORDER BY embedding <=> '[10.5, 11.0,...]' LIMIT 5;.
+```
 
 #### Step 2: Generate embeddings
+* https://platform.openai.com/docs/guides/embeddings
+* https://www.sbert.net/ - open source model
+* https://bielik.ai/ - model dla jezyka polskiego
+
 use an embedding model to convert them into embeddings.
 
 An embedding is a vector (list) of floating point numbers. The distance between two vectors measures their relatedness. Small distances suggest high relatedness, and large distances suggest low relatedness.
@@ -64,6 +76,26 @@ conn.commit()
 This code fetches document contents from the database, uses OpenAI API to generate embeddings, and then stores these embeddings back in the database. While this works for our small database, in a real-world scenario, you would want to use batching on existing data and an event trigger, or change streaming to keep the vectors up to date as the database changes.
 
 #### Step 3: Querying embeddings
+pgvector has a set of built-in functions to manipulate and perform operations on vector data. These functions allow you to calculate vector similarities, perform vector arithmetic, and more.
+* cosine_distance function to calculate the cosine similarity between two vectors
+* vector_norm() to get the Euclidean norm
+* vector_dims() to determine how many dimensions a vector contains
+* avg(vector) and sum(vector) aggregate functions for calculating analytics on vectors.
+
+```
+WITH matching_docs as (
+  --find 5 closest matches 
+  SELECT * 
+  FROM documents 
+  ORDER BY embedding <=> '[10.5, 11.0,...]' 
+  LIMIT 5
+)
+SELECT d.content, a.first_name, a.last_name
+FROM matching_docs d 
+INNER JOIN author a ON (a.id = d.author_id).
+```
+
+
 ```
 # Python code to preprocess and embed documents
 import psycopg2
