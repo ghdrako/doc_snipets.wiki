@@ -4,7 +4,7 @@ Barman (Backup and Recovery Manager) is a Postgres backup tool and an [open-sour
 * backup compression, 
 * WAL archiving and WAL streaming (RPO=0), and 
 * flexible restore options
-* remote command
+* remote command (backup zdalny i odtworzenie)
 
 Barman was the first PostgreSQL backup tool to offer incremental backups, using innovative techniques like Linux file hard links and rsync for file-level incremental backups. This was a significant enhancement in PostgreSQL backup capabilities at the time. The new incremental backup feature in PostgreSQL 17 extends earlier innovations by providing block-level incremental backup directly within the PostgreSQL core codebase. 
 
