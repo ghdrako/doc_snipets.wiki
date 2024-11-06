@@ -248,7 +248,8 @@ cur.close()
 conn.close()
 ```
 
-Using langChain
+#### Using langChain
+* https://python.langchain.com/docs/integrations/vectorstores/pgvector/
 ```
 from langchain_postgres.vectorstores import PGVector
 from langchain.embeddings.openai import OpenAIEmbeddings
