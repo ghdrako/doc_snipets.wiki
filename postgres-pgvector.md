@@ -1,3 +1,6 @@
+* https://www.enterprisedb.com/blog/what-is-pgvector
+* https://www.datacamp.com/tutorial/pgvector-tutorial
+
 
 [pgvector](https://github.com/pgvector/pgvector) is a PostgreSQL extension that allows you to store, query, and index vectors.
 
