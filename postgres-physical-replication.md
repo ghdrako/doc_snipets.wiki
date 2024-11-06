@@ -221,7 +221,15 @@ select * from pg_stat_replication;
 Output show the primary server and standby servers are replicated in a synchronous way by
 ``sync_state=sync``.
 
-#### Delayed replication
+### Delayed replication
+The delay occurs only on WAL records for transaction commits. Other records are replayed as quickly as possible, which is not a problem because MVCC visibility rules ensure their effects are not visible until the corresponding commit record is applied.
+
+The delay occurs once the database in recovery has reached a consistent state, until the standby is promoted or triggered. After that the standby will end recovery without further waiting.
+
+WAL records must be kept on the standby until they are ready to be applied. Therefore, longer delays will result in a greater accumulation of WAL files, increasing disk space requirements for the standby's pg_wal directory.
+
+!!! Nie nadaje sie do replikacji synchronicznej.  Synchronous replication is affected by this setting when synchronous_commit is set to remote_apply; every COMMIT will need to wait to be applied.
+
 recovery_min_apply_delay - definjujemy jakie ma byc opoznienie w stosunku do serwera primary. Maksymalne jest 24h.
 
 postgresql.conf:
