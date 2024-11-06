@@ -230,7 +230,7 @@ WAL records must be kept on the standby until they are ready to be applied. Ther
 
 !!! Nie nadaje sie do replikacji synchronicznej.  Synchronous replication is affected by this setting when synchronous_commit is set to remote_apply; every COMMIT will need to wait to be applied.
 
-recovery_min_apply_delay - definjujemy jakie ma byc opoznienie w stosunku do serwera primary. Maksymalne jest 24h.
+recovery_min_apply_delay - definjujemy jakie ma byc opoznienie w stosunku do serwera primary. Maksymalne jest 24h. Z dokumentacji wynika ze ponad 24 dni ???? - https://pgpedia.info/r/recovery_min_apply_delay.html
 
 postgresql.conf:
 ```
