@@ -10,3 +10,4 @@ Barman was the first PostgreSQL backup tool to offer incremental backups, using 
 
 * RPO=0 - oferuje zerowa utrate danych. pg_recval przy replikacji synchronicznej ale kosztem predkosci zapisu na serwerze
 * streaming Barman - Barman -w obie strony
+* uzywa pg_basebackup lub rsync
