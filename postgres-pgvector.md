@@ -1,3 +1,8 @@
+Inne rozwiazanie:
+* https://pgvecto.rs/
+
+
+
 * https://www.enterprisedb.com/blog/what-is-pgvector
 * https://www.datacamp.com/tutorial/pgvector-tutorial
 
