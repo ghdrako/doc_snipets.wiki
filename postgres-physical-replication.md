@@ -222,6 +222,8 @@ Output show the primary server and standby servers are replicated in a synchrono
 ``sync_state=sync``.
 
 #### Delayed replication
+recovery_min_apply_delay - definjujemy jakie ma byc opoznienie w stosunku do serwera primary. Maksymalne jest 24h.
+
 postgresql.conf:
 ```
 recovery_min_apply_delay = 5000
