@@ -28,3 +28,44 @@ Improvements is the new memory management system for vacuum processes, which red
 * Introduces a new TLS option (sslnegotiation) for direct handshakes using ALPN, while the pg_maintain role grants users maintenance permissions without full superuser access. 
 * 
 * Monitoring tools are bolstered with EXPLAIN now tracking local I/O times.
+
+#### not null optimization
+* https://www.dbi-services.com/blog/improved-not-null-null-planning-in-postgresql-17/
+
+```
+select version();
+create table t ( a int not null );
+insert into t select * from generate_series(1,1000000);
+analyze t;
+
+-- 16
+explain select * from t where a is not null;
+                        QUERY PLAN                         
+-----------------------------------------------------------
+ Seq Scan on t  (cost=0.00..14425.00 rows=1000000 width=4)
+   Filter: (a IS NOT NULL)
+
+-- 17
+postgres=# explain select * from t where a is not null;
+                        QUERY PLAN                         
+-----------------------------------------------------------
+ Seq Scan on t  (cost=0.00..14425.00 rows=1000000 width=4)
+(1 row)
+
+
+--16 -do do a parallel sequential scan over the whole table
+postgres=# explain select * from t where a is null;
+                            QUERY PLAN                             
+-------------------------------------------------------------------
+ Gather  (cost=1000.00..9591.77 rows=1 width=4)
+   Workers Planned: 2
+   ->  Parallel Seq Scan on t  (cost=0.00..8591.67 rows=1 width=4)
+         Filter: (a IS NULL)
+
+--17 - do not
+postgres=# explain select * from t where a is null;
+                QUERY PLAN                
+------------------------------------------
+ Result  (cost=0.00..0.00 rows=0 width=0)
+   One-Time Filter: false
+```
