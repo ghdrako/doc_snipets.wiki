@@ -19,7 +19,8 @@ hammerdb@REDPOLL:~$ sudo docker run --network=host -it --name hammerdb tpcorg/ha
 root@REDPOLL:/home/hammerdb/HammerDB-4.6#
 root@REDPOLL:/home/hammerdb/HammerDB-4.6# ./hammerdbcli 
 ```
-
+#### Usage
+* https://www.hammerdb.com/blog/uncategorized/hammerdb-cli-101/
 
 #### Postgres
 * https://www.hammerdb.com/blog/uncategorized/how-to-analyze-postgresql-benchmark-performance-with-hammerdb/
