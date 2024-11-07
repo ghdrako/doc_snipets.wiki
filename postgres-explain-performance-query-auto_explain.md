@@ -99,3 +99,31 @@ test=# SET auto_explain.log_min_duration TO 500;
 ```
 session_preload_libraries = 'auto_explain';
 ```
+
+
+#### EXPLAIN Output
+When you execute a query with EXPLAIN ANALYZE, PostgreSQL generates an execution plan that consists of several components:
+* Plan Tree: The execution plan is represented as a tree structure. Each node in the tree corresponds to an operation (e.g., scan, join, filter) performed during query execution.
+* Cost Estimates: PostgreSQL estimates the cost of each operation based on factors like I/O, CPU, and memory usage.
+* Actual Execution Times: The actual time spent executing each operation during query execution.
+* Statistics: Information about the number of rows processed, memory usage, and other relevant metrics.
+
+Common Output Columns
+* Node Type: Describes the type of operation (e.g., Seq Scan, Index Scan, Hash Join).
+* Relation Name: The name of the table or index being accessed.
+* Startup Cost: The estimated cost before starting the operation.
+* Total Cost: The total estimated cost for the entire query.
+* Actual Rows: The actual number of rows processed.
+* Actual Time: The actual time spent executing the operation.
+
+Node start with an arrow (->) except first one node (highest) called root
+
+Node types
+* Sequential Scan (Seq Scan) - full table scan
+* Index Scan (Index Only Scan) - Indicates an index lookup
+
+Bitmap Index Scan first, means it will scan the index first and form a bitmap of which pages need to be pulled data from that will happen in the upper level (Bitmap Heap Scan).Bitmap Heap Scan it means instead of looking for the entire disk, it will only look through the bitmap disk. The result is mapped in memory based on the result of the Bitmap Index Scan. 
+
+The Bitmap Index Scan happens when the result set will have a high selectivity rate with respect to the search conditions (i.e., there is a high percentage of rows that satisfy the search criteria). In this case, the planner will plan to scan the entire index, forming a bitmap of which pages on disk to pull the data out from (which happens during the Bitmap Heap Scan step). This is better than a Sequential Scan because it only scans the relevant pages on disk, skipping the pages that it knows relevant data does not exist. Depending on the statistics available to the optimizer, it may not be advantageous to do an Index Scan or an Index-Only Scan, but it is still better than a Sequential Scan.
+
+Index-Only Scan is a scan of the index that will pull the relevant data without having to visit the actual table. This is because the relevant data is already in the index.
