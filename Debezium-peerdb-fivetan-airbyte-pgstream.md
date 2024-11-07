@@ -2,6 +2,15 @@ Modern cloud data warehouses, such as BigQuery, can handle and transform vast am
 
 This tools  focus on connecting to various data sources to extract data without meddling with its structure. The transformation responsibility is handed over to the data warehouse. Further assisting in this process, tools such as dbt, Dataform, and SQLMesh offer frameworks to help organize and execute data transformations. However, the heavy lifting – the actual data processing – is done by the data warehouse itself.
 
+### cloudquery
+* https://www.cloudquery.io/blog/postgres-cdc-to-any-destination#how-cloudquery-uses-postgres-logical-replication-to-sync-postgres-to-any-other-destination
+
+
+### pgstream - PostgreSQL replication with DDL changes
+* https://github.com/xataio/pgstream
+* https://xata.io/blog/pgstream-postgres-replication-schema-changes
+
+Replicating Postgres data and schema changes to an Elasticsearch compatible store, with special handling of field IDs to minimise re-indexing caused by column renames.
 
 
 ### PeerDB
