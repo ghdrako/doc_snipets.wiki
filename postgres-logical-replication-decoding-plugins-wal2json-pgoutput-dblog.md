@@ -65,6 +65,9 @@ local  replication  myrep  <IP address>/0  trust
 local  replication  myre                  trust
 ```
 ### Read wal2json using pg_recvlogical
+
+
+
 * Create slot
 ```
 $ pg_recvlogical -h sever -U user@server -d mydb --slot logical_slot --create-slot -P wal2json
@@ -87,6 +90,14 @@ $ pg_recvlogical -d mydb --slot logical_slot --create-slot -P wal2json
 CREATE ROLE rep_user WITH LOGIN PASSWORD '******' REPLICATION;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO rep_user;
 ```
+
+#### Monitorig slot space usage
+```
+SELECT slot_name, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(),restart_lsn)) AS lag, active from pg_replication_slots WHERE slot_type='logical';
+```
+
+
+
 
 #### Drop slot
 ##### version 1
