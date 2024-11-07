@@ -79,7 +79,9 @@ AND    attnum > 0
 AND    NOT attisdropped
 ORDER  BY attnum;
 ```
-
+```
+SELECT json_object_keys(to_json(json_populate_record(NULL::schema_name.table_name, '{}'::JSON)))
+```
 
 #### Estimate rows in table
 ```
