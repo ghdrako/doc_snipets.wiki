@@ -1,3 +1,18 @@
+* https://github.com/ghdrako/doc_snipets/wiki/bash-time
+
+
+```
+$ cat ./elapsed_time.sh
+start=$(date +%s%N)
+sleep 5
+sleep 7
+end=$(date +%s%N)
+echo "Elapsed time: $(($end-$start)) ns"
+
+$ ./elapsed_time.sh
+Elapsed time: 12023674735 ns
+```
+
 
 ### -I[FMT], --iso-8601[=FMT]
 FMT='date' for date only (the default), 'hours', 'minutes', 'seconds', or 'ns' for date and time to the indicated precision.
