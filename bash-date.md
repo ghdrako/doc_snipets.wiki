@@ -1,5 +1,17 @@
 * https://github.com/ghdrako/doc_snipets/wiki/bash-time
 
+```
+$ cat ./elapsed_time.sh
+start=$(date +%s)
+sleep 5
+sleep 7
+end=$(date +%s)
+echo "Elapsed Time: $(($end-$start)) seconds"
+
+$ ./elapsed_time.sh
+Elapsed Time: 12 seconds
+```
+
 
 ```
 $ cat ./elapsed_time.sh
@@ -8,9 +20,11 @@ sleep 5
 sleep 7
 end=$(date +%s%N)
 echo "Elapsed time: $(($end-$start)) ns"
+echo "Elapsed time: $(($(($end-$start))/1000000)) ms"
 
 $ ./elapsed_time.sh
 Elapsed time: 12023674735 ns
+Elapsed time: 12022 ms
 ```
 
 
