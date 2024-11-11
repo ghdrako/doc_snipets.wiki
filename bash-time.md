@@ -1,5 +1,6 @@
 * https://www.cyberciti.biz/faq/unix-linux-time-command-examples-usage-syntax/
-
+* https://github.com/ghdrako/doc_snipets/wiki/bash-date
+* https://www.baeldung.com/linux/bash-calculate-time-elapsed
 
 #### bash built-in variable SECONDS
 Each time you reference the variable it will return the elapsed time since the script invocation.
