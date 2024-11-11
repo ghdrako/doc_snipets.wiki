@@ -1,3 +1,6 @@
+* `-name` case-sensitive searches
+* `-iname` case-insensitive searches
+
 ```
 find / -path */doc/* -path */bash/*
 find / -path */doc/* -a -path */bash/*
