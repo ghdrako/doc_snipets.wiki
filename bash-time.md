@@ -3,6 +3,10 @@
 
 #### bash built-in variable SECONDS
 Each time you reference the variable it will return the elapsed time since the script invocation.
+
+```
+time command
+```
 ```
 echo "Start $SECONDS"
 sleep 10
