@@ -43,3 +43,34 @@ done
 ...
 rm -r $dir  # remove temporary dir
 ```
+
+#### Use temp file with cleanup
+```
+
+ # Function to create a temporary file
+ create_temp_file() {
+ local temp_file
+ temp_file=$(mktemp /tmp/my_script.XXXXXX)
+ echo "$temp_file"
+ }
+
+ # Function to handle cleanup
+ cleanup() {
+ echo "Cleaning up temporary files..."
+ rm -f "$temp_file"
+ }
+
+ # Setting up the trap for SIGINT and EXIT
+ trap cleanup SIGINT EXIT
+
+ # Create a temporary file
+ temp_file=$(create_temp_file)
+ echo "Temporary file created at $temp_file"
+
+ # Simulate a task with the temporary file
+ echo "Processing with $temp_file..."
+ sleep 10
+
+ # Normal cleanup executed if no interruption occurs
+ cleanup
+```
