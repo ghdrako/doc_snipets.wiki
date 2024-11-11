@@ -51,6 +51,7 @@ It took 12.008 seconds.
 TIMEFORMAT='%3R'  # The number specifies the precision and can range from 0 to 3 (the default). Format output 5.009 65.233
 TIMEFORMAT='%3lR' # l gives long format Format output 3m10.022s
 ```
+```
 # Time format changes
 TIMEFORMAT='%E elapsed'
 
