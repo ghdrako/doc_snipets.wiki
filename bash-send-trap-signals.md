@@ -8,7 +8,7 @@ Signal | Send
 SIGINT | ctrl-c
 SIGTERM | kill
 SIGKILL | kill -9
-SIGHUP | kill -HUP  often interpreted as "reload config", e.g. by nginx
+SIGHUP | kill -HUP  often interpreted as "reload config", e.g. by nginx.  Sent to a process when its controlling terminal is closed.
 
 SIGSTOP & SIGKILL canot be ignored
 
@@ -40,7 +40,7 @@ cleanup() {
   # do the cleanup in ex. rm -fr $TEMPDIR
 }
 
-trap cleanup EXIT
+trap cleanup EXIT SIGINT SIGTERM SIGHUP
 ```
 
 Example
