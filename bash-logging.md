@@ -90,6 +90,37 @@ if [ "$DEBUG" = true ]; then
 fi
 ```
 #### Logging Levels
+
+```
+#!/bin/bash
+
+# Function to log messages
+log_message() {
+  local LOG_TYPE=$1
+  local MESSAGE=$2
+  echo "$(date '+%Y-%m-%d %H:%M:%S') [${LOG_TYPE}] ${MESSAGE}"
+}
+
+# Function to check if a file exists
+check_file() {
+  local FILE=$1
+  if [[ -f $FILE ]]; then
+    log_message "INFO" "File ${FILE} exists."
+    return 0
+  else
+    log_message "ERROR" "File ${FILE} does not exist."
+    return 1
+  fi
+}
+
+# Main script
+FILE_PATH="/path/to/file.txt"
+check_file "$FILE_PATH"
+```
+
+
+
+
 ```
 log_info() {
   echo "$(date '+%Y-%m-%d %H:%M:%S') - INFO: $1" >> script.log
@@ -101,6 +132,10 @@ log_error() {
   echo "$(date '+%Y-%m-%d %H:%M:%S') - ERROR: $1" >> script.log
 }
 ```
+
+
+
+
 
 ### Rotating Log Files
 * implementation
