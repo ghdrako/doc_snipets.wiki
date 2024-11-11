@@ -1,5 +1,9 @@
 * `-name` case-sensitive searches
 * `-iname` case-insensitive searches
+```
+sudo find / -iname '*.conf' -mtime -7 -ls 
+```
+
 
 ```
 find / -path */doc/* -path */bash/*
