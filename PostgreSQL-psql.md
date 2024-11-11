@@ -367,3 +367,18 @@ SELECT d.datname as "Name",
 ```
 psql -d db -c '\timing' -c 'select 1'
 ```
+#### Execute from script
+```
+#!/bin/bash
+
+# Function to execute an SQL query
+run_sql() {
+ local query=$1
+ psql -U postgres -d mydatabase -c "$query"
+}
+
+# Main execution
+create_table_sql="CREATE TABLE example (id SERIAL PRIMARY KEY, data TEXT);"
+run_sql "$create_table_sql"
+```
+                          
