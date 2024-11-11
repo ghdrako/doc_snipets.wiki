@@ -153,9 +153,10 @@ done
 for fn in *; do printf "::::::\n$fn\n:::::\n"; cat "$fn"; done
 ```
 ### Loop over a number range
+
+#### seq
 ```
 for i in $(seq 1 10)
-
 # generating a sequence of floating-point style numbers
 for VAL in $(seq 2.1 0.3 3.2); do
      echo $VAL
@@ -166,7 +167,7 @@ Output:
 2.7
 3.0
 ```
-{START..END}
+#### {START..END} - more efficient then seq
 ```
 for i in {0..3}
 do
@@ -179,7 +180,7 @@ Number: 2
 Number: 3
 ```
 
-{START..END..INCREMENT}
+#### {START..END..INCREMENT}
 ```
 for i in {0..20..5}
 do
