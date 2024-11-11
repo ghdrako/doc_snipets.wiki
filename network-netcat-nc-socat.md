@@ -132,6 +132,13 @@ $cat index.html
 </html>
 ```
 
+### Client
+```
+nc "$host" "$port"
+nc "localhost" 12345
+```
+
+
 #### Simple Proxy
 ```
 mknod backpipe p ; nc -l [proxy port] < backpipe \| nc [destination host] [destination port] > pipe 
