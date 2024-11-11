@@ -31,6 +31,19 @@ fi
 cd /some/path && echo "Success" || echo "Failure"
 ```
 
+```
+#!/bin/bash
+
+# Function to handle errors
+error_exit() {
+echo "$1" 1>&2
+exit 1
+}
+
+# Example usage
+cp /source/file /destination/file || error_exit "Failed to copy file"
+```
+
 #### Conditional Execution
 Use && and || operators for conditional execution based on the success or failure of commands.
 ```
