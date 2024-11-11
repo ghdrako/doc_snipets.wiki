@@ -5,9 +5,6 @@
 Each time you reference the variable it will return the elapsed time since the script invocation.
 
 ```
-time command
-```
-```
 echo "Start $SECONDS"
 sleep 10
 echo "Middle $SECONDS"
@@ -20,9 +17,10 @@ Middle 10
 End 20
 ```
 
+
+
 #### time - build-in bash comand
  TIMEFORMAT
-
 
 Value | Description
 -- | --
@@ -33,6 +31,21 @@ Value | Description
 %P | The CPU percentage, computed as (%U + %S) / %R.
 
 The optional p is a digit specifying the precision, the number of fractional digits after a decimal point. A value of 0 causes no decimal point or fraction to be output. At most three places after the decimal point may be specified; values of p greater than 3 are changed to 3. If p, is not specified, the value 3 is used. The optional l specifies a longer format, including minutes, of the form MMmSS.FFs. The value of p determines whether or not the fraction is included.
+
+```
+time command
+```
+```
+$ cat elapsed_time.sh
+TIMEFORMAT='It took %R seconds.'
+time {
+sleep 5
+sleep 7
+}
+
+$./elapsed_time.sh
+It took 12.008 seconds.
+```
 
 ```
 TIMEFORMAT='%3R'  # The number specifies the precision and can range from 0 to 3 (the default). Format output 5.009 65.233
