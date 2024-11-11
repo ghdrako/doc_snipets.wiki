@@ -16,10 +16,7 @@ monthNumber=$(date +%m) # 6
 monthName=$(date +%B) # June
 dayOfWeek=$(date +%A) #  Sunday -  %A for full weekday name, %a for abbreviated weekday name
 dayOfYear=$(date +%j) # 177
-
-
-
-
+```
 
 ### Date
 ```
