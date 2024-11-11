@@ -8,6 +8,19 @@ $ touch file-$(date -Iseconds)
 file-2024-10-28T22:09:07+01:00
 ```
 
+```
+dateShort=$(date-I) #  2024-06-25
+dateUTC=$(date-u) # Tue Jun 25 11:32:55 AM UTC 2024
+year=$(date +%Y)  # 2024
+monthNumber=$(date +%m) # 6
+monthName=$(date +%B) # June
+dayOfWeek=$(date +%A) #  Sunday -  %A for full weekday name, %a for abbreviated weekday name
+dayOfYear=$(date +%j) # 177
+
+
+
+
+
 ### Date
 ```
 
