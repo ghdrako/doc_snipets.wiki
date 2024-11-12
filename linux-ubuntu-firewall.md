@@ -1,3 +1,10 @@
+* https://help.ubuntu.com/community/UFW
+
+
+** Note**  Firewalld is available on Ubuntu, as well. It just needs to be installed, enabled, started, and configured, and the opposite needs to be done to ufw. 
+
+
+ ufw basically is a frontend to iptables / a command line interface for iptables
 
 ### Enable/Disable ufw
 ```
