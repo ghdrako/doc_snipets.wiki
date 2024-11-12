@@ -76,7 +76,7 @@ sudo firewall-cmd --list-ports
 ```
 
 
-# controlling ports
+### controlling ports
 ```
 firewall-cmd --list-ports                       # List all allowed ports
 firewall-cmd --add-port=port-number/port-type   # Add a port to the allowed ports to open it for incoming traffic
@@ -87,7 +87,7 @@ firewall-cmd --remove-port=port-number/port-type
 firewall-cmd --runtime-to-permanent
 ```
 
-# Przekierowanie ip na inny regula firewall-owa
+### Przekierowanie ip na inny regula firewall-owa
 ```
 firewall-cmd --permanent --new-policy ExamplePolicy
 firewall-cmd --permanent --policy=ExamplePolicy --add-ingress-zone=HOST
