@@ -1,3 +1,7 @@
+* firewall-cmd: https://firewalld.org/documentation/ man-pages/firewall-cmd.html
+* A beginner's guide to firewalld in Linux: https://www.redhat.com/ sysadmin/beginners-guide-firewalld
+* firewalld rich language: https://firewalld.org/documentation/ man-pages/firewalld.richlanguage.html
+
 * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/using-and-configuring-firewalld_configuring-and-managing-networking
 ### Status
 ```
@@ -5,6 +9,9 @@ firewall-cmd --state
 firewall-cmd --list-services
 systemctl status firewalld
 ```
+
+
+
 
 ### Show rules
 ```
