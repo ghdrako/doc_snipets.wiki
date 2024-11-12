@@ -72,7 +72,7 @@ ethernet ipv4.address 192.168.2.2/24 gateway 192.168.2.254
 ipv4.dns 8.8.8.8,8.8.4.4
 nmcli con reload network
 ```
-7 Check client2 
+7. Check client2 
 
 ![image](https://github.com/user-attachments/assets/a485b754-19dd-4735-9d96-7370d1798cf9)
 
