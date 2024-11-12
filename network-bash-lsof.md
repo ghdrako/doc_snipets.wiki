@@ -1,3 +1,5 @@
+lsof - lists open files (kernel-level functionality), but it's also capable of determining which processes are using those opened files. Keep 
+in mind that, in Unix operating systems, almost everything is a file, which also includes objects such as network sockets. As such, lsof is often used when dealing with security aspects of our Linux systems, as it obviously gives many more technical details when compared to netstat.
 
 Show process that use internet connection at the moment
 ```
