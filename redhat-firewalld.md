@@ -3,6 +3,10 @@
 * firewalld rich language: https://firewalld.org/documentation/man-pages/firewalld.richlanguage.html
 
 * https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/using-and-configuring-firewalld_configuring-and-managing-networking
+
+Firewalld's concept of using zones, to which we can assign network interfaces or IP addresses
+
+ By default, firewalld is configured in the deny everything, add exceptions manner, again, for ease of use.
 ### Status
 ```
 firewall-cmd --state
