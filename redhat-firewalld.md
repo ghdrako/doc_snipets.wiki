@@ -58,6 +58,7 @@ sudo systemctl restart network-manager
 sudo systemctl restart system-networkd
 ```
 ![image](https://github.com/user-attachments/assets/665c47f1-2f38-4c8d-869c-3d0568d66b5b)
+
 5.  test if internet access from this machine works
 
 ![image](https://github.com/user-attachments/assets/95806606-4dbe-4a8e-93ef-d12e5c64fb56)
@@ -72,6 +73,7 @@ ipv4.dns 8.8.8.8,8.8.4.4
 nmcli con reload network
 ```
 7 Check client2 
+
 ![image](https://github.com/user-attachments/assets/a485b754-19dd-4735-9d96-7370d1798cf9)
 
 
