@@ -1,4 +1,7 @@
+* https://nmap.org/docs.html
 * https://ittavern.com/getting-started-with-nmap/
+
+Usage:
  * simple scan - `nmap 192.168.1.254`
  * more information scan - `nmap -v 192.168.1.254`
  * OS information scan - `nmap -A 192.168.1.254`
