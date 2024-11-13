@@ -1,3 +1,5 @@
+Alternativ to pgsql: https://github.com/dbcli/pgcli
+
 
 ### Databases
 
