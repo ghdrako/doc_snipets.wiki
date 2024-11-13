@@ -114,7 +114,7 @@ An index created concurrently will not lock the table against writes, which mean
 * Scans the table once to build the index;
 * Runs the index a second time for things added or updated since the first pass.
 
-CREATE INDEX CONCURRENTLY works, without locking down the table and allowing concurrent updates to the table. Building an index consists of three phases.
+`CREATE INDEX CONCURRENTLY` works, without locking down the table and allowing concurrent updates to the table. Building an index consists of three phases.
 * Phase 1: At the start of the first phase, the system catalogs are populated with the new index information. This obviously includes information about the columns used by the new index.As soon as information about the new index is available in the system catalog and is seen by other backends, they will start honouring the new index and ensure that the HOT chain’s property is preserved. CIC must wait for all existing transactions to finish before starting the second phase on index build. This guarantees that no new broken HOT chains are created after the second phase begins.
 * Phase 2: So when the second phase starts, we guarantee that new transactions cannot create more broken HOT chains (i.e. HOT chains which do not satisfy the HOT property) with respect to the old indexes as well as the new index. We now take a new MVCC snapshot and start building the index by indexing every visible row in the table. While indexing we use the column value from the visible version and TID of the root of the HOT chain. Since all subsequent updates are guaranteed to see the new index, the HOT property is maintained beyond the version that we are indexing in the second phase. That means if a row is HOT updated, the new version will be reachable from the index entry just added (remember we indexed the root of the HOT chain).
 
@@ -285,3 +285,38 @@ check for time spent doing sequential scans of your data, with a filtr step, as 
 
 ### Avoid index
 If a column is of a numeric type, it can be modified by adding zero to its value. For example, the condition attr1+0=p_value will block the usage of an index on column attr1. For any data type, the coalesce() function will always block the usage of indexes, so assuming attr2 is not nullable, the condition can be modified to something like coalesce(t1.attr2, '0')=coalesce(t2.attr2, '0').
+
+### Operator Classes and Operator Families [#](https://www.postgresql.org/docs/current/indexes-opclass.html#INDEXES-OPCLASS)
+```
+CREATE INDEX name ON table (column opclass [ ( opclass_options ) ] [sort options] [, ...]);
+```
+
+```
+SELECT * FROM directories WHERE path LIKE '/1/2/3/%'
+CREATE INDEX CONCURRENTLY ON directories (path);
+
+```
+Domyślny indeks B-drzewa, który jest tworzony w PostgreSQL, nie jest optymalny dla zapytań z LIKE na początku tekstu, ponieważ indeks ten działa najlepiej z zapytaniami wymagającymi pełnego porządku (od najmniejszej do największej wartości). W przypadku zapytań na zasadzie „prefiksu” (czyli wyszukiwania po początkowym fragmencie ciągu) taki indeks może nie być używany efektywnie przez PostgreSQL.
+
+Indeks ten tworzy strukturę, która pomaga szybko znaleźć konkretną wartość lub zakres wartości w kolejności od początku do końca, co dobrze działa przy zapytaniach typu:
+```
+SELECT * FROM directories WHERE path = '/1/2/3/'
+```
+lub
+```
+SELECT * FROM directories WHERE path > '/1/2/3/'
+``
+W obu przypadkach PostgreSQL może skorzystać z indeksu B-drzewa, ponieważ operacje `=` i ``> zachowują pełny porządek, w którym B-drzewo jest efektywne.
+
+Dla zapytania `LIKE '/1/2/3/%'` PostgreSQL potrzebuje sprawdzić wszystkie wartości, które zaczynają się od `/1/2/3/`, ale bez sortowania dalej według kolejnych znaków po tym prefiksie. Domyślny indeks B-drzewa nie wspiera efektywnie wyszukiwań opartych tylko na początku tekstu, więc** PostgreSQL może zignorować taki indeks** i wykonać pełne przeszukanie tabeli (co jest wolniejsze).
+
+Użycie klasy operatorów `text_pattern_ops` informuje PostgreSQL, że chcesz używać indeksu tylko do dopasowywania prefiksów. Taki indeks jest zoptymalizowany do wyszukiwań w stylu „zaczyna się od”, dlatego PostgreSQL może szybciej znajdować wyniki, które mają konkretny prefiks, zamiast przeszukiwać całą tabelę.
+```
+CREATE INDEX CONCURRENTLY ON directories (path text_pattern_ops);
+```
+
+`text_pattern_ops`, `varchar_pattern_ops`, and `bpchar_pattern_ops` support B-tree indexes on the types text, varchar, and char respectively. The difference from the default operator classes is that the values are compared strictly character by character rather than according to the locale-specific collation rules. This makes these operator classes suitable for use by queries involving pattern matching expressions (LIKE or POSIX regular expressions) when the database does not use the standard “C” locale.
+
+Note that you should also create an index with the default operator class if you want queries involving ordinary `<, <=, >, or >=` comparisons to use an index. Such queries **cannot use** the `xxx_pattern_ops` operator classes. (**Ordinary equality comparisons can use these operator classes**, however.) It is possible to create multiple indexes on the same column with different operator classes. If you do use the C locale, you do not need the xxx_pattern_ops operator classes, because an index with the default operator class is usable for pattern-matching queries in the C locale.
+
+[psql](https://www.postgresql.org/docs/current/app-psql.html) has commands `\dAc`, `\dAf`, and `\dAo` to show operator classes
