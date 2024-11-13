@@ -1,7 +1,7 @@
 * https://www.postgresql.org/docs/current/view-pg-locks.html
 * https://wiki.postgresql.org/wiki/Lock_Monitoring
-
-
+* https://postgres-locks.husseinnasser.com/
+* https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-TABLES
 
 Lock Mode | Example Statements
 -- | --
