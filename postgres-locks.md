@@ -1,6 +1,35 @@
 * https://www.postgresql.org/docs/current/view-pg-locks.html
 * https://wiki.postgresql.org/wiki/Lock_Monitoring
 
+
+
+Lock Mode | Example Statements
+-- | --
+ACCESS SHARE | SELECT
+ROW SHARE | SELECT ... FOR UPDATE
+ROW EXCLUSIVE | UPDATE, DELETE, INSERT
+SHARE UPDATE EXCLUSIVE | CREATE INDEX CONCURRENTLY
+SHARE | CREATE INDEX (not CONCURRENTLY)
+ACCESS EXCLUSIVE | Many forms of ALTER TABLE and ALTER INDEX
+
+how they conflict (X means they are conflicting):
+
+
+Requested Lock Mode\Existing Lock Mode | ACCESS SHARE | ROW SHARE | ROW EXCL. | SHARE UPDATE EXCL. | SHARE | ACCESS EXCL.
+-- |-- | -- | -- | -- | -- | --
+ACCESS SHARE |   |   |   |   |   | X
+ROW SHARE |   |   |   |   |   | X
+ROW EXCL. |   |   |   |   | X | X
+SHARE UPDATE EXCL. |   |   |   | X | X | X
+SHARE |   |   | X | X |   | X
+ACCESS EXCL. | X | X | X | X | X | X
+
+
+
+
+
+
+
 #### DDL locks and timout
 * https://xata.io/blog/migrations-and-exclusive-locks
 ```
