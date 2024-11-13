@@ -69,3 +69,14 @@ top | Profiling tool.
 sudo perf stat <command>
 sudo perf stat ls
 ```
+
+### memory usage
+```
+$ ps -o pid,user,%mem,command ax | sort -b -k3 -r
+
+$ sudo pmap 917
+$ sudo pmap 917 | tail -n 1  # show only total memory usage
+$ sudo pmap 917 | tail -n 1 | awk '/[0-9]K/{print $2}'  # show only total memory usage in KB
+
+$ top | grep <PROCESS NAME>
+$ /usr/bin/time --verbose ls
