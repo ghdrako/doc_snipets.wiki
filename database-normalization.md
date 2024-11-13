@@ -1,3 +1,6 @@
+* https://en.wikipedia.org/wiki/Database_normalization#Example_of_a_step-by-step_normalization
+
+
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/00558577-86d8-4ee7-b591-a904a1f0c0e2)
 
 
