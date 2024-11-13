@@ -11,7 +11,7 @@ Najważniejszą opcją `Valgrinda` jest `--tool`, która definiuje jakie narzęd
 Ważniejsze narzędzia wchodzące w skład Valgrinda:
 * `memcheck` - wykrywanie problemów z pamięcią, jak wycieki czy zapis poza buforem, użycie niezainicjalizowanych zmiennych
 * `callgrind` - narzędzie do analizowania stosu wywołań
-* `massif` - pomiar użycia pamięci dynamicznej (zaalokowanej na stercie)
+* `massif` - pomiar użycia pamięci dynamicznej (zaalokowanej na stercie) `valgrind --tool=massif <executable> <arguments>`
 * `helgrind` - wykrywanie problemów z synchronizacją (wyścigi, deadlocki) w kodzie wielowątkowym
 
 
