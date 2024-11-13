@@ -79,4 +79,6 @@ $ sudo pmap 917 | tail -n 1  # show only total memory usage
 $ sudo pmap 917 | tail -n 1 | awk '/[0-9]K/{print $2}'  # show only total memory usage in KB
 
 $ top | grep <PROCESS NAME>
-$ /usr/bin/time --verbose ls
+$ /usr/bin/time --verbose ls # trzeba zainstalowa 
+
+$ valgrind --tool=massif <executable> <arguments>
