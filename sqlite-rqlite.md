@@ -14,6 +14,8 @@
 * https://sqlite.org/docs.html
 * https://sqlite.org/wal.html
 * https://www.sqlite.org/fasterthanfs.html
+#### Syntax diagram
+* https://www.sqlite.org/syntaxdiagrams.html
 #### JSONB in sqllite
 * https://sqlite.org/forum/forumpost/fa6f64e3dc1a5d97
 #### trade-offs:
