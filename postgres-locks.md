@@ -3,6 +3,8 @@
 * https://postgres-locks.husseinnasser.com/
 * https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-TABLES
 
+A “lock” or “mutex” (short for “mutual exclusion”) ensures only one client can do something dangerous at a time. 
+
 Lock Mode | Example Statements
 -- | --
 ACCESS SHARE | SELECT
