@@ -3,6 +3,32 @@
 * [blog post about EXCLUDE USING gist... WITH](https://www.cybertec-postgresql.com/en/postgresql-exclude-beyond-unique/) exclusion constraints
 * https://www.cybertec-postgresql.com/en/exclusion-constraints-in-postgresql-and-a-tricky-problem/
 
+#### Column constraint with multicolumn
+`NULLS DISTINCT` lub `NULLS NOT DISTINCT` w ograniczeniach (`UNIQUE`, `PRIMARY KEY`) oraz w indeksach.
+
+Example
+```
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR NOT NULL,
+    username VARCHAR NULL,
+    UNIQUE (email, username)  -- problematic constraint
+);
+
+INSERT INTO users (email, username) VALUES ('user@example.com', NULL);
+INSERT INTO users (email, username) VALUES ('user@example.com', NULL);
+```
+PostgreSQL pozwoli na dodanie obu wierszy, ponieważ wartości NULL w kolumnie username nie są traktowane jako równe – każdy NULL jest traktowany jako „brakująca” wartość. Z tego powodu ograniczenie unikalności (email, username) nie zostanie naruszone, ponieważ NULL w username nie jest porównywany z innym NULL.
+
+Od wersji PostgreSQL 15 możesz zmienić to zachowanie, używając opcji NULLS DISTINCT lub NULLS NOT DISTINCT w ograniczeniach (UNIQUE, PRIMARY KEY) oraz w indeksach. Dzięki temu możesz kontrolować, czy NULL jest traktowany jako równy innemu NULL dla potrzeb unikalności.
+* `NULLS DISTINCT` (domyślne) – NULL nie jest równy innemu NULL, co pozwala na wielokrotne dodanie NULL w kolumnach objętych ograniczeniem.
+* `NULLS NOT DISTINCT` – **NULL jest traktowany jako równy innemu NULL**, więc dla ograniczeń unikalności dwa `NULL` w tej samej kolumnie będą traktowane jako naruszenie unikalności.
+```
+CREATE UNIQUE INDEX ON users (email, username) NULLS NOT DISTINCT;
+```
+Teraz  tylko jeden wpis z NULL w username jest dozwolony dla tego samego emaila.
+
+
 #### Parameter constraint_exclusion
 constraint_exclusion [on|off]
 
