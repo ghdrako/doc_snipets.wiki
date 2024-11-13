@@ -3,7 +3,7 @@
 ----------------
 ````
 \l           -- list database
-\l+
+\l+          -- List databases with size, tablespace, and description
 
 \l+ <db_name>  -- show info about db ex size
 select pg_database_size('<db_name>');
@@ -17,7 +17,7 @@ SELECT datname FROM pg_database;
 CREATE DATABASE my_database WITH OWNER my_user;
 CREATE DATABASE test_db WITH OWNER = test_usr ENCODING = 'UTF8' TABLESPACE = test_tbs LC_COLLATE = 'pl_PL.utf8' LC_CTYPE = 'pl_PL.utf8' CONNECTION LIMIT = -1;
 
-createdb <db_name> -- Note that outside the PostgreSQL console you can also create a database with createdb
+$ createdb <db_name> -- Note that outside the PostgreSQL console you can also create a database with createdb
 
 ALTER USER my_user CREATEDB; -- give a user the ability to create new databases
 
@@ -30,7 +30,48 @@ SELECT pg_database_size('dvdrental');
 
 select current_database();
 ````
-----------------
+
+### \x Expand/narrow table lists
+
+Use \x (X for eXpanded listing) to control whether table listings use a wide or narrow format.
+
+Command | Effect
+-- | --
+`\x off` | Show table listings in wide format
+`\x on` | Show table listings in narrow format
+`\x` | Reverse the previous state
+`\x auto` | Use terminal to determine format
+Example
+```
+/* List all databases. */
+postgres=# \l
+
+                                  List of databases
+   Name    |  Owner   | Encoding |   Collate   |    Ctype    |   Access privileges   
+-----------+----------+----------+-------------+-------------+-----------------------
+ postgres  | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 | 
+ template0 | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+ template1 | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+
+/* Turn on narrow listings. */
+postgres=# \x on
+postgres=# \l
+
+-[ RECORD 1 ]-----+----------------------
+Name              | postgres
+Owner             | postgres
+Encoding          | UTF8
+Collate           | en_US.UTF-8
+Ctype             | en_US.UTF-8
+Access privileges | 
+...
+```
+
+
+
+
 ### Tablespace
 ```
 ----------------
