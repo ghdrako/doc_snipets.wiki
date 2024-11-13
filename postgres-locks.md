@@ -24,7 +24,17 @@ SHARE UPDATE EXCL. |   |   |   | X | X | X
 SHARE |   |   | X | X |   | X
 ACCESS EXCL. | X | X | X | X | X | X
 
+<html><body>
+<!--StartFragment--><p id="for-example-consider-the-following-for-a-single-table">For example consider the following for a single table:</p>
 
+For example consider the following for a single table:
+Client 1 is doing… | Client 2 wants to do a … | Can Client 2 start?
+-- | -- | --
+UPDATE | SELECT | ✅ Yes
+UPDATE | CREATE INDEX CONCURRENTLY | 🚫 No, must wait
+SELECT | CREATE INDEX | ✅ Yes
+SELECT | ALTER TABLE | 🚫 No, must wait[3](https://challahscript.com/what_i_wish_someone_told_me_about_postgres#fn:alter_table_special_cases)
+ALTER TABLE | SELECT | 🚫 No, must wait[3](https://challahscript.com/what_i_wish_someone_told_me_about_postgres#fn:alter_table_special_cases)
 
 
 
