@@ -1,6 +1,6 @@
-----------------
+
 ### Databases
-----------------
+
 ````
 \l           -- list database
 \l+          -- List databases with size, tablespace, and description
@@ -80,9 +80,9 @@ ALTER DATABASE test_baza SET TABLESPACE test_tbs;
 
 ```
 
-------------
+
 ### Schemas
-------------
+
 ```
 CREATE SCHEMA test_schema;
 \dn
@@ -90,21 +90,21 @@ CREATE SCHEMA test_schema;
 select current_schema();
 ```
 
-------------------
 ### List objecs in db:
-------------------
+
 ````
 \dn          - list schemas
 
 \du          - list users
 
 \d           - list object in curent database
-\dt          - list tables in current db in public schema
+\dt          - list tables (technically, relations) in current db in public schema
 \dt+         - get more information on tables
-\dt <schema> - list tables in schematu
+\dt <schema> - list tables in schema
 \dt <schema>.*
 \dt *.*      - List tables from all schemas
-
+\dt <scema>.<table> - view the schema of a table
+\dt+ <scema>.<table> - view the schema of a table with mode details
 
 \df <schema> - list stored procedures
 \df+
@@ -119,9 +119,9 @@ SELECT * FROM pg_indexes WHERE  schemaname = 'public';
 
 \dx+ pg_trgm - show info about extension
 ````
-----------------
+
 ### Auxilary commands
-----------------
+
 ````
 psql -V           - Check psql Client version
 
@@ -142,9 +142,67 @@ Select version(); - Check Postgres server version
 \q           - quit console
 
 ````
-------------------
+
+### Timing SQL operations
+Use `\t` to show timing for all SQL operations performed.
+
+Command | Effect
+-- | --
+`\timing off` | Disable timing of SQL operations
+`\timing on` | Show timing after all SQL operations
+`\timing` | Toggle (reverse) the setting
+
+Example
+```
+tom=# insert into todo values ('Retry on Android before app submission,'8.x and earlier');
+INSERT 0 1
+tom=# \timing on
+Timing is on.
+tom=# insert into todo values ('Correct footer bug','Mobile version only');
+INSERT 0 1
+Time: 1.067 ms
+tom=# insert into todo values ('Retry on Android before app submission', '8.x and earlier');
+INSERT 0 1
+Time: 23.312 ms
+tom=# \timing
+Timing is off.
+```
+
+### Watch
+The \watch command repeats the previous command at the specified interval. To use it, enter the SQL command you want repeated, then use \watch followed by the number of seconds you want for the interval between repeats, for rexample, \watch 1 to repeat it every second.
+```
+tom=# select count(*);
+  count 
+--------
+    726
+(726 rows)
+
+tom=# \watch 5
+Mon Nov 16 13:50:36 2020 (every 2s)
+
+  count 
+--------
+    726
+(726 rows)
+
+Mon Nov 16 13:50:38 2020 (every 2s)
+
+  count 
+--------
+    726
+(726 rows)
+
+Mon Nov 16 13:50:40 2020 (every 2s)
+
+  count 
+--------
+    726
+(726 rows)
+```
+
+
 ### Output query to CSV
-------------------
+
 ````
 \pset format csv - format outpu as csv
 select ...      
