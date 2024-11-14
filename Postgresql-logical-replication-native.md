@@ -1,3 +1,5 @@
+* https://www.postgresql.fastware.com/blog/inside-logical-replication-in-postgresql
+
 * https://www.dolthub.com/blog/2024-03-08-postgres-logical-replication/
 * https://github.com/dolthub/doltgresql/
 * https://blog.peerdb.io/exploring-versions-of-the-postgres-logical-replication-protocol
