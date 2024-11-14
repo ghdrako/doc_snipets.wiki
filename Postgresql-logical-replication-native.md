@@ -1,4 +1,6 @@
 * https://www.postgresql.fastware.com/blog/inside-logical-replication-in-postgresql
+* https://www.postgresql.fastware.com/blog/logical-replication-tablesync-workers
+----------------
 
 * https://www.dolthub.com/blog/2024-03-08-postgres-logical-replication/
 * https://github.com/dolthub/doltgresql/
