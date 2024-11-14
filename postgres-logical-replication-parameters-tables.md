@@ -30,7 +30,7 @@ wal_receiver_timeout, wal_receiver_status_interval and wal_retrieve_retry_interv
 default:2
 
 Controls the level of parallelism of the initial data copy during the subscription initialization or when new tables are added.
-The synchronization workers workers used per subscription are taken from the pool of apply workers defined by [max_logical_replication_workers](https://pgpedia.info/m/max_logical_replication_workers.html).
+The synchronization workers workers used per subscription are taken from the pool of apply workers defined by [max_logical_replication_workers](https://pgpedia.info/m/max_logical_replication_workers.html).Currently, there can be only one synchronization worker per table. 
 
 Note that max_sync_workers_per_subscription may exceed [max_logical_replication_workers](https://pgpedia.info/m/max_logical_replication_workers.html) without causing an error or warning.
 
