@@ -153,3 +153,9 @@ print("Access Token:", credentials.token)
 
 
 Ten model autoryzacji pozwala na integrację zewnętrznego systemu z GCP bez konieczności przechowywania pełnego klucza prywatnego w pliku JSON, co może być korzystne pod kątem bezpieczeństwa.
+
+#### Opis dzialania Autoryzacja z JWT w GCP
+Jeśli zewnętrzny system korzysta z JWT (JSON Web Token), schemat jest następujący:
+* System zewnętrzny generuje podpisany JWT przy użyciu swojego klucza prywatnego.
+* JWT jest przesyłany do GCP jako część żądania autoryzacji (np. w nagłówku HTTP Authorization).
+* GCP używa przypisanego klucza publicznego do weryfikacji tego podpisu.
