@@ -36,7 +36,7 @@ gcloud iam service-accounts keys \
    upload certificate.pem \
    --iam-account $CLIENT_EMAIL \
    --format json > uploaded.json
----
+```
 Wycieagniecie PRIVATE_KEY_ID
 ```
 PRIVATE_KEY_ID=$(jq -r .name uploaded.json | \
