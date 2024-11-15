@@ -37,6 +37,16 @@ gcloud iam service-accounts keys \
    --iam-account $CLIENT_EMAIL \
    --format json > uploaded.json
 ```
+Sprawdzenie czy klucz sie dodal do sa:
+```
+gcloud iam service-accounts keys list --iam-account=SA_NAME@PROJECT_ID.iam.gserviceaccount.com
+```
+The output will contain the same unique identifier that was returned after the key was created:
+KEY_ID | CREATED_AT | EXPIRES_AT | DISABLED
+-- | -- | -- | --
+c7b74879da78e4cdcbe7e1bf5e129375c0bfa8d0 | 2019-06-26T21:01:42Z | 9999-12-31T23:59:59Z |  
+
+
 Wycieagniecie PRIVATE_KEY_ID
 ```
 PRIVATE_KEY_ID=$(jq -r .name uploaded.json | \
