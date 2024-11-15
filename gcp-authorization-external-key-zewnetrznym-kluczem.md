@@ -1,3 +1,4 @@
+### Custom Key JWT Authentication for Google Service Accounts
 ### Autoryzacja zewnętrzna za pomocą niestandardowego klucza prywatnego i JWT (JSON Web Token)
 
 Autoryzacji polega na wykorzystaniu zewnętrznego klucza do uzyskania dostępu do usług Google Cloud Platform (GCP) za pomocą konta usługi (Service Account). Proces autoryzacji wygląda następująco:
