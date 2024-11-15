@@ -2,11 +2,14 @@ Autoryzacji polega na wykorzystaniu zewnętrznego klucza do uzyskania dostępu d
 1. Utworzenie konta usługi (Service Account) w GCP:
   *  W konsoli Google Cloud wybierz odpowiedni projekt i utwórz konto usługi, które będzie miało wymagane uprawnienia do zasobów GCP.
 ```
+# Ustaw projekt w GCP
 gcloud config set project YOUR_PROJECT_ID
 
 # Utwórz konto usługi
 gcloud iam service-accounts create SERVICE_ACCOUNT_NAME \
     --display-name="Service Account for External Key Auth"
+
+# Nadaj uprawnienia (np. viewer)
 gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
     --member="serviceAccount:SERVICE_ACCOUNT_NAME@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
     --role="roles/viewer"
@@ -14,17 +17,40 @@ gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
 2. Pobranie pliku JSON z kluczem konta usługi:
   * W trakcie tworzenia konta usługi lub później można wygenerować klucz prywatny (plik JSON) dla tego konta. Ten plik zawiera dane potrzebne do autoryzacji, takie jak private_key_id, client_email, client_id, client_x509_cert_url, oraz private_key.
 ```
+# Wygeneruj klucz prywatny dla konta usługi i zapisz go jako JSON
+gcloud iam service-accounts keys create service-account-key.json \
+    --iam-account=SERVICE_ACCOUNT_NAME@YOUR_PROJECT_ID.iam.gserviceaccount.com
+```
+Plik service-account-key.json zawiera domyślny klucz prywatny generowany przez GCP.
+
+
+
+3. Modyfikacja pliku JSON, aby używać zewnętrznego klucza:
+  * Jeśli chcesz korzystać z własnego zewnętrznego klucza publicznego, można to zrobić poprzez wprowadzenie tego klucza w strukturę pliku JSON zamiast 
+standardowego private_key wygenerowanego przez Google. W ten sposób można zintegrować autoryzację za pomocą swojego klucza prywatnego, przekazując zewnętrzny klucz publiczny.
+
+
+przesłania klucza publicznego (w formacie PEM) do Google Cloud Platform (GCP) i powiązania go z określonym kontem usługi (Service Account). Zwraca szczegóły przesłanego klucza publicznego w formacie JSON i zapisuje je w pliku uploaded.json.
+```
 gcloud iam service-accounts keys \
    upload certificate.pem \
    --iam-account $CLIENT_EMAIL \
    --format json > uploaded.json
-
+---
+Wycieagniecie PRIVATE_KEY_ID
+```
 PRIVATE_KEY_ID=$(jq -r .name uploaded.json | \
    awk -F/ '{print $NF}')
 ```
-3. Modyfikacja pliku JSON, aby używać zewnętrznego klucza:
-  * Jeśli chcesz korzystać z własnego zewnętrznego klucza publicznego, można to zrobić poprzez wprowadzenie tego klucza w strukturę pliku JSON zamiast 
-standardowego private_key wygenerowanego przez Google. W ten sposób można zintegrować autoryzację za pomocą swojego klucza prywatnego, przekazując zewnętrzny klucz publiczny.
+
+
+#### Inna metoda to skonstruowanie wlasnego jsona z klczem plublicznym
+  * **Podmiana klucza prywatnego na zewnętrzny klucz publiczny - Zamiast domyślnego private_key w pliku JSON, dodaj swój własny klucz publiczny, aby używać go do autoryzacji zewnętrznym systemem**.
+
+   * Otwórz pobrany plik JSON w edytorze tekstu.
+   * Znajdziesz w nim sekcję "private_key", która zawiera istniejący klucz prywatny.
+   * Usuń tę wartość klucza prywatnego i wstaw swój zewnętrzny klucz publiczny (w odpowiednim formacie, np. PEM). Zapisz plik JSON.
+
 ```
 touch look-no-keys.json
 chmod 0600 look-no-keys.json
@@ -64,7 +90,7 @@ output
   "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/SERVICE_ACCOUNT_NAME%40YOUR_PROJECT_ID.iam.gserviceaccount.com"
 }
 ```
-  * Podmiana klucza prywatnego na zewnętrzny klucz publiczny - Zamiast domyślnego private_key w pliku JSON, dodaj swój własny klucz publiczny, aby używać go do autoryzacji zewnętrznym systemem.
+
 ```
 
   "type": "service_account",
