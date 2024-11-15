@@ -25,10 +25,7 @@ Plik service-account-key.json zawiera domyślny klucz prywatny generowany przez 
 
 
 
-3. Modyfikacja pliku JSON, aby używać zewnętrznego klucza:
-  * Jeśli chcesz korzystać z własnego zewnętrznego klucza publicznego, można to zrobić poprzez wprowadzenie tego klucza w strukturę pliku JSON zamiast 
-standardowego private_key wygenerowanego przez Google. W ten sposób można zintegrować autoryzację za pomocą swojego klucza prywatnego, przekazując zewnętrzny klucz publiczny.
-
+3. Przesłanie klucza publicznego z systemu zewnętrznego do gcp
 
 przesłania klucza publicznego (w formacie PEM) do Google Cloud Platform (GCP) i powiązania go z określonym kontem usługi (Service Account). Zwraca szczegóły przesłanego klucza publicznego w formacie JSON i zapisuje je w pliku uploaded.json.
 ```
@@ -44,66 +41,6 @@ PRIVATE_KEY_ID=$(jq -r .name uploaded.json | \
 ```
 
 
-#### Inna metoda to skonstruowanie wlasnego jsona z klczem plublicznym
-  * **Podmiana klucza prywatnego na zewnętrzny klucz publiczny - Zamiast domyślnego private_key w pliku JSON, dodaj swój własny klucz publiczny, aby używać go do autoryzacji zewnętrznym systemem**.
-
-   * Otwórz pobrany plik JSON w edytorze tekstu.
-   * Znajdziesz w nim sekcję "private_key", która zawiera istniejący klucz prywatny.
-   * Usuń tę wartość klucza prywatnego i wstaw swój zewnętrzny klucz publiczny (w odpowiednim formacie, np. PEM). Zapisz plik JSON.
-
-```
-touch look-no-keys.json
-chmod 0600 look-no-keys.json
-
-jq -n \
-   --arg PRIVATE_KEY "$PRIVATE_KEY" \
-   --arg PROJECT_ID $PROJECT_ID \
-   --arg CLIENT_EMAIL $CLIENT_EMAIL \
-   --arg CLIENT_ID $CLIENT_ID \
-   --arg PRIVATE_KEY_ID $PRIVATE_KEY_ID \
-  '{
-  "type": "service_account",
-  "project_id": $PROJECT_ID,
-  "private_key_id": $PRIVATE_KEY_ID,
-  "private_key": $PRIVATE_KEY,
-  "client_email": $CLIENT_EMAIL,
-  "client_id": $CLIENT_ID,
-  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-  "token_uri": "https://oauth2.googleapis.com/token",
-  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
-  "client_x509_cert_url": @uri "https://www.googleapis.com/robot/v1/metadata/x509/\($CLIENT_EMAIL)"
-}' > look-no-keys.json
-```
-
-```
-gcloud iam service-accounts keys create ~/path/to/key.json \
-    --iam-account=SERVICE_ACCOUNT_NAME@YOUR_PROJECT_ID.iam.gserviceaccount.com
-output
-{
-  "type": "service_account",
-  "project_id": "YOUR_PROJECT_ID",
-  "private_key_id": "abc123...",
-  "client_email": "SERVICE_ACCOUNT_NAME@YOUR_PROJECT_ID.iam.gserviceaccount.com",
-  "client_id": "1234567890",
-  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-  "token_uri": "https://oauth2.googleapis.com/token",
-  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/SERVICE_ACCOUNT_NAME%40YOUR_PROJECT_ID.iam.gserviceaccount.com"
-}
-```
-
-```
-
-  "type": "service_account",
-  "project_id": "YOUR_PROJECT_ID",
-  "private_key_id": "abc123...",
-  "client_email": "SERVICE_ACCOUNT_NAME@YOUR_PROJECT_ID.iam.gserviceaccount.com",
-  "client_id": "1234567890",
-  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-  "token_uri": "https://oauth2.googleapis.com/token",
-  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/SERVICE_ACCOUNT_NAME%40YOUR_PROJECT_ID.iam.gserviceaccount.com",
-  "external_public_key": "-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"    <--- klucz publiczny przekazany przez system zewnetrzny
-}
-```
 
 4. Przekazanie danych zewnętrznemu systemowi:
   * Aby system zewnętrzny mógł korzystać z konta usługi, musisz przekazać mu odpowiednie pola, takie jak private_key_id, client_email, client_id, i client_x509_cert_url. Dzięki nim system będzie mógł uwierzytelniać się na potrzeby korzystania z zasobów GCP.
@@ -157,6 +94,31 @@ Example look-no-keys.json
   "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/my-service-account%40example-project.iam.gserviceaccount.com"
 }
 ```
+
+```
+touch look-no-keys.json
+chmod 0600 look-no-keys.json
+
+jq -n \
+   --arg PRIVATE_KEY "$PRIVATE_KEY" \
+   --arg PROJECT_ID $PROJECT_ID \
+   --arg CLIENT_EMAIL $CLIENT_EMAIL \
+   --arg CLIENT_ID $CLIENT_ID \
+   --arg PRIVATE_KEY_ID $PRIVATE_KEY_ID \
+  '{
+  "type": "service_account",
+  "project_id": $PROJECT_ID,
+  "private_key_id": $PRIVATE_KEY_ID,
+  "private_key": $PRIVATE_KEY,
+  "client_email": $CLIENT_EMAIL,
+  "client_id": $CLIENT_ID,
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": @uri "https://www.googleapis.com/robot/v1/metadata/x509/\($CLIENT_EMAIL)"
+}' > look-no-keys.json
+```
+
 
 
 6. Użycie klucza prywatnego po stronie systemu zewnętrznego:
