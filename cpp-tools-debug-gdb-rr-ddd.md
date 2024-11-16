@@ -4,8 +4,8 @@
 * https://www.brendangregg.com/blog/2016-08-09/gdb-example-ncurses.html
 * https://jvns.ca/blog/2021/05/17/how-to-look-at-the-stack-in-gdb/
 * https://jvns.ca/blog/2016/08/10/how-does-gdb-work/
+* [lista komend](https://lldb.llvm.org/use/map.html)
 
-* (lista komend)[https://lldb.llvm.org/use/map.html]
 Debuging proces
 * adding trace code, 
 * recompiling the program, `$ gcc -g -Wall -o insert_sort ins.c` 
