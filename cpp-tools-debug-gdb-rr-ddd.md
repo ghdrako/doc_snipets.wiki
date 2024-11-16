@@ -1,5 +1,6 @@
 * https://rr-project.org/ - C/C++ debugging tool for Linux
 * https://en.wikipedia.org/wiki/Rr_(debugging)
+* https://begriffs.com/posts/2022-07-17-debugging-gdb-ddd.html
 Debuging proces
 * adding trace code, 
 * recompiling the program, `$ gcc -g -Wall -o insert_sort ins.c` 
