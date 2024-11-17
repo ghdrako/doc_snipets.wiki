@@ -164,3 +164,8 @@ pg_dump -d appdb -s                    # generate ddl all objects in appdb datab
 
 
 ```
+
+####vSend ddl to oter instances
+```
+pg_dump -t table1 -s pub -p 5433 | psql  -p 5434 sub
+```
