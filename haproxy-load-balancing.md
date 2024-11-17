@@ -12,7 +12,7 @@ backend
   # server that fulfill the requests
 ```
 
-Examle
+Example
 ````
 global
      maxconn 100 # number of connection haproxy could manage
