@@ -89,3 +89,15 @@ Before **text mode was only supported for the initial table copy**, and binary t
 #### max_slot_wal_keep_size (integer) (Postgres 13)
 The max_slot_wal_keep_size parameter can be set in the postgresql.conf file or on the command line. It determines the number of WAL files required by replication_slots to be kept in the pg_log directory; any replication slots exceeding the specified value are marked invalid.
 
+### Monitoring
+#### Publisher
+```
+SELECT application_name, wait_event_type, wait_event, query, backend_type FROM pg_stat_activity WHERE state='active'; 
+```
+
+#### Subscriber
+* https://www.postgresql.org/docs/current/progress-reporting.html#COPY-PROGRESS-REPORTING
+* monitor the progress of the initial data copy
+```
+SELECT * FROM pg_stat_progress_copy;
+```
