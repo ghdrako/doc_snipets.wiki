@@ -104,6 +104,39 @@ SELECT * FROM pg_stat_progress_copy;
 
 #### Subscription parameters
 * https://www.postgresql.org/docs/current/sql-createsubscription.html
-option | description
------- | -----------
-binary (default false) | true -  subscription will request the publisher to send the data in binary format (as opposed to text). Binary format can be faster than the text format, but it is less portable across machine architectures and PostgreSQL versions. Binary format is very data type specific; for example, it will not allow copying from a smallint column to an integer column, even though that would work fine in text format. Even when this option is enabled, only data types having binary send and receive functions will be transferred in binary. Note that the initial synchronization requires all data types to have binary send and receive functions, otherwise the synchronization will fail (see [CREATE TYPE](https://www.postgresql.org/docs/current/sql-createtype.html) for more about send/receive functions).
+
+##### binary (default false) 
+if set to true -  subscription will request the publisher to send the data in binary format (as opposed to text). Binary format can be faster than the text format, but it is less portable across machine architectures and PostgreSQL versions. Binary format is very data type specific; for example, it will not allow copying from a smallint column to an integer column, even though that would work fine in text format. Even when this option is enabled, only data types having binary send and receive functions will be transferred in binary. Note that the initial synchronization requires all data types to have binary send and receive functions, otherwise the synchronization will fail (see [CREATE TYPE](https://www.postgresql.org/docs/current/sql-createtype.html) for more about send/receive functions).
+
+If the publisher is a PostgreSQL version before 16, then any initial table synchronization will use text format even if binary = true.
+
+Even when this option is enabled, only data types that have binary send and receive functions will be transferred in binary. When doing cross-version replication, if the subscriber lacks a binary receive function for the type, the data transfer will fail, and this option can't be used. 
+
+```
+CREATE SUBSCRIPTION mysub CONNECTION 'dbname=mydb host=primary_host user=myuser password=mypassword' PUBLICATION pub1 WITH (binary = true);
+````
+##### copy_data (default true)
+Specifies whether to copy pre-existing data in the publications that are being subscribed to when the replication starts. If the publications contain WHERE clauses, it will affect what data is copied.
+```
+CREATE SUBSCRIPTION sub1
+CONNECTION 'dbname=mydb host=primary_host user=myuser password=mypassword'
+PUBLICATION pub1 WITH (copy_data=false);
+```
+
+##### Row filtering
+```
+CREATE PUBLICATION pub3b FOR TABLE t3 WHERE (e > 5);
+```
+
+#### streaming
+
+
+    Specifies whether to enable streaming of in-progress transactions for this subscription. The default value is off, meaning all transactions are fully decoded on the publisher and only then sent to the subscriber as a whole.
+
+    If set to on, the incoming changes are written to temporary files and then applied only after the transaction is committed on the publisher and received by the subscriber.
+
+    If set to parallel, incoming changes are directly applied via one of the parallel apply workers, if available. If no parallel apply worker is free to handle streaming transactions then the changes are written to temporary files and applied after the transaction is committed. Note that if an error happens in a parallel apply worker, the finish LSN of the remote transaction might not be reported in the server log.
+
+```
+CREATE SUBSCRIPTION sub CONNECTION 'dbname=mydb host=primary_host user=myuser password=mypassword' PUBLICATION pub WITH (copy_data = off, streaming=parallel, synchronous_commit=remote_apply);
+```
