@@ -1,6 +1,6 @@
 haproxy
 
-haproxy.cfg
+/etc/haproxy/haproxy.cfg
 ```
 global
   # global settings
