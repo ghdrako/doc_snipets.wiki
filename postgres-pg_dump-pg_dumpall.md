@@ -168,5 +168,5 @@ pg_dump -d appdb -s                    # generate ddl all objects in appdb datab
 #### Send ddl to oter instances
 Po utworzenu tabeli i pk na instancji pub mozna latwo taka sama strukture odtworzyc na instancji sub - ekstrakcja ddl i wykonanie na sub
 ```
-pg_dump -t table1 -s pub -p 5433 | psql  -p 5434 sub
+pg_dump -t table1 -s pub -p 5433 --schema-only | psql  -p 5434 sub
 ```
