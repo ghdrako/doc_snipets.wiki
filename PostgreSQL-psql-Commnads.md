@@ -17,7 +17,7 @@ Description | Meta-Command
 `\df` | Describe functions 
 `\dx` | Describe extensions 
 `\di *` | Describe indexes that match pattern, e.g. \di index_users* 
-Describe subscriptions \dRs+
+`\dRs+` | Describe subscriptions 
 
 ### Databases
 
