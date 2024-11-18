@@ -45,3 +45,11 @@ Chapter 4
 
 ##### Unlogged to Logged
 When working with unlogged tables, if you plan to make them logged later, keep in mind that **transition will create a lot of Write Ahead Log (WAL) changes suddenly, which can cause a lot of resource load**.
+
+
+#### disable Autovacuum 
+Autovacuum can also be disabled, which keeps it from consuming resources.
+```
+ALTER TABLE trip_requests_intermediate
+SET (autovacuum_enabled = false)
+```
