@@ -1,6 +1,8 @@
 In PostgreSQL, each table or index is stored in one or more files. When a table or
 index exceeds 1 GB, it is divided into gigabyte-sized segments.
 
+
+#### Temporary table
 ```
 begin work;
 create temp table if not exists temp_users_transaction (
