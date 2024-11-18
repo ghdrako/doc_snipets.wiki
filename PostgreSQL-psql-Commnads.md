@@ -1,5 +1,23 @@
 Alternativ to pgsql: https://github.com/dbcli/pgcli
 
+#### Meta-Commands
+
+Description | Meta-Command
+----------- | ---------------
+`\l` | List databases. This is the letter “l” and not the number 1. 
+`\d` | Describe table 
+`\dn+` | Describe schemas (namespaces) 
+`\dt` | Describe all tables 
+`\dv` | Describe views 
+`\d+` | Describe definition when used with a view
+`\x` | Toggle expanded display 
+`\! clear` | Clear the screen 
+`\set` | Set a psql variable 
+`\e` | Edit queries in EDITOR 
+`\df` | Describe functions 
+`\dx` | Describe extensions 
+`\di *` | Describe indexes that match pattern, e.g. \di index_users* 
+Describe subscriptions \dRs+
 
 ### Databases
 
