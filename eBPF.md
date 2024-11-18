@@ -10,3 +10,6 @@
 * https://tmpout.sh/2/4.html
 Observality tool for k8s
 * https://retina.sh/docs/intro/
+
+### Linux tuning
+* https://github.com/oracle/bpftune
