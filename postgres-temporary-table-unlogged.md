@@ -21,6 +21,7 @@ commit work;
 
 #### Unlogged table
 * https://pganalyze.com/blog/5mins-postgres-unlogged-tables
+
 Unlogged tables are much faster than classic tables (also known as logged tables) but are not crash-safe.
 This means that the consistency of the data is not guaranteed in the event of a crash.
 ```
