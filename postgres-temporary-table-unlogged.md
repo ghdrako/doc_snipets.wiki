@@ -23,6 +23,10 @@ commit work;
 Unlogged tables are much faster than classic tables (also known as logged tables) but are not crash-safe.
 This means that the consistency of the data is not guaranteed in the event of a crash.
 ```
+CREATE UNLOGGED TABLE staging_table ( /* table definition */ );
+```
+
+```
 create unlogged table if not exists unlogged_users (
 pk int GENERATED ALWAYS AS IDENTITY
 ,username text NOT NULL
@@ -34,3 +38,6 @@ Chapter 4
 ,UNIQUE ( username )
 );
 ```
+
+##### Unlogged to Logged
+When working with unlogged tables, if you plan to make them logged later, keep in mind that **transition will create a lot of Write Ahead Log (WAL) changes suddenly, which can cause a lot of resource load**.
