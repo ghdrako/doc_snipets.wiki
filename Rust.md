@@ -1,4 +1,14 @@
+Documentation
+* * https://doc.rust-lang.org/reference/
+
+Online books
 * https://doc.rust-lang.org/book/
+* https://effective-rust.com/
+
+Video tutorials
+* https://www.youtube.com/c/JonGjengset
+
+Blogs
 * https://www.scotto.me/blog/rust-101/
 * https://google.github.io/comprehensive-rust/
 * https://rustfordata.com/
