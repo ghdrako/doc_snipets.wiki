@@ -24,7 +24,7 @@ EXPLAIN ( FORMAT JSON ) SELECT * FROM categories;
 ```
 outputs in  `TEXT`, `XML`, `JSON`, and `YAML`
 
-`JSON` format provides not only a different structure to the query plan but also a different and more rich set of information. 
+`JSON` format provides not only a different structure to the query plan but also a different and **more rich set of information**. 
 
 #### EXPLAIN ANALYZE
 The `ANALYZE` mode of `EXPLAIN` enhances the command by effectively running the query to explain. It prints out the best plan to execute the query and it runs the query, also reporting back some statistical information.
