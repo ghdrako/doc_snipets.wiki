@@ -75,6 +75,7 @@ DDL statements in migration sessions should always set lock_timeout to an approp
 
 ### Locks
 ```
+SELECT * FROM pg_locks;
 select relation::regclass, * from pg_locks;
 SELECT pid,  MODE,  locktype,  relation::regclass,  page,  tuple  FROM pg_locks  WHERE pid in ('508499',  '508335');
 ````
