@@ -3,6 +3,11 @@
 * https://postgres-locks.husseinnasser.com/
 * https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-TABLES
 
+PostgreSQL generally uses pessimistic locking (although it’s also possible to use optimistic locking), which means lockable resources like tables or rows are locked upfront before they’re modified. When queries try to access lockable resources, depending on the query type, it will require either a `shared lock` or `exclusive lock`.
+
+Maping lock to command  - https://pglocks.org/
+
+
 A “lock” or “mutex” (short for “mutual exclusion”) ensures only one client can do something dangerous at a time. 
 
 Lock Mode | Example Statements
