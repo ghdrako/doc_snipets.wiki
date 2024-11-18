@@ -12,11 +12,11 @@ Description | Meta-Command
 `\d+` | Describe definition when used with a view
 `\x` | Toggle expanded display 
 `\! clear` | Clear the screen 
-`\set` | Set a psql variable example ` \set foo 1`
+`\set` | Set a psql variable e.g. ` \set foo 1`
 `\e` | Edit queries in EDITOR 
 `\df` | Describe functions 
 `\dx` | Describe extensions 
-`\di *` | Describe indexes that match pattern, e.g. \di index_users* 
+`\di *` | Describe indexes that match pattern, e.g. `\di index_users*` 
 `\dRs+` | Describe subscriptions 
 
 ### Databases
