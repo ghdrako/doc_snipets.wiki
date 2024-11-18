@@ -17,15 +17,14 @@ is usually the most indented one, and also the one with the **lowest startup cos
 ```
 EXPLAIN ( FORMAT JSON ) SELECT * FROM categories;
 ```
-outputs in  TEXT, XML, JSON, and YAML
+outputs in  `TEXT`, `XML`, `JSON`, and `YAML`
 
-JSON format provides not only a different structure to the query plan but also a different and more rich set of information. 
+`JSON` format provides not only a different structure to the query plan but also a different and more rich set of information. 
 
 #### EXPLAIN ANALYZE
-The ANALYZE mode of EXPLAIN enhances the command by effectively running the query to explain. It prints out the best plan to execute the query and it runs the query, also reporting back some statistical information.
+The `ANALYZE` mode of `EXPLAIN` enhances the command by effectively running the query to explain. It prints out the best plan to execute the query and it runs the query, also reporting back some statistical information.
 
-While ``EXPLAIN`` can only estimate the costs of a node, the ``EXPLAIN ANALYZE`` provides feedback on the execution
-time (expressed in milliseconds), the effective number of rows, and how many times a node has been executed (loops).
+While ``EXPLAIN`` can only estimate the costs of a node, the ``EXPLAIN ANALYZE`` provides feedback on the execution time (expressed in milliseconds), the effective number of rows, and how many times a node has been executed (loops).
 
 ```
 EXPLAIN ANALYZE SELECT * FROM posts;
@@ -35,24 +34,28 @@ EXPLAIN ANALYZE SELECT * FROM posts;
 ```
 EXPLAIN ( ANALYZE ) SELECT * FROM categories ORDER BY title DESC;
 ```
-The option form of EXPLAIN ANALYZE is handy when you want to add other options to EXPLAIN,
-as shown in the following subsection.
+The option form of `EXPLAIN ANALYZE` is handy when you want to add other options to EXPLAIN,
 
-Explain opttions
-* VERBOSE option
+
+#### Explain opttions
+* `VERBOSE` option
 ```
 EXPLAIN (VERBOSE on) SELECT * FROM categories;
 ```
-* SETTING option
+* `SETTING` option
 ```
 SET work_mem TO '32MB';
 EXPLAIN (SETTINGS on) SELECT * FROM posts ORDER BY created_on DESC;
 ```
-* BUFFERS option
+* `BUFFERS` option
+Add the BUFFERS argument to EXPLAIN to get insight into the amount of data
+being  fetched  (the  IO).  The  amount  of  data  being  fetched  adds  latency  to
+retrieval speed. Selecting less data will likely result in faster queries.
+
 ```
 EXPLAIN (ANALYZE, BUFFERS on) SELECT * FROM posts;
 ```
-* WAL option
+* `WAL` option
 ```
 EXPLAIN (ANALYZE on, WAL on, FORMAT yaml) INSERT INTO... 
 ```
