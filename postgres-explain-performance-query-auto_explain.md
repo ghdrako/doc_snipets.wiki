@@ -1,8 +1,13 @@
-* * https://www.pgmustard.com/docs/explain
-* https://www.depesz.com/tag/unexplainable/
-* https://explain.depesz.com/
+#### Description
+* https://www.pgmustard.com/docs/explain
 * https://pganalyze.com/docs/explain/setup/google_cloud_sql/01_auto_explain_check
 * https://www.postgresql.org/docs/current/using-explain.html
+
+#### Visualizers
+* A query plan visualizer is built-in to the PgAdmin
+* https://www.depesz.com/tag/unexplainable/
+* https://explain.depesz.com/
+ * https://www.pgmustard.com
 
 
 The first row in the plan is always a node, and the other node rows are indented to the right and have an arrow
