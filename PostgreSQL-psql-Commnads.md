@@ -12,7 +12,7 @@ Description | Meta-Command
 `\d+` | Describe definition when used with a view
 `\x` | Toggle expanded display 
 `\! clear` | Clear the screen 
-`\set` | Set a psql variable 
+`\set` | Set a psql variable example ` \set foo 1`
 `\e` | Edit queries in EDITOR 
 `\df` | Describe functions 
 `\dx` | Describe extensions 
