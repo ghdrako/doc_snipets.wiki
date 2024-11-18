@@ -19,6 +19,13 @@ Description | Meta-Command
 `\di *` | Describe indexes that match pattern, e.g. `\di index_users*` 
 `\dRs+` | Describe subscriptions 
 
+
+### ECHO_HIDDEN option
+turn on the `ECHO_HIDDEN` option in psql to see the queries used to retrieve information from system catalogs when you use meta-commands (\d, \dt, \dn, etc).
+![Fu0YDlLXgAA_fJE](https://github.com/user-attachments/assets/5e682a92-1f48-41ce-a3ab-979e02aa34b4)
+
+
+
 ### Databases
 
 ````
