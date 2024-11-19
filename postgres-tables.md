@@ -42,8 +42,21 @@ cloning and add new column
 ```
 CREATE TABLE new (like old, extra_column text);
 ```
-#### using pg_dump
+#### Using pg_dump
 ```
 pg_dump -s -t old databases | sed 's/old/new/g' | psql
 ```
+#### Using CREATE TABLE AS
+* https://www.postgresql.org/docs/current/sql-createtableas.html
 
+Note that this won't copy keys,constraints like NOT NULL, defaults
+```
+CREATE TABLE films2 AS
+    TABLE films
+    WITH NO DATA;
+```
+
+```
+CREATE TABLE sample_table_copy AS (SELECT * FROM sample_table WHERE 1 = 2)
+```
+A better way to express 'WHERE 1=2' would be 'WHERE false' or no WHERE clause at all, but 'LIMIT 0 ' instead.
