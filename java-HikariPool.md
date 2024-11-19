@@ -7,4 +7,3 @@ Parameters
 * maximumPoolSize Default: 10
 * autoCommit Default: true
 * idleTimeout  This setting only applies when minimumIdle is defined to be less than maximumPoolSize. Idle connections will not be retired once the pool reaches minimumIdle connections. Default: 600000 (10 minutes)
-* 
