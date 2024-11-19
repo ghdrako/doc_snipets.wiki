@@ -305,7 +305,7 @@ SELECT * FROM directories WHERE path = '/1/2/3/'
 lub
 ```
 SELECT * FROM directories WHERE path > '/1/2/3/'
-``
+```
 W obu przypadkach PostgreSQL może skorzystać z indeksu B-drzewa, ponieważ operacje `=` i ``> zachowują pełny porządek, w którym B-drzewo jest efektywne.
 
 Dla zapytania `LIKE '/1/2/3/%'` PostgreSQL potrzebuje sprawdzić wszystkie wartości, które zaczynają się od `/1/2/3/`, ale bez sortowania dalej według kolejnych znaków po tym prefiksie. Domyślny indeks B-drzewa nie wspiera efektywnie wyszukiwań opartych tylko na początku tekstu, więc** PostgreSQL może zignorować taki indeks** i wykonać pełne przeszukanie tabeli (co jest wolniejsze).
