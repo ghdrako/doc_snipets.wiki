@@ -20,3 +20,30 @@ SELECT PG_SIZE_PRETTY(
 PG_TOTAL_RELATION_SIZE('schema1.tab1')
 );
 ```
+
+### Table cloning
+#### Using Like Syntax
+* not cloning  FOREIGN KEYs, triggers
+* if you have a "serial" value or some other column defaulting to a sequence, it'll use the same sequence as the old table!. To fix it
+`ALTER TABLE yourtable ALTER COLUMN serialcol DROP DEFAULT;` and add new
+```
+CREATE TABLE new_table_name (LIKE old_table_name INCLUDING ALL);
+```
+```
+create table new (
+    like old
+    including defaults
+    including constraints
+    including indexes
+);
+```
+
+cloning and add new column
+```
+CREATE TABLE new (like old, extra_column text);
+```
+#### using pg_dump
+```
+pg_dump -s -t old databases | sed 's/old/new/g' | psql
+```
+
