@@ -127,13 +127,14 @@ create_on_nt from posts;
 ```
 extract(y From current_date) as year
 ```
-```
-DATE_TRUNC('month', now()) 
-```
+
+
+
 #### date_trunc('datepart', field)
 datepart: millennium,century,decade,year,quarter,month,week,day,hour,minute,second,milliseconds,microseconds
 
 ```
+DATE_TRUNC('month', now()) 
 SELECT DATE_TRUNC('hour', TIMESTAMP '2017-03-17 02:09:30');
 SELECT date_trunc('minute', TIMESTAMP '2017-03-17 02:09:30');
 SELECT
@@ -146,6 +147,20 @@ GROUP BY
 ORDER BY
     m;
 ```
+```
+SELECT
+    date_trunc('month', order_date) AS month,
+    COUNT(*) AS total_orders,
+    SUM(total_amount) AS monthly_total
+FROM
+    orders
+GROUP BY
+    date_trunc('month', order_date)
+ORDER BY
+    month;
+```
+
+
 
 #### Convert to char
 ```
@@ -157,7 +172,7 @@ SELECT TO_CHAR('2016-08-12 16:40:32'::TIMESTAMP,'"Today is "FMDay", the "DDth" d
 SELECT TO_CHAR('2016-08-12 16:40:32'::TIMESTAMP, 'TMDay, DD" de "TMMonth" del año "YYYY');  -- TM (translation mode) modifier
 --This option uses the localization setting of the server running PostgreSQL or the client connecting to it.
 ```
-last day of mont
+#### last day of month
 ```
 SELECT (DATE_TRUNC('MONTH', ('201608'||'01')::DATE) + INTERVAL '1 MONTH - 1 day')::DATE;
 ```
@@ -304,6 +319,30 @@ select ‘17:00:00.545454’::time(0), ‘17:00:00.545454+03’::timetz(0);  -- 
 
 ### Time Intervals
 An interval describes a duration, like a month or two weeks, or even a millisecond:
+
+Interval can be specify in two wys
+* INERVAL keyward
+```
+SELECT SUM(total_amount) 
+FROM orders
+WHERE order_date >= NOW() - INTERVAL '90 days';
+
+SELECT SUM(total_amount) 
+FROM orders
+WHERE order_date BETWEEN (NOW() - INTERVAL '90 days') AND (NOW() - INTERVAL '30 days')
+```
+* as a cast
+```
+SELECT SUM(total_amount) 
+FROM orders
+WHERE order_date >= NOW() - '90 days'::interval;
+```
+
+
+
+
+
+
 ```
 set intervalstyle to postgres;
 
@@ -345,6 +384,10 @@ select d::date as month,
        as t(d);
 ```
 When you attach an interval to a date or timestamp in PostgreSQL then the number of days in that interval adjusts to the specific calendar entry you’ve picked. Otherwise, an interval of a month is considered to be 30 days.
+
+
+
+
 
 Interwal otrzymam jak odejmiemy dwa znaczniki czasowe od siebie
 ```
