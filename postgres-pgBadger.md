@@ -12,3 +12,5 @@ pgbadger /path/to/postgresql.log
 This will produce an HTML report that you can open in any web browser. The report breaks down important performance metrics, including slowest queries, query durations, connection peaks, and overall database load. You can drill down into specific queries, analyze time trends, or visualize database activity with interactive graphs and charts.
 
 For large-scale deployments or continuous monitoring, pgBadger can process multiple log files, handle compressed logs, and run incremental analysis. This makes it an indispensable tool for performance tuning, identifying long-running queries, and ensuring optimal database health over time.
+
+pgBadger organizes lock-related query information from your postgresql.log.The lock information is put into categories like “Most frequent waiting queries”and “Queries that waited the most,” which can help your investigations.
