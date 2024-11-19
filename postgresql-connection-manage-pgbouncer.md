@@ -6,6 +6,7 @@ A connection pool is a cache of database connections, usually local to a specifi
 
 ## PgCat pooler with sharding
 * https://github.com/postgresml/pgcat
+* https://www.instacart.com/company/how-its-made/adopting-pgcat-a-nextgen-postgres-proxy/
 
 ## PgBouncer
 * https://www.pgbouncer.org/
