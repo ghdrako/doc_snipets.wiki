@@ -46,17 +46,42 @@ CREATE TABLE new (like old, extra_column text);
 ```
 pg_dump -s -t old databases | sed 's/old/new/g' | psql
 ```
-#### Using CREATE TABLE AS
+#### Using  CREATE TABLE AS TABLE
 * https://www.postgresql.org/docs/current/sql-createtableas.html
 
 Note that this won't copy keys,constraints like NOT NULL, defaults
+```
+CREATE TABLE new_table_name AS 
+TABLE original_table
+WITH DATA | WITH NO DATA;
+```
 ```
 CREATE TABLE films2 AS
     TABLE films
     WITH NO DATA;
 ```
-
+#### Using  CREATE TABLE AS SELECT
+The stated command is not able to copy the indexes or constraints, such as NOT NULL, PRIMARY KEY, FOREIGN KEY, etc.
 ```
 CREATE TABLE sample_table_copy AS (SELECT * FROM sample_table WHERE 1 = 2)
 ```
 A better way to express 'WHERE 1=2' would be 'WHERE false' or no WHERE clause at all, but 'LIMIT 0 ' instead.
+Anather way duplicate only structure
+```
+CREATE TABLE new_table_name AS 
+SELECT * FROM existing_table_name
+WITH NO DATA
+```
+
+#### Using INHERITS Option
+```
+CREATE TABLE child_table(
+col_name data_type constraint
+) 
+INHERITS (parent_table);
+```
+```
+CREATE TABLE child_table()
+INHERITS (parent_table);
+```
+
