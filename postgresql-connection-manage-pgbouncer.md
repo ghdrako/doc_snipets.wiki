@@ -8,7 +8,7 @@ A connection pool is a cache of database connections, usually local to a specifi
 * https://github.com/postgresml/pgcat
 * https://www.instacart.com/company/how-its-made/adopting-pgcat-a-nextgen-postgres-proxy/
 
-PgCat is a multi-threaded proxy written in Rust using the [Tokio asynchronous runtime](https://tokio.rs/).
+PgCat is a multi-threaded proxy written in Rust using the [Tokio asynchronous runtime](https://tokio.rs/) with fail-over and load balancing
 
 ## PgBouncer
 * https://www.pgbouncer.org/
