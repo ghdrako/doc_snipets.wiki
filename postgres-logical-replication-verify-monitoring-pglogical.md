@@ -1,3 +1,9 @@
+#### Monitor slots
+* [pg_replication_slots](https://www.postgresql.org/docs/current/view-pg-replication-slots.html)
+
+'active' column. If a slot does not have a connection to a consumer, the column will be false.
+
+
 ```
 select slot_name,pg_size_pretty(pg_current_wal_lsn() - confirmed_flush_lsn) FROM pg_replication_slots WHERE slot_type = 'logical';
 ```
