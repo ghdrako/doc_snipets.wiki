@@ -8,9 +8,13 @@ A connection pool is a cache of database connections, usually local to a specifi
 * https://github.com/postgresml/pgcat
 * https://www.instacart.com/company/how-its-made/adopting-pgcat-a-nextgen-postgres-proxy/
 
+PgCat is a multi-threaded proxy written in Rust using the [Tokio asynchronous runtime](https://tokio.rs/).
+
 ## PgBouncer
 * https://www.pgbouncer.org/
 * https://medium.com/swlh/pgbouncer-installation-configuration-and-use-cases-for-better-performance-1806316f3a22
+
+Pgbouncer is a single-threaded proxy written in C based on [libevent](https://libevent.org/).
 
 [pgBouncer](https://www.pgbouncer.org/) is an open-source connection pooling application that helps manage connection usage for high-traffic applications. PostgreSQL creates one new process (not thread) per connection.
 
