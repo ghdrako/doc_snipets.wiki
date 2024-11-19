@@ -3,7 +3,7 @@
 A connection pool is a cache of database connections, usually local to a specific process. Its main advantage is improved performance – there’s a certain amount of overhead inherent to opening a new database connection in both the client and the server. After finishing with a connection, by checking it back into a pool instead of discarding it, the connection can be reused next time one is needed within the application. Connection pooling is built into many database adapters
 
 ## HAProxy or another load balancer
-
+* https://github.com/ghdrako/doc_snipets/wiki/haproxy-load-balancing
 ## PgCat pooler with sharding
 * https://github.com/postgresml/pgcat
 * https://www.instacart.com/company/how-its-made/adopting-pgcat-a-nextgen-postgres-proxy/
