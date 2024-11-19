@@ -1,7 +1,7 @@
 #### Monitor slots
 * [pg_replication_slots](https://www.postgresql.org/docs/current/view-pg-replication-slots.html)
 
-'active' column. If a slot does not have a connection to a consumer, the column will be false.
+`active` column. If a slot does not have a connection to a consumer, the column will be `false`.
 
 
 ```
