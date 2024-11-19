@@ -323,6 +323,7 @@ Note that you should also create an index with the default operator class if you
 
 #### Identify mising index
 * https://github.com/andyatkinson/pg_scripts/blob/main/find_missing_indexes.sql
+
 ```
 -- Find missing indexes (look at seq_scan counts)
 -- https://stackoverflow.com/a/12818168/126688
@@ -338,8 +339,8 @@ WHERE schemaname = 'public' -- change schema name, i.e. 'rideshare' if not 'publ
   -- AND n_live_tup > 10000 -- narrow down results for bigger tables
   -- AND pg_relation_size(relname::REGCLASS) > 5000000
 ORDER BY totalseqscan DESC;
-
-
+```
+```
 -- missing indexes from GCP docs:
 -- Optimize CPU usage
 -- https://cloud.google.com/sql/docs/postgres/optimize-cpu-usage
