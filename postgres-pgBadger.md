@@ -1,6 +1,6 @@
-pgBadger is a powerful and user-friendly performance analysis tool that parses PostgreSQL log files to generate insightful reports on database activity. It provides detailed HTML reports, offering statistics on queries, connections, lock events, and other key performance metrics. These reports are invaluable for diagnosing slow queries, identifying bottlenecks, and gaining a holistic view of database performance.
+`pgBadger` is a powerful and user-friendly performance analysis tool that parses PostgreSQL log files to generate insightful reports on database activity. It provides detailed HTML reports, offering statistics on queries, connections, lock events, and other key performance metrics. These reports are invaluable for diagnosing slow queries, identifying bottlenecks, and gaining a holistic view of database performance.
 
-Before using pgBadger, you need to ensure that PostgreSQL is properly configured to log the necessary information. In particular, settings like log_statement, log_duration, and log_min_duration_statement should be enabled to capture query execution times and other relevant details.
+Before using `pgBadger`, you need to ensure that PostgreSQL is properly configured to log the necessary information. In particular, settings like `log_statement`, `log_duration`, and `log_min_duration_statement` should be enabled to capture query execution times and other relevant details.
 
 Once your logs are configured, running pgBadger is simple. Use the following command to analyze your log file and generate a detailed HTML report:
 ```
