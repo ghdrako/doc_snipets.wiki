@@ -1,5 +1,25 @@
 * https://www.postgresql.org/docs/current/ddl-generated-columns.html
 
+There are two kinds of generated columns: 
+* stored (Postgres 12+)
+* virtual (not implemented in Postgres
+
+```
+CREATE TABLE people (
+    ...,
+    height_cm numeric,
+    height_in numeric GENERATED ALWAYS AS (height_cm / 2.54) STORED
+);
+
+CREATE TABLE tbl (
+  int1    int
+, int2    int
+, product bigint GENERATED ALWAYS AS (int1 * int2) STORED
+);
+```
+A generated column cannot be written to directly. **In INSERT or UPDATE commands, a value cannot be specified for a generated column**, but the keyword DEFAULT may be specified.
+
+
 #### Generated column (Postgres 10+)
 The `SERIAL` data type is unique to PostgreSQL and [has some known problems](https://www.2ndquadrant.com/en/blog/postgresql-10-identity-columns/), so starting at version 10, the `SERIAL` datatype was softly deprecated in favor of `identity` columns:
 
