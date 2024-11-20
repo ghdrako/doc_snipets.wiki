@@ -3,6 +3,10 @@
 * [Explaining PostgreSQL xclusion constraints](https://www.youtube.com/watch?v=M58MR1vqnAk&lc=UgzVh8loRMNVswDJMg94AaABAg.9sqtPRpOSyZ9ss5YBwLqXD)
 * [blog post about EXCLUDE USING gist... WITH](https://www.cybertec-postgresql.com/en/postgresql-exclude-beyond-unique/) exclusion constraints
 * https://www.cybertec-postgresql.com/en/exclusion-constraints-in-postgresql-and-a-tricky-problem/
+
+#### NOT VALID
+When check and foreign key constraints are created as `NOT VALID' there are not enforced on existing rows but only for new row changes. So they can by added safely to any tables even very big. When you cleanup and check all rows you can create NOT NULL or UNIQUE constraint and remove the old with 'NOT VALID' option.
+
 #### Deferring Constraint Check
 By default enforcment heppens as rows are inserted,updated, and deleted.
 Constraints support deferrable capability:
