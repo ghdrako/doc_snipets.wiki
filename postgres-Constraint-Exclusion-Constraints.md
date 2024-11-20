@@ -5,11 +5,16 @@
 * https://www.cybertec-postgresql.com/en/exclusion-constraints-in-postgresql-and-a-tricky-problem/
 ####
 By default enforcment heppens as rows are inserted,updated, and deleted.
-Constraintssupport deferrable capability:
+Constraints support deferrable capability:
 * UNIQUE
 * PRIMARY KEY
 * foreign key (REFERENCES)
 * exclusion (EXCLUDE)
+
+You can set constraits defered during creation or by using:
+```
+SET CONSTRAINTS { ALL | name [, ...] } { DEFERRED | IMMEDIATE }
+```
 
 
 
