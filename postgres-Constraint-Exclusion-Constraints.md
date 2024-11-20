@@ -3,7 +3,7 @@
 * [Explaining PostgreSQL xclusion constraints](https://www.youtube.com/watch?v=M58MR1vqnAk&lc=UgzVh8loRMNVswDJMg94AaABAg.9sqtPRpOSyZ9ss5YBwLqXD)
 * [blog post about EXCLUDE USING gist... WITH](https://www.cybertec-postgresql.com/en/postgresql-exclude-beyond-unique/) exclusion constraints
 * https://www.cybertec-postgresql.com/en/exclusion-constraints-in-postgresql-and-a-tricky-problem/
-####
+#### Deferring Constraint Check
 By default enforcment heppens as rows are inserted,updated, and deleted.
 Constraints support deferrable capability:
 * UNIQUE
