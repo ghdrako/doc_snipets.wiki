@@ -10,10 +10,10 @@
 * [Zig Master Video Series](https://www.youtube.com/playlist?list=PLtB7CL7EG7pDKdSBA_AlNYrEsISOHBOQL)
 * [zig cookbook](https://github.com/zigcc/zig-cookbook)
 
-* Zig Language Reference: https://ziglang.org/documentation/master/;
-* Zig Standard Library Reference: https://ziglang.org/documentation/master/std/;
-* Zig Guide: https://zig.guide/;
-* Karl Seguin Blog: https://www.openmymind.net/;
+* [Zig Language Reference](https://ziglang.org/documentation/master/)
+* [Zig Standard Library Reference](https://ziglang.org/documentation/master/std/)
+* [Zig Guide](https://zig.guide/)
+* [Karl Seguin Blog](https://www.openmymind.net/)
 
 
 #### memory allocators
