@@ -10,6 +10,7 @@ Constraints support deferrable capability:
 * PRIMARY KEY
 * foreign key (REFERENCES)
 * exclusion (EXCLUDE)
+but not support NOT NULL and CHECK.
 
 You can set constraits defered during creation or by using:
 ```
