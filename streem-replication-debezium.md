@@ -5,6 +5,9 @@
 * https://debezium.io/documentation/reference/stable/operations/debezium-server.html
 * https://debezium.io/documentation/reference/stable/integrations/serdes.html
 
+#### Examples (composer)
+* https://github.com/debezium/debezium-examples/tree/main/tutorial
+
 #### Tutorials
 * https://www.baeldung.com/debezium-intro
 * https://medium.com/google-cloud/change-data-capture-with-debezium-server-on-gke-from-cloudsql-for-postgresql-to-pub-sub-d1c0b92baa98
