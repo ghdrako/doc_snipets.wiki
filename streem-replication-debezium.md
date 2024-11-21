@@ -7,21 +7,22 @@
 * https://debezium.io/documentation/reference/stable/integrations/serdes.html
 * https://blog.devgenius.io/realtime-change-data-capture-to-bigquery-no-kafka-no-dataflow-fb4a6994441b
 * https://cloud.google.com/dataflow/docs/guides/templates/provided/mysql-change-data-capture-to-bigquery
-Full refresh:
 
+#### Full refresh:
 * https://stackoverflow.com/questions/57753480/use-debezium-to-capture-the-existing-data-full-refresh?rq=3
-Postgres:
-* https://debezium.io/documentation/reference/1.4/connectors/postgresql.html
-#### Debezium Server
-* https://debezium.io/documentation/reference/operations/debezium-server.html
-The Debezium server is a configurable, ready-to-use application that streams change events from a source database to a variety of messaging infrastructures.
+
+
+
 
 #### Postgres
+* https://debezium.io/documentation/reference/1.4/connectors/postgresql.html
 * https://debezium.io/documentation/reference/stable/postgres-plugins.html
 * https://debezium.io/documentation/reference/stable/connectors/postgresql.html
-Debezium’s supported logical decoding plug-ins,
+
+### Debezium’s supported logical decoding plug-ins,
 * [decoderbufs](https://github.com/debezium/postgres-decoderbufs/blob/main/README.md) or
 * [pgoutput](https://github.com/postgres/postgres/blob/master/src/backend/replication/pgoutput/pgoutput.c)
+
 #### Debezium sink options:
 * https://infinitelambda.com/postgres-cdc-debezium-google-pubsub/
 ​​Debezium provides a ready-to-use application that streams change events from a source database to messaging infrastructure like 
@@ -59,6 +60,7 @@ Implementation Debezium
 Kafka Connect operates as a separate service besides the Kafka broker.
 
 #### Debezium Server
+* https://debezium.io/documentation/reference/operations/debezium-server.html
 * https://github.com/debezium/debezium-examples/tree/main/kinesis
 * https://github.com/debezium/debezium-examples/tree/main/debezium-server/debezium-server-sink-pubsub
 * https://infinitelambda.com/postgres-cdc-debezium-google-pubsub/
