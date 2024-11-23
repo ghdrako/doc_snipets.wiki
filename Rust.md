@@ -26,3 +26,4 @@ Blogs
 
 #### Library 
 * nom - rust parser - https://github.com/rust-bakery/nom
+* https://iximiuz.com/en/posts/rust-writing-parsers-with-nom/
