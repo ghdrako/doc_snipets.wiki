@@ -32,8 +32,15 @@
 * https://www.sqlite.org/atomiccommit.html
 ### internals
 * Btree index https://www.sqlite.org/src/artifact/620ab4c7235f4357
+### Tools
+#### SQL Browser 
+* https://sqlitestudio.pl/
+* https://sqlitebrowser.org/
+* https://dbgate.org/
+#### Export Oracle schema to SQLite
+* https://github.com/glgraca/ora2sqlite
 
 
-Problem with ALTER in sqlite
+#### Problem with ALTER in sqlite
 * https://www.sqlite.org/lang_altertable.html#making_other_kinds_of_table_schema_changes
 * https://simonwillison.net/2020/Sep/23/sqlite-advanced-alter-table/
