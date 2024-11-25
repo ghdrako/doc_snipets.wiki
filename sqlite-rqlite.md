@@ -34,10 +34,11 @@
 * Btree index https://www.sqlite.org/src/artifact/620ab4c7235f4357
 *  https://www.sqlite.org/wal.html
 ### Tools
-#### SQL Browser 
+#### SQL Browser / Cli
 * https://sqlitestudio.pl/
 * https://sqlitebrowser.org/
 * https://dbgate.org/
+* https://litecli.com/
 #### Export Oracle schema to SQLite
 * https://github.com/glgraca/ora2sqlite
 
