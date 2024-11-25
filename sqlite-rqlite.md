@@ -32,6 +32,7 @@
 * https://www.sqlite.org/atomiccommit.html
 ### internals
 * Btree index https://www.sqlite.org/src/artifact/620ab4c7235f4357
+*  https://www.sqlite.org/wal.html
 ### Tools
 #### SQL Browser 
 * https://sqlitestudio.pl/
