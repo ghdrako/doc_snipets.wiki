@@ -6,7 +6,7 @@ The `information_schema.views` data dictionary view contains the column `is_upda
 A view is updatable when it meets the following conditions:
 
 * There should be only one entry in the FROM clause of the defining query of the view, which can be a table or another updatable view.
-* The query defining the view must not include 'GROUP BY', 'HAVING', 'LIMIT', 'OFFSET', ‘DISTINCT', 'WITH', 'UNION', 'INTERSECT', or 'EXCEPT' statements.
+* The query defining the view must not include `GROUP BY`, 'HAVING', `LIMIT`, `OFFSET`, `DISTINCT`, `WITH`, `UNION`, `INTERSECT`, or `EXCEPT` statements.
 * Third, the selection list of the defining query must not contain any:
   * [Window functions]
   * [Set-returning function]
