@@ -45,7 +45,7 @@ REFRESH MATERIALIZED VIEW order_details_mat;
 ```
 If you want the materialized view to be refreshed without locking it for
 reads, and assuming you’re using PostgreSQL version 9.4 or later, you
-can use the CONCURRENTLY option, so long as there is at least one
+can use the `CONCURRENTLY` option, so long as there is at least one
 unique index on the materialized view:
 
 ```
@@ -56,7 +56,7 @@ Materialized views are not automatically updated when the underlying data change
 
 Indexes can be applied to materialized views to further enhance query
 performance, following the same principles as indexing tables.
-Additionally, PostgreSQL allows you to alter materialized views (for
+Additionally, PostgreSQL allows you to `alter materialized views` (for
 example, renaming columns or changing storage parameters) using the
 `ALTER MATERIALIZED VIEW` command, providing flexibility in
 managing the views post-creation.
