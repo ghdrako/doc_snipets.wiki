@@ -43,6 +43,7 @@ $ dnf module list | grep ruby
 ```
 $ dnf module enable NAME:STREAM
 $ dnf module enable nodejs:8
+$ dnf module enable nodejs:14
 
 # yum module enable module-name:stream
 
@@ -52,6 +53,7 @@ Packages from enabled module streams can be then installed by the ``dnf install 
 The command module install will install the default profile (set of packages). Once the stream is enabled, it’s also possible to install its RPM packages with usual dnf install. Stream packages would be prefered to base system packages.
 
 #### Installing modules
+Po aktywacji zainstaluj moduł
 ```
 $ dnf module install NAME
 $ dnf module install NAME:STREAM
@@ -67,6 +69,21 @@ $ yum module install module-name:stream/profile
 
 $ dnf module install nodejs:8
 $ dnf module install mongodb/client
+```
+
+
+#### Wyłączenie modułu
+```
+dnf module disable nodejs
+```
+#### Reset modułu
+usunąć aktywne ustawienia modułu
+```
+dnf module reset nodejs
+```
+#### Aktualizacja modulu
+```
+dnf update
 ```
 
 #### Remove the module
