@@ -1,5 +1,11 @@
 * https://www.postgresql.org/docs/current/sql-createview.html
 
+
+Rename view
+```
+alter view v1rename to v2;
+```
+
 The `information_schema.views` data dictionary view contains the column `is_updatable`. 
 
 
