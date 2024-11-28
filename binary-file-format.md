@@ -1,3 +1,8 @@
+Logical representation data set
+![obraz](https://github.com/user-attachments/assets/55fe1fa9-eb92-4ac4-8610-888ffe338cad)
+
+
+
 #### Row storage
 ![obraz](https://github.com/user-attachments/assets/5d06c7f4-79d1-4872-84c1-2923a53ea2c0)
 
