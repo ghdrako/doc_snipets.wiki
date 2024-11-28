@@ -13,6 +13,7 @@ Here are some of the key features of Apache Kafka:
  * **Stream processing**: Kafka Streams, a lightweight library for building stream processing applications, allows developers to process and analyze real-time data within their Kafka applications
  * **Connectors**: Kafka Connect, a framework for connecting Kafka with external systems, simplifies the integration process with various data sources and sinks
 
+![obraz](https://github.com/user-attachments/assets/9bb958f5-5ca4-4289-b629-2d84d17ee13c)
 
 
 
