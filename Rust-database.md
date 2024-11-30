@@ -1,4 +1,4 @@
-#### SeaORM look like jqoo
+#### SeaORM look like jqoo - use sql under the hood
 * https://www.sea-ql.org/SeaORM/docs/internal-design/diesel/
 * https://github.com/SeaQL/sea-orm
 * https://www.sea-ql.org/sea-orm-tutorial/
