@@ -58,3 +58,5 @@ In this example, replace catalog-name, database, and table-name
 with your Iceberg catalog name, database name, and table name,
 respectively. Additionally, replace "/path/to/warehouse" with the
 path to your Hadoop warehouse.
+
+use the **pyiceberg** library to work directly with the files on S3 storage.
