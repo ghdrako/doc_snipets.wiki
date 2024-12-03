@@ -75,7 +75,20 @@ ALTER TABLE users ADD COLUMN age INTEGER
 ```
 DDL statements in migration sessions should always set lock_timeout to an appropriate value for the application; values of less than 2 seconds are common. This ensures that reads and writes won't queue behind a blocked DDL statement and cause application downtime.
 
-### Locks
+### Locks monitoring
+
+Number of locks that are not granted currently
+```
+SELECT COUNT(*) FROM pg_locks WHERE NOT granted
+```
+if is  lot of locks currently being held - identify which connection is causing the problems:
+```
+SELECT pid, pg_blocking_pids(pid), wait_event, wait_event_type, query
+FROM pg_stat_activity
+WHERE backend_type = 'client backend'
+AND wait_event_type ~ 'Lock'
+```
+
 ```
 SELECT * FROM pg_locks;
 select relation::regclass, * from pg_locks;
@@ -100,3 +113,12 @@ where pid in (select pid
               where datname = current_database() 
                 and query != current_query());
 ```
+
+#### LWLocks - lightweight locks
+* https://github.com/postgres/postgres/blob/master/src/backend/storage/lmgr/README
+Lightweight locks and these are typically used for controlling access to data structures in shared memory. Shared memory is the memory area in Postgres that's shared between different connections.It is helpful to understand which resource in Postgres is busy, and which part the system is doing a lot of work.
+
+LWLock DataRead,BufferContent LWLock -  Postgres internal locks
+
+
+#### log_lock_waits - process that checks for deadlocks
