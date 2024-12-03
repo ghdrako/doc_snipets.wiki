@@ -71,6 +71,48 @@ postgres=# SELECT content->>'title' as title, content->> 'content' as content, c
  (1 row)
 ```
 #### JSON operator
+
+Operator | Right Operand Type | Description
+-- | -- | --
+-> | int | Get JSON array element
+-> | text | Get JSON object field
+->> | int | Get JSON array element as text
+->> | text | Get JSON object field as text
+#> | array of text | Get JSON object at specified path
+#>> | array of text | Get JSON object at specified path as text
+
+```
+# CREATE TABLE t1 (id int, data jsonb);
+# INSERT INTO t1 VALUES (1, '{"a":1, "b":"hello", "c":{"d":"world","e":2},"arr":[1,2,3]}');
+# SELECT * FROM t1;
+ id |                     data                      
+----+-----------------------------------------------
+  1 | {"a":1, "b":"hello", "c":{"d":"world","e":2},"arr":[1,2,3]}
+(1 row)
+
+# SELECT data->'a' AS result FROM t1;
+ result 
+--------
+ 1
+(1 row)
+
+postgres=# SELECT data->'arr'->2 AS result FROM t1;
+ result 
+--------
+ 3
+(1 row)
+
+
+
+# INSERT INTO t1 VALUES (1,'{"num":12,"arr":[1,2,3]}'),(2,'{"num":14,"arr":[4,5,6]}'),(3,'{"num":16,"arr":[7,8,9]}');
+# SELECT data FROM t1 WHERE (data->'arr'->1)::integer >= 5;  -- show row when secend element in array is greater then 5
+          result          
+--------------------------
+ {"num":14,"arr":[4,5,6]}
+ {"num":16,"arr":[7,8,9]}
+(2 rows)
+
+```
 ```
 CREATE TABLE test_table (  id SERIAL PRIMARY KEY,  data JSON );
 INSERT INTO test_table (data) VALUES ('{"name": "my_name", "age": 30}');
