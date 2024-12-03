@@ -1,0 +1,7 @@
+* https://www.highgo.ca/2024/01/26/a-comprehensive-overview-of-postgresql-query-processing-stages/
+Stages:
+* Parse
+* Analyze
+* Rewrite
+* [Plan](https://www.highgo.ca/2024/03/22/understand-postgresqls-planner-simple-scan-paths-vs-plans/)
+* [Execute](https://www.highgo.ca/2024/05/17/understand-postgersqls-portal-executor-vs-process-utility/)
