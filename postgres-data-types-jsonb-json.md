@@ -402,6 +402,45 @@ postgres=# SELECT jsonb_path_query(emp_data, '$.languages.special') FROM profile
  ["brailey", "some_other_special_langugae"] 
 (1 row)
 ```
+#### array_to_json
+Converts any SQL value to a JSON Binary type
+```
+SELECT to_jsonb (data['myarr']) from myjson;
+    to_jsonb     
+-----------------
+ [1, 2, 3, 4, 5]
+(1 row)
+```
+#### jsonb_array_length
+Returns the number of elements in a JSON Binary array.
+```
+SELECT jsonb_array_length (data['myarr']) from myjson;
+ jsonb_array_length 
+--------------------
+                  5
+(1 row)
+```
+#### jsonb_each
+Converts top-level JSON object into a key, value pair.
+```
+SELECT jsonb_each (data) from myjson;
+        jsonb_each         
+---------------------------
+ (myarr,"[1, 2, 3, 4, 5]")
+ (mynum,1)
+ (mytext,"""hello""")
+```
+#### jsonb_object_keys
+Returns the keys of the JSON Binary object
+```
+SELECT jsonb_object_keys (data) from myjson;
+ jsonb_object_keys 
+-------------------
+ myarr
+ mynum
+ mytext
+(3 rows)
+```
 #### jsonb_to_recordset
 Using jsonb_to_recordset, we can turn a array into a set of records:
 ```
@@ -459,6 +498,18 @@ SELECT  	jsonb_path_query(('[{"name": "batman"}, {"name": "superman"}]'::jsonb),
 ```
 
 #### JSON subscripting
+
+```
+#  SELECT data FROM t1 WHERE (data->'arr'->1)::integer >= 5;  -- using operators show row when secend element in array is greater then 5
+# SELECT data FROM t1 WHERE (data['arr'][1])::integer >= 5;   -- the same using subscripting
+             data              
+-------------------------------
+ {"arr": [4, 5, 6], "num": 14}
+ {"arr": [7, 8, 9], "num": 16}
+(2 rows)
+```
+
+
 can use subscripts to iterate through JSON key pairs and fetch corresponding values. For example, using this capability, nested JSON fields can be quickly traversed to retrieve values to reconstruct application objects.
 ```
 select (
