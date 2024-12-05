@@ -381,3 +381,21 @@ postgres=# gexec
 GRANT
 GRANT
 ```
+
+#### help
+```
+# \help create table
+Command:     CREATE TABLE
+Description: define a new table
+Syntax:
+CREATE [ [ GLOBAL | LOCAL ] { TEMPORARY | TEMP } | UNLOGGED ] 
+TABLE [ IF NOT EXISTS ] table_name ( [
+   { column_name data_type [ COMPRESSION compression_method ]  
+[ COLLATE collation ] [ column_constraint [ ... ] ]
+    | table_constraint
+    | LIKE source_table [ like_option ... ] }
+    [, ... ]
+] )
+URL: https://www.PostgreSQL.org/docs/14/sql-createtable.html
+
+```
