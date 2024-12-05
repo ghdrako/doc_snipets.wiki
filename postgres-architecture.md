@@ -21,3 +21,23 @@ Diagram showing nesting boxes representing how connecting on a port gets you to 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/50a78f94-12a7-4b3c-bdd5-0c946f925437)
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/0c8d5a37-c1bc-4629-9c41-86fc95f5410b)
+
+![obraz](https://github.com/user-attachments/assets/b7610ca4-c3b2-49ce-8290-d8e79a347b23)
+
+![obraz](https://github.com/user-attachments/assets/a712cda3-4eb5-4467-9452-e1ed8ea447c5)
+
+All the database background tasks are performed by the PostgreSQL 
+Postmaster process.
+The PostgreSQL server background tasks are: security and access 
+manager, transaction processing manager, locking manager, query 
+processing manager, I/O storage manager, write ahead log (WAL) manager, 
+vacuum, and free space manager.
+
+![obraz](https://github.com/user-attachments/assets/e14c18ae-7e60-481f-9e7b-444431585053)
+![obraz](https://github.com/user-attachments/assets/cfed6edb-554b-4bac-86fa-13b1477dc7f9)
+
+The database table data resides in the data directory, in default and 
+non-default locations. For non-default tablespace, a symbolic link is 
+created, which is used during creation of the tablespace.
+
+
