@@ -32,3 +32,17 @@ echo "logging_collector = on" >>$PGDATA/postgresql.conf
 # log directory
 echo "log_directory = 'log'" >>$PGDATA/postgresql.conf
 ```
+#### Changing parameters in file
+```
+$sed -i 's/shared_buffers = 128MB/shared_buffers = 1024MB/g' $PGDATA/postgresql.conf
+$grep shared_buffers $PGDATA/postgresql.conf
+```
+```
+pg_ctl restart -D $PGDATA
+psql -c " show  shared_buffers;"
+```
+####  Modify Parameters with the Alter System
+```
+psql -c  "alter system set shared_buffers to '1024MB';"
+```
+Note  the changes made by the alter system command are registered in the postgresql.auto.conf file, which is used during the restart of the postgresQL cluster.
