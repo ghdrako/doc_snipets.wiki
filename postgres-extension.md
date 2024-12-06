@@ -85,3 +85,28 @@ dx pg_stat_statements
 ```
 That will move all the extension objects into the my_schema schema, which has to exist before the extension is relocated.
 
+
+
+#### example script configures the pg_stat_statements extension
+```
+#!/bin/bash
+# set PostgreSQL environment: PGHOME and PGDATA
+# Check if pg_stat_statements extension is available
+extstat=$(psql -t -A -c "select name from pg_available_extensions where name='pg_stat_statements';")
+if [ "$extstat" != "pg_stat_statements" ]; then
+  echo "Install Contrib package"
+else
+  # Create the pg_stat_statements extension
+  psql -c "CREATE EXTENSION IF NOT EXISTS pg_stat_statements;"
+  # Add the pg_stat_statements extension settings to postgresql.conf
+  echo "shared_preload_libraries = 'pg_stat_statements'" >> $PGDATA/postgresql.conf
+  echo "pg_stat_statements.max = 10000" >> $PGDATA/postgresql.conf
+  echo "pg_stat_statements.track = all" >> $PGDATA/postgresql.conf
+  # Restart PostgreSQL to apply changes
+  pg_ctl restart -D $PGDATA
+  # Load sample data
+  pgbench -i postgres
+  psql -c "select query, total_exec_time,rows from pg_stat_statements
+  limit 2;"
+fi
+```
