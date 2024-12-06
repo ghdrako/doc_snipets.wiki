@@ -6,7 +6,7 @@
 WAL files are saved in `$PGDATA/pg_wal` by default
 
 
-Example - log file `000000010000000000000001` is archived to the $PGDATA/archive directory
+Example - log file `000000010000000000000001` is archived to the `$PGDATA/archive` directory
 ```
 $ls $PGDATA/pg_wal
 000000010000000000000001  000000010000000000000002   
