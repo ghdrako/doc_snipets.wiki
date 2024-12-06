@@ -52,7 +52,7 @@ after the slash sign (/)
 #### Authentication Method
 Auth method | Description
 ----------- | -------------
-trust | Allow the connection unrestrictedly. Using this, there is no need for a password or other authentication. Not use to authenticate external users!!!!!
+trust | Allow the connection unrestrictedly. Using this, there is no need for a password or other authentication.** Not use to authenticate external users!!!!!**
 reject | Reject the connection unconditionally. Using it, there won’t be anyauthentication requirement, and the connection request is immediately
 rejected. It is helpful to filter out a host or an IP address range.
 scram-sha-256 | This performs a SCRAM-SHA-256 challenge-response authentication that prevents password sniffing and supports storing the password on
