@@ -18,6 +18,10 @@ Index created on partitioned table will be created automatically for all partiti
 
 Unique index support global uniquess but must include partition key
 
+
+![obraz](https://github.com/user-attachments/assets/e3126d04-4a02-4965-952a-b4a679db9918)
+
+
 ## Declarative partitioning
 
 ### Create partition table
