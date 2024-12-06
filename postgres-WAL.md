@@ -3,7 +3,20 @@
 * https://www.depesz.com/2011/07/14/write-ahead-log-understanding-postgresql-conf-checkpoint_segments-checkpoint_timeout-checkpoint_warning/
 * https://pgpedia.info/l/LSN-log-sequence-number.html
 
-WAL files are saved in "$PGDATA/pg_wal" by default
+WAL files are saved in `$PGDATA/pg_wal` by default
+
+
+Example - log file 000000010000000000000001 is archived to the $PGDATA/archive directory
+```
+$ls $PGDATA/pg_wal
+000000010000000000000001  000000010000000000000002   
+archive_status
+$ls $PGDATA/pg_wal/archive_status
+000000010000000000000001.done
+$ls $PGDATA/archive
+000000010000000000000001
+```
+
 
 PostgreSQL stores transaction log information in the ``pg_wal`` (in PostgreSQL 9.6 and earlier: ``pg_xlog``) directory. The ``pg_wal`` directory contains a sequence of log files, each of which is called a WAL segment. The transaction log records the changes to the database in chronological order, including information about each transaction such as the type of transaction, the date and time of the transaction, the user who initiated the transaction, and the data that was changed.
 
