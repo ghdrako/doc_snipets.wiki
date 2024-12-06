@@ -9,6 +9,9 @@ PostgreSQL supports three types of declarative partitioning:
 * List partitioning
 * Hash partitioning
 
+![obraz](https://github.com/user-attachments/assets/42a2ebb2-183b-421c-b64a-8a9a1d8b7ccb)
+
+
 We can create global primary key constraint for partitioned table that is passed down to all partitions. The pk must include all partitioned columns.
 
 Index created on partitioned table will be created automatically for all partitions. such indexes are still physically separated indexes but cat't be removed for specyfic partition.
