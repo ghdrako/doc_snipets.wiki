@@ -451,6 +451,31 @@ CREATE TABLE p_def PARTITION OF data DEFAULT;
  All the data that doesn’t fit anywhere will end up in this default partition, which ensures that creating the right partition can never be forgotten.
 
 ### Table partition information
-```   
-
+The function `pg_partition_tree` displays the parent and child partition levels in the database.
+```
+postgres=#      select * from pg_partition_tree('log');
+    relid    | parentrelid | isleaf | level
+-------------+-------------+--------+-------
+ log         |             | f      |     0
+ log_q1_2024 | log         | t      |     1
+ log_q2_2024 | log         | t      |     1
+```
+The partition range details are obtained from the `pg_get_expr` function.
+```
+SELECT relname as partition_table,
+    pg_get_expr(relpartbound, oid) as partition_range
+    FROM pg_class
+WHERE relispartition
+AND relkind = 'r';
+ partition_table |                 partition_range
+-----------------+--------------------------------------------------
+ log_q2_2024     | FOR VALUES FROM ('2024-04-01') TO ('2024-06-30')
+ log_q1_2024     | FOR VALUES FROM ('2024-01-01') TO ('2024-03-31')
+The partition table object id(oid) is converted to tablename by the 
+::regclass typecase operator.
+SELECT tableoid::regclass, * FROM log;
+  tableoid   | log_id |            logtext             |  log_date
+-------------+--------+--------------------------------+------------
+ log_q1_2024 |    200 | test                           | 2024-03-20
+ log_q2_2024 |    100 | test                           | 2024-06-21
 ```
