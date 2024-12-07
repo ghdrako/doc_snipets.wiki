@@ -427,7 +427,6 @@ PostgreSQL 11+ is able to move a row from one partition to the other. However, k
 
 When you create an index on the parent table, indexes are created on partitioned tables 
 ```
-CREATE INDEX
 postgres=# CREATE INDEX idx_emp_sales on employee(sale_amount);
 CREATE INDEX
 postgres=# \di
