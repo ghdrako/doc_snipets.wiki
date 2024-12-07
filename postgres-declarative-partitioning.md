@@ -356,6 +356,145 @@ QUERY PLAN
 (4 rows)
 ```
 
+####  List with Range Subpartition
+ first, you create a table that is partitioned by a list; next, 
+you create child tables that serve as partitions of the parent table; and finally, 
+you create range subpartitions within those list-partitioned.
+```
+DROP TABLE if exists global;
+CREATE TABLE global
+ (
+ countryid integer,
+Region    varchar,
+country     varchar,
+date_cr        date,
+rank      integer)
+ PARTITION BY list  (country);  -- Parent Table
+---  Child Table with List values
+CREATE TABLE country_list
+PARTITION OF global
+FOR VALUES IN  ('China','Europe','USA')
+PARTITION BY RANGE(date_cr);
+----Child table based on list with range
+ CREATE TABLE country_jan_2021
+ PARTITION OF country_list
+FOR VALUES FROM  ('2021-01-01 00:00:00') TO ('2021-01-31 
+23:59:59');
+INSERT INTO global values(1,'East','USA','2021-01-01 
+00:00:00',100);
+INSERT INTO global values(2,'East','China','2021-01-01 
+00:00:00',90);
+```
+####  Range with Hash Subpartition
+```
+Drop table if exists global1 cascade;
+CREATE TABLE global1
+(
+countryid integer,
+Region    varchar,
+country     varchar,
+date_cr        date,
+amount      integer
+)
+PARTITION BY RANGE  (date_cr);  -- Parent table partitioned 
+on range
+\echo  Child table based on range and partitioned by hash
+CREATE TABLE country_dates_2020
+PARTITION OF global1
+FOR VALUES FROM  ('2020-01-01 00:00:00') TO ('2020-12-31 
+23:59:59')
+PARTITION BY HASH (amount);
+CREATE TABLE hash_p0_2020 PARTITION OF country_dates_2020  -- 
+Child table of hash
+FOR VALUES WITH (modulus 3, remainder 1);
+INSERT INTO global1 values(1113,'East','China','2020-01-01 
+00:00:00',3000);
+INSERT INTO global1 values(11121,'East','japan','2020-01-01 
+00:00:00',30000);
+INSERT INTO global1 values(1115,'East','USA','2020-02-01 
+00:00:00',3000);
+SET enable_partition_pruning = on;
+explain
+SELECT * FROM global1
+where date_cr='2020-01-01' AND country='China' and amount > 300;
+ SELECT   relname as partition_table,
+    pg_get_expr(relpartbound, oid) as partition_range
+FROM pg_class
+WHERE relispartition
+and relkind = 'r';
+SELECT tableoid::regclass, * FROM global1;
+SELECT * FROM pg_partition_tree('global1');
+```
+#### Range with List and Hash Partition
+```
+Drop table if exists global1 cascade;
+CREATE TABLE global1
+(
+countryid integer,
+Region    varchar,
+country     varchar,
+date_cr        date,
+amount      integer
+)
+PARTITION BY range  (date_cr);
+CREATE TABLE country_dates_2020
+PARTITION OF global1
+FOR VALUES FROM  ('2020-01-01 00:00:00') TO ('2020-12-31 
+23:59:59');
+CREATE TABLE hash_p0_2020 PARTITION OF country_dates_2020
+FOR VALUES WITH (modulus 3, remainder 1);
+CREATE TABLE country_list_2023
+PARTITION OF global1
+FOR VALUES FROM  ('2019-01-01 00:00:00') TO ('2019-12-31 23:59:59')
+PARTITION BY LIST(country);
+CREATE INDEX idx_id_country1 on global1(countryid);
+CREATE INDEX idx_country1 on global1(country);
+INSERT INTO global1 values (1113,'East','China','2020-01-01 
+00:00:00',3000);
+INSERT INTO  global1 values(1112,'East','usa','2021-01-01 
+00:00:00',300);
+INSERT INTO global1 values(11121,'East','japan','2020-01-01 
+00:00:00',30000);
+SET enable_partition_pruning = on;
+SELECT * FROM global1;
+```
+####  List Partition with Range and Hash Subpartition
+```
+DROP TABLE IF EXISTS global1 CASCADE;
+-- Create the main table with RANGE partitioning on date_cr
+CREATE TABLE global1
+(
+    countryid integer,
+    region varchar,
+    country varchar,
+    date_cr date,
+    amount integer
+)
+PARTITION BY RANGE (date_cr);
+CREATE TABLE country_dates_2020
+PARTITION OF global1
+FOR VALUES FROM ('2020-01-01') TO ('2021-01-01');
+CREATE TABLE country_dates_2020_p0
+PARTITION OF country_dates_2020
+FOR VALUES WITH (MODULUS 3, REMAINDER 0)
+PARTITION BY LIST (country);
+CREATE TABLE country_dates_2020_p0_list1
+PARTITION OF country_dates_2020_p0
+FOR VALUES IN ('USA', 'JAPAN', 'CHINA');
+CREATE TABLE country_dates_2020_p0_list2
+PARTITION OF country_dates_2020_p0
+FOR VALUES IN ('UK', 'FRANCE', 'GERMANY');
+CREATE TABLE country_dates_2020_p0_list3
+PARTITION OF country_dates_2020_p0
+FOR VALUES IN ('INDIA', 'BRAZIL', 'AUSTRALIA');
+INSERT INTO global1 (countryid, region, country, date_cr, 
+amount) VALUES
+(0, 'North America', 'USA', '2020-05-15', 1000),
+(3, 'Asia', 'JAPAN', '2020-06-10', 2000),
+(6, 'Europe', 'UK', '2020-08-25', 1800);
+SELECT * FROM global1;
+```
+
 ### Maintenance partition 
 #### List partition
 use the ``pg_partition_tree`` function to get the list of partition names in the table:
