@@ -34,3 +34,4 @@ SELECT partman.create_parent('mkt.sales', 'create_dt','1 day');
  t
 
 ```
+![obraz](https://github.com/user-attachments/assets/699b91c3-6cf5-4b00-aff0-a5b847ef7671)
