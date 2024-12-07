@@ -425,10 +425,33 @@ Postgres 11+ If define the indexes for the parent table. These indexes will auto
 ### Moving rów between partitios
 PostgreSQL 11+ is able to move a row from one partition to the other. However, keep in mind that moving data between partitions may not be the best idea in general.
 
+When you create an index on the parent table, indexes are created on partitioned tables 
+```
+CREATE INDEX
+postgres=# CREATE INDEX idx_emp_sales on employee(sale_amount);
+CREATE INDEX
+postgres=# \di
+                                  List of relations
+ Schema |             Name             |       Type        
+|  Owner   |    Table
+--------+------------------------------+-------------------+---
+-------+--------------
+ public | emp_feb_2023_sale_amount_idx | index             | 
+postgres | emp_feb_2023
+ public | emp_jan_2023_sale_amount_idx | index             | 
+postgres | emp_jan_2023
+ public | emp_mar_2023_sale_amount_idx | index             | 
+postgres | emp_mar_2023
+(9 rows)
+```
+
 ### Default partition
 ```
 CREATE TABLE p_def PARTITION OF data DEFAULT;
 ```
  All the data that doesn’t fit anywhere will end up in this default partition, which ensures that creating the right partition can never be forgotten.
 
-   
+### Table partition information
+```   
+
+```
