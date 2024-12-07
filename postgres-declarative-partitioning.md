@@ -11,15 +11,20 @@ PostgreSQL supports three types of declarative partitioning:
 
 ![obraz](https://github.com/user-attachments/assets/42a2ebb2-183b-421c-b64a-8a9a1d8b7ccb)
 
+#### Index 
+We can create global primary key constraint for partitioned table that is passed down to all partitions. **The pk must include all partitioned columns**.
 
-We can create global primary key constraint for partitioned table that is passed down to all partitions. The pk must include all partitioned columns.
+Index created on partitioned table will be created automatically for all partitions. Such indexes are still physically separated indexes but cat't be removed for specyfic partition.
 
-Index created on partitioned table will be created automatically for all partitions. such indexes are still physically separated indexes but cat't be removed for specyfic partition.
+Unique index support global uniquess but must include partition key.
 
-Unique index support global uniquess but must include partition key
+ If you have a primary key for the table, the partition column should be a part of the primary key. **If you choose the primary key not as a part of the partition column, create the primary key on the child table.**
 
 
 ![obraz](https://github.com/user-attachments/assets/e3126d04-4a02-4965-952a-b4a679db9918)
+
+#### Parallel processing
+ By setting `enable_partition_pruning=on`,`enable_partitionwise_join=on`, and `enable_partitionwise_aggregate=on` either at the **session or system level**, you can leverage the **parallel processing** capabilities of PostgreSQL.
 
 
 ## Declarative partitioning
@@ -221,6 +226,39 @@ Index Scan using payments_2020_1_1_7_created_at_idx on payments_2020_1_1_7 parti
 So only partitioned_payments and payments_2020_1_1_7  tables are being accessed to find the rows.
 
 
+Example
+```
+CREATE TABLE log (
+  log_id integer NOT NULL GENERATED ALWAYS AS IDENTITY,
+  log_date date not null,
+  log_text char(10),
+  constraint pk_log primary key(log_id,log_date)
+) PARTITION BY RANGE (log_date);
+------- Creation of Parent Table
+CREATE TABLE log2023_m1 PARTITION OF log
+     FOR VALUES FROM ('2023-01-01') TO ('2023-01-31'); --- Creation of  Child table
+CREATE TABLE log2023_m2 PARTITION OF log
+    FOR VALUES FROM ('2023-02-01') TO ('2023-03-01');
+CREATE TABLE log_default PARTITION OF log DEFAULT ;  --Default
+INSERT INTO log(log_date,log_text) values('2023-01-01','log010123');
+INSERT INTO  log(log_date,log_text) values('2023-04-01','log010123');
+ALTER TABLE log DETACH PARTITION log2023_m1; ---- Detach Partition
+ALTER TABLE log  ATTACH PARTITION log2023_m1 -----Attach Partition
+    FOR VALUES FROM ('2023-01-01') TO ('2023-02-01');
+SELECT tableoid, tableoid::regclass, * FROM  log;
+tableoid | tableoid | log_id | log_date | log_text
+----------+-------------+--------+------------+------------
+16439 | log2023_m1 | 1 | 2023-01-01 | log010123
+16449 | log_default | 2 | 2023-04-01 | log010123
+(2 rows)
+UPDATE log
+set log_date='2023-08-01';
+SELECT tableoid, tableoid::regclass, * FROM  log;
+
+UPDATE log set log_date='2023-07-01';
+SELECT tableoid, tableoid::regclass, * FROM  log;
+
+```
 #### Hash partitioning
 1. Create parent table:
 ```
