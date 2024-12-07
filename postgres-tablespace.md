@@ -1,3 +1,12 @@
+By default, PostgreSQL stores its data in a directory that is defined in 
+the environmental variable called PGDATA. Tables and other objects are 
+created within this directory in a separate file. You can create tablespaces 
+outside of the default PGDATA data directory for larger systems, to isolate 
+data from indexes, to create storage for application-related subject areas, 
+to improve performance by creating tables on SSD devices, and to specify 
+separate storage for partitions.
+
+
  A tablespace is a directory that can be **outside** the ``PGDATA`` directory and
 can also belong to **different storage**. Tablespaces are mapped into the ``PGDATA`` directory by means
 of **symbolic links stored in the pg_tblspc subdirectory**. In this way, the PostgreSQL processes do
@@ -9,6 +18,15 @@ for frequently accessed objects.
 
 
 #### Create tablespace
+When you create tablespace(s), the database files are created outside 
+the default data directory; however, there is a symbolic link from the data 
+directory to the location of the tablespace data file location. During the 
+backup, PostgreSQL backs up all the data from the tablespaces. There are 
+two default tablespaces: the default for user data and the system catalog 
+data. There is a symbolic link from the pg_tblspc to the filesystem. 
+
+![obraz](https://github.com/user-attachments/assets/334e21a4-04f5-4c44-8809-9ed0a42c28a9)
+
 Create a directory as shown:
 ```
 $ sudo mkdir -p /newtablespace
@@ -20,7 +38,7 @@ Now create a tablespace using the newly created directory by running the followi
 $ psql -c "CREATE TABLESPACE newtblspc LOCATION '/newtablespace'"
 ```
 
-Check the pg_tblspc directory to see a symlink to the new tablespace:
+Check the `pg_tblspc` directory to see a symlink to the new tablespace:
 ```
 $ ls -l $PGDATA/pg_tblspc
  total 0
@@ -38,7 +56,7 @@ postgres=# \db
  pg_global | postgres |
 ```
 
-#### Create in specific tablespace
+#### Create tables in specific tablespace
 ```
 postgres=# create table employee (id int) TABLESPACE newtblspc;
 ```
@@ -60,6 +78,15 @@ postgres=# \d employee
  Tablespace: "newtblspc"
 
 ```
+
+#### Create tables in specific tablespace with the set Command
+```
+SET default_tablespace =data01;
+DROP TABLE IF EXISTS log2023_m1;
+CREATE TABLE log2023_m1 PARTITION OF log FOR VALUES FROM ('2023-01-01') TO ('2023-02-01');
+SET default_tablespace =data02;
+CREATE TABLE log2023_m2 PARTITION OF log FOR VALUES FROM ('2023-02-01') TO ('2023-03-01');
+```
 #### Move to tablespace
 
 To move a table to another tablespace, the syntax looks like the following:
@@ -72,4 +99,18 @@ To move an index to a new tablespace, the syntax looks like the following:
 ```
 ALTER TABLE <schemaname.indexname> SET TABLESPACE <tablespace_name>;
 ALTER INDEX percona.foo_id_idx SET TABLESPACE newtblspc;
+```
+
+#### Find location of Tables in a Tablespace
+```
+SELECT pg_relation_filepath('log2023_m1');
+            pg_relation_filepath
+---------------------------------------------
+ pg_tblspc/16384/PG_14_202107181/13748/16399
+(1 row)
+postgres=# SELECT pg_relation_filepath('log');
+ pg_relation_filepath
+----------------------
+postgres=# SELECT pg_relation_filepath('log_default');
+ base/13748/1640
 ```
