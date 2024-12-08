@@ -147,3 +147,8 @@ or
 SELECT  setval('sequence_name)',[number], TRUE);
 
 ```
+
+#### Sequence cache
+```
+ALTER SEQUENCE claim09_id_seq1 CACHE 20;
+```
