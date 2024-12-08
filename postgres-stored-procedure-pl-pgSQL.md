@@ -34,7 +34,7 @@ Aspect | Function | Procedure
 ------ | -------- | ----------
 Deﬁnition and Purpose |  designed to take inputs, perform operations, and return a value, which can be used directly in SQL queries |  set of SQL statements that perform a speciﬁc task but do not necessarily need to return a value
 Syntax and Declaration | ` CREATE FUNCTION` |  `CREATE PROCEDURE`
-Return Type |  do not return a value per se |  must specify a return type (e.g., INT, TEXT, NUMERIC), and they explicitly return a value using the
+Return Type | do not return a value per se | must specify a return type (e.g., INT, TEXT, NUMERIC), and they explicitly return a value using the
 RETURN statement.
 Invoking |  invoked using the CALL statement | invoked as part of a SQL expression
 Transaction Control |  execute within the context of a single transaction and do not support transaction control commands directly within their body, making them suitable for atomic operations. |  can manage transactions using BEGIN, COMMIT, and ROLLBACK statements within their body, enabling ﬁner control over transaction management
