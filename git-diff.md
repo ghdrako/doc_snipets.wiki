@@ -1,5 +1,10 @@
 https://stackoverflow.com/questions/3338126/how-do-i-diff-the-same-file-between-two-different-commits-on-the-same-branch
 
+
+![obraz](https://github.com/user-attachments/assets/54407dcc-af17-40ed-a3d8-e998735e745e)
+
+
+
 ```
 git diff [--options] <commit> <commit> [--] [<path>...]
 git diff <ID1>..<ID2> -- <filename> # see all changes to the file between the two commits on a commit-by-commit basis,  
