@@ -113,3 +113,10 @@ the format of `[tablename]_[columnname]_[seq]` as well as the definition.
 |     1
 Sequence for identity column: public.claim02.claim_id
 ```
+
+```
+alter [table] alter [column] restart with[number] -- specific  If the column is the identity column
+or
+SELECT  setval('sequence_name)',[number], TRUE);
+
+```
