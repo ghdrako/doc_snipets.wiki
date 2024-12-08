@@ -36,11 +36,11 @@ INNER JOIN LATERAL
          FROM   profiles p
          WHERE  u.id = p.user_id) profiles ON true;
 ```
-*  notice that the join condition that combines each table is described in the subquery's WHERE clause
+*  notice that the join condition that combines each table is described in the subquery's `WHERE` clause
 
-The rows are joined when u.id (from the outer query’s users table) matches p.user_id (from the subquery’s profiles table). Normally, a subquery can’t reference outer query columns, but this is exactly what the lateral keyword enables.
+The rows are joined when u.id (from the outer query’s users table) matches p.user_id (from the subquery’s profiles table). Normally, a subquery can’t reference outer query columns, but this is exactly what the `lateral` keyword enables.
 
-You can rewrite a lateral join without using the JOIN keyword, which allows you to omit the ON true altogether.
+You can rewrite a `lateral` join without using the `JOIN` keyword, which allows you to omit the ON true altogether.
 ```
 SELECT id,
        email,
