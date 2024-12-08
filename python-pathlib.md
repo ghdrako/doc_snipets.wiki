@@ -53,6 +53,19 @@ for p in current_dir.glob(’*.txt’):
 for p in current_dir.rglob(’*.py’): 
   print(p)
 ```
+#### Cross-Platform Advantages
+```
+# Windows example \
+path_win = Path(’C:/Program Files/example’)
+print(path_win.is_absolute()) 
+# True 
+# UNIX example 
+path_unix = Path(’/usr/bin/bash’) 
+print(path_unix.is_absolute()) 
+# True
+```
+
+
 
 ### Working with Files
 #### File Creation and Deletion
