@@ -101,3 +101,13 @@ class CustomEncoder(json.JSONEncoder):
     return super().default(obj)
 ```
 This strategy allows expanded functionality while maintaining structured data integrity during external storage operations.
+
+#### Decoding Complex JSON
+```
+def custom_decoder(dct): 
+  if 'date' in dct: 
+    dct['date'] = parse_date(dct['date']) 
+  return dct 
+
+with open('complex_data.json', 'r',encoding=’utf-8’) as json_file: 
+  data = json.load(json_file, object_hook=custom_decoder)
