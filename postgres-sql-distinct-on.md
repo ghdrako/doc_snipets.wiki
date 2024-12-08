@@ -19,7 +19,7 @@ SELECT DISTINCT ON (typ) *
 FROM faktury
 ORDER BY typ, kwota;
 ```
-a jajwieksza
+a jak najwieksza
 ```
 SELECT DISTINCT ON (typ) *
 FROM faktury
@@ -27,7 +27,7 @@ ORDER BY typ, kwota DESC;
 ```
 
 
-DISTINCT ON can be combined with ORDER BY. Leading expressions in ORDER BY must be in the set of expressions in DISTINCT ON, but you can rearrange order among those freely.
+`DISTINCT ON` can be combined with `ORDER BY`. Leading expressions in ORDER BY must be in the set of expressions in `DISTINCT ON`, but you can rearrange order among those freely.
 
 ```
 SELECT DISTINCT ON (a) a, b, c FROM a_table ORDER BY a, b;
