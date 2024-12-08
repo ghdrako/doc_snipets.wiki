@@ -85,7 +85,8 @@ FROM   users u
               SELECT title
               FROM   blog_posts bp
               WHERE  u.id = bp.user_id 
-              LIMIT 2) blogs ON true;
+              LIMIT 2) blogs 
+   ON true;
 ```
 For each row in users execute subquery after `LATERAL` keyword and limit the result of each subquery by logic ``LIMIT 2``. And append the result of each subquery to create the final output
 
