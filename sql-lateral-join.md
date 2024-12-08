@@ -266,3 +266,27 @@ FROM
 GROUP BY d.date
 ORDER BY d.date
 ```
+
+#### Example
+'LATERAL' join is used to ﬁnd the highest-paid employee in each department
+```
+SELECT 
+    dept.department_name,
+    emp.name,
+    emp.salary
+FROM 
+    departments dept
+LEFT JOIN LATERAL (
+    SELECT 
+        name,
+        salary
+    FROM 
+        employees emp
+    WHERE 
+        emp.department_id = dept.department_id
+    ORDER BY 
+        salary DESC
+    LIMIT 
+        1
+) emp ON true;
+```
