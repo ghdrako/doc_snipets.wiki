@@ -28,36 +28,15 @@ sive CTEs. These techniques allow traversal of data with parent-child relationsh
 
 ```
 WITH RECURSIVE subordinate_hierarchy AS (
-    SELECT 
-        employee_id,
-        name,
-        manager_id,
-        1 AS level
-    FROM 
-        employees
-    WHERE 
-        manager_id IS NULL
-
+    SELECT employee_id, name, manager_id, 1 AS level
+    FROM employees
+    WHERE manager_id IS NULL
     UNION
-
-    SELECT 
-        e.employee_id,
-        e.name,
-        e.manager_id,
-        sh.level + 1
-    FROM 
-        employees e
-    INNER JOIN 
-        subordinate_hierarchy sh
-    ON 
-        e.manager_id = sh.employee_id
+    SELECT e.employee_id, e.name, e.manager_id, sh.level + 1
+    FROM employees e
+    INNER JOIN subordinate_hierarchy sh
+    ON e.manager_id = sh.employee_id
 )
-SELECT 
-    employee_id,
-    name,
-    manager_id,
-    level
-FROM 
-    subordinate_hierarchy;
-
+SELECT employee_id, name, manager_id, level
+FROM subordinate_hierarchy;
 ```
