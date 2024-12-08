@@ -1,6 +1,6 @@
 window functions
 * https://www.postgresql.org/docs/current/functions-window.html
-````
+```
  SELECT *
    FROM …
 QUALIFY ROW_NUMBER() OVER(PARTITION BY … ORDER BY …) <= 3
