@@ -1,5 +1,5 @@
 ####  Recursive CTE
-Recursive CTEs A recursive CTE is a special construct that allows an auxiliary statement to reference itself and, therefore, join itself onto previously computed results. This is particularly useful when we need to join a table an unknown number of times, typically to “explode” a fl at tree structure. The traditional solution would involve some kind of iteration, probably by means of a cursor that iterates one tuple at a time over the whole resultset. However, with recursive CTEs, we can use a much cleaner and simpler approach. A recursive CTE is made by an auxiliary statement that is built on top of the following:
+A recursive CTE is a special construct that allows an auxiliary statement to reference itself and, therefore, join itself onto previously computed results. This is particularly useful when we need to join a table an unknown number of times, typically to “explode” a fl at tree structure. The traditional solution would involve some kind of iteration, probably by means of a cursor that iterates one tuple at a time over the whole resultset. However, with recursive CTEs, we can use a much cleaner and simpler approach. A recursive CTE is made by an auxiliary statement that is built on top of the following:
 *  A non-recursive statement, which works as a bootstrap statement and is executed when the auxiliary term is fi rst evaluated 
 *  A recursive statement, which can either reference the bootstrap statement or itself These
 
@@ -23,3 +23,41 @@ SELECT tt.tag|| ' -> ' || ct.tag, ct.pk , tt.level + 1 FROM tags ct JOIN tags_tr
 2 | Database -> PostgreSQL
 ```
 
+Recursive joins, often used in hierarchical or tree-structured data, are enabled by recur- 
+sive CTEs. These techniques allow traversal of data with parent-child relationships. 
+
+```
+WITH RECURSIVE subordinate_hierarchy AS (
+    SELECT 
+        employee_id,
+        name,
+        manager_id,
+        1 AS level
+    FROM 
+        employees
+    WHERE 
+        manager_id IS NULL
+
+    UNION
+
+    SELECT 
+        e.employee_id,
+        e.name,
+        e.manager_id,
+        sh.level + 1
+    FROM 
+        employees e
+    INNER JOIN 
+        subordinate_hierarchy sh
+    ON 
+        e.manager_id = sh.employee_id
+)
+SELECT 
+    employee_id,
+    name,
+    manager_id,
+    level
+FROM 
+    subordinate_hierarchy;
+
+```
