@@ -1,7 +1,7 @@
 * https://jonmce.medium.com/what-the-heck-is-a-lateral-join-anyway-4c3345b94a63
 * https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
 
-`LATERAL` joins allow a subquery to reference columns from a preceding table in the same FROM clause, enabling 
+`LATERAL` joins allow a subquery to reference columns from a preceding table in the same `FROM` clause, enabling 
 more dynamic and powerful query constructs.
 
 
