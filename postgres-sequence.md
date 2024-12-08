@@ -85,6 +85,25 @@ db=# SELECT * FROM sale_id_seq;
         155 │      10 │ t
 ```
 
+####   Serial Data Type Sequence
+```
+CREATE TABLE claim01
+(
+   claim_id      serial not null,
+   id integer,
+   name varchar(6),
+  CONSTRAINT  claim01_pk PRIMARY KEY(claim_id));
+```
+
+When you create a sequence using the serial data type or any other 
+sequence data type in PostgreSQL, the sequence is automatically named 
+using the `[table_name]_[column_name]_seq` naming convention.
+
+PostgreSQL has a maximum identifier length of 63 characters, which 
+includes the sequence name. So, if the combined length of the table 
+and column names exceeds 63 characters, the sequence name will be 
+truncated to fit within the maximum identifier length.
+
 ####  Sequence with Identity column definition
 ```
 CREATE TABLE claim02
