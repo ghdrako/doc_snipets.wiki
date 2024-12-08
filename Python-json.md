@@ -69,3 +69,36 @@ builtin_json = repr(json.dumps(builtin_data))
 print(builtin_json) 
 # output: '["text", false, {"0": null, "1": [1.0, 2.0]}]'
 ```
+
+#### Reading JSON Files
+```
+import json 
+with open(’data.json’, encoding=’utf-8’) as json_file: 
+  data = json.load(json_file) print(data)
+```
+This operation translates JSON arrays and objects into corresponding
+Python lists and dictionaries, facilitating direct data manipulation or
+analysis.
+
+#### Writing JSON Files
+```
+import json 
+data = {’key’: ’value’, ’numbers’: [1, 2, 3]} 
+with open(’output.json’, ’w’, encoding=’utf-8’) as json_file:
+  json.dump(data, json_file, indent=4)
+```
+The indent parameter is available for arranging JSON content, aiding
+human-readability, crucial during development or debugging phases.
+
+### Advanced JSON Handling
+#### Custom Serialization
+Sometimes, data structures exceed basic JSON capabilities; Python permits customization through overriding JSONEncoder for bespoke types.
+```
+class CustomEncoder(json.JSONEncoder): 
+  def default(self, obj):
+    if isinstance(obj, CustomType): 
+      return {’value’: obj.value}
+    return super().default(obj)
+```
+This strategy allows expanded functionality while maintaining
+structured data integrity during external storage operations.
