@@ -32,8 +32,7 @@ ll statements in SQL functions are parsed at once | functions plan and execute e
 Compare function procedure
 Aspect | Function | Procedure
 ------ | -------- | ----------
-Deﬁnition and Purpose |  designed to take inputs, perform operations, and return a value, which can be used di- 
-rectly in SQL queries |  set of SQL statements that perform a speciﬁc task but do not necessarily need to return a value
+Deﬁnition and Purpose |  designed to take inputs, perform operations, and return a value, which can be used directly in SQL queries |  set of SQL statements that perform a speciﬁc task but do not necessarily need to return a value
 Syntax and Declaration | ` CREATE FUNCTION` |  `CREATE PROCEDURE`
 Return Type |  do not return a value per se |  must specify a return type (e.g., INT, TEXT, NUMERIC), and they explicitly return a value using the 
 RETURN statement.
