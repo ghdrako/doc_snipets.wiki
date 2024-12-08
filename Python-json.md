@@ -111,3 +111,14 @@ def custom_decoder(dct):
 
 with open('complex_data.json', 'r',encoding=’utf-8’) as json_file: 
   data = json.load(json_file, object_hook=custom_decoder)
+
+####
+import csv 
+import json 
+def convert_csv_to_json(csv_filename,json_filename): 
+  with open(csv_filename, newline='',encoding='utf-8') as csv_file: 
+    csv_reader = csv.DictReader(csv_file)
+    data_list = list(csv_reader) 
+with open(json_filename, 'w',encoding='utf-8') as json_file: 
+  json.dump(data_list, json_file,indent=4) 
+  convert_csv_to_json('input.csv', 'output.json')
