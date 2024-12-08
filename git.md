@@ -226,7 +226,8 @@ pattern*/
 git config --global core.excludesfile [file]
 ```
 
-sa narzedzia ktore generuja .gitignore dla poularnych narzedzi/frameworkow i sa referencyjne .gitignore
+sa narzedzia ktore generuja .gitignore dla poularnych narzedzi/frameworkow i sa referencyjne .gitignore:
+* https://www.toptal.com/developers/gitignore/
 
 
 #### Blame
