@@ -149,7 +149,7 @@ DEPTNO ENAME
 
 
 
-Example
+#### Example
 * https://www.cybertec-postgresql.com/en/understanding-lateral-joins-in-postgresql/
 ```
 CREATE TABLE t_product AS
@@ -188,7 +188,7 @@ loop      
 end loop
 ```
 
-done using a LATERAL-join:
+done using a `LATERAL-join`:
 ```
 SELECT        *
 FROM      t_wishlist AS w,    
@@ -201,7 +201,7 @@ ORDER BY wishlist_id, price DESC;
  The FROM-clause is the “outer loop” in our pseudo code and the LATERAL can be seen as the “inner loop”.
 
 
-Example
+#### Example
 
 we want to search for all users that have posts with likes greater than 2;
 a query that solves this problem is:
