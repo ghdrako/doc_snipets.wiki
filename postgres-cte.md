@@ -4,7 +4,7 @@
 * https://www.depesz.com/2019/02/19/waiting-for-postgresql-12-allow-user-control-of-cte-materialization-and-change-the-default-behavior/
 * https://www.postgresql.org/message-id/CAJ2%2BuGUYptunbADng2ywqq_pKuKSFS8aTpoLiLJz-9-qhWqcSw%40mail.gmail.com
 
-### MATERIALIZED and NOT MATERIALIZED
+#### MATERIALIZED and NOT MATERIALIZED
 If we want to perform a CTE that materializes a temporary resultset, we have to add the `materialized` keyword:
 ```
 with posts_author_1 as materialized  (
@@ -76,4 +76,19 @@ where batch.constituentid = artist.constituentid
  ) 
  select (select count(*) from upd) as updates, 
  (select count(*) from ins) as inserts;
+```
+
+#### Insert using cte
+```
+insert into geoname.neighbour 
+ with n as ( 
+ select isocode, 
+ regexp_split_to_table(neighbours, ',') as neighbour 
+ from raw.country 
+ ) 
+ select n.isocode, 
+ country.isocode 
+ from n 
+ join geoname.country 
+ on country.iso = n.neighbour;
 ```
