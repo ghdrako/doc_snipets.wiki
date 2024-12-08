@@ -100,5 +100,4 @@ class CustomEncoder(json.JSONEncoder):
       return {’value’: obj.value}
     return super().default(obj)
 ```
-This strategy allows expanded functionality while maintaining
-structured data integrity during external storage operations.
+This strategy allows expanded functionality while maintaining structured data integrity during external storage operations.
