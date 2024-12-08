@@ -1,4 +1,18 @@
-#### sequence postgres
+### sequence postgres
+
+#### Permitions
+ By default, only the owner of the sequence has permission to access it.
+To allow other roles or users to use the sequence, you need 
+to grant them permission explicitly. You grant the USAGE permission 
+on the sequence, which allows the role or user to use the sequence to 
+generate values, and the SELECT permission, which allows the role or 
+user to retrieve the current value of the sequence.
+```
+grant usage, select on sequence claim01_claim_id_seq to readonly;
+\z claim01_claim_id_seq
+```
+#### create sequence manualy
+
 ```
 CREATE SEQUENCE name [INCREMENT [ BY ]
 increment][ MINVALUE minvalue | NO MINVALUE ] [
@@ -69,4 +83,33 @@ db=# SELECT * FROM sale_id_seq;
  last_value │ log_cnt │ is_called
 ────────────┼─────────┼───────────
         155 │      10 │ t
+```
+
+####  Sequence with Identity column definition
+```
+CREATE TABLE claim02
+(claim_id   integer   GENERATED ALWAYS AS IDENTITY,
+ id integer,
+ name varchar(6),
+CONSTRAINT  claim02_pk PRIMARY KEY(claim_id)
+);
+```
+After the creation of the table, you can check the sequence name with 
+the format of `[tablename]_[columnname]_[seq]` as well as the definition. 
+```
+ \ds
+                            List of relations
+ Schema  |                 Name                 |   Type   |  Owner
+---------+-------------------------------------+---------+-------
+  public | claim02_claim_id_seq                 | sequence | user1
+
+ \d+ claim02_claim_id_seq
+                Sequence "public.claim02_claim_id_seq"
+  Type   | Start | Minimum |  Maximum   | Increment | Cycles?  
+| Cache
+---------+------+---------+-----------+-----------+--------- 
++-------
+ integer |     1 |       1 | 2147483647 |         1 | no       
+|     1
+Sequence for identity column: public.claim02.claim_id
 ```
