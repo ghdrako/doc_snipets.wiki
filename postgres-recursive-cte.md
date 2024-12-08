@@ -40,3 +40,6 @@ WITH RECURSIVE subordinate_hierarchy AS (
 SELECT employee_id, name, manager_id, level
 FROM subordinate_hierarchy;
 ```
+The recursive CTE subordinate_hierarchy starts with top-level employees (where manager_id is NULL). It recur- 
+sively joins the employees table with itself to traverse the hierarchy, assigning a level to each employee according 
+to their depth in the hierarchy. 
