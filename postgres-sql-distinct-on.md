@@ -118,6 +118,8 @@ ORDER  BY customer, total DESC NULLS LAST, id;
 ```
 Works either way, but you'll want to [match existing indexes](https://dba.stackexchange.com/q/254731/3684)
 
+#### Examples
+
 db<>fiddle [here](https://dbfiddle.uk/?rdbms=postgres_13&fiddle=bf589b26f6e9fe8cdf3c6ca6e045eb6d)
 
 
