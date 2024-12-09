@@ -46,3 +46,17 @@ USING duplicates
 WHERE contacts.id = duplicates.id AND duplicates.rownum > 1;
 ```
 
+MySQL
+```
+WITH duplicates AS (
+  SELECT id, ROW_NUMBER() OVER(
+    PARTITION BY firstname, lastname, email
+    ORDER BY age DESC
+  ) AS rownum
+  FROM contacts
+)
+DELETE contacts
+FROM contacts
+JOIN duplicates USING(id)
+WHERE duplicates.rownum > 1
+```
