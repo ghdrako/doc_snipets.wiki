@@ -1,5 +1,9 @@
 * https://www.postgresql.org/docs/current/functions-srf.html
 
+DISCLAIMER: You should never forget that your generated test data behaves differently than the actual production data. Whether you create the data with this approach or some data-faking library makes no difference. All data has some patterns you may or may not know. Your biggest customers, as estimated by the Pareto principle, are 80% of your total storage size. And each or all of them together have a different data distribution than you would generate manually: Some values are barely used at all and some form hotspots that are used all over the place. This difference in data distribution may lead to indexes being used in production that won't be used with test data and vice versa. 
+
+
+
 ```
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
