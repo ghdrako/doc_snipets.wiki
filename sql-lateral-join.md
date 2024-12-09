@@ -1,5 +1,22 @@
 * https://jonmce.medium.com/what-the-heck-is-a-lateral-join-anyway-4c3345b94a63
 * https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
+* https://sqlfordevs.com/for-each-loop-lateral-join
+* https://stackoverflow.com/questions/28550679/what-is-the-difference-between-lateral-join-and-a-subquery-in-postgresql
+
+When joining multiple tables, the rows of both tables are linked together based on some conditions. However, when the result should e.g. be limited to the last three bought products for every customer, the standard join clause will not work: The joined bought products table can not be limited to only include three rows for every customer. That is not how joins do work, all rows matching the join criteria are included. 
+
+In some situations, a non-constant join is required to LIMIT the rows of the joined table for every row of the source table instead of limiting the complete result. 
+
+Joining a table to a subquery will not help solve the requirement either. Any joined subquery is executed as an independent subquery; it is executed once for the complete join operation. The database is just transforming the subquery to a table-like structure:
+* The subquery is executed first.
+* The results are saved temporarily in memory or on disk (a “virtual table” is created).
+* The join algorithm is executed with the source table and the virtual target table.
+
+The big difference and great feature of LATERAL joins is the change to the execution model: Instead of executing the subqueries once for all rows, it is now executed once for every row the subquery will be joined to. The procedure mimics a for-each loop in SQL, which iterates over the source table and executes the lateral join for every row with the source table's row as input.
+
+With lateral joins, the execution of a subquery in a join changes from an independent subquery to a dependent/derived subquery. The execution once for every row can have some performance implications. However, these performance implications are no reason never to use them. Without lateral joins the application is implementing the for-each loop in programming code: The subquery is sent to the database multiple times and needs to be parsed, planned, and executed repeatedly. By utilizing a lateral join the database can choose a more optimal execution plan and do the parsing and planning step only once. So, it is not like the lateral join is a slow database feature that should be avoided. On the contrary, it is a powerful feature that moves the application's for-each loop to the database, which can execute it much more efficiently. 
+
+
 
 `LATERAL` joins allow a subquery to reference columns from a preceding table in the same `FROM` clause, enabling 
 more dynamic and powerful query constructs.
