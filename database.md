@@ -1,3 +1,10 @@
+#### Information - inernal
+* https://15445.courses.cs.cmu.edu/fall2024/schedule.html
+* [Database Systems course](https://15445.courses.cs.cmu.edu/fall2019/)
+* https://15445.courses.cs.cmu.edu/fall2024/schedule.html
+* https://jepsen.io/
+* https://dbmsmusings.blogspot.com/ - blog by Daniel Abadi, a database researcher at University of Maryland, College Park. He explains some easy to confuse terms and some trending topics about database.
+* [An Introduction to Distributed Systems](https://github.com/aphyr/distsys-class)
 #### Build
 * https://blog.sylver.dev/series/build-your-sqlite
 
