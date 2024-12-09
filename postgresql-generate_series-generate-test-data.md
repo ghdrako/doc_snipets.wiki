@@ -1,3 +1,5 @@
+* https://www.postgresql.org/docs/current/functions-srf.html
+
 ```
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
