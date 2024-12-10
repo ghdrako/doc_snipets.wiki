@@ -1,5 +1,6 @@
 * https://www.postgresql.org/docs/current/ltree.html
 * https://leonardqmarcq.com/posts/modeling-hierarchical-tree-data
+* https://leonardqmarcq.com/posts/dos-and-donts-of-modeling-hierarchical-trees-in-postgres
 * https://minervadb.xyz/implementing-the-materialized-path-model-in-postgresql-a-step-by-step-guide/
 
 The Materialized Path model is a strategy for representing hierarchical data within a relational database system like PostgreSQL. It involves storing the entire path to a node within a tree as a single column value in each row. This method is particularly effective for representing data with a hierarchical structure, such as categories, organizational structures, or file systems, within a flat table. The key advantage of the Materialized Path model is its simplicity and efficiency in querying hierarchical data with a single query, especially for retrieving ancestors or descendants of a node.
