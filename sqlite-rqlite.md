@@ -80,3 +80,19 @@ SQLite supports a number of [flags for modifying its behavior at compilation tim
 
 The list goes on: there’s a whole page in the SQLite docs dedicated to its [quirks and gotchas](https://www.sqlite.org/quirks.html).
 
+#### Adventages
+* SQLite is portable - Move it from Windows to macOS, to a Linux CI/CD pipelines on Docker, to a Raspberry Pi, to a VPS, to a serverless function, it will work without any change.
+
+
+
+
+SQLite stores data in a single file that is internally split into pages. By default, when you execute a query that changes data, SQLite will copy the page that is about to be modified. This copy is called a journal file.
+
+This is done to ensure that if something goes wrong during the write operation, the database can be restored to its previous state, enforcing the [ACID](https://www.sqlite.org/transactional.html) properties of the SQLite.
+
+When your write query is fully executed, SQLite will delete the previously created journal file.
+
+The journal mode can be enabled by a single PRAGMA instruction and will persist once set on a database:
+```
+$ sqlite3 mydb.sqlite "PRAGMA journal_mode = wal"
+```
