@@ -27,8 +27,8 @@ postgres=# EXPLAIN ANALYZE SELECT * FROM profiles_json WHERE emp_data ->> 'name'
 
 #### JSON Schema validation for columns
 * https://sqlfordevs.com/json-schema-validation
-
-Requires [postgres-json-schema](https://github.com/gavinwahl/postgres-json-schema)
+* https://github.com/gavinwahl/postgres-json-schema - 
+Requires [postgres-json-schema](https://github.com/gavinwahl/postgres-json-schema) - A [JSON schema validation function](https://github.com/gavinwahl/postgres-json-schema) implemented in pure PL/pgSQL
 ```
 ALTER TABLE products ADD CONSTRAINT data_is_valid CHECK(
   validate_json_schema(
