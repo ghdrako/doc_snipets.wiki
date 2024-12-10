@@ -22,6 +22,7 @@ SELECT balance FROM account WHERE account_id = 7 FOR UPDATE;
 UPDATE account SET balance = 540 WHERE account_id = 7;
 COMMIT;
 ```
+
     * Zalety:
         * Gwarantuje, że dane nie zostaną zmodyfikowane przez inną transakcję w trakcie aktualizacji.
         * Unika konfliktów, które występują w przypadku optymistycznego blokowania.
@@ -30,7 +31,6 @@ COMMIT;
         * Potencjalne ryzyko deadlocków.
 
 3. Atomiczne operacje na poziomie bazy (Atomic Updates)
-
     * Mechanizm:
         * Wykorzystuje pojedyncze instrukcje SQL do aktualizacji danych w bazie (np. UPDATE z warunkiem WHERE opartym na bieżącym stanie danych).
         Przykład:
