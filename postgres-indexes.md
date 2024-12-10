@@ -17,6 +17,22 @@ two choices:
 * Use the REINDEX command (not suggested);
 * Drop the index and try to re-build it again (suggested).
 
+#### Find unused indexes
+```
+SELECT
+  pg_tables.schemaname AS schema,
+  pg_tables.tablename AS table,
+  pg_stat_all_indexes.indexrelname AS index,
+  pg_stat_all_indexes.idx_scan AS number_of_scans,
+  pg_stat_all_indexes.idx_tup_read AS tuples_read,
+  pg_stat_all_indexes.idx_tup_fetch AS tuples_fetched
+FROM pg_tables
+LEFT JOIN pg_class ON(pg_tables.tablename = pg_class.relname)
+LEFT JOIN pg_index ON(pg_class.oid = pg_index.indrelid)
+LEFT JOIN pg_stat_all_indexes USING(indexrelid)
+WHERE pg_tables.schemaname NOT IN ('pg_catalog', 'information_schema')
+ORDER BY pg_tables.schemaname, pg_tables.tablename;
+```
 #### Detect invalid indexes
 ```
 SELECT * 
