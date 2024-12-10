@@ -23,7 +23,20 @@ newline
 
 select $$Maria’s dogs$$ As col; --If a string contains many single quotes or backslashes then Postgres has an alternative called “dollar quoting”.
 ````
-
+### Filter - Multiple Aggregates In One Query
+* https://sqlfordevs.com/multiple-aggregates-in-one-query
+```
+SELECT
+  COUNT(*) FILTER (WHERE released_at = 2001) AS released_2001,
+  COUNT(*) FILTER (WHERE released_at = 2002) AS released_2002,
+  COUNT(*) FILTER (WHERE director = 'Steven Spielberg') AS
+director_stevenspielberg,
+  COUNT(*) FILTER (WHERE director = 'James Cameron') AS
+director_jamescameron
+FROM movies
+WHERE streamingservice = 'Netflix';
+```
+The full support for aggregations is retained, which means constructs like `JSONB_AGG(DISTINCT genre) FILTER(WHERE director = 'Quentin Tarantino')` to get all genres Quentin Tarantino was a director for as a JSON array are still possible. 
 ### Group by
 When you group on a primary key, all columns of the same table can be omitted because the database will add them for you automatically.
 ```
