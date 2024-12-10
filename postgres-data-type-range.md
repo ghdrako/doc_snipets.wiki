@@ -36,9 +36,26 @@ The ratę table registers the rate value for a currency and a validity period, a
 ```
 1 exclude using gist (currency with =, validity with &&) 
 ```
-This expression reads: exclude any tuple where the currency is=to an existing currency in our table And where the validityis overlapping with (&&) any existing validity in our table. This exclusion constraint is implemented in PostgreSQL using a GiST index.
+This expression reads: exclude any tuple where the currency is=to an existing currency in our table And where the validity is overlapping with (`&&`) any existing validity in our table. This exclusion constraint is implemented in PostgreSQL using a GiST index.
 
-By default,GiSTin PostgreSQL doesn’t support one-dimensional data types that are meant to be covered byB-treeindexes. With exclusion constraints though, it’s very interesting to extendGiSTsupport for one-dimensional data types, and so we install thebtree_gistextension, provided in PostgreSQL contrib package.
+Example
+```
+CREATE TABLE bookings (
+  room_number int,
+  reservation tstzrange,
+  EXCLUDE USING gist (room_number WITH =, reservation WITH &&)
+);
+INSERT INTO meeting_rooms (
+    room_number, reservation
+) VALUES (
+  5, '[2022-08-20 16:00:00+00,2022-08-20 17:30:00+00]',
+  5, '[2022-08-20 17:30:00+00,2022-08-20 19:00:00+00]',
+);
+```
+Preventing e.g. multiple concurrent reservations for a meeting room -  work can be offloaded to the database with an exclusion constraint
+that will prevent any overlapping ranges for the same room number.
+
+By default, GiST in PostgreSQL doesn’t support one-dimensional data types that are meant to be covered byB-tree indexes. With exclusion constraints though, it’s very interesting to extend GiST support for one-dimensional data types, and so we install the `btree_gist` extension, provided in PostgreSQL contrib package.
 ```
 select rate 2 from rates 3 where currency = 'Euro' 4 and validity @> date '2017-05-18';
 ```
