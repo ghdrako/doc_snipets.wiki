@@ -32,7 +32,9 @@ LEFT JOIN pg_index ON(pg_class.oid = pg_index.indrelid)
 LEFT JOIN pg_stat_all_indexes USING(indexrelid)
 WHERE pg_tables.schemaname NOT IN ('pg_catalog', 'information_schema')
 ORDER BY pg_tables.schemaname, pg_tables.tablename;
-```
+```Warning: Some index accesses may not update the statistics. You should evaluate these results carefully and not blindly trust them.
+
+
 #### Detect invalid indexes
 ```
 SELECT * 
