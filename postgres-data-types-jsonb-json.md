@@ -22,6 +22,38 @@ postgres=# EXPLAIN ANALYZE SELECT * FROM profiles_json WHERE emp_data ->> 'name'
 ```
 
 
+#### JSON Schema validation for columns
+* https://sqlfordevs.com/json-schema-validation
+
+Requires [postgres-json-schema](https://github.com/gavinwahl/postgres-json-schema)
+```
+ALTER TABLE products ADD CONSTRAINT data_is_valid CHECK(
+  validate_json_schema(
+    '{
+      "type": "object",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    }',
+    attributes
+  )
+);
+
+INSERT INTO products (..., attributes) VALUES (..., '{}');
+-- Result: OK
+INSERT INTO products (..., attributes) VALUES (..., '{ "tags":[] }');
+-- Result: OK
+INSERT INTO products (..., attributes) VALUES (..., '{ "tags":["test"] }');
+-- Result: OK
+INSERT INTO products (..., attributes) VALUES (..., '{ "tags":[2] }');
+-- ERROR: new row for relation "products" violates check constraint "data_is_valid"
+-- DETAIL: Failing row contains ({"tags": [2]}).
+
+```
 #### JSON use cases
 * Storing Flexible Schema Data - For example, a survey application that collects answers from users could store the answers in JSON format,
 * Storing Metadata - For example, an image gallery application could store metadata for each image in JSON format
