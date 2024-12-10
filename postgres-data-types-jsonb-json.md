@@ -7,6 +7,9 @@
 * https://neon.tech/postgresql/postgresql-tutorial/postgresql-json
 
 **Use jsonb format**. Json is only for backward compatibility. Many functions and operators only exist for the binary representation. An example of such a function is jsonb_pretty, which improves the readability of the data.
+
+#### Json types
+* https://www.postgresql.org/docs/current/datatype-json.html
 #### JSON index
 Index types use with JSON
 1. GIN (Generalized Inverted Index): This index is used to index the keys and values of JSON data. It can be used for simple lookups, as well as for more complex queries that involve nested JSON structures.
