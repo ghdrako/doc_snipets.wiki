@@ -71,6 +71,11 @@ SQLite dedicates a page in its docs to [why many small queries are efficient in 
 SQLite supports a number of [flags for modifying its behavior at compilation time](https://www.sqlite.org/compile.html).
 
 
-Problems/disadventage of sqlite
+#### Problems/disadventage of sqlite
 * single writes
-* [SQLite natively supports a limited set of ALTER TABLE commands](https://www.sqlite.org/lang_altertable.html#making_other_kinds_of_table_schema_changes), namely "rename table", "rename column", "add column", and "drop column""
+* [SQLite natively supports a limited set of ALTER TABLE commands](https://www.sqlite.org/lang_altertable.html#making_other_kinds_of_table_schema_changes), namely "rename table", "rename column", "add column", and "drop column"". For other, SQLite describes a recipes which includes temporarily disabling referential integrity and copying data to and from a temporary table. But, since schema changes are subject to the same one-writer restriction as your live application, you can imagine, running write-heavy migrations on a large and/or critical table may be very slow and may possibly require planned downtime.
+* [SQLite is weakly typed](https://www.sqlite.org/quirks.html#flexible_typing): You can insert a string into a column defined as an integer. [datatypes work in SQLite](https://www.sqlite.org/datatype3.html).
+* SQLite is [not considered fork-safe](https://www.sqlite.org/howtocorrupt.html#_carrying_an_open_database_connection_across_a_fork_). The key point is that open database connections cannot be safely carried across a fork.
+
+The list goes on: there’s a whole page in the SQLite docs dedicated to its [quirks and gotchas](https://www.sqlite.org/quirks.html).
+
