@@ -48,3 +48,29 @@
 #### Problem with ALTER in sqlite
 * https://www.sqlite.org/lang_altertable.html#making_other_kinds_of_table_schema_changes
 * https://simonwillison.net/2020/Sep/23/sqlite-advanced-alter-table/
+
+
+SQLite does not function as a standalone server like Postgres or MySQL. SQLite is a library (written in C) that runs within the process of an application.
+
+SQLite can be configured to run with Write-Ahead-Log (WAL) mode. With this mode enabled, SQLite creates and manages additional "semi-persistent" files: the shared memory file and the WAL file (`-shm` and `-wal`, respectively).
+
+The capability that where SQLite files are replicated across a horizontally scaled cluster - exists in various products, including, but not limited to:
+* [Turso](https://turso.tech/) a distributed database based on libSQL, an open-source fork of SQLite
+* [rqlite](https://rqlite.io/) lightweight, user-friendly, distributed relational database built on SQLite
+* [SQLiteCloud](https://docs.sqlitecloud.io/) a, distributed relational database system built on top of SQLite
+* [LiteFS](https://fly.io/docs/litefs/) a distributed file system that transparently replicates SQLite databases.
+* [LiteCluster](https://oldmoe.blog/2024/07/22/litecluster-replicated-leaderless-acid-compliant-high-availability-sqlite/) replicated, leaderless, ACID compliant SQLite
+* [sqlite-rsync](https://sqlite.org/draft/rsync.html) - SQLite’s new add-on replication tool
+
+SQLite supports one writer at a time. With WAL mode enabled, SQLite supports concurrency for reads—in other words, reads do not block other reads or writes, and writes do not block reads.
+
+* https://blog.wesleyac.com/posts/consider-sqlite  - performance
+
+SQLite dedicates a page in its docs to [why many small queries are efficient in SQLite](https://www.sqlite.org/np1queryprob.html). In a nutshell, since SQLite doesn’t need to query data over a network connection, it doesn’t have the same latency concerns from making many small queries as is the case for Postgres and MySQL
+
+SQLite supports a number of [flags for modifying its behavior at compilation time](https://www.sqlite.org/compile.html).
+
+
+Problems/disadventage of sqlite
+* single writes
+* [SQLite natively supports a limited set of ALTER TABLE commands](https://www.sqlite.org/lang_altertable.html#making_other_kinds_of_table_schema_changes), namely "rename table", "rename column", "add column", and "drop column""
