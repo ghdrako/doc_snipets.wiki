@@ -68,10 +68,32 @@ SET (autovacuum_analyze_threshold = <threshold rows>)
 
 #### Manual analyze
 * https://www.postgresql.org/docs/current/sql-analyze.html
-ANALYZE requires only a read lock on the target table, so it can run in parallel with other activity on the table
+ANALYZE requires only a read lock on the target table, so it can run in parallel with other activity on the table.
 ```
 ANALYZE [ VERBOSE ] [ table_name [ ( column_name [, ...] ) ] ]
 ```
+```
+ANALYZE [ ( option [, ...] ) ] [ table_and_columns [, ...] ]
+
+where option can be one of:
+
+    VERBOSE [ boolean ]
+    SKIP_LOCKED [ boolean ]
+    BUFFER_USAGE_LIMIT size
+
+and table_and_columns is:
+
+    table_name [ ( column_name [, ...] ) ]
+```
+#### SKIP_LOCKED
+Specifies that ANALYZE should not wait for any conflicting locks to be released when beginning work on a relation: if a relation cannot be locked immediately without waiting, the relation is skipped.
+
+```
+ANALYZE SKIP_LOCKED user;
+```
+
+
+
 ### Turn off autovacume for table
 ```
 CREATE TABLE vac( id integer, s char(100) ) 
