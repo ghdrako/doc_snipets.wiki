@@ -1,4 +1,5 @@
 * https://joyofrails.com/articles/what-you-need-to-know-about-sqlite
+* https://onfold.sh/blog/is-it-time-to-ditch-mysql-and-postgresql-for-sqlite
 * [Sensible defaults for Sqlite](https://briandouglas.ie/sqlite-defaults/)
 * Aaron Francis' "High Performance SQLite" course at https://highperformancesqlite.com/
 * Stephen Margheim's "SQLite on Rails" - [the how and why of optimal performance](https://fractaledmind.github.io/2024/04/15/sqlite-on-rails-the-how-and-why-of-optimal-performance/) 
