@@ -24,6 +24,22 @@ newline
 select $$Maria’s dogs$$ As col; --If a string contains many single quotes or backslashes then Postgres has an alternative called “dollar quoting”.
 ````
 
+### Group by
+When you group on a primary key, all columns of the same table can be omitted because the database will add them for you automatically.
+```
+SELECT actors.firstname, actors.lastname, COUNT(*) as count
+FROM actors
+JOIN actors_movies USING(actor_id)
+GROUP BY actors.id -- pk
+```
+### Inequality Checks With Nullable Columns
+```
+-- classic
+SELECT * FROM example WHERE (col IS NULL OR col != 'value');
+-- short syntax
+SELECT * FROM example WHERE column IS DISTINCT FROM 'value';
+```
+
 ### search every colum in table
 ````
 select * from table where a ~ '...' or b ~ '...' or c ~ '...
