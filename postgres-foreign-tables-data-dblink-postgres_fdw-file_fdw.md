@@ -10,7 +10,7 @@
 
 
 only postgres_fdw and file_fdw are part of the official Postgres distribution.
-
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-postgres_fdw-file_fdw
 List 
 ```
 \detr
