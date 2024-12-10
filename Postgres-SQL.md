@@ -25,6 +25,7 @@ select $$Maria’s dogs$$ As col; --If a string contains many single quotes or b
 ````
 ### Filter - Multiple Aggregates In One Query
 * https://sqlfordevs.com/multiple-aggregates-in-one-query
+* https://www.postgresql.org/docs/current/functions-aggregate.html
 ```
 SELECT
   COUNT(*) FILTER (WHERE released_at = 2001) AS released_2001,
