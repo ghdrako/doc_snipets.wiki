@@ -9,7 +9,7 @@ The Materialized Path model is a strategy for representing hierarchical data wit
 
 The ltree also supports B-tree indexing - as well as GiST.
 
-The main limitation of this approach is that the ltree assumes that there is only one path from the root to any given node.
+The main limitation of this approach is that the ltree assumes that there is only one path from the root to any given node. This is approach to bypass the restriction: https://busta.win/posts/dags-with-materialized-paths-using-postgres-ltree
 
 A _label path_ is a sequence of zero or more labels separated by dots, for example `L1.L2.L3`, representing a path from the root of a hierarchical tree to a particular node. The length of a label path cannot exceed 65535 labels.
 
