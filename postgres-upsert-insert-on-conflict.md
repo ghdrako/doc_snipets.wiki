@@ -1,6 +1,17 @@
 merge(Postgres 15+): https://github.com/ghdrako/doc_snipets/wiki/postgres-sql-merge
 
 
+```
+INSERT INTO tweet_statistics (
+  tweet_id, fanout, likes_count
+) VALUES (
+  1475870220422107137, FLOOR(RANDOM() * 10), 1
+) ON CONFLICT (tweet_id, fanout) DO UPDATE SET likes_count =
+tweet_statistics.likes_count + excluded.likes_count;
+```
+
+
+
 #### INSERT .. ON CONFLICT (postgres 9.5+)
 * UPSERT is **atomic** in its insert-or-update
 
