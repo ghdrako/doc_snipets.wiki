@@ -15,13 +15,13 @@
    * Mechanizm:
        * Przy odczycie danych wiersz jest blokowany do czasu zakończenia transakcji (`SELECT ... FOR UPDATE` w MySQL/PostgreSQL).
         Inne transakcje próbujące odczytać te same dane muszą czekać na zwolnienie blokady.
-```
-START TRANSACTION;
-SELECT balance FROM account WHERE account_id = 7 FOR UPDATE;
--- Race condition free update after processing the data
-UPDATE account SET balance = 540 WHERE account_id = 7;
-COMMIT;
-```
+        ```
+        START TRANSACTION;
+        SELECT balance FROM account WHERE account_id = 7 FOR UPDATE;
+        -- Race condition free update after processing the data
+        UPDATE account SET balance = 540 WHERE account_id = 7;
+        COMMIT;
+        ```
 
     * Zalety:
         * Gwarantuje, że dane nie zostaną zmodyfikowane przez inną transakcję w trakcie aktualizacji.
