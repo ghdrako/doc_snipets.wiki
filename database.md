@@ -42,3 +42,6 @@ Multiversion concurrency as flawer of Snapshot Isolation control implies that at
 * https://notes.eatonphil.com/2024-07-01-a-write-ahead-log-is-not-a-universal-part-of-durability.html
 ### MVCC
 * https://notes.eatonphil.com/2024-05-16-mvcc.html
+
+### B+ Tree
+* https://www.cs.usfca.edu/~galles/visualization/BPlusTree.html
