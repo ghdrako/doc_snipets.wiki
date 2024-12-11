@@ -7,6 +7,7 @@
 * [An Introduction to Distributed Systems](https://github.com/aphyr/distsys-class)
 #### Build
 * https://blog.sylver.dev/series/build-your-sqlite
+* https://build-your-own.org/database/
 
 #### Ranking:
 * https://db-engines.com/en/ranking
