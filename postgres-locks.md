@@ -56,6 +56,7 @@ pgBadger organizes lock-related query information from your postgresql.log. The 
 
 #### DDL locks and timout
 * https://xata.io/blog/migrations-and-exclusive-locks
+* https://joinhandshake.com/blog/our-team/postgresql-and-lock-queue/
 ```
 SELECT *, pg_sleep(30) FROM users; -- simulate a long-running query that acquires an ACCESS SHARE lock on the users table
 ALTER TABLE users ADD COLUMN AGE integer --  DDL statement blocks while trying to acquire an ACCESS EXCLUSIVE lock on the same table
