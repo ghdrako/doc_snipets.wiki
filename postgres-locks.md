@@ -63,18 +63,38 @@ This means that the table is effectively blocked for reads and writes until the 
 
 To identify this we can use the pg_blocking_pids function in combination with pg_backend_pid to find the process ID of the blocked processes. 
 
-Solution
+#### Solution - Lock Timeout
 
 Postgres provides the lock_timeout setting to control how long statements should wait to acquire locks before giving up.
 
-By setting a lock_timeout on the ALTER TABLE statement it's possible to prevent other queries from queueing behind it for an unacceptable length of time
+By setting a `lock_timeout` on the `ALTER TABLE` statement it's possible to prevent other queries from queueing behind it for an unacceptable length of time
 ```
 SET lock_timeout TO '1000ms'
 
 ALTER TABLE users ADD COLUMN age INTEGER
 ```
 DDL statements in migration sessions should always set lock_timeout to an appropriate value for the application; values of less than 2 seconds are common. This ensures that reads and writes won't queue behind a blocked DDL statement and cause application downtime.
+```
+-- Session 1 
 
+-- start a transaction    
+BEGIN ;   
+LOCK  trips  IN  ACCESS EXCLUSIVE  MODE ;
+```
+```
+-- session 2
+-- set a transaction level lock_timeout    
+BEGIN ;   
+SET   LOCAL  lock_timeout =  '5s' ;   
+-- Run the modification    
+-- It should hang since the table is locked for exclusive access    
+-- But it should get canceled after 5s    
+ALTER   TABLE  trips  ADD   COLUMN  city_id  INTEGER ;    
+-- In psql2 notice the statement is canceled    
+-- ERROR: canceling statement due to lock timeout
+ROLLBACK;
+```
+With the timeout in place, the statement will be canceled after waiting the maximum amount of time. This adds a safeguard that prevents your transactions from waiting forever.
 ### Locks monitoring
 
 Number of locks that are not granted currently
