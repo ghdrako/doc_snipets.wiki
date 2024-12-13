@@ -46,7 +46,12 @@ SELECT | ALTER TABLE | 🚫 No, must wait[3](https://challahscript.com/what_i_wi
 ALTER TABLE | SELECT | 🚫 No, must wait[3](https://challahscript.com/what_i_wish_someone_told_me_about_postgres#fn:alter_table_special_cases)
 
 
+Statements requesting access for a lock type are put into a queue where they wait in order.
+If transaction B is waiting to acquire the lock type that transaction A holds, B must wait for A.
+The pids for the backend processes are logged, including the statement holding a lock type and the statements waiting to acquire it.
+Some helpful lock parameters to set are `log_lock_waits` to on and setting a value for `deadlock_timeout` to gain visibility into locks or blocked queries. When these timeouts cause cancellations, the events and queries will be logged to `postgresql.log`.
 
+pgBadger organizes lock-related query information from your postgresql.log. The lock information is put into categories like “Most frequent waiting queries” and “Queries that waited the most,” which can help your investigations.Using it is straightforward; just run it and supply it with the path to your postgresql.log file.
 
 
 #### DDL locks and timout
@@ -55,13 +60,13 @@ ALTER TABLE | SELECT | 🚫 No, must wait[3](https://challahscript.com/what_i_wi
 SELECT *, pg_sleep(30) FROM users; -- simulate a long-running query that acquires an ACCESS SHARE lock on the users table
 ALTER TABLE users ADD COLUMN AGE integer --  DDL statement blocks while trying to acquire an ACCESS EXCLUSIVE lock on the same table
 ```
-This ALTER TABLE statement attempts to acquire an ACCESS EXCLUSIVE lock on the users table but is unable to do so until the SELECT statement completes and releases its ACCESS SHARE lock.
+This `ALTER TABLE` statement attempts to acquire an ACCESS EXCLUSIVE lock on the users table but is unable to do so until the SELECT statement completes and releases its ACCESS SHARE lock.
 
-The problem is that any other statements that require a lock on the users table are now queued behind this ALTER TABLE statement, including other SELECT statements that only require ACCESS SHARE locks.
+The problem is that any other statements that require a lock on the users table are now queued behind this `ALTER TABLE` statement, including other SELECT statements that only require ACCESS SHARE locks.
 
-This means that the table is effectively blocked for reads and writes until the ALTER TABLE statement completes. SELECTs and UPDATEs will queue up behind it, unable to execute. If there is a long-running query that prevents the ALTER TABLE from acquiring the lock, then reads and writes will be blocked for the duration of that query.
+This means that the table is effectively blocked for reads and writes until the `ALTER TABLE` statement completes. SELECTs and UPDATEs will queue up behind it, unable to execute. If there is a long-running query that prevents the ALTER TABLE from acquiring the lock, then reads and writes will be blocked for the duration of that query.
 
-To identify this we can use the pg_blocking_pids function in combination with pg_backend_pid to find the process ID of the blocked processes. 
+To identify this we can use the `pg_blocking_pids` function in combination with `pg_backend_pid` to find the process ID of the blocked processes. 
 
 #### Solution - Lock Timeout
 
