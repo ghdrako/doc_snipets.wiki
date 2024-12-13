@@ -99,6 +99,8 @@ With the timeout in place, the statement will be canceled after waiting the maxi
 
 ### statement_timeout
 * https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-STATEMENT-TIMEOUT
+
+
 The statement_timeout[116] can be set from the client application to set a maximum allowed time for statements. When the time is reached, the statements are canceled.
 
 ### Locks monitoring
