@@ -52,7 +52,22 @@ The pids for the backend processes are logged, including the statement holding a
 Some helpful lock parameters to set are `log_lock_waits` to on and setting a value for `deadlock_timeout` to gain visibility into locks or blocked queries. When these timeouts cause cancellations, the events and queries will be logged to `postgresql.log`.
 
 pgBadger organizes lock-related query information from your postgresql.log. The lock information is put into categories like “Most frequent waiting queries” and “Queries that waited the most,” which can help your investigations.Using it is straightforward; just run it and supply it with the path to your postgresql.log file.
+```
+1 SELECT
+2 pg_stat_activity.pid, 
+3 pg_class.relname, 
+4 pg_locks.transactionid, 
+5 pg_locks.granted , 
+6 age(now() ,pg_stat_activity.query_start) AS "age" 
+7 FROM pg_stat_activity,pg_locks left 
+8 OUTER JOIN pg_class 
+9 ON (pg_locks.relation = pg_class.oid) 
+10 WHERE pg_stat_activity.query. <> '<insufficient privilege>' 
+11 AND pg_locks.pid = pg_stat_activity.pid 
+12 AND pg_stat_activity.pid <> pg_backend_pid() 
+13 ORDER BY age DESC LIMIT 10; 
 
+```
 
 #### DDL locks and timout
 * https://xata.io/blog/migrations-and-exclusive-locks
