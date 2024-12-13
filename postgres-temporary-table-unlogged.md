@@ -43,6 +43,11 @@ Chapter 4
 );
 ```
 
+When you have data in your unlogged table and you shutdown Postgres with a restart, for example, then the data will still be there.
+
+However, when there is a crash, Postgres will truncate it. And that's in a sense a feature. The reason that it truncates is because it's not clear what the data is. 
+
+
 ##### Unlogged to Logged
 When working with unlogged tables, if you plan to make them logged later, keep in mind that **transition will create a lot of Write Ahead Log (WAL) changes suddenly, which can cause a lot of resource load**.
 
