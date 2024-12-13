@@ -51,6 +51,12 @@ If transaction B is waiting to acquire the lock type that transaction A holds, B
 The pids for the backend processes are logged, including the statement holding a lock type and the statements waiting to acquire it.
 Some helpful lock parameters to set are `log_lock_waits` to on and setting a value for `deadlock_timeout` to gain visibility into locks or blocked queries. When these timeouts cause cancellations, the events and queries will be logged to `postgresql.log`.
 
+log_lock_waits (boolean) [#](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-LOCK-WAITS)
+Controls whether a log message is produced when a session waits longer than [deadlock_timeout](https://www.postgresql.org/docs/current/runtime-config-locks.html#GUC-DEADLOCK-TIMEOUT) to acquire a lock. This is useful in determining if lock waits are causing poor performance. The default is off. Only superusers and users with the appropriate SET privilege can change this setting.
+```
+log_lock_waits = on:
+```
+
 pgBadger organizes lock-related query information from your postgresql.log. The lock information is put into categories like “Most frequent waiting queries” and “Queries that waited the most,” which can help your investigations.Using it is straightforward; just run it and supply it with the path to your postgresql.log file.
 ```
 1 SELECT
