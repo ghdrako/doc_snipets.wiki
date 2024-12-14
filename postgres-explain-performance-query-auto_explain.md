@@ -86,11 +86,13 @@ EXPLAIN (analyze, verbose, costs, timing, buffers)
 
 auto_explain can log plans when a statement exceeds a certain duration.
 
+auto_explain does add some overhead.
+
 auto-explain triggers when a running query is slower than a specified threshold, and then dumps the execution plan of the query in the PostgreSQL logs. 
 
 The auto-explain module is configured via a set of ``auto_explain`` parameter options that can be inserted in the PostgreSQL configuration (the ``postgresql.conf`` file), but you need to remember that in order to activate the module, you need to restart the cluster.
 
-All the settings for auto-explain are named in the namespace auto_explain, therefore any parameter has a prefix that starts with auto_explain.; the main settings are the following ones:
+All the settings for auto-explain are named in the namespace `auto_explain`, therefore any parameter has a prefix that starts with auto_explain.; the main settings are the following ones:
 * ``auto_explain.log_min_duration`` is the threshold of time a statement must take before it is logged. Any statement requiring more time than this setting will appear in the cluster logs with its EXPLAIN output.
 * ``auto_explain.log_format`` and ``auto_explain.log_level`` control the format of the out-put, in terms of text, JSON, YAML, XML and the level at which such output will be logged (e.g., INFO).
 * ``auto_explain.log_verbose``, if turned on, provides more verbose information in the out-put.
