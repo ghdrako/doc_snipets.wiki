@@ -1,5 +1,6 @@
 * https://www.postgresql.org/docs/current/functions-srf.html
-Generate data
+
+### Generate data
 ```
 CREATE SCHEMA IF NOT EXISTS temp;     
 DROP TABLE IF EXISTS temp.users;     
