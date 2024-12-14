@@ -14,7 +14,7 @@ CREATE INDEX index_name ON table_name [USING method]
 ```
 method such as btree, hash, gist, spgist, gin, and brin. PostgreSQL uses btree by default.
 
-rebuild invalid indexes
+#### Rebuild invalid indexes
 two choices:
 * Use the REINDEX command (not suggested);
 * Drop the index and try to re-build it again (suggested).
