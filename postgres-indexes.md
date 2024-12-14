@@ -26,7 +26,10 @@ two choices:
 
 Operator classes — Operators to be used by the indexes, specific to a column
 
-
+#### Index size
+```
+SELECT PG_SIZE_PRETTY(PG_TOTAL_RELATION_SIZE('index_name'));
+```
 #### Find unused indexes
 ```
 SELECT
