@@ -16,6 +16,14 @@ rebuild invalid indexes
 two choices:
 * Use the REINDEX command (not suggested);
 * Drop the index and try to re-build it again (suggested).
+#### Index types
+* Multicolumn indexes — Index that includes multiple columns in the definition
+* Partial indexes — An expression that reduces the set of rows covered for a table, in the index definition
+* Covering indexes — An index that covers all columns needed for a query
+* Function  index
+
+Operator classes — Operators to be used by the indexes, specific to a column
+
 
 #### Find unused indexes
 ```
