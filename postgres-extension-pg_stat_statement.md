@@ -80,8 +80,13 @@ Once pg_stat_statements is installed, it begins silently going to work under the
 
 Note: It doesn’t save each individual query, rather it parameterizes them and then saves the aggregated result
 
+PGSS performs a normalization process for each query, removing specific parameters and replacing their values with placeholder characters (question marks).
+ The normalized query gets a query identifier (queryid), which represents a query group. Similar normalized queries placed into the same group are grouped together. Statistics are collected at the group level. PGSS presents the statistics in a catalog view that you can enable access to for your database.
 
-View pg_stat_statements
+More than 40 fields of information are collected as statistics[164] for PGSS. Some of the information includes the number of calls for queries within that group and their execution time min, max, mean, and standard deviation. These statistics are cumulative, growing until less-used query groups are evicted or statistics are reset. Rows and blocks that are accessed are included in the stats, which can be used to help identify excessive IO.
+
+
+#### View pg_stat_statements
 
 ```
 \d pg_stat_statements
