@@ -9,6 +9,9 @@ You ran `ANALYZE` on the users table to update status and query fetched the esti
 ### cout distinct values
 * https://wiki.postgresql.org/wiki/Loose_indexscan
 
+### cout distinct values HyperLogLog
+* https://github.com/citusdata/postgresql-hll
+
 Estimated distinct values in a set is to leverage the HyperLogLog data structure. You can use that in PostgreSQL with postgresql-hll.The HLL data structure estimates the number of distinct values in a large set. HyperLogLog is described as a cardinality estimator.
 
 ```
