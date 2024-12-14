@@ -88,6 +88,8 @@ auto_explain can log plans when a statement exceeds a certain duration.
 
 auto_explain does add some overhead.
 
+Only on dev en we can set auto_explain.log_min_duration to 0, so that all queries are logged.
+
 auto-explain triggers when a running query is slower than a specified threshold, and then dumps the execution plan of the query in the PostgreSQL logs. 
 
 The auto-explain module is configured via a set of ``auto_explain`` parameter options that can be inserted in the PostgreSQL configuration (the ``postgresql.conf`` file), but you need to remember that in order to activate the module, you need to restart the cluster.
