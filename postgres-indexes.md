@@ -19,7 +19,7 @@ two choices:
 * Use the REINDEX command (not suggested);
 * Drop the index and try to re-build it again (suggested).
 #### Index types
-* Multicolumn indexes — Index that includes multiple columns in the definition
+* [Multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) Index that includes multiple columns in the definition
 * Partial indexes — An expression that reduces the set of rows covered for a table, in the index definition
 * Covering indexes — An index that covers all columns needed for a query
 * Function  index
@@ -221,6 +221,8 @@ When you declare a ``unique`` constraint, a ``primary key`` constraint or an ``e
 PostgreSQL implements several index Access Methods. An access method is a generic algorithm with a clean API that can be implemented for compatible data types. Each algorithm is well adapted to some use cases,
 
 ### Index information
+* https://wiki.postgresql.org/wiki/Index_Maintenance
+
 ```
 SELECT relname, relpages, reltuples,
 i.indisunique, i.indisclustered, i.indisvalid,
