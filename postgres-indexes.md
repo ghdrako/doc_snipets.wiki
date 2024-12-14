@@ -1,3 +1,5 @@
+* https://www.postgresql.org/docs/current/btree-implementation.html
+* https://www.postgresql.org/docs/current/sql-createindex.html
 * https://www.postgresql.org/docs/current/indexes.html
 * [Percona - PostgreSQL Indexes Tutorial Course](https://www.youtube.com/playlist?list=PLWhC0zeznqkla9TwsihDz--n5c0Ik6YgS)
 
