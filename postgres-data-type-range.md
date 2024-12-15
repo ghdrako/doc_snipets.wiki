@@ -2,6 +2,11 @@
 * https://www.postgresql.org/docs/current/rangetypes.html
 * https://www.postgresql.org/docs/current/functions-range.html
 
+Postgres offer OVERLAPS operator who worki of two dates. No need range data typem. 
+https://hakibenita.com/postgresql-unknown-features#find-overlapping-ranges
+
+
+### Range
 Range types are a unique feature of PostgreSQL, managing two dimensions of data in a single column, and allowing advanced processing. Range types come with implicit quality checks.
 Range types:
 * **Time Ranges**: You can use range data types to store time ranges, such as business hours, meeting times, or shifts.
