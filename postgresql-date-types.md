@@ -1,4 +1,5 @@
 * https://www.postgresql.org/docs/current/datatype-datetime.html
+* https://www.postgresql.org/docs/current/functions-datetime.html
 * https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
 
 *  https://www.postgresql.org/docs/current/view-pg-settings.html.
@@ -25,6 +26,65 @@ we decorate the literal with its data type so that PostgreSQL doesn’t have to 
 select date '2010-02-20';
 select timestamp '2024-10-01 00:00:00';
 ```
+### Overlaps operator
+* https://hakibenita.com/postgresql-unknown-features#find-overlapping-ranges
+* https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-TABLE
+```
+(start1, end1) OVERLAPS (start2, end2)
+(start1, length1) OVERLAPS (start2, length2)
+```
+This expression yields true when two time periods (defined by their endpoints) overlap, false when they do not overlap. The endpoints can be specified as pairs of dates, times, or time stamps; or as a date, time, or time stamp followed by an interval. When a pair of values is provided, either the start or the end can be written first; `OVERLAPS` automatically takes the earlier value of the pair as the start. Each time period is considered to represent the half-open interval start <= time < end, unless start and end are equal in which case it represents that single time instant. This means for instance that two time periods with only an endpoint in common do not overlap.
+```
+SELECT (DATE '2001-02-16', DATE '2001-12-21') OVERLAPS
+       (DATE '2001-10-30', DATE '2002-10-30');
+Result: true
+SELECT (DATE '2001-02-16', INTERVAL '100 days') OVERLAPS
+       (DATE '2001-10-30', DATE '2002-10-30');
+Result: false
+SELECT (DATE '2001-10-29', DATE '2001-10-30') OVERLAPS
+       (DATE '2001-10-30', DATE '2001-10-31');
+Result: false
+SELECT (DATE '2001-10-30', DATE '2001-10-30') OVERLAPS
+       (DATE '2001-10-30', DATE '2001-10-31');
+Result: true
+```
+```
+ new_meetings AS (
+    SELECT
+        id,
+        starts_at::timestamptz as starts_at,
+        ends_at::timestamptz as ends_at
+    FROM (VALUES
+        ('A', '2021-10-01 11:10 UTC', '2021-10-01 11:55 UTC'),
+        ('B', '2021-10-01 11:20 UTC', '2021-10-01 12:05 UTC'),
+        ('C', '2021-10-01 11:20 UTC', '2021-10-01 11:55 UTC'),
+        ('D', '2021-10-01 11:10 UTC', '2021-10-01 12:05 UTC'),
+        ('E', '2021-10-01 11:15 UTC', '2021-10-01 12:00 UTC'),
+        ('F', '2021-10-01 12:00 UTC', '2021-10-01 12:10 UTC'),
+        ('G', '2021-10-01 11:00 UTC', '2021-10-01 11:15 UTC')
+    ) as t(
+        id,   starts_at,               ends_at
+    )
+)
+SELECT
+    *
+FROM
+    meetings, new_meetings
+WHERE
+    (new_meetings.starts_at, new_meetings.ends_at)
+        OVERLAPS (meetings.starts_at, meetings.ends_at);
+
+       starts_at     │        ends_at      │ id │       starts_at     │        ends_at
+─────────────────────┼─────────────────────┼────┼─────────────────────┼────────────────────
+ 2021-10-01 11:15:00 │ 2021-10-01 12:00:00 │ A  │ 2021-10-01 11:10:00 │ 2021-10-01 11:55:00
+ 2021-10-01 11:15:00 │ 2021-10-01 12:00:00 │ B  │ 2021-10-01 11:20:00 │ 2021-10-01 12:05:00
+ 2021-10-01 11:15:00 │ 2021-10-01 12:00:00 │ C  │ 2021-10-01 11:20:00 │ 2021-10-01 11:55:00
+ 2021-10-01 11:15:00 │ 2021-10-01 12:00:00 │ D  │ 2021-10-01 11:10:00 │ 2021-10-01 12:05:00
+ 2021-10-01 11:15:00 │ 2021-10-01 12:00:00 │ E  │ 2021-10-01 11:15:00 │ 2021-10-01 12:00:00
+```
+
+
+
 #### Convert timestamp to date
 ```
 select DATE(CURRENT_TIMESTAMP);
