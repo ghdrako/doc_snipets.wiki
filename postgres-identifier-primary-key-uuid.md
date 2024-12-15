@@ -79,6 +79,12 @@ SELECT uuid_generate_v1mc();
  dd1bbf10-0b47-11ed-80de-db48f6faaf86
  
 (1 row)
+
+db=# SELECT uuid_generate_v4() AS uuid;
+                 uuid
+──────────────────────────────────────
+ 8e55146d-0ce5-40ab-a346-5dbd466ff5f2
+
 ```
 
 Starting at version 13 there is a [built-in function to generate random (version 4) UUIDs](https://www.postgresql.org/docs/current/functions-uuid.html):
