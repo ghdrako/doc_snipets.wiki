@@ -87,3 +87,7 @@ Oracle pozwala na
 ```
 SELECT * FROM test HAVING count(*) > 3 GROUP BY i;
 ```
+#### Indexes
+In Oracle indexes on column not contain null values but in Postgres contain.
+To simulate use for postgres partia index that exclude null values and for oracle function
+Index where function convert null to something other and indexing
