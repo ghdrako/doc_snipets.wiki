@@ -33,6 +33,45 @@ VACUUM ( ANALYZE ) temp.users;
 ### [Generate Reproducible Random Data](https://hakibenita.com/postgresql-unknown-features#generate-reproducible-random-data)
 * https://hakibenita.com/postgresql-unknown-features#generate-reproducible-random-data 
 
+To generate reproducible random data, you can use [setseed](https://www.postgresql.org/docs/current/functions-math.html#FUNCTIONS-MATH-RANDOM-TABLE):
+```
+db=# SELECT setseed(0.4050);
+ setseed
+─────────
+
+(1 row)
+
+db=# SELECT
+    random() AS random_float,
+    ceil(random() * 10) AS random_int_0_10,
+    '2022-01-01'::date + interval '1 days' * ceil(random() * 365) AS random_day_in_2022
+FROM
+    generate_series(1, 2);
+
+    random_float    │ random_int_0_10 │ random_day_in_2022
+────────────────────┼─────────────────┼─────────────────────
+ 0.1924247516794324 │               9 │ 2022-12-17 00:00:00
+ 0.9720620908236377 │               5 │ 2022-06-13 00:00:00
+If you execute the same block again in a new session, even in a different database, it will produce the exact same results:
+
+otherdb=# SELECT setseed(0.4050);
+ setseed
+─────────
+
+(1 row)
+
+otherdb=# SELECT
+    random() AS random_float,
+    ceil(random() * 10) AS random_int_0_10,
+    '2022-01-01'::date + interval '1 days' * ceil(random() * 365) AS random_day_in_2022
+FROM
+    generate_series(1, 2);
+
+    random_float    │ random_int_0_10 │ random_day_in_2022
+────────────────────┼─────────────────┼─────────────────────
+ 0.1924247516794324 │               9 │ 2022-12-17 00:00:00
+ 0.9720620908236377 │               5 │ 2022-06-13 00:00:00
+```
 
 DISCLAIMER: You should never forget that your generated test data behaves differently than the actual production data. Whether you create the data with this approach or some data-faking library makes no difference. All data has some patterns you may or may not know. Your biggest customers, as estimated by the Pareto principle, are 80% of your total storage size. And each or all of them together have a different data distribution than you would generate manually: Some values are barely used at all and some form hotspots that are used all over the place. This difference in data distribution may lead to indexes being used in production that won't be used with test data and vice versa. 
 
