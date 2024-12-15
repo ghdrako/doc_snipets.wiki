@@ -80,3 +80,12 @@ SELECT uuid_generate_v1mc();
  
 (1 row)
 ```
+
+Starting at version 13 there is a [built-in function to generate random (version 4) UUIDs](https://www.postgresql.org/docs/current/functions-uuid.html):
+```
+db=# SELECT gen_random_uuid() AS uuid;
+                 uuid
+──────────────────────────────────────
+ ba1ac0f5-5d4d-4d80-974d-521dbdcca2b2
+```
+The `uuid-ossp` extension is still needed if you want to generate UUIDs other than version 4.
