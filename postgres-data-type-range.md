@@ -2,7 +2,7 @@
 * https://www.postgresql.org/docs/current/rangetypes.html
 * https://www.postgresql.org/docs/current/functions-range.html
 
-Postgres offer OVERLAPS operator who worki of two dates. No need range data typem. 
+Postgres offer OVERLAPS operator who worki on two dates. No need range data typem. 
 https://hakibenita.com/postgresql-unknown-features#find-overlapping-ranges
 
 
