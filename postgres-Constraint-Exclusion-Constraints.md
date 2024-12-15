@@ -4,7 +4,36 @@
 * [blog post about EXCLUDE USING gist... WITH](https://www.cybertec-postgresql.com/en/postgresql-exclude-beyond-unique/) exclusion constraints
 * https://www.cybertec-postgresql.com/en/exclusion-constraints-in-postgresql-and-a-tricky-problem/
 
+```
+db=# ALTER TABLE orders ADD CONSTRAINT check_price_gt_zero CHECK (price >= 0);
+ALTER TABLE
+Time: 10745.662 ms (00:10.746)
+```
+
+This statement adds a check constraint on the price of an order, to make sure it's greater than or equal to zero. In the process of adding the constraint, the database scanned the entire table to make sure the constraint is valid for all the existing rows. The process took ~10s, and during that time, the table was locked.
+
+
 #### NOT VALID
+* https://hakibenita.com/postgresql-unknown-features#add-constraints-without-validating-immediately
+In PostgreSQL, you can split the process of adding a constraint into two steps.
+
+First, add the constraint and only validate new data, but don't check that existing data is valid:
+```
+db=# ALTER TABLE orders ADD CONSTRAINT check_price_gt_zero CHECK (price >= 0) NOT VALID;
+ALTER TABLE
+Time: 13.590 ms
+```
+
+The `NOT VALID` in the end tells PostgreSQL to not validate the new constraint for existing rows. This means the database does not have to scan the entire table. Notice how this statement took significantly less time compared to the previous, it was almost instantaneous.
+
+Next, validate the constraint for the existing data with a much more permissive lock that allows other operations on the table:
+```
+db=# ALTER TABLE orders VALIDATE CONSTRAINT check_price_gt_zero;
+ALTER TABLE
+Time: 11231.189 ms (00:11.231)
+```
+
+
 When check and foreign key constraints are created as `NOT VALID` there are not enforced on existing rows but only for new row changes. So they can by added safely to any tables even very big. When you cleanup and check all rows you can create NOT NULL or UNIQUE constraint and remove the old with 'NOT VALID' option.
 
 #### Deferring Constraint Check
