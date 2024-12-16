@@ -148,6 +148,14 @@ The steps for audit logging using the pgAudit extension include:
 ```
 gcloud sql instances patch [INSTANCE_NAME] --database-flags cloudsql.enable_pgaudit=on
 ```
+
+z terraform
+```
+database-flags = {
+  "cloudsql.enable_pgaudit"="on"
+  "pgaudit.log_level"="log"
+}
+```
 2. Running a command to create the pgAudit extension.
 ```
 CREATE EXTENSION pgaudit;
