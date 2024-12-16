@@ -154,7 +154,7 @@ $ select * from test2; # will be loged
 ```
 ### CloudSQL
 The steps for audit logging using the pgAudit extension include:
-1. Enabling the cloudsql.enable_pgaudit flag in Cloud SQL - Note: Changing the value of the cloudsql.enable_pgaudit flag [restarts](https://cloud.google.com/sql/docs/postgres/start-stop-restart-instance#restart) the instance.
+1. Enabling the cloudsql.enable_pgaudit flag in Cloud SQL - Note: Changing the value of the `cloudsql.enable_pgaudit` flag [restarts](https://cloud.google.com/sql/docs/postgres/start-stop-restart-instance#restart) the instance.
 ```
 gcloud sql instances patch [INSTANCE_NAME] --database-flags cloudsql.enable_pgaudit=on
 ```
