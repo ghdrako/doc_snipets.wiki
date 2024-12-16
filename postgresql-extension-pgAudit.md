@@ -177,11 +177,11 @@ gcloud sql instances patch [INSTANCE_NAME] --database-flags \
   cloudsql.enable_pgaudit=on,pgaudit.log=all
 ```
 
-**Note** The database instance is **restarted** whenever the database flag value for cloudsql.enable_pgaudit is changed.
+**Note** The database instance is **restarted** whenever the database flag value for `cloudsql.enable_pgaudit` is changed.
 
 The generated pgAudit logs for a given instance are sent to Cloud Logging as [Data Access audit logs](https://cloud.google.com/logging/docs/audit#data-access). Users can view the generated pgAudit logs through the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application.
 
-In the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application, the pgAudit logs can be viewed by selecting the cloudaudit.googleapis.com/data_access log filter.
+In the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application, the pgAudit logs can be viewed by selecting the `cloudaudit.googleapis.com/data_access` log filter.
 
 Alternatively, you can use the following query to show all pgAudit logs for a given Cloud SQL project:
 ```
@@ -191,6 +191,9 @@ logName="projects/<your-project-name>/logs/cloudaudit.googleapis.com%2Fdata_acce
 protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry"
 protoPayload.request.user="<user_name>"
 ```
+
+
+
 ```
 resource.type="cloudsql_database"
 resource.labels.database_id="<project-name>:<instance-name>"
@@ -198,3 +201,17 @@ resource.labels.region="europe-central2"
 logName="projects/<your-project-name>/logs/cloudsql.googleapis.com%2Fpostgres.log"
 textPayload: "user=<user_id>"
 ```
+
+
+
+W Google Cloud, logi zapisujące się w cloudaudit.googleapis.com%2Fdata_access dotyczą operacji dostępu do danych w usługach Google Cloud, takich jak Cloud SQL. Te logi różnią się od logów PostgreSQL (np. tych generowanych przez pgAudit), ponieważ obejmują działania na poziomie infrastruktury Google Cloud, a nie samej bazy danych.
+
+
+Funkcja | postgres.log (pgAudit) | data_access
+-- | -- | --
+Poziom logowania | Wewnątrz bazy danych | Usługi Google Cloud
+Zawartość | Zapytania SQL, operacje DML/DDL | Operacje API, połączenia z bazą
+Przykłady | SELECT, INSERT, CREATE TABLE | Eksport/import, tworzenie instancji
+Zapytanie | `logName="projects/PROJECT_ID/logs/cloudsql.googleapis.com%2Fpostgres.log"` | `logName="projects/PROJECT_ID/logs/cloudaudit.googleapis.com%2Fdata_access"`
+
+
