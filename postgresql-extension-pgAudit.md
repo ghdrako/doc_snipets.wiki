@@ -247,10 +247,59 @@ resource.labels.region="europe-central2"
 log_name="projects/<your-project-name>/logs/cloudsql.googleapis.com%2Fpostgres.log"
 textPayload: "user=<user_id>"
 ```
+### Skladni do zapytan
+#### Operatory logiczne
+* `AND` – Łączy dwa wyrażenia. Logi muszą spełniać oba warunki.
+```
+protoPayload.request.statement:"karty" AND severity="ERROR"
+```
+* `OR` – Łączy dwa wyrażenia. Logi spełniają przynajmniej jeden z warunków.
+```
+protoPayload.request.statement:"karty" OR severity="ERROR"
+```
+* `NOT` – Wyklucza logi spełniające warunek.
+```
+NOT protoPayload.request.statement:"karty"
+```
+* Nawiasy – Grupowanie wyrażeń logicznych.
+```
+(protoPayload.request.statement:"karty" AND severity="ERROR") OR resource.type="cloudsql_dat
+```
+#### Operatory porównania
+*  `=` - Dokładne dopasowanie wartości (case-sensitive)
+```
+protoPayload.request.user="testowy"
+```
+* `!=` – Wyklucza logi z dokładnym dopasowaniem (case-sensitive).
 
+* `:` - Dopasowanie częściowe (substring match, case-insensitive)
+```
+protoPayload.request.statement:"osoby"
+```
+* `!:` – Wyklucza logi, które zawierają określony tekst (case-insensitive).
 
+* `>` `<`  `>=`  `<=` – Porównanie wartości liczbowych lub czasowych
+```
+timestamp >= "2024-01-01T00:00:00Z"
+```
 
-Compare output from the same query:
+#### Wyrażenia regularne
+* `=~` – Dopasowanie do wyrażenia regularnego (case-sensitive).
+```
+protoPayload.request.statement=~"^SELECT.*karty$"
+```
+* `!~` – Wyklucza logi pasujące do wyrażenia regularnego (case-sensitive).
+```
+protoPayload.request.statement!~"^SELECT.*karty$"
+```
+* Dodanie ``(?i)`` – Ignorowanie wielkości liter w wyrażeniu regularnym.
+```
+protoPayload.request.statement=~"(?i)karty"
+```
+
+Google Cloud Logging nie jest domyślnie wrażliwy na wielkość liter.
+
+#### Compare output from the same query:
 
 postgres.out - zapytanie jest w payload trudne do parsowania
 ```
