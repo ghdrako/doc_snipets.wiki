@@ -40,7 +40,8 @@ pgaudit.log_parameter = 'on'
 Using session audit logging will give us audit log entries for all operations belonging to the classes defined by ``pgaudit.log`` parameter on all tables.
 
 
-Exclude user from auditin. Set global audit log and:
+#### Exclude user from auditin. 
+Set global audit log and:
 ```
 ALTER ROLE acp_bth SET   pgaudit.log="none"
 ```
