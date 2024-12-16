@@ -153,6 +153,47 @@ $ select secret_col from test2; # will be loged
 $ select * from test2; # will be loged
 ```
 ### CloudSQL
+* https://cloud.google.com/sql/docs/postgres/pg-audit
+* https://cloud.google.com/sql/docs/postgres/audit-logging
+* https://medium.com/google-cloud/audit-logs-on-steroids-with-cloud-sql-for-postgresql-and-pgaudit-d1fdf8725faf
+
+
+In Google Cloud Platform (GCP), you can access two types of logs for your managed PostgreSQL instance:
+1. PostgreSQL Server Logs(default) - log output from the PostgreSQL server default [logging implementation](https://www.postgresql.org/docs/current/runtime-config-logging.html) that uses the `postgresql.log` file on the host server and stores the logs inside.These logs are then automatically collected by Google Cloud Logging.In the GCP Logging interface, when you query the logs like this:
+```
+resource.type="cloudsql_database"
+logName="projects/<project_id>/logs/cloudsql.googleapis.com%2Fpostgres.log"
+```
+The log content is stored as a string in the textPayload field. This is far from ideal for searching, parsing, or analytics.
+2. [Audit logging for CloudSQL](https://cloud.google.com/sql/docs/audit-logging) - detailed records of actions performed on your Cloud SQL resources. These logs help you monitor and maintain security, compliance, and operational integrity within your Google Cloud environment. You are enabling these yourself, and you get to chose what actions you want to log:
+  * **Admin Activity Logs** - logs record administrative actions that modify the configuration or metadata of Cloud SQL instances. They include operations such as creating or deleting instances, modifying instance settings, changing user permissions etc. These are enabled by default, can not be disabled, and are free of charge.
+  * **Data Access Logs** - capture actions related to the data stored within the Cloud SQL instances, such as queries executed on the database, connections established, and data read or written. However, it’s important to note that Data Access Logs are not enabled by default and require additional configuration to capture specific database interactions. These logs are particularly useful for auditing purposes and understanding how data is accessed and utilized within your instances.
+
+#### Data Access Log
+* https://cloud.google.com/sql/docs/mysql/audit-logging#audited_operations
+CloudSQL Data Access logs, without any additional settings, record the actions on the CloudSQL only on the GCP IAM level. In simple words, you get to see who did what, where, and when on the database instance (created DB users, created DBs, get/list DBs etc.). But not on the data/SQL query level.
+
+GCP supports pgAudit plugin configured as 
+1. Set parameter
+ `cloudsql.enable_pgaudit=on`
+2. Create extension
+```
+CREATE EXTENSION pgaudit;
+```
+3. Configure the pgaudit.log to log the desired actions - This step should be done after the plugin is enabled and installed in the previous steps
+```
+pgaudit.log=all
+```
+Possible actions
+* READ: SELECT and COPY when the source is a relation or a query.
+* WRITE: INSERT, UPDATE, DELETE, TRUNCATE, and COPY when the destination is a relation.
+* FUNCTION: Function calls and DO blocks.
+* ROLE: Statements related to roles and privileges: GRANT, REVOKE, CREATE/ALTER/DROP ROLE.
+* DDL: All DDL that is not included in the ROLE class.
+* MISC: Miscellaneous commands, e.g. DISCARD, FETCH, CHECKPOINT, VACUUM, SET.
+* MISC_SET: Miscellaneous SET commands, e.g. SET ROLE.
+* ALL: Include all of the above.
+
 The steps for audit logging using the pgAudit extension include:
 1. Enabling the cloudsql.enable_pgaudit flag in Cloud SQL - Note: Changing the value of the `cloudsql.enable_pgaudit` flag [restarts](https://cloud.google.com/sql/docs/postgres/start-stop-restart-instance#restart) the instance.
 ```
@@ -204,14 +245,79 @@ textPayload: "user=<user_id>"
 
 
 
-W Google Cloud, logi zapisujące się w cloudaudit.googleapis.com%2Fdata_access dotyczą operacji dostępu do danych w usługach Google Cloud, takich jak Cloud SQL. Te logi różnią się od logów PostgreSQL (np. tych generowanych przez pgAudit), ponieważ obejmują działania na poziomie infrastruktury Google Cloud, a nie samej bazy danych.
+Compare output from the same query:
 
+postgres.out
+```
+{
+  "textPayload": "2024-08-13 13:38:34.877 UTC [324]: [5-1] db=postgres,user=niko STATEMENT:  SELECT now(),pg_postmaster_start_time(),now()-pg_postmaster_start_time()AS uptime;",
+  "insertId": "s=f4d18680c28d4535b1801f4f7cc18fba;i=16d92;b=df8987be47b04e87bc73d3fbc9d4d2b2;m=cb52672b;t=61f90b9e611fb;x=69002d1e45d0e8f7-0@a1",
+  "resource": {
+    "type": "cloudsql_database",
+    "labels": {
+      "region": "europe-central2",
+      "database_id": "sandbox-54321:my-test-db-instance-12345",
+      "project_id": "sandbox-54321"
+    }
+  },
+  "timestamp": "2024-08-13T13:38:34.878459Z",
+  "severity": "INFO",
+  "labels": {
+    "INSTANCE_UID": "31-593ce514-610e-4696-8a92-5edbdee09098",
+    "LOG_BUCKET_NUM": "40",
+    "SOURCE_ID": "39666236633365636534613463343137e3b0c442"
+  },
+  "logName": "projects/sandbox-54321/logs/cloudsql.googleapis.com%2Fpostgres.log",
+  "receiveTimestamp": "2024-08-13T13:39:18.961085035Z"
+}
+```
 
-Funkcja | postgres.log (pgAudit) | data_access
--- | -- | --
-Poziom logowania | Wewnątrz bazy danych | Usługi Google Cloud
-Zawartość | Zapytania SQL, operacje DML/DDL | Operacje API, połączenia z bazą
-Przykłady | SELECT, INSERT, CREATE TABLE | Eksport/import, tworzenie instancji
-Zapytanie | `logName="projects/PROJECT_ID/logs/cloudsql.googleapis.com%2Fpostgres.log"` | `logName="projects/PROJECT_ID/logs/cloudaudit.googleapis.com%2Fdata_access"`
+pgAudit - zapytanie jest w oddzielnym polu - łatwe do parsowania
+```
+{
+  "protoPayload": {
+    "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+    "serviceName": "cloudsql.googleapis.com",
+    "methodName": "cloudsql.instances.query",
+    "resourceName": "instances/my-test-db-instance-12345",
+    "request": {
+      "objectType": "",
+      "statement": "SELECT now(),pg_postmaster_start_time(),now()-pg_postmaster_start_time()AS uptime;",
+      "auditType": "SESSION",
+      "substatementId": 1,
+      "auditClass": "READ",
+      "database": "postgres",
+      "@type": "type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry",
+      "databaseSessionId": 324,
+      "chunkIndex": 1,
+      "command": "SELECT",
+      "chunkCount": 1,
+      "user": "niko",
+      "parameter": "<not logged>",
+      "statementId": 4,
+      "object": ""
+    }
+  },
+  "insertId": "2#144348189990#my-test-db-instance-12345#audit#1723556321440000000#00000000006be0e2-0@a1",
+  "resource": {
+    "type": "cloudsql_database",
+    "labels": {
+      "database_id": "sandbox-54321:my-test-db-instance-12345",
+      "region": "europe-central2",
+      "project_id": "sandbox-54321"
+    }
+  },
+  "timestamp": "2024-08-13T13:38:41.440Z",
+  "severity": "INFO",
+  "labels": {
+    "LOG_BUCKET_NUM": "40",
+    "INSTANCE_UID": "31-593ce514-610e-4696-8a92-5edbdee09098",
+    "SOURCE_ID": "39666236633365636534613463343137e3b0c442"
+  },
+  "logName": "projects/sandbox-54321/logs/cloudaudit.googleapis.com%2Fdata_access",
+  "receiveTimestamp": "2024-08-13T13:38:42.753066869Z"
+}
+```
+
 
 
