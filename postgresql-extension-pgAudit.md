@@ -173,3 +173,10 @@ logName="projects/<your-project-name>/logs/cloudaudit.googleapis.com%2Fdata_acce
 protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry"
 protoPayload.request.user="<user_name>"
 ```
+```
+resource.type="cloudsql_database"
+resource.labels.database_id="<project-name>:<instance-name>"
+resource.labels.region="europe-central2"
+logName="projects/<your-project-name>/logs/cloudsql.googleapis.com%2Fpostgres.log"
+textPayload: "user=<user_id>"
+```
