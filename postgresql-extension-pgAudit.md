@@ -43,7 +43,7 @@ Using session audit logging will give us audit log entries for all operations be
 ```
 SHOW pgaudit.log;
 SHOW pgaudit.role;
-SHOW log_min_duration_statement;
+SHOW log_min_duration_statement;  -- -1 oznacza wszystkie bez wzgledu na czas wykonania
 SHOW log_statement;
 ```
 
