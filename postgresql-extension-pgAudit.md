@@ -222,6 +222,11 @@ gcloud sql instances patch [INSTANCE_NAME] --database-flags \
 
 The generated pgAudit logs for a given instance are sent to Cloud Logging as [Data Access audit logs](https://cloud.google.com/logging/docs/audit#data-access). Users can view the generated pgAudit logs through the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application.
 
+
+**Note**  user has the roles/logging.privateLogViewer "Private Logs Viewer" role - 
+roles/logging.privateLogViewer (Private Logs Viewer) includes roles/logging.viewer, plus the ability to read Access Transparency logs and Data Access audit logs in the `_Required` and `_Default` buckets. "Logs Viewer" role is insufficient to read these data access logs
+
+
 In the [Logs Explorer](https://cloud.google.com/logging/docs/view/logs-explorer-interface) application, the pgAudit logs can be viewed by selecting the `cloudaudit.googleapis.com/data_access` log filter.
 
 Alternatively, you can use the following query to show all pgAudit logs for a given Cloud SQL project:
@@ -247,7 +252,7 @@ textPayload: "user=<user_id>"
 
 Compare output from the same query:
 
-postgres.out
+postgres.out - zapytanie jest w payload trudne do parsowania
 ```
 {
   "textPayload": "2024-08-13 13:38:34.877 UTC [324]: [5-1] db=postgres,user=niko STATEMENT:  SELECT now(),pg_postmaster_start_time(),now()-pg_postmaster_start_time()AS uptime;",
