@@ -123,7 +123,20 @@ gcloud logging sinks create cloudsql_pgaudit_to_bigquery \
 ```
 ```
 
-
+#### Analyzing
+W BigQuery logi wysyłane z Cloud Logging będą w formacie zagnieżdżonego JSON-a.
+```
+SELECT
+  JSON_EXTRACT_SCALAR(jsonPayload, "$.statement") AS statement,
+  JSON_EXTRACT_SCALAR(jsonPayload, "$.action") AS action,
+  JSON_EXTRACT_SCALAR(jsonPayload, "$.user") AS user,
+  timestamp
+FROM
+  `project_id.dataset_id.table_id`
+WHERE
+  JSON_EXTRACT_SCALAR(jsonPayload, "$.module") = "pgaudit"
+```
+Aby uprościć analizę, zbuduj widok SQL, który automatycznie mapuje istotne pola na kolumny.
 
 
 
