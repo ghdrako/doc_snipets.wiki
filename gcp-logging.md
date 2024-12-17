@@ -90,7 +90,7 @@ gcloud logging sinks update SINK_NAME --disabled
 gcloud logging sinks update SINK_NAME --no-disabled
 gcloud logging sinks delete SINK_NAME
 ```
-#### Create log sin
+#### Create log sink
 * https://cloud.google.com/sdk/gcloud/reference/logging/sinks
 ```
 gcloud logging sinks create SINK_NAME SINK_DESTINATION
@@ -109,9 +109,15 @@ gcloud logging sinks create  # it does not automatically create a dataset for yo
 ```
 Example
 ```
-gcloud logging sinks create my-example-sink bigquery.googleapis.com/projects/my-project-id/datasets/auditlog_dataset \
-    --log-filter='protoPayload.metadata."@type"="type.googleapis.com/google.cloud.audit.BigQueryAuditMetadata"'
+gcloud logging sinks create cloudsql_pgaudit_to_bigquery \
+    bigquery.googleapis.com/projects/<PROJECT_ID>/datasets/<DATASET_NAME> \
+    --log-filter='resource.type="cloudsql_database" AND \
+         logName="projects/<your-project-name>/logs/cloudaudit.googleapis.com%2Fdata_access" AND \ 
+         rotoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry" \
+    --description="Sink for Cloud SQL PGAudit logs to BigQuery"
 ```
+
+
 #### Create BQ dataset
 * https://cloud.google.com/bigquery/docs/datasets
 ```
