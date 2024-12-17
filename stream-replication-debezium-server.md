@@ -15,7 +15,8 @@ cd debezium-server
 ```
 2. Configure
 W katalogu debezium-server/config wymagany jest pliku konfiguracyjnego `application.properties` lub `application.yaml` 
-3. Run 
+3. Załozenie topikow
+4. Run 
 ```
 nohup ./run.sh > debezium.log 2>&1 &
 ```
