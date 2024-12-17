@@ -56,8 +56,73 @@ DROP EXTENSION pgaudit;
 
 ***
 ### Processing log in BigQuery
+* https://cloud.google.com/bigquery/docs/reference/auditlogs
+* https://cloud.google.com/logging/docs/export/configure_export_v2
+#### Sink
+Sinks control how Cloud Logging routes logs. Using sinks, you can route some or all of your logs to [supported destinations](https://cloud.google.com/logging/docs/routing/overview#destinations).
 
-https://cloud.google.com/bigquery/docs/reference/auditlogs
+Cloud Logging provides two predefined sinks for each Google Cloud project, billing account, folder, and organization: _Required and _Default. All logs that are generated in a resource are automatically processed through these two sinks and then are stored either in the correspondingly named [_Required](https://cloud.google.com/logging/docs/routing/overview#required-bucket) or [_Default](https://cloud.google.com/logging/docs/routing/overview#default-bucket) buckets.
+
+Sinks act independently of each other.
+
+Which log entries are routed by a sink is controlled by configuring the sink's [inclusion filter](https://cloud.google.com/logging/docs/routing/overview#inclusion-filters) and [exclusion filters](https://cloud.google.com/logging/docs/routing/overview#exclusions). Depending on the sink's configuration, every log entry received by Cloud Logging falls into one or more of these categories:
+* Stored in Cloud Logging and not routed elsewhere.
+* Stored in Cloud Logging and routed to a supported destination.
+* Not stored in Cloud Logging but routed to a supported destination.
+* Neither stored in Cloud Logging nor routed elsewhere
+
+You usually [create sinks](https://cloud.google.com/logging/docs/export/configure_export_v2) at the Google Cloud project level, but if you want to combine and route logs from the resources contained by a Google Cloud organization or folder, you can create [aggregated sinks](https://cloud.google.com/logging/docs/export/aggregated_sinks).
+
+
+[Sinks](https://cloud.google.com/logging/docs/routing/overview#sinks) determine how Cloud Logging routes log entries. By using sinks, you can route some or all of your log entries to the following destinations:
+* Cloud Logging bucket - A [log bucket](https://cloud.google.com/logging/docs/routing/overview#buckets) can store log entries that are received by multiple Google Cloud projects. The log bucket can be in the same project in which log entries originate, or in a different project. For information about viewing log entries stored in log buckets, see [Query and view logs overview](https://cloud.google.com/logging/docs/log-analytics) and [View logs routed to Cloud Logging buckets](https://cloud.google.com/logging/docs/export/using_exported_logs)
+* BigQuery dataset - can be in the same project in which log entries originate, or in a different project. You can use big data analysis capabilities on the stored log entries. For information about viewing log entries routed to BigQuery, see [View logs routed to BigQuery](https://cloud.google.com/logging/docs/export/bigquery).
+* Cloud Storage bucket
+* Pub/Sub topic - Log entries are formatted into JSON and then routed to a Pub/Sub topic. For information about viewing log entries routed to Pub/Sub, see [View logs routed to Pub/Sub](https://cloud.google.com/logging/docs/export/pubsub).
+* Google Cloud project: Route log entries to another Google Cloud project. In this configuration, the sinks in the destination project processes the log entries
+
+
+#### List log sink
+```
+gcloud logging sinks list
+gcloud logging sinks describe SINK_NAME
+gcloud logging sinks update SINK_NAME --disabled
+gcloud logging sinks update SINK_NAME --no-disabled
+gcloud logging sinks delete SINK_NAME
+```
+#### Create log sin
+* https://cloud.google.com/sdk/gcloud/reference/logging/sinks
+```
+gcloud logging sinks create SINK_NAME SINK_DESTINATION
+```
+Destination path format:
+```
+logging.googleapis.com/projects/DESTINATION_PROJECT_ID/locations/LOCATION/buckets/BUCKET_NAME
+bigquery.googleapis.com/projects/PROJECT_ID/datasets/PROJECT_ID.DATASET_ID
+logging.googleapis.com/projects/DESTINATION_PROJECT_ID
+storage.googleapis.com/BUCKET_NAME
+pubsub.googleapis.com/projects/PROJECT_ID/topics/TOPIC_ID
+```
+Note: To be a valid sink destination, DATASET_ID must be write-enabled. Don't select a linked dataset, these datasets are read-only.
+```
+gcloud logging sinks create  # it does not automatically create a dataset for you, only create the log sink
+```
+Example
+```
+gcloud logging sinks create my-example-sink bigquery.googleapis.com/projects/my-project-id/datasets/auditlog_dataset \
+    --log-filter='protoPayload.metadata."@type"="type.googleapis.com/google.cloud.audit.BigQueryAuditMetadata"'
+```
+#### Create BQ dataset
+* https://cloud.google.com/bigquery/docs/datasets
+```
+```
+
+
+
+
+
+
+
 
 
 ### Log Based Metrics
