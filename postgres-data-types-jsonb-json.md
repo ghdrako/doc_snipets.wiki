@@ -23,8 +23,15 @@ You can also create the index on JSON members instead of the keys:
 postgres=# CREATE INDEX profile_data_name_idx2 ON profiles_json ( (emp_ data->>'name') );
 postgres=# EXPLAIN ANALYZE SELECT * FROM profiles_json WHERE emp_data ->> 'name' = 'foo';
 ```
+```
+CREATE INDEX trips_data_path_ops ON trips USING GIN(data JSONB_PATH_OPS);
 
-
+```
+B-Tree indexes can be used with JSON data by creating an expression
+```
+CREATE   INDEX  trips_btree_expr  ON  trips  USING   BTREE ( data )   WHERE  ( data -> 'ride_details' -> 'bags_in_trunk' ):: INT4  >= 2;The
+```
+both GIN and B-Tree indexes can be used with JSON data as index types to support queries.
 #### JSON Schema validation for columns
 * https://sqlfordevs.com/json-schema-validation
 * https://github.com/gavinwahl/postgres-json-schema - 
