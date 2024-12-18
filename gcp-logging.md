@@ -117,6 +117,10 @@ gcloud logging sinks create cloudsql_pgaudit_to_bigquery \
     --description="Sink for Cloud SQL PGAudit logs to BigQuery"
 ```
 
+Service accout using in sink should have minimal right:  roles/logging.logWriter and roles/bigquery.dataEditor are sufficient, provided are bound to your log sink service account in the same project. To show which sa use sink:
+```
+gcloud logging sinks describe SINK_NAME
+``` 
 
 #### Create BQ dataset
 * https://cloud.google.com/bigquery/docs/datasets
