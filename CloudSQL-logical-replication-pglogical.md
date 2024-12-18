@@ -173,3 +173,31 @@ CREATE EVENT TRIGGER pglogical_assign_repset_trg
     WHEN TAG IN ('CREATE TABLE', 'CREATE TABLE AS')
     EXECUTE PROCEDURE pglogical_assign_repset();
 ```
+
+
+### Monitoring replication
+```
+Metric: cloudsql.googleapis.com/database/postgresql/replication/replica_byte_lag
+Resource types:    cloudsql_database
+```
+Inne ale chyba tylko dla binarnej:
+```
+Name
+    Network lag
+Description
+    Indicates time taken from primary binary log to IO thread on replica. Only applicable to replicas.
+Metric
+    cloudsql.googleapis.com/database/replication/network_lag
+Resource types
+    cloudsql_database
+```
+```
+Name
+    Replication lag
+Description
+    Number of seconds the read replica is behind its primary (approximation). A negative value indicates that replication is inactive.
+Metric
+    cloudsql.googleapis.com/database/replication/replica_lag
+Resource types
+    cloudsql_databas
+```
