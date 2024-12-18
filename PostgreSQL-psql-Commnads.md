@@ -367,7 +367,29 @@ ALTER TABLE ONLY TEST
 alter table TEST drop constraint IF exists con_id;
 
 ```
+#### gset
+https://stackoverflow.com/questions/31454108/defining-multi-line-strings-in-psql/31457183#31457183
+`\gset` is used to create a dollar quoted literały to display an example metrics entry as JSON, formatted vertically.
+```
+SELECT    
+$$  '{     
+"ride_details": {     
+"bags_in_trunk": 1,     
+"music_on": true,     
+"water_offered": true     
+}    
+}'$$ AS json_string \gset
+```
 
+The dollar quoted literal here in SQL is similar to a Heredoc or multiline string in Ruby.
+
+To store multiline string  [\gset](http://www.depesz.com/2013/02/03/waiting-for-9-3-create-a-psql-command-gset-to-store-query-results-into-psql-variables/) in conjunction with a [dollar-quoted literal](http://www.postgresql.org/docs/9.1/static/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING):
+```
+SELECT
+$$123
+456
+789$$ AS str \gset
+```
 #### gexec
 Use ``quote_ident()``, or ``format()`` with ``%I``, instead. These apply correct escaping as necessary.
 ```
