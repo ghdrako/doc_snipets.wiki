@@ -32,9 +32,14 @@ B-Tree indexes can be used with JSON data by creating an expression
 CREATE   INDEX  trips_btree_expr  ON  trips  USING   BTREE ( data )   WHERE  ( data -> 'ride_details' -> 'bags_in_trunk' ):: INT4  >= 2;The
 ```
 both GIN and B-Tree indexes can be used with JSON data as index types to support queries.
+
+
 #### JSON Schema validation for columns
 * https://sqlfordevs.com/json-schema-validation
 * https://github.com/gavinwahl/postgres-json-schema - 
+
+To help maintain JSON column data longer term, consider adding some schema definition elements to your JSON columns.postgres-json-scheme extension supports adding a JSON Schema definition into your database.
+
 Requires [postgres-json-schema](https://github.com/gavinwahl/postgres-json-schema) - A [JSON schema validation function](https://github.com/gavinwahl/postgres-json-schema) implemented in pure PL/pgSQL
 ```
 ALTER TABLE products ADD CONSTRAINT data_is_valid CHECK(
