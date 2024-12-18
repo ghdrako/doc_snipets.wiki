@@ -201,3 +201,11 @@ Metric
 Resource types
     cloudsql_databas
 ```
+#### Use logbsed metrics
+Example
+[Is there any predefined metrics which is used to monitor connection limit of cloud SQL in GCP and set alert on connection limit](https://stackoverflow.com/questions/76084998/is-there-any-predefined-metrics-which-is-used-to-monitor-connection-limit-of-clo)
+
+Nie ma metryki to robimy ja  logow - moznaliczyc ile razy sie taki log pojawil
+```
+resource.type="cloudsql_database" AND textPayload =~ "remaining connection slots are reserved for non-replication superuser connections"
+```
