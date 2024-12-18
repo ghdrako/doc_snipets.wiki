@@ -50,3 +50,21 @@ unschedule
 ------------
 t
 ```
+
+#### Schedule a job
+```
+SELECT cron.schedule_in_database(
+  job_name:='Manual rideshare.trips Vacuum',
+  schedule:='0 10 * * *',
+  command:='VACUUM (ANALYZE) rideshare.trips',
+  database:='rideshare_development',
+  username:='postgres'
+);
+```
+#### View scheduled jobs
+```
+SELECT * FROM cron.job ORDER BY jobid;
+
+-- See jobs that have ran
+SELECT * FROM cron.job_run_details;
+```
