@@ -35,6 +35,94 @@ alternatively, delayed summarization can be done automatically together with vac
   * Gin indexes are “inverted indexes” which are appropriate for data values that contain multiple component values, such as arrays. An inverted index contains a separate entry for each component value. Such an index can efficiently handle queries that test for the presence of speciffc component values.
   * The GIN access method is the foundation for the PostgreSQL Full Text Search support.
   * https://www.postgresql.org/docs/current/gin-intro.html
+  * https://pganalyze.com/blog/gin-index
+  * common use: indexing JSONB columns, or to support [Postgres full text search](https://pganalyze.com/ebooks/efficient-search-in-rails-with-postgres).
+  * The GIN index type was designed to deal with data types that are subdividable and you want to search for individual component values (array elements, lexemes in a text document, etc)”
+  * GIN indexes only support Bitmap Index Scans (not Index Scan or Index Only Scan), due to the fact that they only store parts of the row values in each index page. Don’t be surprised when EXPLAIN always shows Bitmap Index / Heap Scans for your GIN indexes.
+  * GIN index can have very different index contents depending on which data type and operator class you are using. Some data types, such as JSONB have more than one GIN operator class to support the most optimal index structure for specific query patterns.
+```
+CREATE INDEX pgweb_idx ON pgweb USING GIN (to_tsvector('english', body));
+SELECT title
+FROM pgweb
+WHERE to_tsvector('english', body) @@ to_tsquery('english', 'friend');
+```
+As described in the [Postgres documentation](https://www.postgresql.org/docs/current/textsearch-indexes.html), the tsvector focused on lexemes:
+
+“GIN indexes are the preferred text search index type. As inverted indexes, they contain an index entry for each word (lexeme), with a compressed list of matching locations. Multi-word searches can find the first match, then use the index to remove rows that are lacking additional words.”
+
+GIN indexes are the best starting point when using Postgres Full Text Search. There are situations where a GIST index might be preferred (see the [Postgres documentation](https://www.postgresql.org/docs/14/textsearch-indexes.html) for details), and if you run your own server you could also consider the newer [RUM index types](https://github.com/postgrespro/rum) available through an extension.
+
+Gin index en be use in like search. In example:
+```
+SELECT * FROM test_trgm WHERE t LIKE '%foo%bar';
+CREATE INDEX trgm_idx ON test_trgm USING gin (t gin_trgm_ops);
+EXPLAIN SELECT * FROM test_trgm WHERE t LIKE '%foo%bar';
+```
+Postgres GIN index for JSONB columns using `jsonb_ops` and `jsonb_path_ops`
+```
+CREATE TABLE test (
+  id bigserial PRIMARY KEY,
+  data jsonb
+);
+INSERT INTO test(data) VALUES ('{"field": "value1"}');
+INSERT INTO test(data) VALUES ('{"field": "value2"}');
+INSERT INTO test(data) VALUES ('{"other_field": "value42"}');
+CREATE INDEX ON test USING gin(data);
+EXPLAIN SELECT * FROM test WHERE data ? 'field';-- querying for all rows that have the field key defined:
+```
+default `jsonb_ops` operator class would store the following values in the GIN index, as separate entries: field, other_field, value1, value2, value42. 
+
+The jsonb_path_ops class is intended to efficiently support containment queries. 
+```
+CREATE INDEX ON test USING gin(data jsonb_path_ops);
+EXPLAIN SELECT * FROM test WHERE data @> '{"field": "value1"}';
+```
+we could use a B-tree expression index to index the field keys:
+```
+CREATE INDEX ON test USING btree ((data ->> 'field'));
+```
+The Postgres query planner will then use the specific expression index behind the scenes, if your query matches the expression:
+```
+EXPLAIN SELECT * FROM test WHERE data->>'field' = 'value1';
+```
+Downside: Expensive Updates
+Gin often contain multiple index entries per single row that is being inserted.
+Due to the fact that a single row can cause 10s or worst case 100s of index entries to be updated, it’s important to understand the special fastupdate mechanism of GIN indexes.
+
+By default fastupdate is enabled for GIN indexes, and it causes index updates to be deferred, so they can occur at a point where multiple updates have to be made, reducing the overhead for a single UPDATE, at the expense of having to do the work at a later point.
+
+The data that is deferred is kept in the special pending list, which then gets flushed to the main index structure in one of three situations:
+ 
+* The gin_pending_list_limit (default of 4MB) is reached during a regular index update
+* Explicit call to the gin_clean_pending_list function
+* Autovacuum on the table with the GIN index (GIN pending list cleanup happens at the end of vacuum)
+As you can imagine this can be quite an expensive operation, which is why one symptom of index write overhead with GIN can be that every Nth INSERT or UPDATE statement suddenly is a lot slower, in case you run into the first scenario above, where the gin_pending_list_limit is reached.
+
+
+Strategies for dealing with GIN pending list update issues
+There are multiple alternate ways you can resolve issues like the one GitLab encountered:
+
+(1) Reduce gin_pending_list_limit
+Have more frequent, smaller flushes
+This may sound odd - but gin_pending_list_limit started out as being determined by work_mem (instead of being its own setting), and is only configurable separately since Postgres 9.5 - explaining the 4MB default, which may be too high in some cases
+(2) Increase gin_pending_list_limit
+Have more opportunities to cleanup the list outside of the regular workload
+(3) Turning off fastupdate
+Taking the overhead with each individual INSERT/UPDATE
+(4) Tune autovacuum to run more often on the table, in order to clean the pending list
+(5) Explicitly calling gin_clean_pending_list(), instead of relying on Autovacuum
+(6) Drop the GIN index
+If you have alternate ways of indexing the data, for example using expression indexes
+Depending on your workload one or multiple of these approaches could be a good fit.
+
+In addition, it’s important to ensure you have sufficient memory available during the GIN pending list cleanup. The memory limit used for the pending list flush can be confusing, and is not related to the size of gin_pending_list_limit. Instead it uses the following Postgres settings:
+
+work_mem during regular INSERT/UPDATE
+maintenance_work_mem during gin_clean_pending_list() call
+autovacuum_work_mem during autovacuum
+Last but not least, you may want to consider partitioning or sharding a table that encounters problems like this. It may not be the easiest thing to do, but scaling GIN indexes to heavy write workloads is quite a tricky business.
+
+
 
 * **Generalized Index Search Tree (GIST)**, which is a platform on top of which new index types can be built. The idea is to provide a pluggable infrastructure where you can define operators and features that can index a data structure.Its implementation in PostgreSQL allows support for 2-dimensional data types such as the geometry point or the rang data types. Those data types don’t support a total order and as a consequence can’t be indexed properly in a B-tree index.
   
