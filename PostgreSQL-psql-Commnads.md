@@ -421,3 +421,17 @@ TABLE [ IF NOT EXISTS ] table_name ( [
 URL: https://www.PostgreSQL.org/docs/14/sql-createtable.html
 
 ```
+
+#### "Expanded" output
+
+What is expanded?
+```
+\x [on|off|auto]       toggle expanded output (currently auto)
+equivalent
+
+\pset expanded
+```
+psql wraps lines by default. To prevent wrapped, toggle this command.
+```
+\pset format wrapped
+```
