@@ -13,7 +13,7 @@
   * ``IN``
 
 B-tree indexes can also be used to retrieve data in sorted order.
-
+* https://evgeniydemin.medium.com/postgresql-indexes-hash-vs-b-tree-84b4f6aa6d61
 
 * **hash index** -  this index is built on the result of a 32-bit hash function for the value of the column(s). It is important to note that the hash index can be used only for **equality operators**, not for range nor disequality operators. In fact, being an index built on a hash function, the index cannot compare two hash values to understand their ordering; only the equality (which produces the very same hash value) can be evaluated.
 ```
