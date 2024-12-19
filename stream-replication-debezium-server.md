@@ -15,6 +15,22 @@ cd debezium-server
 ```
 2. Configure
 W katalogu debezium-server/config wymagany jest pliku konfiguracyjnego `application.properties` lub `application.yaml` 
+
+Konfiguracja polaczenia do postgres z ssl-em:
+Wyjaśnienie kluczy SSL:
+
+* `debezium.database.sslmode` -  Ustawia tryb SSL. Możliwe wartości to:
+  * `disable`: Brak SSL.
+  * `require`: Wymaga SSL, ale nie weryfikuje certyfikatu.
+  * `verify-ca`: Weryfikuje certyfikat CA.
+  * `verify-full`: Weryfikuje certyfikat CA i nazwę hosta.
+* `debezium.database.sslrootcert` - Ścieżka do certyfikatu CA, używanego do weryfikacji serwera PostgreSQL.
+* `debezium.database.sslcert` - Ścieżka do certyfikatu klienta (PEM), używanego do uwierzytelnienia klienta.
+* `debezium.database.sslkey` - Ścieżka do klucza prywatnego klienta (PEM).
+
+
+
+
 3. Załozenie topikow
 4. Run 
 ```
