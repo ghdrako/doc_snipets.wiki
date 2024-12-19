@@ -28,8 +28,10 @@ Wyjaśnienie kluczy SSL:
 * `debezium.database.sslcert` - Ścieżka do certyfikatu klienta (PEM), używanego do uwierzytelnienia klienta.
 * `debezium.database.sslkey` - Ścieżka do klucza prywatnego klienta (PEM).
 
-
-
+```
+chmod 600 client-key.pem
+chmod 644 client-cert.pem server-ca.pem
+```
 
 3. Załozenie topikow
 4. Run 
