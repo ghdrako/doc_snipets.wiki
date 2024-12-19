@@ -13,11 +13,19 @@
   * ``IN``
 
 B-tree indexes can also be used to retrieve data in sorted order.
+
+
 * **hash index** -  this index is built on the result of a 32-bit hash function for the value of the column(s). It is important to note that the hash index can be used only for **equality operators**, not for range nor disequality operators. In fact, being an index built on a hash function, the index cannot compare two hash values to understand their ordering; only the equality (which produces the very same hash value) can be evaluated.
 ```
 CREATE INDEX invoices_uniqid ON invoices USING HASH (uniqid)
 ```
 When you plan to search for a column only with equality checks like UUIDs or strings, you can optimize your indexes by using hash indexes. Compared to a standard b-tree index, a hash index will be a tiny bit faster for inserting and querying data. But the index will be much smaller, which is a signiﬁcant improvement. However, unique hash indexes are not yet supported so you can not use them to enforce uniqueness constraints.
+* https://thwack.solarwinds.com/groups/data-driven/b/blog/posts/an-introduction-to-b-tree-and-hash-indexes-in-postgresql
+* https://evgeniydemin.medium.com/postgresql-indexes-hash-vs-b-tree-84b4f6aa6d61
+Restriction
+* Equality comparisons (=) only!
+* Can’t enforce unique constraints[215]
+* May be much slower to insert new entries
 
 * **Block Range Index (BRIN)** is a particular type of index that is based on the range of values in data blocks on storage. The idea is that every block has a minimal and maximal value, and the index then stores a couple of values for every data block on the storage. When a particular value
 is searched from a query, the index knows in which data block the values can be found, but all the tuples in the block must be evaluated.
@@ -36,18 +44,24 @@ BEGIN ;
 SET LOCAL  statement_timeout =  '60s' ;     
 INSERT   INTO  trip_positions (   position, trip_id, created_at, updated_at)    
    SELECT   POINT ( '(37.769233'  ||   FLOOR(RANDOM() * 10 + 1):: TEXT  ||    ',-122.3890705)' ), 
-  ( SELECT  MIN(id)  FROM  trips),   seq,   seq    FROM  GENERATE_SERIES(    '2023-08-01 0:00' ::TIMESTAMPTZ,    '2023-10-01 0:00' ::TIMESTAMPTZ,    '1 second' :: INTERVAL )    AS  t(seq);     
+           ( SELECT  MIN(id)  FROM  trips),   seq,   seq   
+   FROM  GENERATE_SERIES(    '2023-08-01 0:00' ::TIMESTAMPTZ,    '2023-10-01 0:00' ::TIMESTAMPTZ,    '1 second' :: INTERVAL )    AS  t(seq);     
 COMMIT;
 
 CREATE   INDEX  trip_positions_created_at_brin   ON  trip_positions  USING  BRIN (created_at);
+CREATE   INDEX  trip_positions_created_at_btree   ON  trip_positions (created_at);
 
+-- B-Tree    
+SELECT  PG_SIZE_PRETTY(   PG_RELATION_SIZE( 'trip_positions_created_at_btree' ));     
+-- BRIN    
+SELECT  PG_SIZE_PRETTY(   PG_RELATION_SIZE( 'trip_positions_created_at_brin' ));
 ```
-
+For this data set size, the B-Tree index was around 113 MB while the BRIN index is much smaller, just 32 KB. That’s 99.97 percent smaller!
 
 
 
 * **Generalized Inverted Index (GIN)** is a type of index that instead of pointing to a single tuple points to multiple values, and to some extent, to an array of values. Usually, this kind of index is used in full-text search scenarios, where you are indexing a written text where there are multiple duplicated keys (for example, the same word or term) that point to different places (for example, the same word in different phrases and lines).
-  * GINis designed for handling cases where the items to be indexed are com-posite values, and the queries to be handled by the index need to search for element values that appear within the composite items. For example, the items could be documents, and the queries could be searches for docu-ments containing speci??c words.
+  * Gin is designed for handling cases where the items to be indexed are com-posite values, and the queries to be handled by the index need to search for element values that appear within the composite items. For example, the items could be documents, and the queries could be searches for docu-ments containing speci??c words.
   * Gin indexes are “inverted indexes” which are appropriate for data values that contain multiple component values, such as arrays. An inverted index contains a separate entry for each component value. Such an index can efficiently handle queries that test for the presence of speciffc component values.
   * The GIN access method is the foundation for the PostgreSQL Full Text Search support.
   * https://www.postgresql.org/docs/current/gin-intro.html
