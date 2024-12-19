@@ -579,3 +579,81 @@ in the jsonb to form multiple rows, more or less like an outer join.
 * JSON_EXISTS()
 * JSON_QUERY()
 * JSON_VALUE()
+
+
+### Schema 
+* Generate a JSON Schema compatible schema definition string from the data.
+* Create a check constraint on trips with that schema definition and the data column.
+* With the constraint in place, verify that data can still be inserted as expected, but inserts that violate the constraint are prevented.
+
+```
+CREATE EXTENSION "postgres-json-schema"  WITH SCHEMA rideshare;
+ALTER TABLE trips ADD 
+
+CREATE TABLE example (id serial PRIMARY KEY, data jsonb);    
+ALTER TABLE trips ADD CONSTRAINT data_is_valid CHECK (  
+ validate_json_schema( '{"type": "object"}' , data));
+```
+```
+ALTER TABLE trips ADD CONSTRAINT data_is_valid CHECK (validate_json_schema(
+'{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "ride_details": {
+      "type": "object",
+      "properties": {
+        "music_on": {
+          "type": "boolean"
+        },
+        "bags_in_trunk": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "water_offered": {
+          "type": "boolean"
+        }
+      },
+      "required": ["music_on", "bags_in_trunk", "water_offered"]
+    }
+  },
+  "required": ["ride_details"]
+}', data));
+```
+
+```
+SELECT $$'{"ride_details":
+{"bags_in_trunk": 1, "music_on": true,"water_offered": false}
+}'::jsonb$$
+AS json_string4 \gset
+
+UPDATE trips AS t
+SET data = c.json_string
+from (VALUES
+  (:json_string4, 1)
+) AS c(json_string, trip_id)
+WHERE c.trip_id = t.id;
+```
+
+Verify it doesn't work:
+```
+SELECT $$'{"ride_details_BREAK":
+{"bags_in_trunk": 1, "music_on": true,"water_offered": false}
+}'::jsonb$$
+AS json_string5 \gset
+
+UPDATE trips AS t
+SET data = c.json_string
+from (VALUES
+  (:json_string5, 1)
+) AS c(json_string, trip_id)
+WHERE c.trip_id = t.id;
+```
+This update fails as expected, we see a violation of the check constraint.
+```
+ERROR:  new row for relation "trips" violates check constraint "data_is_valid"
+DETAIL:  Failing row contains (1, 1, 20091, 2023-12-15 19:42:34.567532, 5,
+    2023-12-15 19:41:34.579285,
+    2023-12-15 19:41:34.579285,
+    {"ride_details_BREAK": {"music_on": true, "bags_in_trunk": 1, "w...).
+```
