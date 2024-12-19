@@ -26,7 +26,10 @@ two choices:
 
 Operator classes — Operators to be used by the indexes, specific to a column
 * https://www.postgresql.org/docs/current/indexes-index-only-scans.html
+
+
 #### Covering index
+* https://www.postgresql.org/docs/current/indexes-index-only-scans.html
 PostgreSQL version 11 added the `INCLUDE` keyword, which can be used to create covering indexes.
  The `INCLUDE` keyword specifies columns that only supply data, called “payload” columns. Payload columns cannot be used for filtering like in `WHERE` clauses or `JOIN` conditions, but supply data for columns listed in the `SELECT` clause.
 
