@@ -29,6 +29,22 @@ The structure of the summarization method depends on the type of the column bein
 If the column values are not ordered or rows are not ordered in the table, a scan of a BRIN index will return multiple block ranges to be scanned.
 The summarization is expensive. Therefore, PostgreSQL provides multiple choices for BRIN index maintenance: a BRIN index can be updated automatically with triggers; 
 alternatively, delayed summarization can be done automatically together with vacuum or started manually.
+```
+-- Set a seed    
+SELECT  SETSEED(0.5);     
+BEGIN ;     
+SET LOCAL  statement_timeout =  '60s' ;     
+INSERT   INTO  trip_positions (   position, trip_id, created_at, updated_at)    
+   SELECT   POINT ( '(37.769233'  ||   FLOOR(RANDOM() * 10 + 1):: TEXT  ||    ',-122.3890705)' ), 
+  ( SELECT  MIN(id)  FROM  trips),   seq,   seq    FROM  GENERATE_SERIES(    '2023-08-01 0:00' ::TIMESTAMPTZ,    '2023-10-01 0:00' ::TIMESTAMPTZ,    '1 second' :: INTERVAL )    AS  t(seq);     
+COMMIT;
+
+CREATE   INDEX  trip_positions_created_at_brin   ON  trip_positions  USING  BRIN (created_at);
+
+```
+
+
+
 
 * **Generalized Inverted Index (GIN)** is a type of index that instead of pointing to a single tuple points to multiple values, and to some extent, to an array of values. Usually, this kind of index is used in full-text search scenarios, where you are indexing a written text where there are multiple duplicated keys (for example, the same word or term) that point to different places (for example, the same word in different phrases and lines).
   * GINis designed for handling cases where the items to be indexed are com-posite values, and the queries to be handled by the index need to search for element values that appear within the composite items. For example, the items could be documents, and the queries could be searches for docu-ments containing speci??c words.
