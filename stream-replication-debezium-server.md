@@ -16,7 +16,7 @@ cd debezium-server
 2. Configure
 W katalogu debezium-server/config wymagany jest pliku konfiguracyjnego `application.properties` lub `application.yaml` 
 
-Konfiguracja polaczenia do postgres z ssl-em:
+#### Konfiguracja polaczenia do postgres z ssl-em:
 Wyjaśnienie kluczy SSL:
 
 * `debezium.database.sslmode` -  Ustawia tryb SSL. Możliwe wartości to:
