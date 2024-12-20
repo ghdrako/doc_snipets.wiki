@@ -1,5 +1,5 @@
 * https://www.postgresql.org/docs/current/runtime-config-autovacuum.html
-
+* https://andreigridnev.com/blog/2016-04-01-analyze-reindex-vacuum-in-postgresql/
 ```
 VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 ```
