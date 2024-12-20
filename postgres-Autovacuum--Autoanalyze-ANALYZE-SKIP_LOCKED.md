@@ -26,11 +26,6 @@ select relname,last_vacuum, last_autovacuum, last_analyze, vacuum_count, autovac
   last_autoanalyze from pg_stat_user_tables where schemaname = 'ebk' order by relname ASC;
 ```
 
-
-[autovacuum_vacuum_cost_limit](https://www.postgresql.org/docs/current/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-COST-LIMIT), which has a default value of 200. Each autovacuum thread is assigned a cost limit using this formula shown below:
-
-individual thread’s cost_limit = autovacuum_vacuum_cost_limit / autovacuum_max_workers
-
 #### Autovacuum Database Parameters
 Parameter Name | Original Value | Tuned Value
 ---- | ---- | ---- 
@@ -38,19 +33,41 @@ autovacuum_vacuum_scale_factor | 0.2 | 0.01
 autovacuum_vacuum_cost_limit | 200 | 2000
 autovacuum_vacuum_cost_delay | 20ms | 2ms
 
+The parameters `autovacuum_vacuum_threshold` and `autovacuum_vacuum_scale_factor` are related to the amount of dead tuples as a fraction of the total tuples. These values express a threshold that when exceeded, acts as triggering logic for a vacuum worker to run.
+These values may be changed for all tables or on individual tables. Changing the value first for individual tables that are heavily updated is a good place to start.
+The default scale factor value is 0.2. This means that when 20 percent of the table size is made up of dead tuples, VACUUM is triggered for that table.
+A good place to start is by following a common recommendation to lower the autovacuum_scale_factor so that VACUUM runs when there are fewer dead tuples. A value of 0.01 (1 percent) or even less causes VACUUM to run earlier than it would have otherwise.This parameter can be changed as the owner user. 
+```
+ALTER   TABLE  trips  SET  (autovacuum_vacuum_scale_factor = 0.01);
+```
+
+The parameter `autovacuum_vacuum_cost_limit` specifies a cost of work that Autovacuum completes before it stops running (and goes to sleep). Raising this value increases the cost before Autovacuum stops, which means the worker completes more work (higher cost) and runs longer before it sleeps.
+[autovacuum_vacuum_cost_limit](https://www.postgresql.org/docs/current/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-COST-LIMIT), which has a default value of 200. Each autovacuum thread is assigned a cost limit using this formula shown below:
+```
+individual thread’s cost_limit = autovacuum_vacuum_cost_limit / autovacuum_max_workers
+```
+* https://blog.sentry.io/transaction-id-wraparound-in-postgres/
+
+Parametr has a default value of 200. This parameter is used when VACUUM is run manually from psql. Try running `VACUUM VERBOSE trips;` from psql. The `VERBOSE` option shows more information about what’s happening.
+Change the value of vacuum_cost_limit to 2000 (ten times increase). Vacuum now completes ten times the amount of work before stopping. This is a change to try if your Autovacuum jobs are not cleaning up dead tuples at a fast enough rate. This parameter can be changed without restarting PostgreSQL, so you can experiment with different values to see the effect.
+ The corresponding `autovacuum_vacuum_cost_limit` for `vacuum_cost_limit` is for Autovacuum VACUUM jobs instead of manual ones.
+You may also want to make global parameter changes. Try changing `autovacuum_vacuum_cost_limit` in your config file, which is a global change, then reloading the config file using `pg_ctl reload``
 
 The cost of work done by an autovacuum thread is calculated using three parameters:
 * [vacuum_cost_page_hit](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-VACUUM-COST-PAGE-HIT): this has a default value of 1
 * [vacuum_cost_page_miss](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-VACUUM-COST-PAGE-MISS): this has a default value of 10
 * [vacuum_cost_page_dirty](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-VACUUM-COST-PAGE-DIRTY): this has a default value of  20
 
-
 parameters mean is this:
 * When a vacuum thread finds the data page that it’s supposed to clean in the shared buffer, the cost is 1. 
 * If the data page is not in the shared buffer, but the OS cache, the cost will be 10. 
 * If the page has to be marked dirty because the vacuum thread had to delete dead rows, the cost will be 20.
 
- configure individual tables.
+
+`autovacuum_vacuum_cost_delay` controls the length of time Autovacuum is paused. A lower value means Autovacuum is paused for shorter periods of time. In the table, the value is reduced from 20ms to 2ms. In PostgreSQL 15, the default value for this parameter became 2ms, so this parameter change isn’t necessary on version 15 or newer.
+* https://blog.sentry.io/transaction-id-wraparound-in-postgres/
+
+####  configure individual tables.
 ```
 ALTER TABLE <table_name> SET (autovacuum_vacuum_cost_limit = <large_value>)
 ALTER TABLE <table_name> SET (autovacuum_vacuum_cost_delay = <lower_cost_delay>)
