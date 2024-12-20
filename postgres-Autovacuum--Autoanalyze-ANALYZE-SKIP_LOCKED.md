@@ -9,6 +9,8 @@ VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 
 
 #### Autovacum
+Autovacuum can be thought of as the “garbage collection” process for PostgreSQL. 
+
 Autovacuum is a background scheduler that runs `VACUUM` workers for each table. The scheduler process runs by default when PostgreSQL starts.
  Autovacuum thresholds are configurable and are considered conservative by default. Thresholds can be tuned using various parameters.
 
@@ -16,7 +18,7 @@ Autovacuum is a background scheduler that runs `VACUUM` workers for each table. 
 PostgreSQL database tables are auto-vacuumed by default when 20% of the rows plus 50 rows are inserted, updated, or deleted. Tables are auto-analyzed when a threshold is met for 10% of the rows plus 50 rows. For example, a table with 10000 rows is not auto-vacuumed until 2050 rows are inserted, updated, or deleted. That same table is auto-analyzed when 1050 rows are inserted, updated, or deleted. 
 
 
-Autovacuum does not recover the disk space taken up by dead tuples.
+Autovacuum does not recover the disk space taken up by dead tuples.When Autovacuum processes dead tuples, the space they used is marked for re-use and the visibility map (VM) is updated.The visibility map is a data structure that tracks information about heap (table) pages.
 
  information about the last time the ebk schema tables were vacuumed or analyzed:
 ```
