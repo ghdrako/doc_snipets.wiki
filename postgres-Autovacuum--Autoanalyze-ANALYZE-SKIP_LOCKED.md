@@ -1,8 +1,17 @@
 * https://www.postgresql.org/docs/current/runtime-config-autovacuum.html
 * https://andreigridnev.com/blog/2016-04-01-analyze-reindex-vacuum-in-postgresql/
+* https://www.postgresql.org/docs/current/routine-vacuuming.html
+* https://www.postgresql.org/docs/current/sql-vacuum.html 
+* https://www.postgresql.org/docs/current/storage-vm.html
 ```
 VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 ```
+
+
+#### Autovacum
+Autovacuum is a background scheduler that runs `VACUUM` workers for each table. The scheduler process runs by default when PostgreSQL starts.
+ Autovacuum thresholds are configurable and are considered conservative by default. Thresholds can be tuned using various parameters.
+
 
 PostgreSQL database tables are auto-vacuumed by default when 20% of the rows plus 50 rows are inserted, updated, or deleted. Tables are auto-analyzed when a threshold is met for 10% of the rows plus 50 rows. For example, a table with 10000 rows is not auto-vacuumed until 2050 rows are inserted, updated, or deleted. That same table is auto-analyzed when 1050 rows are inserted, updated, or deleted. 
 
@@ -55,7 +64,7 @@ ALTER TABLE ebk.workload_cost SET (autovacuum_analyze_threshold = 1000);
 ```
 
 
-Autoanalyze
+#### Autoanalyze
 autoanalyze also uses two parameters that decide when autovacuum will also trigger an autoanalyze:
 * autovacuum_analyze_threshold: this has a default value of 50
 * autovacuum_analyze_scale_factor: this has a default value of 0.1
@@ -85,6 +94,16 @@ and table_and_columns is:
 
     table_name [ ( column_name [, ...] ) ]
 ```
+Example
+* `ANALYZE users;` collects statistics for users table.
+* `ANALYZE VERBOSE users;` does exactly the same plus prints progress messages.
+* `ANALYZE users (id, display_name);` collects statistics for id and display_name columns of users table.
+* `ANALYZE``; collects statistics for all table in the current database.
+
+Note that, in PostgreSQL, `ANALYZE` command **doesn't read or update indexes**. It deals only with table/column contents. It also doesn't block the table - other queries may read from the table while `ANALYZE` is running.
+
+
+
 #### SKIP_LOCKED
 Specifies that ANALYZE should not wait for any conflicting locks to be released when beginning work on a relation: if a relation cannot be locked immediately without waiting, the relation is skipped.
 
