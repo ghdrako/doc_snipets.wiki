@@ -4,13 +4,37 @@
 * https://cloud.google.com/solutions/optimizing-monitoring-troubleshooting-vacuum-operations-postgresql ( do pobrania pdf)
 * https://www.depesz.com/2022/03/13/is-my-autovacuum-configured-properly/#more-4059
 
+
+
+When you want to make sure row visibility is updated and space from dead tuples is reclaimed, you can perform a manual `VACUUM` operation. Optionally, include the `ANALYZE` keyword to update table statistics at the same time.
+
 VACUUM and ANALYZE can be executed concurrently
 ```
 VACUUM ANALYZE table1;
+VACUUM ( ANALYZE , VERBOSE) users;
 ```
+Running `VACUUM` on `psql ` and using the `vacuumdb` command have the same effect.
 
-Running `VACUUM` on psql and using the `vacuumdb` command have the same effect.
 
+New versions of PostgreSQL continue to add capabilities to Vacuum and Analyze. Version 11 added support for Vacuuming multiple tables at once. Version 12 added `SKIP_LOCKED` support, which skips locked tables
+
+```
+VACUUM (SKIP_LOCKED) trip_requests, trips;
+```
+```
+SELECT    
+schemaname,   
+relname,
+last_autoanalyze,   
+last_analyze   
+FROM  pg_stat_all_tables   
+WHERE  relname =  'vehicles' ;
+```
+Since PostgreSQL 13, parallel Vacuum workers can be configured
+```
+SET  MAX_PARALLEL_MAINTENANCE_WORKERS=4;    
+VACUUM (PARALLEL 4, VERBOSE) users;
+```
 By default, autovacuum is enabled and will perform VACUUM and ANALYZE operations on tables in the database that have a lot of unused space.
 
 Vacuuming detects dead tuples based on the **database horizon**.
