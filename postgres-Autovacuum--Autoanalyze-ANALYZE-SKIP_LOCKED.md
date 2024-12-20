@@ -134,6 +134,7 @@ Note that, in PostgreSQL, `ANALYZE` command **doesn't read or update indexes**. 
 
 
 #### SKIP_LOCKED
+* https://paquier.xyz/postgresql-2/postgres-12-vacuum-skip-locked/
 Specifies that ANALYZE should not wait for any conflicting locks to be released when beginning work on a relation: if a relation cannot be locked immediately without waiting, the relation is skipped.
 
 ```
