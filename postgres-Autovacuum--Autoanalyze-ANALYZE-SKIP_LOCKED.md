@@ -3,6 +3,7 @@
 * https://www.postgresql.org/docs/current/routine-vacuuming.html
 * https://www.postgresql.org/docs/current/sql-vacuum.html 
 * https://www.postgresql.org/docs/current/storage-vm.html
+* https://www.cybertec-postgresql.com/en/postgresql-autovacuum-insert-only-tables/
 ```
 VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 ```
