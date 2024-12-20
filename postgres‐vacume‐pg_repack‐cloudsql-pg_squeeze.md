@@ -5,6 +5,9 @@
 * https://notso.boringsql.com/posts/the-bloat-busters-pg-repack-pg-squeeze/
 
 #### pg_repack
+* https://reorg.github.io/pg_repack/
+* https://andyatkinson.com/blog/2021/09/28/pg-repack
+
 pg_repack works by creating a new copy of the table being processed, setting up triggers to replicate new data while it fills up with the existing data. An exclusive full table lock is required both at the start and finish of the process when swapping the old and new tables.
 
 pg_repack is very effective in reclaiming space and can work with all types of bloat. It's available out of the box both on Amazon RDS and Google Cloud SQL.
