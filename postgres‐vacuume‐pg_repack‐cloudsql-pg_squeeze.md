@@ -7,6 +7,7 @@
 #### pg_repack
 * https://reorg.github.io/pg_repack/
 * https://andyatkinson.com/blog/2021/09/28/pg-repack
+* https://www.percona.com/blog/pg_repack-rebuild-postgresql-database-objects-online
 
 pg_repack works by creating a new copy of the table being processed, setting up triggers to replicate new data while it fills up with the existing data. An exclusive full table lock is required both at the start and finish of the process when swapping the old and new tables.
 
@@ -28,6 +29,7 @@ REVOKE testuser FROM csuper1;
 ```
 
 #### pg_squeeze
+* https://www.cybertec-postgresql.com/en/products/pg_squeeze
 pg_squeeze is built differently then pg_repack, relying on logical decoding instead of triggers. Its main benefit is a lower impact on the host system during table rebuilding, improving availability and stability.
 
 Like pg_repack, pg_squeeze creates a new table and copies the existing data from the bloated table. Logical replication is involved in streaming changes from the original table to the newly created one in real-time. This allows the new table to stay up-to-date during the process without unnecessary impact on the regular operations performed on the bloated table. Thus, pg_squeeze significantly reduces the need for locking. The exclusive lock is needed only during the final phase of the operation, when the old table is swapped out for the new, optimized table. The duration of the exclusive lock can also be configured.
