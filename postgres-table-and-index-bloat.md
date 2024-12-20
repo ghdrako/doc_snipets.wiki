@@ -2,6 +2,11 @@
 * https://github.com/ioguix/pgsql-bloat-estimation/blob/master/btree/btree_bloat.sql
 * https://github.com/reorg/pg_repack
 * https://hakibenita.com/postgresql-unused-index-size
+* https://github.com/ioguix/pgsql-bloat-estimation
+* https://www.percona.com/blog/pg_repack-rebuild-postgresql-database-objects-online
+* https://www.percona.com/blog/pg_repack-rebuild-postgresql-database-objects-online
+* https://github.com/andyatkinson/pg_scripts/blob/main/top_updated_tables.sql
+* https://docs.crunchybridge.com/insights-metrics/bloat-and-vacuum#
 
 #### pgcompacttable
 * https://github.com/dataegret/pgcompacttable
