@@ -8,7 +8,5 @@
 It works by reordering tuples from the end of a table towards the front of a table, which allows the table size to shrink.
 
 #### reindex
-* https://reorg.github.io/pg_repack/
-* https://andyatkinson.com/blog/2021/09/28/pg-repack
-
+* https://github.com/ghdrako/doc_snipets/wiki/postgres%E2%80%90vacume%E2%80%90pg_repack%E2%80%90cloudsql-pg_squeeze/
 In PostgreSQL 12, `REINDEX` gained support for the `CONCURRENTLY`` option. This works similarly to how `pg_repack` does, but it’s native to PostgreSQL. By being native, it continues to receive improvements in newer versions.
