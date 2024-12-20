@@ -50,7 +50,7 @@ unschedule
 ------------
 t
 ```
-
+It isn’t possible for the job owner to alter a job they owned. To do that, use a workaround of altering the job id in a separate session while connected as the postgres superuser.
 #### Schedule a job
 ```
 SELECT cron.schedule_in_database(
