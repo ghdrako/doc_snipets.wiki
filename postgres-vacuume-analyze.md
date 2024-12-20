@@ -17,6 +17,7 @@ Running `VACUUM` on `psql ` and using the `vacuumdb` command have the same effec
 
 #### SKIP_LOKED
 * https://paquier.xyz/postgresql-2/postgres-12-vacuum-skip-locked/
+
 New versions of PostgreSQL continue to add capabilities to Vacuum and Analyze. Version 11 added support for Vacuuming multiple tables at once. Version 12 added `SKIP_LOCKED` support, which skips locked tables
 
 ```
@@ -34,6 +35,7 @@ WHERE  relname =  'vehicles' ;
 
 #### PARALLEL
 *  https://www.highgo.ca/2020/02/28/parallel-vacuum-in-upcoming-postgresql-13/
+
 Since PostgreSQL 13, parallel Vacuum workers can be configured
 ```
 SET  MAX_PARALLEL_MAINTENANCE_WORKERS=4;    
