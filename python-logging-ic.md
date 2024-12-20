@@ -1,3 +1,8 @@
+### ic
+* https://medium.com/python-in-plain-english/debugging-in-python-using-ic-instead-of-print-01d600286d85
+
+### logging
+
 * https://docs.python.org/3/library/logging.html.
 * http://mng.bz/E0pD
 
