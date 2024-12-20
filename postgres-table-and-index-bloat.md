@@ -11,4 +11,4 @@ It works by reordering tuples from the end of a table towards the front of a tab
 * https://reorg.github.io/pg_repack/
 * https://andyatkinson.com/blog/2021/09/28/pg-repack
 
-In PostgreSQL 12, `REINDEX`` gained support for the `CONCURRENTLY`` option. This works similarly to how `pg_repack` does, but it’s native to PostgreSQL. By being native, it continues to receive improvements in newer versions.
+In PostgreSQL 12, `REINDEX` gained support for the `CONCURRENTLY`` option. This works similarly to how `pg_repack` does, but it’s native to PostgreSQL. By being native, it continues to receive improvements in newer versions.
