@@ -39,3 +39,20 @@ chmod 644 client-cert.pem server-ca.pem
 nohup ./run.sh > debezium.log 2>&1 &
 ```
 
+
+#### PUBSUB sik Configuration
+* https://debezium.io/documentation/reference/stable/operations/debezium-server.html#_google_cloud_pubsub
+* https://debezium.io/documentation/reference/stable/connectors/postgresql.html
+
+#### Snapshot
+`snapshot.mode`:
+* initial (default) - never performs snapshots
+* always,
+* no_data,
+* when_needed - After the connector starts, it performs a snapshot only if it detects one of the following circumstances:
+  * It cannot detect any topic offsets.
+  * A previously recorded offset specifies a log position that is not available on the server.
+
+
+* configuration_based,
+* custom
