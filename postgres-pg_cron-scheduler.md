@@ -30,7 +30,7 @@ cron.timezone = 'CST'
 ```
 
 ```
-CREATE EXTENSION pg_cron;
+CREATE EXTENSION IF NOT EXIST pg_cron;
 ```
 ### Using
 ```
