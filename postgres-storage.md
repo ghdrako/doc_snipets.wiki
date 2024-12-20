@@ -66,6 +66,9 @@ select relname, relfilenode, reltoastrelid from pg_class where relname = 'author
 \d+ pg_toast.pg_toast_24581;
 select chunk_id, chunk_seq, length(chunk_data) from pg_toast.pg_toast_24581;
 ```
+#### Filfactor
+* https://www.cybertec-postgresql.com/en/postgresql-autovacuum-insert-only-tables/
+
 #### Logs
 ```
 # Verify the log directory and current log file
