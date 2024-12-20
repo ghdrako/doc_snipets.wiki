@@ -31,6 +31,14 @@ select relname,last_vacuum, last_autovacuum, last_analyze, vacuum_count, autovac
 
 individual thread’s cost_limit = autovacuum_vacuum_cost_limit / autovacuum_max_workers
 
+#### Autovacuum Database Parameters
+Parameter Name | Original Value | Tuned Value
+---- | ---- | ---- 
+autovacuum_vacuum_scale_factor | 0.2 | 0.01
+autovacuum_vacuum_cost_limit | 200 | 2000
+autovacuum_vacuum_cost_delay | 20ms | 2ms
+
+
 The cost of work done by an autovacuum thread is calculated using three parameters:
 * [vacuum_cost_page_hit](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-VACUUM-COST-PAGE-HIT): this has a default value of 1
 * [vacuum_cost_page_miss](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-VACUUM-COST-PAGE-MISS): this has a default value of 10
