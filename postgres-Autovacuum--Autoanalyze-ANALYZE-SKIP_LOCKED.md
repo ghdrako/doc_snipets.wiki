@@ -90,7 +90,8 @@ ALTER TABLE ebk.workload_cost SET (autovacuum_vacuum_threshold = 1000);
 ALTER TABLE ebk.workload_cost SET (autovacuum_analyze_scale_factor = 0.0);
 ALTER TABLE ebk.workload_cost SET (autovacuum_analyze_threshold = 1000);
 ```
-
+#### Autovacum insert-only tables
+* https://www.cybertec-postgresql.com/en/postgresql-autovacuum-insert-only-tables/
 
 #### Autoanalyze
 autoanalyze also uses two parameters that decide when autovacuum will also trigger an autoanalyze:
