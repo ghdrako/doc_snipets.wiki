@@ -1,3 +1,5 @@
+* https://nidhig631.medium.com/ctid-field-in-postgresql-d26977de7b58
+
 CTID” field in PostgreSQL which is equivalent to “ROWID” in Oracle.
 
 The “CTID” field is a field that exists in every PostgresSQL table, it is always unique for each and every record in the table. It denotes the Physical location of the data.
