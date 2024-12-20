@@ -400,3 +400,17 @@ WHERE
 ORDER BY
     n_live_tup DESC;
 ```
+
+#### Index deduplication
+* https://www.cybertec-postgresql.com/en/b-tree-index-deduplication/
+PostgreSQL 13 introduced index deduplication that helps remove nulls from indexes.
+
+UPDATE creates a new version of a table row, and each row version has to be indexed. Consequently, even a unique index can contain the same index entry multiple times. The new feature is useful for unique indexes because it reduces the index bloat that normally occurs if the same table row is updated frequently
+
+Deduplication results in a smaller index size for indexes with repeating entries. This saves disk space and, even more importantly, RAM when the index is cached in shared buffers. Scanning the index becomes faster, and index bloat is reduced.
+
+If you want to make use of the new feature after upgrading with pg_upgrade, you'll have to REINDEX promising indexes that contain many duplicate entries. Upgrading with pg_dumpall and restore or using logical replication rebuilds the index, and deduplication is automatically enabled.
+
+If you want to retain the old behavior, you can disable deduplication by setting `deduplicate_items = off` on the index.
+
+
