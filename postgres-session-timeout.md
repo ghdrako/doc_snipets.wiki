@@ -1,7 +1,8 @@
 * https://stackoverflow.com/questions/12391174/how-to-close-idle-connections-in-postgresql-automatically
 * https://postgresqlco.nf/doc/en/param/idle_session_timeout/
 * https://www.depesz.com/2021/01/12/waiting-for-postgresql-14-add-idle_session_timeout/
-1. From PostgreSQL v14 on, you can set the [idle_session_timeout](https://www.postgresql.org/docs/14/runtime-config-client.html#GUC-IDLE-SESSION-TIMEOUT) parameter to automatically disconnect client sessions that are idle.
+* https://www.enterprisedb.com/postgres-tutorials/how-monitor-postgresql-connections
+1. From PostgreSQL v14 on, you can set the [idle_session_timeout(https://www.postgresql.org/docs/14/runtime-config-client.html#GUC-IDLE-SESSION-TIMEOUT) parameter to automatically disconnect client sessions that are idle.
 ```
 SELECT * FROM pg_settings WHERE name = 'idle_session_timeout'  # zamyka sesjie bez tranzakcji idle po czasie np 10000 (10s)
 ```
