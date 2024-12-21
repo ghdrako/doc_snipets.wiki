@@ -14,7 +14,7 @@ SELECT * FROM pg_settings WHERE name = 'idle_in_transaction_session_timeout' # z
 https://api.pgxn.org/src/pg_timeout/pg_timeout-1.0.0/README.md
 This extension has been validated with PostgresSQL 9.5, 9.6, 10, 11 and 12
 
-3. use a cron job to look at when the connection was last active (see pg_stat_activity) and use pg_terminate_backend to kill old ones
+3. use a cron job to look at when the connection was last active (see pg_stat_activity) and use `pg_terminate_backend` to kill old ones
 
 * A connection is considered inactive if its state is either idle, idle in transaction, idle in transaction (aborted) or disabled.
 * A connection is considered old if its state stayed the same during more than 5 minutes.
