@@ -14,7 +14,7 @@ SELECT * FROM pg_settings WHERE name = 'idle_in_transaction_session_timeout' # z
 
 ```
 
-2. Up to PostgreSQL 13, you can use my extension [pg_timeout](https://www.pgxn.org/dist/pg_timeout/1.0.0).
+2. Up to PostgreSQL 13, you can use extension [pg_timeout](https://www.pgxn.org/dist/pg_timeout/1.0.0).
 https://api.pgxn.org/src/pg_timeout/pg_timeout-1.0.0/README.md
 This extension has been validated with PostgresSQL 9.5, 9.6, 10, 11 and 12
 
