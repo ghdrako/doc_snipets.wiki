@@ -77,3 +77,13 @@ printf '%s\n' "$upper1"
 # and save to file
 printf > file.txt '%s\n' "$upper1"
 ```
+#### replace the control character ^M with a linefeed
+```
+inputfile="controlm.csv" 
+removectrlmfile="removectrlmfile" 
+tr -s '\r' '\n' < $inputfile > $removectrlmfile
+```
+#### replace the current delimiter “,” with a different delimiter, such as a “|”
+```
+cat removectrlmfile |tr -s ',' '|' > pipedfile
+```
