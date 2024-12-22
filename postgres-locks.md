@@ -123,6 +123,8 @@ process A: COMMIT;
 ``` 
 Select for share prevented other processes from deleting the user, but does not prevent concurrent processes from selecting users. This is the major difference between select for share and select for update.
 
+The ``select for share prevents updates and deletes of rows, but doesn’t prevent other processes from acquiring a ``select for share``. On the other hand, ``select for update`` also blocks updates and deletes, but it also prevents other processes from acquiring a ``select for update`` lock.
+
 #### DDL locks and timout
 * https://xata.io/blog/migrations-and-exclusive-locks
 * https://joinhandshake.com/blog/our-team/postgresql-and-lock-queue/
