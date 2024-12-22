@@ -51,13 +51,13 @@ If transaction B is waiting to acquire the lock type that transaction A holds, B
 The pids for the backend processes are logged, including the statement holding a lock type and the statements waiting to acquire it.
 Some helpful lock parameters to set are `log_lock_waits` to on and setting a value for `deadlock_timeout` to gain visibility into locks or blocked queries. When these timeouts cause cancellations, the events and queries will be logged to `postgresql.log`.
 
-log_lock_waits (boolean) [#](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-LOCK-WAITS)
+`log_lock_waits` (boolean) [#](https://www.postgresql.org/docs/current/runtime-config-logging.html#GUC-LOG-LOCK-WAITS)
 Controls whether a log message is produced when a session waits longer than [deadlock_timeout](https://www.postgresql.org/docs/current/runtime-config-locks.html#GUC-DEADLOCK-TIMEOUT) to acquire a lock. This is useful in determining if lock waits are causing poor performance. The default is off. Only superusers and users with the appropriate SET privilege can change this setting.
 ```
 log_lock_waits = on:
 ```
 
-pgBadger organizes lock-related query information from your postgresql.log. The lock information is put into categories like “Most frequent waiting queries” and “Queries that waited the most,” which can help your investigations.Using it is straightforward; just run it and supply it with the path to your postgresql.log file.
+**pgBadger** organizes lock-related query information from your postgresql.log. The lock information is put into categories like “Most frequent waiting queries” and “Queries that waited the most,” which can help your investigations.Using it is straightforward; just run it and supply it with the path to your postgresql.log file.
 ```
 1 SELECT
 2 pg_stat_activity.pid, 
@@ -74,6 +74,24 @@ pgBadger organizes lock-related query information from your postgresql.log. The 
 13 ORDER BY age DESC LIMIT 10; 
 
 ```
+
+#### SELECT... FOR UPDATE SELECT... For SHARE
+* https://shiroyasha.io/selecting-for-share-and-update-in-postgresql.html
+This statement acquires a ROW SHARE LOCK lock Mode. Taking an exclusive lock on rows means that even reads, like other SELECT statements, are blocked. This is the most restrictive and potentially harmful lock type. Concurrent readers or modification statements will be in a waiting state for the SELECT...FOR UPDATE transaction to COMMIT or ROLLBACK and be blocked until that happens. The referenced rows from other tables are also locked.
+
+Sometimes, applications read data from the database, process the data, and save the result back in the database. This is a classic example where the select for update can provide additional safety.
+```
+BEGIN;
+SELECT * FROM purchases WHERE processed = false FOR UPDATE;
+-- * application is now processing the purchases *
+
+UPDATE purchases SET ...;
+COMMIT;
+```
+The `select ... for update` acquires a ROW SHARE LOCK on a table. This lock conflicts with the EXCLUSIVE lock needed for an update statement, and prevents any changes that could happen concurrently.
+
+`select ... for update nowait` - prevent blocking calls to our database. 
+
 
 #### DDL locks and timout
 * https://xata.io/blog/migrations-and-exclusive-locks
