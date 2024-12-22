@@ -13,6 +13,8 @@ PgCat is a multi-threaded proxy written in Rust using the [Tokio asynchronous ru
 ## PgBouncer
 * https://www.pgbouncer.org/
 * https://medium.com/swlh/pgbouncer-installation-configuration-and-use-cases-for-better-performance-1806316f3a22
+* https://www.pgbouncer.org/usage.html
+
 
 Pgbouncer is a single-threaded proxy written in C based on [libevent](https://libevent.org/).
 
