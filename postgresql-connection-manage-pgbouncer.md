@@ -20,6 +20,14 @@ Pgbouncer is a single-threaded proxy written in C based on [libevent](https://li
 
 pgbouncer is a PostgreSQL connection pooler. Any target application can be connected to pgbouncer as if it were a PostgreSQL server, and pgbouncer will create a connection to the actual server, or it will reuse one of its existing connections.
 
+Benefits
+* Your client connections may now exceed the configured max_connections value.
+* Connections can be held open, even if the database server is temporarily unavailable. Processing is delayed but not refused.
+* A connection pooler re-uses connections more efficiently and offers various pool_modes with different trade-offs. 
+* Besides performance, connection poolers can help with maintenance and upgrades, by holding connections open during cutovers.
+
+
+
 pgBouncer działa jako niezależny proxy po stronie klienta, który jest odpowiedzialny za zarządzanie połączeniami dla wielu klientów i aplikacji. Rożni sie to w porównaniu z bibliotekami używanymi wewnątrz aplikacji typu HikariCP dla java które służą do pulowania połączeń wewnątrz aplikacji. pgBouncer może działać jednocześnie z biblioteka do pulowania.
 
 It has a few modes of operation:
@@ -83,6 +91,10 @@ client_login_timeout = 60
 5. Start PgBouncer service
 ```
 systemctl start pgbouncer
+```
+6. Conect usi g pgboun er
+```
+psql -U owner -d testdb -p 6432
 ```
 
 The last part of the config is PgBouncer ``config/init file(pgbouncer.ini)``. There are some different types of authentication for PgBouncer.
