@@ -13,7 +13,7 @@ VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 Autovacuum can be thought of as the “garbage collection” process for PostgreSQL. 
 
 Autovacuum is a background scheduler that runs `VACUUM` workers for each table. The scheduler process runs by default when PostgreSQL starts.
- Autovacuum thresholds are configurable and are considered conservative by default. Thresholds can be tuned using various parameters.
+ Autovacuum thresholds are configurable and are considered conservative by default. Thresholds can be tuned using various parameters.. When Autovacuum runs a worker on a table, it uses a SHARE UPDATE EXCLUSIVE lock mode. This lock type is both an “exclusive” lock and a “shared” lock.Access for reads of the table is shared, while access for writes (like updates) is exclusive.
 
 
 PostgreSQL database tables are auto-vacuumed by default when 20% of the rows plus 50 rows are inserted, updated, or deleted. Tables are auto-analyzed when a threshold is met for 10% of the rows plus 50 rows. For example, a table with 10000 rows is not auto-vacuumed until 2050 rows are inserted, updated, or deleted. That same table is auto-analyzed when 1050 rows are inserted, updated, or deleted. 
