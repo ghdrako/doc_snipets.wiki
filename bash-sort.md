@@ -1,6 +1,21 @@
 * https://www.baeldung.com/linux/sort-command
 
+Option | Description
+---- | ----
+`-n`  | Numeric sort (ex: 10 sorts after 2), ignore blanks and tabs 
+`-r` | Reverse the order of sort 
+`-f` | Sort upper- and lowercase together 
+`+x` | Ignore fi rst x fi elds when sorting
+The sort `–r` command sorts the list of files in reverse chronological order. 
+The sort `–n` command sorts on numeric data and sort `–k` command sorts on a field.
 
+Example - displays the long listing of the files in a directory that are sorted increasing order based on their file size (5th column) 
+```
+ls –l | sort –k 5
+-rw-r--r-- 1 oswaldcampesato staff 12 Aug 15 13:55 test.txt 
+-rw-r--r-- 1 oswaldcampesato staff 29 Aug 15 13:55 data2.txt 
+-rw-r--r-- 1 oswaldcampesato staff 35 Aug 15 13:55 names.txt 
+```
 #### Sort by Number
 ```
 $ sort -n cities2.txt
@@ -11,6 +26,8 @@ $ sort -n cities2.txt
 8.18 New York City
 21.45 Beijing
 ```
+
+
 sort -n can help us to sort lines by decimal numbers. However, it cannot sort signed binary or hexadecimal numbers correctly.
 ####  Sort in Reverse Order
 ```
