@@ -36,7 +36,7 @@ Output:
 
 ```
 ### Join command
-The join command in UNIX is a command line utility for joining lines of two files on a common field. It can be used to join two files by selecting fields within the line and joining the files on them. The result is written to standard output.
+The join command in UNIX is a command line utility for joining lines of two files on a common field. It can be used to join two files by selecting fields within the line and joining the files on them. The result is written to standard output.The files to be joined should be sorted according to the tagged field for the matchups to work properly.
 
 Syntax:
 ```
