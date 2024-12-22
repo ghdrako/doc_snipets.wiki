@@ -77,7 +77,7 @@ log_lock_waits = on:
 
 #### SELECT... FOR UPDATE SELECT... For SHARE
 * https://shiroyasha.io/selecting-for-share-and-update-in-postgresql.html
-This statement acquires a ROW SHARE LOCK lock Mode. Taking an exclusive lock on rows means that even reads, like other SELECT statements, are blocked. This is the most restrictive and potentially harmful lock type. Concurrent readers or modification statements will be in a waiting state for the SELECT...FOR UPDATE transaction to COMMIT or ROLLBACK and be blocked until that happens. The referenced rows from other tables are also locked.
+This statement acquires a ROW SHARE LOCK lock Mode. Taking an exclusive lock on rows means that even reads, like other SELECT statements, are blocked. This is the most restrictive and potentially harmful lock type. Concurrent readers or modification statements will be in a waiting state for the SELECT...FOR UPDATE transaction to COMMIT or ROLLBACK and be blocked until that happens. **The referenced rows from other tables are also locked.**
 
 Sometimes, applications read data from the database, process the data, and save the result back in the database. This is a classic example where the select for update can provide additional safety.
 ```
@@ -90,8 +90,38 @@ COMMIT;
 ```
 The `select ... for update` acquires a ROW SHARE LOCK on a table. This lock conflicts with the EXCLUSIVE lock needed for an update statement, and prevents any changes that could happen concurrently.
 
-`select ... for update nowait` - prevent blocking calls to our database. 
+`select ... for update nowait` - prevent blocking calls to our database. With `NOWAIT` keyword, the statement won’t wait if it can’t acquire the lock immediately. 
 
+
+The ``select ... for update skip locked`` is a statement that allows you to query rows that have no locks. 
+```
+process A: SELECT * FROM purchases
+process A:   WHERE processed = false FOR UPDATE SKIP LOCKED;
+process B: SELECT * FROM purchases
+process B:   WHERE created_at < now()::date - interval '1w';
+process B:   FOR UPDATE SKIP LOCKED;
+-- process A selects and locks all unprocess rows
+-- process B selects all non locked purchases older than a week
+
+process A: UPDATE purchases SET ...;
+process B: UPDATE purchases SET ...;
+```
+Both Process A and Process B can process data concurrently.
+
+A weaker form of select for update is the select for share query. It is an ideal for ensuring referential integrity when creating child records for a parent.
+
+Other processes could delete the user in the moments between selecting the user and inserting the purchase:
+```
+process A: BEGIN;
+process A: SELECT * FROM users WHERE id = 1 FOR SHARE;
+process B: DELETE FROM users WHERE id = 1;
+-- process B blocks and must wait for process A to finish
+
+process A: INSERT INTO purchases (id, user_id) VALUES (1, 1);
+process A: COMMIT;
+-- process B now unblocks and deletes the user
+``` 
+Select for share prevented other processes from deleting the user, but does not prevent concurrent processes from selecting users. This is the major difference between select for share and select for update.
 
 #### DDL locks and timout
 * https://xata.io/blog/migrations-and-exclusive-locks
