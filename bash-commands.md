@@ -1,6 +1,27 @@
 #### fold
+fold command enables you to display a set of lines with a fixed column width
 cat longfile2.txt |fold -45  # “fold” the contents of longfile2.txt into lines whose length is 45 
                              # zawija tekts w linie o dl 45 znakow
+
+```
+x="aa bb cc d e f g h i j kk ll mm nnn" 
+echo $x |fold -10 
+
+aa bb cc d
+e f g h i 
+j kk ll m 
+m nn
+```
+
+```
+x="The quick brown fox jumps over the fat lazy dog." 
+echo $x |fold -10
+The quick 
+brown fox 
+jumps over
+ the fat l
+ azy dog.
+```
 
 
 #### declare
