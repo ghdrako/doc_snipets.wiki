@@ -32,6 +32,10 @@ Benefits
 
 pgBouncer działa jako niezależny proxy po stronie klienta, który jest odpowiedzialny za zarządzanie połączeniami dla wielu klientów i aplikacji. Rożni sie to w porównaniu z bibliotekami używanymi wewnątrz aplikacji typu HikariCP dla java które służą do pulowania połączeń wewnątrz aplikacji. pgBouncer może działać jednocześnie z biblioteka do pulowania.
 
+
+#### Pool modes
+The pool mode specifies how a server connection may be re-used by clients.
+
 It has a few modes of operation:
 * Session pooling: A connection is assigned when a client opens a connection and unassigned when the client closes it.
 * Transaction pooling: Connections are assigned only for the duration of a transaction, and may be shared around them. This comes with a limitation that applications cannot use features that change the “global” state of a connection like SET, LISTEN/NOTIFY, or prepared statements [4](https://brandur.org/postgres-connections#footnote-4).
