@@ -125,6 +125,12 @@ Select for share prevented other processes from deleting the user, but does not 
 
 The ``select for share prevents updates and deletes of rows, but doesn’t prevent other processes from acquiring a ``select for share``. On the other hand, ``select for update`` also blocks updates and deletes, but it also prevents other processes from acquiring a ``select for update`` lock.
 
+There are two more locking clauses in PostgreSQL introduces from version 9.3. The select for no key updates and select for key share.
+
+The select for no key updates behaves similarly to the select for update locking clause but it does not block the select for share. It is ideal if you are performing processing on the rows but don’t want to block the creation of child records.
+
+The select key share is the weakest form of the with lock clause, and behaves similarly to the select for share locking clause. It prevents the deletion of the rows, but unlike select for share it does not prevent updates to the rows that do not modify key values.
+
 #### DDL locks and timout
 * https://xata.io/blog/migrations-and-exclusive-locks
 * https://joinhandshake.com/blog/our-team/postgresql-and-lock-queue/
