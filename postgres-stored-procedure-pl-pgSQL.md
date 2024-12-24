@@ -793,6 +793,17 @@ EXECUTE format('SELECT count(*) FROM %I '
    USING checked_user, checked_date;
 ```
 #### Cursors
+CURSOR objects are declared, given a name, and used within a transaction. A CURSOR object persists as long as the transaction is open. One immediate risk you may notice is keeping long-lived transactions that could possibly block other operations.
+Once a cursor has been declared and named, the FETCH command is used to fetch a set of items in a specified “direction.”
+```
+BEGIN ;   
+DECLARE  users_cursor  CURSOR   FOR   SELECT  *  FROM  users  ORDER   BY  id  ASC ;   
+FETCH  FORWARD 100  FROM  users_cursor;   
+FETCH  FORWARD 100  FROM  users_cursor;   
+COMMIT 
+```
+COMMIT ;The first batch id range is from 1 to 100. Running the same FETCH command again starts from where the last statement left off, meaning the next batch is from 101 to 200. Notice how the query orders the results by id in ascending order. You don’t need to calculate any offsets yourself.
+
 PL/pgSQL supports cursors, which are a mechanism for traversing through the records of a result set.
 
 ##### Implicit cursor
