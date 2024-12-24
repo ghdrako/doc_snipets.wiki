@@ -793,7 +793,9 @@ EXECUTE format('SELECT count(*) FROM %I '
    USING checked_user, checked_date;
 ```
 #### Cursors
+
 CURSOR objects are declared, given a name, and used within a transaction. A CURSOR object persists as long as the transaction is open. One immediate risk you may notice is keeping long-lived transactions that could possibly block other operations.
+ 
 Once a cursor has been declared and named, the FETCH command is used to fetch a set of items in a specified “direction.”
 ```
 BEGIN ;   
@@ -802,7 +804,22 @@ FETCH  FORWARD 100  FROM  users_cursor;
 FETCH  FORWARD 100  FROM  users_cursor;   
 COMMIT 
 ```
-COMMIT ;The first batch id range is from 1 to 100. Running the same FETCH command again starts from where the last statement left off, meaning the next batch is from 101 to 200. Notice how the query orders the results by id in ascending order. You don’t need to calculate any offsets yourself.
+The first batch id range is from 1 to 100. Running the same FETCH command again starts from where the last statement left off, meaning the next batch is from 101 to 200. Notice how the query orders the results by id in ascending order. You don’t need to calculate any offsets yourself.
+
+Cursor allows you to fetch the result rows one by one. A cursor marks a position within a result set. Cursors are particularly useful in procedural code on the client or in the database, because they allow you to loop through the query results. 
+
+``` 
+DECLARE name [ BINARY ] [ ASENSITIVE | INSENSITIVE ] [ [ NO ] SCROLL ]
+    CURSOR [ { WITH | WITHOUT } HOLD ] FOR query
+```
+
+* ``BINARY`` - will fetch the results in the internal binary format, which may be useful if you want to read bytea columns and avoid the overhead of escaping them as strings
+* ``SCROLL`` - means that you can move the cursor position backwards to fetch the same rows several times
+* ``WITH HOLD`` - creates a cursor that is not automatically closed at the end of a transaction
+* ``ASENSITIVE`` and ``INSENSITIVE` ` are redundant in PostgreSQL and are there for SQL standard compatibility
+There is also an SQL statement ``FETCH`` that is more powerful than its PL/pgSQL equivalent, in that it can fetch more than one row at a time. Like PL/pgSQL, SQL also has a ``MOVE`` statement that moves the cursor position without retrieving rows.
+
+SQL cursors are closed with the ``CLOSE`` statement, or by the end of the transaction.
 
 PL/pgSQL supports cursors, which are a mechanism for traversing through the records of a result set.
 
