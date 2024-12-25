@@ -1,3 +1,6 @@
+* https://github.com/ghdrako/doc_snipets/wiki/bash-script-handling-arguments-parameters
+
+
 ### gengetops
 * https://www.gnu.org/software/gengetopt/gengetopt.html
 
