@@ -1,6 +1,6 @@
 ### Reading Input from Files:
 Bash scripts can read data from files using commands like `cat, read, or <`.
-*  Example using cat:
+*  Example using ``cat``:
 ```
 filename: read_file_example.sh
 filename="example.txt"
@@ -8,7 +8,7 @@ while IFS= read -r line; do
 echo "Line read from file: $line"
 done < "$filename"
 ```
-*  Example using read:
+*  Example using ``read``:
 ```
 filename: read_file_example.sh
 filename="example.txt"
@@ -42,30 +42,30 @@ done
 ```
 #### Reading Specific Columns from Input
 For structured data, awk or cut commands are useful for extracting specific columns.
-*  Example using awk:
+*  Example using ``awk``:
 ```
 filename: extract_column.sh
 cat data.csv | awk -F',' '{print $2}'
 ```
-*  Example using cut:
+*  Example using ``cut``:
 ```
 filename: extract_column.sh
 cut -d',' -f2 data.csv
 ```
 #### Processing Input with sed and grep
-sed and grep are powerful tools for manipulating and filtering text in input streams.
-*  Example using sed:
+``sed`` and ``grep`` are powerful tools for manipulating and filtering text in input streams.
+*  Example using ``sed``:
 ```
 filename: sed_example.sh
 cat data.txt | sed 's/old/new/g'
 ```
-*  Example using grep:
+*  Example using ``grep``:
 ```
 filename: grep_example.sh
 cat log.txt | grep "error"
 ```
 #### Redirecting Output to Files
-Output from scripts can be redirected to files using > or >> operators.
+Output from scripts can be redirected to files using ``>`` or >>`` operators.
 *  Example:
 ```
 filename: output_to_file.sh
@@ -81,7 +81,7 @@ echo "Processing file: $file"
 done
 ```
 #### Interacting with User Input
-Scripts can prompt users for input using the read command.
+Scripts can prompt users for input using the ``read`` command.
 *  Example:
 ```
 filename: user_input.sh
@@ -90,7 +90,7 @@ read username
 echo "Hello, $username!"
 ```
 #### Handling Binary Input
-Binary input, such as images or executables, can be read using commands like hexdump or od.
+Binary input, such as images or executables, can be read using commands like ``hexdump`` or ``od``.
 *  Example:
 ```
 filename: hexdump_example.sh
