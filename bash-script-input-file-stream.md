@@ -80,3 +80,19 @@ for file in .txt; do
 echo "Processing file: $file"
 done
 ```
+#### Interacting with User Input
+Scripts can prompt users for input using the read command.
+*  Example:
+```
+filename: user_input.sh
+echo "Enter your name:"
+read username
+echo "Hello, $username!"
+```
+#### Handling Binary Input
+Binary input, such as images or executables, can be read using commands like hexdump or od.
+*  Example:
+```
+filename: hexdump_example.sh
+hexdump -C binary_file.bin
+```
