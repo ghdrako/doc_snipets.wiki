@@ -1,3 +1,5 @@
+* https://github.com/ghdrako/doc_snipets/wiki/bash-script-options-arguments-param-getopts
+
 ### $@
 "$@" variable in Bash scripting allows you to safely pass all the
 arguments provided to a script. It preserves the integrity of spaces and
