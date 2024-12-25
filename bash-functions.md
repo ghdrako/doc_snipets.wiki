@@ -109,6 +109,11 @@ echo "After executing function: var1: $var1, var2: $var2"
 ```
 
 
+#### Dynamic Scoping 
+If you declare a local variable in a function and then that function calls another function, the second function will see the first func‐ tion’s local variable and not the global variable of the same name.
+If you call that second function from the main part of your script, it will see (and use) the global variable. Welcome to the dangers of dynamic scoping, another reason to keep your scripts simple and well documented.
+
+
 ### Return Values
 * https://www.linuxjournal.com/content/return-values-bash-functions
 
