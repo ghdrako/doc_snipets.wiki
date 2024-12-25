@@ -1,3 +1,22 @@
+Function libraries are external files containing reusable functions, enhancing code organization.
+
+Example library.sh
+```
+
+say_hello() {
+echo "Hello, $1!"
+}
+```
+
+main_script.sh 
+```
+# Include the library 
+source library.sh
+
+# Use the function from the library
+say_hello "Alice"
+```
+
 Example 
 ```
 #!/bin/bash
