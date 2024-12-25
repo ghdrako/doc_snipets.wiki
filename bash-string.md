@@ -13,7 +13,11 @@ echo ${VariableName}
 VariableName=value
 echo "$VariableName"
 ```
-
+#### Quoting
+*  Single Quotes: Preserve the literal value of each character within the quotes.
+``single_quoted='This is $variable'``
+*  Double Quotes: Allow variable substitution and interpret special characters.
+``double_quoted="This is $variable"``
 #### String length
 String Length: Determine the length of a string using `${variable}`.
 ```
