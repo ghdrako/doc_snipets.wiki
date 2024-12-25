@@ -3,6 +3,31 @@
 * https://www.tldp.org/LDP/abs/html/functions.html
 * http://mywiki.wooledge.org/BashGuide/Functions
 
+
+#### Syntax
+```
+function_name() {
+code inside the function
+parameters can be accessed as $1, $2, ...
+return statement can be used to send a value back
+}
+# Call the function
+function_name arg1 arg2
+```
+#### Parameters and Return Values
+*  Parameters: Functions can take parameters, which are accessed within the function as $1, $2, and so on.
+*  Return Values: Use the return statement to send a value back from a function.
+```
+add() {
+local sum=$(( $1 + $2 ))
+echo $sum
+}
+result=$(add 5 3)
+echo "The sum is $result"
+```
+
+
+
 As with a bash keyword or builtin, with function the shell **doesn’t need to create a separate process to run the function**. That
 makes a function **more efficient ** than calling a separate command binary or shell script.
 
