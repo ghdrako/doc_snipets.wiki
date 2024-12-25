@@ -278,7 +278,7 @@ print_items "${my_items[@]}"
 ```
 Note: It’s essential to pass arrays with `"${array_name[@]}"` syntax
 (including quotes and [@]) to preserve any elements containing spaces.
-```
+
 
 
 Show all arguments
