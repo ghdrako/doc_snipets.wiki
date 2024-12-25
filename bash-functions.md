@@ -115,6 +115,12 @@ echo "After executing function: var1: $var1, var2: $var2"
 
 Bash functions, unlike functions in most programming languages do not allow you to return a value to the caller. When a bash function ends its return value is its status: zero for success, non-zero for failure. To return values, you can set a global variable with the result, or use command substitution, or you can pass in the name of a variable to use as the result variable.
 
+The return value from bash functions is really just an exit status, the value that you can check using ``$?`` after calling the function. It actually returns the exit status of the last command executed in the function.
+
+There are two typical approaches to get any useful results back from a bash function:
+* One way is to treat the function just like you would any shell script—have its output be the return values. You might pipe that output into the next part of your script that needs the results from the function, or you might capture that output using $() notation. The $() will run the function in a subshell and you can assign the result (the function’s output) to a variable, and then use that variable on another command line.
+* Another way to return results from a function in a shell script is to use something not available to an external script—global variables. 
+
 
 The return value from bash functions is really just an exit status, the value that you can check using ``$?`` after calling the function.
 It actually returns the exit status of the last command executed in the function.
@@ -173,6 +179,17 @@ echo func_result
 #Output:
 #some result
 ```
+```
+function Summer 
+{  
+  local -i i  # or declare -i i to declare i as an integer value, avoiding conversions to/from string.
+  SUM=0  
+  for((i=0; i<$1; i++)) {  
+    let SUM+=i;
+  } 
+}
+```
+
 #### function that accepts a variable name as part of its command line and then set that variable to the result of the function
 ```
 function myfunc()
