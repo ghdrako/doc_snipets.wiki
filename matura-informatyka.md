@@ -1,3 +1,5 @@
+* https://kandydaci.usz.edu.pl/kursy-maturalne/
+* https://navoica.pl/
 ### Matmatyka
 * https://maturapodklucz.pl/static/NajtrudniejszeZadana.pdf
 ### Informatyka
