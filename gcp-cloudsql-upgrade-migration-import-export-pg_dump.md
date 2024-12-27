@@ -110,12 +110,23 @@ gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME/sqldumpfile.gz \
 --database=DATABASE_NAME \
 --offload
 ```
+Flag | Description
+---- | ------------
+`--async` | Return immediately, without waiting for the operation in progress to complete. 
+`--offload` | reduces strain on source instances and allows other operations to be performed while the export is in progress. 
+`--parallel` | Perform a parallel export
+`--threads=THREADS` | Specifies the number of threads to use for the parallel export. Use with `--parallel`
+
 * [gcloud sql import csv ](https://cloud.google.com/sdk/gcloud/reference/sql/import/sql)
 ```
 gcloud sql import sql INSTANCE_NAME  gs://BUCKET_NAME/IMPORT_FILE_NAME \
 --database=DATABASE_NAME
 ```
-
+Flag | Description
+---- | ------------
+`--async` | Return immediately, without waiting for the operation in progress to complete. 
+`--parallel` | Perform a parallel export
+`--threads=THREADS` | Specifies the number of threads to use for the parallel export. Use with `--parallel`
 
 
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
