@@ -89,3 +89,49 @@ It will typically include the following steps:
   > docker push akdevops/hit_counter
   >````
 9. Click on Build Now from the menu on the left.
+
+#### Credential
+ Information stored in 
+Jenkins in the form of credentials can be shared among different Jenkins 
+jobs as well. You do not need to specify username-passwords or private 
+keys in the pipeline code in the human readable text. Each credential entry 
+must have a unique Credentials ID. With this Credentials ID, you can use 
+the stored authentication information in your Jenkins jobs.
+
+Authentication techniques are mainly used:
+ * Basic authentication
+ * SSH authentication
+ * API token
+ * Certificate
+
+ The Jenkins Credentials plugin allows you to create credentials of 
+different types in order to store the required authentication information. 
+Once the credential entry has been created, you can refer to it by using the 
+Credentials ID in the Jenkins job/pipeline with the help of the Credentials 
+Binding plugin.
+
+Scope defines where a particular credentials entry is available for usage. 
+There are two types of scope:
+* Global: A credential defined with Global scope is available for use in all Jenkins jobs created, as well as to the Jenkins server that works as a system.
+* System: A credential defined with System scope is available only to the Jenkins instance to perform system administration functions like email authentication, agent connections, etc. This credential is not available for use in Jenkins jobs. 
+
+Domain is a way to group credentials used to access similar systems. By default, credential entries are created in the default domain. When you create in example a domain called “GitLab Credentials” and place the three credential entries under that domain. Now when you will configure access to your code repository from GitLab, you will only see the three credential entries instead of all other. Choosing the right one would be easy in 
+that case.
+
+Provider:
+* Jenkins Credentials Provider: This provider will provide credentials from the Jenkins root and will allow you to create Global and System types of credentials in Jenkins (default domain), as well as specific domains (non-default). Global types of credentials are provided to all jobs from all users.
+* User Credentials Provider: Credentials created in the User Credentials Provider are only available to the jobs created and triggered by the user who created the credential.  If I log out and back in as a different user, I will not see the credentials I just created.
+
+
+##### Manage user in Jenkins - Role-based Authorization Strategy plugin
+After installing the plugin, go to the Manage Jenkins ➤ Configure Global 
+Security link. This will open the Configure Global Security page. You will 
+see the Role-Based Strategy option under the Authorization section.
+![obraz](https://github.com/user-attachments/assets/c3d57620-5504-428f-91f2-620c5ffd14b8)
+![obraz](https://github.com/user-attachments/assets/23a45050-6d8b-4253-9abd-d91478b01589)
+![obraz](https://github.com/user-attachments/assets/690a7c73-de95-4b56-8245-aef3b470371d)
+![obraz](https://github.com/user-attachments/assets/73f7f997-3d07-48c0-81aa-2eda58620b5a)
+
+
+
+
