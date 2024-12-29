@@ -19,7 +19,7 @@ The ``–n`` option suppresses all output, and the ``p`` option prints the
 matching line. If you omit the ``–n`` option, then every line is printed, and
 the ``p`` option causes the matching line to be printed again.
 ```
-sed –n ̎/123/,/five/p̎ numbers.txt # match two patterns and print everything between the lines that match
+sed –n '/123/,/five/p' numbers.txt # match two patterns and print everything between the lines that match
 ```
 
 #### SUBSTITUTING STRING PATTERNS
@@ -33,7 +33,9 @@ s/old/new/
 x=abc
 echo $x |sed s/abc/def/
 ```
-
+* `g` - substitute EVERY occurence
+* `p` - PRINT, typically used in conjunction with -n(don't print)
+* `w file` - write to separate output file 
 ```
 $ echo abcdefabc |sed s/abc//
 defabc
@@ -63,7 +65,7 @@ sed '/ERROR/,/WARNING/ s/required/urgent/' data.txt
 ```
 sed '/^INFO/d' data.txt
 ```
-* d is for delete: The address /^INFO/ matches lines starting with ‘INFO’
+* `d` is for delete: The address /^INFO/ matches lines starting with ‘INFO’
 * Output: Our ‘INFO’ line vanishes; error messages remain.
 
 #### Line Numbers:
