@@ -363,3 +363,19 @@ Delete string +N next lines
 ```
 sed '/start/,+4d' /path/to/file
 ```
+
+
+
+```
+file.txt:
+This is first line of text.
+This is second line of text.
+This is third line of text.
+This is fouth line of text.
+This is fifth line of text.
+
+sed '/first/{N; s/\n/ /}}' file.txt
+This is first line of text. This is second line of text.
+This is third line of text.
+This is fouth line of text.
+This is fifth line of text.
