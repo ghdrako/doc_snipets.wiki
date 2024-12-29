@@ -1,5 +1,14 @@
 https://www.postgresql.org/docs/current/functions-window.html Learn
 
+Name | Description
+---- | -------
+`ROW_NUMBER` | Number the current row within its partition starting from 1.
+`DENSE_RANK` | Rank the current row within its partition without gaps.
+`RANK` | Rank the current row within its partition with gaps.
+`LAG` | Return a value evaluated at the row that is at a specified physical offset row before the current row within the partition.
+`LEAD` | Return a value evaluated at the row that is offset rows after the current row within the partition.
+`NTILE` | Divide rows in a partition as equally as possible and assign each row an integer starting from 1 to theargument value.
+
 
 #### Window Frame
 ```
