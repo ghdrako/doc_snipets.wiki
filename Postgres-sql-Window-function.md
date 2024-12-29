@@ -13,9 +13,10 @@ Name | Description
 
 ```
 ROW_NUMBER() OVER(
-  PARTITION BY column_1, column_2 -- This states how you want to split your data into windows. It can be split according to one or more columns. This is optional. If excluded, the window is
-the entire table.
-  ORDER BY column_3, column_4
+  PARTITION BY column_1, column_2 -- This states how you want to split your data into windows. It can be split according to one or more columns.
+                                  -- This is optional. If excluded, the window is the entire table.
+  ORDER BY column_3, column_4     -- This states how each window should be sorted before the function is applied.
+                                  -- This is optional in MySQL, PostgreSQL, and SQLite. It is required in Oracle and SQL Server.
 )
 ```
 
