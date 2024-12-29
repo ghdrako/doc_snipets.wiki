@@ -1,5 +1,7 @@
 https://www.postgresql.org/docs/current/functions-window.html Learn
 
+
+#### Usefull statistic functions
 Name | Description
 ---- | -------
 `ROW_NUMBER` | Number the current row within its partition starting from 1.
