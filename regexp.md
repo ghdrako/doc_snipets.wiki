@@ -11,3 +11,10 @@ Regexp | Description
 `\ `    | Escape character 
 `|`    | Boolean OR
 `()`   | Expresion Grouping 
+
+Examples
+```
+sed -n '/l[eio]ft/p' file.txt
+sed -n '/.ing/p' file.txt
+sed -i 's/[nN][oO][wW]/Presently/' file.txt
+```
