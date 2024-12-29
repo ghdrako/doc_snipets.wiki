@@ -1,1 +1,30 @@
 https://www.postgresql.org/docs/current/functions-window.html Learn
+
+
+#### Window Frame
+```
+SELECT 
+  {columns},
+  {window_func} OVER (
+    PARTITION BY {partition_key} 
+    ORDER BY {order_key} 
+    {rangeorrows} BETWEEN {frame_start} AND {frame_end}
+  )
+FROM 
+  {table1};
+```
+* `{columns}` are the columns to retrieve from tables for the query, 
+* `{window_func}` is the window function you want to use, 
+* `{partition_key}` is the column or columns you want to partition on, 
+* `{order_key}` is the column or columns you want to order by, 
+* `{rangeorrows}` is either the `RANGE` keyword or the `ROWS` keyword, 
+* `{frame_start}` is a keyword indicating where to start the window frame, 
+* `{frame_end}` is a keyword indicating where to end the window frame, and 
+* `{table1}` is the table or joined tables you want to pull data from.
+
+*  {frame_start} and {frame_end} can be one of the following values:
+  *  `UNBOUNDED PRECEDING`: A keyword that, when used for {frame_start}, refers to the first record of the partition.
+  *  `{offset} PRECEDING`: A keyword referring to {offset} (an integer) rows or ranges before the current row.
+  *  `CURRENT ROW`: Refers to the current row.
+  *  `{offset} FOLLOWING`: A keyword referring to {offset} (an integer) rows or ranges after the current row.
+  *  `UNBOUNDED FOLLOWING`: A keyword that, when used for {frame_end}, refers to the last record of the partition.
