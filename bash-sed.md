@@ -138,16 +138,16 @@ sed -i '1s;^;new line 1\nanother new line 2\n;' <file>
 ```
 ##### Remove Double Quote from a String
 
-Remove quotes from start and end of the string
+* Remove quotes from start and end of the string
 ```
 sed -e 's/^"//' -e 's/"$//' <<<"$var1"
 ```
-Remove Double Quote and Store Output in variable
+* Remove Double Quote and Store Output in variable
 ```
 var2=`sed -e 's/^"//' -e 's/"$//' <<<"$var1"`    #Save in another variable
 var1=`sed -e 's/^"//' -e 's/"$//' <<<"$var1"`    #Save in same variable
 ```
-Remove Double Quote and Store Output in file
+* Remove Double Quote and Store Output in file
 ```
 sed -e 's/^"//' -e 's/"$//' <<<"$var1" > out_var.txt
 ```
@@ -160,8 +160,7 @@ sed -i 's/abc/ABC/' myfile.txt
 sed -i '/deleteme/d' *
 ```
 
-Drop grep
-
+##### Drop grep
 Often grep and sed are used together. In all those cases grep can be dropped. For example
 ```
 grep "pattern" file | sed "s/abc/def/"
@@ -170,7 +169,7 @@ can be written as
 ```
 sed -n "/pattern/p; s/abc/def/"
 ```
-Grouping with sed
+##### Grouping with sed
 
 Always use single quotes!
 ```
@@ -186,15 +185,15 @@ to extract “some string” from “var=‘some string’”. Or if you don’t
 ```
 sed 's/.*var=.\([^"\x27]*\)..*/\1/'
 ```
-Conditional Replace with sed
+##### Conditional Replace with sed
 ```
 sed '/conditional pattern/{s/pattern/replacement/g}'
 ```
-Prefix files with a boilerplate using sed
+##### Prefix files with a boilerplate using sed
 ```
 sed -i '1s/^/# DO NOT TOUCH THIS FILE!\n\n/' *
 ```
-Removing Newlines with sed
+##### Removing Newlines with sed
 
 The only way to remove new line is this:
 ```
@@ -202,25 +201,25 @@ sed ':a;N;$!ba;s/\n//g' file
 ```
 Check out [this explanation](https://technotes.adelerhof.eu/Removing-newlines-with-sed) if you want to know why.
 
-Selecting Blocks
+##### Selecting Blocks
 ```
 sed '/first line/,/last line/!d' file
 ```
 
-Print a specific line from a file
+##### Print a specific line from a file
 ```
 sed -n 10p /path/to/file
 ```
-Remove a specific line from a file
+##### Remove a specific line from a file
 ```
 sed -i 10d /path/to/file
 # alternative (BSD): sed -i'' 10d /path/to/file
 ```
-Remove a range of lines from a file
+##### Remove a range of lines from a file
 ```
 sed -i <file> -re '<start>,<end>d'
 ```
-Replace newline(s) with a space
+##### Replace newline(s) with a space
 ```
 sed ':a;N;$!ba;s/\n/ /g' /path/to/file
 
