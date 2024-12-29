@@ -54,6 +54,8 @@ output if you use the terminal p (print) instruction:
 ```
 $ echo abcdefabc |sed -n s/abc//gp
 ```
+
+Wyswietlamy tylko linie w ktorych cos zostalo podmienione
 ```
 sed -n 's/good/bad; s/sentence/paragraph/p' sedFile.txt
 ```
