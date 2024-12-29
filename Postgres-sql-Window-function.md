@@ -11,6 +11,14 @@ Name | Description
 `LEAD` | Return a value evaluated at the row that is offset rows after the current row within the partition.
 `NTILE` | Divide rows in a partition as equally as possible and assign each row an integer starting from 1 to theargument value.
 
+```
+ROW_NUMBER() OVER(
+  PARTITION BY column_1, column_2
+  ORDER BY column_3, column_4
+)
+```
+
+
 
 #### Window Frame
 ```
