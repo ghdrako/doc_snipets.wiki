@@ -28,13 +28,14 @@ sed –n '/123/,/five/p' numbers.txt # match two patterns and print everything b
 s/old/new/
 ```
 
-
 ```
 x=abc
 echo $x |sed s/abc/def/
 ```
+
+
 * `g` - substitute EVERY occurence `/../../g`
-* `p` - PRINT, typically used in conjunction with -n(don't print)
+
 * `w file` - write to separate output file 
 * <num> - okresla dokladnie ktore wystapienie ma zostac podmienione np /.../.../2 - tylko drugie wystopienie w lini bedzie podmienionw
 ```
@@ -43,13 +44,20 @@ defabc
 $ echo abcdefabc |sed s/abc//g
 def
 ```
+
+* `p` - PRINT, typically used in conjunction with `-n`(don't print)
+
 Note that we are operating directly on the main stream with this
-command, as we are not using the -n tag. You can also suppress the
-main stream with -n and print the substitution, achieving the same
+command, as we are not using the `-n` tag. You can also suppress the
+main stream with `-n` and print the substitution, achieving the same
 output if you use the terminal p (print) instruction:
 ```
 $ echo abcdefabc |sed -n s/abc//gp
 ```
+```
+sed -n 's/good/bad; s/sentence/paragraph/p' sedFile.txt
+```
+
 
 #### Addresses for Selective Editing
 ```
@@ -140,13 +148,13 @@ s/abc\(...\)ghi/\1/ # Back references
 
 /abc/{s/def/ghi)}   # Conditional replace
 ```
-Appending lines
+##### Appending lines
 ```
 aHallo                   # Append 'Hallo' after each line
 5 aHallo                 # Append 'Hallo' after line #5
 $ aHallo                 # Append 'Hallo' to end of file
 ```
-Prepending lines
+##### Prepending lines
 ```
 sed -i '1s;^;new line 1\nanother new line 2\n;' <file>
 ```
