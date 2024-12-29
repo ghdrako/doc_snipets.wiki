@@ -429,9 +429,9 @@ p;
 ![obraz](https://github.com/user-attachments/assets/374ba51a-23be-492b-9ce7-e64cf4d6085e)
 
 Finally, we can slide the pattern space window by using the d command at the end of the current read-cycle, followed by two invocations of the N command in the next read-cycle:
-`
+```
 d;
-`
+```
 ![obraz](https://github.com/user-attachments/assets/0cb2bf9d-216f-4c3b-a3d4-640f24ad9a2f)
 
 ```
