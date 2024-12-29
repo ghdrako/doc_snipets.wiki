@@ -6,8 +6,7 @@ Name | Description
 ---- | -------
 `ROW_NUMBER` | Number the current row within its partition starting from 1.
 `DENSE_RANK` | Rank the current row within its partition without gaps. Could also be used just as easily as RANK(), but it is defined as the rank of values, not the rank of rows.
-`RANK` | Rank the current row within its partition with gaps. Is defined as the rank of rows, not the rank of values. For example, if the 
-first two rows have a tie, the third row will get 3 from the RANK() function
+`RANK` | Rank the current row within its partition with gaps. Is defined as the rank of rows, not the rank of values. For example, if the first two rows have a tie, the third row will get 3 from the RANK() function
 `LAG` | Return a value evaluated at the row that is at a specified physical offset row before the current row within the partition.
 `LEAD` | Return a value evaluated at the row that is offset rows after the current row within the partition.
 `NTILE` | Divide rows in a partition as equally as possible and assign each row an integer starting from 1 to theargument value.
