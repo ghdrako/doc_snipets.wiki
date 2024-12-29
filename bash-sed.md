@@ -63,6 +63,7 @@ sed -n 's/good/bad; s/sentence/paragraph/p' sedFile.txt
 ##### Escape special characters
 ```
 sed 's/\/bin\/bash/\/bin\/zsh/' /etc/passwd
+sed 's!/bin/bash!/bin/zsh!' /etc/passwd
 ```
 
 
