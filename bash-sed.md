@@ -123,18 +123,20 @@ s/what/WHO/
 ```
 ##### Inserting 
 ```
-sed 'i\Line inserted at beggining` file.txt  
-sed '1i\Line inserted at beggining` file.txt  
-sed '4i\Line inserted after line nr 3` file.txt
+sed 'i\Line inserted at begining` file.txt  
+sed '1i\Line inserted at beggining (before line nr 1)` file.txt  
+sed '4i\Line inserted before line number 4` file.txt
 ```
 Multi-line insert
 sed '4i\
 Line A
 Line B' file.txt
 ```
-
-
-
+##### Appending
+```
+sed 'a\Line append at end` file.txt
+sed '4i\Line apppend after line number 4` file.txt
+```
 #### Numbered Replacements:
 ```
 sed 's/\([0-9]\{3\}\)-\([0-9]\{4\}\)/(\2) \1/' phone_data.txt
