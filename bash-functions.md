@@ -28,7 +28,7 @@ echo "The sum is $result"
 
 * `return` is essentially the same as exit code which range from **0 - 255**. If you return something biger then 255 in example 2300 value returned wil be 228!!!!
 
-````
+```
 func_return.sh:
 #/bin/bash
 fun1() {
