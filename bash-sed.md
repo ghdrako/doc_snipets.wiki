@@ -39,7 +39,7 @@ echo $x |sed s/abc/def/
 * `w file` - write to separate output file 
 * <num> - okresla dokladnie ktore wystapienie ma zostac podmienione np /.../.../2 - tylko drugie wystopienie w lini bedzie podmienionw
 
-#### ‘g’ Flag for Global Replace:
+##### ‘g’ Flag for Global Replace:
 ```
 sed 's/:/;/g' data.txt # Replaces *all* colons with semicolons in each line
 ```
@@ -49,7 +49,7 @@ defabc
 $ echo abcdefabc |sed s/abc//g
 def
 ```
-
+##### `p` - PRINT
 * `p` - PRINT, typically used in conjunction with `-n`(don't print)
 
 Note that we are operating directly on the main stream with this
