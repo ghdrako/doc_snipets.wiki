@@ -150,6 +150,29 @@ Line A\
 Line B' file.txt
 ```
 
+##### `r` Read From File ...
+In example append
+```
+extra.txt:
+Line to add
+
+file.txt
+Line1
+Line2
+Line3
+Line4
+
+sed '3r extra.txt' file.txt  # append after line 3
+Line1
+Line2
+Line3
+Line to add
+Line4
+
+
+``` 
+
+
 ##### Changing
 ```
 sed '4c\Line replace line number 4` file.txt
