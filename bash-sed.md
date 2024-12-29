@@ -150,7 +150,7 @@ Line A\
 Line B' file.txt
 ```
 
-##### `r` Read From File ...
+##### `r` Read From Extra File and Append
 In example append
 ```
 extra.txt:
@@ -168,7 +168,6 @@ Line2
 Line3
 Line to add
 Line4
-
 
 ``` 
 
