@@ -374,6 +374,9 @@ sed '/start/,+4d' /path/to/file
 ```
 
 
+### Multiline command
+* https://www.gnu.org/software/sed/manual/html_node/Multiline-techniques.html
+
 * `N` - append
 ```
 file.txt:
