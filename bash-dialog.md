@@ -1,3 +1,3 @@
 ```
-dialog --m msgbox "This is message box"
+dialog --msgbox "This is message box" 5 30
 ```
