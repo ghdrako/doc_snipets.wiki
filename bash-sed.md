@@ -146,6 +146,15 @@ Line A\
 Line B' file.txt
 ```
 
+##### Changing
+```
+sed '4c\Line replace line number 4` file.txt
+```
+##### Transform characters - yanke
+```
+sed 'y/abc/zyz/' file.txt  # a->x,b->y,c->z
+```
+
 #### Numbered Replacements:
 ```
 sed 's/\([0-9]\{3\}\)-\([0-9]\{4\}\)/(\2) \1/' phone_data.txt
