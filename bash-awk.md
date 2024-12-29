@@ -28,7 +28,16 @@ awk '{print "hello world"}'
 awk -F, '{print $3}'
 awk '{s+=$3} END {print s}' # sum numbers in 3rd column
 awk '{ lenght($0)>80 {print}'
+awk -F: '{print $0}' /etc/passwd # print enitre file
+awk -F: '{print $1}' /etc/passwd # print first column
 ```
+
+```
+# manipulating output - change column
+echo "This is the best test ever!" | gawk {$4=greatest}
+This is the greatest test ever!
+```
+
 ```
 # running accumulators for multiple types of things - how many processes each user has
 ps aux|awk '{count[$1]++} END { for (u in count) { print u, ": ", count[u]}}'
