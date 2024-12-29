@@ -89,7 +89,7 @@ done
 Then, a for loop iterates over all of the script's positional parameters. (Remember, for file is equivalent to for file in ``"$@"`` and both of them iterate over the full set of positional parameters.)
 
 ### Variables Scope
-Functions may also have local variables, declared with the ``local`` or ``declare`` keywords. This lets you do work without potentially overwriting important variables from the caller's namespace.
+Functions may also have local variables, declared with the ``local`` or ``declare`` keywords. This lets you do work **without potentially overwriting important variables from the caller's namespace**.
 ```
 #!/bin/bash
 count() {
