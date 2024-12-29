@@ -94,6 +94,9 @@ sed 'y/abc/XYZ/' data.txt # Replaces each 'a' -> 'X', 'b' -> 'Y', etc.
 * Backups First: sed -i.bak 's/foo/bar/g' my_file.txt is safer (creates my_file.txt.bak)
 #### Multi-Command ‘sed’ Scripts
 ```
+sed -e 's/good/bad; s/sentence/paragraph' sedFile.txt
+```
+```
 sed -e 's/ERROR/CRITICAL/g' \
 -e '/Code/d' data.txt
 ```
