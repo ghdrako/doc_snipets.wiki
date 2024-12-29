@@ -403,7 +403,9 @@ sed '/start/,+4d' /path/to/file
 
 
 ### Multiline command
+* https://www.baeldung.com/linux/sed-replace-multi-line-string
 * https://www.gnu.org/software/sed/manual/html_node/Multiline-techniques.html
+* https://www.thegeekstuff.com/2009/11/unix-sed-tutorial-multi-line-file-operation-with-6-practical-examples/
 
 Multiple lines can be processed as one buffer using the `D,G,H,N,P`. They are similar to their lowercase counterparts (`d,g, h,n,p`), except that these commands append or subtract data while respecting embedded newlines - allowing adding and removing lines from the pattern and hold spaces
 
