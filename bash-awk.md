@@ -31,6 +31,21 @@ awk '{ lenght($0)>80 {print}'
 awk -F: '{print $0}' /etc/passwd # print enitre file
 awk -F: '{print $1}' /etc/passwd # print first column
 ```
+```
+awk_scritp.awk:
+NR>2 {print $1 " use a " $7}
+awk -F: -f awk_script.awk /etc/passwd
+```
+```
+awk_scritp.awk:
+NR>2 {
+var1 = " use a "
+print $1 var1 $7
+}
+awk -F: -f awk_script.awk /etc/passwd
+```
+
+
 
 ```
 # manipulating output - change column
