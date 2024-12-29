@@ -76,7 +76,9 @@ FILENAME | | name of the file that awk is currently reading
 FNR | | current record number in the current file
 NF | | the number of fields in the current input record
 NR | | the number of input records awk has processed since the beginning of the program’s execution
-
+$0 | | entire string
+$1 ...$n | | specific filed in string separated by FS
+ 
 Print a blank line after each line of a file by changing the ORS, from default of one newline to two newlines
 ```
 $ cat columns.txt | awk  BEGIN { ORS = \n\n } ; { print $0  } 
