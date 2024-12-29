@@ -16,5 +16,5 @@ Examples
 ```
 sed -n '/l[eio]ft/p' file.txt
 sed -n '/.ing/p' file.txt
-sed -i 's/[nN][oO][wW]/Presently/' file.txt
+sed -i 's/[nN][oO][wW]/Presently/' file.txt  # change file in-place
 ```
