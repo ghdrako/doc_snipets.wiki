@@ -486,3 +486,29 @@ command | Description
 `g` | copies hold space to pattern space 
 `G` | append hold space to pattern space
 `x` | exchanges content of pattern and hold space
+
+```
+file.txt:
+This is first line of text.
+This is second line of text.
+This is third line of text.
+This is fouth line of text.
+This is fifth line of text.
+
+sed '/first/{h;n;p;g;p}' file.txt
+This is second line of text.
+This is first line of text. 
+This is third line of text.
+This is fouth line of text.
+This is fifth line of text.
+
+sed '/first/{1!G;h;$p}' file.txt  # odwrocenie kolejnoscia lini w pliku
+This is fifth line of text.
+This is fouth line of text.
+This is third line of text.
+This is second line of text.
+This is first line of text. 
+```
+* `1!G;` dla lini 1 nie wykonuj dodania hold space to patern space poniewaz hold space jest puste
+* `h;` kopiuj linie 1 do z patern space do hold space
+* `$p` wypisz zawartosc pattern space jak bedziemy w ostatniej linii
