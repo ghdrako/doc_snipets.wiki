@@ -485,4 +485,4 @@ command | Description
 `H` | append pattern space to hold space
 `g` | copies hold space to pattern space 
 `G` | append hold space to pattern space
-`x` | exchange content of pattern and hold space
+`x` | exchanges content of pattern and hold space
