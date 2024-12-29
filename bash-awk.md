@@ -30,6 +30,8 @@ awk '{s+=$3} END {print s}' # sum numbers in 3rd column
 awk '{ lenght($0)>80 {print}'
 awk -F: '{print $0}' /etc/passwd # print enitre file
 awk -F: '{print $1}' /etc/passwd # print first column
+awk 'BEGIN[FS=":"; OFS="--"} {print $1,$5,$6,$7}' /etc/passwd
+awk 'BEGIN[FS=":"; FIELDWITHS="8 12 13 10"} {print $1,$5,$6,$7}' /etc/passwd
 ```
 ```
 awk_scritp.awk:
@@ -102,7 +104,8 @@ echo a b c d | awk 'BEGIN { one = 1; two = 2 } { print $(one + two) }'  # print 
 #### Built-in Variables that Control awk
 Name | Default  | Description
 --- | --- | ----
-FS  | " " | field separator (similar to delimiters/IFS)
+FS  | " " (space) | field separator (similar to delimiters/IFS)
+FIELDWIDTHS | | Defines the width of each data field/column
 RS  | "\n" | record separator
 OFS | " " | output field separator
 ORS | "\n" | output record separator
@@ -114,6 +117,53 @@ NF | | the number of fields in the current input record
 NR | | the number of input records awk has processed since the beginning of the program’s execution
 $0 | | entire string
 $1 ...$n | | specific filed in string separated by FS
+
+
+```
+awk 'BEGIN{FS=":"; OFS="--"} {print $1,$5,$6,$7}' /etc/passwd
+awk 'BEGIN{FS=":"; FIELDWITHS="8 12 13 10"} {print $1,$2,$3}' /etc/passwd # ignoring FS
+```
+```
+contact.txt
+Val Kilmer
+111 1st St.
+Hollywood, CA
+(111)-555-1111
+
+James Roday
+222 2nd Ave.
+Hollywood, CA
+(111)-555-2222
+
+gawk 'BEGIN{FS="\n"; RS=""} {print $1,$4}' contact.txt 
+Val Kilmer (111)-555-1111
+James Roday (111)-555-2222
+
+gawk 'BEGIN{FS="\n"; RS=""; ORS="..."} {print $1,$4}' contact.txt 
+Val Kilmer (111)-555-1111...James Roday (111)-555-2222
+```
+
+```
+gawk 'BEGIN{print ARGC}' file1.txt 
+2
+gawk 'BEGIN{print ARGV[1] ARGV[0]}' file1.txt
+file1.txt gawk
+```
+
+
+* `$NF`
+```
+file1.txt:
+f11,f2,f3,fx1
+f12,f2,fx2
+f12,f2,f3,f4,fx3
+
+gawk 'BEGIN{FS=","}{print $1,$NF}' file1.txt   # print first and last field
+f11,fx1
+f12,fx2
+f13,fx3
+```
+
  
 Print a blank line after each line of a file by changing the ORS, from default of one newline to two newlines
 ```
