@@ -19,7 +19,7 @@ sed -n '/.ing/p' file.txt
 sed -i 's/[nN][oO][wW]/Presently/' file.txt  # change file in-place
 ```
 
-lista klas znaków POSIX
+##### Lista klas znaków POSIX
 Class | Description
 -----  | -----------
 `[[:alnum:]]` | Odpowiada: Wszystkim znakom alfanumerycznym (litery + cyfry). Równoważne: `[a-zA-Z0-9]`.
