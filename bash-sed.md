@@ -74,14 +74,25 @@ sed 's!/bin/bash!/bin/zsh!' /etc/passwd
 #### Sed Addresses
 ##### Line Numbers:
 ```
+sed '2s/what/WHO/' file.txt  # substritute only in line 2
+```
+
+```
 sed '3d' data.txt # Deletes the 3rd line
 ```
 ##### Ranges:
+```
+sed '2,3s/what/WHO/' file.txt  # substritute only in line in reange 2 to 3
+```
+```
+sed '2,$s/what/WHO/' file.txt  # substritute only in line in reange 2 to end of file
+```
 ```
 sed '1,5 s/\[.*\]//g' data.txt # Removes [Code 127]-like parts from lines 1 to 5
 ```
 
 ##### Addresses for Selective Editing
+* substitute only with line contains WARNING string
 ```
 sed '/WARNING/ s/required/urgent/' data.txt
 ```
