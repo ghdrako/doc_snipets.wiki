@@ -8,6 +8,6 @@ Regexp | Description
 `^`    | Anchor. Look for the lines that start with any pattern that follows anchor character. ^pattern
 `$`    | Anchor. Look for the lines that end with any pattern that precedes anchor character. pattern$
 `{}`   | Set limit {min,max} when looking for preceding characters
-`\`    | Escape character 
+`\ `    | Escape character 
 `|`    | Boolean OR
 `()`   | Expresion Grouping 
