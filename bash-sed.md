@@ -63,6 +63,8 @@ $ echo abcdefabc |sed -n s/abc//gp
 Wyswietlamy tylko linie w ktorych cos zostalo podmienione
 ```
 sed -n 's/good/bad; s/sentence/paragraph/p' sedFile.txt
+
+sed -n '3,4/p' file.txt # show line 3 to 4
 ```
 
 ##### Escape special characters
