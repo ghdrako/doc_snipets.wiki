@@ -38,6 +38,11 @@ echo $x |sed s/abc/def/
 
 * `w file` - write to separate output file 
 * <num> - okresla dokladnie ktore wystapienie ma zostac podmienione np /.../.../2 - tylko drugie wystopienie w lini bedzie podmienionw
+
+#### ‘g’ Flag for Global Replace:
+```
+sed 's/:/;/g' data.txt # Replaces *all* colons with semicolons in each line
+```
 ```
 $ echo abcdefabc |sed s/abc//
 defabc
@@ -66,38 +71,36 @@ sed 's/\/bin\/bash/\/bin\/zsh/' /etc/passwd
 sed 's!/bin/bash!/bin/zsh!' /etc/passwd
 ```
 
+#### Sed Addresses
+##### Line Numbers:
+```
+sed '3d' data.txt # Deletes the 3rd line
+```
+##### Ranges:
+```
+sed '1,5 s/\[.*\]//g' data.txt # Removes [Code 127]-like parts from lines 1 to 5
+```
 
-#### Addresses for Selective Editing
+##### Addresses for Selective Editing
 ```
 sed '/WARNING/ s/required/urgent/' data.txt
 ```
 * The Address Part: /WARNING/ limits the substitution only to lines containing the word ‘WARNING’.
 * Output: Other lines are now passed through unmodified
 
-#### Addresses with Multiple Matches:
+##### Addresses with Multiple Matches:
 ```
 sed '/ERROR/,/WARNING/ s/required/urgent/' data.txt
 ```
-####  Deleting Lines
+#####  Deleting Lines
 ```
 sed '/^INFO/d' data.txt
 ```
 * `d` is for delete: The address /^INFO/ matches lines starting with ‘INFO’
 * Output: Our ‘INFO’ line vanishes; error messages remain.
 
-#### Line Numbers:
-```
-sed '3d' data.txt # Deletes the 3rd line
-```
-#### Ranges:
-```
-sed '1,5 s/\[.*\]//g' data.txt # Removes [Code 127]-like parts from lines 1 to 5
-```
 
-#### ‘g’ Flag for Global Replace:
-```
-sed 's/:/;/g' data.txt # Replaces *all* colons with semicolons in each line
-```
+
 
 #### Numbered Replacements:
 ```
