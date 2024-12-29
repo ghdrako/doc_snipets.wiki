@@ -376,6 +376,7 @@ sed '/start/,+4d' /path/to/file
 
 ### Multiline command
 * https://www.gnu.org/software/sed/manual/html_node/Multiline-techniques.html
+
 Multiple lines can be processed as one buffer using the `D,G,H,N,P`. They are similar to their lowercase counterparts (`d,g, h,n,p`), except that these commands append or subtract data while respecting embedded newlines - allowing adding and removing lines from the pattern and hold spaces
 
 
