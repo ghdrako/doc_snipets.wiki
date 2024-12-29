@@ -106,17 +106,9 @@ sed '/ERROR/,/WARNING/ s/required/urgent/' data.txt
 #####  Deleting Lines
 ```
 sed 'd' data.txt  # delete all lines in output
-```
-```
 sed '4d' data.txt  # delete line number 4
-```
-```
 sed '4,$d' data.txt  # delete line number 4
-```
-```
 sed '/world/d' data.txt  # delete lines with word "world"
-```
-```
 sed '/^INFO/d' data.txt
 ```
 * `d` is for delete: The address /^INFO/ matches lines starting with ‘INFO’
@@ -129,6 +121,20 @@ s/wonder/PONDER/
 s/what/WHO/
 }' file.txt
 ```
+##### Inserting 
+```
+sed 'i\Line inserted at beggining` file.txt  
+sed '1i\Line inserted at beggining` file.txt  
+sed '4i\Line inserted after line nr 3` file.txt
+```
+Multi-line insert
+sed '4i\
+Line A
+Line B' file.txt
+```
+
+
+
 #### Numbered Replacements:
 ```
 sed 's/\([0-9]\{3\}\)-\([0-9]\{4\}\)/(\2) \1/' phone_data.txt
