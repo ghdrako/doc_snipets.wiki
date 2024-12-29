@@ -33,9 +33,10 @@ s/old/new/
 x=abc
 echo $x |sed s/abc/def/
 ```
-* `g` - substitute EVERY occurence
+* `g` - substitute EVERY occurence `/../../g`
 * `p` - PRINT, typically used in conjunction with -n(don't print)
 * `w file` - write to separate output file 
+* <num> - okresla dokladnie ktore wystapienie ma zostac podmienione np /.../.../2 - tylko drugie wystopienie w lini bedzie podmienionw
 ```
 $ echo abcdefabc |sed s/abc//
 defabc
