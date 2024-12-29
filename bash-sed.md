@@ -96,6 +96,14 @@ sed 'y/abc/XYZ/' data.txt # Replaces each 'a' -> 'X', 'b' -> 'Y', etc.
 ```
 sed -e 's/good/bad; s/sentence/paragraph' sedFile.txt
 ```
+or
+```
+sed -e '
+s/good/bad 
+s/sentence/paragraph
+' sedFile.txt
+```
+or
 ```
 sed -e 's/ERROR/CRITICAL/g' \
 -e '/Code/d' data.txt
