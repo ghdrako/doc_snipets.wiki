@@ -460,7 +460,7 @@ EmpId: 500
 ```
 
 
-* `N` - append to the pattern space
+* `N` - append line to the pattern space
 ```
 file.txt:
 This is first line of text.
