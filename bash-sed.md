@@ -122,7 +122,7 @@ sed '4d' data.txt  # delete line number 4
 sed '4,$d' data.txt  # delete line number 4
 sed '/world/d' data.txt  # delete lines with word "world"
 sed '/^INFO/d' data.txt
-sed '/^$/d` data.txt  # remove empty lines
+sed '/^$/d' data.txt  # remove empty lines
 ```
 * `d` is for delete: The address /^INFO/ matches lines starting with ‘INFO’
 * Output: Our ‘INFO’ line vanishes; error messages remain.
