@@ -44,9 +44,21 @@ print $1 var1 $7
 }
 awk -F: -f awk_script.awk /etc/passwd
 ```
+```
+awk_scritp.awk:
+BEGIN {
+print "Users and their shell"
+print "User \t Shell"
+print "----- \t ------"
+}
+NR>2 {
+print $1 " \t " $7
+}
+END {
+print "Inventory complete"
+}
 
-
-
+```
 ```
 # manipulating output - change column
 echo "This is the best test ever!" | gawk {$4=greatest}
