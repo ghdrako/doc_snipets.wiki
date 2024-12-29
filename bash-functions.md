@@ -26,6 +26,21 @@ result=$(add 5 3)
 echo "The sum is $result"
 ```
 
+* `return` is essentially the same as exit code which range from **0 - 255**. If you return something biger then 255 in example 2300 value returned wil be 228!!!!
+
+````
+func_return.sh:
+#/bin/bash
+fun1() {
+  return $[200+300]
+}
+fun1 
+echo The return value is $?
+```
+```
+./func_return.sh
+The return value is 228
+```
 
 
 As with a bash keyword or builtin, with function the shell **doesn’t need to create a separate process to run the function**. That
