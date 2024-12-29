@@ -509,6 +509,6 @@ This is third line of text.
 This is second line of text.
 This is first line of text. 
 ```
-* `1!G;` dla lini 1 nie wykonuj dodania hold space to patern space poniewaz hold space jest puste
+* `1!G;` dla lini 1 nie wykonuj dodania hold space to patern space poniewaz hold space jest puste a dla pozostalych juz tak
 * `h;` kopiuj linie 1 do z patern space do hold space
 * `$p` wypisz zawartosc pattern space jak bedziemy w ostatniej linii
