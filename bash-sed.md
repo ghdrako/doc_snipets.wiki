@@ -365,7 +365,7 @@ sed '/start/,+4d' /path/to/file
 ```
 
 
-
+`N` - append
 ```
 file.txt:
 This is first line of text.
