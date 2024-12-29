@@ -58,6 +58,11 @@ $ echo abcdefabc |sed -n s/abc//gp
 sed -n 's/good/bad; s/sentence/paragraph/p' sedFile.txt
 ```
 
+##### Escape special characters
+```
+sed 's/\/bin\/bash/\/bin\/zsh/' /etc/passwd
+```
+
 
 #### Addresses for Selective Editing
 ```
