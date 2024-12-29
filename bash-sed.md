@@ -66,7 +66,9 @@ sed -n 's/good/bad; s/sentence/paragraph/p' sedFile.txt
 
 sed -n '3,4/p' file.txt # show line 3 to 4
 ```
-
+```
+sed -n '/diamond/p' file.txt # like grep show line contain word diamond 
+```
 ##### Escape special characters
 ```
 sed 's/\/bin\/bash/\/bin\/zsh/' /etc/passwd
@@ -157,6 +159,14 @@ sed '4c\Line replace line number 4` file.txt
 sed 'y/abc/zyz/' file.txt  # a->x,b->y,c->z
 ```
 
+##### Add line number 
+```
+sed '=' longfile.txt
+```
+Numbering and showing only lines contains ulocked word
+```
+sed -n '/unlocked/{=;p}longfile.txt
+```
 #### Numbered Replacements:
 ```
 sed 's/\([0-9]\{3\}\)-\([0-9]\{4\}\)/(\2) \1/' phone_data.txt
