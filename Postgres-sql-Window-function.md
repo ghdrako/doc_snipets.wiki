@@ -24,7 +24,17 @@ ROW_NUMBER() OVER(
 * Use `FIRST_VALUE` and `LAST_VALUE` to return the first and last rows of a window, respectively
 * Use `NTH_VALUE` to return a specific rank number within each window. SQL Server does not support `NTH_VALUE`. The second parameter in `NTH_VALUE(name, 2)` is what specifies the second value in the window. This can be any positive integer.
 
+Example Return the First Two Values in Each Group
+```
+SELECT * 
+  FROM (
+     SELECT gender, name, babies,
+            ROW_NUMBER() OVER (PARTITION BY gender ORDER BY babies DESC) AS popularity
+       FROM baby_names) AS popularity_table
+      )
+WHERE popularity IN (1,2);
 
+```
 
 #### Window Frame
 ```
