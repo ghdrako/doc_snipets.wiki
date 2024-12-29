@@ -8,6 +8,7 @@ The shell allows arithmetic expressions to be evaluated, as one of the
 A more modern and convenient way to perform arithmetic operations is using the double parentheses syntax.
 _Arithmetic expansion_ allows the evaluation of an arithmetic expression and the substitution of the result. The format for arithmetic expansion is:
 ```
+$[ expression ]  # w starszych wersjach bash przestarzale
 $(( expression ))
 ```
 ```
