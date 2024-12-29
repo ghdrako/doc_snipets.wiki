@@ -411,7 +411,56 @@ Multiple lines can be processed as one buffer using the `D,G,H,N,P`. They are si
 
 
 
-* `N` - append
+By default, when sed reads a line in the [pattern space](https://www.baeldung.com/linux/sed-editor#1-pattern-and-hold-space), it [discards the terminating newline (\n) character](https://www.baeldung.com/linux/sed-editor#working-with-multiple-lines).
+![obraz](https://github.com/user-attachments/assets/af153bc6-f4d3-41ae-a925-16a5b4e35b7e)
+
+If our record is spread on 3 lines we need resize the pattern space to have whole record to match 
+```
+N;
+N;
+```
+![obraz](https://github.com/user-attachments/assets/79e4d3b3-5259-4547-89d4-099ebbb552f2)
+Then we can search and replace using the [substitution (s)](https://www.baeldung.com/linux/sed-editor#1-basic-substitution) command:
+With new lines available in the pattern space, we can use the \n character as part of the regex. 
+```
+s/(.*\n)(.*: ).*(\n.*: 500)/\1\2Finance\3/;
+p;
+```
+![obraz](https://github.com/user-attachments/assets/374ba51a-23be-492b-9ce7-e64cf4d6085e)
+
+Finally, we can slide the pattern space window by using the d command at the end of the current read-cycle, followed by two invocations of the N command in the next read-cycle:
+`
+d;
+`
+![obraz](https://github.com/user-attachments/assets/0cb2bf9d-216f-4c3b-a3d4-640f24ad9a2f)
+
+```
+$ sed '' emp-db.txt
+Name: Alex
+Department: Tech
+EmpId: 100
+Name: George
+Department: HR
+EmpId: 500
+
+$ sed '' emp.sed
+N;
+N;
+s/(.*\n)(.*: ).*(\n.*: 500)/\1\2Finance\3/;
+p;
+d;
+
+$ sed -E -n -f emp.sed emp-db.txt
+Name: Alex
+Department: Tech
+EmpId: 100
+Name: George
+Department: Finance
+EmpId: 500
+```
+
+
+* `N` - append to the pattern space
 ```
 file.txt:
 This is first line of text.
