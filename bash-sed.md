@@ -111,7 +111,18 @@ sed -e 's/ERROR/CRITICAL/g' \
 * -e is for specifying multiple commands
 * Each line is basically a mini ‘sed’ program on its own. Order matters!
 
-Command Syntax
+
+or using script file
+```
+sedScript.sed:
+s/good/bad 
+s/sentence/paragraph
+
+
+sed -f sedScript.sed  sedFile.txt
+```
+
+##### Command Syntax
 ```
 /abc/p      # Print all with "abc"
 /abc/!p     # Print all without "abc"
