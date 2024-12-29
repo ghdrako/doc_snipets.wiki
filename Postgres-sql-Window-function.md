@@ -13,7 +13,8 @@ Name | Description
 
 ```
 ROW_NUMBER() OVER(
-  PARTITION BY column_1, column_2
+  PARTITION BY column_1, column_2 -- This states how you want to split your data into windows. It can be split according to one or more columns. This is optional. If excluded, the window is
+the entire table.
   ORDER BY column_3, column_4
 )
 ```
