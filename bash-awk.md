@@ -24,6 +24,7 @@ END {...}
 ```
 
 ```
+awk '{print "hello world"}'
 awk -F, '{print $3}'
 awk '{s+=$3} END {print s}' # sum numbers in 3rd column
 awk '{ lenght($0)>80 {print}'
