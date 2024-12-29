@@ -121,7 +121,7 @@ s/wonder/PONDER/
 s/what/WHO/
 }' file.txt
 ```
-##### Inserting 
+##### Inserting - use backslash !!!
 ```
 sed 'i\Line inserted at begining` file.txt  
 sed '1i\Line inserted at beggining (before line nr 1)` file.txt  
