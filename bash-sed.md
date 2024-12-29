@@ -110,9 +110,13 @@ sed '/^INFO/d' data.txt
 * `d` is for delete: The address /^INFO/ matches lines starting with ‘INFO’
 * Output: Our ‘INFO’ line vanishes; error messages remain.
 
-
-
-
+##### Grouping command
+```
+sed '2{
+s/wonder/PONDER/
+s/what/WHO/
+}' file.txt
+```
 #### Numbered Replacements:
 ```
 sed 's/\([0-9]\{3\}\)-\([0-9]\{4\}\)/(\2) \1/' phone_data.txt
