@@ -11,3 +11,5 @@ Often out of memory occurs when operating a combination of too high work_mem tog
 
 SELECT count(*) FROM pg_stat_activity; -- number of active connections
 ```
+
+#### 25P03: terminating connection due to idle-in-transaction timeout
