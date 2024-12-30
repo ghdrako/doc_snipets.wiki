@@ -4,6 +4,13 @@ Postgres interna statistics
 
 W postgres 9.4 jest okolo 104 metryk.
 
+#### PG_STAT Views
+User friendly views because PG_STAT tables are optimised to store on disk and hard to read.
+![obraz](https://github.com/user-attachments/assets/9a6b6b38-a383-42b5-ace3-e333d3ec6ed4)
+![obraz](https://github.com/user-attachments/assets/cafabf8d-ce7e-4601-ab5f-de59e6bb59f8)
+Statistic gathered by default:
+![obraz](https://github.com/user-attachments/assets/a85bdde9-4b2e-48f0-95cd-b78f95a5980f)
+
 
 
 The **statistic collector** collects various statistics about tables, indexes, and database activity, providing valuable insights into data distribution and access patterns. This information is then used by the statistic analyzer, which analyzes the collected statistics and updates them accordingly. By enabling these components and regularly analyzing the statistics, database administrators can ensure that the query planner makes accurate decisions based on the actual data distribution, resulting in more efficient query execution and improved overall performance of the PostgreSQL database.
