@@ -15,6 +15,9 @@ User friendly views because PG_STAT tables are optimised to store on disk and ha
 ![obraz](https://github.com/user-attachments/assets/a85bdde9-4b2e-48f0-95cd-b78f95a5980f)
 ![obraz](https://github.com/user-attachments/assets/a1a468ff-0c21-4df6-bb1a-52fc2dd558f3)
 
+#### Use statistic by Query Planer
+![obraz](https://github.com/user-attachments/assets/df168904-84e3-45ea-83ad-ed41f2764856)
+
 
 
 The **statistic collector** collects various statistics about tables, indexes, and database activity, providing valuable insights into data distribution and access patterns. This information is then used by the statistic analyzer, which analyzes the collected statistics and updates them accordingly. By enabling these components and regularly analyzing the statistics, database administrators can ensure that the query planner makes accurate decisions based on the actual data distribution, resulting in more efficient query execution and improved overall performance of the PostgreSQL database.
