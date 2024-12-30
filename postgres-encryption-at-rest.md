@@ -8,6 +8,7 @@ Encryption can be done at 3 different layers (client-application, storage-device
 System disk encryption ([cryptsetup](https://linux.die.net/man/8/cryptsetup)/[luks](https://wiki.archlinux.org/index.php/Dm-crypt/Device_encryption))... no modification are needed on the Postgres setup in this case. This also makes clog and textual log encrypted (at rest). If you are using a google cloud VM [this guide](https://unix.stackexchange.com/questions/580793/how-to-force-a-custom-disk-encryption-on-a-google-cloud-compute-instance-gcloud/) may be useful.
 
 #### Database encryption solution 2:
+* https://www.percona.com/blog/adding-transparent-data-encryption-to-postgresql-with-pg_tde-please-test/
 
 [PostgreSQL TDE](https://wiki.postgresql.org/wiki/Transparent_Data_Encryption) (transparent data encryption) this postgres feature implement transparent data encryption at rest for the whole database. an example is demonstrated [here](https://www.cybertec-postgresql.com/en/install-postgresql-9-6-with-transparent-data-encryption/).
 
