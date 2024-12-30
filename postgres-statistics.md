@@ -1,3 +1,5 @@
+* https://www.youtube.com/watch?v=ApAClPFJ_rU
+
 Postgres interna statistics
 * activity statistic
 * data statistic (rozklad danych)
@@ -84,3 +86,10 @@ To improve estimation number of group  you can do:
 ```
 CREATE STATISTICS (ndistinct) on category,title FROM baseline_measurements;
 ``` 
+#####  Multivariant MVC list
+This is the same idea than MCVs, but for more then one column. It will aggregate the frequency of combined columns.
+
+The difference with functional dependencies is that MCV list support other operators like <,>,<=,>=.
+```
+CREATE STATISTICS (mcv) on organ_system, adverse_event_term FROM reported_events;
+```
