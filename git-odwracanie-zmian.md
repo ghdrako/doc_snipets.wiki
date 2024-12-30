@@ -24,4 +24,8 @@ W celu odwrócenia zmian i podzielenia się nimi z innymi, musimy użyć git rev
 
 ```
 git revert HEAD  # dodaje commita w biezacej galezi ktory odwraca zmiany poprzedniego
+# It also takes ranges. This will revert the last two commits:
+git revert HEAD~2..HEAD
+# range of co mit using hashes
+git revert 0d1d7fc..a867b4a
 ```
