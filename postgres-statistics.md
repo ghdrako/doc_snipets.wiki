@@ -2,7 +2,7 @@ Postgres interna statistics
 * activity statistic
 * data statistic (rozklad danych)
 
-![obraz](https://github.com/user-attachments/assets/b5d684f6-40ea-4a99-9851-d27ffb47c1a7)
+
 
 
 
