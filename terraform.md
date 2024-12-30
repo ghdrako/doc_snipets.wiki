@@ -1,4 +1,4 @@
-* https://opentofu.org/ - fork
+* https://opentofu.org/ - opensource fork
 * https://www.runatlantis.io/guide/testing-locally.html - gitops for terraform
 * https://developer.hashicorp.com/terraform/tutorials
 * https://discuss.hashicorp.com/
