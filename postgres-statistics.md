@@ -60,3 +60,27 @@ AND attname = 'first_name';
 
 #### pg_stats system view
 * https://www.postgresql.org/docs/current/view-pg-stats.html
+
+
+#### CREATE STATISTICS
+The goal of `CREATE STATISTICS` is to mitigate problem with correlation with columns which cause wrong estimation and wrong plan.
+You can manually force postgres to link two columns. There are three types of statistics you can create:
+* Functional dependencies
+* Multivariant N-distinct Count
+* Multivariant MVC list
+
+##### Dependencies
+Describe a dependency between two columns:
+* Related columns in exp Counry and City
+* The values of two columns vary together (column a= column b+1)
+```
+CREATE STATISTICS (dependencies) on country,city FROM facilities;
+
+##### Multivariant N-distinct Count
+For each column you have a ndistinct.
+
+During a GROUP BY , calculating the number of distinct groups can be wrong when the columns are linked.
+To improve estimation number of group  you can do:
+```
+CREATE STATISTICS (ndistinct) on category,title FROM baseline_measurements;
+``` 
