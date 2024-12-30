@@ -1,3 +1,6 @@
+Open source fork: https://openbao.org/
+
+
 * https://github.com/hashicorp/vault
 * https://developer.hashicorp.com/vault/docs/concepts/seal
 * https://github.com/hashicorp/vault/blob/main/CHANGELOG.md - wersje
