@@ -75,7 +75,7 @@ Describe a dependency between two columns:
 * The values of two columns vary together (column a= column b+1)
 ```
 CREATE STATISTICS (dependencies) on country,city FROM facilities;
-
+```
 ##### Multivariant N-distinct Count
 For each column you have a ndistinct.
 
