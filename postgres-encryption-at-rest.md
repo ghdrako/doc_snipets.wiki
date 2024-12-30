@@ -12,6 +12,10 @@ System disk encryption ([cryptsetup](https://linux.die.net/man/8/cryptsetup)/[lu
 
 [PostgreSQL TDE](https://wiki.postgresql.org/wiki/Transparent_Data_Encryption) (transparent data encryption) this postgres feature implement transparent data encryption at rest for the whole database. an example is demonstrated [here](https://www.cybertec-postgresql.com/en/install-postgresql-9-6-with-transparent-data-encryption/).
 
+![obraz](https://github.com/user-attachments/assets/7e477578-7e88-49bc-a67a-6c72d400dd24)
+
+
+
 #### Database encryption solution 3:
 
 [Pgcrypto](https://www.postgresql.org/docs/current/static/pgcrypto.html) can be used to encrypt part of the database instead of a solution that would encrypt everything. an example is demonstrated [here](https://marcopeg.com/2019/per-user-encryption-in-postgres).
