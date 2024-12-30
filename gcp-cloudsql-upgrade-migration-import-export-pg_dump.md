@@ -128,6 +128,23 @@ Flag | Description
 `--parallel` | Perform a parallel export
 `--threads=THREADS` | Specifies the number of threads to use for the parallel export. Use with `--parallel`
 
+Monitoring
+```
+$ gcloud sql operations list --instance=<instance_name> --project=<project_name>
+NAME                                  TYPE             START                          END                            ERROR           STATUS
+bcdeb673-7b4b-410b-9854-75b700000046  IMPORT           2024-12-30T09:59:27.023+00:00  T                              -               RUNNING
+$ gcloud sql operations describe bcdeb673-7b4b-410b-9854-75b700000046
+```
+Cloud Logging Query
+```
+resource.type="cloudsql_database"
+resource.labels.database_id="<project_name>:<instance_name>"
+protoPayload.methodName="cloudsql.instances.import"
+```
+
+
+
+
 ### Migration
 
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
