@@ -1,4 +1,4 @@
-* gitrestore
+* git restore
 * git reset
 * git revert
 
