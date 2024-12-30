@@ -102,9 +102,15 @@ pg_restore \
 
 #### Using gcloud sql import/export
 * https://cloud.google.com/sql/docs/postgres/import-export/import-export-sql#gcloud
+* https://cloud.google.com/sql/docs/postgres/import-export
+* https://cloud.google.com/sql/docs/postgres/known-issues#import-export
+
 **The export sql command does not contain triggers or stored procedures, but does contain views**. To export triggers and/or stored procedures, use the [pg_dump](https://www.postgresql.org/docs/current/static/app-pgdump.html) tool.
 
 * [gcloud sql export csv ](https://cloud.google.com/sdk/gcloud/reference/sql/export/sql)
+
+With **serverless export**, Cloud SQL creates a separate, temporary instance to offload the export operation. Offloading the export operation allows databases on the primary instance to continue to serve queries and perform operations at the usual performance rate. When the data export is complete, the temporary instance is deleted automatically. This might be a good option if you're taking a one-time export of a large database. Use the Google Cloud Console, gcloud, or REST API export functions, with the offload flag, to perform a serverless export operation. To use serverless exports, then use the `offload` parameter. 
+
 ```
 gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME/sqldumpfile.gz \
 --database=DATABASE_NAME \
@@ -118,6 +124,12 @@ Flag | Description
 `--threads=THREADS` | Specifies the number of threads to use for the parallel export. Use with `--parallel`
 
 * [gcloud sql import csv ](https://cloud.google.com/sdk/gcloud/reference/sql/import/sql)
+
+  * Only one long-running Cloud SQL import or export operation can run at a time on an instance.
+  * Before importing a dump file, all the database users who own objects or were granted permissions on objects in the dumped database must exist in the target database. If they don't, the import operation fails to recreate the objects with the original ownership or permissions.**Create the database users before importing.**
+  * PostgreSQL imports data in a single transaction. Therefore, if you cancel the import operation, then Cloud SQL doesn't persist data from the import. 
+
+
 ```
 gcloud sql import sql INSTANCE_NAME  gs://BUCKET_NAME/IMPORT_FILE_NAME \
 --database=DATABASE_NAME
