@@ -13,6 +13,7 @@ User friendly views because PG_STAT tables are optimised to store on disk and ha
 
 #### Statistic gathered by default:
 ![obraz](https://github.com/user-attachments/assets/a85bdde9-4b2e-48f0-95cd-b78f95a5980f)
+![obraz](https://github.com/user-attachments/assets/a1a468ff-0c21-4df6-bb1a-52fc2dd558f3)
 
 
 
