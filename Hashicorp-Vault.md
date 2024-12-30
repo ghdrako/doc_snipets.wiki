@@ -1,5 +1,5 @@
 Open source fork: https://openbao.org/
-
+Open source alternative: https://github.com/Infisical/infisical
 
 * https://github.com/hashicorp/vault
 * https://developer.hashicorp.com/vault/docs/concepts/seal
