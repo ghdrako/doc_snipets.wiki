@@ -4,6 +4,7 @@
 * https://medium.com/google-cloud/things-i-wish-i-knew-about-google-cloud-pub-sub-part-2-b037f1f08318
 * https://medium.com/google-cloud/things-i-wish-i-knew-about-pub-sub-part-3-b8947b49224b
 * https://cloud.google.com/pubsub/docs/replay-overview
+* https://cloud.google.com/pubsub/docs/choose-pubsub-kafka
 
 ### Pub/Sub Concepts
 * Publishers
