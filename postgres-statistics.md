@@ -2,7 +2,7 @@ Postgres interna statistics
 * activity statistic
 * data statistic (rozklad danych)
 
-
+W postgres 9.4 jest okolo 104 metryk.
 
 
 
