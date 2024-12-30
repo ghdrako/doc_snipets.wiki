@@ -99,7 +99,13 @@ pg_restore \
 --list DATABASE_NAME.dmp | sed -E 's/(.* EXTENSION )/; \1/g' >  DATABASE_NAME.toc
 ```
 
-You can use `pg_dump` export to import using 'gcloud sql import sql'  - describe : https://cloud.google.com/sql/docs/postgres/import-export/import-export-dmp#external-server
+You can use `pg_dump` export to import using `gcloud sql import sql`  - describe : https://cloud.google.com/sql/docs/postgres/import-export/import-export-dmp#external-server
+
+##### Export data from multiple files in parallel from Cloud SQL for PostgreSQL
+You can only use the directory output format to [export data from multiple files in parallel](https://cloud.google.com/sql/docs/postgres/import-export/import-export-parallel#export-data-multiple-files-parallel).
+To export in parallel, use the -j NUM_CORES flag. NUM_CORES is the number of cores on the source instance.
+
+
 #### Using gcloud sql import/export
 * https://cloud.google.com/sql/docs/postgres/import-export/import-export-sql#gcloud
 * https://cloud.google.com/sql/docs/postgres/import-export
@@ -158,6 +164,20 @@ Flag | Description
 `--async` | Return immediately, without waiting for the operation in progress to complete. 
 `--parallel` | Perform a parallel export
 `--threads=THREADS` | Specifies the number of threads to use for the parallel export. Use with `--parallel`
+
+
+In parallel only avaliable format is directory!!!
+```
+gcloud sql import sql INSTANCE_NAME gs://BUCKET_NAME/BUCKET_PATH/FOLDER_NAME \
+  --offload \
+  --parallel \ 
+  --threads=THREAD_NUMBER \
+  --database=DATABASE_NAME
+```
+
+* If your instance has only one virtual CPU (vCPU), then you can't import or export multiple files in parallel. **The number of vCPUs for your instance can't be smaller than the number of threads that you're using for the import or export operation, and the number of threads must be at least two.**
+* **The `pg_dump` utility can't chunk any tables that you export.** Therefore, if you have one very large table, then it can become a bottleneck for the speed of the export operation. 
+
 
 Monitoring
 ```
