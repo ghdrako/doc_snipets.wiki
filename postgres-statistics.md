@@ -64,7 +64,7 @@ AND attname = 'first_name';
 * https://www.postgresql.org/docs/current/view-pg-stats.html
 
 
-#### CREATE STATISTICS
+#### Extended statistics
 The goal of `CREATE STATISTICS` is to mitigate problem with correlation with columns which cause wrong estimation and wrong plan.
 You can manually force postgres to link two columns. There are three types of statistics you can create:
 * Functional dependencies
@@ -89,7 +89,19 @@ CREATE STATISTICS (ndistinct) on category,title FROM baseline_measurements;
 #####  Multivariant MVC list
 This is the same idea than MCVs, but for more then one column. It will aggregate the frequency of combined columns.
 
-The difference with functional dependencies is that MCV list support other operators like <,>,<=,>=.
+The difference with functional dependencies is that MCV list support other operators like <,>,<=,>= then two others (only support =). So its prefered using this statistic. 
 ```
 CREATE STATISTICS (mcv) on organ_system, adverse_event_term FROM reported_events;
 ```
+##### Extended statistics Limitation
+Because histogran isn't supported in extended statistics, they are only accurate:
+* For MCV
+* If the restof your dataset is evenly distributed
+
+#### Configuration to improve statistics
+* default_statistics_target: default is 100, can go from 1 to 10000 - how many values is in MCV in whole db (every columns) 
+* ` ALTER TABLE reported_events ALTER COLUMN organ_system SET STATISTICS 1000;` - only on specified column
+*  `ALTER TABLE foo SET (n_distinct=value);
+  * Positive value = exact nb of distinct
+  * Negative value = percentage of the overall rows; -1 = each value is unique; -0.5 each value appears twice
+* Filtering columns: `ANALYZE foo(bar);`
