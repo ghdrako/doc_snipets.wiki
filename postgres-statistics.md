@@ -1,3 +1,11 @@
+Postgres interna statistics
+* activity statistic
+* data statistic (rozklad danych)
+
+![obraz](https://github.com/user-attachments/assets/b5d684f6-40ea-4a99-9851-d27ffb47c1a7)
+
+
+
 The **statistic collector** collects various statistics about tables, indexes, and database activity, providing valuable insights into data distribution and access patterns. This information is then used by the statistic analyzer, which analyzes the collected statistics and updates them accordingly. By enabling these components and regularly analyzing the statistics, database administrators can ensure that the query planner makes accurate decisions based on the actual data distribution, resulting in more efficient query execution and improved overall performance of the PostgreSQL database.
 
 * Enabling the statistic collect or postgresql.conf
