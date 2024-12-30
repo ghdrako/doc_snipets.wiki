@@ -1,6 +1,7 @@
-Open source fork: https://openbao.org/
-Open source alternative: https://github.com/Infisical/infisical
+* Open source fork: https://openbao.org/
+* Open source alternative: https://github.com/Infisical/infisical
 
+#### Hasicorp Vault
 * https://github.com/hashicorp/vault
 * https://developer.hashicorp.com/vault/docs/concepts/seal
 * https://github.com/hashicorp/vault/blob/main/CHANGELOG.md - wersje
