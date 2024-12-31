@@ -65,6 +65,7 @@ AND attname = 'first_name';
 
 
 #### Extended statistics
+* https://www.postgresql.org/docs/current/sql-createstatistics.html
 The goal of `CREATE STATISTICS` is to mitigate problem with correlation with columns which cause wrong estimation and wrong plan.
 You can manually force postgres to link two columns. There are three types of statistics you can create:
 * Functional dependencies
