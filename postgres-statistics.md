@@ -7,6 +7,7 @@ Postgres interna statistics
 W postgres 9.4 jest okolo 104 metryk.
 
 ![obraz](https://github.com/user-attachments/assets/fefd92a3-6f9f-47ad-a125-f3c71026aa6e)
+![obraz](https://github.com/user-attachments/assets/5d208646-440f-46f5-ba52-ad587aaf9e11)
 
 
 ### Data Statistic 
