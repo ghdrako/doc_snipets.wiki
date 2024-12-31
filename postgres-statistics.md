@@ -65,8 +65,11 @@ W postgres 9.4 jest okolo 104 metryk.
 
 ![obraz](https://github.com/user-attachments/assets/114e1019-9347-4f78-94b8-f3400d3d5079)
 
+* autovacuum queue 
 
-![obraz](https://github.com/user-attachments/assets/140f06df-f3f4-462c-8f99-4c8369945f68)
+![obraz](https://github.com/user-attachments/assets/a45968a4-18c7-463c-bcdb-f8de297f771a)
+ 
+* https://github.com/avito-tech/dba-utils/munin/vacuum_queue
 
 
 
