@@ -141,7 +141,7 @@ sudo journalctl -u debezium.service
 
 
 ```
-V\debezium.sink.type=pubsub
+debezium.sink.type=pubsub
 debezium.sink.pubsub.project.id= <<PUT YOUR PROJECT_ID>>
 debezium.source.connector.class=io.debezium.connector.sqlserver.SqlServerConnector
 debezium.source.offset.storage.file.filename=/tmp/offsets.dat
