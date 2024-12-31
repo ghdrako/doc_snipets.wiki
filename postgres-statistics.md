@@ -71,7 +71,17 @@ W postgres 9.4 jest okolo 104 metryk.
  
 * https://github.com/avito-tech/dba-utils/blob/master/munin/vacuum_queue
 
+#### pg_stat_all_indexes
+![obraz](https://github.com/user-attachments/assets/1771b91a-66c0-4686-a73b-3b5daff50a8e)
 
+
+* using indexes 
+
+![obraz](https://github.com/user-attachments/assets/fbc9cd54-fed6-4f68-8290-475725fdbd43)
+
+
+   * https://www.databasesoup.com/2014/05/new-finding-unused-indexes-query.html
+   * https://github.com/dataegret/pg-utils/blob/master/sql/low_used_indexes.sql
 
 
 ### Data Statistic 
