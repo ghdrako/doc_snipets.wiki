@@ -6,6 +6,11 @@ Postgres interna statistics
 
 W postgres 9.4 jest okolo 104 metryk.
 
+![obraz](https://github.com/user-attachments/assets/fefd92a3-6f9f-47ad-a125-f3c71026aa6e)
+
+
+### Data Statistic 
+
 #### PG_STAT Views
 User friendly views because PG_STAT tables are optimised to store on disk and hard to read.
 ![obraz](https://github.com/user-attachments/assets/9a6b6b38-a383-42b5-ace3-e333d3ec6ed4)
