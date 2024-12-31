@@ -83,6 +83,24 @@ W postgres 9.4 jest okolo 104 metryk.
    * https://www.databasesoup.com/2014/05/new-finding-unused-indexes-query.html
    * https://github.com/dataegret/pg-utils/blob/master/sql/low_used_indexes.sql
 
+#### pg_stat_activity
+![obraz](https://github.com/user-attachments/assets/0ad25aa6-b1e0-43bb-9c6d-c2ff08983ee1)
+
+* aktywnosc w bazie
+![obraz](https://github.com/user-attachments/assets/1f3bf029-400e-4256-b3cd-deb043224e66)
+
+* długie tranzakcje
+![obraz](https://github.com/user-attachments/assets/c36fa843-b54c-4e11-ba46-51b835ce4d8d)
+
+* idle transaction
+![obraz](https://github.com/user-attachments/assets/185a97b3-4744-47bf-bf42-5d79d5907d67)
+
+* blokady
+![obraz](https://github.com/user-attachments/assets/b5d4eda8-4689-4813-9806-f8e57a179c19)
+ 
+
+
+
 
 ### Data Statistic 
 
