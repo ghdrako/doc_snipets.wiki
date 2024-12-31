@@ -42,6 +42,32 @@ W postgres 9.4 jest okolo 104 metryk.
 
 ![obraz](https://github.com/user-attachments/assets/549fec79-18b0-4ccf-96f1-54664aa1e36e)
 
+#### pg_stat_all_tables
+![obraz](https://github.com/user-attachments/assets/57faddea-101b-4777-a8b9-378f7b7bf55e)
+
+* sequencial scan - mozna stroic dodajac indeksy
+
+![obraz](https://github.com/user-attachments/assets/6e2841c5-1901-4ebc-bb6c-a107f4c2bd16)
+
+* rozmiar tablicy
+
+![obraz](https://github.com/user-attachments/assets/7e59c1d4-726c-464a-862d-caad0f502517)
+
+* write activity
+
+![obraz](https://github.com/user-attachments/assets/129f74e8-2e55-4c50-a8d2-423417b52763)
+
+* hot update - update ktory nie powoduje zmiany indeksu. Gdy update - czyli insert trafia do tej samej strony to index ktory wskazywal nie musi sie mieniac(delete i insert) bo wskazuje na wlasciwa strone
+
+![obraz](https://github.com/user-attachments/assets/cce32321-53aa-493f-b885-b103d779584d)
+
+* fillfactore - jaki procent strony moga zapelnic inserty - reszta jest zarezerwowana na updaty - aby sie wykonywaly jakio hot update
+
+![obraz](https://github.com/user-attachments/assets/114e1019-9347-4f78-94b8-f3400d3d5079)
+
+
+![obraz](https://github.com/user-attachments/assets/140f06df-f3f4-462c-8f99-4c8369945f68)
+
 
 
 
