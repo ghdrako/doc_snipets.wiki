@@ -105,3 +105,10 @@ Because histogran isn't supported in extended statistics, they are only accurate
     * Positive value = exact nb of distinct
     * Negative value = percentage of the overall rows; -1 = each value is unique; -0.5 each value appears twice
 * Filtering columns: `ANALYZE foo(bar);`
+
+#### Gather statistics
+While analyzing a table, postgres will gather statistic on the table in this steps:
+1. Gather the sample rows
+2. Compute statistics on those sample rows according to the data type
+3. Inserting/updating into pg_statistics tables
+
