@@ -9,11 +9,14 @@ W postgres 9.4 jest okolo 104 metryk.
 ![obraz](https://github.com/user-attachments/assets/fefd92a3-6f9f-47ad-a125-f3c71026aa6e)
 ![obraz](https://github.com/user-attachments/assets/5d208646-440f-46f5-ba52-ad587aaf9e11)
 
-#### database
+#### pg_stat_database
 ![obraz](https://github.com/user-attachments/assets/dda45e63-9d8f-4f18-b2c6-c4bf45a87c57)
+
 * cache hit ratio
+
 ![obraz](https://github.com/user-attachments/assets/83c78a7a-33a2-4611-9e89-79b296cb9499)
 * anomalie
+
 ![obraz](https://github.com/user-attachments/assets/6df404d8-67b8-48ce-a8cd-2984a46417db)
 
 
