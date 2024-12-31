@@ -69,6 +69,16 @@ AND attname = 'first_name';
 * https://www.citusdata.com/blog/2018/03/06/postgres-planner-and-its-usage-of-statistics/
 * https://www.cybertec-postgresql.com/en/postgresql-create-statistics-advanced-query-optimization/
 
+You can define additional statistics that will be collected when you next analyze the table:
+```
+CREATE STATISTICS cust_stat1 ON state, area_code FROM cust;
+```
+The execution time of `ANALYZE` will increase to collect the additional stats information, plus there is a small increase in query planning time, so use this sparingly when you can confirm this will make a difference. If there is no benefit, use `DROP STATISTICS` to remove them again. By default, 
+multiple types of statistics will be collected—you can fine-tune this by specifying just a few types of statistics if you know what you are doing.
+Unfortunately, the statistics command doesn’t automatically generate names, so include the table name in the statistics you create since the name is unique within the database and cannot be repeated on different tables.
+
+Additionally, you cannot collect statistics on individual fields within JSON documents at the moment, nor collect dependency information between them; this command only applies to whole column values at this time.
+
 
 The goal of `CREATE STATISTICS` is to mitigate problem with correlation with columns which cause wrong estimation and wrong plan.
 You can manually force postgres to link two columns. There are three types of statistics you can create:
