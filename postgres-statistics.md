@@ -69,7 +69,7 @@ W postgres 9.4 jest okolo 104 metryk.
 
 ![obraz](https://github.com/user-attachments/assets/a45968a4-18c7-463c-bcdb-f8de297f771a)
  
-* https://github.com/avito-tech/dba-utils/munin/vacuum_queue
+* https://github.com/avito-tech/dba-utils/blob/master/munin/vacuum_queue
 
 
 
