@@ -37,6 +37,9 @@ W postgres 9.4 jest okolo 104 metryk.
 * czy replikacja nadaza ze zmianami
  
 ![obraz](https://github.com/user-attachments/assets/46df1e8d-dd70-4c0a-bad6-dac41cb6e68e)
+
+* przyczyny nienadazania repliki ze zmianami
+
 ![obraz](https://github.com/user-attachments/assets/549fec79-18b0-4ccf-96f1-54664aa1e36e)
 
 
