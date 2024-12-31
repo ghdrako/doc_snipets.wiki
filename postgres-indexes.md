@@ -3,6 +3,14 @@
 * https://www.postgresql.org/docs/current/indexes.html
 * [Percona - PostgreSQL Indexes Tutorial Course](https://www.youtube.com/playlist?list=PLWhC0zeznqkla9TwsihDz--n5c0Ik6YgS)
 
+
+Constraints transform into index:
+* PRIMARY KEY
+* UNIQUE
+* EXCLUDE USING
+
+
+
 An index in PostgreSQL can be built on a single column or multiple columns at once; PostgreSQL supports indexes with up to **32 columns**.It is important to note that, when creating multi-column indexes, you should always place the most selective columns first. PostgreSQL will consider a multi-column index from the first column onward, so if the first columns are the most selective, the index access method will be the cheapest.
 
 ```
