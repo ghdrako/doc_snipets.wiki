@@ -14,6 +14,7 @@ pgcluu_collectd -k
 ```
 You’d then generate the report:
 ```
-mkdir /tmp/report_db/pgcluu -o /tmp/report_db/ /tmp/stat_db/
+mkdir /tmp/report_db/
+pgcluu -o /tmp/report_db/ /tmp/stat_db/
 ```
 That directory will then contain an HTML report  that can be opened in the browser. All files in that directory will be needed.
