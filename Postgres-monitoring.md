@@ -1,3 +1,39 @@
+#### Monitoring tools
+* https://wiki.postgresql.org/wiki/Monitoring
+
+Examle of tools:
+* pgBadger
+* pgCluu
+* sar
+* pg_buffercache
+* Nagios
+* Zabbix
+* datadog
+
+#### Frequent Monitoring
+The following database information needs frequent monitoring every minute or 5 minutes:
+* Active session
+* Inactive session
+* Long-running query (session query running time)
+* Locks
+* Waiting sessions
+* SQL queries being run
+* CPU and memory occupied by each session
+* Number of connections
+* Primary/standby delay
+* Any errors in logs
+
+Daily or Weekly Basis
+Other database-related information that can be monitored on a daily or weekly basis is:
+* Database size
+* Tablespace size
+* Object (table/index) size
+* Last vacuum/autovacuum
+* Last analyze/auto analyzed
+* Bloat on table/indexes
+* Number of checkpoints
+* Number of wal files generated
+
 ```
 SELECT
   pid,
