@@ -1,2 +1,5 @@
 * https://clickhouse.com/blog/a-new-powerful-json-data-type-for-clickhouse
 * https://www.vantage.sh/blog/clickhouse-local-vs-duckdb
+
+How to install and  use:
+* https://clickhouse.com/blog/clickhouse-over-the-years-with-benchmarks
