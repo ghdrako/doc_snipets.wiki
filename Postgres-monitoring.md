@@ -23,7 +23,7 @@ The following database information needs frequent monitoring every minute or 5 m
 * Primary/standby delay
 * Any errors in logs
 
-Daily or Weekly Basis
+#### Daily or Weekly Basis
 Other database-related information that can be monitored on a daily or weekly basis is:
 * Database size
 * Tablespace size
