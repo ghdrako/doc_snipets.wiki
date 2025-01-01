@@ -34,6 +34,8 @@ Other database-related information that can be monitored on a daily or weekly ba
 * Number of checkpoints
 * Number of wal files generated
 
+
+#### Long running query
 ```
 SELECT
   pid,
@@ -48,19 +50,19 @@ WHERE state = 'active' and (now() - pg_stat_activity.query_start) > interval '1 
 ```
 The wait_event_type and wait_event columns will show IO and DataFileRead if the query is reading from disk.
 
-List Databases and Sizes
+#### List Databases and Sizes
 ```
 SELECT pg_database.datname, 
        pg_size_pretty(pg_database_size(pg_database.datname)) AS size 
 FROM pg_database;
 ```
 
-Show Running Queries in Postgres
+#### Show Running Queries in Postgres
 ```
 SELECT * FROM pg_stat_activity;
 ```
 
-Show Blocking Locks
+#### Show Blocking Locks
 ```
 SELECT bl.pid AS blocked_pid, 
        a.usename AS blocked_user, 
@@ -72,7 +74,7 @@ SELECT bl.pid AS blocked_pid,
  JOIN pg_catalog.pg_stat_activity ka ON kl.pid = ka.pid ON bl.transactionid = kl.transactionid AND bl.pid != kl.pid 
 WHERE NOT bl.granted ;
 ```
-Show Table Usage
+#### Show Table Usage
 
 If you want to know accesses or I/O per table or index you can use the pg_stat_*_tables and pg_statio_*_tables relations. For example:
 ```
@@ -82,14 +84,14 @@ to show the I/O caused by your relations. Or for the number of accesses and scan
 ```
 SELECT * FROM pg_stat_user_tables;
 ```
-Show table size
+#### Show table size
 ```
 monitor_table_size.sh:
  #!/bin/bash
  # Get table sizes in MB
  psql -U your_username -d your_database -c "SELECT schemaname, tablename, pg_size_pretty(pg_total_relation_size(schemaname || '.' || tablename)) AS size FROM pg_tables ORDER BY pg_total_relation_size(schemaname || '.' || tablename) DESC;" >> /path/to/table_sizes.log
 ```
-Monitor replication lag
+#### Monitor replication lag
 ```
 monitor_replication_lag.sh:
 #!/bin/bash
@@ -104,7 +106,7 @@ monitor_replication_lag.sh:
  FROM
  pg_stat_replication;» >> /path/to/replication_lag.log
 ```
-Long running query
+#### Long running query
 ```
 monitor_long_running_queries.sh:
  #!/bin/bash
