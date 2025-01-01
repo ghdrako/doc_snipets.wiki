@@ -10,9 +10,9 @@ pgcluu_collectd -D -i 60 /tmp/stat_db/ -h localhost -d postgres
 ```
 This would start collecting data every 60 seconds. Collection would stop with:
 ```
-pgcluu_collectd -kYou’d 
+pgcluu_collectd -k
 ```
-then generate the report:
+You’d then generate the report:
 ```
 mkdir /tmp/report_db/pgcluu -o /tmp/report_db/ /tmp/stat_db/
 ```
