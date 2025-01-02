@@ -278,3 +278,6 @@ logName = "projects/my-project-id/logs/cloudaudit.googleapis.com%2Factivity"
 timestamp >= "2023-06-27T12:40:00-04:00" AND
 timestamp <= "2023-06-27T14:40:00-04:00"
 ```
+```
+timestamp >= "2023-11-29T23:00:00Z" timestamp <= "2023-11-29T23:30:00Z"   -- narrow to 30 min
+```
