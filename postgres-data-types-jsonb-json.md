@@ -1,4 +1,4 @@
-
+* https://www.youtube.com/watch?v=-60ZceCdtSY&list=PLTw6f6dqzO1tTW6Ka_bou9rs5YTNxD8Xr
 * https://www.postgresql.org/docs/current/datatype-json.html
 * https://www.postgresql.org/docs/current/functions-json.html
 * https://www.crunchydata.com/developers/playground/basics-of-jsonb
