@@ -1,3 +1,5 @@
+* https://www.youtube.com/watch?v=U7v0fubktoY
+
 A PostgreSQL extension is a set of SQL objects that you can add to PostgreSQL
 catalogs. Installing and enabling an extension can be done at run-time, making
 deploying extensions as simple as typing a single SQL command. Any SQL object can be part of an extension in example (Stored procedures
