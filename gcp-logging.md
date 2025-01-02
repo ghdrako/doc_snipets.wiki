@@ -199,9 +199,10 @@ A comparison is either a single value or a Boolean expression:
 ```
 
 Comparisons
+```
 [FIELD_NAME] [OP] [VALUE]
-
-[FIELD_NAME]: is the path name of a log entry field. Examples of field names include:
+```
+`[FIELD_NAME]`: is the path name of a log entry field. Examples of field names include:
 * resource.type
 * resource.labels.zone
 * resource.labels.project_id
@@ -232,4 +233,41 @@ jsonPayload.animal : ("nice" AND "pet")        #  checks that the value of the f
 
 
 list of log entry fields
+```
+
+Boolean operators
+* `AND, OR, NOT ` - must capitalize Boolean operators !!! and, or, and not are parsed as search terms, not as operators
+```
+"response" AND "successful" AND NOT "error"
+"response successful" -"error"
+
+
+-"response successful"
+NOT "response successful"
+```
+
+
+```
+-- comments
+```
+
+* substring operator (:) is applicable to string and bytes
+```
+jsonPayload.message : ("foo" AND "bar") --  log entries that contain both foo and bar
+```
+##### RegExp
+```
+jsonPayload.message =~ "regular expression pattern"
+jsonPayload.message !~ "regular expression pattern"
+jsonPayload.message =~ "foo.*bar|bar.*foo"  -- faster then   jsonPayload.message : ("foo" AND "bar")
+```
+
+#### Query performance
+* https://cloud.google.com/logging/docs/view/logging-query-language#finding-quickly
+```
+logName = "projects/my-project-id/logs/cloudaudit.googleapis.com%2Factivity"
+```
+```
+timestamp >= "2023-06-27T12:40:00-04:00" AND
+timestamp <= "2023-06-27T14:40:00-04:00"
 ```
