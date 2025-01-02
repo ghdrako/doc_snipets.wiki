@@ -524,6 +524,15 @@ postgres=# SELECT json_object('{"id", "1", "name", "foo", "exp", "4"}');
  {"id" : "1", "name" : "foo", "exp" : "4"} 
 (1 row)
 ```
+![obraz](https://github.com/user-attachments/assets/f821f189-332b-4e22-9ed4-81ca6aab8f40)
+
+Use `json_array'
+![obraz](https://github.com/user-attachments/assets/ac2c27f5-a68b-4d44-87e0-e63b9d262f47)
+![obraz](https://github.com/user-attachments/assets/195497fe-4fcb-4cbf-834e-e6784f681c22)
+
+jsonb support subscript , but json not
+
+
 ### Extracting data from JSONB data
 ```
 SELECT 
