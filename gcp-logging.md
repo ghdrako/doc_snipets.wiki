@@ -254,7 +254,14 @@ NOT "response successful"
 * substring operator (:) is applicable to string and bytes
 ```
 jsonPayload.message : ("foo" AND "bar") --  log entries that contain both foo and bar
+textPayload:"Hello Kitty"
 ```
+
+* reference field 
+```
+jsonPayload.my_favorite_cat = "Hello Kitty"
+```
+
 ##### RegExp
 ```
 jsonPayload.message =~ "regular expression pattern"
