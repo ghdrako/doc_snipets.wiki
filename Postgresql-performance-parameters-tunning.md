@@ -9,7 +9,10 @@
 * internal - set at compile time, can't be change (e.g. block_size,server_version, wal_segment_size)
 * postmaster - requires restart of server e.g. archive_mode, max_connections
 * sighup - requires reload of config file e.g. archive_command, max_wal_szie `pg_ctl reload` or `SELECT pg_reload_conf();`
-
+* superuser-backend - requires reload of config file , doesn't change in a session after it has started can be set by superuser
+* backend - requires reload of config file , doesn't change in a session after it has started
+* superuser - can be set by superuser for the server or session will affect existing sessions
+* user - can be set by user,  any user can set in their own session e.g. search_patch,work_mem,random_page_cost
 
 
 
