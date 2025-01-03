@@ -131,6 +131,9 @@ For relatively slow rotating drives, index-based access is preferable only if se
 
 
 #### join_collapse_limit
+![obraz](https://github.com/user-attachments/assets/bcec3f43-fa45-456d-89f0-b6b8974817d2)
+
+
 ```
 set join_collapse_limit=1;  -- wymuszenie kolejnosci łaczenia tabel zgonie z zapytaniem
 explain(timing,analyze) SELECT *
