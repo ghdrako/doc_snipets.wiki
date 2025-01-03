@@ -44,8 +44,9 @@ The first bit is set for pages that contain only up-to-date row versions. Vac-uu
 Visibility map files have the ``_vm`` suffix
 
 #### TOAST
-A page size of 8KB is used for storing tuples, indexes, and queries execution plan.
-A row or tuple cannot extend across multiple pages, but there are no restrictions on the size of individual database rows.
+* A page size of 8KB is used for storing tuples, indexes, and queries execution plan.
+* A row or tuple cannot extend across multiple pages, but there are no restrictions on the size of individual database rows.
+* Index ca by use TOAST but we want generally avoid that. 
 
 The Oversized-Attribute Storage Technique (TOAST) mechanizm ensures that a tuple does not surpass the size of the default page size by storing oversized attributes separately. Therefore, the **block size serves as an absolute maximum limit for row size**.
 
