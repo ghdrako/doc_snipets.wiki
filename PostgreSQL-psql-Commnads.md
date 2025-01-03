@@ -403,6 +403,7 @@ postgres=# gexec
 GRANT
 GRANT
 ```
+![obraz](https://github.com/user-attachments/assets/f186a23a-d624-450d-9b05-9629adc8bc5e)
 
 #### help
 ```
