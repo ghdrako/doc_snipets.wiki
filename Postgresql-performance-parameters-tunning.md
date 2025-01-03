@@ -1,3 +1,8 @@
+Setting parameters:
+* Cluster level - `postgresql.conf` or `ALTER SYSTEM SET param=val`
+
+
+
 #### General step
    1. Tune your operating system for Postgres (which is effectively tuning your OS for just about any database.
    2. Tune your Postgres server parameters for your hardware and OS.
