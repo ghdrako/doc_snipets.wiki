@@ -73,6 +73,8 @@ For this data set size, the B-Tree index was around 113 MB while the BRIN index 
   * The GIN index type was designed to deal with data types that are subdividable and you want to search for individual component values (array elements, lexemes in a text document, etc)”
   * GIN indexes only support Bitmap Index Scans (not Index Scan or Index Only Scan), due to the fact that they only store parts of the row values in each index page. Don’t be surprised when EXPLAIN always shows Bitmap Index / Heap Scans for your GIN indexes.
   * GIN index can have very different index contents depending on which data type and operator class you are using. Some data types, such as JSONB have more than one GIN operator class to support the most optimal index structure for specific query patterns.
+  * GIN index is balanced tree
+  * Efficient for `<@,&&,@@@` operators
 ```
 CREATE INDEX pgweb_idx ON pgweb USING GIN (to_tsvector('english', body));
 SELECT title
