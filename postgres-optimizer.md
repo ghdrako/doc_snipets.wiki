@@ -128,3 +128,15 @@ Because the underlying table is a heap, multiple index entries might point to th
 * index-only scan
 
 For relatively slow rotating drives, index-based access is preferable only if selectivity does not exceed 2–5%. For SSDs or virtual environments, this value can be higher.
+
+
+#### join_collapse_limit
+```
+set join_collapse_limit=1;
+explain(timing,analyze) SELECT *
+FROM x1 JOIN x2 on (x1.id=x2.id)
+        JOIN x3 on (x2.id=x3.id)
+        JOIN x4 on (x3.id=x4.id)
+        JOIN x5 on (x4.id=x5.id)
+
+```
