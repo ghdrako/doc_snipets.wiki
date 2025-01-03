@@ -30,6 +30,8 @@ Restriction
 * Equality comparisons (=) only operator support! 
 * Can’t enforce unique constraints[215]
 * May be much slower to insert new entries
+* It is mutch smoller then B-Tree index , especially for large key values
+* Very good for long values on which = is primary operation in example index on url, sha-256 values
 
 * **Block Range Index (BRIN)** is a particular type of index that is based on the range of values in data blocks on storage. The idea is that every block has a minimal and maximal value, and the index then stores a couple of values for every data block on the storage. When a particular value
 is searched from a query, the index knows in which data block the values can be found, but all the tuples in the block must be evaluated.
