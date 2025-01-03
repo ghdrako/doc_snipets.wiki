@@ -60,10 +60,12 @@ Option | Meaning | Example
 `-maxdepth levels` | Restricts the search to a specified directory depth.
 `-mindepth levels` | Specifies the minimum directory depth for the search.
 `-empty` | Finds empty files and directories.
+`-iname pattern` | Case-insensitive version of `-name`. Searches for files with a specific name or pattern, regardless of case.
+`-type type` | Specifies the type of file to search for (e.g., f for regular files, d for directories).
+`-size [+/-]n` | Searches for files based on size. `+n` finds larger files, `-n` finds smaller files. ‘n‘ measures size in characters.
 
-<!--EndFragment-->
-</body>
-</html>
+
+
 
 ### Find difference between dirs
 ```
@@ -97,3 +99,10 @@ do
     …code using "$file"
 done
 ```
+
+####  find command to search for files containing a specific text string within their contents
+```
+find ~/Documents/ -name "*txt" -exec grep -Hi "specific_text" {} \;
+find /path/to/search -type f -exec grep -l "specific_text" {} \;
+```
+This command executes grep on each file found ({}) in the search, searching for the specified text (“specific_text”). The -l option in grep ensures that only the names of files containing the specified text are displayed.
