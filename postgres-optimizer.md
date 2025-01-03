@@ -132,7 +132,7 @@ For relatively slow rotating drives, index-based access is preferable only if se
 
 #### join_collapse_limit
 ```
-set join_collapse_limit=1;
+set join_collapse_limit=1;  -- wymuszenie kolejnosci łaczenia tabel zgonie z zapytaniem
 explain(timing,analyze) SELECT *
 FROM x1 JOIN x2 on (x1.id=x2.id)
         JOIN x3 on (x2.id=x3.id)
