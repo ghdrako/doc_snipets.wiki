@@ -1,3 +1,4 @@
+* https://www.postgresql.org/docs/current/runtime-config.html
 #### Setting parameters:
 * Cluster level - `postgresql.conf` or `ALTER SYSTEM SET param=val`
 * Database level - `ALTER DATABASE db1 SET param=val`
