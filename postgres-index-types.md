@@ -25,8 +25,9 @@ CREATE INDEX invoices_uniqid ON invoices USING HASH (uniqid)
 When you plan to search for a column only with equality checks like UUIDs or strings, you can optimize your indexes by using hash indexes. Compared to a standard b-tree index, a hash index will be a tiny bit faster for inserting and querying data. But the index will be much smaller, which is a signiﬁcant improvement. However, unique hash indexes are not yet supported so you can not use them to enforce uniqueness constraints.
 * https://thwack.solarwinds.com/groups/data-driven/b/blog/posts/an-introduction-to-b-tree-and-hash-indexes-in-postgresql
 * https://evgeniydemin.medium.com/postgresql-indexes-hash-vs-b-tree-84b4f6aa6d61
+* finally fixed in Postgres 10
 Restriction
-* Equality comparisons (=) only!
+* Equality comparisons (=) only operator support! 
 * Can’t enforce unique constraints[215]
 * May be much slower to insert new entries
 
