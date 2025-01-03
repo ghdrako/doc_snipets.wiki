@@ -57,6 +57,10 @@ name varchar(40),
 UNIQUE(name) WITH (fillfactor=70)
 )
 WITH (fillfactor=70);
+
+ALTER TABLE pgbench_accounts SET (fillfactor = 90);
+CREATE INDEX idx_100 on t_static (id) WITH (FILFACTOR=100);
+
 ```
 
 Virtual Column in Oracle
