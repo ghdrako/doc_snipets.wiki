@@ -143,3 +143,4 @@ FROM x1 JOIN x2 on (x1.id=x2.id)
         JOIN x5 on (x4.id=x5.id)
 
 ```
+Defaultowo jest 8 czyli ze postgres rozwaza kolejnosc polaczenia tylko dla pierwszych 8 tabel a pozostalle laczy wedlug kolejnosci. Jest to kompromis miedzy czasem planowania a czasem wyonania bo ilosc ombinacji ktore trzeba rzowazyc rosnie wykladniczo. 
