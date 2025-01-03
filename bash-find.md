@@ -54,9 +54,16 @@ find​​ ​​/var/log​​ ​​-mmin​​ ​​-30​​ ​​-exec​
 
 Option | Meaning | Example
 ------ | ------- | -------
-``-exec command {} \;`` | Execute the specified command on each found object. | find -name README -type f -exec cp {} ∼ \;
--exec command {} +  | Execute the specified command once over all found objects. The command receives all these objects on the input. | find -type d -exec cp -t ∼ {} +
--delete | Delete each of the found files. Thebutility deletes empty directories only.
+`-exec command {} \;` | Execute the specified command on each found object. | find -name README -type f -exec cp {} ∼ \;
+`-exec command {} +`  | Execute the specified command once over all found objects. The command receives all these objects on the input. | find -type d -exec cp -t ∼ {} +
+`-delete` | Delete each of the found files. Thebutility deletes empty directories only.
+`-maxdepth levels` | Restricts the search to a specified directory depth.
+`-mindepth levels` | Specifies the minimum directory depth for the search.
+`-empty` | Finds empty files and directories.
+
+<!--EndFragment-->
+</body>
+</html>
 
 ### Find difference between dirs
 ```
