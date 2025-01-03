@@ -1,5 +1,15 @@
-Setting parameters:
+#### Setting parameters:
 * Cluster level - `postgresql.conf` or `ALTER SYSTEM SET param=val`
+* Database level - `ALTER DATABASE db1 SET param=val`
+* User/Role level - `ALTER ROLE bob SET param=val`  `ALTER ROLE bob IN DATABASE SET param=val`
+* Session level `SET param=val`
+
+#### Context
+`SELECT DISTINCT context FROM pg_settings;`
+* internal - set at compile time, can't be change (e.g. block_size,server_version, wal_segment_size)
+* postmaster - requires restart of server e.g. archive_mode, max_connections
+* sighup - requires reload of config file e.g. archive_command, max_wal_szie `pg_ctl reload` or `SELECT pg_reload_conf();`
+
 
 
 
