@@ -36,7 +36,61 @@
 
 ![obraz](https://github.com/user-attachments/assets/c12360a3-d532-410c-a52e-88604bddecd5)
 
+* Memory
+   * shared_buffers
+
+![obraz](https://github.com/user-attachments/assets/f0cc7d53-9443-4e27-a2ce-e1d935da6c93)
+
+   * work_mem - usawiac na poziomie sessi ktore tego potrzebuja a nie globalnie
+![obraz](https://github.com/user-attachments/assets/d3f49fe2-fc20-48f3-8937-ab31ff1fa09a)
+
+   * maintenance_work_mem
+
+![obraz](https://github.com/user-attachments/assets/246722fa-d964-4ae2-8350-19b02c03b7ed)
+
+* Logging
+   * log_min_duration_statement
+
+![obraz](https://github.com/user-attachments/assets/032d4333-bfdd-4a7b-b58c-e7a3b0c574c4)
+
+   * log_line_prefix
+
+![obraz](https://github.com/user-attachments/assets/c07be06f-5740-4d82-a375-f935e480fe05)
+
+* WAL
+   * wal_buffers
+
+![obraz](https://github.com/user-attachments/assets/d9edd6f1-34f0-49a3-819c-c959ad794ee6)
+
+   * checkpoint_timeout
+
+![obraz](https://github.com/user-attachments/assets/d4f555b5-b423-44f4-bff4-bed91a525135)
+   
+   * max_wal_size
+
+![obraz](https://github.com/user-attachments/assets/50045809-2896-4b07-895e-2bb34aa24bac)
+
+
+* Query Tunning
+
+   * effective_cache_size -> make sure effective_cache_size + shared_buffers + 5%(for os) <=100% RAM
+
+![obraz](https://github.com/user-attachments/assets/c9fe4134-000c-40ff-9fb7-f02345e769ff)
+
+   * random_page_cost
+
+![obraz](https://github.com/user-attachments/assets/9ed9ac06-5fd9-431a-9bd1-24a7a8835107)
+
+* don't touch !
+   * fsync
+
+![obraz](https://github.com/user-attachments/assets/af579fb3-7e83-4321-ba93-072758b6abf5)
+
+   * autovacuum
+
+![obraz](https://github.com/user-attachments/assets/ead2ed6a-69f0-45ae-831b-d9bac15cc63d)
  
+
 
 
 #### General step
