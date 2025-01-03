@@ -15,6 +15,13 @@
 * superuser - can be set by superuser for the server or session will affect existing sessions
 * user - can be set by user,  any user can set in their own session e.g. search_patch,work_mem,random_page_cost
 
+#### Show parameter
+* `SHOW param`
+* pg_settings view
+
+![obraz](https://github.com/user-attachments/assets/bdfc1bfe-67b6-462c-a5c1-97022613293f)
+![obraz](https://github.com/user-attachments/assets/2c074c53-3da8-4b33-be34-28e29ea195d2)
+
 
 
 #### General step
