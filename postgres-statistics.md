@@ -225,3 +225,12 @@ While analyzing a table, postgres will gather statistic on the table in this ste
 2. Compute statistics on those sample rows according to the data type
 3. Inserting/updating into pg_statistics tables
 
+
+The number of rows is based on the number on how many values we want to compute (`default_statistic_target` parameter). Number of rows by default: 300*100
+
+Postgres will go through the table and uses a reserviour sampling algorithm(Vitter)
+1. Initialize list of sample rows
+2. Scan rows until the list is full
+3. Each new row has (to extremaly simplify) a probability of 1/num of rows to be selected
+4. If row is selected, replace a random row in the existing list
+
