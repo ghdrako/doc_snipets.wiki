@@ -22,6 +22,21 @@
 ![obraz](https://github.com/user-attachments/assets/bdfc1bfe-67b6-462c-a5c1-97022613293f)
 ![obraz](https://github.com/user-attachments/assets/2c074c53-3da8-4b33-be34-28e29ea195d2)
 
+#### Most important parameters
+* Connections/Sessions
+   * listen_addresses
+
+![obraz](https://github.com/user-attachments/assets/1811e93d-2ffd-4128-bb2d-5be19ce2650c)
+
+   * max_connections
+
+![obraz](https://github.com/user-attachments/assets/e0a8375b-7e2b-4039-a5d5-b56b8e19993f)
+
+   * idle_in_transaction_session_timeout  
+
+![obraz](https://github.com/user-attachments/assets/c12360a3-d532-410c-a52e-88604bddecd5)
+
+ 
 
 
 #### General step
