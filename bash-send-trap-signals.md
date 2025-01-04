@@ -10,7 +10,7 @@ SIGTERM | kill
 SIGKILL | kill -9
 SIGHUP | kill -HUP  often interpreted as "reload config", e.g. by nginx.  Sent to a process when its controlling terminal is closed.
 
-SIGSTOP & SIGKILL canot be ignored
+**SIGSTOP & SIGKILL can not be ignored/traped**
 
 ### Trap signals
 
@@ -26,6 +26,19 @@ trap [options] "[arguments]" [signals]
 trap command event
 ```
 **Arguments** are the commands trap executes upon detecting a signal. Unless the command is only one word, it should be enclosed with quotation marks `" "`. If the argument contains more than one command, separate them with a semicolon `;`.
+
+```
+!/bin/bash
+
+rm /tmp/ladder 2>/dev/null
+touch  /tmp/ladder
+ls -l  /tmp/ladder
+echo trap meif you can
+trap 'rm -f  /tmp/ladder' INT EXIT
+sleep 300
+
+```
+
 
 
 #### Trap multiple signals
