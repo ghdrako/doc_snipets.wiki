@@ -8,11 +8,12 @@
 The PostgreSQL document “Table Partitioning”[371] has a rule of thumb based on the server instance memory and table size, about when to partition:
 _The size of the table should exceed the physical memory of the database server._
 
-
+Other recomendation - They recommend partitioning when a table exceeds 100 GB in size.
+#### Partition types
 PostgreSQL supports three types of declarative partitioning:
 * Range partitioning
 * List partitioning
-* Hash partitioning
+* Hash partitioning(postgres 11) 
 
 ![obraz](https://github.com/user-attachments/assets/42a2ebb2-183b-421c-b64a-8a9a1d8b7ccb)
 
@@ -154,6 +155,7 @@ CREATE TABLE payments_2020_1_8_15 PARTITION OF partitioned_payments
 CREATE TABLE payments_2020_1_16_23 PARTITION OF partitioned_payments
     FOR VALUES FROM ('2020-01-16') TO ('2020-01-23 23:59:59');
 ```
+and automateadd New partition in cron
 3. Create indexes:
 ```
 // for partition key columns
