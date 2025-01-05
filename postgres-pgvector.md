@@ -1,13 +1,22 @@
 Inne rozwiazanie:
 * https://pgvecto.rs/
 
-
-
 * https://www.enterprisedb.com/blog/what-is-pgvector
 * https://www.datacamp.com/tutorial/pgvector-tutorial
+* https://github.com/pgvector
 
+Embeddings are “numerical representations of text.” These numerical representations are then stored in PostgreSQL and can be indexed for high-performance search queries. The advantage of this approach, just like with tsvector objects, is that the processed search objects are stored right alongside your relational data.
+
+To benefit from this semantic search, organizations pre-compute vector embeddings for the text they want to make available for searching. Then, when the user is searching, their search inputs are embedded for comparison to pre-computed embeddings. When matches are found, associated relational data can be fetched.
 
 [pgvector](https://github.com/pgvector/pgvector) is a PostgreSQL extension that allows you to store, query, and index vectors.
+
+This extension offers a vector data type for columns, various similarity search functions, and various types of indexes that are used for fast retrieval. With the combination of the types, functions, and indexes, PostgreSQL is competitive with specialized vector search databases.
+
+The pgvector extension provides nearest neighbor search functionality using a variety of algorithms.
+
+The algorithms are L2 (also called Euclidian Distance), inner product, and cosine distance. Each of the distance functions compares vectors using special operators. You’ll use operators like <-> (Euclidian Distance) in SQL, <#> (negative inner product), or <=> (cosine distance).
+ The original index type for pgvector was IVFFlat. In version 0.5.0, HNSW[425] was added as a new index type. The HNSW index type offers improved search performance with the trade-off of being slower to create.
 
 #### Step1 Install and configure
 https://github.com/pgvector/pgvector?tab=readme-ov-file#installation
