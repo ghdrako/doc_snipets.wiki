@@ -1,4 +1,5 @@
 * https://postgresql.itversity.com/05_partitioning_tables_and_indexes/03_list_partitioning.html
+* https://hevodata.com/learn/postgresql-partitions/
 
  PostgreSQL does not support join between partition-leafs and non-partition tables before merging.
 
@@ -578,6 +579,10 @@ CREATE TABLE part_tags_default PARTITION OF part_tags default;
 ### Indexing
 Postgres 11+ If define the indexes for the parent table. These indexes will automatically be propagated to child tablesa.
 
+
+When creating indexes on partitioned tables, there are caveats to be aware of. Creating indexes CONCURRENTLY on the parent table is not supported as of PostgreSQL 16. To work around this limitation, use CREATE INDEX CONCURRENTLY to create the index manually on each child partition. Once that’s done, run CREATE INDEX on the parent. 
+
+Because the parent doesn’t contain data rows and because the indexes were created on all children prior to this statement, this technique avoids locking on children for index creation and minimizes the lock duration when creating the corresponding index on the parent.
 ### Moving rów between partitios
 PostgreSQL 11+ is able to move a row from one partition to the other. However, keep in mind that moving data between partitions may not be the best idea in general.
 
