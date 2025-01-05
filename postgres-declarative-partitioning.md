@@ -4,6 +4,11 @@
 
 * https://www.postgresql.org/docs/current/ddl-partitioning.html
 
+#### When partitioning
+The PostgreSQL document “Table Partitioning”[371] has a rule of thumb based on the server instance memory and table size, about when to partition:
+_The size of the table should exceed the physical memory of the database server._
+
+
 PostgreSQL supports three types of declarative partitioning:
 * Range partitioning
 * List partitioning
