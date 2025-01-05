@@ -653,7 +653,22 @@ PARTITION   BY   RANGE  ("created_at");
 ALTER   TABLE  "rideshare"."trip_positions_intermediate"   
 ADD   FOREIGN   KEY  (trip_id)  REFERENCES  trips(id);     
 COMMENT   ON   TABLE  "rideshare"."trip_positions_intermediate"   IS   'column:created_at,period:month,cast:date,version:3' ;
+commit;
 ```
 Note the intermediate table does not have a primary key defined on it.
 
-
+```
+\d+ trip_positions_intermediate
+```
+```
+INSERT   INTO  "rideshare"."trip_positions_intermediate"   
+("id", "position", "trip_id", "created_at", "updated_at")    
+SELECT  "id", "position", "trip_id", "created_at", "updated_at"    
+FROM  "rideshare"."trip_positions"    
+WHERE  "id" > 1  AND  "id" <= 10000    
+AND  "created_at" >=  '2023-06-01' :: date     
+AND  "created_at" <  '2024-01-01' :: date
+```
+```
+ALTER   TABLE  trip_positions   ADD   PRIMARY   KEY  (id, created_at);
+```
