@@ -1,5 +1,16 @@
 Alternativ to pgsql: https://github.com/dbcli/pgcli
 
+Using psql variables
+```
+\set foo 1
+SELECT :foo;
+```
+The meta-commands you run in psql perform SQL queries behind the scenes. You can see them by setting this variable
+````
+\set  ECHO_HIDDEN  on 
+```
+Once set, run any meta-command to see the SQL query printed out.
+
 #### Meta-Commands
 
 Description | Meta-Command
