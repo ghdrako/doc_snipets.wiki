@@ -30,7 +30,12 @@ Unique index support global uniquess but must include partition key.
 
 ![obraz](https://github.com/user-attachments/assets/e3126d04-4a02-4965-952a-b4a679db9918)
 
+#### Vacuum
+* https://www.percona.com/blog/postgresql-vacuuming-to-optimize-database-performance-and-reclaim-space
+
 #### Parallel processing
+* https://pganalyze.com/blog/5mins-postgres-partition-wise-joins-aggregates-query-performance
+* https://www.postgresql.fastware.com/postgresql-insider-prf-prt-mec
  By setting `enable_partition_pruning=on`,`enable_partitionwise_join=on`, and `enable_partitionwise_aggregate=on` either at the **session or system level**, you can leverage the **parallel processing** capabilities of PostgreSQL.
 
 
@@ -555,6 +560,9 @@ select * from pg_setting where name = 'constraint_exclusion';
 ```
 
 #### Partition pruning
+* https://www.postgresql.org/docs/current/ddl-partitioning.html#DDL-PARTITION-PRUNING
+* https://www.postgresql.fastware.com/postgresql-insider-prf-prt-mec
+
 It's use only in declarative partitioning. Set parameter ``partition pruning`` to ``enable`` (default). If WHERE clause contain partition key optimizer using table partition bounds to remove partition from scaning. This bounds exist only in declarative partition.
 ```
 select * from pg_setting where name = 'enable_partition_pruning';
@@ -642,6 +650,7 @@ SELECT tableoid::regclass, * FROM log;
 ```
 
 #### Migrating data to partitioned table
+* https://github.com/ankane/pgslice
 * pg_slice - support append-only tables
 ```
 BEGIN ;     
