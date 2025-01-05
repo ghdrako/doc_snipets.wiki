@@ -1,5 +1,6 @@
 * https://mindhub365.com/sql/postgresql-streaming-replication-wal-what-it-is-and-how-to-configure-one/
-
+* https://www.postgresql.org/docs/current/runtime-config-replication.html
+* https://stackoverflow.com/a/21686285
 
 In PostgreSQL, there are two kinds of physical replication techniques:
 * **Asynchronous replication**: In asynchronous replication, the primary device (source) sends a continuous flow of data to the secondary one (target), without receiving any return code from the target. This type of copying has the advantage of speed, but it brings with it greater risks of data loss because the received data is not acknowledged.
@@ -298,3 +299,14 @@ postgres@pg2:~$ pg_ctl promote -D /var/lib/PostgreSQL/16/main
 ```
 we can see that the replica is 5 seconds behind the primary because the time unit used on recovery_
 min_apply_delay is milliseconds.
+
+#### Conflict with Recovery
+When long queries run on a replica, they can get canceled due to accessing row versions that cause a conflict with versions on the primary.
+This can happen when VACUUM runs on the primary, triggered by the accumulation of dead tuples and having met a threshold. When VACUUM is running, if the reader instance is querying the rows that have dead tuples being processed or an active transaction is referencing them, this causes a conflict between VACUUM and the replica.
+When that conflict happens, PostgreSQL cancels the replica query due to the conflict. The cancellation can cause users to experience problems and errors.
+The cancellation looks like this in the log:
+```
+   ERROR : canceling statement due  to  conflict  with  recovery Is there a way to avoid that? One solution 
+```
+is to use the `hot_standby_feedback` parameter. Setting this parameter to on on the replica makes the primary instance aware of long-running queries. That can help avoid cancellations due to conflicts. Note that this setting applies only to replicas that use physical replication.
+The trade-off with this is that the replica may have more stale data (see “PostgreSQL ERROR: Canceling Statement Due to Conflict with Recovery”[368] for more information).
