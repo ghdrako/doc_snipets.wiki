@@ -118,11 +118,20 @@ NR | | the number of input records awk has processed since the beginning of the 
 $0 | | entire string
 $1 ...$n | | specific filed in string separated by FS
 
-
+#### OFS
 ```
-awk 'BEGIN{FS=":"; OFS="--"} {print $1,$5,$6,$7}' /etc/passwd
-awk 'BEGIN{FS=":"; FIELDWITHS="8 12 13 10"} {print $1,$2,$3}' /etc/passwd # ignoring FS
+$ awk 'BEGIN{FS=":"; OFS="--"} {print $1,$5,$6,$7}' /etc/passwd
+root--root--/root--/bin/bash
 ```
+#### FIELDWIDTHS - set fixed size columns
+```
+$ awk 'BEGIN{FS=":"; FIELDWIDTHS="8 12 13 10"} {print $1,$2,$3}' /etc/passwd # ignoring FS
+root:x:0 :0:root:/roo t:/bin/bash
+daemon:x :1:1:daemon: /usr/sbin:/us
+bin:x:2: 2:bin:/bin:/ usr/sbin/nolo
+```
+#### RS
+Default record is entire line and new line char is separator records. We can change when we have multi line records
 ```
 contact.txt
 Val Kilmer
@@ -143,6 +152,7 @@ gawk 'BEGIN{FS="\n"; RS=""; ORS="..."} {print $1,$4}' contact.txt
 Val Kilmer (111)-555-1111...James Roday (111)-555-2222
 ```
 
+#### ARGC ARGV
 ```
 gawk 'BEGIN{print ARGC}' file1.txt 
 2
@@ -151,7 +161,7 @@ file1.txt gawk
 ```
 
 
-* `$NF`
+#### `$NF`
 ```
 file1.txt:
 f11,f2,f3,fx1
@@ -348,3 +358,10 @@ $ vi businesslogic.awk
 
 $ awk -F ',' -f businesslogic.awk sales_100.csv
 ```
+
+#### ARRAYS
+```
+awk 'BEGIN{movies["Stripes"] = "Bill Murray";movies[2] = "Test";movies["3"] = "Test"; print movies["Stripes"]; print movies["2"]; print movies[3];}'
+Bill Murray ....
+```
+![obraz](https://github.com/user-attachments/assets/6373e400-2ba9-448b-8d7e-bc371d255745)
