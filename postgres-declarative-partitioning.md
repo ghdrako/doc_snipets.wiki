@@ -530,6 +530,16 @@ ALTER TABLE t_data
     ATTACH PARTITION payments_3
     FOR VALUES WITH (MODULUS 12, REMAINDER 3);
 ```
+* archive data
+```
+pg_dump -c -Fc  \    --table rideshare.trip_positions_202309  \    $PGSLICE_URL > trip_positions_202309.dump
+```
+* delete table
+```
+drop table rideshare.trip_positions_202309;
+```
+
+
 #### Attach an already existing table to the parent table
 
 ```
@@ -625,3 +635,25 @@ SELECT tableoid::regclass, * FROM log;
  log_q1_2024 |    200 | test                           | 2024-03-20
  log_q2_2024 |    100 | test                           | 2024-06-21
 ```
+
+#### Migrating data to partitioned table
+* pg_slice - support append-only tables
+```
+BEGIN ;     
+CREATE   TABLE  "rideshare"."trip_positions_intermediate"  
+( LIKE  "rideshare"."trip_positions"   
+INCLUDING DEFAULTS   
+INCLUDING CONSTRAINTS   
+INCLUDING  STORAGE
+INCLUDING COMMENTS   
+INCLUDING STATISTICS   
+INCLUDING GENERATED   
+INCLUDING COMPRESSION)   
+PARTITION   BY   RANGE  ("created_at");     
+ALTER   TABLE  "rideshare"."trip_positions_intermediate"   
+ADD   FOREIGN   KEY  (trip_id)  REFERENCES  trips(id);     
+COMMENT   ON   TABLE  "rideshare"."trip_positions_intermediate"   IS   'column:created_at,period:month,cast:date,version:3' ;
+```
+Note the intermediate table does not have a primary key defined on it.
+
+
