@@ -15,9 +15,9 @@
 * http://amitkapila16.blogspot.com/2021/09/logical-replication-improvements-in.html
 * https://www.postgresql.fastware.com/blog/logical-replication-permissions-in-postgresql-15
 * https://www.postgresql.fastware.com/blog/bi-directional-replication-using-origin-filtering-in-postgresql
-
-
-
+* https://www.postgresql.org/docs/current/logical-replication-quick-setup.html
+* https://www.postgresql.org/docs/current/logical-replication-publication.html
+* https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-REPLICA-IDENTITY
 
 
 **One requirement of logical replication is that schema, table and columns have the same name on the publisher and the subscriber. So logical replication within the same database is not possible.**
