@@ -7,7 +7,15 @@
 ```
 select slot_name,pg_size_pretty(pg_current_wal_lsn() - confirmed_flush_lsn) FROM pg_replication_slots WHERE slot_type = 'logical';
 ```
-
+```
+-- Monitor replication lag    
+SELECT    
+redo_lsn,   
+slot_name,   
+restart_lsn,   
+ROUND((redo_lsn-restart_lsn) / 1024 / 1024 / 1024, 2)  AS  GB_behind   
+FROM  PG_CONTROL_CHECKPOINT(), PG_REPLICATION_SLOTS;
+```
 ```
 show wal_level
 show cloudsql.enable_pglogical; # verify logical replication enable
