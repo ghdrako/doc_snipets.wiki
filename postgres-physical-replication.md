@@ -50,6 +50,25 @@ psql -c  "SELECT pg_reload_conf();"
 ```
 
 2.  Create a new user that is able to perform the replication
+
+```
+# Password for replication_user   
+export REP_USER_PASSWORD= $( openssl rand -hex 12 )   
+echo  "Create REP_USER_PASSWORD for replication_user"   
+echo $REP_USER_PASSWORD     
+# "rm replication_user.sql" for a clean starting point    
+# CREATE USER statement as SQL file    
+# Set password to DB_PASSWORD value
+rm -f replication_user.sql  
+echo  "CREATE USER replication_user    
+WITH ENCRYPTED PASSWORD ' $REP_USER_PASSWORD '    
+REPLICATION LOGIN;    
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO replication_user;    
+ALTER DEFAULT PRIVILEGES IN SCHEMA public    
+GRANT SELECT ON TABLES TO replication_user;"  >> replication_user.sql    
+rm -f .pgpass  
+echo  "*:*:*:replication_user: $REP_USER_PASSWORD "  >> .pgpass
+```
 ```
 CREATE role replicarole WITH REPLICATION ENCRYPTED PASSWORD 'SuperSecret' LOGIN; 
 ```
