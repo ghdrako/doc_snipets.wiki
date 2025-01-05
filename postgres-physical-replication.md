@@ -14,8 +14,8 @@ Summary of the key information about WAL segments:
 #### The wal_level directive
 * https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-WAL-LEVEL
 
-The wal_level directive sets what kind of information should be stored in WAL segments. The
-default value is minimal. With this value, all information that is stored in a WAL segment can
+The `wal_level` directive sets what kind of information should be stored in **WAL segments**. The
+default value is `minimal`. With this value, all information that is stored in a WAL segment can
 support archiving and physical replication.
 
 Default value `` wal_level=replica`` is for physical replication and `` wal_level=logical`` for logical.
@@ -36,6 +36,16 @@ and primary, and the primary will send the WAL segments through it. The replica 
 #### Asynchronous replication
 On the primary server
 1. Modify ``listen_addresses`` so that it listens to the network.If we set ``listen_addresses = '*'``, PostgreSQL will listen to any IP; otherwise, we can specify a list of IP addresses separated by commas. This change requires a restart of the PostgreSQL service.
+```
+SHOW hba_file
+```
+```
+host replication replication_user <ip_replica>/32 md5
+```
+```
+cat /var/lib/postgresql/data/pg_hba.conf
+psql -c  "SELECT pg_reload_conf();" 
+```
 
 2.  Create a new user that is able to perform the replication
 ```
