@@ -125,11 +125,11 @@ replicas
 
 Create a new slot
 ```
-SELECT * FROM pg_create_physical_replication_slot('master');
+SELECT * FROM pg_create_physical_replication_slot('master_slot');
 ```
  drop a slot
 ```
-select pg_drop_replication_slot('master');
+select pg_drop_replication_slot('master_slot');
 ```
 
 #### Asynchronous replication
@@ -144,13 +144,24 @@ root@pg2:# su - postgres
 postgres@pg2:~$ cd /var/lib/PostgreSQL/16/main
 ```
 2. run the pg_basebackup command
-This command will execute the base_backup command from the primary machine to the replica machine and
-prepare the replica machine to receive and execute the received WAL segments, causing
-the replica server to remain in a state of permanent recovery:
+This command will execute the `pg_base_backup` command from the primary machine to the replica machine and
+prepare the replica machine to receive and execute the received WAL segments, causing the replica server to remain in a state of permanent recovery:
 ```
-postgres@pg2:~/16/main$ pg_basebackup -h 192.168.122.10 -U replicarole -p5432 -D /var/lib/PostgreSQL/16/main -Fp -Xs -P -R -S master
+postgres@pg2:~/16/main$ pg_basebackup -h 192.168.122.10 -U replicarole -p5432 -D /var/lib/PostgreSQL/16/main -Fp -Xs -P -R -S master_slot
 ```
-3.  If the pg_basebackup doesn’t start quickly, that means that it is waiting for a checkpoint from the primary, so to improve the performance of this operation, we can go on the primary server and execute:
+```
+rm -rf /var/lib/postgresql/data/ *  &&  \
+     pg_basebackup --host db01  \
+    --username replication_user  \
+    --pgdata /var/lib/postgresql/data  \
+    --verbose  \
+    --progress  \
+    --wal-method stream  \
+    --write-recovery-conf  \
+    --slot=master_slot
+```
+
+3.  If the `pg_basebackup` doesn’t start quickly, that means that it is waiting for a checkpoint from the primary, so to improve the performance of this operation, we can go on the primary server and execute:
 ```
 postgres=# checkpoint ;
 ```
