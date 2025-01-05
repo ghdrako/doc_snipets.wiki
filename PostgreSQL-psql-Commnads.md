@@ -29,7 +29,8 @@ Description | Meta-Command
 `\dx` | Describe extensions 
 `\di *` | Describe indexes that match pattern, e.g. `\di index_users*` 
 `\dRs+` | Describe subscriptions 
-
+`\! clear` | Clear the screen
+`\set` | Set a psql variable 
 
 ### ECHO_HIDDEN option
 turn on the `ECHO_HIDDEN` option in psql to see the queries used to retrieve information from system catalogs when you use meta-commands (\d, \dt, \dn, etc).
