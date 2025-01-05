@@ -39,6 +39,8 @@ On the primary server
 ```
 SHOW hba_file
 ```
+Examle with `md5` authentication, but the recommended method is `scram-sha-256` for improved security. 
+Refer to https://www.postgresql.org/docs/current/auth-password.html for more information.
 ```
 host replication replication_user <ip_replica>/32 md5
 ```
