@@ -339,6 +339,7 @@ check for time spent doing sequential scans of your data, with a filtr step, as 
 If a column is of a numeric type, it can be modified by adding zero to its value. For example, the condition attr1+0=p_value will block the usage of an index on column attr1. For any data type, the coalesce() function will always block the usage of indexes, so assuming attr2 is not nullable, the condition can be modified to something like coalesce(t1.attr2, '0')=coalesce(t2.attr2, '0').
 
 ### Operator Classes and Operator Families [#](https://www.postgresql.org/docs/current/indexes-opclass.html#INDEXES-OPCLASS)
+* https://www.postgresql.org/docs/current/indexes-opclass.html
 ```
 CREATE INDEX name ON table (column opclass [ ( opclass_options ) ] [sort options] [, ...]);
 ```
@@ -372,6 +373,22 @@ CREATE INDEX CONCURRENTLY ON directories (path text_pattern_ops);
 Note that you should also create an index with the default operator class if you want queries involving ordinary `<, <=, >, or >=` comparisons to use an index. Such queries **cannot use** the `xxx_pattern_ops` operator classes. (**Ordinary equality comparisons can use these operator classes**, however.) It is possible to create multiple indexes on the same column with different operator classes. If you do use the C locale, you do not need the xxx_pattern_ops operator classes, because an index with the default operator class is usable for pattern-matching queries in the C locale.
 
 [psql](https://www.postgresql.org/docs/current/app-psql.html) has commands `\dAc`, `\dAf`, and `\dAo` to show operator classes
+
+```
+SELECT  first_name  
+FROM  users   
+WHERE  first_name  LIKE   'Jane%'   
+LIMIT  5;
+```
+LIKE and ILIKE support the % symbol, which matches zero or more characters. The _ (underscore) character can be used instead to match exactly one character. Collations[400] are how text types are sorted and compared.
+
+`text_pattern_ops` operator class can be used with a B-Tree index to speed up text matching queries.
+
+```
+-- Use `varchar_pattern_ops` Operator Class    
+CREATE INDEX idx_users_first_name_vpo   
+ON users(first_name VARCHAR_PATTERN_OPS);
+```
 
 #### Identify mising index
 * https://github.com/andyatkinson/pg_scripts/blob/main/find_missing_indexes.sql
