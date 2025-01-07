@@ -25,7 +25,7 @@ PG_TOTAL_RELATION_SIZE('schema1.tab1')
 #### Using Like Syntax
 Cavits:
 * not cloning  FOREIGN KEYs, triggers
-* first create index and after move data - slow
+* not cloning data to clone data `insert into new as select from old;`
 * if you have a "serial" value or some other column defaulting to a sequence, it'll use the same sequence as the old table!. To fix it
 `ALTER TABLE yourtable ALTER COLUMN serialcol DROP DEFAULT;` and add new
 ```
