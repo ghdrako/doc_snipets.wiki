@@ -23,7 +23,9 @@ PG_TOTAL_RELATION_SIZE('schema1.tab1')
 
 ### Table cloning
 #### Using Like Syntax
+Cavits:
 * not cloning  FOREIGN KEYs, triggers
+* first create index and after move data - slow
 * if you have a "serial" value or some other column defaulting to a sequence, it'll use the same sequence as the old table!. To fix it
 `ALTER TABLE yourtable ALTER COLUMN serialcol DROP DEFAULT;` and add new
 ```
@@ -44,8 +46,12 @@ CREATE TABLE new (like old, extra_column text);
 ```
 #### Using pg_dump
 ```
-pg_dump -s -t old databases | sed 's/old/new/g' | psql
+pg_dump -s -t old databases | sed 's/oldtable/newtable/g' | psql
 ```
+Note! if your data happen to include the "oldtable" string, this command will corrupt your data!
+
+
+
 #### Using  CREATE TABLE AS TABLE
 * https://www.postgresql.org/docs/current/sql-createtableas.html
 
@@ -61,12 +67,14 @@ CREATE TABLE films2 AS
     WITH NO DATA;
 ```
 #### Using  CREATE TABLE AS SELECT
+* https://www.postgresql.org/docs/current/sql-createtableas.html
+
 The stated command is not able to copy the indexes or constraints, such as NOT NULL, PRIMARY KEY, FOREIGN KEY, etc.
 ```
 CREATE TABLE sample_table_copy AS (SELECT * FROM sample_table WHERE 1 = 2)
 ```
 A better way to express 'WHERE 1=2' would be 'WHERE false' or no WHERE clause at all, but 'LIMIT 0 ' instead.
-Anather way duplicate only structure
+Another way duplicate only structure
 ```
 CREATE TABLE new_table_name AS 
 SELECT * FROM existing_table_name
