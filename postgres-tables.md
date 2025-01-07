@@ -41,7 +41,7 @@ create table new (
 );
 ```
 ```
-INCLUDING ALL <> including defaults - Dziedziczy domyślne wartości kolumn (DEFAULT).
+INCLUDING ALL =  including defaults - Dziedziczy domyślne wartości kolumn (DEFAULT).
                  including constraints - Kopiuje ograniczenia kolumn (np. NOT NULL, CHECK).
                  including indexes - Tworzy kopie indeksów tabeli źródłowej, niezależnych od oryginalnych.
                  including comments -  Kopiuje komentarze zdefiniowane dla kolumn i tabeli.
