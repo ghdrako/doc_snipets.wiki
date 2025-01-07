@@ -37,7 +37,18 @@ create table new (
     including defaults
     including constraints
     including indexes
+    including comments
 );
+```
+```
+INCLUDING ALL <> including defaults - Dziedziczy domyślne wartości kolumn (DEFAULT).
+                 including constraints - Kopiuje ograniczenia kolumn (np. NOT NULL, CHECK).
+                 including indexes - Tworzy kopie indeksów tabeli źródłowej, niezależnych od oryginalnych.
+                 including comments -  Kopiuje komentarze zdefiniowane dla kolumn i tabeli.
+                 including storage -  Przenosi informacje o sposobie przechowywania danych (np. parametry kolumn dotyczące kompresji lub przydziału miejsca).
+                 including statistics - Dziedziczy ustawienia statystyk dla kolumn (używane przez planista zapytań PostgreSQL).
+                 including generated - Kopiuje kolumny wygenerowane (np. GENERATED ALWAYS AS (...) STORED)
+                 including identity  - Przenosi kolumny typu IDENTITY (następca SERIAL), w tym definicje ich powiązania z sekwencjami.
 ```
 
 cloning and add new column
