@@ -2,5 +2,7 @@
 
 #### .pgpass
 ```
+hostname:port:database:username:password
 echo  "*:*:*:replication_user: $REP_USER_PASSWORD "  >> .pgpass
+ chmod 0600 ./.pgpass
 ```
