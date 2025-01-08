@@ -131,7 +131,7 @@ Flag | Description
 `--threads=THREADS` | Specifies the number of threads to use for the parallel export. Use with `--parallel`
 
 Export in parallel to multiple files - number of files is equal THREAD_NUMBER
-
+* https://cloud.google.com/sql/docs/postgres/import-export/import-export-parallel
 ```
 gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME/BUCKET_PATH/FOLDER_NAME \
   --offload \
@@ -166,7 +166,7 @@ Flag | Description
 `--threads=THREADS` | Specifies the number of threads to use for the parallel export. Use with `--parallel`
 
 
-In parallel only avaliable format is directory!!!
+In parallel only avaliable format is directory!!! - so export `gcloud sql export sql` with `parallel` option !!!
 ```
 gcloud sql import sql INSTANCE_NAME gs://BUCKET_NAME/BUCKET_PATH/FOLDER_NAME \
   --offload \
