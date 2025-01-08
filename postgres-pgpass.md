@@ -4,5 +4,6 @@
 ```
 hostname:port:database:username:password
 echo  "*:*:*:replication_user: $REP_USER_PASSWORD "  >> .pgpass
- chmod 0600 ./.pgpass
+chmod 0600 ./.pgpass
+export PGPASSFILE='/home/user/.pgpass'
 ```
