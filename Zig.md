@@ -27,3 +27,6 @@ memory layout of a C program
 
 #### Pointers
 * https://www.youtube.com/watch?v=VgjRyaRTH6E&ab_channel=ZigSHOWTIME
+
+#### Metaprograming
+* https://www.scottredig.com/blog/bonkers_comptime/
