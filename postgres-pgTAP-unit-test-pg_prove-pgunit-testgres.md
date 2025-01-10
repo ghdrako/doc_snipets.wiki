@@ -78,7 +78,7 @@ SELECT plan(2);
 SELECT is_empty('select "ID" from public."ATM locations" where "ZipCode" NOT IN (select "zip" from public."Zip coordinates") LIMIT 1;', 'Check if there are any Bank ZipCodes not included in Zip coordinates table');
 SELECT isnt_empty('select distinct "ID" FROM public."ATM locations";', 'Check if the ATM locations inside the ATM database are not empty');
 SELECT * FROM finish();
-``
+```
 7. Hence, when we execute the two-test plan with pgAdmin, the result will show
 ```
 Looks like you failed 1 test of 2:
