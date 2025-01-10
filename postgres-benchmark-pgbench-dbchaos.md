@@ -8,6 +8,16 @@ Some of the commonly used tools for benchmarking PostgreSQL include pgbench, Ham
 
 With pgbench, you can either use a sample database provided with pgbench or have pgbench run custom queries against an application database.
 
+#### Syntax
+```
+pgbench -i [-h hostname] [-p port] [-s scaling_factor] [-U login] [-d] [dbname]
+```
+Parameters:
+* `scaling_factor`: The number of tuples generated will be a multiple of the scaling factor. For example, -s 1 will imply 100,000 tuples in the pgbench_accounts table.
+* `port`: Default 5432.
+* `hostname`: Default localhost.
+* `-d`: Shows debug information.
+
 #### 0. Install
 ```
 yum whatprovides pgbench
