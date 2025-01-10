@@ -83,3 +83,28 @@ SELECT * FROM finish();
 ```
 Looks like you failed 1 test of 2:
 ```
+#### Uninstalling pgTAP
+```
+DROP EXTENSION IF EXISTS pgTAP;
+DROP SCHEMA IF EXISTS pgTAP;
+```
+### PG_Unit
+* https://github.com/danblack/pgunit-sql/
+#### Setting up PGUnit
+1. The SQL script to set up PGUnit is found here: 
+   * https://github.com/danblack/pgunit-sql/blob/master/sql/reinstall.sql
+2. The reinstall.sql installation script calls to execute another install.sql file
+and in turn, the install.sql script calls to many other scrips, such as assert_array_equals.sp.sql, assert_equals.sp.sql, and assert_false.sp.sql,
+
+3. The script is prepared to execute in psql. To execte in pgAdmin need to modify script
+4. The library is based on stored procedures that compare variables between themselves or compare variables with various constants:
+   * `pgunit.assert_equals (_expected anyelement, actual anyelement, custom_message varchar)`: Compares two elements. If they are not equal, then the #assert_equalsn {custom_message} exception is thrown.
+   * `pgunit.assert_not_equals (_expected anyelement, actual anyelement, custom_message varchar)`: Compares two elements. If they are equal, an exception is thrown: #assert_not_equalsn {custom_message}.
+   * `pgunit.assert_array_equals (_expected anyelement [ ], actual [] anyelement, custom_message varchar)`: Compares two arrays. Arrays are considered equal if these arrays have the same elements and the sizes of the arrays are equal. If the arrays are not equal, an exception is thrown with the text #assert_array_equalsn {custom_message}.
+   * `pgunit.assert_true (_value boolean, _custom_message varchar)`: Compares _value to True. If they are not equal, a #assert_truen {custom_message} exception is thrown.
+   * `pgunit.assert_false (_value boolean, _custom_message varchar)`: Compares _value to False. If they are not equal, an exception is thrown: #assert_falsen {custom_message}.
+   * `pgunit.assert_null (_value boolean, _custom_message varchar)`: Compares _value to NULL. If they are not equal, a #assert_nulln {custom_message} exception is thrown.
+   * `pgunit.assert_not_null (_value boolean, _custom_message varchar)`: Compares _value to NULL. If they are equal, an exception is thrown: `#assert_not_nulln {custom_message}.`
+   * `pgunit.fail(_custom_message varchar)``: Throws an exception with the text #assert_failn {custom_message}.
+   * `pgunit.run_test(_sp varchar)``: Runs the specified stored procedure inside the test infrastructure. After starting the test procedure, data is rolled back. 
+
