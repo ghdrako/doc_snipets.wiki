@@ -14,7 +14,13 @@ yum whatprovides pgbench
 yum install postgresql-contrib-13.7-2.module+el8.6.0+15347+b8eabcef.x86_64
 
 ```
-
+```
+wget --quiet -O -https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+echo "deb http://apt.postgresql.org/pub/repos/apt/ `lsb_release -cs`-pgdg main" |sudo tee /etc/apt/sources.list.d/pgdg.list 
+sudo apt update 
+sudo apt -y install postgresql-contrib 
+pgbench -V pgbench (PostgreSQL) 12.2 (Ubuntu 12.2-2.pgdg18.04+1)
+```
 ### 1. Create database for pgbench test
 ```
 # CREATE DATABASE example;
