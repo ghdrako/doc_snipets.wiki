@@ -108,3 +108,24 @@ and in turn, the install.sql script calls to many other scrips, such as assert_a
    * `pgunit.fail(_custom_message varchar)``: Throws an exception with the text #assert_failn {custom_message}.
    * `pgunit.run_test(_sp varchar)``: Runs the specified stored procedure inside the test infrastructure. After starting the test procedure, data is rolled back. 
 
+### PGUnit – same name but a different approach
+* https://github.com/adrianandrei-ca/pgunit
+
+#### https://github.com/adrianandrei-ca/pgunit
+1. The plpgsql code depends on the dblink extension being present in the database you run the tests on. We set up a simple pgunit in a dedicated schema such as pgunit and run these two lines of SQL:
+```
+CREATE SCHEMA pgunit;
+CREATE EXTENSION DBLINK SCHEMA pgunit;
+```
+2. You should run the PGUnit.sql code using pgAdmin: 
+* https://github.com/adrianandrei-ca/pgunit/blob/master/PGUnit.sql.
+3. We will copy the code from GitHub
+4. A convenient way to install the simple pgunit suite in our dedicated pgunit schema is to temporarily change the search path like this:`SET search_path TO pgunit`;
+We then revert `search_path` back to the public schema after the GitHub script.
+5. execute the whole of the script together in pgAdmin.
+6. Here is a list of prefixes for all tests:
+  * "test_case_": It is a unit test procedure.
+  * "test_precondition_": It is a test precondition function.
+  * "test_postcondition_": It is a test postcondition function.
+  * "test_setup_": It is a test setup procedure.
+  * "test_teardown_": It is a test tear-down procedure.
