@@ -180,7 +180,7 @@ window functions only happens **after the where clause**, so you only get to see
 
 You need to remember that the windowing clauses are always considered last in the query, meaning af?er thewhereclause. In any frame you can only see rows that have been selected for output: e.g. it’s not directly possible to compute a percentage of values that you don’t want to display. You would need to use a subquery in that case.
 
-#### array_agg
+#### array_agg, string_agg,  xmlagg 
 The window definition ``over (order by x)`` actually means ``over (order by x rows between unbounded preceding and current row)``:
 ```
 -- both query are the same 
