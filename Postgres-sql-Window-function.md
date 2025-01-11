@@ -12,6 +12,13 @@ Name | Description
 `NTILE` | Divide rows in a partition as equally as possible and assign each row an integer starting from 1 to theargument value.
 
 ```
+SELECT ...
+agregation OVER (PARTITION BY <columnes>) 
+FROM <liste_tables> 
+WHERE <predicats> 
+```
+
+```
 ROW_NUMBER() OVER(
   PARTITION BY column_1, column_2 -- This states how you want to split your data into windows. It can be split according to one or more columns.
                                   -- This is optional. If excluded, the window is the entire table.
@@ -45,6 +52,7 @@ matricule | nom | service | salaire
 00000020 | Lagaffe | Courrier | 3000.00 
 00000040 | Lebrac | Publication | 3000.00 
 
+-- suma w grupach
 SELECT matricule, salaire, service, 
        SUM(salaire) OVER (PARTITION BY service) AS total_salaire_service 
 FROM employes;
@@ -56,6 +64,18 @@ matricule | salaire | service | total_salaire_service
 00000001 | 10000.00 | Direction | 10000.00
 00000006 | 4000.00 | Publication | 7000.00 
 00000040 | 3000.00 | Publication | 7000.00  
+
+-- suma narastajaca
+SELECT matricule, salaire, 
+       SUM(salaire) OVER (ORDER BY matricule) 
+FROM employes;
+matricule | salaire | sum 
+-----------+----------+----------
+00000001 | 10000.00 | 10000.00 
+00000004 | 4500.00 | 14500.00 
+00000006 | 4000.00 | 18500.00 
+00000020 | 3000.00 | 21500.00 
+00000040 | 3000.00 | 24500.00 20
 ```
 #### Window Frame
 ```
