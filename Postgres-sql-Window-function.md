@@ -36,6 +36,15 @@ WHERE popularity IN (1,2);
 
 ```
 ```
+SELECT * FROM employes ;
+matricule | nom | service | salaire 
+-----------+----------+-------------+----------
+00000001 | Dupuis | Direction | 10000.00 
+00000004 | Fantasio | Courrier | 4500.00 
+00000006 | Prunelle | Publication | 4000.00 
+00000020 | Lagaffe | Courrier | 3000.00 
+00000040 | Lebrac | Publication | 3000.00 
+
 SELECT matricule, salaire, service, 
        SUM(salaire) OVER (PARTITION BY service) AS total_salaire_service 
 FROM employes;
