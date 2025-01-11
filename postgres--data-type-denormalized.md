@@ -77,7 +77,7 @@ the difference between 10 and the number of real characters of the string will b
 characters.
 
 
-#### [Data data type](https://github.com/ghdrako/doc_snipets/wiki/postgresql-date-types)
+#### [Date data type](https://github.com/ghdrako/doc_snipets/wiki/postgresql-date-types)
 * https://github.com/ghdrako/doc_snipets/wiki/postgresql-date-types
 ### Array type
 * https://www.postgresql.org/docs/devel/arrays.html
@@ -176,9 +176,8 @@ In advanced cases is usful build composite types
 
 #### hstore data type
 * https://www.postgresql.org/docs/current/hstore.html
-This data type is
-used for storing key-value pairs in a single value. Before working with the hstore data type, we
-need to enable the hstore extension on our server:
+
+This data type is used for storing key-value pairs in a single value. Before working with the hstore data type, we need to enable the hstore extension on our server:
 ```
 create extension hstore ;
 ```
@@ -200,6 +199,44 @@ select * from posts_options where options->'category'='Database';
 ```
 insert into posts_options (pk,title,options) values (7,'my lastpost','"enabled"=>"false"') ;
 ```
+Example
+```
+CREATE EXTENSION hstore ;
+CREATE TABLE animaux (nom text, caract hstore);
+INSERT INTO animaux VALUES ('canari','pattes=>2,vole=>oui');
+INSERT INTO animaux VALUES ('loup','pattes=>4,carnivore=>oui');
+INSERT INTO animaux VALUES ('carpe','eau=>douce');
+CREATE INDEX idx_animaux_donnees ON animaux USING gist (caract);
+SELECT *, caract->'pattes' AS nb_pattes FROM animaux WHERE caract@>'carnivore=>oui';
+nom | caract | nb_pattes 
+------+-----------------------------------+-----------
+loup | "pattes"=>"4", "carnivore"=>"oui" | 4 62
+
+# SELECT * FROM animaux ;
+nom | caract 
+--------+-----------------------------------
+canari | "vole"=>"oui", "pattes"=>"2" 
+loup | "pattes"=>"4", "carnivore"=>"oui" 
+carpe | "eau"=>"douce" 
+
+UPDATE animaux SET caract = caract||'poil=>t'::hstore WHERE nom = 'loup' ;
+# SELECT * FROM animaux WHERE caract@>'carnivore=>oui';
+nom | caract 
+------+--------------------------------------------------
+loup | "poil"=>"t", "pattes"=>"4", "carnivore"=>"oui" 
+
+# SELECT hstore_to_matrix(caract) FROM animaux WHERE caract->'vole' = 'oui';
+hstore_to_matrix 
+-------------------------
+{ {vole,oui},{pattes,2} } 
+-- na JSON :
+# SELECT caract::jsonb FROM animaux WHERE (caract->'pattes')::int > 2;
+caract 
+ ----------------------------------------------------
+{"pattes": "4", "poil": "t", "carnivore": "oui"}
+```
+Indeksowanie tych pól można przeprowadzić za pomocą różnych typów indeksów. Unikalny indeks jest możliwy tylko w przypadku klasycznego indeksu B-drzewa. Indeksy GIN lub GiST są przydatne do wyszukiwania wartości atrybutu. Indeksy hash są przydatne tylko do wyszukiwania równości pola całkowitego; są jednak bardzo kompaktowe. (Należy pamiętać, że indeksy skrótów są bezużyteczne w wersjach starszych niż PostgreSQL 10).
+
 #### XML data type
  * https://www.postgresql.org/docs/current/datatype-xml.html
  * https://www.postgresql.org/docs/current/functions-xml.html
