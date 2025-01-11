@@ -35,16 +35,19 @@ SELECT *
 WHERE popularity IN (1,2);
 
 ```
-
+```
 SELECT matricule, salaire, service, 
        SUM(salaire) OVER (PARTITION BY service) AS total_salaire_service 
 FROM employes;
+
 matricule | salaire | service | total_salaire_service 
 -----------+----------+-------------+-----------------------
-00000004 | 4500.00 | Courrier | 7500.00 00000020 | 3000.00 | Courrier | 7500.00 
-00000001 | 10000.00 | Direction | 10000.00 00000006 | 4000.00 | Publication | 7000.00 
-00000040 | 3000.00 | Publication | 7000.00 Les
-
+00000004 | 4500.00 | Courrier | 7500.00 
+00000020 | 3000.00 | Courrier | 7500.00 
+00000001 | 10000.00 | Direction | 10000.00
+00000006 | 4000.00 | Publication | 7000.00 
+00000040 | 3000.00 | Publication | 7000.00  
+```
 #### Window Frame
 ```
 SELECT 
