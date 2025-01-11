@@ -77,6 +77,19 @@ matricule | salaire | sum
 00000020 | 3000.00 | 21500.00 
 00000040 | 3000.00 | 24500.00 20
 ```
+```
+SELECT ...
+<agregation> OVER (PARTITION BY <colonnes> ORDER BY <colonnes>) 
+FROM <liste_tables> 
+WHERE <predicats>
+```
+
+```
+-- ranking populacji krajów w ramach kontynentów
+SELECT continent, pays, population, 
+rank() OVER (PARTITION BY continent ORDER BY population DESC) AS rang 
+FROM population;
+```
 #### Window Frame
 ```
 SELECT 
