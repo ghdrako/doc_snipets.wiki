@@ -13,3 +13,5 @@ Ten wskaźnik pokazuje, że kod jest bardzo dobrze udokumentowany i opatrzony ko
 * Before version 10 (outdated !) 
    * X.Y : major version (8.4, 9.6) 
    * X.Y.Z : minor version (9.6.24)
+
+* https://www.postgresql.org/about/featurematrix
