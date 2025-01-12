@@ -132,7 +132,7 @@ auth_file = /path/to/pg_hba.conf
 ```
 
 
-Example Pgbouncer configuration
+#### Example Pgbouncer configuration
 ```
 pool_mode = session 
 auth_file = users.conf 
