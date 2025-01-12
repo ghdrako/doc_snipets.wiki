@@ -1,6 +1,9 @@
 * https://www.crunchydata.com/blog/oracle-to-postgres-post-migration-improvements
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-orafce
 
+### migration tools
+* ora2pg
+* code2pg
 
 oracle | postgresql | desc
 ------ | ---------- | ----
