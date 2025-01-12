@@ -3,7 +3,7 @@
 
 ### migration tools
 * ora2pg
-* code2pg
+* code2pg https://github.com/societe‑generale/code2pg
 
 oracle | postgresql | desc
 ------ | ---------- | ----
