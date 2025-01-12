@@ -1,4 +1,7 @@
 strace is a diagnostic, debugging and instructional userspace utility for Linux.
+
+If the program crashes quietly,  use strace
+
 The strace command allows us to trace the system calls made by a program.
  By default, strace writes its output to stderr, but we can change this using the ``–o`` filename option.
  ```
