@@ -26,7 +26,7 @@ fi
 
 1. **Shebang**
 ```
-#!/usr/bin/env bash
+#!/usr/bin/env bash  ### more corect then #!/bin/bash
 ```
 2. **Fail fast**
 https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
