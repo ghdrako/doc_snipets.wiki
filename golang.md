@@ -8,6 +8,6 @@
 * https://gobyexample.com/
 * https://go.dev/blog/error-handling-and-go
 * https://medium.com/@nate510/don-t-use-go-s-default-http-client-4804cb19f779
-
+* https://www.ardanlabs.com/blog/2017/05/language-mechanics-on-stacks-and-pointers.html
 #### Blogs
 * https://bitfieldconsulting.com/posts  - tutorials
