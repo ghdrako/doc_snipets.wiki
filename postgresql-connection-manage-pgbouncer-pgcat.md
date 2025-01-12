@@ -130,3 +130,15 @@ Don't forget to delete replication db configurations in your ''hba.conf'' file, 
 auth_type = hba
 auth_file = /path/to/pg_hba.conf
 ```
+
+
+Example Pgbouncer configuration
+```
+pool_mode = session 
+auth_file = users.conf 
+auth_query = “SELECT * FROM pgbouncer.user_lookup($1)” 
+server_tls_sslmode = verify-ca  
+server_tls_ca_file = ca.crt 
+server_tls_cert_file = client.crt 
+server_tls_key_file = client.key
+```
