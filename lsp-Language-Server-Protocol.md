@@ -1,0 +1,1 @@
+* https://langserver.org/
