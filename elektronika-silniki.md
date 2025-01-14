@@ -1,0 +1,1 @@
+* [Servo vs. steppers: Speed, Torque and Accuracy](https://www.youtube.com/watch?v=H-nO1F-AO9I) 
