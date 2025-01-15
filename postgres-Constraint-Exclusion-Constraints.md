@@ -4,6 +4,20 @@
 * [blog post about EXCLUDE USING gist... WITH](https://www.cybertec-postgresql.com/en/postgresql-exclude-beyond-unique/) exclusion constraints
 * https://www.cybertec-postgresql.com/en/exclusion-constraints-in-postgresql-and-a-tricky-problem/
 
+Constraints types:
+* CHECK – `prix > 0` 
+* NOT NULL – `id_client NOT NULL` – 
+* unique – `id_client UNIQUE` 
+* primary key – UNIQUE NOT NULL ==> PRIMARY KEY (id_client) 
+* external key – `produit_id REFERENCES produits(id_produit)` 
+* EXCLUDE – `EXCLUDE USING gist (room WITH =, during WITH &&)`
+
+Ograniczenia są gwarancją utrzymania jakości danych! Umożliwiają jakościową weryfikację danych, niezależnie od ich typu.
+
+Dają informacje optymalizatorowi, które pozwalaja mu zoptymalizować zapytanie. Na przykład planista wie, że w niektórych przypadkach nie bierze pod uwagę wspólnego, w szczególności dzięki istnianiu ograniczenia unikalnosci. Wersja 15 poprawia ograniczenia unikalnosci, umożliwiając wybór, czy wartość null jest uważana za unikalną, czy nie. Domyślnie i historyczne wartość null nie jest równa wartości null, wartości null są uważane za odrębne, a zatem można mieć kilka wartości null w kolumnie o ograniczeniu unique. 
+
+Ograniczenia EXCLUDe umożliwiają test na kilku kolumnach z różnymi operatorami (a nie taką równością w przypadku jednego ograniczenia, co jest tylko bardzo wyspecjalizowanym ograniczeniem wykluczania). Jeśli test jest dodatni, linia jest odrzucona. 
+
 ```
 db=# ALTER TABLE orders ADD CONSTRAINT check_price_gt_zero CHECK (price >= 0);
 ALTER TABLE
