@@ -1,6 +1,17 @@
 * https://www.postgresql.org/docs/current/indexes.html
 * [Percona - PostgreSQL Indexes Tutorial Course](https://www.youtube.com/playlist?list=PLWhC0zeznqkla9TwsihDz--n5c0Ik6YgS)
 
+Advenced indexes
+*  Multicolumn indexes - upto 32 columns
+* Indexes and ORDER BY 
+* Combining multiple indexes 
+* Unique indexes 
+* Indexes on expressions - In order to be used in an index, a user-defined function must be declared as ``IMMUTABLE``, which means its output must be the same for the very same input.
+* Partial indexes 
+* Partial unique indexes 
+* Index-only scans
+
+
 Algorithms supported:
 *  B‑tree (by defaut) 
 *  Hash (dengerous in version < 10) 
@@ -217,13 +228,4 @@ required to “adjust” what has changed in the meantime.
 CREATE INDEX CONCURRENTLY index_name ON table_name using btree (column);
 ```
 
-### Advenced indexes
-*  Multicolumn indexes - upto 32 columns
-* Indexes and ORDER BY 
-* Combining multiple indexes 
-* Unique indexes 
-* Indexes on expressions - In order to be used in an index, a user-defined function must be declared as ``IMMUTABLE``, which means its output must be the same for the very same input.
-* Partial indexes 
-* Partial unique indexes 
-* Index-only scans
 
