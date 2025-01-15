@@ -41,7 +41,7 @@ PGDATABASE=postgres
 ```
 ##### .pgpass
 In default psql looking in home directory 
-##### .psqlr
+##### .psqlrc
 * https://wiki.postgresql.org/wiki/Psqlrc
 
 Psql client can read a file named ``.psqlr`` automatically.
