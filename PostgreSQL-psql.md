@@ -76,21 +76,11 @@ $ cat .psqlrc
 -- Administration queries
 \set menu '\\i ~/.psqlrc'
 \set settings 'select name, setting,unit,context from pg_settings;'
-\set locks 'SELECT bl.pid AS blocked_pid, a.usename AS
-blocked_user, kl.pid AS blocking_pid, ka.usename AS blocking_
-user, a.query AS blocked_statement FROM pg_catalog.pg_locks
-bl JOIN pg_catalog.pg_stat_activity a ON bl.pid = a.pid JOIN
-pg_catalog.pg_locks kl JOIN pg_catalog.pg_stat_activity ka
-ON kl.pid = ka.pid ON bl.transactionid = kl.transactionid AND
+\set locks 'SELECT bl.pid AS blocked_pid, a.usename AS blocked_user, kl.pid AS blocking_pid, ka.usename AS blocking_user, a.query AS blocked_statement FROM pg_catalog.pg_locks bl JOIN pg_catalog.pg_stat_activity a ON bl.pid = a.pid JOIN pg_catalog.pg_locks kl JOIN pg_catalog.pg_stat_activity ka ON kl.pid = ka.pid ON bl.transactionid = kl.transactionid AND
 bl.pid != kl.pid WHERE NOT bl.granted;'
-\set conninfo 'select usename, count(*) from pg_stat_activity
-group by usename;'
-\set activity 'select datname, pid, usename, application_
-name,client_addr, client_hostname, client_port, query, state
-from pg_stat_activity;'
-\set waits 'SELECT datname, usename, wait_event_type, wait_
-event, pg_blocking_pids(pid) AS blocked_by, query FROM pg_stat_
-activity WHERE wait_event IS NOT NULL;'
+\set conninfo 'select usename, count(*) from pg_stat_activity group by usename;'
+\set activity 'select datname, pid, usename, application_name,client_addr, client_hostname, client_port, query, state from pg_stat_activity;'
+\set waits 'SELECT datname, usename, wait_event_type, wait_event, pg_blocking_pids(pid) AS blocked_by, query FROM pg_stat_activity WHERE wait_event IS NOT NULL;'
 \set uptime 'select now() - pg_postmaster_start_time() AS uptime;'
 -- Development queries:
 \set sp 'SHOW search_path;'
