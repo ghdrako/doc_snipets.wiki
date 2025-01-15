@@ -39,9 +39,9 @@ PGUSER=postgres
 PGPASSWORD=postgres
 PGDATABASE=postgres
 ```
-#### .pgpass
+##### .pgpass
 In default psql looking in home directory 
-#### .psqlr
+##### .psqlr
 * https://wiki.postgresql.org/wiki/Psqlrc
 
 Psql client can read a file named ``.psqlr`` automatically.
