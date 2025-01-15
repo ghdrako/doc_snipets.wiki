@@ -14,8 +14,8 @@ INSERT INTO t2 (c1) VALUES (2);
 SELECT * FROM t2;
 c1 | c2 | c3 
 ----+----+----
-1 | 2 | 3
-2 | | 10 
+1  | 2  | 3
+2  |    | 10 
 ```
 Klauzuli DEFAULT nie można stosować z klauzulami złożonymi, w tym z klauzulami zawierającymi zapytania.
 
@@ -34,11 +34,11 @@ INSERT INTO capitaines VALUES (2, 'Joseph Pradere-Niquet', 40, '9876543210987654
 ERROR: cannot insert into column "num_cc_anon" DETAIL: Column "num_cc_anon" is a generated column.
 INSERT INTO capitaines VALUES (2, 'Joseph Pradere-Niquet', 40, '9876543210987654', '44000', 'Lundi');
 SELECT nom, num_cartecredit, num_cc_anon FROM capitaines;
-nom | num_cartecredit | num_cc_anon 
+nom                    | num_cartecredit  | num_cc_anon 
 -----------------------+------------------+-----------------
-Robert Surcouf | 1234567890123456 | 123456789****** 
-Haddock | | 
-Joseph Pradere-Niquet | 9876543210987654 | 987654321****** 
+Robert Surcouf         | 1234567890123456 | 123456789****** 
+Haddock                |                  | 
+Joseph Pradere-Niquet  | 9876543210987654 | 987654321****** 
 ```
 `GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY` pozwala na uzyskanie kolumny typu id, znacznie lepszej niż to, co oferuje pseudotyp seryjny. Jeśli określono opcję ALWAYS, wartość ta nie jest edytowalna.
 
@@ -53,12 +53,12 @@ Joseph Pradere-Niquet  | 3
 
 INSERT INTO capitaines (nom) VALUES ('Tom Souville');
 SELECT nom, id2 FROM capitaines;
-nom | id2 
+nom                    | id2 
 -----------------------+-----
-Robert Surcouf | 1 
-Haddock | 2 
-Joseph Pradere-Niquet | 3 
-Tom Souville | 4
+Robert Surcouf         | 1 
+Haddock                | 2 
+Joseph Pradere-Niquet  | 3 
+Tom Souville           | 4
 ```
 
 Typ szeregowy jest zastępowany typem liczb całkowitych i sekwencją, jak pokazano w poniższym przykładzie. Jest to problem, o ile deklaracja składająca się z tworzenia tabeli daje wynik podstawy, a zatem w eksporcie danych.
