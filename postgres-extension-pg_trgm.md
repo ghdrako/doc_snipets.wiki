@@ -58,6 +58,9 @@ select artist, title
 ```
 This query returns
 ### Trigram Indexing
+Moduł `pg_trgm` pozwala na używanie indeksów w przypadkach, w których zazwyczaj nie jest to możliwe, np. w wyrażeniach regularnych i LIKE '%...%'.
+
+
 B-tree, using the ``varchar_pattern_ops`` operator class, is able to index text queries for sentences that begin with ``search%``, but **cannot index** text queries for sentences that end in ``%search`` or contain ``%search%``:
 ```
 set enable_seqscan to 'off'; -- force Post-greSQL to use an index if it exists
@@ -65,16 +68,16 @@ create index on categories using btree(title varchar_ pattern_ops);
 explain analyze select * from categories where title like 'Da%'; -- use index
 explain analyze select * from categories where title like '%Da%'; -- not use index
 ```
-To improve this kind of search, we can use the pg_trgm extension. When we use this extension, PostgreSQL splits every word into a set of trigrams and makes a GIST or GIN index on it.
+To improve this kind of search, we can use the `pg_trgm` extension. When we use this extension, PostgreSQL splits every word into a set of trigrams and makes a GIST or GIN index on it.
 ```
 create extension pg_trgm;
 \dx+ pg_trgm
 create index on categories using gin (title gin_trgm_ ops);
 explain analyze select * from categories where title like 'Da%'; -- use index
 ```
-pg_trgm extension solves the access index for tables of all types of like and ilike queries;
+`pg_trgm` extension solves the access index for tables of all types of like and ilike queries;
 
-The pg_trgm extension comes with specific indexing algorithms to take care of searching for similarity. Moreover, it covers searching for **regular expressions** too.
+The `pg_trgm` extension comes with specific indexing algorithms to take care of searching for similarity. Moreover, it covers searching for **regular expressions** too.
 Here’s how to build our index:
 ```
 create index on lastfm.track using gist(title gist_trgm_ops);
