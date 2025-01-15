@@ -45,12 +45,20 @@ REFRESH MATERIALIZED VIEW order_details_mat;
 ```
 If you want the materialized view to be refreshed without locking it for
 reads, and assuming you’re using PostgreSQL version 9.4 or later, you
-can use the `CONCURRENTLY` option, so long as there is at least one
-unique index on the materialized view:
+can use the `CONCURRENTLY` option, so long as there is **at least one
+unique index on the materialized view**:
 
 ```
 REFRESH MATERIALIZED VIEW CONCURRENTLY view_name;
 ```
+```
+REFRESH MATERIALIZED VIEW CONCURRENTLY capitaines_anon;
+ERROR: cannot refresh materialized view "public.capitaines_anon" concurrently HINT: Create a unique index with no WHERE clause on one or more columns of the materialized view.
+
+CREATE UNIQUE INDEX ON capitaines_anon(nom);
+REFRESH MATERIALIZED VIEW CONCURRENTLY capitaines_anon;
+```
+
 Materialized views are not automatically updated when the underlying data changes.
 
 
