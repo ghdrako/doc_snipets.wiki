@@ -1,5 +1,78 @@
 * https://www.postgresql.org/docs/current/ddl-generated-columns.html
 
+Generowanie wartości kolumn
+* wartości wyliczanie po wstawieniu
+* `DEFAULT` 
+* Identity (v10) – `GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY` 
+* Expression (v12) – `GENERATED ALWAYS AS ( generation_expr ) STORED`
+
+Kolumna domyślnie przyjmuje wartość NULL, jeśli podczas wstawiania wiersza nie podano żadnej wartości. Istnieją jednak trzy przypadki, w których silnik może podstawić inną wartość. Najbardziej znanym jest klauzula DEFAULT. W tym przypadku wstawiona wartość odpowiada wartości określonej w tej klauzuli, jeśli dla kolumny nie określono żadnej wartości. Jeżeli określono wartość, to zastępuje ona wartość domyślną. Poniższy przykład to pokazuje
+```
+CREATE TABLE t2 (c1 integer, c2 integer, c3 integer DEFAULT 10);
+INSERT INTO t2 (c1, c2, c3) VALUES (1, 2, 3);
+INSERT INTO t2 (c1) VALUES (2);
+SELECT * FROM t2;
+c1 | c2 | c3 
+----+----+----
+1 | 2 | 3
+2 | | 10 
+```
+Klauzuli DEFAULT nie można stosować z klauzulami złożonymi, w tym z klauzulami zawierającymi zapytania.
+
+Począwszy od PostgreSQL 12, możliwe jest użycie ``GENERATED ALWAYS AS (wyrażenie) STORED``. Umożliwia to uzyskanie obliczonej wartości dla kolumny, wartości, której nie można przeciążyć ani przy wstawianiu, ani przy aktualizacji (ale która jest przechowywana na dysku).
+
+Jako przykład weźmiemy tabelę kapitanów i dodamy do niej kolumnę zawierającą zmodyfikowaną wersję numeru karty kredytowej jako jej wartość:
+```
+ALTER TABLE capitaines ADD COLUMN num_cc_anon text GENERATED ALWAYS AS (substring(num_cartecredit, 0, 10) || '******') STORED;
+SELECT nom, num_cartecredit, num_cc_anon FROM capitaines;
+nom            | num_cartecredit  | num_cc_anon 
+----------------+------------------+-----------------
+Robert Surcouf | 1234567890123456 | 123456789****** 
+Haddock        |                  | 
+
+INSERT INTO capitaines VALUES (2, 'Joseph Pradere-Niquet', 40, '9876543210987654', '44000', 'Lundi', 'test');
+ERROR: cannot insert into column "num_cc_anon" DETAIL: Column "num_cc_anon" is a generated column.
+INSERT INTO capitaines VALUES (2, 'Joseph Pradere-Niquet', 40, '9876543210987654', '44000', 'Lundi');
+SELECT nom, num_cartecredit, num_cc_anon FROM capitaines;
+nom | num_cartecredit | num_cc_anon 
+-----------------------+------------------+-----------------
+Robert Surcouf | 1234567890123456 | 123456789****** 
+Haddock | | 
+Joseph Pradere-Niquet | 9876543210987654 | 987654321****** 
+```
+`GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY` pozwala na uzyskanie kolumny typu id, znacznie lepszej niż to, co oferuje pseudotyp seryjny. Jeśli określono opcję ALWAYS, wartość ta nie jest edytowalna.
+
+```
+ALTER TABLE capitaines ADD COLUMN id2 integer GENERATED ALWAYS AS IDENTITY;
+SELECT nom, id2 FROM capitaines;
+nom                    | id2 
+-----------------------+-----
+Robert Surcouf.        | 1 
+Haddock                | 2 
+Joseph Pradere-Niquet  | 3 
+
+INSERT INTO capitaines (nom) VALUES ('Tom Souville');
+SELECT nom, id2 FROM capitaines;
+nom | id2 
+-----------------------+-----
+Robert Surcouf | 1 
+Haddock | 2 
+Joseph Pradere-Niquet | 3 
+Tom Souville | 4
+```
+
+Typ szeregowy jest zastępowany typem liczb całkowitych i sekwencją, jak pokazano w poniższym przykładzie. Jest to problem, o ile deklaracja składająca się z tworzenia tabeli daje wynik podstawy, a zatem w eksporcie danych.
+
+```
+CREATE TABLE tserial(s serial);
+Table "public.tserial" 
+Column | Type | Collation | Nullable | Default 
+--------+---------+-----------+----------+------------------------------------
+s | integer | | not null | nextval('tserial_s_seq'::regclass) 84 
+
+```
+
+
 There are two kinds of generated columns: 
 * stored (Postgres 12+)
 * virtual (not implemented in Postgres
