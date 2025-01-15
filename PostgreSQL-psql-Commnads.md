@@ -23,6 +23,8 @@ Description | Meta-Command
 `\d+` | Describe definition when used with a view
 `\x` | Toggle expanded display 
 `\! clear` | Clear the screen 
+`\! <shell command>` | Execute shell command
+`\o <file-name>` | Ustawienie zbioru do ktorego zapisze sie wynika nastepnych kommend a zdo wpisanie `\o`
 `\set` | Set a psql variable e.g. ` \set foo 1` and use in statement ` SELECT :foo;`
 `\e` | Edit queries in EDITOR 
 `\df` | Describe functions 
@@ -31,6 +33,25 @@ Description | Meta-Command
 `\dRs+` | Describe subscriptions 
 `\! clear` | Clear the screen
 `\set` | Set a psql variable 
+`\g` | Execute the last command again
+`\s` | Display command history
+`\s filename` | Save the command history to a file
+`\i filename` | Execute psql commands from a file
+`\?` | Know all available psql commands
+`\h` | Get help
+`\e` | Edit command in your own editor
+`\a` | Switch from aligned to non-aligned column output
+`\H` | Switch the output to HTML format
+`\q` | Exit psql shell
+
+<!--EndFragment-->
+</body>
+</html>
+
+
+<!--EndFragment-->
+</body>
+</html>
 
 ### ECHO_HIDDEN option
 turn on the `ECHO_HIDDEN` option in psql to see the queries used to retrieve information from system catalogs when you use meta-commands (\d, \dt, \dn, etc).
@@ -447,4 +468,88 @@ equivalent
 psql wraps lines by default. To prevent wrapped, toggle this command.
 ```
 \pset format wrapped
+```
+
+#### Save result
+* `\o <file-name>`
+```
+// example
+\o query_results
+...run the psql commands...
+\o - stop the process and output the results to the terminal again
+```
+```
+\o wynik.txt
+\dt
+\dx
+\d test
+\du
+\d+ users
+\o
+```
+Note: To stop saving results to the file, you need to run the `\o` command again without the file name.
+
+#### Run commands from a file - \i
+```
+psql_commands.sql:
+\l
+\dt
+\du
+select 'Hello'
+```
+```
+\i <file-name>
+
+// example
+\i psql_commands.sql
+````
+
+#### Format output
+* Table column borders
+```
+\pset linestyle unicode
+┌────┬───────┬─────┐
+│ id │ name  │ age │
+├────┼───────┼─────┤
+│  1 │ Alice │  30 │
+│  2 │ Bob   │  25 │
+└────┴───────┴─────┘
+```
+* Show query run times
+```
+-- Always show query time
+\timing
+```
+* Show null value as utf char
+```
+-- Set Null char output to differentiate it from empty string
+\pset null '☘️'
+```
+* psql history
+```
+-- Creates a history file for each database in your config directory CHECK IF THIS IS RIGHT
+\set HISTFILE ~/.config/psql/psql_history-:DBNAME
+
+-- Number of commands to save in history
+\set HISTSIZE 2000
+```
+* expand display
+```
+\x on
+Expanded display is on.
+\du
+List of roles
+-[ RECORD 1 ]----------------------------------------------------------
+Role name  | postgres
+Attributes | Superuser, Create role, Create DB, Replication, Bypass RLS
+Member of  | {}
+-[ RECORD 2 ]----------------------------------------------------------
+Role name  | test
+Attributes | Create role, Create DB
+Member of  | {}
+```
+```
+\x auto
+Expanded display is used automatically.
+-- Now if there's screen space for the horizontal output, it'll be used. Otherwise, vertical stacking will be used.
 ```
