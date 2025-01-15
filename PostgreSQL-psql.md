@@ -41,6 +41,42 @@ PGDATABASE=postgres
 ```
 ##### .pgpass
 In default psql looking in home directory 
+
+##### Tryb interaktywny i batch
+Plik konfiguracyjny .psqlrc może wpłynąć na działanie zarówno interaktywnego, jak i batchowego trybu psql. Jednakże możesz uniknąć problemów w wywołaniach batchowych, stosując kilka strategii:
+* Pomijanie pliku .psqlrc w trybie batchowym
+```
+psql --no-psqlrc -d nazwa_bazy -f skrypt.sql
+```
+* Ustawienie warunkowych komend w .psqlrc
+```
+\if :psql_interactive
+\set PROMPT1 '%n@%/%R%# '
+\set PROMPT2 '%n@%/%R%# '
+\else
+-- Konfiguracje specyficzne dla trybu batchowego
+\unset PROMPT1
+\unset PROMPT2
+\endif
+```
+* Dedykowane środowiska - osobny plik .psqlrc dla batchowych wywołań
+```
+PSQLRC=/sciezka/do/plik_batchowego.psqlrc psql -d nazwa_bazy -f skrypt.sql
+```
+* Sprawdzanie zmiennej środowiskowej w .psqlrc
+```
+\if :ENV_BATCH_MODE
+\set ON_ERROR_STOP on
+\else
+\set PROMPT1 '%n@%/%R%# '
+\endif
+
+```
+```
+ENV_BATCH_MODE=true psql -d nazwa_bazy -f skrypt.sql
+```
+
+
 ##### .psqlrc
 * https://wiki.postgresql.org/wiki/Psqlrc
 
