@@ -1,6 +1,13 @@
 * https://www.postgresql.org/docs/current/indexes.html
 * [Percona - PostgreSQL Indexes Tutorial Course](https://www.youtube.com/playlist?list=PLWhC0zeznqkla9TwsihDz--n5c0Ik6YgS)
 
+Algorithms supported:
+*  B‑tree (by defaut) 
+*  Hash (dengerous in version < 10) 
+*  GiST / SP‑GiST 
+*  GIN – BRIN (version 9.5) 
+*  Bloom (version 9.6)
+
 #### Index types
 * **Balanced Tree (B-Tree)** -  default index PostgreSQL uses. Along with _equal-to(=)_ BTREE works well with the below operators as well:
   * ``<``
