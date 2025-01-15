@@ -25,8 +25,9 @@ fi
 
 
 1. **Shebang**
+* https://stackoverflow.com/questions/16365130/what-is-the-difference-between-usr-bin-env-bash-and-usr-bin-bash/16365367#16365367
 ```
-#!/usr/bin/env bash  ### more corect then #!/bin/bash
+#!/usr/bin/env bash  ### more corect then #!/usr/bin/bash
 ```
 2. **Fail fast**
 https://vaneyckt.io/posts/safer_bash_scripts_with_set_euxo_pipefail/
