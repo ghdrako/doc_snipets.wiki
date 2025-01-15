@@ -34,7 +34,7 @@ two choices:
 
 Operator classes — Operators to be used by the indexes, specific to a column
 * https://www.postgresql.org/docs/current/indexes-index-only-scans.html
-
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-pg_trgm
 
 #### Covering index
 * https://www.postgresql.org/docs/current/indexes-index-only-scans.html
