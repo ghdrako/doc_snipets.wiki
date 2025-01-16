@@ -17,7 +17,7 @@
 
 ### \copy
 ```
-\copy { table | ( query ) } { from | to } { 'filename' } [ [ with ] ( option [, ...] ) ]
+\copy { table | ( query ) } { from | to } { 'filename' | PROGRAM 'command' | STDOUT|STDIN  } [ [ with ] ( option [, ...] ) ]
 ```
 `WITH DELIMITER ',' CSV HEADER;` – Specifying that this file’s delimiter will be a comma and that it does contain a header.
 
