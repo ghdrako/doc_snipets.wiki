@@ -6,7 +6,7 @@ Generowanie wartości kolumn
 * Identity (v10) – `GENERATED { ALWAYS | BY DEFAULT } AS IDENTITY` 
 * Expression (v12) – `GENERATED ALWAYS AS ( generation_expr ) STORED`
 
-Kolumna domyślnie przyjmuje wartość NULL, jeśli podczas wstawiania wiersza nie podano żadnej wartości. Istnieją jednak trzy przypadki, w których silnik może podstawić inną wartość. Najbardziej znanym jest klauzula DEFAULT. W tym przypadku wstawiona wartość odpowiada wartości określonej w tej klauzuli, jeśli dla kolumny nie określono żadnej wartości. Jeżeli określono wartość, to zastępuje ona wartość domyślną. Poniższy przykład to pokazuje
+Kolumna domyślnie przyjmuje wartość NULL, jeśli podczas wstawiania wiersza nie podano żadnej wartości. Istnieją jednak trzy przypadki, w których silnik może podstawić inną wartość. Najbardziej znanym jest klauzula `DEFAULT`. W tym przypadku wstawiona wartość odpowiada wartości określonej w tej klauzuli, jeśli dla kolumny nie określono żadnej wartości. Jeżeli określono wartość, to zastępuje ona wartość domyślną. Poniższy przykład to pokazuje
 ```
 CREATE TABLE t2 (c1 integer, c2 integer, c3 integer DEFAULT 10);
 INSERT INTO t2 (c1, c2, c3) VALUES (1, 2, 3);
@@ -18,7 +18,10 @@ c1 | c2 | c3
 2  |    | 10 
 ```
 Klauzuli DEFAULT nie można stosować z klauzulami złożonymi, w tym z klauzulami zawierającymi zapytania.
-
+Zazwyczej do rejestrowania daty wprowadzenia rekordu:
+```
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+```
 Począwszy od PostgreSQL 12, możliwe jest użycie ``GENERATED ALWAYS AS (wyrażenie) STORED``. Umożliwia to uzyskanie obliczonej wartości dla kolumny, wartości, której nie można przeciążyć ani przy wstawianiu, ani przy aktualizacji (ale która jest przechowywana na dysku).
 
 Jako przykład weźmiemy tabelę kapitanów i dodamy do niej kolumnę zawierającą zmodyfikowaną wersję numeru karty kredytowej jako jej wartość:
