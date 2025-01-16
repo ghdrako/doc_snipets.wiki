@@ -19,6 +19,16 @@
 ```
 \copy { table | ( query ) } { from | to } { 'filename' | PROGRAM 'command' | STDOUT|STDIN  } [ [ with ] ( option [, ...] ) ]
 ```
+
+Examples
+```
+\COPY my_table FROM PROGRAM 'awk -F ''::'' ''{print $1,$2,$3}'' my_file.dat' delimiter ' '
+awk -F "::" '{print $1"%"$2"%"$3}' ratings_copy.dat | psql -d db "COPY my_table FROM STDIN"
+```
+
+
+
+
 `WITH DELIMITER ',' CSV HEADER;` – Specifying that this file’s delimiter will be a comma and that it does contain a header.
 
 `WITH CSV DELIMITER ',' NULL '' ESCAPE'\'` - spacje sa traktowane jako null np gdy ladujemy do pola typu data CSV jest potrzebne bo mozna uzyc ESCAPE aby \ nie byl traktowany jako znak secjalny inaczej \; nie bedzie separatorem
