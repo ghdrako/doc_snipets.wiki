@@ -6,3 +6,4 @@
 * https://hackingcpp.com/cpp/guidelines.html
 * https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
 * https://www.circle-lang.org/site/intro/
+* https://educatedguesswork.org/posts/memory-management-1/
