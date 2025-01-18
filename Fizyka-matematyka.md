@@ -10,3 +10,8 @@ Siła odsrodkow
 
 Zasada zach energi
 * https://zpe.gov.pl/a/zasada-zachowania-energii-mechanicznej-i-jej-zastosowanie/DckXX5kPU
+
+
+Matematyka:
+* https://www.youtube.com/@matematykazwujkiemmarkiem
+  * https://www.youtube.com/watch?v=7VFQpvdyEso
