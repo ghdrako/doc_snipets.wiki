@@ -6,3 +6,5 @@
 * https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
 ##### Rendering
 * https://www.pbr-book.org/
+##### Computer Vision
+* https://szeliski.org/Book/
