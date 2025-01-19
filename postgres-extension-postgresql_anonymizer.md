@@ -3,6 +3,7 @@
 * https://postgresql-anonymizer.readthedocs.io/en/stable/masking_data_wrappers/
 * https://postgresql-anonymizer.readthedocs.io/en/latest/dynamic_masking/
 * https://postgresql-anonymizer.readthedocs.io/en/latest/masking_functions/
+* https://postgresql-anonymizer.readthedocs.io/en/stable/detection/
 * https://access.crunchydata.com/documentation/postgresql-anonymizer/1.3.1/
 
 PostgreSQL Anonymizer works by creating a new schema and building a "mask" over the original data using views. These views are identical to the original tables but replace sensitive data with fake data. The masked user is only granted access to the new schema and not the original one, so they can only see the obscured data​.
