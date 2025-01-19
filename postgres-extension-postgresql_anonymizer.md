@@ -1,4 +1,6 @@
+* https://github.com/nucleuscloud/neosync
 * https://postgresql-anonymizer.readthedocs.io/en/stable/
+* https://postgresql-anonymizer.readthedocs.io/en/stable/masking_data_wrappers/
 * https://postgresql-anonymizer.readthedocs.io/en/latest/dynamic_masking/
 * https://postgresql-anonymizer.readthedocs.io/en/latest/masking_functions/
 * https://access.crunchydata.com/documentation/postgresql-anonymizer/1.3.1/
