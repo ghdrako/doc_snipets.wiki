@@ -8,3 +8,5 @@
 * https://www.pbr-book.org/
 ##### Computer Vision
 * https://szeliski.org/Book/
+##### 3D
+* https://github.com/danielepanozzo/gp
