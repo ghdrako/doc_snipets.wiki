@@ -73,3 +73,9 @@ setsebool -P xguest_use_bluetooth 1  # sets the xguest_use_bluetooth Boolean to 
 ```
 setsebool -P mount_anyfile 0
 ```
+
+#### Pokazuje labelki selinux-a na plikach
+```
+ls -lZ
+
+```
