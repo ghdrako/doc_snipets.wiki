@@ -2,7 +2,7 @@
 * http://selinuxproject.org/page/Main_Page
 * https://students.mimuw.edu.pl/SO/Projekt05-06/temat5-g4/selinux.html
 
-selinux
+### selinux
 
  SELinux’s enforcing mode assumes a role akin to an unyielding guardian,
 allowing only actions that align with meticulously defined security rules. When operating in enforcing
@@ -30,7 +30,7 @@ ls -lZ # nie będzie zwracał etykiet bezpieczeństwa jeśli SELinux jest wyłą
 * enforcing: Polityki SELinux są aktywnie wymuszane.
 * permissive: Polityki są rejestrowane w logach, ale nie są wymuszane.
 
-####Tryby pracy SELinux
+#### Tryby pracy SELinux
 SELinux może pracować w trzech trybach:
 * Enforcing: Polityki są aktywnie egzekwowane. Każde naruszenie jest blokowane.
 * Permissive: Polityki są rejestrowane w logach, ale nie są egzekwowane.
@@ -97,7 +97,7 @@ setsebool -P xguest_use_bluetooth 1  # sets the xguest_use_bluetooth Boolean to 
 setsebool -P mount_anyfile 0
 ```
 
-#### Pokazuje labelki selinux-a na plikach
+#### Zarządzanie kontekstami plików
 ```
 ls -lZ
 -rw-r--r--. 1 user group unconfined_u:object_r:user_home_t:s0 plik.txt
@@ -115,4 +115,44 @@ chcon -t httpd_sys_content_t /var/www/html/index.html
 restorecon -v /var/www/html/index.html  # przywrocenie domyslnych etykiet -v pokazuje szczegoly dzialania
 chcon -u unconfined_u plik
 chcon -l s0 plik
+```
+
+#### Kontekst zabezpieczen procesu
+```
+ps -eZ
+```
+
+#### Polityki SELinux
+Polityki SELinux definiują, jakie operacje są dozwolone dla procesów i użytkowników w systemie.
+* Wyświetlanie zainstalowanych polityk
+```
+sudo semanage fcontext -l 
+```
+* Dodawanie nowej reguły polityki
+Jeśli plik lub katalog wymaga nietypowej etykiety, można dodać regułę:
+```
+sudo semanage fcontext -a -t httpd_sys_content_t "/sciezka/do/pliku(/.*)?"
+```
+Następnie zastosuj zmiany:
+```
+restorecon -R /sciezka/do/pliku
+```
+* Usuwanie reguły polityki:
+```
+sudo semanage fcontext -d "/sciezka/do/pliku(/.*)?"
+```
+* Tworzenie niestandardowych polityk - użyj narzędzia audit2allow:
+```
+sudo cat /var/log/audit/audit.log | audit2allow -M moja_polityka
+sudo semodule -i moja_polityka.pp
+```
+
+#### Diagnozowanie problemów z SELinux
+* Rejestrowanie zdarzeń - jeśli SELinux blokuje operację, zdarzenie jest rejestrowane w logach systemowych. Aby je przejrzeć:\
+```
+sudo cat /var/log/audit/audit.log | grep AVC
+```
+* Narzędzie audit2why pomaga zrozumieć, dlaczego operacja została zablokowana:
+```
+sudo cat /var/log/audit/audit.log | audit2why
 ```
