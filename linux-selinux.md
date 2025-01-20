@@ -6,7 +6,9 @@
 SELinux does not change the Linux DAC implementation, nor can it override denials made by the Linux DAC permissions. If a regular system (without
 SELinux) prevents a particular access, there is nothing SELinux can do to override this decision. This is because the LSM hooks are triggered after the regular DAC permission checks execute, a conscious design decision from the LSM project.
 
- SELinux’s `enforcing` mode assumes a role akin to an unyielding guardian, allowing only actions that align with meticulously defined security rules. When operating in `enforcing` mode, SELinux rigidly enforces access controls and security contexts, thereby confining potentially malicious actions and reducing the likelihood of unauthorized intrusion. This mode ensures that even if an attacker gains access, their ability to maneuver and exploit vulnerabilities is severely curtailed, thereby enhancing the overall resilience of the system to enable enforcing mode
+ SELinux’s `enforcing` mode assumes a role akin to an unyielding guardian, allowing only actions that align with meticulously defined security rules. When operating in `enforcing` mode, SELinux rigidly enforces access controls and security contexts, thereby confining potentially malicious actions and reducing the likelihood of unauthorized intrusion. This mode ensures that even if an attacker gains access, their ability to maneuver and exploit vulnerabilities is severely curtailed, thereby enhancing the overall resilience of the system to enable enforcing mode.
+
+More than 130 classes and over 250 permissions known to SELinux, policy rules need to take all these classes and permissions into account for each interaction.
 
 #### Enable enforcing mode
 ```
@@ -117,6 +119,11 @@ chcon -l s0 plik
 #### Kontekst zabezpieczen procesu
 ```
 ps -eZ
+```
+#### Kontekst zabezpieczen uzytkownika
+```
+id -Z
+sysadm_u:sysadm_r:sysadm_t:s0-s0:c0.c1023
 ```
 
 #### Polityki SELinux
