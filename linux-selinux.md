@@ -6,9 +6,42 @@
 SELinux does not change the Linux DAC implementation, nor can it override denials made by the Linux DAC permissions. If a regular system (without
 SELinux) prevents a particular access, there is nothing SELinux can do to override this decision. This is because the LSM hooks are triggered after the regular DAC permission checks execute, a conscious design decision from the LSM project.
 
+SELinux makes a decision based on the context of both the **subject** (who is initiating the action) and the **object** (which is the target of the action). The SELinux `type`  (the third part of an SELinux context) of a process (called the **domain**) is the basis of the fine-grained access controls of that process with respect to itself and other types (which can be processes, files, sockets, network interfaces, and more). The fourth part of an SELinux context, the sensitivity, is not always present (some Linux distributions, by default, do not enable sensitivity labels, but most do). This part of the label is needed for the multilevel security (MLS) support within SELinux, which is an optional setting. Sensitivity labels allow the classification of resources and the restriction of access to those resources based on a security clearance. These labels consist of two parts: a confidentiality value (prefixed with s) and a category value (prefixed with c).
+
+
+ _Label_ and `context` are often used interchangeably, and although there is a technical distinction (one is a representation of the other)
+
+SELinux developers decided to use labels instead of real process and file (or other resource) metadata for its access controls. This is different from MAC systems such as AppArmor, which uses the path of the binary (and thus the process name) and the paths of the resources to handle permission checks.
+
  SELinux’s `enforcing` mode assumes a role akin to an unyielding guardian, allowing only actions that align with meticulously defined security rules. When operating in `enforcing` mode, SELinux rigidly enforces access controls and security contexts, thereby confining potentially malicious actions and reducing the likelihood of unauthorized intrusion. This mode ensures that even if an attacker gains access, their ability to maneuver and exploit vulnerabilities is severely curtailed, thereby enhancing the overall resilience of the system to enable enforcing mode.
 
 More than 130 classes and over 250 permissions known to SELinux, policy rules need to take all these classes and permissions into account for each interaction.
+
+##### Roles
+SELinux roles are defined with an `_r` suffix.
+* `user_r` role is meant for restricted users. This role is only allowed to have processes with types specific to end-user applications. Privileged
+types, including those used to switch to another Linux user, are not allowed for this role.
+* `staff_r` role is meant for non-critical operations. This role is generally restricted to the same applications as the restricted user, but it has the ability to switch roles. It is the default role for operators to have (so as to keep those users in their least privileged role as long as possible).
+* `sysadm_r` role is meant for system administrators. This role is very privileged, enabling various system administration tasks. However, certain
+end-user application types might not be supported (especially if those types are used for potentially vulnerable or untrusted software) to keep
+the system free from infections.
+* `secadm_r` role is meant for security administrators. This role allows changing the SELinux policy and manipulating the SELinux controls. It is
+generally used when a separation of duties is needed between system administrators and system policy management.
+* `system_r` role is meant for daemons and background processes. This role is quite privileged, supporting the various daemon and system process
+types. However, end-user application types and other administrative types are not allowed in this role.
+* `unconfined_r` role is meant for end users. This role allows a limited number of types, but those types are very privileged as they allow running any application launched by a user (or another unconfined process) in a more or less unconfined manner (not restricted by SELinux rules). This role, as such, is only available if the system administrator wants to protect certain processes (mostly daemons) while keeping the rest of the system operations almost untouched by SELinux.
+Other roles might exist, such as guest_r and xguest_r, depending on the distribution.
+
+List roles in system
+```
+# seinfo –-role 
+Roles: 9
+auditadm_r
+object_r
+secadm_r
+…
+user_r
+```
 
 #### Enable enforcing mode
 ```
@@ -119,7 +152,14 @@ chcon -l s0 plik
 #### Kontekst zabezpieczen procesu
 ```
 ps -eZ
+ps -eZ | grep sshd
+system_u:system_r:sshd_t:s0-s0:c0.c1023 2629 ? 00:00:00 sshd
 ```
+* The SELinux user system_u
+* The SELinux role system_r
+* The SELinux type (also known as the domain when we are looking at a running process) sshd_t
+* The sensitivity level s0-s0:c0.c1023
+
 #### Kontekst zabezpieczen uzytkownika
 ```
 id -Z
