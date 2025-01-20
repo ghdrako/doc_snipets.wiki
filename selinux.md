@@ -20,8 +20,29 @@ In this mode, SELinux will strictly enforce the defined security policies, denyi
 #### verify that SELinux is in enforcing mode
 ```
 getenforce
+```
+```
 sestatus
 ls -lZ # nie będzie zwracał etykiet bezpieczeństwa jeśli SELinux jest wyłączony
+```
+* enabled: SELinux jest włączony.
+* disabled: SELinux jest wyłączony.
+* enforcing: Polityki SELinux są aktywnie wymuszane.
+* permissive: Polityki są rejestrowane w logach, ale nie są wymuszane.
+
+####Tryby pracy SELinux
+SELinux może pracować w trzech trybach:
+* Enforcing: Polityki są aktywnie egzekwowane. Każde naruszenie jest blokowane.
+* Permissive: Polityki są rejestrowane w logach, ale nie są egzekwowane.
+* Disabled: SELinux jest wyłączony.
+
+```
+sudo setenforce 0  # Tryb permissive
+sudo setenforce 1  # Tryb enforcing
+```
+Aby zmienić tryb pracy na stałe, edytuj plik /etc/selinux/config:
+```
+SELINUX=enforcing # Dostępne opcje: enforcing, permissive, disabled
 ```
 
 #### permissive mode
