@@ -19,7 +19,9 @@ In this mode, SELinux will strictly enforce the defined security policies, denyi
 
 #### verify that SELinux is in enforcing mode
 ```
- getenforce
+getenforce
+sestatus
+ls -lZ # nie będzie zwracał etykiet bezpieczeństwa jeśli SELinux jest wyłączony
 ```
 
 #### permissive mode
@@ -77,5 +79,19 @@ setsebool -P mount_anyfile 0
 #### Pokazuje labelki selinux-a na plikach
 ```
 ls -lZ
+-rw-r--r--. 1 user group unconfined_u:object_r:user_home_t:s0 plik.txt
+```
+etykieta bezpieczeństwa:    `unconfined_u:object_r:user_home_t:s0`
+* `unconfined_u`: Kontekst użytkownika (user context). Określa tożsamość użytkownika w systemie bezpieczeństwa.
+* `object_r`: Typ roli (role type). Określa, do czego plik może być używany (np. jako plik, katalog, itp.).
+* `user_home_t`: Typ pliku (file type). Określa, do jakiej kategorii plik należy (np. plik domowy, binarny, konfiguracyjny itp.).
+* `s0`: Poziom wrażliwości (sensitivity level). Stosowane w systemach z wielopoziomowym bezpieczeństwem (np. SELinux).
 
+Do zarządzania etykietami w SELinux służy polecenie chcon. Możesz również zarządzać etykietami za pomocą narzędzi takich jak restorecon.
+```
+chcon -t typ_etykiety plik
+chcon -t httpd_sys_content_t /var/www/html/index.html
+restorecon -v /var/www/html/index.html  # przywrocenie domyslnych etykiet -v pokazuje szczegoly dzialania
+chcon -u unconfined_u plik
+chcon -l s0 plik
 ```
