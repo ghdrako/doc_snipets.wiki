@@ -41,3 +41,31 @@ group::r--
 mask::rw-
 other::---
 ```
+
+##### setfacl - ustawiania ACL dla plików i katalogów
+```
+setfacl [opcje] ACL file
+```
+* `-m` oznacza modyfikację.
+* `-x` usuniecie
+* `-d` oznacza domyślne ACL (dotyczy plików/katalogów tworzonych w katalog).
+- `-b` usuwa wszystkie ACL
+```
+setfacl -m u:user1:r plik.txt    # Dodanie uprawnień do odczytu dla użytkownika user1 do pliku plik.txt
+setfacl -x u:user1 plik.txt      # Usunięcie uprawnień ACL dla użytkownika user1
+setfacl -d -m u:user1:rw katalog # Ustawienie domyślnych ACL dla katalogu
+setfacl -b plik.txt              # Nadpisanie wszystkich istniejących ACL
+```
+
+##### getfacl - Służy do wyświetlania ACL dla plików i katalogów
+```
+getfacl [opcje] file
+```
+
+Podstawowe elementy wpisów ACL:
+* `user::` – uprawnienia właściciela pliku.
+* `user:<nazwa_użytkownika>:<uprawnienia>` – uprawnienia konkretnego użytkownika.
+* `group::` – uprawnienia grupy właściciela.
+* `group:<nazwa_grupy>:<uprawnienia>` – uprawnienia konkretnej grupy.
+* `mask::` – maksymalne uprawnienia dla użytkowników i grup (z wyjątkiem właściciela i innych).
+* `other::` – uprawnienia dla innych.
