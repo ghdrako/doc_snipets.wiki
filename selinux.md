@@ -3,13 +3,10 @@
 * https://students.mimuw.edu.pl/SO/Projekt05-06/temat5-g4/selinux.html
 
 ### selinux
+SELinux does not change the Linux DAC implementation, nor can it override denials made by the Linux DAC permissions. If a regular system (without
+SELinux) prevents a particular access, there is nothing SELinux can do to override this decision. This is because the LSM hooks are triggered after the regular DAC permission checks execute, a conscious design decision from the LSM project.
 
- SELinux’s enforcing mode assumes a role akin to an unyielding guardian,
-allowing only actions that align with meticulously defined security rules. When operating in enforcing
-mode, SELinux rigidly enforces access controls and security contexts, thereby confining potentially
-malicious actions and reducing the likelihood of unauthorized intrusion. This mode ensures that even
-if an attacker gains access, their ability to maneuver and exploit vulnerabilities is severely curtailed,
-thereby enhancing the overall resilience of the system to enable enforcing mode
+ SELinux’s `enforcing` mode assumes a role akin to an unyielding guardian, allowing only actions that align with meticulously defined security rules. When operating in `enforcing` mode, SELinux rigidly enforces access controls and security contexts, thereby confining potentially malicious actions and reducing the likelihood of unauthorized intrusion. This mode ensures that even if an attacker gains access, their ability to maneuver and exploit vulnerabilities is severely curtailed, thereby enhancing the overall resilience of the system to enable enforcing mode
 
 #### Enable enforcing mode
 ```
