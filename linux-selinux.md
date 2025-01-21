@@ -43,9 +43,11 @@ secadm_r
 user_r
 ```
 
-#### Enable enforcing mode
+#### switch between permissive mode and enforcing mode
 ```
-sudo setenforce 1
+sudo setenforce 1  # enable enforcing mode
+sudo setenforce 0  # enable permissive mode
+echo 0 > /sys/fs/selinux/enforce
 ```
 In this mode, SELinux will strictly enforce the defined security policies, denying actions that violate those policies.
 
@@ -91,9 +93,13 @@ sudo setenforce 0
 ```
 
 #### Enabling or disabling SELinux Boolean values
+SELinux Booleans are configurable options that take on a single value and manipulate parts of the active SELinux policy.The value of the conditionals can be persisted (meaning they survive reboots) or be kept only during the current boot session.
+
 At the heart of SELinux’s configurational arsenal lie Boolean values, encapsulating binary settings that enable or disable specific
-security features. These Boolean values serve as cryptographic keys that can unlock a multitude of
-security configurations, allowing administrators to sculpt the behavior of the system with precision.
+security features. These Boolean values serve as cryptographic keys that can unlock a multitude of security configurations, allowing administrators to sculpt the behavior of the system with precision.
+```
+# setsebool -P secure_mode_policyload on # -P for persist
+```
 
 ```
  getsebool -a
@@ -199,4 +205,95 @@ sudo cat /var/log/audit/audit.log | grep AVC
 * Narzędzie audit2why pomaga zrozumieć, dlaczego operacja została zablokowana:
 ```
 sudo cat /var/log/audit/audit.log | audit2why
+```
+#### Logging and auditing
+By default, SELinux will send its messages to the Linux audit subsystem. There, the messages are picked up by the Linux audit daemon (auditd) and logged in the /var/log/audit/audit.log file. 
+
+Whenever SELinux verifies a particular access, it does not always go over the entire policy. Instead, it has an **access vector cache (AVC)**, in which it stores the results of previous access attempts. This cache ensures that SELinux can quickly react to activities without having a huge impact on performance.
+
+Example:
+```
+type=AVC msg=audit(03/22/2020 12:15:38.557:2331): avc:
+denied { read } for pid=12569 comm="dmesg"
+name="xterm-256color" dev="sdb2" ino=131523
+scontext=sysadm_u:sysadm_r:dmesg_t:s0-s0:c0.c1023
+tcontext=system_u:object_r:etc_t:s0 tclass=file
+permissive=0
+```
+When the Linux kernel checks a permission request, this request is represented as an access vector, and the cache is then consulted to quickly find the appropriate response. If the cache has the right access vector, then the decision is taken from the cache; otherwise, the SELinux subsystem consults the policy itself and updates the cache. Of course, SELinux invalidates the cache when a new policy is loaded or the policy is dynamically adjusted. This ensures that all permission checks are in line with the active policy.
+
+#### Files
+```
+# ls -dZ /srv/web/localhost/htdocs/dokuwiki
+undefined_u:object_r:var_t:s0 /srv/web/localhost/htdocs/dokuwiki # context displayed here is var_t.
+
+$ getfattr -m . -d dokuwiki
+# file: dokuwiki
+security.selinux="unconfined_u:object_r:var_t:s0"
+
+$ stat dokuwiki
+File: dokuwiki
+Size: 211 Blocks: 0 IO Block: 4096
+directory
+Device: fd01h/64769d Inode: 8512888 Links: 8
+Access: (0755/drwxr-xr-x) Uid: ( 0/ root) Gid: ( 0/ root)
+Context: unconfined_u:object_r:var_t:s0
+...
+```
+
+##### Application-specific contexts 
+PostgreSQL:
+* The postgresql_t context is meant for the application itself (process type or domain).
+* The postgresql_port_t context is meant for the TCP port on which the PostgreSQL daemon listens.
+* The postgresql_server_packet_t and postgresql_client_packet_t contexts are types associated with network packets received (in case of the postgresql_server_packet_t type) or sent to the PostgreSQL port.
+* The postgresql_exec_t type is assigned to the postgres binary.
+* The various postgresql_*_t types for specific filesystem locations related to the daemon, such as postgresql_var_run_t (to apply to resources in /var/run), postgresql_etc_t (to apply to resources in /etc), postgresql_log_t (to apply to resources in /var/log), and postgresql_tmp_t (to apply to resources in /tmp).
+* The mysqld_db_t type for the database files themselves.
+
+#### Keeping or ignoring contexts
+
+Based on the context of a file or resource, administrators can easily detect anomalies in the system setup. An example of an anomaly is when we move a file from the user's home directory to a web server location. When this occurs, the file retains the user_home_t context as extended attributes are moved with it. As the web server process isn't allowed to access user_home_t by default, it will not be able to serve this file to its users.
+
+How to properly set contexts during such copy or move operations:
+##### Inheriting the default contexts 
+By default, the SELinux security subsystem uses context inheritance to identify
+which context should be assigned to a file (or directory, socket, and so on) when
+it is created. A file created in a directory with a var_t context will be assigned
+the var_t context as well. This means that the file inherits the context from the
+parent directory and not from the context of the executing process.
+
+##### Copying and moving files
+File contexts can also be transferred together with the file itself during copy or move operations. By default, Linux will do the following:
+* Retain the file context in case of a move (mv) operation on the same filesystem (as this operation does not touch extended attributes, but
+merely adjusts the metadata of the file).
+* Ignore the current file context in case of a move operation across a filesystem boundary, as this creates a new file, including content and
+extended attributes. Instead, it uses the inheritance (or file transition rules) to define the target context.
+* Ignore the file context in case of a copy (cp) operation, instead using the inheritance (or file transition rules) to define the target context. 
+
+Use `mv` with `-Z` option to tell `mv` that the context of the file should be set to the default type associated with the target location. 
+```
+# touch test1 test2
+# mv test1 /srv
+# mv -Z test2 /srv  # retain current context - admin_home_t
+# ls -Z /srv/test*  # take context from /srv directory - var_t 
+staff_u:object_r:admin_home_t:s0 /srv/test1
+staff_u:object_r:var_t:s0 /srv/test2
+```
+Use `cp` command through the `--preserve=context` option to preserve the SELinux context while copying files
+```
+# cp test1 /srv
+# cp --preserve=context test2 /srv
+# ls -Z /srv/test*
+staff_u:object_r:var_t:s0 /srv/test1
+staff_u:object_r:admin_home_t:s0 /srv/test2
+```
+Most of the utilities provided through the coreutils package support the `-Z` option: `mkdir` (to create a directory), `mknod` (to create a device file), `mkfifo` (to create a named pipe), and so on.
+
+the `rsync` command can preserve the extended attributes by using the `-X` or `--xattrs` option.
+
+explicitly provide a context through the --context option
+```
+# mkdir --context=user_u:object_r:user_home_t:s0 /srv/foo
+# ls -dZ /srv/foo
+user_u:object_r:user_home_t:s0 /srv/foo
 ```
