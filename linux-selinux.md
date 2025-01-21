@@ -135,25 +135,6 @@ setsebool -P xguest_use_bluetooth 1  # sets the xguest_use_bluetooth Boolean to 
 setsebool -P mount_anyfile 0
 ```
 
-#### Zarządzanie kontekstami plików
-```
-ls -lZ
--rw-r--r--. 1 user group unconfined_u:object_r:user_home_t:s0 plik.txt
-```
-etykieta bezpieczeństwa:    `unconfined_u:object_r:user_home_t:s0`
-* `unconfined_u`: Kontekst użytkownika (user context). Określa tożsamość użytkownika w systemie bezpieczeństwa.
-* `object_r`: Typ roli (role type). Określa, do czego plik może być używany (np. jako plik, katalog, itp.).
-* `user_home_t`: Typ pliku (file type). Określa, do jakiej kategorii plik należy (np. plik domowy, binarny, konfiguracyjny itp.).
-* `s0`: Poziom wrażliwości (sensitivity level). Stosowane w systemach z wielopoziomowym bezpieczeństwem (np. SELinux).
-
-Do zarządzania etykietami w SELinux służy polecenie chcon. Możesz również zarządzać etykietami za pomocą narzędzi takich jak restorecon.
-```
-chcon -t typ_etykiety plik
-chcon -t httpd_sys_content_t /var/www/html/index.html
-restorecon -v /var/www/html/index.html  # przywrocenie domyslnych etykiet -v pokazuje szczegoly dzialania
-chcon -u unconfined_u plik
-chcon -l s0 plik
-```
 
 #### Kontekst zabezpieczen procesu
 ```
@@ -297,3 +278,31 @@ explicitly provide a context through the --context option
 # ls -dZ /srv/foo
 user_u:object_r:user_home_t:s0 /srv/foo
 ```
+
+##### Zarządzanie kontekstami plików
+```
+ls -lZ
+-rw-r--r--. 1 user group unconfined_u:object_r:user_home_t:s0 plik.txt
+```
+etykieta bezpieczeństwa:    `unconfined_u:object_r:user_home_t:s0`
+* `unconfined_u`: Kontekst użytkownika (user context). Określa tożsamość użytkownika w systemie bezpieczeństwa.
+* `object_r`: Typ roli (role type). Określa, do czego plik może być używany (np. jako plik, katalog, itp.).
+* `user_home_t`: Typ pliku (file type). Określa, do jakiej kategorii plik należy (np. plik domowy, binarny, konfiguracyjny itp.).
+* `s0`: Poziom wrażliwości (sensitivity level). Stosowane w systemach z wielopoziomowym bezpieczeństwem (np. SELinux).
+
+Do zarządzania kontekstami w SELinux służy polecenie `chcon`. Możesz również zarządzać etykietami za pomocą narzędzi takich jak `restorecon`.
+```
+chcon -t typ_etykiety plik
+chcon -t httpd_sys_content_t /var/www/html/index.html
+restorecon -v /var/www/html/index.html  # przywrocenie domyslnych etykiet -v pokazuje szczegoly dzialania
+chcon -u unconfined_u plik
+chcon -l s0 plik
+```
+```
+chcon -R -t httpd_sys_content_t /srv/web # put the httpd_sys_content_t label on these files, which would allow web servers to have read access on these resources
+chcon -R --reference /var/www /srv/www   # to label /srv/web and its resources with the same context as used for the /var/www director
+```
+If we change the context of a file through chcon and set it to a context different
+from the one in the context list, then the context might be reverted later: package
+managers might reset the file contexts back to their intended value, or the system
+administrator might trigger a fill filesystem relabeling operation.
