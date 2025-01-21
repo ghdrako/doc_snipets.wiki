@@ -1,4 +1,4 @@
-### ipconfig
+### ifconfig
 
 The status of all active network interfaces can be seen using the following command:-
 ```
@@ -7,6 +7,10 @@ The status of all active network interfaces can be seen using the following comm
 For listing all interfaces currently available, whether up or down, use the -a flag. like this:
 ```
 $ ifconfig -a  
+```
+Condense information about network interface
+```
+$ ifconfig -s
 ```
 For assigning an IP address to an interface, run the following command:
 ```
@@ -17,6 +21,6 @@ For activating a network interface, use the following command:
 $ sudo ifconfig up eth0
 ```
 For deactivating or shutting down a network interface, run the following command:
-
+```
 $ sudo ifconfig down eth0
-
+```
