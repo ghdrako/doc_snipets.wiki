@@ -89,6 +89,44 @@ Emulate network connection is missing, much like when you unplug the Ethernet ne
 #### NAT
 This network mode is enabled for a virtual network adapter by default. A guest operating system on a VM can access hosts in a physical local area network (LAN) by using a virtual NAT (Network Address Translation) device. External networks, including the internet, are accessible from a guest OS. A guest machine is not accessible from a host machine, or from other machines in the network when the NAT mode is used for VirtualBox networking. This default network mode is sufficient for users who wish to use a VM just for internet access, for example.
 
+* Wirtualna maszyna korzysta z wirtualnego routera VirtualBox, który maskuje jej adres IP. Z punktu widzenia sieci zewnętrznej cała komunikacja odbywa się przez adres IP hosta.
+* Dobra izolacja – VM nie jest bezpośrednio widoczna w sieci lokalnej.
+* Trudniejszy dostęp do VM z zewnątrz (np. SSH lub serwer na VM wymaga przekierowania portów w VirtualBox).
+* Wolniejsze niż Bridge w przypadku dużej ilości ruchu sieciowego.
+Zastosowanie:
+* Testowanie aplikacji, które nie wymagają dostępu z zewnątrz.
+* Symulacja sieci, gdzie VM potrzebuje jedynie dostępu do internetu.
+
+
+#### Bridge
+With bridged networking, VirtualBox uses a device driver on your host system that filters data from your physical network adapter. This driver is therefore called a "net filter" driver. This allows VirtualBox to intercept data from the physical network and inject data into it, effectively creating a new network interface in software. When a guest is using such a new software interface, it looks to the host system as though the guest were physically connected to the interface using a network cable: the host can send data to the guest through that interface and receive data from it. This means that you can set up routing or bridging between the guest and the rest of your network.
+
+Bridged Adapter will get its IP from your router.  Virtualki sa widziane z zewnatrz
+
+* Wirtualna maszyna łączy się bezpośrednio z siecią lokalną za pośrednictwem karty sieciowej hosta. VM uzyskuje własny adres IP w tej samej sieci co host.
+* Wirtualna maszyna jest widoczna w sieci lokalnej jako oddzielne urządzenie.
+* Pełny dostęp do i z VM – możesz używać jej jak fizycznego komputera w sieci (np. działa dostęp zdalny, serwery itp.).
+* Mniejsza izolacja – VM jest częścią sieci lokalnej, co może stanowić ryzyko bezpieczeństwa.
+* Wymaga poprawnie skonfigurowanej sieci na hoście.
+Zastosowanie:
+* Scenariusze, gdzie VM musi komunikować się z innymi urządzeniami w sieci (np. serwery testowe, aplikacje sieciowe).
+
+#### Nat Network
+Nalerzy stworzyc osobno siec typu Nat Network i podpiac virtualki jako nat network do tej sieci. Virtualki beda sie wzajemnie widzialy i bedzie dostep do internetu jako Port Forward czyli bezpiecznie. Virtualki nie beda widzane z internetu.
+
+* Tworzysz wspólną sieć NAT w VirtualBox, która może łączyć wiele maszyn wirtualnych. Maszyny w tej sieci komunikują się ze sobą bez potrzeby dodatkowego ustawiania reguł.
+* Wszystkie maszyny w NAT Network korzystają z tego samego wirtualnego routera VirtualBox, a ich ruch wychodzi do internetu przez adres IP hosta (tak jak w NAT).
+* Wspólna sieć: Maszyny mogą komunikować się ze sobą bez dodatkowych konfiguracji.
+* Przekierowanie portów: Możesz ręcznie skonfigurować przekierowanie portów na poziomie sieci NAT (np. dostęp do serwera na konkretnej VM z hosta).
+* Dostęp do internetu: Maszyny mają dostęp do internetu przez NAT hosta.
+* Izolacja od sieci lokalnej: Maszyny wirtualne są odizolowane od fizycznej sieci lokalnej (LAN).
+Zalety:
+* Wiele VM w jednej sieci NAT może się komunikować.
+* Izolacja od sieci fizycznej – większe bezpieczeństwo.
+* Dobre rozwiązanie dla symulacji małych, wewnętrznych sieci.
+Wady:
+* Brak bezpośredniej widoczności w sieci fizycznej.
+* Dostęp do maszyn z zewnątrz wymaga konfiguracji przekierowania portów.
 
 #### Shared folders
 potrzebne Guest Addition 
