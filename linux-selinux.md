@@ -113,8 +113,32 @@ security features. These Boolean values serve as cryptographic keys that can unl
  getsebool -a
 ```
 
-This command is used to display the current values of all SELinux Boolean settings. SELinux Boolean values are binary
-settings that determine whether a specific security feature or permission is enabled (on) or disabled (off).
+This command is used to display the current values of all SELinux Boolean settings. SELinux Boolean values are binary settings that determine whether a specific security feature or permission is enabled (on) or disabled (off).
+```
+$ sudo semanage boolean -l
+
+SELinux boolean                State  Default Description
+    (...)
+    httpd_enable_cgi               (on   ,   on)  Allow httpd to enable cgi
+    httpd_enable_ftp_server        (off  ,  off)  Allow httpd to enable ftp server
+    httpd_enable_homedirs          (off  ,  off)  Allow httpd to enable homedirs
+    httpd_execmem                  (off  ,  off)  Allow httpd to execmem
+    httpd_graceful_shutdown        (off  ,  off)  Allow httpd to graceful shutdown
+    httpd_manage_ipa               (off  ,  off)  Allow httpd to manage ipa
+    httpd_mod_auth_ntlm_winbind    (off  ,  off)  Allow httpd to mod auth ntlm winbind
+    httpd_mod_auth_pam             (off  ,  off)  Allow httpd to mod auth pam
+    httpd_read_user_content        (off  ,  off)  Allow httpd to read user content
+    httpd_run_ipa                  (off  ,  off)  Allow httpd to run ipa
+    (...)
+
+$ getsebool httpd_enable_cgi
+   httpd_enable_cgi --> on
+$ sudo setsebool httpd_enable_cgi 0
+$ getsebool httpd_enable_cgi
+   httpd_enable_cgi --> off
+
+```
+
 
 * abrt_anon_write --> off: This indicates that the SELinux Boolean value for allowing the Automatic Bug Reporting Tool (ABRT) to write to anonymous memory is currently disabled.
 * abrt_handle_event --> off: This Boolean value controls whether ABRT can handle events is disabled. ABRT handles system events such as crashes or abnormal terminations.
@@ -212,6 +236,9 @@ permissive=0
 When the Linux kernel checks a permission request, this request is represented as an access vector, and the cache is then consulted to quickly find the appropriate response. If the cache has the right access vector, then the decision is taken from the cache; otherwise, the SELinux subsystem consults the policy itself and updates the cache. Of course, SELinux invalidates the cache when a new policy is loaded or the policy is dynamically adjusted. This ensures that all permission checks are in line with the active policy.
 
 #### Files
+![obraz](https://github.com/user-attachments/assets/b0a343fc-c835-4516-9b22-cc67f4afcca0)
+
+
 ```
 # ls -dZ /srv/web/localhost/htdocs/dokuwiki
 undefined_u:object_r:var_t:s0 /srv/web/localhost/htdocs/dokuwiki # context displayed here is var_t.
