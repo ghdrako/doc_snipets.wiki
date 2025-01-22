@@ -67,7 +67,7 @@ Dbname | heap table | cluster table
 ----- | --------- | --------
 Ibm db2 | + | - 
 Oracle | + | +(IoT) 
-Postgres | + | 
+Postgres | + | Luster clause
 Mysql | +(MyISAM engine) | +(InnoDB engine) 
 Mssql | + (use NONCLUSTERED clause in the PK ) |  + (default) 
 
