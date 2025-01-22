@@ -46,3 +46,8 @@ Multiversion concurrency as flawer of Snapshot Isolation control implies that at
 
 ### B+ Tree
 * https://www.cs.usfca.edu/~galles/visualization/BPlusTree.html
+
+#### Data cluster
+Clustering data means to store consecutively accessed data closely together so that accessing it requires fewer IO operations. Data clusters are very important in terms of database tuning. Indexes allow one to cluster data. the index leaf nodes store the indexed columns in an ordered fashion so that similar values are stored next to each other. That means that indexes build clusters of rows with similar values. 
+
+The **index clustering factor** is an indirect measure of the probability that two succeeding index entries refer to the same table block. The optimizer takes this probability into account when calculating the cost value of the TABLE ACCESS BY INDEX ROWID operation.
