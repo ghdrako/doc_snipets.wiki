@@ -38,7 +38,8 @@ Postgres | Oracle
 -------- | --------
 boolean | NUMBER(1) 0/1 CHAR(1) T/F
 bigint / int8 | int , number(18,0)
-character varying(s) , bpchar(s) | varchar2(s) ,character varying 
+character varying(s) , | varchar2(s) ,character varying 
+bpchar(s),char(s) | char(s) 
 character(s) | char(s) character(s)
 integer / int4 | int, number(9,0)
 numeric / decimal | number
@@ -46,6 +47,8 @@ numeric(p,s) / decimal(p,s) | number(p,s)
 numeric(p) / decimal(p) | numeric(p,0)
 real | float
 xml | xmltype
+
+* w PostgreSQL typ danych char(n) jest w praktyce taki sam jak bpchar(n), ponieważ oba oznaczają ciąg znaków o stałej długości, który jest dopełniany spacjami z prawej strony. Różnica polega jedynie na wewnętrznej implementacji — bpchar to wewnętrzna nazwa typu używana w metadanych PostgreSQL.
 
 * Oracle ROWID format OOOOOO.FFF.BBBBBB.RRR <object nr>.<file nr>.<block nr>.<row nr> - unikalny w skali bazy, określa fizyczna lokalizacje wiersza
 * ctid <block nr>.<register nr> unikalny tylko w tabeli - nie określa lokalizacji wiersza
