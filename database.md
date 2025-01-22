@@ -63,3 +63,25 @@ Accessing a secondary index does not deliver a ROWID but a logical key for searc
 Tables with one index only are best implemented as clustered indexes or index-organized tables.
 
 Tables with more indexes can often benefit from heap tables. You can still use index-only scans to avoid the table access. This gives you the select performance of a clustered index without slowing down other indexes.
+Dbname | heap table | cluster table
+----- | --------- | --------
+Ibm db2 | + | - 
+Oracle | + | +(IoT) 
+Postgres | + | 
+Mysql | +(MyISAM engine) | +(InnoDB engine) 
+Mssql | + (use NONCLUSTERED clause in the primary key definition) |  + (default) 
+
+
+By default SQL Server uses clustered indexes (index-organized tables) using the primary key as clustering key. Nevertheless you can use arbitrary columns for the clustering key—[even non-unique columns](https://learn.microsoft.com/en-us/previous-versions/sql/sql-server-2008-r2/ms177484(v=sql.105)).
+
+To create a heap table you must use the NONCLUSTERED clause in the primary key definition:
+```
+CREATE TABLE (
+   id    NUMBER NOT NULL,
+   [...]
+   CONSTRAINT pk PRIMARY KEY NONCLUSTERED (id)
+)
+```
+Dropping a clustered index transforms the table into a heap table.
+
+SQL Server’s default behavior often causes performance problems when using secondary indexes.
