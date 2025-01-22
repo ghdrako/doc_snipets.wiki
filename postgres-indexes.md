@@ -2,6 +2,22 @@
 * https://www.postgresql.org/docs/current/sql-createindex.html
 * https://www.postgresql.org/docs/current/indexes.html
 * [Percona - PostgreSQL Indexes Tutorial Course](https://www.youtube.com/playlist?list=PLWhC0zeznqkla9TwsihDz--n5c0Ik6YgS)
+* https://use-the-index-luke.com/
+
+
+
+
+Indeksy nie zmieniają wyniku zapytania, ale może go przyspieszyc. 
+
+PostgreSQL oferuje różne typy indeksów:
+*  klasyczny indeks na pojedynczą kolumnę tabeli;
+*  indeks złożony na kilku kolumnach tabeli;
+*  indeks częściowy, poprzez ograniczenie indeksowanych danych klauzulą ​​WHERE;
+*  indeks funkcjonalny, poprzez indeksowanie wyniku funkcji zastosowanej do jednej lub większej liczby kolumn tabeli;
+*  indeksy pokrywający , zawierające więcej pól niż jest to konieczne do filtrowania, aby nie trzeba było czytać tabeli i uzyskać _Index only scan_.
+
+Za tworzenie indeksów odpowiada programista. Jedyne wyjątki: te tworzone automatycznie po zadeklarowaniu ograniczeń klucza podstawowego lub unikalności. Tworzenie jest wówczas automatyczne. Ograniczenia klucza obcego wymagają, aby w wskazanej tabeli istniał już klucz podstawowy, ale nie należy tworzyć indeksu w tabeli zawierającej klucz.
+
 
 
 Constraints transform into index:
