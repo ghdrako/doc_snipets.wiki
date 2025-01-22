@@ -69,7 +69,7 @@ Ibm db2 | + | -
 Oracle | + | +(IoT) 
 Postgres | + | 
 Mysql | +(MyISAM engine) | +(InnoDB engine) 
-Mssql | + (use NONCLUSTERED clause in the primary key definition) |  + (default) 
+Mssql | + (use NONCLUSTERED clause in the PK ) |  + (default) 
 
 
 By default SQL Server uses clustered indexes (index-organized tables) using the primary key as clustering key. Nevertheless you can use arbitrary columns for the clustering key—[even non-unique columns](https://learn.microsoft.com/en-us/previous-versions/sql/sql-server-2008-r2/ms177484(v=sql.105)).
