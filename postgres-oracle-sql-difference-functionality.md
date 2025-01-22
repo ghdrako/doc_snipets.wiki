@@ -28,6 +28,7 @@ oracle | postgresql | desc
 `ALTER TABLE table_name RENAME TO new_table_name;` | `ALTER TABLE table_name RENAME TO new_table_name;' `alter table ebk.jeden rename to temp_jeden;`| rename table
 SELECT ROWNUM, * FROM employees; | SELECT ROW_NUMBER() OVER () AS rownum, * FROM employees; |
 brak | synonymes,hints | 
+status_zadluzenia varchar(4) NOT NULL DEFAULT 'OK'::character varying  | status_zadluzenia varchar2(4) DEFAULT 'OK' NOT NULL | w oracle najpierw musi byc default a potem not null - jak odwrotie to blad
 
 #### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
