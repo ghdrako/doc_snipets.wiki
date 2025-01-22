@@ -43,9 +43,9 @@ character varying(s) , | varchar2(s) ,character varying
 bpchar(s),char(s) | char(s) 
 character(s) | char(s) character(s)
 integer / int4 | int, number(9,0)
-numeric / decimal | number
-numeric(p,s) / decimal(p,s) | number(p,s)
-numeric(p) / decimal(p) | numeric(p,0)
+numeric / decimal / number | number
+numeric(p,s) / decimal(p,s) / number(p,s)| number(p,s)
+numeric(p) / decimal(p) / number(p) | number(p)
 real | float
 xml | xmltype
 
