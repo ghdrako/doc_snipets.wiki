@@ -85,3 +85,8 @@ CREATE TABLE (
 Dropping a clustered index transforms the table into a heap table.
 
 SQL Server’s default behavior often causes performance problems when using secondary indexes.
+
+
+PostgreSQL only uses heap tables.
+
+You can, however, use the [CLUSTER clause to align the contents of the heap table with an index](https://www.postgresql.org/docs/current/sql-cluster.html).
