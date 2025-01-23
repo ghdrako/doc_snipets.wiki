@@ -233,3 +233,49 @@ LWLock DataRead,BufferContent LWLock -  Postgres internal locks
 
 
 #### log_lock_waits - process that checks for deadlocks
+
+
+#### [Lock contention](https://xata.io/blog/anatomy-of-locks-reduce#lock-contention)
+Lock contention occurs when multiple transactions compete for access to the same database resource (like a table or row), and at least one transaction has to wait because it requires a lock that conflicts with locks held by other transactions. In PostgreSQL, this commonly happens during schema modifications (DDL operations) that require exclusive locks, or during heavy concurrent DML operations on the same rows. When contention occurs, transactions form a queue, waiting for their turn to acquire the needed lock. High lock contention can lead to decreased throughput, increased latency, and in severe cases, application timeouts or downtime.
+
+##### [Reducing locking impact](https://xata.io/blog/anatomy-of-locks-reduce#reducing-locking-impact)
+* Use CONCURRENTLY commands
+Commands like CREATE INDEX CONCURRENTLY or ALTER TABLE DETACH PARTITION CONCURRENTLY acquire less-restrictive locks compared to the same statements without CONCURRENTLY, allowing other operations to proceed. However, these commands:
+   * Take longer to complete.
+   * Are non-transactional (can't be in transaction block, can’t be rolled back).
+   *  Require additional care to handle failures, which can leave partial changes (there are commands like FINALIZE to clean up or finish the work).
+* Split complex operations
+```
+ALTER TABLE mytable ADD COLUMN newcol timestamptz NOT NULL DEFAULT clock_timestamp();
+```
+his single command requires an ACCESS EXCLUSIVE lock and will rewrite the entire table. For large tables, this can lead to significant downtime as it:
+
+    Blocks all concurrent access (even SELECTs)
+    Holds the lock for the entire duration of the table rewrite
+    Can take minutes or hours for large tables
+
+Instead of a single heavy operation we chose above, we can break it into three less-blocking steps:
+```
+ALTER TABLE mytable ADD COLUMN newcol timestamptz DEFAULT clock_timestamp();
+UPDATE mytable SET newcol = clock_timestamp() WHERE newcol IS NULL;
+ALTER TABLE mytable ALTER COLUMN newcol SET NOT NULL;
+```
+This approach has several advantages:
+   * The initial column addition is very quick and requires only a brief ACCESS EXCLUSIVE lock
+   * The data population can be done with normal ROW EXCLUSIVE locks, allowing concurrent operations
+   * Each step can be rolled back if something goes wrong
+ It is always a good idea to do the batch updates for large tables to avoid long-running transactions. - [pgroll](https://github.com/xataio/pgroll)
+Don't forget to set appropriate lock_timeout values to make sure transactions don't end up waiting forever.
+
+Other way
+```
+ALTER TABLE mytable ADD CONSTRAINT mytable_newcol_not_null CHECK (newcol IS NOT NULL) NOT VALID;
+ALTER TABLE mytable VALIDATE CONSTRAINT mytable_newcol_not_null;
+ALTER TABLE mytable ALTER COLUMN newcol SET NOT NULL; --optional
+ALTER TABLE mytable DROP CONSTRAINT mytable_newcol_not_null; --optional
+```
+Even better
+```
+ALTER TABLE mytable ADD COLUMN newcol int NOT NULL DEFAULT 1;
+```
+This command still requires an ACCESS EXCLUSIVE lock and blocks other operations. However, in modern PostgreSQL versions, it executes very quickly because Postgres recognizes that a constant default value (like 1) can be stored as metadata without rewriting the table. The lock duration is minimal, making this operation much less disruptive in production.
