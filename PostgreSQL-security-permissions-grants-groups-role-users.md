@@ -191,6 +191,11 @@ GRANT admin TO user;
 -- Nie masz uprawnień roli 'admin', dopóki nie wykonasz:
 SET ROLE admin;
 ```
+Sprawdzenie atrybutu roli:
+```
+SELECT rolname, rolinherit FROM pg_roles;
+```
+
 
 #### Superusers
 * By default postgres, without a password (!)
