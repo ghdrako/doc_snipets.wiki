@@ -150,8 +150,47 @@ SELECT rolname, rolcanlogin, rolconnlimit, rolpassword
 FROM pg_authid WHERE rolname = 'luca';
 ```
 
+#### SET ROLE
+Używając `SET ROLE <role_name>`, możesz tymczasowo przyjąć uprawnienia wskazanej roli.
+Musisz jednak mieć odpowiednie uprawnienia, by zmienić rolę (np. być jej członkiem).
+```
+SET ROLE admin;
+```
+Po wykonaniu tego polecenia, wszystkie działania w sesji bazy danych będą wykonywane z uprawnieniami roli admin.
+Możesz powrócić do swojej pierwotnej roli, wykonując:
+```
+RESET ROLE;
+```
+Lub:
+```
+SET ROLE NONE;
+```
 
+Aby móc zmienić rolę, twoja bieżąca rola musi być członkiem roli, na którą się przełączasz. Możesz to sprawdzić w tabeli pg_roles:
+```
+SELECT rolname FROM pg_roles WHERE pg_has_role(current_user, oid, 'member');
+```
+ PostgreSQL, jeśli jesteś członkiem jakiejś roli, to nie dziedziczysz automatycznie jej uprawnień w swojej sesji, sa dwa przypadki:
+* Rola ma atrybut INHERIT
+```
+REATE ROLE admin WITH LOGIN INHERIT;
+CREATE ROLE user WITH LOGIN INHERIT;
+GRANT admin TO user;
 
+-- Logujesz się jako 'user'
+-- Masz dostęp do uprawnień roli 'admin' dzięki dziedziczeniu.
+```
+* Rola ma atrybut NOINHERIT:
+Jeśli rola nadrzędna ma atrybut NOINHERIT, to nawet jeśli jesteś członkiem tej roli, musisz ręcznie użyć `SET ROLE`, aby korzystać z jej uprawnień.
+```
+REATE ROLE admin WITH LOGIN NOINHERIT;
+CREATE ROLE user WITH LOGIN;
+GRANT admin TO user;
+
+-- Logujesz się jako 'user'
+-- Nie masz uprawnień roli 'admin', dopóki nie wykonasz:
+SET ROLE admin;
+```
 
 #### Superusers
 * By default postgres, without a password (!)
