@@ -4,13 +4,13 @@ $remote = new Net::Telnet (Timeout => 100000,
                            Prompt => '/\$/',
                            Errmode => 'die');
 
-$remote->open("10.10.2.48");
+$remote->open("<ip>");
 
 $remote->waitfor('/login: $/i');
 $remote->print("oracle");
 
 $remote->waitfor('/Password: $/i');
-$remote->print("ora514");
+$remote->print("oracle");
 
 $remote->waitfor('/\$/');
 
