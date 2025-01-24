@@ -63,6 +63,8 @@ We can define the parameters as follows:
 * STABLE -  cannot modify the database and is guaranteed to return the same results given the same arguments for all rows within a single statement. This category allows the optimizer to optimize multiple calls of the function to a single call. It is safe to use an expression containing such a function in an index scan condition. Example ``lower(string_expression)``
 * IMMUTABLE -  cannot modify the database and is guaranteed to return the same results given the same arguments forever. This category allows the optimizer to pre-evaluate the function when a query calls it with constant arguments.
 
+
+Example 
 ```
 CREATE OR REPLACE FUNCTION nb_lines_table (sch text, tbl text)
   RETURNS bigint
@@ -77,12 +79,17 @@ BEGIN
     RETURN n ;
 END ;
 $$ LANGUAGE plpgsql;
+```
 
+W tym przykładzie pobieramy oszacowanie liczby aktywnych wierszy tabeli przekazanych w parametrach. Główną przewagą PL/pgSQL i SQL nad innymi językami jest łatwość dostępu do danych. W tym przypadku wystarczy proste SELECT <champ> INTO, <variable>aby pobrać wartość z tabeli w zmiennej
+
+```
 select count(*) from indexes.test2;
 analyze indexes.test2;
 SELECT nb_lines_table ('indexes', 'test2');
 ```
 
+Example
 ```
 create or replace function f1(istr  varchar)
  returns text as $func$ 
