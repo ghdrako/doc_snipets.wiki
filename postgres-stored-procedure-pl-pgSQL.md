@@ -15,10 +15,13 @@ select * from pg_extension where extname='plpgsql';
  
 PostgreSQL allows user-defined functions to be written in other languages besides SQL and C. These other languages are generically called procedural languages (PLs). There are currently four procedural languages available in the standard PostgreSQL distribution:  ([PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql.html)),  ([PL/Tcl](https://www.postgresql.org/docs/current/pltcl.html)),  ([PL/Perl](https://www.postgresql.org/docs/current/plperl.html)), and  ([PL/Python](https://www.postgresql.org/docs/current/plpython.html)). There are additional procedural languages available that are not included in the core distribution.
 
-PL/PgSQL jest domyślnie zintegrowany z każdą nową bazą danych (ze względu na jego obecność w inicjalnej bazie danych template1);
 
 For the languages supplied with the standard distribution, it is only necessary to execute CREATE EXTENSION language_name to install the language into the current database.
 
+
+PL/PgSQL jest domyślnie zintegrowany z każdą nową bazą danych (ze względu na jego obecność w inicjalnej bazie danych template1);
+
+PL/pgSQL pozwala na zapisywanie zapytań bezpośrednio w kodzie PL bez uprzedniej deklaracji, bez użycia skomplikowanych metod lub czegokolwiek w tym rodzaju. Kod SQL jest naturalnie mieszany z kodem PL, a zatem jest proceduralnym nadmiarem SQL. Ponieważ PL/pgSQL jest zintegrowany z PostgreSQL, dziedziczy wszystkie typy zadeklarowane w silniku, nawet te dodane przez użytkownika. Radzi sobie z nimi bezproblemowo. Język PL/pgSQL jest zaufany. Dzięki temu wszyscy użytkownicy mogą tworzyć procedury w tym języku (domyślnie). Zawsze możesz usunąć język lub usunąć prawa użytkownika do tego języka (za pomocą polecenia SQL REVOKE). 
 
 ### Compare
 language sql | language pl/pgsql
@@ -59,6 +62,22 @@ We can define the parameters as follows:
 * VOLATILE - can do everything, including modifying the database. It can return different results on successive calls with the same arguments.  A query using a volatile function will re-evaluate the function at every row where its value is needed. Example ``now()`` return current date and time 
 * STABLE -  cannot modify the database and is guaranteed to return the same results given the same arguments for all rows within a single statement. This category allows the optimizer to optimize multiple calls of the function to a single call. It is safe to use an expression containing such a function in an index scan condition. Example ``lower(string_expression)``
 * IMMUTABLE -  cannot modify the database and is guaranteed to return the same results given the same arguments forever. This category allows the optimizer to pre-evaluate the function when a query calls it with constant arguments.
+
+```
+CREATE OR REPLACE FUNCTION nb_lines_table (sch text, tbl text)
+  RETURNS bigint
+  STABLE
+AS $$
+DECLARE  n bigint ;
+BEGIN
+    SELECT n_live_tup
+    INTO n
+    FROM pg_stat_user_tables
+    WHERE schemaname = sch AND relname = tbl ;
+    RETURN n ;
+END ;
+$$ LANGUAGE plpgsql;
+```
 
 ```
 create or replace function f1(istr  varchar)
