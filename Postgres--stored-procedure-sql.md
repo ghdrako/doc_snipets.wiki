@@ -1,3 +1,5 @@
+* [Inlining of SQL functions](https://wiki.postgresql.org/wiki/Inlining_of_SQL_functions)
+
 A function is part of a normal SQL statement and is not allowed to start or commit transactions.
 
 In contrast, a procedure can control transactions and even run multiple transactions one after the other. However, you cannot run it inside a SELECT statement. Instead, you have to invoke CALL.
