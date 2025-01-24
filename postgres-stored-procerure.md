@@ -1,5 +1,10 @@
+* https://wiki.postgresql.org/wiki/PL_Matrix
 * https://www.postgresql.org/docs/15/sql-createlanguage.html
 * https://postgrespro.ru/docs/postgrespro/16/plhandler?lang=en - Writing a Procedural Language Handler 
+* [PL/R - R Procedural Language for PostgreSQL](https://github.com/postgres-plr/plr)
+* [PL/Java](https://tada.github.io/pljava/)
+
+
 ```
 Description: define a new procedural language
 Syntax:
@@ -38,3 +43,19 @@ The idea is that a trusted language is restricted to the very core of the langua
 * Open network sockets
 * Perform system calls of any kind, which would include opening files
 Perl offers something called taint mode, which is used to implementacja this feature in PostgreSQL. Perl will automatically restrict itself to trusted mode and error out if a security violation is about to happen. In untrusted mode, everything is possible; therefore, only the superuser is allowed to run untrusted code.If you want to run trusted as well as untrusted code, you have to activate both languages, that is, plperl and plperlu (pltcl and pltclu, respectively).
+
+_Trusted_
+* Umożliwia tylko dostęp do bazy danych 
+* nie do systemów plików, gniazd, sieci itp.
+* SQL,PL/pgSQL,PL/Perl,PL/Tcl
+_Untrusted_
+* PL/Python,C…
+* PL/TclU, PL/PerlU
+
+Dostęp do bazy danych mają tylko zaufane języki - _Trusted_ . Nie mogą uzyskać dostępu do innych baz danych, systemów plików, sieci itp. W związku z tym są one ograniczone, co sprawia, że trudniej jest ich użyć do naruszenia systemu. Typowym przykładem jest PL/pgSQL. Ale z tego powodu oferują mniej możliwości niż inne języki.
+
+Tylko superużytkownicy mogą utworzyć procedurę w niezaufanym języku. Mogą jednak następnie nadać prawa do wykonywania tych procedur innym rolom w bazie danych:
+```
+GRANT EXECUTE ON FUNCTION my_function TO un_role ;
+```
+
