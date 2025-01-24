@@ -49,6 +49,10 @@ Korzenie i węzły wewnętrzne zawierają zapisy, które opisują minimalną war
 
 Kiedy indeks jest tworzony, zawiera tylko jeden liść. Kiedy ten liść się zapełnia, dzieli się na dwie części, a na nim tworzony jest węzeł główny. Liście następnie stopniowo wypełniają się i oddzielają, gdy są pełne. Proces ten stopniowo wypełnia korzeń. Gdy korzeń jest pełny, dzieli się na dwa wewnętrzne węzły, a na górze tworzy się nowy korzeń. Proces ten pomaga zachować równowagę drzewa.
 
+
+Przeglądając korzeń, szukamy nagrania, którego wartość jest ściśle większa niż wartość, której szukamy. Tutaj 22 jest mniejsze niż 24: Dlatego badamy węzeł po lewej stronie. - To odniesienie do trzech dolnych węzłów (tutaj liście). Porównujemy ponownie wartość poszukiwaną (posortowaną) węzła: dla każdego przedziału wartości istnieje inny węzeł inny nos aarbre. Drzewo może oczywiście mieć większą głębokość, w którym to przypadku poprzedni krok jest powtarzany. Tutaj liść wskazuje nam, że przy wartości 22 cor - oddychaj dwie linie w pozycjach 2 i 17. Gdy poszukiwana wartość jest większa lub równa największej wartości bloku, PostgreSQL odczytuje również następujący blok. Ten scenariusz może wystąpić, jeśli PostgreSQL podzielił arkusz na pół przed lub nawet podczas wykonywanego wyszukiwania. Byłoby tak, na przykład, gdybyśmy szukali wartości 30. - Aby znaleźć nazwy nazwy, musisz iść i przeszukać tabelę nawet wierszy znalezione w indeksie. Z drugiej strony informacje o widoczności linii należy również znaleźć w tabeli. (Są przypadki, w których badania mogą uniknąć tego ostatniego kroku: są to jedyny wskaźnik skanowania).
+
+
 * **hash index** -  this index is built on the result of a 32-bit hash function for the value of the column(s). It is important to note that the hash index can be used only for **equality operators**, not for range nor disequality operators. In fact, being an index built on a hash function, the index cannot compare two hash values to understand their ordering; only the equality (which produces the very same hash value) can be evaluated.
 ```
 CREATE INDEX invoices_uniqid ON invoices USING HASH (uniqid)
