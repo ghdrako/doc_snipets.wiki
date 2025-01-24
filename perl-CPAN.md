@@ -2,7 +2,7 @@
 ```
 perl -MCPAN -e shell
 ```
-* CPNA jako interfejs polece
+* CPAN jako interfejs polece
 ```
 cpan
 install Nazwa::Modulu
