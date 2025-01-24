@@ -36,6 +36,19 @@ B-tree indexes can also be used to retrieve data in sorted order.B-Tree indexes 
 ```
 CREATE INDEX trips_completed_at_index ON trips(completed_at DESC NULLS LAST);
 ```
+indeks B-drzewo może zawierać trzy rodzaje węzłów: 
+* korzeń: jest unikalny i stanowi podstawę drzewa; 
+* węzły wewnętrzne: może być kilka poziomów; 
+* liście: zawierają: 
+  * indeksowane (posortowane!) wartości ;
+  * uwzględnione wartości (jeśli dotyczy);
+  * pozycje fizyczne (ctid), tutaj w nawiasach i w formie skróconej, ponieważ rzeczywista postać to (numer bloku, pozycja linii w bloku) ;
+  * adres poprzedniego arkusz i następny arkusz.
+
+Korzenie i węzły wewnętrzne zawierają zapisy, które opisują minimalną wartość każdego bloku niższego poziomu i ich adres (CTID).
+
+Kiedy indeks jest tworzony, zawiera tylko jeden liść. Kiedy ten liść się zapełnia, dzieli się na dwie części, a na nim tworzony jest węzeł główny. Liście następnie stopniowo wypełniają się i oddzielają, gdy są pełne. Proces ten stopniowo wypełnia korzeń. Gdy korzeń jest pełny, dzieli się na dwa wewnętrzne węzły, a na górze tworzy się nowy korzeń. Proces ten pomaga zachować równowagę drzewa.
+
 * **hash index** -  this index is built on the result of a 32-bit hash function for the value of the column(s). It is important to note that the hash index can be used only for **equality operators**, not for range nor disequality operators. In fact, being an index built on a hash function, the index cannot compare two hash values to understand their ordering; only the equality (which produces the very same hash value) can be evaluated.
 ```
 CREATE INDEX invoices_uniqid ON invoices USING HASH (uniqid)
