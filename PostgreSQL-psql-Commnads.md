@@ -16,7 +16,7 @@ Once set, run any meta-command to see the SQL query printed out.
 Description | Meta-Command
 ----------- | ---------------
 `\l` | List databases. This is the letter “l” and not the number 1. 
-`\d` | Describe table 
+`\d` | Describe all objects (tables,views, sequences ...)
 `\dn+` | Describe schemas (namespaces) 
 `\dt` | Describe all tables 
 `\dv` | Describe views 
