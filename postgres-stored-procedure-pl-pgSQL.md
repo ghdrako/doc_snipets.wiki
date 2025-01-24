@@ -77,6 +77,10 @@ BEGIN
     RETURN n ;
 END ;
 $$ LANGUAGE plpgsql;
+
+select count(*) from indexes.test2;
+analyze indexes.test2;
+SELECT nb_lines_table ('indexes', 'test2');
 ```
 
 ```
