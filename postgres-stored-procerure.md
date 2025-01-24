@@ -14,12 +14,23 @@ CREATE [ OR REPLACE ] [ TRUSTED ] [ PROCEDURAL ]
 * VALIDATOR: This is the police officer of the infrastructure. If it is available, it will be in charge of delivering tasty syntax errors to the end user. Many languages are able to parse code before actually executing it. PostgreSQL can use that and tell you whether a function is correct or not when you create it. Unfortunately, not all languages can do this, so in some cases, you will still be left with problems showing up at runtime.
 * INLINE: If this is present, PostgreSQL will be able to run anonymous code blocks utilizing this handler function.
 
+
+
+
 The following options are available and are shipped along with the PostgreSQL core:
 * SQL
 * PL/pgSQL
 * PL/Perl and PL/PerlU
 * PL/Python
 * PL/Tcl and PL/TclU
+
+Trzy języki włączone domyślnie: 
+* C
+* SQL
+* PL/pgSQL
+
+
+
 
 ### trusted/untrasted language
 The idea is that a trusted language is restricted to the very core of the language, therefore, it is not possible to do the following:
