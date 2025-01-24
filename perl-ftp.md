@@ -1,4 +1,18 @@
 ```
+    use Net::FTP;
+    use constant HOST => '10.10.2.48';
+    use constant DIR  => '/u11/ess';
+    use constant FILE => '\\\\cok_f2\\ftp\\ess_kred\\wnioski\\szk\\dane.txt';
+    my $ftp = Net::FTP->new(HOST)       or die "Couldn't connect: $@\n";
+    $ftp->login('oracle','ora514')      or die $ftp->message;
+    $ftp->cwd(DIR)                      or die $ftp->message;
+    $ftp->put(FILE)                     or die $ftp->message;
+    $ftp->quit;
+    warn "File retrieved successfully.\n";
+
+```
+
+```
 #!/usr/local/bin/perl -w
 use strict;
 use Net::FTP;
