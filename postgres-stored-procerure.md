@@ -3,6 +3,7 @@
 * https://postgrespro.ru/docs/postgrespro/16/plhandler?lang=en - Writing a Procedural Language Handler 
 * [PL/R - R Procedural Language for PostgreSQL](https://github.com/postgres-plr/plr)
 * [PL/Java](https://tada.github.io/pljava/)
+* [PL\R](https://github.com/postgres-plr/plr/blob/master/userguide.md)
 
 
 ```
@@ -58,4 +59,14 @@ Tylko superużytkownicy mogą utworzyć procedurę w niezaufanym języku. Mogą 
 ```
 GRANT EXECUTE ON FUNCTION my_function TO un_role ;
 ```
+
+
+
+"Inne" języki PL, takie jak PL/perl10 i PL/Python (dwa najczęściej używane po PL/pgSQL), są znacznie bardziej zaawansowane niż PL/PgSQL. Na przykład są znacznie wydajniejsze w przetwarzaniu ciągów znaków, mają zaawansowane struktury, takie jak tabele skrótów, pozwalają na używanie zmiennych statycznych do utrzymywania pamięci podręcznej, a nawet, w przypadku swojej jednej wersji, mogą wykonywać wywołania systemowe. W takim przypadku możliwe staje się na przykład wywołanie usługi internetowej lub zapisanie danych do pliku zewnętrznego.
+
+Istnieją specjalistyczne języki PL. Najbardziej charakterystycznym z nich jest PL/R. R to język używany przez statystyków do manipulowania dużymi zbiorami danych. PL/R pozwala zatem na wykonywanie tych procesów R bezpośrednio w bazie danych, co byłoby bardzo trudne do napisania w innych językach, oraz z opóźnieniami w przesyłaniu danych.
+
+Możesz pisać procedury przechowywane bezpośrednio w C. Zostaną one skompilowane poza PostgreSQL, z poszanowaniem pewnego formalizmu, a następnie zostaną załadowane wskazując bibliotekę C, która je zawiera, oraz ich parametry i zwracane typy.
+
+Ale uwaga: każdy błąd w kodzie prawdopodobnie uzyska dostęp do całej pamięci widocznej dla procesu PostgreSQL, który go wykonuje, a tym samym uszkodzi dane. Dlatego zaleca się to robić tylko w ostateczności
 
