@@ -1,6 +1,16 @@
 #### Monitor slots
 * [pg_replication_slots](https://www.postgresql.org/docs/current/view-pg-replication-slots.html)
 
+
+```
+select status from pglogical.show_subscription_status();
+replicating
+down
+initializing
+disabled 
+down
+```
+
 `active` column. If a slot does not have a connection to a consumer, the column will be `false`.
 ```
 select * from pg_subscription system;
