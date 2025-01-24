@@ -1,3 +1,4 @@
+```
 use Benchmark;
 $t0 = Benchmark->new;
 # ... your code here ...
@@ -25,3 +26,4 @@ cmpthese $r;
 
 $result = timethis(100000, sub { ... });
 print "total CPU = ", $result->cpu_a, "\n";
+```
