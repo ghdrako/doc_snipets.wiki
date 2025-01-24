@@ -3,7 +3,8 @@
 * https://postgrespro.ru/docs/postgrespro/16/plhandler?lang=en - Writing a Procedural Language Handler 
 * [PL/R - R Procedural Language for PostgreSQL](https://github.com/postgres-plr/plr)
 * [PL/Java](https://tada.github.io/pljava/)
-* [PL\R](https://github.com/postgres-plr/plr/blob/master/userguide.md)
+* [PL/R](https://github.com/postgres-plr/plr/blob/master/userguide.md)
+* https://www.postgresql.org/docs/current/plperl-builtins.html
 
 
 ```
@@ -69,4 +70,24 @@ Istnieją specjalistyczne języki PL. Najbardziej charakterystycznym z nich jest
 Możesz pisać procedury przechowywane bezpośrednio w C. Zostaną one skompilowane poza PostgreSQL, z poszanowaniem pewnego formalizmu, a następnie zostaną załadowane wskazując bibliotekę C, która je zawiera, oraz ich parametry i zwracane typy.
 
 Ale uwaga: każdy błąd w kodzie prawdopodobnie uzyska dostęp do całej pamięci widocznej dla procesu PostgreSQL, który go wykonuje, a tym samym uszkodzi dane. Dlatego zaleca się to robić tylko w ostateczności
+
+
+Duża wada jest prosta i wspólna dla wszystkich tych języków: nie są one specjalnie zaprojektowane do działania jako język procedur składowanych. Tak więc to, czego używasz, gdy piszesz PL/Perl, to kod Perla, z kilkoma dodatkowymi funkcjami (poprzedzonymi prefixem spi) umożliwiającymi dostęp do bazy danych; podobnie w sprawie C. Dostęp do danych jest dość żmudny składniowo w porównaniu do PL/pgSQL.
+
+Innym problemem związanym z językami PL (innymi niż C i PL/pgSQL) jest to, że języki te nie mają tych samych typów natywnych co PostgreSQL i działają w stosunkowo oddzielnym interpreterze. Wydajność jest zatem niższa niż w przypadku PL/pgSQL i C, w przypadku przetwarzania, w którym najbardziej zużywany jest dostęp do danych. Często czas przetwarzania w jednym z tych bardziej zaawansowanych języków jest jeszcze lepszy dzięki czasowi zaoszczędzonemu przez inne funkcje (na przykład możliwość korzystania z pamięci podręcznej lub tabeli skrótów).
+
+Programy napisane w językach PL są zwykle przechowywane jako "procedury":
+* procedury;
+* funkcje;
+* funkcje triggerow;
+* funkcje agregujące;
+* funkcje okien
+
+Kod źródłowy tych obiektów jest przechowywany w tabeli `pg_proc` katalogu systemowego. Procedury, które pojawiły się wraz z PostgreSQL 11, są bardzo podobne do funkcji. Główne różnice między nimi to:
+* Funkcje muszą deklarować argumenty wyjściowe (argumenty RETURNS lub OUT). Mogą zwracać dowolny typ danych lub zestawy wierszy. Możliwe jest użycie void dla funkcji bez argumentu wyjściowego; była to metoda używana do emulacji zachowania procedury przed jej wprowadzeniem za pomocą PostgreSQL 11. Procedury nie posiadają kodu powrotu (można jednak użyć parametrów OUT lub INOUT). 
+* Procedury zapewniają wsparcie kontroli transakcyjnej, czyli możliwość zatwierdzenia lub wycofania zmian dokonanych do tego momentu przez procedurę. Cała funkcja jest wykonywana w transakcji wywołującej.
+* Procedury są wywoływane wyłącznie przez komendę SQL CALL; funkcje mogą być wywoływane w większości kolejności DML/DQL (w tym SELECT), ale nie przez CALL.
+* Funkcje mogą być deklarowane w taki sposób, że mogą być używane w określonych rolach (funkcja wyzwalacza, agregująca lub okienkowa)
+
+
 
