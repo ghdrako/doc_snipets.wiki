@@ -7,6 +7,12 @@
 * https://github.com/okbob/plpgsql_check
 * https://supabase.com/docs/guides/database/extensions/plpgsql_check
 
+
+### Testing
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-pgTAP-unit-test-pg_prove-pgunit-testgres
+* https://pgtap.org/
+
+
 ```
 CREATE EXTENSION plpgsql;
 \dx
@@ -57,11 +63,54 @@ We can define the parameters as follows:
 * ``IN``: Input parameters (if omitted, this is the default option)
 * ``OUT``: Output parameters
 * ``INOUT``: Input/output parameters
+
+
+PL/pgSQL runs in same process as PostgreSQL core database engine and it use same data types.
+
+W PL/pgSQL nie jest rozróżniana wielkość liter, podobnie jak w SQL (z wyjątkiem nazw obiektów lub zmiennych, jeśli umieścisz je w cudzysłowie). Operator porównania to `=`, operator przypisania `:=`.
+
+
+
+
+
 ### Functions
+* https://www.postgresql.org/docs/current/sql‑createfunction.html
+
 [Function volatility categories](https://www.postgresql.org/docs/current/xfunc-volatility.html):
 * VOLATILE - can do everything, including modifying the database. It can return different results on successive calls with the same arguments.  A query using a volatile function will re-evaluate the function at every row where its value is needed. Example ``now()`` return current date and time 
 * STABLE -  cannot modify the database and is guaranteed to return the same results given the same arguments for all rows within a single statement. This category allows the optimizer to optimize multiple calls of the function to a single call. It is safe to use an expression containing such a function in an index scan condition. Example ``lower(string_expression)``
 * IMMUTABLE -  cannot modify the database and is guaranteed to return the same results given the same arguments forever. This category allows the optimizer to pre-evaluate the function when a query calls it with constant arguments.
+
+Functions (a body of function) can be changed 100% safely (without any unavailability). Invalidation of cached function syntax trees works perfect.
+
+#### Syntax
+```
+ CREATE [ OR REPLACE ] FUNCTION
+ name ( [ [ argmode ] [ argname ] argtype [ { DEFAULT | = } default_expr ] [, …] ] )
+ [ RETURNS rettype
+ | RETURNS TABLE ( column_name column_type [, …] ) ]
+ { LANGUAGE lang_name
+ | TRANSFORM { FOR TYPE type_name } [, … ]
+ | WINDOW
+ | { IMMUTABLE | STABLE | VOLATILE }
+ | [ NOT ] LEAKPROOF
+ | { CALLED ON NULL INPUT | RETURNS NULL ON NULL INPUT | STRICT }
+ | { [ EXTERNAL ] SECURITY INVOKER | [ EXTERNAL ] SECURITY DEFINER }
+ | PARALLEL { UNSAFE | RESTRICTED | SAFE }
+ | COST execution_cost
+ | ROWS result_rows
+ | SUPPORT support_function
+ | SET configuration_parameter { TO value | = value | FROM CURRENT }
+ | AS 'definition'
+ | AS 'obj_file', 'link_symbol'
+ | sql_body
+ } …
+```
+
+
+
+
+
 
 
 Example 
@@ -98,7 +147,7 @@ create or replace function f1(istr  varchar)
 
 SELECT * FROM f1('ala');
 ```
-
+Example
 ```
 create or replace function f_multiply_by_5(inout p_inout int) 
 as $$
@@ -110,7 +159,7 @@ $$ language plpgsql;
 
 select f_multiply_by_5(3);
 ```
-
+Example
 ```
 CREATE FUNCTION f2(istr varchar)
   RETURNS text AS
@@ -120,7 +169,32 @@ BEGIN
 END
 $func$ LANGUAGE plpgsql;
 ```
+Example
+```
+CREATE FUNCTION repeat(times integer, s text)
+    RETURNS text
+    AS $$
+DECLARE
+    result text;
+BEGIN
+    result := '';
+    FOR i IN 1..times LOOP
+        result := result || s;
+    END LOOP;
+    RETURN result;
+END;
+$$
+LANGUAGE plpgsql
+IMMUTABLE;
 
+-- psql> SELECT repeat(10, '*');
+--    repeat
+-- ------------
+--  **********
+-- (1 row)
+```
+
+Example
 ```
 create or replace function f_multiply_together(variadic p_nums int[])
  returns int as $$
@@ -138,6 +212,7 @@ $$ language plpgsql;
 select f_multiply_together(3,5,2);
 select f_multiply_together(12,4,9,8,1,333,1,87,5,2);
 ```
+Example
 ```
 CREATE OR REPLACE FUNCTION investment_calculator(
     IN v_amount numeric, IN v_interest numeric,
@@ -186,17 +261,15 @@ SELECT * FROM get_users_return_TABLE();
 ```
 
 
-### Testing
-https://pgtap.org/
-
-
-
-PL/pgSQL runs in same process as PostgreSQL core database engine and it use same data types.
-
-functions (a body of function) can be changed 100% safely (without any unavailability). Invalidation of cached function syntax trees works perfect. 
-
-
 ### Anonymous block
+* `DECLARE` – deklaracja zmiennych lokalnych
+* `BEGIN` – początek rutynowego kodu
+* `END` – koniec
+* Statementy oddzielone średnikami `;`
+* Komentarze zaczynające się od `--` lub między `/*i*/`
+
+Blok anonimowy składa się z deklarowanego bloku zmiennych lokalnych i bloku kodu. Blok deklaracji zaczyna się od słowa kluczowego `DECLARE`, a kończy na słowie kluczowym `BEGIN`. To słowo kluczowe jest tym, które uruchamia blok kodu. Koniec jest wskazywany przez słowo kluczowe `END`.
+
 It is not possible to return any value from the unnamed code blocks. If you want to return any value from
 anonymous blocks, then we might need to use any session-level variables, which need to be set inside the anonymous block, and access them from the outside of the blocks.
 * nested BEGIN... END block
@@ -357,33 +430,27 @@ as $$
 $$
 ```
 
-### Storage function
-```
-CREATE FUNCTION repeat(times integer, s text)
-    RETURNS text
-    AS $$
-DECLARE
-    result text;
-BEGIN
-    result := '';
-    FOR i IN 1..times LOOP
-        result := result || s;
-    END LOOP;
-    RETURN result;
-END;
-$$
-LANGUAGE plpgsql
-IMMUTABLE;
-
--- psql> SELECT repeat(10, '*');
---    repeat
--- ------------
---  **********
--- (1 row)
-```
-
 ### Stored procedures
+* https://www.postgresql.org/docs/current/sql‑createprocedure.html
+
+
 Compared with stored functions, there is only one extra thing that procedures can do – transaction control.
+
+#### Syntax
+```
+ CREATE [ OR REPLACE ] PROCEDURE
+ name ( [ [ argmode ] [ argname ] argtype [ { DEFAULT | = } default_expr ] [, …] ] )
+ { LANGUAGE lang_name
+ | TRANSFORM { FOR TYPE type_name } [, … ]
+ | [ EXTERNAL ] SECURITY INVOKER | [ EXTERNAL ] SECURITY DEFINER
+ | SET configuration_parameter { TO value | = value | FROM CURRENT }
+ | AS 'definition'
+ | AS 'obj_file', 'link_symbol'
+ | sql_body
+ } …
+```
+
+Example
 ```
 CREATE PROCEDURE check_commit(v integer)
 LANGUAGE plpgsql AS $$
@@ -398,6 +465,8 @@ END $$;
 -- call it
 CALL check_commit(10);
 ```
+
+Example
 ```
 CREATE PROCEDURE annual_pay_rise (percent numeric)
 LANGUAGE plpgsql AS $$
@@ -419,7 +488,69 @@ $$;
 
 CALL annual_pay_rise(2);
 ```
-Implementation of restart mechanism
+
+#### Control transaction in storage procedures
+* COMMIT and ROLLBACK: możliwe w procedurach 
+* Brak BEGIN – automatycznie po znalezieniu transakcji w kodzie 
+* Tylko jeden poziom transakcji 
+* Brak podtransakcji 
+* Brak połączenia od czasu transakcji 
+* Niekompatybilny z kluczem
+
+Procedura może zawierać zlecenia COMMIT lub ROLLBACK dla kontroli transakcji. (Odwrotnie funkcja jest pojedynczą transakcją lub działa w ramach transakcji). Oto przykład walidacji lub anulowania wstawianego rekordu w zależności od tego, czy liczba jest parzysta czy nieparzysta:
+```
+CREATE TABLE test1 (a int) ;
+CREATE OR REPLACE PROCEDURE transaction_test1()
+LANGUAGE plpgsql
+AS $$
+BEGIN
+ FOR i IN 0..5 LOOP
+   INSERT INTO test1 (a) VALUES (i);
+     IF i % 2 = 0 THEN
+       COMMIT;
+     ELSE
+       ROLLBACK;
+     END IF;
+ END LOOP;
+END
+$$;
+CALL transaction_test1();
+SELECT * FROM test1;
+ a | b
+---+--
+ 0 |
+ 2 |
+ 4 |
+
+```
+Należy pamiętać, że w obsłudze transakcji nie ma jawnego BEGIN. Po COMMIT lub ROLLBACK, BEGIN jest natychmiast niejawnie wykonywany.
+
+Nie można zagnieżdżać transakcji, ponieważ PostgreSQL nie wie o podtransakcjach:
+```
+ BEGIN ; CALL transaction_test1() ;
+ ERROR: invalid transaction termination
+ CONTEXTE : PL/pgSQL function transaction_test1() line 6 at COMMIT
+ Onnepeutpasutiliser enmêmetempsuneclauseEXCEPTIONetlecontrôletransactionnel:
+ DO LANGUAGE plpgsql $$
+ BEGIN
+ BEGIN
+ INSERT INTO test1 (a) VALUES (1);
+ COMMIT;
+ INSERT INTO test1 (a) VALUES (1/0);
+ COMMIT;
+ EXCEPTION
+ WHEN division_by_zero THEN
+ RAISE NOTICE 'caught division_by_zero';
+ END;
+ END;
+ $$;
+ ERREUR: cannot commit while a subtransaction is active
+ CONTEXTE : fonction PL/pgSQL inline_code_block, ligne 5 à COMMIT
+```
+
+
+
+#### Implementation of restart mechanism
 ```
 CREATE TABLE job_status
 (id bigserial not null primary key,status text not null,restartdata bigint);
