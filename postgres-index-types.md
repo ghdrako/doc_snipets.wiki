@@ -53,6 +53,28 @@ Kiedy indeks jest tworzony, zawiera tylko jeden liść. Kiedy ten liść się za
 Przeglądając korzeń, szukamy nagrania, którego wartość jest ściśle większa niż wartość, której szukamy. Tutaj 22 jest mniejsze niż 24: Dlatego badamy węzeł po lewej stronie. - To odniesienie do trzech dolnych węzłów (tutaj liście). Porównujemy ponownie wartość poszukiwaną (posortowaną) węzła: dla każdego przedziału wartości istnieje inny węzeł inny nos aarbre. Drzewo może oczywiście mieć większą głębokość, w którym to przypadku poprzedni krok jest powtarzany. Tutaj liść wskazuje nam, że przy wartości 22 cor - oddychaj dwie linie w pozycjach 2 i 17. Gdy poszukiwana wartość jest większa lub równa największej wartości bloku, PostgreSQL odczytuje również następujący blok. Ten scenariusz może wystąpić, jeśli PostgreSQL podzielił arkusz na pół przed lub nawet podczas wykonywanego wyszukiwania. Byłoby tak, na przykład, gdybyśmy szukali wartości 30. - Aby znaleźć nazwy nazwy, musisz iść i przeszukać tabelę nawet wierszy znalezione w indeksie. Z drugiej strony informacje o widoczności linii należy również znaleźć w tabeli. (Są przypadki, w których badania mogą uniknąć tego ostatniego kroku: są to jedyny wskaźnik skanowania).
 
 
+W przypadku zapytań bez filtra index nadal może pomoc
+```
+SELECT id FROM my_table ORDER BY id ;
+```
+Indeks może nam pomóc odpowiedzieć na to pytanie. W rzeczywistości wszystkie liście są ze sobą połączone, co pozwala na zachowanie uporządkowanej ścieżki. Musimy więc zlokalizować pierwszy arkusz (ten najbardziej po lewej) i dla każdego klucza pobrać odpowiednie wiersze. Po przetworzeniu kluczy arkusza wystarczy podążać za wskaźnikiem do następnego arkusza i zacząć od nowa.
+
+Alternatywa polegałaby na przeglądaniu całej tabeli i sortowaniu wszystkich wierszy w celu uzyskania ich we właściwej kolejności. Takie sortowanie może być bardzo drogie, w pamięci, jak w czasie procesora. Ponadto takie sortowania są bardzo często przechowywane na dysku (za pomocą plików tymczasowych), aby nie zachować wszystkich danych w pamięci.
+
+Użycie indeksu w zakresie wartosci
+```
+SELECT * FROM ma_table WHERE id <= 10 AND id >= 4 ;
+```
+
+Wystarczy użyć właściwości sort indeksu, aby przejść przez liście, zaczynając od dolnej granicy, do górnej granicy. Ostatnia uwaga: ten diagram pokazuje tylko jeden wpis indeksu dla 22, chociaż wskazuje na dwie linie. W rzeczywistości przed wydaniem PostgreSQL 13 istniały rzeczywiście dwa wpisy dla 22. Od tej wersji PostgreSQL może usuwać duplikaty wpisów.
+
+Indeks wielokolumnowh
+* bezpośredni dostęp do pierwszych kolumn indeksu 
+* w przypadku pozostałych kolumn PostgreSQL odczyta cały indeks lub zignoruje indeks.
+
+
+
+
 * **hash index** -  this index is built on the result of a 32-bit hash function for the value of the column(s). It is important to note that the hash index can be used only for **equality operators**, not for range nor disequality operators. In fact, being an index built on a hash function, the index cannot compare two hash values to understand their ordering; only the equality (which produces the very same hash value) can be evaluated.
 ```
 CREATE INDEX invoices_uniqid ON invoices USING HASH (uniqid)
