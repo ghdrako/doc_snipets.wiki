@@ -326,6 +326,30 @@ $inline$;
 ```
 
 ### Named block
+Etykiete dla bloku podajemy:
+```
+ <<my_label>>
+-- code (blocs DECLARE, BEGIN-END, et EXCEPTION)
+```
+Etykiete dla petli:
+```
+[ <<mon_label>> ]
+ LOOP
+ ordres …
+ END LOOP [ mon_label ];
+```
+Oczywiście możliwe jest również użycie etykiet dla pętli FOR, WHILE, FOREACH.
+
+Odwolac sie do etykiety mozna podczas wychodzenia z bloku lub pętli za pomocą polecenia EXIT można również użyć polecenia CONTINUE, aby przejść do następnego wykonania pętli bez kończenia bieżącej iteracji.
+
+Exemple:
+```
+ EXIT [mon_label] WHEN compteur > 1;
+```
+
+
+
+
 ```
 <<label>>
 DECLARE
