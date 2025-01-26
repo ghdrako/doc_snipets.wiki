@@ -69,8 +69,18 @@ PL/pgSQL runs in same process as PostgreSQL core database engine and it use same
 
 W PL/pgSQL nie jest rozróżniana wielkość liter, podobnie jak w SQL (z wyjątkiem nazw obiektów lub zmiennych, jeśli umieścisz je w cudzysłowie). Operator porównania to `=`, operator przypisania `:=`.
 
+`CREATE OR REPLACE` jest przeznaczony przede wszystkim do modyfikowania kodu procedury, ale możliwa jest również modyfikacja metadanych.
 
+Procedury i funkcje moga byc przeciążane. Jedynym sposobem na ich rozróżnienie jest uwzględnienie argumentów (liczby i typu). Nazwy argumentów można określić, ale zostaną one zignorowane. Dwie procedury identyczne z roznymi argumentami (mówimy o prototypie) nie są identyczne, ale są dwiema odrębnymi procedurami.
 
+`ALTER FUNCTION/ALTER PROCEDURE` – Rutyna jest zdefiniowana przez jej nazwę i argumenty – Pozwala na zmianę nazwy, właściciela, schematu i innych opcji.
+
+Rutyna jest zdefiniowana przez jej nazwę i argumenty:
+```
+DROP FUNCTION addition (integer, integer) ;
+ DROP PROCEDURE public.vide_tables (boolean);
+ DROP PROCEDURE public.vide_tables ();
+```
 
 
 ### Functions
