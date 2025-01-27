@@ -42,6 +42,11 @@ or
 dos2unix file
 ```
 
+#### ponumerowane linii
+```
+:set number
+```
+
 
 ### NERDtree plugin
 
