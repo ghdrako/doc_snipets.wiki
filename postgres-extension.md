@@ -1,4 +1,5 @@
 * https://www.youtube.com/watch?v=U7v0fubktoY
+* https://www.postgresql.org/docs/17/sql-createextension.html
 
 A PostgreSQL extension is a set of SQL objects that you can add to PostgreSQL
 catalogs. Installing and enabling an extension can be done at run-time, making
