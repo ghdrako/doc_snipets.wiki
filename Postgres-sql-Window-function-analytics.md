@@ -158,6 +158,8 @@ The point is that data is split using an expression. year < 1990 can return two 
 
 
 #### Window Frame(sliding windows)
+The most important thing is that a moving window should be use with an ORDER BY clause. Otherwise, there will be major problems.PostgreSQL would actually accept the query, but the result would be totally wrong. Remember, feeding data to a sliding window without ordering it first will simply lead to random data.
+
 ```
 SELECT 
   {columns},
@@ -183,3 +185,71 @@ FROM
     *  `CURRENT ROW`: Refers to the current row.
     *  `{offset} FOLLOWING`: A keyword referring to {offset} (an integer) rows or ranges after the current row.
     *  `UNBOUNDED FOLLOWING`: A keyword that, when used for {frame_end}, refers to the last record of the partition.
+
+`ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING` defines the window. In this example, up to three rows will be in use: the current row, the one before it, and the one after the current row. 
+
+```
+test=# SELECT *,
+array_agg(id)OVER (
+ORDER BY id
+ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)
+FROM generate_series(1, 5) AS id;
+id | array_agg
+----+-----------
+1 | {1,2}
+2 | {1,2,3}
+3 | {2,3,4}
+4 | {3,4,5}
+5 | {4,5}
+(5 rows)
+```
+The `array_agg` function will turn a list of values into a PostgreSQL array. It will help to explain how the sliding window operates.  First array contains only two values because there is no entry before 1, and therefore, the array is not full. PostgreSQL does not add null entries because they would be ignored by aggregates anyway. The same happens at the end of the data.
+
+
+#### UNBOUNDED PRECEDING 
+This keyword means that everything before the current line will be in the window. 
+```
+test=# SELECT *,
+array_agg(id) OVER (
+ORDER BY id
+ROWS BETWEEN 2 FOLLOWING AND UNBOUNDED
+FOLLOWING
+)
+FROM generate_series(1, 5) AS id;
+ id | array_agg
+----+-----------
+1 | {3,4,5}
+2 | {4,5}
+3 | {5}
+4 |
+5 |
+(5 rows)
+```
+
+If you  want to exclude the current row from your calculation, SQL offers some syntactic sugar, as shown in the next example:
+```
+test=# SELECT year,
+production,
+array_agg(production) OVER (ORDER BY year
+ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING
+EXCLUDE CURRENT ROW)
+FROM t_oil
+WHERE country = 'USA' AND year < 1970;
+year | production | array_agg
+------+------------+---------------
+1965 | 9014 | {9579}
+1966 | 9579 | {9014,10219}
+1967 | 10219 | {9579,10600}
+1968 | 10600 | {10219,10828}
+1969 | 10828 | {10600}
+(5 rows)
+```
+
+##### difference between ROWS and RANGE
+```
+{ RANGE | ROWS | GROUPS } frame_start [
+frame_exclusion ]
+{ RANGE | ROWS | GROUPS } BETWEEN frame_start AND
+frame_end [ frame_exclusion ]
+```
+
