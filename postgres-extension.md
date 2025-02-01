@@ -9,6 +9,40 @@ deploying extensions as simple as typing a single SQL command. Any SQL object ca
 Every extension is managed at a **database level**, meaning that every database that needs an extension must manage such an extension life cycle. In other words, **there is no per-cluster way of managing an extension and applying it to every database within the cluster**.
 Extensions are mainly managed by three SQL statements: ``CREATE EXTENSION, DROP EXTENSION, and ALTER EXTENSION,`` to respectively install an extension in a database, remove the extension from the database, and modify extension attributes or upgrade them.
 
+```
+test=# \h CREATE EXTENSION
+Command: CREATE EXTENSION
+Description: install an extension
+Syntax:
+CREATE EXTENSION [ IF NOT EXISTS ] extension_name
+[ WITH ] [ SCHEMA schema_name ]
+ [ VERSION version ]
+[ CASCADE ]
+```
+
+* If we load an extension, we can decide on the schema that we want to use. Many extensions can be relocated so that the user can choose which schema to use. Then, it is possible to decide on a specific version of the extension. Often, we don’t want to deploy the latest version of an extension because a client may be running outdated software. In these cases, it may be handy to be able to deploy any version that’s available on the system.
+* Make sure that the `SCHEMA` clause specifies the schema containing these pre-existing objects. Only use it when you have old modules around.
+* Finally, we have the `CASCADE` clause. Some extensions depend on other extensions. The `CASCADE` option will automatically deploy those software packages, too.
+
+```
+CREATE EXTENSION earthdistance;
+ERROR: required extension "cube" is not installed
+HINT: Use CREATE EXTENSION ... CASCADE to install required extensions too.
+```
+The earthdistance module implements great-circle distance calculations. 
+
+The earthdistance extension depends on the cube extension, which allows you to perform operations on a sphere. To automatically deploy this dependency, the CASCADE clause can be used, as we described previously:
+```
+test=# CREATE EXTENSION earthdistance CASCADE;
+NOTICE: installing required extension "cube"
+CREATE EXTENSION
+```
+
+
+
+
+
+
 #### Creating own extension
 * https://www.postgresql.org/docs/current/static/extend-pgxs.html
 
