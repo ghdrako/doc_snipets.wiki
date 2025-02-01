@@ -65,6 +65,18 @@ matricule | salaire | service | total_salaire_service
 00000006 | 4000.00 | Publication | 7000.00 
 00000040 | 3000.00 | Publication | 7000.00  
 
+
+
+```
+```
+SELECT ...
+<agregation> OVER (ORDER BY <colonnes>) 
+FROM <liste_tables> 
+WHERE <predicats>
+```
+
+```
+
 -- suma narastajaca
 SELECT matricule, salaire, 
        SUM(salaire) OVER (ORDER BY matricule) 
@@ -77,6 +89,29 @@ matricule | salaire | sum
 00000020 | 3000.00 | 21500.00 
 00000040 | 3000.00 | 24500.00 20
 ```
+
+```
+SELECT country, year, production,
+min(production) OVER (),
+min(production) OVER (ORDER BY year)
+FROM t_oil
+WHERE year BETWEEN 1978 AND 1983
+AND country = 'Iran';
+country | year | production | min | min
+---------+------+-------------+------+------
+Iran | 1978 | 5302| 1321 | 5302
+Iran | 1979 | 3218 | 1321 | 3218
+Iran | 1980 | 1479 | 1321 | 1479
+Iran | 1981 | 1321 | 1321 | 1321
+Iran | 1982 | 2397 | 1321 | 1321
+Iran | 1983 | 2454 | 1321 | 1321
+(6 rows)
+```
+If the aggregate is used without ORDER BY, it will automatically take the minimum of the entire dataset inside your windows. This doesn’t happen if there is an ORDER BY clause. In this case, it will always be the minimum up to this point, given the order that you have defined.
+
+
+
+
 ```
 SELECT ...
 <agregation> OVER (PARTITION BY <colonnes> ORDER BY <colonnes>) 
@@ -90,6 +125,38 @@ SELECT continent, pays, population,
 rank() OVER (PARTITION BY continent ORDER BY population DESC) AS rang 
 FROM population;
 ```
+
+
+```
+-- average of the country you are dealing with
+ SELECT
+country,
+year,
+production,
+consumption,
+avg(production) OVER (PARTITION BY country)
+FROM
+t_oil;
+```
+The OVER clause defines the window we are looking at. In this case, the window is the country the row belongs to. In other words, the query returns the rows according to the rest of the rows in this country.
+
+#### Important note
+The year column is not sorted. The query does not contain an explicit sort order, so it might be
+that data is returned in random order. Remember, SQL does not promise sorted output unless you
+explicitly state what you want.
+
+`PARTITION BY` clause takes any expression not only column to partition data
+```
+SELECT year, production,
+avg(production) OVER (PARTITION BY year < 1990)
+FROM t_oil
+WHERE country = 'Canada'
+ORDER BY year;
+```
+The point is that data is split using an expression. year < 1990 can return two values: true or false. Depending on the group a year is in, it will be assigned to the pre-1990 average or the post-1990 average.
+
+
+
 #### Window Frame
 ```
 SELECT 
