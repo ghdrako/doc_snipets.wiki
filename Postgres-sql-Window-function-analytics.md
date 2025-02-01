@@ -157,7 +157,7 @@ The point is that data is split using an expression. year < 1990 can return two 
 
 
 
-#### Window Frame
+#### Window Frame(sliding windows)
 ```
 SELECT 
   {columns},
