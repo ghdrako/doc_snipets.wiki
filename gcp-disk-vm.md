@@ -16,7 +16,7 @@ gcloud compute disks delete my-disk --zone=us-east1-a
 
 ```
 
-### Create and mout disk
+### Create and mount disk
 ```
 gcloud compute disks create my-disk-1 my-disk-2 --zone=us-east1-a
 
@@ -31,7 +31,7 @@ sudo chmod a+rx /mnt/disks
 
 ```
 
-### Mout from fstab
+### Mount from fstab
 ```
 blkid /dev/sdb
 ls -l /dev/disk/by-uuid/
