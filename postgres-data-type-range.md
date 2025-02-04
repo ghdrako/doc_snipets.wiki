@@ -164,13 +164,13 @@ Operator | Description | Example | Result
 `&<` | does not extend to the right of | `int8range(1,20) &< int8range(18,20)` | t
 `&>` | does not extend to the left of | int8range(7,20) &> int8range(5,10) | t
 `-|-` | is adjacent to | `numrange(1.1,2.2) -|- numrange(2.2,3.3)` |  t
-`+` | union | `numrange(5,15) + numrange(10,20) [5,20)
+`+` | union | `numrange(5,15) + numrange(10,20) | [5,20)
 `*` | intersection | `int8range(5,15) * int8range(10,20)` |  [10,15)
 `-` | difference | `int8range(5,15) - int8range(10,20)` |  [5,10)
 
 
 
-#### Multirange
+#### Multirange (Postgres 14+)
 A multirange consists of one or more ranges packed together in a single column.
 
 ```
@@ -208,3 +208,28 @@ test=# SELECT int4multirange('{(10, 20), (15, 30)}');
  {[11,30)}
 ```
  The database engine has figured out that those ranges are actually one. It folded those ranges into one big range.
+
+
+#### Usage
+The main problem is that is Postgres specyfic feature and is not potrable to other database. To hide this you can use views:
+```
+ CREATE VIEW v AS
+ SELECT
+ id,
+ product_name,
+ price,
+ lower(price_range),
+ upper(price_range)
+ FROM t_price_range;
+
+ CREATE VIEW
+ test=# \x
+ Expanded display is on.
+ test=# SELECT * FROM v;
+-[ RECORD 1 ]+----------
+id           | 1
+product_name | Apple
+price        | 1.5
+lower        | 2022-01-01
+upper        | 2022-03-04
+```
