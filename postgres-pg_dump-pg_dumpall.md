@@ -25,7 +25,7 @@ postgres -A -t)
  do
  pg_dump -Fc $x > $BACKUP_DIR/$x.fc done
 ```
-
+ It will first dump globals and then loop through the list of databases to extract them one by one in a custom format.
 
 ### pg_dump
 * global objects such as roles and tablespaces are **excluded** from the dump
