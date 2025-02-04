@@ -72,7 +72,7 @@ SELECT '[10, 19]'::int4range, '[10,20)'::int4range;
 ```
 
 
-Example
+Example 1
 ```
 CREATE TABLE bookings (
   room_number int,
@@ -86,6 +86,25 @@ INSERT INTO meeting_rooms (
   5, '[2022-08-20 17:30:00+00,2022-08-20 19:00:00+00]',
 );
 ```
+
+Example 2
+```
+CREATE TABLE t_price_range (
+    id              serial,
+    product_name    text,
+    price           numeric,
+    price_range     daterange
+ );
+
+INSERT INTO t_price_range (product_name, price, price_range) VALUES ('Apple', 1.5, '[2022-01-01, 2022-03-03]');
+INSERT INTO t_price_range (product_name, price, price_range) VALUES ('Peach', 2.67, '[2055-01-01, 2022-03-03]');
+ ERROR:  range lower bound must be less than or equal to
+    range upper bound
+ LINE 1: ..._name, price, price_range)
+    VALUES ('Peach', 2.67, '[2055-01-...
+```
+Range types come with implicit quality checks. PostgreSQL ensures that the boundaries make sense. Otherwise, an error is issued
+
 Preventing e.g. multiple concurrent reservations for a meeting room -  work can be offloaded to the database with an exclusion constraint
 that will prevent any overlapping ranges for the same room number.
 
@@ -120,6 +139,10 @@ INSERT INTO t_price_range (product_name, price, price_range)
 ```
 #### Querying ranges
 * https://www.postgresql.org/docs/12/functions-range.html
+
+PostgreSQL provides a rich set of operators, allowing us to quickly get a handle on the range data.
+
+ One of the most commonly used operators is the contains operator:
 ```
 SELECT 17 <@ '[10, 19]'::int4range;
 ```
@@ -138,6 +161,7 @@ Operator | Description | Example | Result
 && | overlap (have points in common) | ``int8range(3,7) && int8range(4,12)`` | t
 << | strictly left of | ``int8range(1,10) << int8range(100,110)`` | t
 `>>` |strictly right of | ``int8range(50,60) >> int8range(20,30)`` | t
+`&<` | does not extend to the right of | `int8range(1,20) & < int8range(18,20)` | t
 
 #### Multirange
 A multirange consists of one or more ranges packed together in a single column.
