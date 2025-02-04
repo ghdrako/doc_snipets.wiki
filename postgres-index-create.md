@@ -21,6 +21,16 @@ max_parallel_maintenance_workers x maintenance_work_mem
 
 Another factot to speed up index is data types. The `numeric` is worsts typ Much faster index is create on `int4,int8,integer`.
 
+If checkpoints and I/O have started to become a limiting factor we can
+```
+checkpoint_timeout = 120min
+max_wal_size = 50GB
+min_wal_size = 80MB
+```
+```
+SELECT pg_reload_conf();
+```
+
 
 
 #### Monitoring 
