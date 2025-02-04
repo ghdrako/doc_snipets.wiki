@@ -8,9 +8,40 @@ The key difference between pg_dump and pg_dumpall is that pg_dumpall includes cl
 
 Generally need to run `pg_dump` on each database individually, plus `pg_dumpall -g` to save all of your globals, plus back up any configuration files like pg_hba.conf or postgresql.conf that aren't saved by either pg_dump or by pg_dumpall.
 
+Users live at the instance level. If you create a normal database dump, you will get all of the permissions, but you won’t get all of the CREATE 
+USER statements. globals are not included in a normal dump—they will only be extracted by pg_dumpall.
+
+ It does not support a custom or directory format and therefore does not offer multi-core support. So we only want to dump globals but database data using custom or directory format - is mach effective 
+
+ If we only want globals, we can run pg_dumpall using the -g option:  `pg_dumpall -g > /tmp/globals.sql`
+
+```
+ #!/bin/sh
+ BACKUP_DIR=/tmp/
+ pg_dumpall -g > $BACKUP_DIR/globals.sql
+ for x in $(psql -c "SELECT datname FROM  pg_database
+ WHERE  datname NOT IN ('postgres', 'template0', 'template1')" 
+postgres -A -t)
+ do
+ pg_dump -Fc $x > $BACKUP_DIR/$x.fc done
+```
+
+
 ### pg_dump
 * global objects such as roles and tablespaces are **excluded** from the dump
 
+
+`pg_dump` connects to the database and opens a large, **repeatable read transaction** that simply reads all of the data committed before the start of the transaction. Remember, a repeatable read ensures that PostgreSQL creates a consistent snapshot of the data, which does not change throughout  the transactions. In other words, a dump is always consistent—no foreign keys will be violated. The output is a snapshot of data as it was when the dump started. Consistency is a key factor here. It also implies that changes made to the data when the dump is running won’t make it to the backup anymore.
+
+A dump simply reads everything—therefore, there are no separate permissions to be able to dump something. As long as you can read it, you can back it up.
+
+There is no way to pass a password to pg_dump. You can enforce a password prompt, but you cannot pass the parameter to pg_dump using a command-line option. T he reason for this is simply because the password might show up in the process table and be visible to 
+other people.
+
+Way to provide password to pg_dump:
+ * Using environment variables
+ * Using .pgpass to pass connection information
+ * Using service files
 
 
 ```
@@ -25,6 +56,15 @@ Creating logical backups of your PostgreSQL database
 Backing up large databases with pg_dump can be very slow, and restoring them can be very slow, too. Because pg_dump holds an MVCC snapshot while it's running, the lengthy backup can be a problem not only in terms of resource utilization, but also because it could result in database bloat that you subsequently need to clean up with VACUUM or, if things get real bad, [maybe even with VACUUM FULL](https://rhaas.blogspot.com/2014/03/vacuum-full-doesnt-mean-vacuum-but.html).
 
 if you use pg_dump to dump a database and later try to restore that dump on a newer version of the database, you may get errors. If you take the dump using the version of pg_dump that matches the server version where you intend to restore, this problem shouldn't happen, but if you try to restore an existing, older dump on a new version, it can, and sometimes I ended up doing that, and having to manually adjust the dump to get it to restore.
+
+
+### Extracting subsets of data
+* `-a`: This only dumps the data and does not dump the data structure
+* `-s`: This dumps the data structure but skips the data
+* `-n`: This only dumps a certain schema
+* `-N`: This dumps everything but excludes certain schemas
+* `-t`: This only dumps certain tables
+* `-T`: This dumps everything but certain tables (this makes sense if you want to exclude logging tables and so on
 
 
 
