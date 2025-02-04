@@ -161,7 +161,7 @@ Operator | Description | Example | Result
 && | overlap (have points in common) | ``int8range(3,7) && int8range(4,12)`` | t
 << | strictly left of | ``int8range(1,10) << int8range(100,110)`` | t
 `>>` |strictly right of | ``int8range(50,60) >> int8range(20,30)`` | t
-`&<` | does not extend to the right of | `int8range(1,20) & < int8range(18,20)` | t
+`&<` | does not extend to the right of | `int8range(1,20) &< int8range(18,20)` | t
 
 #### Multirange
 A multirange consists of one or more ranges packed together in a single column.
