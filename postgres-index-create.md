@@ -13,6 +13,16 @@ SET maintenance_work_mem = '40GB'; -- zwiekszenie pamięć dostępną do budowy 
 ```
 As for every parallel operation, PostgreSQL will determine the number of workers based on table sizes. When indexing large tables, index creation 
 can see drastic improvements.
+
+Keep in mind that we use memory:
+```
+max_parallel_maintenance_workers x maintenance_work_mem
+```
+
+Another factot to speed up index is data types. The numeric is worsts typ Much faster index is create on int4,int8,integer
+
+
+
 #### Monitoring 
 ```
 SELECT * FROM pg_stat_progress_create_index;
