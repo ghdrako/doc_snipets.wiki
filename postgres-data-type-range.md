@@ -8,6 +8,10 @@ https://hakibenita.com/postgresql-unknown-features#find-overlapping-ranges
 
 ### Range
 Range types are a unique feature of PostgreSQL, managing two dimensions of data in a single column, and allowing advanced processing. Range types come with implicit quality checks.
+
+Many different data types can be ranges: numbers, dates, timestamps, and the like. Every representation of a number (and dates are just strange numbers) that can be sorted can also be a range.
+
+
 Range types:
 * **Time Ranges**: You can use range data types to store time ranges, such as business hours, meeting times, or shifts.
 * **Numeric Ranges**: You can use range data types to store ranges of numeric values, such as temperature, age, or income ranges.
@@ -42,6 +46,31 @@ The ratę table registers the rate value for a currency and a validity period, a
 1 exclude using gist (currency with =, validity with &&) 
 ```
 This expression reads: exclude any tuple where the currency is=to an existing currency in our table And where the validity is overlapping with (`&&`) any existing validity in our table. This exclusion constraint is implemented in PostgreSQL using a GiST index.
+
+
+##### Formed range type
+```
+SELECT int4range(10, 20);
+ int4range
+----------
+ [10,20)
+ (1 row)
+
+SELECT daterange('2025-10-04', '2027-05-01');
+        daterange
+------------------------
+ [2025-10-04,2027-05-01)
+ (1 row)
+
+
+SELECT '[10, 19]'::int4range, '[10,20)'::int4range;
+ int4range | int4range
+-----------+----------
+ [10,20)   | [10,20)
+ (1 row)
+
+```
+
 
 Example
 ```
