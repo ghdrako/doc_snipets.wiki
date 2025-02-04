@@ -43,3 +43,38 @@ FROM subordinate_hierarchy;
 The recursive CTE subordinate_hierarchy starts with top-level employees (where manager_id is NULL). It recur- 
 sively joins the employees table with itself to traverse the hierarchy, assigning a level to each employee according 
 to their depth in the hierarchy. 
+
+
+Example
+```
+WITH RECURSIVE x(n) AS (
+  SELECT  1 AS n, 'a'::text AS dummy
+  UNION ALL
+  SELECT  n + 1, dummy || 'a'
+  FROM x
+  WHERE   n < 5
+)
+SELECT  *
+FROM x;
+ n | dummy
+---+------
+ 1 | a
+ 2 | aa
+ 3 | aaa
+ 4 | aaaa
+ 5 | aaaaa
+ (5 rows)
+
+```
+The goal of this query is to recursively return numbers and compile a string at the end. Basically, 
+the query consists of two parts: the WITH RECURSIVE part and the SELECT statement at the end 
+starting the recursion. While the SELECT part at the end is trivial, the WITH RECURSIVE part 
+requires a deeper inspection. If we look closely, the WITH statement contains UNION ALL. This is 
+really important: the SELECT statement before UNION ALL represents the start condition of the 
+recursion. In our case, we start with 1 and a. Two columns are produced by the first statement.
+ Then comes the second SQL statement. The important thing here is the FROM clause. It recursively 
+calls x. Each iteration will increment the number by one and add a character to the end of the string. 
+We abort when n reaches 5. Note that the last iteration will already display n + 1 so the last value 
+returned is 5 and not 4.
+ All basic components of recursions are therefore to be found in the query: an init condition, a 
+recursive call, and a condition to terminate.
