@@ -78,3 +78,94 @@ We abort when n reaches 5. Note that the last iteration will already display n +
 returned is 5 and not 4.
  All basic components of recursions are therefore to be found in the query: an init condition, a 
 recursive call, and a condition to terminate.
+
+#### UNION versus UNION ALL
+ In any recursion, loops can happen. The problem is that if the loop is infinite, your query will not 
+terminate and will run forever. This is not desirable. UNION prevents such loops by preventing repeated 
+calls using the same parameters.
+
+ This difference is really important because it can protect us from bugs in the data by just skipping 
+over instead of entering an infinite loop.
+```
+WITH RECURSIVE x(n) AS (
+    SELECT  1 AS n
+    UNION ALL
+    SELECT  n
+    FROM    x
+    WHERE   n < 5
+ )
+ SELECT  *
+ FROM    x;
+ ^Cancel request sent
+ ERROR:  canceling statement due to user request
+         runs forever, we have to quit
+
+WITH RECURSIVE x(n) AS (
+    SELECT  1 AS n
+    UNION
+    SELECT  n
+    FROM    x
+    WHERE   n < 5
+ )
+ SELECT  *
+ FROM    x;
+ -
+ 1
+ (1 row)
+```
+ The first query never returns because we did not increment n, which leads to an identical recursive 
+call. The second query exits quickly and returns just one row because PostgreSQL figures that it has 
+seen those values before and can therefore terminate the recursion
+
+##### Example
+ The standard example is the organization of a company. All employees have a boss, and if we want to find out who is whose 
+boss, recursion is a natural thing to use.
+```
+ CREATE TABLE t_manager
+ (
+     id      serial,
+     person  text,
+     manager text,
+     UNIQUE (person, manager)
+ );
+```
+Often, hierarchical data is represented as a “slave/master” relationship. We simply store pairs of who 
+is on top and who is below. The nodes on top of our tree have no “master” and are therefore set to 
+NULL. Here is some sample data:
+```
+ test=# INSERT INTO t_manager (person, manager)
+ VALUES ('eliza', NULL),
+    ('ronald', 'eliza'),
+    ('carlos', 'eliza'),
+    ('manuel', 'ronald'),
+    ('mike', 'ronald'),
+    ('joe', 'carlos'),
+    ('augustin', 'carlos'),
+    ('jane', 'carlos')
+ ;
+```
+The goal of the next query is to create a tree showing us exactly who is in which position:
+```
+WITH RECURSIVE x AS (
+    SELECT  person, manager, person AS hierarchy
+    FROM    t_manager
+    WHERE   manager IS NULL
+    UNION ALL
+    SELECT  t_manager.person, t_manager.manager,
+            hierarchy || ' --> ' || t_manager.person
+    FROM    t_manager, x
+    WHERE   t_manager.manager = x.person
+ )
+ SELECT * FROM x;
+  person  | manager |           hierarchy
+----------+---------+------------------------------
+ eliza    |         | eliza
+ ronald   | eliza   | eliza --> ronald
+ carlos   | eliza   | eliza --> carlos
+ manuel   | ronald  | eliza --> ronald --> manuel
+ mike     | ronald  | eliza --> ronald --> mike
+ joe      | carlos  | eliza --> carlos --> joe
+ augustin | carlos  | eliza --> carlos --> augustin
+ jane     | carlos  | eliza --> carlos --> jane
+ (8 rows)
+```
