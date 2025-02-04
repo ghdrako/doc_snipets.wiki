@@ -19,7 +19,7 @@ Keep in mind that we use memory:
 max_parallel_maintenance_workers x maintenance_work_mem
 ```
 
-Another factot to speed up index is data types. The numeric is worsts typ Much faster index is create on int4,int8,integer
+Another factot to speed up index is data types. The `numeric` is worsts typ Much faster index is create on `int4,int8,integer`.
 
 
 
