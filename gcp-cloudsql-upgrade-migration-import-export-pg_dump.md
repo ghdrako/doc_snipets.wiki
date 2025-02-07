@@ -226,7 +226,7 @@ gcloud sql export sql INSTANCE_NAME gs://BUCKET_NAME/BUCKET_PATH/FOLDER_NAME \
   --database=DATABASE_NAME \
   --table=TABLE_EXPRESSION
 ```
-The export sql command doesn't contain triggers or stored procedures, but does contain views. To export triggers or stored procedures, use a single thread for the export. This thread uses the [pg_dump](https://www.postgresql.org/docs/current/static/app-pgdump.html) tool.
+[The export sql command doesn't contain triggers or stored procedures, but does contain views](https://cloud.google.com/sql/docs/postgres/import-export/import-export-sql). To export triggers or stored procedures, use a single thread for the export. This thread uses the [pg_dump](https://www.postgresql.org/docs/current/static/app-pgdump.html) tool.
 
 After the export completes, you should have files in a folder in the Cloud Storage bucket in the **pg_dump directory format**.
 
