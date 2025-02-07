@@ -69,6 +69,61 @@ WHERE
 ORDER BY
     c.relname, a.attname;
 ```
+#### Check requierments
+1. Check the LC_COLLATE value for the template and postgres databases. The character set for each database must be en_US.UTF8.
+```
+SELECT datname, pg_encoding_to_char(encoding) AS encoding, datcollate, datctype 
+FROM pg_database 
+WHERE datname IN ('template1', 'postgres');
+```
+2. Manage your read replicas.  You cannot upgrade the primary instance while the instance is replicating to the read replicas.
+```
+SELECT * FROM pg_stat_replication;
+```
+```
+SHOW cloudsql.replication;
+```
+```
+gcloud sql instances list --filter="masterInstanceName=YOUR_PRIMARY_INSTANCE"
+```
+3. plglogical extension replication need be desable
+```
+SELECT * FROM pg_extension WHERE extname = 'pglogical';
+SELECT * FROM pglogical.subscription;
+SELECT * FROM pglogical.show_subscription_status();
+SELECT * FROM pglogical.node;
+SELECT * FROM pglogical.replication_set_table;
+```
+```
+SELECT * FROM pglogical.alter_subscription_disable(subscription_name name, immediate bool);
+```
+```
+SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
+  WHERE slot_name IN (SELECT slot_name FROM pg_replication_slots);
+```
+
+after upgrade
+```
+SELECT pglogical.create_subscription(
+    subscription_name := 'test_sub',
+    provider_dsn := 'host=primary-ip port=5432 dbname=postgres user=replication_user password=replicapassword'
+); 
+```
+```
+SELECT * FROM pglogical.show_subscription_status('test_sub');
+```
+
+4. Composite types - may cause incompatibility between majore version
+```
+SELECT n.nspname AS schema_name, t.typname AS type_name
+FROM pg_type t
+JOIN pg_namespace n ON n.oid = t.typnamespace
+WHERE t.typtype = 'c'
+AND n.nspname NOT IN ('pg_catalog', 'information_schema')
+ORDER BY schema_name, type_name;
+```
+
+
 #### Other problms:
 * occurred due to a temporary database connectivity loss during an Out of Memory (OOM) event
 * transient connectivity issues as a possible cause,
