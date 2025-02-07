@@ -1,4 +1,4 @@
-https://www.postgresql.org/docs/current/upgrading.html
+* https://www.postgresql.org/docs/current/upgrading.html
 
 
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
@@ -69,6 +69,11 @@ WHERE
 ORDER BY
     c.relname, a.attname;
 ```
+#### Other problms:
+* occurred due to a temporary database connectivity loss during an Out of Memory (OOM) event
+* transient connectivity issues as a possible cause,
+* composite types have OIDs that may change between PostgreSQL versions, so progressing with the upgrade without dropping these columns could result in a composite type being applied to the column which is incompatible with the data it contains. Furthermore, user-defined composite type OIDs will not change during an upgrade, therefore columns using those composite types do not need to be removed.
+
 
 
 ### Migration export/import way
