@@ -198,7 +198,7 @@ To export in parallel, use the -j NUM_CORES flag. NUM_CORES is the number of cor
 * https://cloud.google.com/sql/docs/postgres/known-issues#import-export
 * https://cloud.google.com/sql/docs/postgres/import-export/import-export-parallel
 
-**The export sql command does not contain triggers or stored procedures, but does contain views**. To export triggers and/or stored procedures, use the [pg_dump](https://www.postgresql.org/docs/current/static/app-pgdump.html) tool.
+**The export sql command does not contain triggers or stored procedures, but does contain views**. To export triggers and/or stored procedures, use the [pg_dump](https://www.postgresql.org/docs/current/static/app-pgdump.html) tool. - chyba nie jest to aktualne bo na zapasie sa funkcje i peocedury
 
 * [gcloud sql export sql ](https://cloud.google.com/sdk/gcloud/reference/sql/export/sql)
 
