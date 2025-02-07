@@ -2,9 +2,12 @@ https://www.postgresql.org/docs/current/upgrading.html
 
 
 * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace
-  * cloud sql [patch](https://cloud.google.com/sdk/gcloud/reference/sql/instances/patch)
-  * https://github.com/ghdrako/doc_snipets/wiki/postgres-pg_upgrade 
-  * https://github.com/ghdrako/doc_snipets/wiki/postgres-release-versioning-support
+  * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace#prepare-upgrade
+  * https://cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace#view_pre-upgrade_check_failures
+
+* cloud sql [patch](https://cloud.google.com/sdk/gcloud/reference/sql/instances/patch)
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-pg_upgrade 
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-release-versioning-support
 
 When you perform an in-place major version upgrade, Cloud SQL retains your database settings, including your instance name, IP address, explicitly configured flag values, and user data. However, the default value of the system variables might change. For example, the default value of the password_encryption flag in PostgreSQL 13 and earlier is md5. When you upgrade to PostgreSQL 14, the default value of this flag changes to scram-sha-256.
 
