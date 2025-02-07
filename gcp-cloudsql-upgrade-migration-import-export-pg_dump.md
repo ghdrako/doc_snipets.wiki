@@ -114,6 +114,7 @@ SELECT * FROM pglogical.show_subscription_status('test_sub');
 ```
 
 4. Composite types - may cause incompatibility between majore version
+* Lista Composite Types utworzonych przez użytkownika
 ```
 SELECT n.nspname AS schema_name, t.typname AS type_name
 FROM pg_type t
@@ -121,6 +122,28 @@ JOIN pg_namespace n ON n.oid = t.typnamespace
 WHERE t.typtype = 'c'
 AND n.nspname NOT IN ('pg_catalog', 'information_schema')
 ORDER BY schema_name, type_name;
+```
+* Sprawdzenie, czy jakiekolwiek tabele używają Composite Types
+```
+SELECT c.relname AS table_name, a.attname AS column_name, t.typname AS composite_type
+FROM pg_attribute a
+JOIN pg_class c ON a.attrelid = c.oid
+JOIN pg_type t ON a.atttypid = t.oid
+JOIN pg_namespace n ON n.oid = t.typnamespace
+WHERE t.typtype = 'c'
+AND c.relkind = 'r'  -- Tylko zwykłe tabele
+AND n.nspname NOT IN ('pg_catalog', 'information_schema')
+ORDER BY table_name, column_name;
+```
+* Sprawdzenie, czy funkcje używają Composite Types
+```
+SELECT p.proname AS function_name, t.typname AS composite_type, n.nspname AS schema_name
+FROM pg_proc p
+JOIN pg_type t ON p.prorettype = t.oid
+JOIN pg_namespace n ON n.oid = t.typnamespace
+WHERE t.typtype = 'c'
+AND n.nspname NOT IN ('pg_catalog', 'information_schema')
+ORDER BY function_name;
 ```
 
 
