@@ -57,7 +57,118 @@ Operator classes — Operators to be used by the indexes, specific to a column
 PostgreSQL version 11 added the `INCLUDE` keyword, which can be used to create covering indexes.
  The `INCLUDE` keyword specifies columns that only supply data, called “payload” columns. Payload columns cannot be used for filtering like in `WHERE` clauses or `JOIN` conditions, but supply data for columns listed in the `SELECT` clause.
 
+#### Partia index
+```
+CREATE TABLE evenements ( id int primary key, traite bool NOT NULL, type text NOT NULL, payload text );
+-- 10 000 événements traités 
+INSERT INTO evenements (id, traite, type) ( 
+SELECT i, true, 
+CASE WHEN i % 3 = 0 THEN 'FACTURATION' 
+     WHEN i % 3 = 1 THEN 'EXPEDITION'
+     ELSE 'COMMANDE' 
+END 
+FROM generate_series(1, 10000) as i);
+-- et 10 non encore traités 
+INSERT INTO evenements (id, traite, type) ( 
+SELECT i, false, 
+CASE WHEN i % 3 = 0 THEN 'FACTURATION' 
+     WHEN i % 3 = 1 THEN 'EXPEDITION' 
+     ELSE 'COMMANDE' 
+END 
+FROM generate_series(10001, 10010) as i);
+\d evenements 
+Table « public.evenements » 
+Colonne | Type | Collationnement | NULL-able | Par défaut 
+---------+---------+-----------------+-----------+------------
+id | integer | | not null | 
+traite | boolean | | not null | 
+type | text | | not null | 
+payload | text | | | Index :
+"evenements_pkey" PRIMARY KEY, btree (id)
 
+CREATE INDEX index_partiel on evenements (type) WHERE NOT traite ;
+EXPLAIN SELECT * FROM evenements WHERE type = 'FACTURATION' ;
+QUERY PLAN 
+----------------------------------------------------------------
+Seq Scan on evenements (cost=0.00..183.12 rows=50 width=69) 
+Filter: (type = 'FACTURATION'::text)
+
+EXPLAIN SELECT * FROM evenements WHERE type = 'FACTURATION' AND NOT traite ;
+QUERY PLAN 
+----------------------------------------------------------------------------
+Bitmap Heap Scan on evenements (cost=8.22..54.62 rows=25 width=69) 
+  Recheck Cond: ((type = 'FACTURATION'::text) AND (NOT traite)) 
+    -> Bitmap Index Scan on index_partiel (cost=0.00..8.21 rows=25 width=0) 
+         Index Cond: (type = 'FACTURATION'::text)
+
+CREATE INDEX index_complet ON evenements (type);
+SELECT idxname, pg_size_pretty(pg_total_relation_size(idxname::text)) FROM (VALUES ('index_complet'), ('index_partiel')) as a(idxname);
+
+idxname | pg_size_pretty 
+---------------+----------------
+index_complet | 88 kB 
+index_partiel | 16 kB
+
+```
+Uwaga Aby partia index był użyty wartuek musi być logicznym ekwiwalentem warunku w indeksie. 
+Na przykład w poprzednich zapytaniach kryterium `treat IS FALSE` zamiast `NOT treat` nie używa indeksu (w rzeczywistości nie jest to to samo kryterium ze względu na NULL: `NULL= false` zwraca `NULL`, ale `NULL IS false` zwraca `false`).
+
+
+Z drugiej strony, matematycznie bardziej ograniczone warunki niż wskaźnik pozwalają na jego stosowanie:
+```
+CREATE INDEX commandes_recentes_idx ON commandes (client_id) 
+WHERE date_commande > '2015-01-01' ;
+EXPLAIN (COSTS OFF) SELECT * FROM commandes WHERE date_commande > '2016-01-01' AND client_id = 17 ;
+QUERY PLAN 
+------------------------------------------------------
+Index Scan using commandes_recentes_idx on commandes 
+  Index Cond: (client_id = 17) 
+    Filter: (date_commande > '2016-01-01'::date) 
+```
+Jednakże ten częściowy indeks nie będzie używany dla kryterium przed rokiem 2015. Podobnie, jeśli częściowy indeks zawiera listę wartości IN() lub NOT IN(), to w zasadzie nadaje się do użytku
+
+```
+CREATE INDEX commandes_1_3 ON commandes (numero_commande) 
+WHERE mode_expedition IN (1,3);
+EXPLAIN (COSTS OFF) SELECT * FROM commandes WHERE mode_expedition = 1 ;
+QUERY PLAN 
+---------------------------------------------
+Index Scan using commandes_1_3 on commandes 
+  Filter: (mode_expedition = 1) 
+
+DROP INDEX commandes_1_3 ;
+CREATE INDEX commandes_not34 ON commandes (numero_commande) 
+WHERE mode_expedition NOT IN (3,4);
+EXPLAIN (COSTS OFF) SELECT * FROM commandes WHERE mode_expedition = 1 ;
+QUERY PLAN 
+-----------------------------------------------
+Index Scan using commandes_not34 on commandes 
+  Filter: (mode_expedition = 1) 
+
+DROP INDEX commandes_not34 ;n
+```
+
+Typowym przypadkiem użycia indeksu częściowego jest poprzedni przykład: aplikacja z gorącymi danymi, często akceptowaną i przetwarzaną oraz zimnymi danymi, które są bardziej przeznaczone do histori lub archiwizacji. Na przykład internetowy system sprzedaży będzie prawdopodobnie zainteresowany indeksami na zamówienia, których stan różni się od zamknięcia: system zamowien prawdopodobnie będzie miał przetwarzanie, w oczekiwaniu na wysyłkę, podczas dostawy, ale nie będzie potrzebował przetwarzac Dostarczone już zamówienia, które wówczas będą służyć jako analiza statystyczna. Na przykład, zawsze w tej samej tabeli, żądania statystyki dotyczące wyprawy mogą skorzystać z tego indeksu:
+```
+CREATE INDEX index_partiel_expes ON evenements (id) 
+WHERE type = 'EXPEDITION' ;
+EXPLAIN SELECT count(id) FROM evenements WHERE type = 'EXPEDITION' ;
+QUERY PLAN 
+----------------------------------------------------------------------------------Aggregate (cost=106.68..106.69 rows=1 width=8) 
+  -> Index Only Scan using index_partiel_expes on evenements (cost=0.28..98.34 rows=3337 width=4)
+```
+
+* Unikaj indeksów dla ktorych kolumna indeksów   jest też filtrowana w where:
+```
+CREATE INDEX ON matable ( champ_filtre ) WHERE champ_filtre = … 
+```
+* Preferowane :
+```
+CREATE INDEX ON matable ( champ_resultat ) WHERE champ_filtre = …
+```
+Ogólnie rzecz biorąc, częściowy indeks musi indeksować kolumnę inną niż ta, która jest filtrowana (a zatem znana). Tak więc w poprzednim przykładzie indeksowana kolumna (typ) nie jest kolumną klauzuli WHERE. Ustaliliśmy kryteria, ale interesują nas rodzaje zgłaszanych zdarzeń. Innym częściowym indeksem może być id WHERE NOT treat, który po prostu pobiera listę nieobrobionych identyfikatorów wszystkich typów.
+
+Celem jest uzyskanie bardzo ukierunkowanego i kompaktowego indeksu, a także oszczędność miejsca na dysku i mniejsze obciążenie procesora. Jednakże indeksy częściowe muszą być znacznie mniejsze od indeksów „ogólnych” (przynajmniej o połowę). Dzięki specjalistycznym indeksom częściowym możliwe jest „wstępne obliczenie” niektórych krytycznych zapytań. 
 
 #### Index size
 ```
