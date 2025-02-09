@@ -64,6 +64,12 @@ CREATE UNIQUE INDEX clients_idx1 ON clients (id_client) INCLUDE (nom_client) ;
 SELECT id_client,nom_client FROM clients WHERE id_client > 100 ; -- Index Only Scan
 ```
 
+Covered index usuwa problem z pracą w indeksie nie tylko pola służącym jako kryteria wyszukiwania, ale także pola wyników. 
+
+Indeks pokrywający może zatem umożliwić skanowanie tylko indeksu, ponieważ nie musi już przeszukiwać tabeli. Aby skorzystać z tego, wszystkie kolumny zwrócone przez zapytanie muszą znajdować się w indeksie. Jeśli brakuje choć jednego, skanowanie samego indeksu nie będzie możliwe. 
+
+Kolejne zainteresowanie Index only scan: poszukiwane rekordy są ciągłe w indeksie (ponieważ jest sortowane), liczba dostępu do dysku jest znacznie niższa, co może zapewnić ogromne korzyści w selekcji.
+
 
 
 #### Partia index
