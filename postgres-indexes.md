@@ -54,8 +54,17 @@ Operator classes — Operators to be used by the indexes, specific to a column
 
 #### Covering index
 * https://www.postgresql.org/docs/current/indexes-index-only-scans.html
+
 PostgreSQL version 11 added the `INCLUDE` keyword, which can be used to create covering indexes.
  The `INCLUDE` keyword specifies columns that only supply data, called “payload” columns. Payload columns cannot be used for filtering like in `WHERE` clauses or `JOIN` conditions, but supply data for columns listed in the `SELECT` clause.
+
+```
+CREATE UNIQUE INDEX clients_idx1 ON clients (id_client) INCLUDE (nom_client) ;
+
+SELECT id_client,nom_client FROM clients WHERE id_client > 100 ; -- Index Only Scan
+```
+
+
 
 #### Partia index
 ```
