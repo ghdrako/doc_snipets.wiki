@@ -138,7 +138,7 @@ SET maintenance_work_mem TO '4 GB';
 
 In PostgreSQL 11 parallel index creation is on by default. The 
 parameter in charge for this issue is called 
-max_parallel_maintenance_workers, which can be set in postgresql.conf:
+`max_parallel_maintenance_workers`, which can be set in `postgresql.conf`:
 ```
 SHOW max_parallel_maintenance_workers;
 ```
@@ -151,7 +151,7 @@ SET max_parallel_maintenance_workers TO 4;
 ```
 
 Set PostgreSQL to use larger checkpoint distances
-postgresql.conf to the following values:
+`postgresql.conf` to the following values:
 ```
 checkpoint_timeout = 120min
 max_wal_size = 50GB
@@ -249,6 +249,9 @@ FROM pg_tables t
 WHERE t.schemaname='ebk'
 ORDER BY 1,2;
 ```
+
+W przypadku, gdy indeks został utworzony przy użyciu klauzuli `CONCURRENTLY`, możemy się zdarzyć, że operacja się nie powiedzie, a indeks będzie istniał, ale pozostanie nieprawidłowy i tym samym bezużyteczny. Problem nie pojawia się w przypadku niepowodzenia `REINDEX … CONCURRENTLY`, ponieważ stara wersja indeksu nadal istnieje i można jej używać.
+
 
 #### Indexing for constraints
 When you declare a ``unique`` constraint, a ``primary key`` constraint or an ``exclusion constraint`` PostgreSQL creates an index for You. 
