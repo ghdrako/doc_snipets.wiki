@@ -170,6 +170,36 @@ Ogólnie rzecz biorąc, częściowy indeks musi indeksować kolumnę inną niż 
 
 Celem jest uzyskanie bardzo ukierunkowanego i kompaktowego indeksu, a także oszczędność miejsca na dysku i mniejsze obciążenie procesora. Jednakże indeksy częściowe muszą być znacznie mniejsze od indeksów „ogólnych” (przynajmniej o połowę). Dzięki specjalistycznym indeksom częściowym możliwe jest „wstępne obliczenie” niektórych krytycznych zapytań. 
 
+#### Index funkcyjny
+```
+CREATE INDEX ON commandes (date_commande) ;
+EXPLAIN (COSTS OFF) SELECT * FROM commandes WHERE extract('year' from date_commande) = 2011;
+QUERY PLAN 
+--------------------------------------------------------------------------
+Gather Workers Planned: 2 
+  -> Parallel Seq Scan on commandes 
+       Filter: (EXTRACT(year FROM date_commande) = '2011'::numeric)
+
+EXPLAIN (COSTS OFF) SELECT * FROM commandes 
+WHERE date_commande BETWEEN '01-01-2011'::date AND '31-12-2011'::date;
+QUERY PLAN 
+--------------------------------------------------------------------------
+Index Scan using commandes_date_commande_idx on commandes 
+Index Cond: ((date_commande >= '2011-01-01'::date) AND (date_commande <= '2011-12-31'::date))↪
+
+CREATE INDEX annee_commandes_idx ON commandes( extract('year' from date_commande) ) ;
+EXPLAIN (COSTS OFF) SELECT * FROM commandes WHERE extract('year' from date_commande) = 2011;
+QUERY PLAN 
+--------------------------------------------------------------------------
+Bitmap Heap Scan on commandes Recheck Cond: (EXTRACT(year FROM date_commande) = '2011'::numeric) 
+  -> Bitmap Index Scan on annee_commandes_idx  
+       Index Cond: (EXTRACT(year FROM date_commande) = '2011'::numeric)
+
+
+```
+
+
+
 #### Index size
 ```
 SELECT PG_SIZE_PRETTY(PG_TOTAL_RELATION_SIZE('index_name'));
