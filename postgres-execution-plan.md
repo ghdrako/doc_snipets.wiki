@@ -1,3 +1,24 @@
+Gdy serwer pobiera żądanie, wykonywany jest zestaw procesów. Najpierw parser wykonuje analizę składniową żądania. Następnie, jeśli to konieczne, rewriter przepisuje żądanie. Aby to zrobić, bierze pod uwagę reguły, widoki niematerializowane i funkcje SQL. Jeśli reguła wymaga zmiany zapytania, wysłane zapytanie jest zastępowane nowym. Jeśli używany jest widok niematerializowany, zapytanie, które zawiera, jest integrowane z wysłanym zapytaniem. To samo dotyczy osadzalnej funkcji SQL. Następnie planista wygeneruje wszystkie plany wykonania. Oblicza koszt każdego planu, a następnie wybiera najtańszy plan, a więc najbardziej interesujący. Na koniec wykonawca wykonuje zapytanie. Aby to zrobić, musi zacząć od odzyskania niezbędnych blokad na obiektach docelowych. Po odzyskaniu blokad wykonywane jest zapytanie.Po wykonaniu żądania wysyła wyniki użytkownikowi.
+
+Widać tutaj kilka wąskich gardeł. Najważniejsze to:
+*  Planowanie (tak bardzo, że czasami preferowane jest wygenerowanie tylko kilku planów, szybciej przejścia do fazy wykonania);
+* odzyskiwanie blokad (żądanie może poczekać kilka sekund, minut lub nawet godzin, przed odzyskaniem blokad i faktycznie wykonania żądania);
+*  wykonanie żądania;
+* Wysyłanie wyników do użytkownika.
+
+Możliwe jest śledzenie wykonywania różnych kroków przy użyciu opcji `log_parser_stats, log_planner_stats i log_executor_stats`. 
+Oto kompletny przykład:
+* Ustawianie konfiguracji w sesji: 
+```
+SET log_parser_stats TO on;
+SET log_planner_stats TO on;
+SET log_executor_stats TO on;
+SET client_min_messages TO log;
+```
+*  Wykonywanie zapytania:
+
+
+
 To build a plan, the optimizer uses _transformation rules_, _heuristics_, and _cost-based_ optimization algorithms. A _rule_ converts a plan into another plan with better cost. For example, filter and project operations reduce the size of the dataset and therefore should be executed as early as possible; a _rule_ might reorder operations so that filter and project operations are executed sooner. An _optimization algorithm_ chooses the plan with the lowest cost estimate. However, the number of possible plans (called the plan space) for a query containing several operations is huge—far too large for the algorithm to consider every single possible plan. After all, time spent choosing the correct algorithm contributes to the total execution time of the query. _Heuristics_ are used to reduce the number of plans evaluated by the optimizer.
 
 The cost of each execution plan depends on
