@@ -25,7 +25,7 @@ If checkpoints and I/O have started to become a limiting factor we can
 ```
 checkpoint_timeout = 120min
 max_wal_size = 50GB
-min_wal_size = 80MB
+min_wal_size = 80GB
 ```
 ```
 SELECT pg_reload_conf();
