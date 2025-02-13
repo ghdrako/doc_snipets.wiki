@@ -41,6 +41,15 @@ could be used as input to pg_restore and would only restore items 10 and 6, in t
 $ pg_restore -L db.list db.dump
 ```
 
+#### Restoring to pli sql
+```
+pg_restore -f - dump_file.bin   # to stdout
+pg_restore -f extracted.sql dump_file.bin # to file sql
+pg_restore -f - db.bin > db.sql
+pg_restore db.bin | less
+```
+
+
 
 #### Restoring single table
 -t <nazwa_tabeli>
