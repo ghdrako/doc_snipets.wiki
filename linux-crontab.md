@@ -1,5 +1,6 @@
 * https://crontab.guru/
 * https://crontab.guru/every-1-minute
+* https://github.com/ghdrako/doc_snipets/wiki/linux-cron
 
 
 Syntax
