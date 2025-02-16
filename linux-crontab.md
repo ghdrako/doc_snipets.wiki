@@ -1,6 +1,12 @@
 * https://crontab.guru/
 * https://crontab.guru/every-1-minute
 
+
+Syntax
+```
+MIN HOUR DOM MON DOW CMD
+```
+
 Check Cron Daemon Status
 ```
 sudo systemctl status cron
