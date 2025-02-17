@@ -1,0 +1,1 @@
+Kindly note that - uprzejmie informuj ze
