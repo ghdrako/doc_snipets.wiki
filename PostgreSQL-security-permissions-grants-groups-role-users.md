@@ -841,7 +841,13 @@ Then one can:
 * Format documented on the documentation of GRANT
 
 #### Default privilages
-A way to automatically give rights at object creation
+automatically give rights at any future tables to <username>
+```
+ALTER DEFAULT PRIVILEGES IN SCHEMA "public" GRANT SELECT ON TABLES TO <username>;
+```
+
+
+A way to automatically give rights at object creation by <role>
 ```
 ALTER DEFAULT PRIVILEGES FOR role IN SCHEMA nsp GRANT right ON objects TO other_role
 ```
