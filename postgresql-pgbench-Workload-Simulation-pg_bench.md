@@ -1,4 +1,4 @@
-[pgbench](https://www.postgresql.org/docs/10/pgbench.html) is built in to PostgreSQL.
+[pgbench](https://www.postgresql.org/docs/current/pgbench.html) is built in to PostgreSQL.
 
 To start using pgBench, you first need to initialize a test database. This sets up a set of standard test tables with data for benchmarking:
 ```
