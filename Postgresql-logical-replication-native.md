@@ -19,6 +19,45 @@
 * https://www.postgresql.org/docs/current/logical-replication-publication.html
 * https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-REPLICA-IDENTITY
 
+Podobnie jak replikacja fizyczna, replikacja logiczna może działać asynchronicznie lub synchronicznie. Replikację logiczną można wykonać z serwera pomocniczego (w replikacji fizycznej) tylko wtedy, gdy źródło i miejsce docelowe znajdują się co najmniej w PostgreSQL 16.
+
+![obraz](https://github.com/user-attachments/assets/4a0a7d2a-7303-49b2-8744-b999a6298d29)
+
+W przypadku replikacji logicznej jedno wystąpienie nie jest replikowane do innego. Zmiany wprowadzone w zawartości tabeli są publikowane z serwera. Ten serwer jest serwerem źródłowym, czyli serwerem wydawcy. Na tym serwerze tworzone są "publikacje". Publikacja zapisuje zestaw zmian, które inne serwery mogą pobrać przez subskrypcję. Z tego wynika, że: –
+* serwer źródłowy to serwer, na którym zapisy do tabeli są zapisywane w celu publikacji na innych serwerach; 
+* serwery, których dotyczą te wpisy, są serwerami docelowymi; 
+* serwer źródłowy musi zaproponować publikację zmian; 
+* Zainteresowane serwery docelowe muszą subskrybować publikację.
+
+Replikacja logiczna korzysta z tego samego kanału informacji, co replikacja fizyczna: rekordów dziennika transakcji. Transfer odbywa się za pomocą połączenia strumieniowego (nie jest to możliwe w przypadku wysyłki dzienników). Aby upewnić się, że dzienniki zawierają wystarczającą ilość informacji, parametr wal_level musi być skonfigurowany z wartością logiczną.
+```
+wal_level = logical
+```
+Podobnie jak replikacja fizyczna, replikacja logiczna może być konfigurowana asynchronicznie lub synchronicznie zgodnie z tymi samymi ustawieniami (`synchronous_commit`, `synchronous_standby_names`).
+
+W przeciwieństwie do replikacji fizycznej nie wszystkie dzienniki są przesyłane. Walsender wykonuje "logiczne dekodowanie" logów, które dokumentacja definiuje w następujący sposób: Dekodowanie logiczne to proces wyodrębniania wszystkich trwałych zmian w tabelach w bazie danych do spójnego i łatwego do zrozumienia formatu, który może być interpretowany bez szczegółowej wiedzy na temat wewnętrznego stanu bazy danych
+
+W PostgreSQL dekodowanie logiczne jest implementowane poprzez dekodowanie zawartości dzienników transmisji (WAL), które opisują zmiany na poziomie pamięci masowej, do określonego formatu, takiego jak strumień wierszy lub polecenia SQL
+
+Dekodowanie logiczne umożliwia wysyłanie subskrybentom tylko tych informacji, które są istotne dla żądanej przez nich tabeli. Pozwala to również na wysyłanie tylko tych transakcji, które zostały zatwierdzone podczas COMMIT (przynajmniej w prostych przypadkach). Ta konwersja jest niestety nieco obciążająca procesor.
+
+Z drugiej strony, w instancji docelowej PostgreSQL z subskrypcjami, rolą procesu roboczego replikacji logicznej jest retransmisja otrzymanych zmian do odpowiednich tabel.
+
+Nowa tabela nie zostanie automatycznie dodana do publikacji, z wyjątkiem dwóch szczególnych przypadków: publikacja została utworzona przez żądanie publikacji wszystkich tabel (klauzula `FOR ALL TABLES`) lub, począwszy od wersji 15, publikacja została utworzona przez żądanie publikacji wszystkich tabel w schemacie (klauzula `FOR TABLES IN SCHEMA`).
+
+Począwszy od wersji 13, możliwe jest dodanie tabeli partycjonowanej do publikacji. Ta funkcja umożliwia bazie danych PostgreSQL dodawanie i utrzymywanie listy partycji w publikacji. Możliwe jest również publikowanie zmian z nazwą końcowej partycji lub nazwą tabeli partycjonowanej. Pozwala to na większą elastyczność, umożliwiając replikację danych między tabelami o heterogenicznych strukturach (partycjonowanych lub nie). W przypadku replikacji z tabeli partycjonowanej do innej tabeli partycjonowanej układ partycji może być inny.
+
+Od wersji 15 stopień szczegółowości jest jeszcze niższy: możliwe jest filtrowanie tylko niektórych kolumn i określonych wierszy.
+
+Szczegółowość widać również w przeprowadzonych operacjach modyfikacji. Równie dobrze można publikować tylko operacje wstawiania, modyfikowania lub usuwania. Domyślnie wszystko jest publikowane.
+
+Kolumna wypełniona wartością `DEFAULT` w punkcie początkowym zostanie zreplikowana identycznie w miejscu docelowym; ale kolumna obliczeniowa (klauzula `GENERATED` z wyrażeniem) zostanie obliczona w punkcie początkowym i docelowym, prawdopodobnie w inny sposób.
+
+Możliwe jest utworzenie publikacji w tabeli, która sama jest replikowana. Zabezpieczenia, aby uniknąć pętli, zostały dodane w PostgreSQL 16+
+
+
+
+
 
 **One requirement of logical replication is that schema, table and columns have the same name on the publisher and the subscriber. So logical replication within the same database is not possible.**
 
