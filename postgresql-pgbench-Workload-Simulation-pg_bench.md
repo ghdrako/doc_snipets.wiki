@@ -1,3 +1,6 @@
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-benchmark-pgbench-dbchaos
+
+
 [pgbench](https://www.postgresql.org/docs/current/pgbench.html) is built in to PostgreSQL.
 
 To start using pgBench, you first need to initialize a test database. This sets up a set of standard test tables with data for benchmarking:
