@@ -158,3 +158,9 @@ Quote strings that contain the delimiter character
 If the quoted string contains the quote character, double the quote character.
 Example if you want to represent two values Fred "wiggle" Smith and one, two, you'd do so as:
 "Fred ""Wiggle"" Smith","one, two"
+
+### Monitoring \copy
+* https://www.postgresql.org/docs/15/progress-reporting.html#COPY-PROGRESS-REPORTING
+```
+select * from pg_stat_progress_copy;
+```
