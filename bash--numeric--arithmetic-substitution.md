@@ -176,6 +176,23 @@ echo "ibase=2;1111" | bc -l # Convert Decimal to Octal
 echo "ibase=2;1111" | bc -l # Convert Binary to Decimal
 echo "ibase=2;obase=8;10" | bc -l # Convert Binary to Octal
 ```
+
+#### Convert from decimal to other number systems
+```
+$ echo "obase=16; ibase=10; 428" | bc
+ 1AC
+```
+The input (ibase)andoutput(obase) bases are specified in advance. Finally the  number, in the input base, is provided. All of this is piped to bc which performs the conversion. Note that the default value for bases, both input and output, is `10`, so the command: `echo “obase=16; 428” | bc` would have the same effect.
+
+ However, the  general format (i.e. specifying both input and output bases) can be used to convert any pair of  number system. 
+```
+$ echo "obase=16; ibase=2; 101010" | bc
+ 2A
+ $ echo "obase=5; ibase=16; C" | bc
+ 22
+```
+
+
 ### awk
 ```
 num1=1.5
