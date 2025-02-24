@@ -4,9 +4,9 @@ The shell allows arithmetic expressions to be evaluated, as one of the
 * the let builtin, or 
 * the -i option to the declare builtin. 
 
-### shell expansions -  double parentheses syntax
+### shell expansions -  double parentheses syntax - arithmetic substitution
 A more modern and convenient way to perform arithmetic operations is using the double parentheses syntax.
-_Arithmetic expansion_ allows the evaluation of an arithmetic expression and the substitution of the result. The format for arithmetic expansion is:
+_Arithmetic expansion(substitution)_ allows the evaluation of an arithmetic expression and the substitution of the result. The format for arithmetic expansion is:
 ```
 $[ expression ]  # w starszych wersjach bash przestarzale np. result=$[ 2000+300 ]
 $(( expression ))
@@ -45,6 +45,21 @@ echo $value
 ((value--))
 echo $value
 # Output: 0
+```
+#### converting any number to decimal
+```
+$ echo $((16#1AC))
+ 428
+$ echo $((0x1AC))
+ 428
+```
+The base is specified as 16# (or 0x) followed immediately by the number to be converted.
+ The result is the decimal value of this hexadecimal number. The same can be done for any
+ base number in order to convert it to decimal. For instance Listing 3.2 shows the conversion of
+ 10101100b to decimal
+```
+$ echo $((2#10101100))
+ 172
 ```
 ## Aritmetics
 ```
