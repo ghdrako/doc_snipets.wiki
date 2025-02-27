@@ -117,8 +117,42 @@ Functions (a body of function) can be changed 100% safely (without any unavailab
  } …
 ```
 
+Podczas tworzenia funkcji, domyślnie właścicielem funkcji staje się użytkownik, który ją tworzy. Możesz jednak zmienić właściciela funkcji podczas jej tworzenia, używając klauzuli OWNER:
+```
+CREATE FUNCTION nazwa_funkcji(args) RETURNS typ AS $$
+BEGIN
+    -- kod funkcji
+END;
+$$ LANGUAGE plpgsql
+OWNER TO nowy_wlasciciel;
+```
+```
+ALTER FUNCTION nazwa_funkcji(args) OWNER TO nowy_wlasciciel;
+GRANT EXECUTE ON FUNCTION nazwa_funkcji(args) TO uzytkownik;
+REVOKE EXECUTE ON FUNCTION nazwa_funkcji(args) FROM uzytkownik;
+```
 
-
+W PostgreSQL funkcje mogą być definiowane z różnymi poziomami bezpieczeństwa:
+* `SECURITY DEFINER`: Funkcja jest wykonywana z uprawnieniami jej właściciela.
+* `SECURITY INVOKER`: Funkcja jest wykonywana z uprawnieniami użytkownika, który ją wywołuje.
+```
+CREATE FUNCTION moja_funkcja() RETURNS void AS $$
+BEGIN
+    -- kod funkcji
+END;
+$$ LANGUAGE plpgsql
+SECURITY DEFINER;
+```
+```
+ALTER FUNCTION nazwa_funkcji(args) SECURITY DEFINER;
+ALTER FUNCTION nazwa_funkcji(args) SECURITY INVOKER;
+```
+Uprawnienia do wykonywania funkcji
+```
+SELECT grantee, routine_name, privilege_type
+FROM information_schema.routine_privileges
+WHERE routine_name = 'nazwa_funkcji';
+```
 
 
 
