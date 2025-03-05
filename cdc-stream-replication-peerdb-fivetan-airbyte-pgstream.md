@@ -45,7 +45,7 @@ https://pg-capture.onrender.com/
 * Postgres change data capture to streams and queues like Kafka, SQS, HTTP endpoints, and more 
 
 
-* pgstream: https://github.com/xataio/pgstream
+
 ### Pg_flo
 * pg_flo: https://github.com/pgflo/pg_flo
 
