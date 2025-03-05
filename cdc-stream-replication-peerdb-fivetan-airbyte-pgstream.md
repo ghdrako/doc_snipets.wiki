@@ -24,6 +24,11 @@ Replicating Postgres data and schema changes to an Elasticsearch compatible stor
 * https://airbyte.com/
 * https://github.com/PacktPublishing/Fundamentals-of-Analytics-Engineering/blob/main/chapter_8/guides/setting_up_airbyte_cloud.md
 
-### Fivetan
-https://www.fivetran.com/
+### Fivetran
+* https://www.fivetran.com/ HVR
 
+### Replicating to ElasticSearch
+* https://pgsync.com/
+
+### Pg-capture
+https://pg-capture.onrender.com/
