@@ -27,7 +27,7 @@ Replicating Postgres data and schema changes to an Elasticsearch compatible stor
 ### Fivetran
 * https://www.fivetran.com/ HVR
 
-### Replicating to ElasticSearch
+### PgSync Replicating to ElasticSearch
 * https://pgsync.com/
 
 ### Pg-capture
