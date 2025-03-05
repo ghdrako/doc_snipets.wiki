@@ -42,3 +42,8 @@ https://pg-capture.onrender.com/
 ### sequin
 * https://github.com/sequinstream/sequin
 * Postgres change data capture to streams and queues like Kafka, SQS, HTTP endpoints, and more 
+
+
+* pgstream: https://github.com/xataio/pgstream
+
+* pg_flo: https://github.com/pgflo/pg_flo
