@@ -32,3 +32,13 @@ Replicating Postgres data and schema changes to an Elasticsearch compatible stor
 
 ### Pg-capture
 https://pg-capture.onrender.com/
+
+### Kuvasz 
+* https://streamer.kuvasz.io/
+
+### redpanda
+* https://github.com/redpanda-data/connect
+
+### sequin
+* https://github.com/sequinstream/sequin
+* Postgres change data capture to streams and queues like Kafka, SQS, HTTP endpoints, and more 
