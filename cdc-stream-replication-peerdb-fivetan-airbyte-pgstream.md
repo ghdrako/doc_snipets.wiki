@@ -46,5 +46,13 @@ https://pg-capture.onrender.com/
 
 
 * pgstream: https://github.com/xataio/pgstream
-
+### Pg_flo
 * pg_flo: https://github.com/pgflo/pg_flo
+
+Key Features
+
+* Real-time Data Streaming - Capture inserts, updates, deletes, and DDL changes in near real-time
+* Fast Initial Loads - Parallel copy of existing data with automatic follow-up continuous replication
+* Powerful Transformations - Filter and transform data on-the-fly ([see rules](https://github.com/pgflo/pg_flo/blob/main/pkg/rules/README.md))
+* Flexible Routing - Route to different tables and remap columns ([see routing](https://github.com/pgflo/pg_flo/blob/main/pkg/routing/README.md))
+* Production Ready - Supports resumable streaming, DDL tracking, and more
