@@ -3,6 +3,11 @@ Modern cloud data warehouses, such as BigQuery, can handle and transform vast am
 This tools  focus on connecting to various data sources to extract data without meddling with its structure. The transformation responsibility is handed over to the data warehouse. Further assisting in this process, tools such as dbt, Dataform, and SQLMesh offer frameworks to help organize and execute data transformations. However, the heavy lifting – the actual data processing – is done by the data warehouse itself.
 
 
+
+
+* https://blog.sqlterritory.com/2018/12/11/5-ways-to-track-database-schema-changes-part-4-ddl-trigger/
+
+
 ### pgcapture - A scalable Netflix DBLog implementation for PostgreSQL 
 * https://github.com/replicase/pgcapture
 
