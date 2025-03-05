@@ -47,7 +47,8 @@ https://pg-capture.onrender.com/
 
 
 ### Pg_flo
-* pg_flo: https://github.com/pgflo/pg_flo
+* https://github.com/pgflo/pg_flo
+* https://www.pgflo.io/
 
 Key Features
 
