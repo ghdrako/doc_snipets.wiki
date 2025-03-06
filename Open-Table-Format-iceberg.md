@@ -1,3 +1,5 @@
+* [/is-apache-iceberg-the-new-hadoop](https://www.dataengineeringweekly.com/p/is-apache-iceberg-the-new-hadoop)
+
 Iceberg Ecosystem
 * query engines (Trino, Spark, Flink), 
 * storage backends (S3, GCS, HDFS), and 
