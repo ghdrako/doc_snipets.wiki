@@ -1,3 +1,12 @@
+Iceberg Ecosystem
+* query engines (Trino, Spark, Flink), 
+* storage backends (S3, GCS, HDFS), and 
+* catalogs (Hive, Glue, Nessie, Polaris, Unity, the REST Catalog, and probably many more..)
+* Managed solutions like Snowflake’s Iceberg tables or Starburst Galaxy reduce operational overhead but can limit flexibility and lead to vendor lock-in.
+* Competing table formats like Delta Lake and Hudi
+* Amazon [S3 Tables](https://estuary.dev/s3-tables-for-apache-iceberg/) - abstracts away the complexities of maintaining Iceberg tables and offers a built-in catalog, although this has a side effect of reduced compatibility with the rest of the ecosystem.
+* [Estuary Flow’s Iceberg connector](https://estuary.dev/destination/s3-iceberg/) is a good example of the table format that can be integrated into real-time streaming projects.
+
 Apache Iceberg is an open-source table format designed for highperformance data lake tables. It provides a robust and flexible foundation for managing large datasets in distributed storage systems such as Hadoop and cloud object stores.
 
 
