@@ -1,5 +1,10 @@
 * https://parquet.apache.org/
 
+
+Optimization
+* how parquet could be better leveraged for efficiency: [https://duckdb.org/2024/03/26/42-parquet-a-zip-bomb-for-the-...](https://duckdb.org/2024/03/26/42-parquet-a-zip-bomb-for-the-big-data-age.html)
+
+
 [Parquet](https://en.wikipedia.org/wiki/Apache_Parquet) is an efficient, binary file format for table data.
 
 Parquet offers several key features and benefits that make it well-suited for large-scale data processing tasks:
