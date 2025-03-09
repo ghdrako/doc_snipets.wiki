@@ -27,3 +27,22 @@ Następnie podajemy:
 * Logujemy się do Oracle Enterprise Manager.
 * Przechodzimy do zakładki Performance → AWR.
 * Wybieramy zakres czasu i generujemy raport.
+
+
+### Analiza raportu AWR pod kątem zapytań SQL
+* A. Top 10 SQL by Elapsed Time - Pokazuje najwolniejsze zapytania pod względem czasu wykonania.
+  * Wartość Elapsed Time (s) wskazuje całkowity czas wykonania SQL.
+  * Executions oznacza liczbę wywołań
+
+* B. Top 10 SQL by CPU Time - pokazuje zapytania, które zużywają najwięcej CPU.
+  * Jeśli jedno zapytanie zajmuje 80% CPU, należy sprawdzić jego plan wykonania i indeksy.
+  *  Możliwe optymalizacje: indeksy, restrukturyzacja zapytania, zmiana algorytmów sortowania.
+
+* C. Top 10 SQL by I/O Wait Time -nPokazuje zapytania z największymi opóźnieniami na operacjach I/O.
+  * Jeśli zapytanie często wykonuje operacje FULL TABLE SCAN, warto dodać indeksy.
+  * Jeśli zapytanie często pobiera duże ilości danych, warto zastosować partycjonowanie tabel.
+
+D. SQL Ordered by Buffer Gets - Pokazuje zapytania zużywające najwięcej operacji odczytu z pamięci (buffer cache).
+  * Jeśli zapytanie często pobiera te same dane, można zastosować caching (Materialized Views, Result Cache).
+  * Jeśli wartości są odczytywane w sposób nieefektywny, warto sprawdzić statystyki tabel i indeksów.
+
