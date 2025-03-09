@@ -1,9 +1,9 @@
-🔹 CPU (Critical Patch Updates) → poprawki bezpieczeństwa, instalowane kwartalnie.
-🔹 PSU (Patch Set Updates) → poprawki błędów + CPU.
-🔹 RU (Release Updates) → pełne aktualizacje z nowymi funkcjonalnościami.
-🔹 OPatch → podstawowe narzędzie do instalacji patchy.
-🔹 Data Patch → aktualizuje zmiany w katalogu SQL po instalacji patcha.
-🔹 Backup i testy przed instalacją są obowiązkowe!
+* CPU (Critical Patch Updates) → poprawki bezpieczeństwa, instalowane kwartalnie.
+* PSU (Patch Set Updates) → poprawki błędów + CPU.
+* RU (Release Updates) → pełne aktualizacje z nowymi funkcjonalnościami.
+* OPatch → podstawowe narzędzie do instalacji patchy.
+* Data Patch → aktualizuje zmiany w katalogu SQL po instalacji patcha.
+* Backup i testy przed instalacją są obowiązkowe!
 
 
 1. Sprawdzenie wersji bazy danych i aktualnego stanu patchy
