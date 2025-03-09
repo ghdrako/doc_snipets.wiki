@@ -53,3 +53,42 @@ W terminalu lub SQL*Plus wykonujemy:
 tkprof orcl_ora_12345.trc output_file.txt sort=execpu
 ```
 Opcja `sort=execpu` oznacza, że wyniki zostaną posortowane według użycia CPU.
+
+
+Struktura raportu TKPROF
+
+Po przetworzeniu pliku .trc otrzymujemy raport zawierający m.in.:
+
+    Czas wykonania SQL (elapsed time, CPU time).
+    Liczbę odczytanych bloków (consistent gets, physical reads).
+    Plan wykonania (Execution Plan).
+
+Przykładowy fragment raportu:
+```
+SELECT emp_name FROM employees WHERE emp_id = :1;
+
+call     count       cpu    elapsed       disk      query    current     rows
+------- ------  -------- ----------  -------- ---------- ----------  -------
+Parse        1      0.01       0.02         0         1         0         0
+Execute      1      0.00       0.01         0         0         1         1
+Fetch        1      0.02       0.03         2        10         0         1
+------- ------  -------- ----------  -------- ---------- ----------  -------
+total        3      0.03       0.06         2        11         1         1
+```
+5. Interpretacja raportu TKPROF
+
+Podstawowe wskaźniki do analizy:
+Parametr | Znaczenie
+-------  | ----------------
+ cpu |  Czas CPU zużyty przez zapytanie.
+ elapsed | Całkowity czas wykonania zapytania.
+ disk | Liczba operacji odczytu z dysku (duża wartość = problem).
+ query | Liczba logicznych odczytów bloków (wysokie wartości mogą wskazywać na potrzebę indeksów).
+ current | Liczba aktualizacji i blokad (wysoka wartość może sugerować konflikt współbieżności).
+ rows | Liczba zwróconych wierszy (jeśli niski wynik przy dużym query, zapytanie jest nieefektywne).
+
+Przykładowe interpretacje:
+
+* Jeśli disk jest wysoki → zapytanie powoduje dużo operacji I/O → można dodać indeksy lub poprawić struktury tabel.
+* Jeśli cpu jest wysoki, a elapsed niski → problemem jest złożoność obliczeniowa zapytania.
+* Jeśli rows jest niski, a query wysoki → zapytanie skanuje zbyt wiele danych bez potrzeby.
