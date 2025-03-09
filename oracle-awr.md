@@ -42,7 +42,7 @@ Następnie podajemy:
   * Jeśli zapytanie często wykonuje operacje FULL TABLE SCAN, warto dodać indeksy.
   * Jeśli zapytanie często pobiera duże ilości danych, warto zastosować partycjonowanie tabel.
 
-D. SQL Ordered by Buffer Gets - Pokazuje zapytania zużywające najwięcej operacji odczytu z pamięci (buffer cache).
+* D. SQL Ordered by Buffer Gets - Pokazuje zapytania zużywające najwięcej operacji odczytu z pamięci (buffer cache).
   * Jeśli zapytanie często pobiera te same dane, można zastosować caching (Materialized Views, Result Cache).
   * Jeśli wartości są odczytywane w sposób nieefektywny, warto sprawdzić statystyki tabel i indeksów.
 
