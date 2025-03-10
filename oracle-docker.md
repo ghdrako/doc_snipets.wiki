@@ -132,7 +132,7 @@ $ cat db.env
 ```
 
 #### Environment Options in Oracle Images
- Oracle’s container image repository has extensive documentation at https://github. com/oracle/docker-images/tree/main/OracleDatabase/SingleInstance, including environment options for customizing database startup and creation. Environment options for customizing Oracle database creation in containers 
+ Oracle’s container image repository has extensive documentation at https://github.com/oracle/docker-images/tree/main/OracleDatabase/SingleInstance, including environment options for customizing database startup and creation. Environment options for customizing Oracle database creation in containers 
 (defaults shown in brackets [])
  * `ORACLE_SID`: The Oracle Database SID [ORCLCDB]
  * `ORACLE_PDB`: The Oracle Database PDB name [ORCLPDB1]
