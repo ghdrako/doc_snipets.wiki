@@ -1,9 +1,8 @@
+The only time for attaching storage to containers is during initial creation, using options in the docker run command. There’s no going back to edit or add it later
 
-
-
-
-Docker offers various strategies to persist the data.
+Docker offers various strategies to persist the data outside image.
 * tmpfs mounts
+* secrets (podman)
 * Bind mounts
 * Volumes
 
@@ -27,30 +26,21 @@ docker inspect docker-tmpfs-test | jq ".[0].HostConfig.Tmpfs"
 
 docker run -it --rm -d --name web -tmpfs /var/log/nginx nginx
 ```
-tmpfs mounts are best for containers that generate data that doesn’t
-need to be persisted and doesn’t have to be written to the container’s
-writable layer.
+tmpfs mounts are best for containers that generate data that doesn’tneed to be persisted and doesn’t have to be written to the container’s writable layer.
 
 Tmpfs mounts are useful for applications that are written to persist a relatively small amount of data, especially sensitive data that you don’t want written to the host filesystem. Because the data is stored in memory, there is a side benefit of faster access.
 
 ### Bind Mounts
-In bind mounts, the file/directory on the host machine is mounted into
-the container. In contrast, when using a Docker volume, a new directory
-is created within Docker’s storage directory on the Docker host and the
-contents of the directory are managed by Docker.
-We specify a bind mount with the ``--volume`` or ``-v`` option and the local filesystem path and container path to use
+Bind mounts map files and directories in containers to files and directories on hosts.
+
+In bind mounts, the file/directory on the host machine is mounted into the container. In contrast, when using a Docker volume, a new directory is created within Docker’s storage directory on the Docker host and the contents of the directory are managed by Docker. We specify a bind mount with the ``--volume`` or ``-v`` option and the local filesystem path and container path to use
 ```
 docker run -it --name bind-mount-container -v $HOME:/host-home ubuntu bash
 docker inspect bind-mount-container | jq ".[0].Mounts"
 
 docker run -it --rm -d --name web -v ~/site-content:/usr/share/nginx/html nginx 
 ```
-Bind mounts are of immense help and are most often used during
-the development phase of an application. By having bind mounts, you
-can prepare the application for production by using the same container
-as production while mounting the source directory as a bind mount. This
-allows developers to have rapid code-test-iterate cycles without requiring
-the need to rebuild the Docker image.
+Bind mounts are of immense help and are most often used during the development phase of an application. By having bind mounts, you can prepare the application for production by using the same container as production while mounting the source directory as a bind mount. This allows developers to have rapid code-test-iterate cycles without requiring the need to rebuild the Docker image.
 
 If the local path directory does not already exist, the Docker runtime will create it. Docker allows you to create bind mounts with **read-only or read-write permissions**. Because the volume is represented as a directory, the application running in the container can put anything that can be represented as a file into the volume - even a database.
 ```
@@ -80,7 +70,7 @@ The advantage of using Docker volumes is that Docker manages the filesystem acce
 
 Docker exposes the Volume API as a series of subcommands. The
 commands are as follows:
-* docker volume create
+* docker volume create 
 * docker volume inspect
 * docker volume ls
 * docker volume prune
