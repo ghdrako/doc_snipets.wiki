@@ -12,12 +12,12 @@ docker search nazwa_obrazu
 The image 19.3.0.0 tag is 3GB, but that’s the compressed download size. The proper size of 
 the 19c image, 7.87GB.
 
- In Oracle database images, database configuration and datafiles are located at /opt/
- oracle/oradata. Mapping this directory to the local machine allows the database to 
+ In Oracle database images, database configuration and datafiles are located at `/opt/
+ oracle/oradata`. Mapping this directory to the local machine allows the database to 
 utilize high-performance storage, external redundancy, and persistence.
 
  On Linux and Linux guests in Windows WSL environments, the target directory on the 
-host must be owned by the oracle user or have permissions that permit the oracle user 
+host must be owned by the `oracle` user or have permissions that permit the oracle user 
 to write the directory.
 
 ```
@@ -32,7 +32,7 @@ docker run ... \-v oradata_ORA19C:/opt/oracle/oradata \
 ```
 
 
-The Docker daemon runs as root so volumes directory will be owned by root
+The Docker daemon runs as `root` so volumes directory will be owned by `root`.
 
 Database Configuration Assistant ran inside the container as the oracle user,10 
 it attempted to write files to directories on the container’s volume. Still, it’s mapped to 
@@ -52,8 +52,8 @@ Precreate directories to be mapped to volumes and set their ownership to `oracle
 
  When a container runs for the first time, a startup script checks to see if a database exists and, 
 if not, creates one based on these values. We can override the defaults to customize the 
-database name with the -e or --env flags, followed by a variable-value pair. For example, 
-“-e ORACLE_SID=TEST -e ORACLE_PDB=TESTPDB” overrides the default database names 
+database name with the `-e` or `--env` flags, followed by a variable-value pair. For example, 
+`-e ORACLE_SID=TEST -e ORACLE_PDB=TESTPDB` overrides the default database names 
 and creates a database called TEST with a pluggable database named TESTPDB
 
 
@@ -132,10 +132,7 @@ $ cat db.env
 ```
 
 #### Environment Options in Oracle Images
- Oracle’s container image repository has extensive documentation at https://github.
- com/oracle/docker-images/tree/main/OracleDatabase/SingleInstance, including 
-environment options for customizing database startup and creation.
- Environment options for customizing Oracle database creation in containers 
+ Oracle’s container image repository has extensive documentation at https://github. com/oracle/docker-images/tree/main/OracleDatabase/SingleInstance, including environment options for customizing database startup and creation. Environment options for customizing Oracle database creation in containers 
 (defaults shown in brackets [])
  * `ORACLE_SID`: The Oracle Database SID [ORCLCDB]
  * `ORACLE_PDB`: The Oracle Database PDB name [ORCLPDB1]
