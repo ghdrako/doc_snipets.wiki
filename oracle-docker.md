@@ -4,6 +4,8 @@ docker login container-registry.oracle.com
 # Docker will ask for a username and password; these are your Oracle SSO credentials.
 # Copy the docker pull command from the registry page and paste it into your shell.
 
+docker search nazwa_obrazu
+
  docker pull container-registry.oracle.com/database/enterprise:19.3.0.0
  docker images
 ```
