@@ -26,6 +26,10 @@ docker volume create oradata
 ```
 docker volume create --opt type=none --opt o=bind --opt device=/oradata/
 ```
+
+Despite the additional effort needed to create the volume and source directory before running containers, **bind-mounted volumes** are the best option for databases. Data on the volumes are accessible from the OS, and we can back up the data using either operating system commands or Docker’s volume management tools.
+
+
 ```
 docker run ... \-v oradata_ORA19C:/opt/oracle/oradata \
  ...
@@ -75,7 +79,9 @@ docker run -d --name MYDB  \
          -e ORACLE_PDB=PDB1 \
          -v $HOME/oradata/mydb/data:/opt/oracle/oradata \
          -v $HOME/oradata/mydb/diag:/opt/oracle/diag \
-         -e ORACLE_SID=ORA1 \-e ORACLE_PDB=PDB1 \-v /oradata/ORCL1:/opt/oracle/oradata \
+         -e ORACLE_SID=ORA1 \
+         -e ORACLE_PDB=PDB1 \
+         -v /oradata/ORCL1:/opt/oracle/oradata \
 ```
 
 When running this command on a Linux system or from a Linux shell on a Windows 
