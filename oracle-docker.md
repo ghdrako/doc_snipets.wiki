@@ -20,6 +20,17 @@ utilize high-performance storage, external redundancy, and persistence.
 host must be owned by the oracle user or have permissions that permit the oracle user 
 to write the directory.
 
+```
+docker volume create oradata
+```
+```
+docker volume create --opt type=none --opt o=bind --opt device=/oradata/
+```
+```
+docker run ... \-v oradata_ORA19C:/opt/oracle/oradata \
+ ...
+```
+
 
 The Docker daemon runs as root so volumes directory will be owned by root
 
