@@ -75,8 +75,21 @@ Recommended method of persisting data stored in containers.Docker volumes are cr
 
 The advantage of using Docker volumes is that Docker manages the filesystem access for containers, which makes it much simpler to enforce capacity and security restrictions on containers.
 
-Docker exposes the Volume API as a series of subcommands. The
-commands are as follows:
+
+#### Wolumen Dockera, który jest powiązany (bind) z katalogiem na hoście 
+```
+docker volume create --opt type=none --opt o=bind --opt device=/oradata
+```
+This volume is visible through Docker’s CLI and uses a directory on the host I can navigate with regular Linux commands
+
+Opcje:
+* `--opt type=none` → Określa typ systemu plików jako "none", co oznacza, że Docker nie używa standardowego systemu plików dla wolumenów.
+* `--opt o=bind` → Mówi Dockerowi, aby używał bind mount, zamiast domyślnego mechanizmu wolumenów.
+* `--opt device=/oradata/` → Wskazuje ścieżkę katalogu na hoście, który ma być powiązany jako wolumen Dockera.
+
+
+
+Docker exposes the Volume API as a series of subcommands. Theccommands are as follows:
 * docker volume create 
 * docker volume inspect
 * docker volume ls
