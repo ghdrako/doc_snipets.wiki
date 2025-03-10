@@ -137,15 +137,15 @@ $ cat db.env
 environment options for customizing database startup and creation.
  Environment options for customizing Oracle database creation in containers 
 (defaults shown in brackets [])
- * ORACLE_SID: The Oracle Database SID [ORCLCDB]
- * ORACLE_PDB: The Oracle Database PDB name [ORCLPDB1]
- * ORACLE_EDITION: The Oracle Database Edition7,8
- * ORACLE_CHARACTERSET: The database character set [AL32UTF8]
- * ORACLE_PWD: The Oracle Database SYS, SYSTEM, and PDB_ADMIN password [randomly generated during database creation]
- * ENABLE_ARCHIVELOG: Enable archive logging [False]
+ * `ORACLE_SID`: The Oracle Database SID [ORCLCDB]
+ * `ORACLE_PDB`: The Oracle Database PDB name [ORCLPDB1]
+ * `ORACLE_EDITION`: The Oracle Database Edition7,8
+ * `ORACLE_CHARACTERSET`: The database character set [AL32UTF8]
+ * `ORACLE_PWD`: The Oracle Database SYS, SYSTEM, and PDB_ADMIN password [randomly generated during database creation]
+ * `ENABLE_ARCHIVELOG`: Enable archive logging [False]
 
  Optional environment options available for managing memory in Oracle database containers.
- * INIT_SGA_SIZE: The total memory, in MB, for the SGA components.
- • INIT_PGA_SIZE: The target aggregate PGA size, in MB.7
- • AUTO_MEM_CALCULATION: Calculates total memory allocation based on the container’s available memory during database creation. When set to false, the total memory allocation is 2GB. This option is ignored when either INIT_SGA_SIZE or INIT_PGA_SIZE are set.
+ * `INIT_SGA_SIZE`: The total memory, in MB, for the SGA components.
+ • `INIT_PGA_SIZE`: The target aggregate PGA size, in MB.7
+ • `AUTO_MEM_CALCULATION`: Calculates total memory allocation based on the container’s available memory during database creation. When set to false, the total memory allocation is 2GB. This option is ignored when either INIT_SGA_SIZE or INIT_PGA_SIZE are set.
 
