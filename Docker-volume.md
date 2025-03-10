@@ -1,3 +1,7 @@
+
+
+
+
 Docker offers various strategies to persist the data.
 * tmpfs mounts
 * Bind mounts
@@ -58,6 +62,15 @@ This might be fine for a single machine deployment, but production deployments t
 
 
 ### Docker Volumes
+Docker Volumes are similar to bind mounts in some regards: each persists data outside the container’s union filesystem. The differences lie in capabilities and management. While bind mounts are directories on the host filesystem, Docker Volumes are Docker objects and must be created ahead of time,5 adding a step to container creation. The default location for Docker Volumes is the host’s private /var/lib/docker area. Using the /var/lib/docker for storage was one of the indictments against union filesystems, though! If volumes use this location, we’re back in the same boat, putting data in a limited destination! But that’s merely the default location. We have the opportunity to create volumes on the local filesystem, just like bind mounts. Volumes can also reference storage beyond the reach of binds, including Object Storage buckets on cloud sources.
+
+ Docker Volumes are objects in the Docker environment, managed through the Docker CLI, primarily the docker volume command.
+
+Volumes created “on the fly” when calling docker run are called anonymous volumes. They’re assigned uniquely generated names, making them more difficult to associate with specific containers. Recommended to use named volumes.
+
+Docker returns an error if you attempt to remove a volume that’s used by any containers—whether or not they’re running. The same isn’t true of manually managed directories!
+
+
 Recommended method of persisting data stored in containers.Docker volumes are created and completly managed by Docker under a specific directory on the host filesystem. 
 * Volumes are easier to back up or transfer than bind mounts.
 * Volumes work on both Linux and Windows containers.
