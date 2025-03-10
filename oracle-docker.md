@@ -144,5 +144,5 @@ $ cat db.env
  Optional environment options available for managing memory in Oracle database containers.
  * `INIT_SGA_SIZE`: The total memory, in MB, for the SGA components.
  * `INIT_PGA_SIZE`: The target aggregate PGA size, in MB.7
- * `AUTO_MEM_CALCULATION`: Calculates total memory allocation based on the container’s available memory during database creation. When set to false, the total memory allocation is 2GB. This option is ignored when either INIT_SGA_SIZE or INIT_PGA_SIZE are set.
+ * `AUTO_MEM_CALCULATION`: Calculates total memory allocation based on the container’s available memory during database creation. When set to false, the total memory allocation is 2GB. This option is ignored when either `INIT_SGA_SIZE` or `INIT_PGA_SIZE` are set.
 
