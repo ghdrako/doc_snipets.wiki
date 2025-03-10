@@ -37,6 +37,14 @@ Precreate directories to be mapped to volumes and set their ownership to `oracle
  sudo chown -R oracle:oinstall $HOME/oradata/MYDB
 ```
 
+ When a container runs for the first time, a startup script checks to see if a database exists and, 
+if not, creates one based on these values. We can override the defaults to customize the 
+database name with the -e or --env flags, followed by a variable-value pair. For example, 
+“-e ORACLE_SID=TEST -e ORACLE_PDB=TESTPDB” overrides the default database names 
+and creates a database called TEST with a pluggable database named TESTPDB
+
+
+
 ```
 docker run -d --name MYDB  \
            -p 10000:1521  \
@@ -55,4 +63,27 @@ WSL host, be sure to create the necessary directories first:
 
 ```
  docker logs -f MYDB
+ #########################
+ DATABASE IS READY TO USE!
+ #########################
+ Datafiles are already patched. Skipping datapatch run.
+ The following output is now a tail of the alert.log:
+ ORCLPDB1(3):
+ ORCLPDB1(3):XDB initialized.
+ 2021-03-01T17:32:38.353181+00:00
+ ALTER SYSTEM SET control_files='/opt/oracle/oradata/MYDB/control01.ctl' 
+SCOPE=SPFILE;
 ```
+#### Access shell 
+```
+docker exec -it ORCL bash
+ sqlplus / as sysdba
+```
+```
+docker exec -it MYDB sqlplus / as sysdb
+```
+#### Inspect env variables
+```
+docker container inspect --format='{{json .Config.Env}}' ORCL | jq
+```
+
