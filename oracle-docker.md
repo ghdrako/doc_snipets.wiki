@@ -70,12 +70,12 @@ docker run -d --name MYDB  \
 
 ```
  docker run -d --name ORCL1 \
- >        --hostname dbhost1 \
- >        -e ORACLE_SID=ORA1 \ 
->         -e ORACLE_PDB=PDB1 \
->         -v $HOME/oradata/mydb/data:/opt/oracle/oradata \
->         -v $HOME/oradata/mydb/diag:/opt/oracle/diag \
->        -e ORACLE_SID=ORA1 \-e ORACLE_PDB=PDB1 \-v /oradata/ORCL1:/opt/oracle/oradata \
+         --hostname dbhost1 \
+         -e ORACLE_SID=ORA1 \ 
+         -e ORACLE_PDB=PDB1 \
+         -v $HOME/oradata/mydb/data:/opt/oracle/oradata \
+         -v $HOME/oradata/mydb/diag:/opt/oracle/diag \
+         -e ORACLE_SID=ORA1 \-e ORACLE_PDB=PDB1 \-v /oradata/ORCL1:/opt/oracle/oradata \
 ```
 
 When running this command on a Linux system or from a Linux shell on a Windows 
