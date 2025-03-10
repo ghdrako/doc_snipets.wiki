@@ -30,7 +30,12 @@ tmpfs mounts are best for containers that generate data that doesn’tneed to be
 
 Tmpfs mounts are useful for applications that are written to persist a relatively small amount of data, especially sensitive data that you don’t want written to the host filesystem. Because the data is stored in memory, there is a side benefit of faster access.
 
-### Bind Mounts
+### Bind Mounts (Podłączanie katalogów z hosta)
+Bind mount pozwala na podłączenie katalogu lub pliku z systemu hosta do kontenera. Używa się go głównie wtedy, gdy kontener wymaga bezpośredniego dostępu do plików na hoście.
+```
+docker run -v /ścieżka/na/hoście:/ścieżka/w/kontenerze -d nazwa_obrazu
+```
+
 Bind mounts map files and directories in containers to files and directories on hosts.
 
 In bind mounts, the file/directory on the host machine is mounted into the container. In contrast, when using a Docker volume, a new directory is created within Docker’s storage directory on the Docker host and the contents of the directory are managed by Docker. We specify a bind mount with the ``--volume`` or ``-v`` option and the local filesystem path and container path to use
@@ -51,7 +56,9 @@ Using bind mounts is not suitable for a production environment since this leads 
 This might be fine for a single machine deployment, but production deployments tend to be spread across multiple hosts. Another concern is the potential security hole that is presented by opening up access from the container to the host filesystem.
 
 
-### Docker Volumes
+### Docker Volumes (Zarządzane wolumeny)
+Wolumeny Dockera są lepszym rozwiązaniem dla przechowywania danych, ponieważ są zarządzane przez Dockera i mogą być współdzielone między kontenerami.
+
 Docker Volumes are similar to bind mounts in some regards: each persists data outside the container’s union filesystem. The differences lie in capabilities and management. While bind mounts are directories on the host filesystem, Docker Volumes are Docker objects and must be created ahead of time,5 adding a step to container creation. The default location for Docker Volumes is the host’s private /var/lib/docker area. Using the /var/lib/docker for storage was one of the indictments against union filesystems, though! If volumes use this location, we’re back in the same boat, putting data in a limited destination! But that’s merely the default location. We have the opportunity to create volumes on the local filesystem, just like bind mounts. Volumes can also reference storage beyond the reach of binds, including Object Storage buckets on cloud sources.
 
  Docker Volumes are objects in the Docker environment, managed through the Docker CLI, primarily the docker volume command.
