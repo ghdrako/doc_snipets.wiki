@@ -1,3 +1,7 @@
+
+![Oracle-Startup-Stages](https://github.com/user-attachments/assets/5f145780-e47b-418e-9d91-ea959ca4b07d)
+
+
 #### NOMOUNT (Tryb wstępny)
 * W tym trybie Oracle startuje instancję (alokuje pamięć, uruchamia procesy), ale nie montuje jeszcze plików bazy danych.
 * Używany głównie do operacji tworzenia nowej bazy danych lub odzyskiwania po awarii.
