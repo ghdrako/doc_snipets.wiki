@@ -57,3 +57,36 @@ STARTUP MOUNT;
 ALTER DATABASE ARCHIVELOG;
 ALTER DATABASE OPEN;
 ```
+### Tryby zamykania bazy danych w Oracle
+#### SHUTDOWN NORMAL
+* Jest to domyślny i najbezpieczniejszy sposób zamykania bazy.
+* Oracle czeka, aż wszyscy użytkownicy wylogują się i dopiero wtedy zamyka bazę.
+* Nie wymaga ponownej recovery (odzyskiwania danych) po ponownym uruchomieniu.
+```
+SHUTDOWN;
+SHUTDOWN NORMAL;
+```
+#### SHUTDOWN TRANSACTIONAL
+* Pozwala dokończyć bieżące transakcje użytkowników, ale blokuje nowe transakcje.
+* Po zakończeniu transakcji użytkownicy są automatycznie wylogowywani.
+* Idealny do zamykania bazy w momencie, gdy nie chcemy przerywać trwających operacji.
+```
+#### SHUTDOWN TRANSACTIONAL;
+SHUTDOWN IMMEDIATE
+* Najczęściej stosowany sposób zamykania bazy w środowisku produkcyjnym.
+* Wszystkie aktywne transakcje są automatycznie wycofywane (ROLLBACK).
+* Wszystkie sesje są natychmiast rozłączane.
+* Nie wymaga recovery podczas ponownego uruchomienia.
+```
+SHUTDOWN IMMEDIATE;
+```
+
+####  SHUTDOWN ABORT
+* Natychmiastowe i wymuszone zamknięcie bazy – Oracle przerywa wszystkie operacje.
+* Nie czeka na zakończenie transakcji – sesje są brutalnie rozłączane.
+* Przy ponownym uruchomieniu wymagane jest recovery (instance recovery).
+```
+SHUTDOWN ABORT;
+```
+
+
