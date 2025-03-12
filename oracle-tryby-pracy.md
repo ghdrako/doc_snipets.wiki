@@ -71,8 +71,9 @@ SHUTDOWN NORMAL;
 * Po zakończeniu transakcji użytkownicy są automatycznie wylogowywani.
 * Idealny do zamykania bazy w momencie, gdy nie chcemy przerywać trwających operacji.
 ```
-#### SHUTDOWN TRANSACTIONAL;
-SHUTDOWN IMMEDIATE
+SHUTDOWN TRANSACTIONAL;
+```
+#### SHUTDOWN IMMEDIATE
 * Najczęściej stosowany sposób zamykania bazy w środowisku produkcyjnym.
 * Wszystkie aktywne transakcje są automatycznie wycofywane (ROLLBACK).
 * Wszystkie sesje są natychmiast rozłączane.
