@@ -8,4 +8,4 @@ Różnica między datami | DATEDIFF(DAY, '2023-01-01', '2023-01-10') → 9 | (TO
 Formatowanie daty | FORMAT(GETDATE(), 'yyyy-MM-dd') | TO_CHAR(SYSDATE, 'YYYY-MM-DD') | TO_CHAR(NOW(), 'YYYY-MM-DD')
 GROUP_CONCAT | STRING_AGG(column, ',') | LISTAGG(column, ',') | STRING_AGG(column, ',')
 Generowanie GUID | NEWID() | SYS_GUID() | gen_random_uuid() (wymaga rozszerzenia pgcrypto)
-Kopia tabeli |  | CAST | CAST | `SELECT * INTO NewTable FROM ExistingTable WHERE Condition;`
+Kopia tabeli | CAST | CAST | `SELECT * INTO NewTable FROM ExistingTable WHERE Condition;`
