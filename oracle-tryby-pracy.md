@@ -1,5 +1,6 @@
 
-![Oracle-Startup-Stages](https://github.com/user-attachments/assets/5f145780-e47b-418e-9d91-ea959ca4b07d)
+![1591815948884](https://github.com/user-attachments/assets/4c87d02d-7b0b-4f7f-8639-24d295ba5eac)
+
 
 
 #### NOMOUNT (Tryb wstępny)
