@@ -139,6 +139,11 @@ Select name
    and date < date :'beginning' 
        + :months * interval '1 month';
 ```
+
+#### Wyciagnieniec dnia
+✅ EXTRACT(DAY FROM ...) → zwraca INTEGER (np. 11)
+✅ DATE_PART('day', ...) → zwraca FLOAT (11.0)
+✅ TO_CHAR(..., 'DD') → zwraca TEXT ('11' lub '01' dla pojedynczych cyfr)
 #### Java jdbc exeute analyze
 ```
 final Statement st2 = connection.createStatement();
