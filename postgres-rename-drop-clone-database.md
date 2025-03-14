@@ -2,6 +2,7 @@
 /* DISABLE NEW CONNECTIONS */
 ALTER DATABASE <SOURCE_DB> WITH ALLOW_CONNECTIONS false;
 -- or ALTER DATABASE moja_baza CONNECTION LIMIT 0;
+
 /* KILL ALL EXISTING CONNECTION FROM ORIGINAL DB (sourcedb)*/
 SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity 
 WHERE pg_stat_activity.datname = 'SOURCE_DB' AND pid <> pg_backend_pid();
@@ -11,8 +12,6 @@ WHERE pg_stat_activity.datname = 'SOURCE_DB' AND pid <> pg_backend_pid();
 
 /* ENABLE NEW CONNECTIONS */
 ALTER DATABASE <SOURCE_DB> WITH ALLOW_CONNECTIONS true;
-
-
 ```
 #### Rename database
 ```
