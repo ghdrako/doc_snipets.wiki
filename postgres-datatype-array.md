@@ -33,7 +33,7 @@ INSERT INTO students (id, name, age, home_coordinates) VALUES (1, 'John', 15, AR
 INSERT INTO students (id, name, age, home_coordinates) VALUES (1, 'John', 15, {40.7, 74.0});
 ```
 
-#### Update
+#### Update Remove Append Preppend
 * UPDATE statement can be used to remove element(s) from the array. To remove the value 74.0 from the array
 ```
 UPDATE students SET home_coordinates = array_remove(home_coordinates, 74.0);
