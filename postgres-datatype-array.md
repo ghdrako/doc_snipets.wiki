@@ -40,7 +40,7 @@ UPDATE students SET home_coordinates = array_remove(home_coordinates, 74.0);
 ```
 UPDATE students SET home_coordinates = home_coordinates || ARRAY[80.0];
 ```
-#### Quering ad displaying data
+#### Quering and displaying data
 
 ```
 SELECT home_coordinates[1] FROM students;
