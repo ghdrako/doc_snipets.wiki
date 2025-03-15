@@ -73,6 +73,12 @@ total_coordinates
 2
 
 ```
+
+### Indexing
+It is possible to establish indexes on array columns in PostgreSQL. Gist (Generalized Search Tree) or GIN (Generalized Inverted Index) methods can be used to specify indexes on array columns.
+
+
+
 ```
 regexp_matches(message, '(#[^ ,]+)', 'g') as match
 ```
