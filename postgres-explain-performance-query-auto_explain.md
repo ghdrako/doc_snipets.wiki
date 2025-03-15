@@ -133,6 +133,13 @@ When you execute a query with EXPLAIN ANALYZE, PostgreSQL generates an execution
 * Actual Execution Times: The actual time spent executing each operation during query execution.
 * Statistics: Information about the number of rows processed, memory usage, and other relevant metrics.
 
+
+
+
+![obraz](https://github.com/user-attachments/assets/3a328706-eba1-4664-9eee-3c536e35263b)
+
+
+
 Common Output Columns
 * Node Type: Describes the type of operation (e.g., Seq Scan, Index Scan, Hash Join).
 * Relation Name: The name of the table or index being accessed.
