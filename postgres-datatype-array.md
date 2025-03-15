@@ -42,6 +42,16 @@ UPDATE students SET home_coordinates = array_remove(home_coordinates, 74.0);
 ```
 UPDATE students SET home_coordinates = home_coordinates || ARRAY[80.0];
 ```
+```
+-- update arrays 
+UPDATE  shopping_cart SET products = ARRAY['product_a','product_b','product_e'] WHERE  cart_id = 1;
+UPDATE  shopping_cart SET products[1] = 'product_f' WHERE cart_id = 2;
+```
+
+
+
+
+
 #### Quering and displaying data
 
 ```
