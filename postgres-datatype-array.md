@@ -6,6 +6,8 @@ PostgreSQL has built-in support for arrays with ability to process array element
 
 Arrays can be used to denormalize data and avoid lookup tables. A good rule of thumb for using them that way is that you mostly use the array as a whole, even if you might at times search for elements in the array. Heavier processing is going to be more complex than a lookup table.
 
+#### Creating
+
 A classic example of a good use case for PostgreSQL arrays is user-defined tags.
 ```
 create table hashtag 
@@ -19,6 +21,20 @@ create table hashtag
  );
 
 ```
+#### Inserting
+* [Using ARRAY constructor](https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-ARRAY-CONSTRUCTORS)
+```
+INSERT INTO students (id, name, age, home_coordinates) VALUES (1, 'John', 15, ARRAY[40.7, 74.0]);
+```
+* Directly inserting values
+```
+INSERT INTO students (id, name, age, home_coordinates) VALUES (1, 'John', 15, {40.7, 74.0});
+```
+
+
+
+
+
 ```
 regexp_matches(message, '(#[^ ,]+)', 'g') as match
 ```
