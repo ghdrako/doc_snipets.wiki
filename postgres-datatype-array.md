@@ -38,12 +38,19 @@ INSERT INTO students (id, name, age, home_coordinates) VALUES (1, 'John', 15, {4
 ```
 UPDATE students SET home_coordinates = array_remove(home_coordinates, 74.0);
 ```
-* Wppend data to the array. To add the value 80.0 at the end of home_coordinates array:
+* Append data to the array. To add the value 80.0 at the end of home_coordinates array:
 ```
 UPDATE students SET home_coordinates = home_coordinates || ARRAY[80.0];
 ```
+To append or prepend (inserting before the current values) an array you can use the `ARRAY_APPEND` and `ARRAY_PREPEND` functions accordingly.
 ```
--- update arrays 
+-- update by appending and prepending
+UPDATE  shopping_cart SET  products = ARRAY_APPEND(products, 'product_x') WHERE  cart_id = 1;
+UPDATE   shopping_cart SET  products = ARRAY_PREPEND('product_x', products) WHERE  cart_id = 2;
+```
+
+* update arrays
+``` 
 UPDATE  shopping_cart SET products = ARRAY['product_a','product_b','product_e'] WHERE  cart_id = 1;
 UPDATE  shopping_cart SET products[1] = 'product_f' WHERE cart_id = 2;
 ```
