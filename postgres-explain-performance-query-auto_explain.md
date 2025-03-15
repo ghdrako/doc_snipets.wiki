@@ -152,9 +152,16 @@ Node start with an arrow (->) except first one node (highest) called root
 
 Node types
 * Sequential Scan (Seq Scan) - full table scan
+![obraz](https://github.com/user-attachments/assets/aa0ac6a2-e568-4ba8-a0fb-b75002ae49e4)
+
 * Index Scan (Index Only Scan) - Indicates an index lookup
+![obraz](https://github.com/user-attachments/assets/4d8236bc-b1c6-4ef1-b733-0bb3c3505d1b)
+
 
 Bitmap Index Scan first, means it will scan the index first and form a bitmap of which pages need to be pulled data from that will happen in the upper level (Bitmap Heap Scan).Bitmap Heap Scan it means instead of looking for the entire disk, it will only look through the bitmap disk. The result is mapped in memory based on the result of the Bitmap Index Scan. 
+
+![obraz](https://github.com/user-attachments/assets/efa73249-c2c3-4e77-88a9-c4fb068e1994)
+
 
 The Bitmap Index Scan happens when the result set will have a high selectivity rate with respect to the search conditions (i.e., there is a high percentage of rows that satisfy the search criteria). In this case, the planner will plan to scan the entire index, forming a bitmap of which pages on disk to pull the data out from (which happens during the Bitmap Heap Scan step). This is better than a Sequential Scan because it only scans the relevant pages on disk, skipping the pages that it knows relevant data does not exist. Depending on the statistics available to the optimizer, it may not be advantageous to do an Index Scan or an Index-Only Scan, but it is still better than a Sequential Scan.
 
