@@ -31,10 +31,48 @@ INSERT INTO students (id, name, age, home_coordinates) VALUES (1, 'John', 15, AR
 INSERT INTO students (id, name, age, home_coordinates) VALUES (1, 'John', 15, {40.7, 74.0});
 ```
 
+#### Update
+* UPDATE statement can be used to remove element(s) from the array. To remove the value 74.0 from the array
+```
+UPDATE students SET home_coordinates = array_remove(home_coordinates, 74.0);
+```
+* Wppend data to the array. To add the value 80.0 at the end of home_coordinates array:
+```
+UPDATE students SET home_coordinates = home_coordinates || ARRAY[80.0];
+```
+#### Quering ad displaying data
 
+```
+SELECT home_coordinates[1] FROM students;
+```
+Display the whole row where the latitude or longitude of a home is above 40 degrees
+```
+SELECT * FROM students WHERE 40 < ANY (home_coordinates);
+```
 
+#### [Array functions](https://www.postgresql.org/docs/current/functions-array.html)
+* array_cat function concatenates or merges multiple arrays and returns the merged array:
+```
+SELECT array_cat(array[1, 2], array[3, 4]);
+array_cat
+----------
+{1,2,3,4}
+```
+* array_dims function returns the dimensions of an array:
+```
+SELECT array_dims(array[[1, 2, 3], [4, 5, 6]]);
+array_cat
+----------
+[1:2][1:3]
+```
+* array_length function returns the length of an array:
+```
+SELECT array_length(home_coordinates, 1) AS total_coordinates FROM students;
+total_coordinates
+-----------------
+2
 
-
+```
 ```
 regexp_matches(message, '(#[^ ,]+)', 'g') as match
 ```
