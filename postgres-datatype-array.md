@@ -6,6 +6,8 @@ PostgreSQL has built-in support for arrays with ability to process array element
 
 Arrays can be used to denormalize data and avoid lookup tables. A good rule of thumb for using them that way is that you mostly use the array as a whole, even if you might at times search for elements in the array. Heavier processing is going to be more complex than a lookup table.
 
+Indexing in PostgreSQL arrays starts at one, not at zero, which may differ from what you are used to in other programming languages.
+
 #### Creating
 
 A classic example of a good use case for PostgreSQL arrays is user-defined tags.
@@ -43,12 +45,48 @@ UPDATE students SET home_coordinates = home_coordinates || ARRAY[80.0];
 #### Quering and displaying data
 
 ```
-SELECT home_coordinates[1] FROM students;
+SELECT home_coordinates[1] FROM students; # First element in array - index start from 1 not 0!!!
 ```
+
+* ANY - spawdzenie czy element wystepuje w tablicy
 Display the whole row where the latitude or longitude of a home is above 40 degrees
 ```
 SELECT * FROM students WHERE 40 < ANY (home_coordinates);
 ```
+```
+-- return if  product in array
+SELECT cart_id,  products FROM shopping_cart WHERE 'product_c' = ANY (products);
+```
+
+##### Contains Operator @>
+```
+SELECT cart_id, products FROM shopping_cart WHERE products  @> ARRAY['product_a', 'product_b'];
+```
+##### Slicing
+Slices work with the `[start:end]`-syntax. Array item access through slicing for all rows with more than two array elements.
+```
+-- return slice of array
+SELECT
+  cart_id,
+  products [1:2] AS first_two_products
+FROM
+  shopping_cart
+WHERE
+  CARDINALITY(products) > 2;
+```
+
+##### Cardinality - Num element in array
+CARDINALITY keyword. This will return the number of items in the array as an integer.
+```
+-- return length of array
+SELECT
+  cart_id,
+  CARDINALITY(products) AS num_products
+FROM
+  shopping_cart;
+```
+
+
 
 #### [Array functions](https://www.postgresql.org/docs/current/functions-array.html)
 * array_cat function concatenates or merges multiple arrays and returns the merged array:
