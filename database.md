@@ -8,6 +8,14 @@
 #### Build
 * https://blog.sylver.dev/series/build-your-sqlite
 * https://build-your-own.org/database/
+* https://handmade.network/p/76/let-s-build-a-simple-database/
+* https://cstack.github.io/db_tutorial/
+* https://adambcomer.com/blog/simple-database/motivation-design/
+* https://medium.com/@nick-stambaugh/part-1-writing-a-custom-database-in-c-from-scratch-b76e2fa095af
+Pavlo's CMU intro db course's labs are actually based on sqlite:
+* https://youtu.be/vyVGm_2iFwU
+* https://15445.courses.cs.cmu.edu/fall2018/
+* https://github.com/Nov11/15-445
 
 #### Ranking:
 * https://db-engines.com/en/ranking
