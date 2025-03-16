@@ -17,7 +17,7 @@ Pavlo's CMU intro db course's labs are actually based on sqlite:
 * https://15445.courses.cs.cmu.edu/fall2018/
 * https://github.com/Nov11/15-445
 * https://github.com/miluchen/Database-Development
-
+* https://github.com/sqlite/sqlite
 #### Ranking:
 * https://db-engines.com/en/ranking
 
