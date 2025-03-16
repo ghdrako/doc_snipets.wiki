@@ -150,7 +150,13 @@ Common Output Columns
 
 Node start with an arrow (->) except first one node (highest) called root
 
-Node types
+##### Node types
+Type of scans
+1. Sequencial scan
+2. Index scan
+3. Bitmap heap scan
+
+
 * Sequential Scan (Seq Scan) - full table scan
 ![obraz](https://github.com/user-attachments/assets/aa0ac6a2-e568-4ba8-a0fb-b75002ae49e4)
 
