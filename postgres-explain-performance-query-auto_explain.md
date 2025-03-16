@@ -189,4 +189,5 @@ Type of joins
 ![obraz](https://github.com/user-attachments/assets/13c78d18-368e-488c-8926-aec475e0d6cd)
 index in inner table must exist
 ![obraz](https://github.com/user-attachments/assets/711ff154-b0b2-498f-9ac2-30887c273dda)
+![obraz](https://github.com/user-attachments/assets/a58bbb0a-4c0f-4567-ba1f-f31dab999fd1)
 
