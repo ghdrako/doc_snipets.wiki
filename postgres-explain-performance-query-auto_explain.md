@@ -128,10 +128,10 @@ session_preload_libraries = 'auto_explain';
 
 #### EXPLAIN Output
 When you execute a query with EXPLAIN ANALYZE, PostgreSQL generates an execution plan that consists of several components:
-* Plan Tree: The execution plan is represented as a tree structure. Each node in the tree corresponds to an operation (e.g., scan, join, filter) performed during query execution.
-* Cost Estimates: PostgreSQL estimates the cost of each operation based on factors like I/O, CPU, and memory usage.
-* Actual Execution Times: The actual time spent executing each operation during query execution.
-* Statistics: Information about the number of rows processed, memory usage, and other relevant metrics.
+* **Plan Tree**: The execution plan is represented as a tree structure. Each node in the tree corresponds to an operation (e.g., scan, join, filter) performed during query execution.
+* **Cost Estimates**: PostgreSQL estimates the cost of each operation based on factors like I/O, CPU, and memory usage.
+* **Actual Execution Times**: The actual time spent executing each operation during query execution.
+* **Statistics**: Information about the number of rows processed, memory usage, and other relevant metrics.
 
 
 
@@ -141,12 +141,12 @@ When you execute a query with EXPLAIN ANALYZE, PostgreSQL generates an execution
 
 
 Common Output Columns
-* Node Type: Describes the type of operation (e.g., Seq Scan, Index Scan, Hash Join).
-* Relation Name: The name of the table or index being accessed.
-* Startup Cost: The estimated cost before starting the operation.
-* Total Cost: The total estimated cost for the entire query.
-* Actual Rows: The actual number of rows processed.
-* Actual Time: The actual time spent executing the operation.
+* **Node Type**: Describes the type of operation (e.g., Seq Scan, Index Scan, Hash Join).
+* **Relation Name**: The name of the table or index being accessed.
+* **Startup Cost**: The estimated cost before starting the operation.
+* **Total Cost**: The total estimated cost for the entire query.
+* **Actual Rows**: The actual number of rows processed.
+* **Actual Time**: The actual time spent executing the operation.
 
 Node start with an arrow (->) except first one node (highest) called root
 
