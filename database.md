@@ -17,7 +17,15 @@ Pavlo's CMU intro db course's labs are actually based on sqlite:
 * https://15445.courses.cs.cmu.edu/fall2018/
 * https://github.com/Nov11/15-445
 * https://github.com/miluchen/Database-Development
+
 * https://github.com/sqlite/sqlite
+
+* with Rust https://github.com/jamolnng/corncrib
+
+ He is making a database from the ground up in modern C++ using TDD and good practices for carrying on the project. His roadmap covers a lot of really interesting things about SQL and No-SQL databases. He is on the third video of the series.
+
+* https://www.youtube.com/user/adamfowleruk/videos
+* https://github.com/adamfowleruk/groundupdb 
 #### Ranking:
 * https://db-engines.com/en/ranking
 
