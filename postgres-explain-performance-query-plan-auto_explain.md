@@ -1,5 +1,9 @@
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-execution-plan
 
+* https://momjian.us/main/writings/pgsql/optimizer.pdf
+* https://momjian.us/main/writings/pgsql/beyond.pdf
+
+
 #### Description
 * https://www.pgmustard.com/docs/explain
 * https://pganalyze.com/docs/explain/setup/google_cloud_sql/01_auto_explain_check
