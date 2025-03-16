@@ -163,6 +163,9 @@ Type of scans
 * Index Scan (Index Only Scan) - Indicates an index lookup
 ![obraz](https://github.com/user-attachments/assets/4d8236bc-b1c6-4ef1-b733-0bb3c3505d1b)
 
+![obraz](https://github.com/user-attachments/assets/18d2fad2-4009-4dcd-b678-5b31f0669763)
+![obraz](https://github.com/user-attachments/assets/b6cb3373-cbc8-4760-97ef-9a0bfce5d11e)
+
 
 **Bitmap Index Scan** first, means it will scan the index first and form a bitmap of which pages need to be pulled data from that will happen in the upper level (Bitmap Heap Scan).**Bitmap Heap Scan** it means instead of looking for the entire disk, it will only look through the bitmap disk. The result is mapped in memory based on the result of the Bitmap Index Scan. 
 
@@ -172,3 +175,18 @@ Type of scans
 The **Bitmap Index Scan** happens when the result set will have a high selectivity rate with respect to the search conditions (i.e., there is a high percentage of rows that satisfy the search criteria). In this case, the planner will plan to scan the entire index, forming a bitmap of which pages on disk to pull the data out from (which happens during the Bitmap Heap Scan step). This is better than a Sequential Scan because it only scans the relevant pages on disk, skipping the pages that it knows relevant data does not exist. Depending on the statistics available to the optimizer, it may not be advantageous to do an Index Scan or an Index-Only Scan, but it is still better than a Sequential Scan.
 
 **Index-Only Scan** is a scan of the index that will pull the relevant data without having to visit the actual table. This is because the relevant data is already in the index.
+
+
+Type of joins
+* nested loop
+  * with iner sequence scan
+  * with inner index scan
+* [hash join](https://stormatics.tech/blogs/understanding-hash-aggregates-and-hash-joins-in-postgresql)
+* merge join
+
+
+![obraz](https://github.com/user-attachments/assets/4ea1e4a7-5689-4071-93c8-e9e92af4a3d5)
+![obraz](https://github.com/user-attachments/assets/13c78d18-368e-488c-8926-aec475e0d6cd)
+index in inner table must exist
+![obraz](https://github.com/user-attachments/assets/711ff154-b0b2-498f-9ac2-30887c273dda)
+
