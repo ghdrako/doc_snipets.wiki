@@ -223,3 +223,10 @@ Syntax:
 * Au is the authentication method, either ECDSA or RSA. If both key exchange and authentication use the same method, such as RSA, it only appears once.
 * Enc gives the symmetric encryption plus the mode of operation, one of CBC, CCM, CCM_8, or GCM.
 * The MAC, or Message Authentication Code, is one of SHA, SHA256, or SHA384
+
+#### Popularne narzędzia proxy do analizy HTTP(S)
+* mitmproxy – Interaktywne narzędzie CLI do przechwytywania i modyfikowania ruchu HTTP(S). Bardzo popularne w testach bezpieczeństwa.
+* Charles Proxy – Narzędzie z interfejsem graficznym, często używane przez programistów mobilnych do debugowania ruchu sieciowego aplikacji.
+* ZAP (OWASP Zed Attack Proxy) – Automatyczne i interaktywne narzędzie do testowania bezpieczeństwa aplikacji webowych.
+* Burp Suite – Bardzo zaawansowane narzędzie używane przez pentesterów do testowania aplikacji pod kątem luk w zabezpieczeniach.
+* Fiddler – Narzędzie do debugowania ruchu HTTP, często stosowane w środowisku Windows.
