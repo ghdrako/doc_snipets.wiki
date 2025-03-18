@@ -153,6 +153,11 @@ $ cat db.env
  * `AUTO_MEM_CALCULATION`: Calculates total memory allocation based on the container’s available memory during database creation. When set to false, the total memory allocation is 2GB. This option is ignored when either `INIT_SGA_SIZE` or `INIT_PGA_SIZE` are set.
 
 ### Using
+To perform operations on the database that require the restart of the database, use the maintenance shutdown/startup scripts, `/home/oracle/shutDown.sh` and `/home/oracle/startUp.sh` instead of issuing `shutdown immediate` and `startup` commands respectively as the latter would lead to exiting of the container.
+
+
+
+
 ```
 sqlplus / as sysdba;
 $ startup force nomount;
