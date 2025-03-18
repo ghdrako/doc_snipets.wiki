@@ -2,6 +2,8 @@
 
 ```
 docker pull mcr.microsoft.com/mssql/server:2022-latest
+```
+```
 sudo docker run \
    -e 'ACCEPT_EULA=Y' \
    -e 'MSSQL_SA_PASSWORD=<password>' \
@@ -9,6 +11,16 @@ sudo docker run \
    -v sql1data:/var/opt/mssql \
    -d mcr.microsoft.com/mssql/server:2022-latest
 ```
+
+```
+docker run -e 'ACCEPT_EULA=Y' -e 'MSSQL_SA_PASSWORD=<password>' \
+-p 1433:1433 \
+-v <host directory>/data:/var/opt/mssql/data \
+-v <host directory>/log:/var/opt/mssql/log \
+-v <host directory>/secrets:/var/opt/mssql/secrets \
+-d mcr.microsoft.com/mssql/server:2022-latest
+```
+
 
 
 ```
