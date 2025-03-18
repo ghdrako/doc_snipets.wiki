@@ -1,3 +1,17 @@
+* W HTTP/1.1 i HTTP/2 szyfrowanie TLS działa na poziomie warstwy aplikacji, czyli jest dodawane do TCP.
+  * TLS (SSL) dodaje warstwę szyfrowania na TCP, zabezpieczając komunikację.
+  * Handshake TLS wprowadza dodatkowe opóźnienia, ponieważ wymaga kilku wymian pakietów przed nawiązaniem bezpiecznego połączeni
+  * Head-of-line blocking – jeśli jeden pakiet TCP zostanie zgubiony, cała kolejka czeka na jego retransmisję.
+* W HTTP/3 QUIC zastępuje TCP i ma szyfrowanie TLS wbudowane bezpośrednio w transport, czyli niżej w stosie sieciowym.
+  * QUIC zastępuje TCP i już ma wbudowane TLS 1.3, co oznacza, że szyfrowanie odbywa się w warstwie transportowej.
+  * TLS jest częścią protokołu QUIC – nie ma osobnej warstwy, co eliminuje dodatkowe wymiany handshake.
+  * Szybsze nawiązywanie połączeń – mniej kroków w negocjacji, dzięki czemu połączenie może być natychmiast ponownie użyte.
+  * Brak head-of-line blocking – QUIC korzysta z multipleksowania strumieni, co oznacza, że jeden zgubiony pakiet nie blokuje innych (w TCP tak się dzieje).
+  * Każdy pakiet jest zaszyfrowany – Wireshark i inne narzędzia nie mogą łatwo przechwycić ruchu QUIC, ponieważ nagłówki są szyfrowane.
+
+
+
+
 TLS is a generic protocol for wrapping individual TCP/IP connections. Where solutions like IPSec can tunnel and encrypt all traffic between two IP addresses, TLS encrypts only a single connection.
 
 
