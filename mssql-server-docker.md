@@ -38,3 +38,5 @@ docker run \
    mcr.microsoft.com/mssql/server:2019-latest
 
 ```
+
+z klienta wylaczyc weryfikacje certyfikatow
