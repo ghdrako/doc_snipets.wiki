@@ -4,8 +4,9 @@
 
 * connections.xml - encrypted password
   * C:\Users\<USER>\AppData\Roaming\SQL Developer\
+  * C:\Users\<user_name>\AppData\Roaming\"SQL Developer"\system18.1.0.095.1630\o.jdeveloper.db.connection
 * product-preferences.xml - (db.system.id)
-  * C:\Users\<user_name>\AppData\Roaming\SQLDeveloper\system18.1.0.095.1630\o.sqldeveloper\
+  * C:\Users\<user_name>\AppData\Roaming\"SQL Developer"\system18.1.0.095.1630\o.sqldeveloper\
 
 
 
