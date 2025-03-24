@@ -1,4 +1,7 @@
 Architektura
+* https://cloud.google.com/compute/docs/machine-resource
+* https://cloud.google.com/compute/docs/general-purpose-machines
+
 
 Rodzina | CPU | Cena | Wydajność | Idealne zastosowania
 -- | -- | -- | -- | --
