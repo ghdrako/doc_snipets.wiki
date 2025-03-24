@@ -1,5 +1,6 @@
 Architektura
 * https://cloud.google.com/compute/docs/machine-resource
+* https://cloud.google.com/compute/docs/coremark-scores-of-vm-instances
 * https://cloud.google.com/compute/docs/general-purpose-machines
 
 
