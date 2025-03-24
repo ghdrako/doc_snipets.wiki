@@ -3,8 +3,9 @@
 * https://abskmj.github.io/sqldev-pw-decryptor/
 
 * connections.xml - encrypted password
+  * C:\Users\<USER>\AppData\Roaming\SQL Developer\
 * product-preferences.xml - (db.system.id)
-  * C:\Users\<user_name>\AppData\Roaming\SQLDeveloper\system18.1.0.095.1630\o.sqldeveloper
+  * C:\Users\<user_name>\AppData\Roaming\SQLDeveloper\system18.1.0.095.1630\o.sqldeveloper\
 
 
 
