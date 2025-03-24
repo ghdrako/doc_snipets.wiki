@@ -2,7 +2,8 @@
 #### Dozyskanie hasel
 * https://abskmj.github.io/sqldev-pw-decryptor/
 connections.xml - encrypted password
-product-preferences.xml - system id
+product-preferences.xml - system id 
+(C:\Users\<user_name>\AppData\Roaming\SQLDeveloper\system18.1.0.095.1630\o.sqldeveloper
 
 
 
