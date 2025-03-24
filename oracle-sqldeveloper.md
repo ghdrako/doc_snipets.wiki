@@ -1,3 +1,11 @@
+
+#### Dozyskanie hasel
+* https://abskmj.github.io/sqldev-pw-decryptor/
+connections.xml - encrypted password
+product-preferences.xml - system id
+
+
+
 #### Porownanie planow wykonaia
 * F10 - wyswietl plan
 * czerwona szpilka - pin
