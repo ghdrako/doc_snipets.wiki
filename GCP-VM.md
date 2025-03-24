@@ -1,3 +1,20 @@
+Architektura
+
+Rodzina | CPU | Cena | Wydajność | Idealne zastosowania
+-- | -- | -- | -- | --
+E2 | Intel/AMD (automatycznie) | $ | 🌗 średnia | uniwersalne, tanie
+N2 | Intel Cascade Lake | $$ | 🌕 dobra | web, app servers
+N2D | AMD EPYC Rome | $$ | 🌕 dobra | wydajne CPU, więcej RAM
+C2 | Intel Cascade Lake | $$$ | 🌕🌕 bardzo wysoka | CPU-intensive
+C3 | Intel Sapphire Rapids | $$$$ | 🌕🌕🌕 top | najnowsze, HPC
+T2A | ARM (Ampere Altra) | $ | 🌗-🌕 | tanie, lekkie, skalowalne
+M3 | Intel Ice Lake | $$$$ | 🌕🌕🌕 | maszyny z dużą ilością RAM
+
+
+
+
+
+
 Resource:
 * https://www.youtube.com/watch?v=xTiyKYZJ3c0
 Feature: 
