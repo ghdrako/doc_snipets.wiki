@@ -14,6 +14,12 @@ M3 | Intel Ice Lake | $$$$ | 🌕🌕🌕 | maszyny z dużą ilością RAM
 
 
 
+Jeśli zależy Ci na kosztach i skalowalności, rozważ też:
+* Preemptible/Spot VMs (tańsze nawet o 80%)
+* Autoscaling z Managed Instance Groups
+* ARM (T2A) – np. serwisy webowe, kontenery
+
+
 
 Resource:
 * https://www.youtube.com/watch?v=xTiyKYZJ3c0
