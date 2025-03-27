@@ -1,8 +1,21 @@
 ```
 select * from v$session_longops where time_remaining > 0;
+
+
+#### V$SQL_MONITOR
+* Ile rzeczywiście przetworzył wierszy (ROWS_PROCESSED)
+* Ile czasów i zasobów już zużyto
+* Jakie operacje (np. INSERT, TABLE ACCESS FULL) są aktywne
+```
 SELECT * FROM v$sql_monitor WHERE status = 'EXECUTING'; -- dla Enterprise Edition wersji 11g (z opcją monitoring) i pełniej od 12c+
 ```
 * ROWS_PROCESSED - ile rekordow przetworzyl
+
+#### V$SQL_PLAN_MONITOR - wiecej szczegolow na poziomie kroków w planie zapytania
+
+* sofar – ile już zrobiono
+* totalwork – ile Oracle oszacował jako całość
+* percent_done – ile % już wykonano
 
 
 -- ile zostalo do zakoczenia 
@@ -19,9 +32,6 @@ FROM v$sql_plan_monitor
 WHERE status = 'EXECUTING';
 ```
 
-* sofar – ile już zrobiono
-* totalwork – ile Oracle oszacował jako całość
-* percent_done – ile % już wykonano
 
 Oracle nie zawsze wypełnia totalwork – tylko dla niektórych typów operacji (np. TABLE SCAN, INSERT, HASH JOIN).
 
