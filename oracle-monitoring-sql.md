@@ -1,4 +1,4 @@
-#### V$SESSSION_LONGOPS
+#### `V$SESSSION_LONGOPS`
 
 ```
 select * from v$session_longops where time_remaining > 0;
