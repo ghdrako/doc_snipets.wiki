@@ -1,6 +1,8 @@
+#### V$SESSSION_LONGOPS
+
 ```
 select * from v$session_longops where time_remaining > 0;
-
+```
 
 #### V$SQL_MONITOR
 * Ile rzeczywiście przetworzył wierszy (ROWS_PROCESSED)
@@ -11,14 +13,12 @@ SELECT * FROM v$sql_monitor WHERE status = 'EXECUTING'; -- dla Enterprise Editio
 ```
 * ROWS_PROCESSED - ile rekordow przetworzyl
 
-#### V$SQL_PLAN_MONITOR - wiecej szczegolow na poziomie kroków w planie zapytania
+#### V$SQL_PLAN_MONITOR - wiecej szczegolow na poziomie kroków w planie zapytania - ile zostalo do zakoczenia 
 
 * sofar – ile już zrobiono
 * totalwork – ile Oracle oszacował jako całość
 * percent_done – ile % już wykonano
 
-
--- ile zostalo do zakoczenia 
 ```
 SELECT 
     sql_id,
