@@ -4,7 +4,7 @@
 select * from v$session_longops where time_remaining > 0;
 ```
 
-#### V$SQL_MONITOR
+#### `V$SQL_MONITOR`
 * Ile rzeczywiście przetworzył wierszy (ROWS_PROCESSED)
 * Ile czasów i zasobów już zużyto
 * Jakie operacje (np. INSERT, TABLE ACCESS FULL) są aktywne
