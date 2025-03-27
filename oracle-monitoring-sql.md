@@ -18,3 +18,13 @@ SELECT
 FROM v$sql_plan_monitor
 WHERE status = 'EXECUTING';
 ```
+
+* sofar – ile już zrobiono
+* totalwork – ile Oracle oszacował jako całość
+* percent_done – ile % już wykonano
+
+Oracle nie zawsze wypełnia totalwork – tylko dla niektórych typów operacji (np. TABLE SCAN, INSERT, HASH JOIN).
+
+Aby V$SQL_MONITOR działał:
+* Musi być włączony SQL Monitoring (automatycznie przy dużych zapytaniach lub wymuszony hintem MONITOR).
+* Masz licencję Oracle Enterprise Edition z Tuning Pack? → Wtedy masz pełne wsparcie.
