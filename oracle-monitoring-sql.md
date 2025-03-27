@@ -41,3 +41,4 @@ Aby `V$SQL_MONITOR` działał:
 * Masz licencję Oracle Enterprise Edition z Tuning Pack? → Wtedy masz pełne wsparcie.
 
 #### DBMS_SQLTUNE.REPORT_SQL_MONITOR
+Pełny raport HTML lub tekstowy
