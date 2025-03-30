@@ -1,4 +1,18 @@
 ```
+ explain plan for
+ select drv.forename
+ , drv.surname
+ from   drivers drv
+ where  drv.surname = 'Verstappen'
+ /
+ --- After the explain plan is created, it can be inspected by executing the following.
+ select *
+ From dbms_xplan.display( 'plan_table' )
+ /
+
+```
+
+```
 <Oracle_Home>/rdbms/admin/utlxplan.sql 
 ```
 ```
