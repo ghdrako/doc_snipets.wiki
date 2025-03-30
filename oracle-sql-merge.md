@@ -2,6 +2,13 @@
 * https://livesql.oracle.com/apex/livesql/file/tutorial_GVBHHMXHYM0G0BL32U7BSIY5U.html
 
 
+ The `MERGE` statement (introduced in Oracle Database 9i) conditionally inserts or 
+updates data in a table, depending on its presence. If the record doesn’t exist, it is 
+inserted; if the record already exists, it is updated. An optional `delete where` clause can 
+be added to the matched clause. This deletes only those rows that match the on clause 
+and the `delete where` clause.
+
+
 ```
 merge into constructorresults tgt
 using (select rsl.raceid as raceid
