@@ -1,5 +1,13 @@
 
 ```
+SELECT name
+FROM v$obsolete_parameter
+WHERE isspecified = 'TRUE';
+
+SELECT name, value
+FROM v$system_parameter
+WHERE isdefault = 'FALSE';
+
 select value from v$parameter where name = 'db_block_size';
 
 show parameter db_block_s
