@@ -11,10 +11,11 @@ Database buffer cache | Before data stored in the database can be queried or mod
 Shared pool | The shared pool caches information that is shared among users:SQL statements that can be reused Information from the data dictionary such as user account data, table and index descriptions, and privileges Stored procedures, which are executable code that is stored in the database 
 Redo log buffer | This buffer improves performance by caching redo information until it can be written to the physical online redo log files stored on disk..
 Large pool | This optional area is used to buffer large I/O requests for various server processes.
-In-Memory Area | This optional component contains the In-Memory Column Store (IM column store).
-The IM column store contains copies of tables, partitions, and materialized views in a columnar format optimized for rapid scans. The IM column store supplements the database buffer cache, which stores data in traditional row format.
+In-Memory Area | This optional component contains the In-Memory Column Store (IM column store).The IM column store contains copies of tables, partitions, and materialized views in a columnar format optimized for rapid scans. The IM column store supplements the database buffer cache, which stores data in traditional row format.
 Memoptimize Pool | This optional component contains the buffers for use with the MEMOPTIMIZE FOR READ feature for fast lookup.
-Java pool | The
+Java pool | The Java pool is an area of memory that is used for all session-specific Java code and data within the Java Virtual Machine (JVM).
+Streams pool | The Streams pool is an area of memory that is used by the Oracle Replication feature.
+Result cache | The result cache buffers query results. If a query is run for which the results are stored in the result cache, then the database returns the query results from the result cache instead of rerunning the query. This SGA component speeds the execution of frequently run queries.
 
 
 ### Process Global Area (PGA)
