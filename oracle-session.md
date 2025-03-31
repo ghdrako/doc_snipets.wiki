@@ -1,4 +1,10 @@
 ```
+SQL> SELECT b.spid, a.sid, a.serial#, a.username, a.program
+     FROM v$session a, v$process b
+     WHERE a.paddr = b.addr
+     AND a.type = 'USER';
+
+
 SELECT SID, SERIAL#, USERNAME, MACHINE, STATUS, SCHEMANAME, PROGRAM 
 FROM V$SESSION
 ORDER BY STATUS DESC;
