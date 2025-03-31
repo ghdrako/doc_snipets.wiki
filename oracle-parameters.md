@@ -36,3 +36,17 @@ Location
 
 The naming convention for this file by default is 
 * $ORACLE_HOME/dbs/spfile$ORACLE_SID.ora (UNIX/Linux environment variable) * * * *%ORACLE_HOME/database/spfile%ORACLE_SID%.ora (Windows environment variable)
+``` 
+Alter system set parameter=value <comment='text'> <deferred>  <scope=memory|spfile|both> <sid='sid|*'>  <container=current|all>
+```
+* deferred specifies whether the system change takes place for subsequent sessions only (not currently established sessions, including the one making the change). By default, the ALTER SYSTEM command will take effect immediately, but some parameters can’t be changed immediately—they can be changed only for newly established sessions. We can use the following query to see what parameters mandate the use of deferred:
+```
+SQL> select name from v$parameter where issys_modifiable='DEFERRED';
+
+SQL> alter system set sort_area_size = 65536;
+alter system set sort_area_size = 65536  * ERROR at line 1:
+ORA-02096: specified initialization parameter is not modifiable with this option SQL> alter system set sort_area_size = 65536 deferred;
+System altered.
+```
+
+ 
