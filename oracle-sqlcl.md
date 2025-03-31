@@ -14,5 +14,15 @@ SQL> SET sqlformat ansiconsole
 Kolejnym ulepszeniem jest historia poleceń, do której można uzyskać dostęp w dowolnym momencie za pomocą polecenia history. Po wprowadzeniu numeru polecenie może zostać wykonane ponownie.
 ```
 history
+History:
+  1  select table_name, owner  from dba_tables;
+  2  col owner format a20
+. . .
+  9  desc dba_tables
+ 10  SELECT owner, table_name, num_rows FROM dba_tables ORDER BY 3 DESC;
+ 11  SELECT owner, table_name, num_rows FROM dba_tables ORDER BY 3;
 history 10
+1  SELECT owner, table_name, num_rows
+  2* FROM dba_tables ORDER BY 3;
+SQL> /
 ```
