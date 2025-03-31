@@ -20,6 +20,13 @@ ORDER BY STATUS DESC;
 ALTER SYSTEM KILL SESSION 'SID,SERIAL#' IMMEDIATE;
 ALTER SYSTEM KILL SESSION '105,3215' IMMEDIATE;
 ```
+Aby zakończyć sesję w bazie danych Real Application Clusters, konieczne jest również podanie numeru instancji. Polecenie wygląda następująco: 
+```
+Alter System KILL Session '<SID>,<SERIAL#>,@<N>'
+```
+, gdzie <N> to numer instancji.
+
+
 Z poziomu systemu operacyjnego
 ```
 SELECT spid FROM V$PROCESS WHERE addr = (SELECT paddr FROM V$SESSION WHERE SID = 105);
