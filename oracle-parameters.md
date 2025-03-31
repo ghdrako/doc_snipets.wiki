@@ -49,4 +49,6 @@ ORA-02096: specified initialization parameter is not modifiable with this option
 System altered.
 ```
 
+SCOPE=MEMORY, SCOPE=BOTH, and SCOPE=SPFILE clauses of the ALTER SYSTEM SQL statement, respectively, when you use the ALTER SYSTEM statement to change initialization parameters.
+
  
