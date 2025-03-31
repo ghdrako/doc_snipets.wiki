@@ -28,3 +28,18 @@ $ lsnrctl stop
 
 ```
 Konfiguracja połączeń na kliencie w pliku tnsnames.ora w katalogu $ORACLE_HOME/network/admin
+
+```
+tnsnames.ora:
+MITP =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = serv2)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SERVICE_NAME = MITP.world)
+    )
+  )
+
+ sqlplus system/manager@MITP
+```
