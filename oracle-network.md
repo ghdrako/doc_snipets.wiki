@@ -41,5 +41,6 @@ MITP =
     )
   )
 
- sqlplus system/manager@MITP
+sqlplus <username>/<Passwort>@<TNS_ALIAS>
+sqlplus system/manager@MITP
 ```
