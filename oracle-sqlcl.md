@@ -12,4 +12,7 @@ Domyślne formatowanie jest takie samo jak w SQL*Plus. Przyjazny dla użytkownik
 SQL> SET sqlformat ansiconsole
 
 Kolejnym ulepszeniem jest historia poleceń, do której można uzyskać dostęp w dowolnym momencie za pomocą polecenia history. Po wprowadzeniu numeru polecenie może zostać wykonane ponownie.
-
+```
+history
+history 10
+```
