@@ -20,3 +20,20 @@ $ sqlplus / as sysdba
 SQL*Plus: Release 19.0.0.0.0 - Production on Mo Feb 10
 
 ```
+
+Użycie w skrypcie:
+```
+#!/bin/ksh
+export ORACLE_SID=MITP
+export ORAENV_ASK=NO
+. oraenv
+while true; do
+sqlplus -s / as sysdba << EOF
+SELECT TABLESPACE_NAME,SUM(bytes)/1024/1024/1024 MB_FREI
+FROM dba_free_space
+GROUP BY tablespace_name ORDER BY 1;
+EOF
+sleep 10
+done
+
+```
