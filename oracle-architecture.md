@@ -4,6 +4,19 @@
 * Redo Log Buffer – przechowuje informacje o zmianach przed zapisaniem w plikach Redo Log.
 * Large Pool, Java Pool, Streams Pool – dodatkowe bufory dla specjalnych funkcji.
 
+SGA Components 
+Component | Description 
+----- | -----
+Database buffer cache | Before data stored in the database can be queried or modified, it must be read from a disk and stored in the buffer cache. All user processes connected to the database share access to the buffer cache. For optimal performance, the buffer cache should be large enough to avoid frequent disk I/O operations.
+Shared pool | The shared pool caches information that is shared among users:
+SQL statements that can be reused Information from the data dictionary such as user account data, table and index descriptions, and privileges Stored procedures, which are executable code that is stored in the database Redo log buffer This buffer improves performance by caching redo information until it can be written to the physical online redo log files stored on disk..
+Large pool | This optional area is used to buffer large I/O requests for various server processes.
+In-Memory Area This optional component contains the In-Memory Column Store (IM column store).
+The IM column store contains copies of tables, partitions, and materialized views in a columnar format optimized for rapid scans. The IM column store supplements the database buffer cache, which stores data in traditional row format.
+Memoptimize Pool | This optional component contains the buffers for use with the MEMOPTIMIZE FOR READ feature for fast lookup.
+Java pool | The
+
+
 ### Process Global Area (PGA)
 
 ### Procesy tła (Background Processes)
