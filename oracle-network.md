@@ -22,3 +22,9 @@ Service "MITPXDB.world" has 1 instance(s).
          DISPATCHER <machine: serv2.dbexperts.com, pid: 22360>
          (ADDRESS=(PROTOCOL=tcp)(HOST=serv2)(PORT=17451)
 ```
+
+```
+$ lsnrctl stop
+
+```
+Konfiguracja połączeń na kliencie w pliku tnsnames.ora w katalogu $ORACLE_HOME/network/admin
