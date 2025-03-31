@@ -16,6 +16,9 @@ ORDER BY STATUS DESC;
    * STATUS – aktywny (ACTIVE) lub nieaktywny (INACTIVE).
    * SCHEMANAME – schemat, do którego sesja jest przypisana.
    * PROGRAM – aplikacja, która używa sesji.
+
+Polecenie nie kończy sesji w gwaltowny sposób, lecz prosi ją o zakończenie jej samodzielnie. Bardzo często oznacza to, że sesja próbuje dokończyć bieżącą transakcję. Następnie otrzymuje status MARKEDFORKILL. Opcja IMMEDIATE przywraca kontrolę bezpośrednio do sesji. Opcja ta nie zmienia jednak sposobu zakończenia sesji.
+
 ```
 ALTER SYSTEM KILL SESSION 'SID,SERIAL#' IMMEDIATE;
 ALTER SYSTEM KILL SESSION '105,3215' IMMEDIATE;
