@@ -11,3 +11,12 @@ ORACLE_SID=MITP
 ORACLE_BASE=/u01/oracle
 ORACLE_HOME=/u01/oracle/product/19.0
 ```
+
+W systemie operacyjnym Windows plik oratab i skrypt oraenv nie istnieją. Tutaj możesz użyć OUI do ustawienia środowiska lub utworzyć środowisko ręcznie w wierszu poleceń.
+
+W skonfigurowanym środowisku możesz uwierzytelnić się za pomocą systemu operacyjnego i zalogować się do bazy danych jako użytkownik sys, używając następującego polecenia:
+```
+$ sqlplus / as sysdba
+SQL*Plus: Release 19.0.0.0.0 - Production on Mo Feb 10
+
+```
