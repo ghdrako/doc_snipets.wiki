@@ -56,3 +56,22 @@ The files that make up the database are
 * Segmenty (Segments) – składają się z extentów i przechowują dane tabel lub indeksów.
 * Tablespace – logiczna jednostka zarządzania danymi, która grupuje segmenty.
 
+Bloki danych to najmniejsza jednostka pamięci masowej bazy danych Oracle. Rozmiary 2, 4, 8, 16 i 32 kb są dozwolone w Oracle 19c.
+
+Extent to grupy bloków danych, które są przechowywane w w pliku jako sojny ciągły obszar
+
+Typy segmentow:
+* CLUSTER‌
+* INDEX‌
+* INDEX PARTITION‌
+* LOB PARTITION‌
+* LOB INDEX‌
+* LOB SEGMENT‌
+* NESTED TABLE‌
+* ROLLBACK SEGMENT‌
+* TABLE
+* TABLE PARTITION
+* TYPE2 UNDO‌
+
+Przestrzenie tabel to kontenery na obiekty, takie jak tabele i indeksy. Obiekty te można umieszczać w różnych przestrzeniach tabel w oparciu o różne kryteria, takie jak logika aplikacji lub wydajność. Przestrzeń tabel SYSTEM zawiera między innymi katalog bazy danych. Przestrzeń tabel SYSAUX jest przeznaczona dla repozytoriów i tabel narzędzi. Przestrzeń tabel TEMPORARY służy do przechowywania tymczasowych segmentów. Przestrzeń tabelowa może składać się z jednego lub większej liczby plików danych.
+
