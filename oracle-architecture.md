@@ -48,6 +48,12 @@ The files that make up the database are
 * Control files: These tell you where the datafiles, temp files, and redo log files are, as well as other relevant metadata about their state. They also contain backup information maintained by RMAN (Recovery Manager, the backup and recovery tool).
 * Redo log files: These are your transaction logs.
 * Password files: These are used to authenticate users performing administrative activities over the network. We will not discuss these files in any great detail. These files are required if you want to connect remotely (over the network) as the SYS user to an instance. These files are required in a Data Guard configuration (primary and standby database).
+* Server-Parameter-File (SPFILE)
+* Archived-Redo-Log-Dateien‌ (optional)
+* Flashback-Log-Dateien‌ (optional)
+* Block-Change-Tracking-File‌ (optional)
+* Alertlog- und Incident-Dateien
+
 
 
 ### Struktura logiczna
