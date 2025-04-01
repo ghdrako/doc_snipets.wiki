@@ -1,0 +1,38 @@
+```
+SELECT file#, name FROM v$datafile;
+     FILE# NAME
+---------- -------------------------------------
+         1 /u01/oracle/oradata/MITP/system01.dbf
+         3 /u01/oracle/oradata/MITP/sysaux01.dbf
+         4 /u01/oracle/oradata/MITP/undotbs01.dbf
+         5 /u01/oracle/oradata/MITP/tools01.dbf
+         7 /u01/oracle/oradata/MITP/users01.dbf
+
+```
+
+```
+
+SQL> ALTER DATABASE MOVE DATAFILE 5 TO
+  2  '/u02/oracle/oradata/MITP/tools01.dbf';
+
+SQL> SELECT file#, name FROM v$datafile;
+     FILE# NAME
+---------- -------------------------------------
+         5 /u02/oracle/oradata/MITP/tools01.dbf
+```
+Po wykonaniu polecenia FLASHBACKDATABASE plik danych nie jest przenoszony do swojej pierwotnej lokalizacji. Dane zostaną jednak zaktualizowane do starego statusu
+```
+SELECT tablespace_name,file_name
+  2  FROM dba_data_files
+  3  ORDER BY 1,2;
+```
+
+Istnieją dwa podstawowe typy przestrzeni tabel:
+* Locally Managed Tablespaces
+* Dictionary Managed Tablespaces
+
+Domyślnym typem jest Lokalnie zarządzana przestrzeń tabelowa. Wolną przestrzenią zarządza się za pośrednictwem mapy bitowej w nagłówku pliku danych. Segmentami w przestrzeni tabel można zarządzać automatycznie lub ręcznie. Standardem jest automatyczne zarządzanie przestrzenią segmentów (ASSM), z wyjątkiem przestrzeni tabel SYSTEM, UNDO i TEMP. Oprócz lepszej wydajności, ASSM oferuje zaletę wyeliminowania potrzeby ręcznego zarządzania parametrami pamięci masowej, co upraszcza administrację. Przestrzeń tabel zarządzana za pomocą słownika wykorzystuje katalog bazy danych do zarządzania zakresami. Był to domyślny typ w poprzednich wersjach i został zastąpiony lokalnie zarządzaną przestrzenią tabel w celu uzyskania lepszej wydajności i uniknięcia konfliktów w katalogu.
+
+Przestrzenie tabel zarządzane przez słownik nadal mogą być używane ze względów zgodności. 
+
+W wersji 10g wprowadzono kolejny typ przestrzeni tabel:Bigfile Tablespace . Było to spowodowane głównie rosnącym rozmiarem baz danych. Plik danych małej przestrzeni tabelowej plików (domyślnie) może składać się maksymalnie z 4 milionów bloków danych. Przy rozmiarze bloku 8 KB oznacza to, że maksymalny rozmiar pliku danych nie może przekroczyć 32 GB. Plik danych dużej przestrzeni tabelowej plików może osiągnąć rozmiar 32 TB przy rozmiarze bloku 8 KB. Jednak w przestrzeni tabel dużego pliku nie może znajdować się więcej niż jeden plik danych.
