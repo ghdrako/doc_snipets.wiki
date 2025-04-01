@@ -40,7 +40,7 @@ BEGIN
 END;
 /
 ```
-
+Odczytywanie informacji z pliku dumpu
 ```
 CREATE OR REPLACE PROCEDURE dumpfile_details (
   verzeichnis VARCHAR2 DEFAULT 'DATA_PUMP_DIR',’
