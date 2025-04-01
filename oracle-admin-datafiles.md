@@ -21,3 +21,11 @@ SQL> SELECT file#, name FROM v$datafile;
          5 /u02/oracle/oradata/MITP/tools01.dbf
 ```
 Po wykonaniu polecenia FLASHBACKDATABASE plik danych nie jest przenoszony do swojej pierwotnej lokalizacji. Dane zostaną jednak zaktualizowane do starego statusu
+```
+SELECT tablespace_name,file_name
+  2  FROM dba_data_files
+  3  ORDER BY 1,2;
+
+
+```
+
