@@ -1,3 +1,4 @@
+* https://blog.mclaughlinsoftware.com/2021/05/25/sqlplus-tutorial/
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/SQL-Plus-quick-start.html
 * https://holowczak.com/oracle-sqlplus-tutorial/19/
 
