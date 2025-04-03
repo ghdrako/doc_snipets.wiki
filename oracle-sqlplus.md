@@ -49,11 +49,11 @@ SET TERMOUT OFF
   * Usuwa końcowe spacje z każdej linii wypisywanej do pliku (spool).
   * Bardzo przydatne przy CSV lub plikach, gdzie nie chcesz śmieci na końcu linii.
 * SET FEEDBACK OFF
- * Wyłącza komunikat typu: `12 rows selected.`
- * Dzięki temu nie masz "śmieci" w pliku wynikowym.
+  * Wyłącza komunikat typu: `12 rows selected.`
+  * Dzięki temu nie masz "śmieci" w pliku wynikowym.
 * SET ECHO OFF
- * Nie wyświetla treści zapytań w wynikach.
- * Gdy masz dużo SELECT, INSERT, BEGIN, itd. – nie będą wypisywane.
+  * Nie wyświetla treści zapytań w wynikach.
+  * Gdy masz dużo SELECT, INSERT, BEGIN, itd. – nie będą wypisywane.
 * SET HEADING OFF
  * Wyłącza nagłówki kolumn w wynikach zapytań.
  * Idealne przy eksportach danych do pliku.
