@@ -1,4 +1,5 @@
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/SQL-Plus-quick-start.html
+* https://holowczak.com/oracle-sqlplus-tutorial/19/
 
 Dziala bardzo wolno zrzut do pliku:
 ```
