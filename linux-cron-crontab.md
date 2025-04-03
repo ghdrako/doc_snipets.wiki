@@ -18,9 +18,21 @@ MIN HOUR DOM MON DOW CMD
 
 Check Cron Daemon Status
 ```
-sudo systemctl status cron
-sudo systemctl status crond
+sudo systemctl status cron   # debina
+sudo systemctl status crond  # redhat
 ```
+
+```
+ps aux | grep cron
+pgrep cron
+```
+
+Sprawdzenie logow crona
+```
+grep CRON /var/log/syslog  # debian
+grep CRON /var/log/cron    # redhat
+```
+
 Simulate cron’s environment by clearing your environment variables
 ```
 env -i /bin/bash --noprofile --norc -c "/path/to/your_script.sh"
