@@ -1,3 +1,5 @@
+* https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/SQL-Plus-quick-start.html
+
 Dziala bardzo wolno zrzut do pliku:
 ```
 sqlplus -s "${USER}/${PASS}@${DB}" <<EOF > "$OUTPUT_FILE"
