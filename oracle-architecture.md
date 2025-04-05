@@ -88,3 +88,6 @@ Typy segmentow:
 
 Przestrzenie tabel to kontenery na obiekty, takie jak tabele i indeksy. Obiekty te można umieszczać w różnych przestrzeniach tabel w oparciu o różne kryteria, takie jak logika aplikacji lub wydajność. Przestrzeń tabel SYSTEM zawiera między innymi katalog bazy danych. Przestrzeń tabel SYSAUX jest przeznaczona dla repozytoriów i tabel narzędzi. Przestrzeń tabel TEMPORARY służy do przechowywania tymczasowych segmentów. Przestrzeń tabelowa może składać się z jednego lub większej liczby plików danych.
 
+![obraz](https://github.com/user-attachments/assets/ea9fd5ec-5a31-441e-8908-d92118c03589)
+
+
