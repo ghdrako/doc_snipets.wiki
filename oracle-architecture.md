@@ -1,3 +1,9 @@
+### Instance
+![obraz](https://github.com/user-attachments/assets/00e2ebe7-340f-4693-a35b-98997129e3e2)
+
+
+
+
 ### System Global Area (SGA)
 * Shared Pool – przechowuje buforowane instrukcje SQL i struktury kontrolne.
 * Database Buffer Cache – buforuje bloki danych przed zapisaniem na dysk.
