@@ -243,3 +243,13 @@ shutdown -s -t 2
 ### Tworzenie maszyny wirtualnej
 #### OVA
 W menu plik-->importuj urzadzenie wirtualne(import appliance)
+
+### Errors
+#### NtCreateFile (\Device\VBoxDrvStub) failed: 0xc0000034 STATUS_OBJECT_NAME_NOT_FOUND (0 retries) (rc=-101) where: supR3HardenedWinReSpawn what: 3 VERR_OPEN_FAILED (-101) – File/Device open failed. Driver is probably stuck stopping/starting.
+
+To resolve this issue:
+* Locate the VBoxSup.inf file. Usually found here: `C:\Program Files\Oracle\VirtualBox\drivers\vboxsup`
+* Right-Click the `VBoxSup.inf` file and select [Install]
+* Open a command prompt as Administrator and run the following command:
+* `sc start vboxsup`
+* Start your VM
