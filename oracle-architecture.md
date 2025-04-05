@@ -43,6 +43,8 @@ The PGA is used to process SQL statements and to hold logon and other session in
 * Pliki dziennika powtórzeń (Redo Log Files) – zapisują informacje o transakcjach dla możliwości odtworzenia po awarii.
 * Pliki kontrolne (Control Files) – zawierają metadane o strukturze bazy.
 
+![obraz](https://github.com/user-attachments/assets/8462ac0b-6ce8-46d0-a282-56f1b6fe0959)
+
 
 The files associated with an instance are simply 
 * Parameter files: These files tell the Oracle instance where to find the control files, and they also specify certain initialization parameters that define how big certain memory structures are, and so on. We will investigate the two options available for storing database parameter files.
