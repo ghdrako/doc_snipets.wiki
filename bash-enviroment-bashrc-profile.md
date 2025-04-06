@@ -1,3 +1,43 @@
+* /etc/profile 
+* ~/.bash_profile 
+* ~/.bash_login 
+* ~/.profile
+
+The /etc/profile file is maintained by your system administrator, and you need root privileges to modify it. This file sets systemwide variables common to all users logging on to the system. Here is a snippet of some typical entries in the /etc/profile file:
+```
+# No core files by default 
+ulimit -S -c 0 > /dev/null 2>&1 
+# Set OS variables 
+USER="`id -un`" 
+LOGNAME=$USER 
+MAIL="/var/spool/mail/$USER" 
+HOSTNAME=`/bin/hostname` 
+HISTSIZE=1000
+```
+After running the /etc/profile file, the Bash shell next searches for the following files and runs only the first file it locates (in the following order): ~/.bash_profile, ~/.bash_login, ~/.profile.
+Here are some typical entries in the oracle user’s ~/.bash_profile file:
+# User specific environment and startup programs 
+export ORACLE_SID=O1212 
+export ORACLE_HOME=/u01/app/oracle/product/12.1.0.2/db_1 
+export PATH=$PATH:$ORACLE_HOME/bin 
+PS1='[\h:\u:${ORACLE_SID}]$ ' 
+```
+You should be aware of two additional important startup type files:
+* ~/.bashrc 
+* ~/.bash_logout
+
+If you start a nonlogin Bash shell by typing bash at the command line, the ~/.bashrc file is automatically executed for you. DBAs place commands in ~/.bashrc to ensure that database–related OS commands are consistently set, regardless of whether they are using a login shell or a nonlogin shell. A common technique to address this is to place the following code in the ~/.bash_profile file:
+```
+# Run .bashrc if it exists 
+if [ -f ~/.bashrc ]; then  
+. ~/.bashrc 
+fi 
+```
+When first logging on to a server, the previous bit of code checks to see whether the ~/.bashrc file exists; if so, it runs it. This method ensures that aliases and functions are defined in a consistent manner, regardless of whether it is a login or nonlogin shell.
+The `~/.bash_logout` file is appropriately named and is executed when you issue the exit command. 
+Typically, you might see the clear command executed in the ~/.bash_logout file to clear text off the terminal when logging out.
+
+
 ### Interactive Shells and Non-Interactive Shells
 Bash provides the option of two modes in an interactive shell, i.e., login and non-login.
 When we log in to a system using [ssh](https://www.baeldung.com/linux/secure-shell-ssh), we get an interactive login shell. This shell reads startup files when invoked.
