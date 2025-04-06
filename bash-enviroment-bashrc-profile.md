@@ -16,6 +16,7 @@ HISTSIZE=1000
 ```
 After running the /etc/profile file, the Bash shell next searches for the following files and runs only the first file it locates (in the following order): ~/.bash_profile, ~/.bash_login, ~/.profile.
 Here are some typical entries in the oracle user’s ~/.bash_profile file:
+```
 # User specific environment and startup programs 
 export ORACLE_SID=O1212 
 export ORACLE_HOME=/u01/app/oracle/product/12.1.0.2/db_1 
