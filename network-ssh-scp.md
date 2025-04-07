@@ -11,7 +11,20 @@
 ~?  - this message
 ~~  - send the escape character by typing it twice
 ```
-Compare a remote file with a local file
+
+#### Configure key authentication
+```
+# in client system(local) generate key pair
+ssh-keygen -t rsa
+cd ~/.ssh/
+ls -l
+# copy public key to remote ssh server
+ssh-copy-id <ip_ssh_server>
+ssh <ip_ssh_server>
+```
+
+
+#### Compare a remote file with a local file
 ```
 ssh user@host cat /path/to/remotefile | diff /path/to/localfile -
 ```
@@ -27,7 +40,7 @@ __EOF__
 
 ssh host -l user $(<cmd.txt)
 ```
-Running the Script on multiple Servers
+#### Running the Script on multiple Servers
 ```
 for server in $(cat servers.txt) ; do ssh your_user@${server}
 'bash -s' < ./remote_check.sh ; done
@@ -72,23 +85,24 @@ kernel_check
 }
 all_checks
 ```
-Get public key from private key
+#### Get public key from private key
 ```
 ssh-keygen -y -f ~/.ssh/id_rsa
 ```
-Get all fingerprints
+#### Get all fingerprints
 ```
 ssh-keygen -l -f .ssh/known_hosts
 ```
-SSH authentication with user password
+#### SSH authentication with user password
 ```
 ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no user@remote_host
 ```
-SSH authentication with publickey
+#### SSH authentication with publickey
 ```
 ssh -o PreferredAuthentications=publickey -o PubkeyAuthentication=yes -i id_rsa user@remote_host
 ```
-Simple recording SSH session
+
+#### Simple recording SSH session
 ```
 function _ssh_sesslog() {
 
