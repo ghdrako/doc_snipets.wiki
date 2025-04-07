@@ -17,3 +17,17 @@ journalctl -u sshd        # view journal entries related to the sshd daemon
 # The same applies to other services running under systemd that can be stopped and started with systemctl.
 journalctl -u httpd –since "1 hour ago" #  check for messages related to the httpd service for the past hour
 ```
+
+#### Konfiguracja
+```
+/etc/systemd/journald.conf
+```
+
+Ustawienie zapisu na dysk
+```
+Storage=persistent
+```
+```
+sudo systemctl restart systemd-journald
+```
+Polecenie zobaczy ze jest w konfiguracji `persistent` i utworzy katalog w /var/log/journald z wlasciwymi uprawnieniami
