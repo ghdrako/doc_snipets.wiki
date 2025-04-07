@@ -12,7 +12,7 @@
 ~~  - send the escape character by typing it twice
 ```
 
-#### Configure key authentication
+#### Configure public key authentication
 ```
 # in client system(local) generate key pair
 ssh-keygen -t rsa
