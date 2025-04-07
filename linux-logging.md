@@ -7,3 +7,5 @@ cat /var/log/messages # redhat
 ```
 cd /var/log  # katalog z logami w linux
 ```
+
+logrotate
