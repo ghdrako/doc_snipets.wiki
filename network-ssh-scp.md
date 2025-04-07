@@ -35,10 +35,13 @@ ssh-keygen -t rsa
 cd ~/.ssh/
 ls -l
 # copy public key to remote ssh server
-ssh-copy-id <ip_ssh_server>
+ssh-copy-id <user>@<ip_ssh_server> # wstawi do ~/.ssh/authorized_keys klucz publiczny
 ssh <user>@<ip_ssh_server>
 ```
-
+Po konfiguracji autoryzacji za pomoca klucza mozna zabronic uzywania hasla na serwerze /etc/ssh/sshd_config
+```
+PasswordAuthentication no
+```
 
 #### Compare a remote file with a local file
 ```
