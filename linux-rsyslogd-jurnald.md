@@ -6,6 +6,22 @@ rsyslogd -v
 ```
 systemctl status rsyslog
 ```
+#### Konfiguracja
+'''
+/etc/rsyslog.conf
+```
+1. Decyzja czy uzywamy do transmisji UDP czy TCP
+2. Ustawienie zdalnego serwera do wysylki logow
+
+```
+# wyslij wszzyskie logi *.* na serwer:port
+*.* @@172.16.0.99:514
+```
+```
+systemctl enable rsyslog
+systemctl start rsyslog
+
+```
 
 Many newer systems have replaced rsyslogd with ``journald`` for logging. You can choose either option, or even both, to handle your logging needs. For more information, see the [documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/s1-using_the_journal) for your distribution.
 
