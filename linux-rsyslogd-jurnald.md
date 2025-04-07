@@ -2,12 +2,11 @@ It is an improved version of the original syslog daemon, and it possesses the ab
 ```
 rsyslogd -v
 ```
-
 ```
 systemctl status rsyslog
 ```
 #### Konfiguracja
-'''
+```
 /etc/rsyslog.conf
 ```
 1. Decyzja czy uzywamy do transmisji UDP czy TCP
@@ -20,7 +19,6 @@ systemctl status rsyslog
 ```
 systemctl enable rsyslog
 systemctl start rsyslog
-
 ```
 
 Many newer systems have replaced rsyslogd with ``journald`` for logging. You can choose either option, or even both, to handle your logging needs. For more information, see the [documentation](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/s1-using_the_journal) for your distribution.
