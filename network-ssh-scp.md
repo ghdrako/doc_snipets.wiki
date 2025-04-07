@@ -12,6 +12,22 @@
 ~~  - send the escape character by typing it twice
 ```
 
+#### ssh config files
+```
+/etc/ssh/ssh_config   # konfiguracja klienta
+/etc/ssh/sshd_config  # konfiguracja serwera
+```
+
+#### Ograniczenie uzytkownikow do laczenia ssh
+```
+AllowUsers <list users eparate space>
+AllowGroups <group list separate space>
+PermitRootLogin no
+```
+```
+systemctl restart sshd
+```
+
 #### Configure public key authentication
 ```
 # in client system(local) generate key pair
@@ -20,7 +36,7 @@ cd ~/.ssh/
 ls -l
 # copy public key to remote ssh server
 ssh-copy-id <ip_ssh_server>
-ssh <ip_ssh_server>
+ssh <user>@<ip_ssh_server>
 ```
 
 
@@ -32,7 +48,7 @@ SSH connection through host in the middle
 ```
 ssh -t reachable_host ssh unreachable_host
 ```
-Run command over SSH on remote host
+#### Run command over SSH on remote host
 ```
 cat > cmd.txt << __EOF__
 cat /etc/hosts
