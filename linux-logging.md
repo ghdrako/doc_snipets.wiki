@@ -8,4 +8,4 @@ cat /var/log/messages # redhat
 cd /var/log  # katalog z logami w linux
 ```
 
-logrotate
+logrotate - https://github.com/ghdrako/doc_snipets/wiki/bash-logrotate
