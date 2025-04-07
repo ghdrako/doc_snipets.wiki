@@ -5,5 +5,5 @@ cat /var/log/messages # redhat
 ```
 
 ```
-cd /vat/log  # katalog z logami w linux
+cd /var/log  # katalog z logami w linux
 ```
