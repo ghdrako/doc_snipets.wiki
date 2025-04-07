@@ -8,4 +8,8 @@ cat /var/log/messages # redhat
 cd /var/log  # katalog z logami w linux
 ```
 
+#### Zarządzanie retencja logow
 logrotate - https://github.com/ghdrako/doc_snipets/wiki/bash-logrotate
+
+#### Gromadzenie logów na zdalnym serwerze
+rsyslog - https://github.com/ghdrako/doc_snipets/wiki/linux-rsyslogd-jurnald
