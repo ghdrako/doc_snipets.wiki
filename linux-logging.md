@@ -13,3 +13,6 @@ logrotate - https://github.com/ghdrako/doc_snipets/wiki/bash-logrotate
 
 #### Gromadzenie logów na zdalnym serwerze
 rsyslog - https://github.com/ghdrako/doc_snipets/wiki/linux-rsyslogd-jurnald
+
+
+#### jurnalctl - https://github.com/ghdrako/doc_snipets/wiki/redhat-system-log-jurnal
