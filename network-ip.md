@@ -29,6 +29,14 @@ ip link - is for configuring, adding, and deleting network interfaces
 $ ip link show # command to display all network interfaces on the system 
 $ man ip-link
 ```
+
+Polozenie i podniesienie interfejsu
+```
+ip link set <interface> down
+ip link set <interface> up
+```
+
+
 ip address - to display addresses, bind new address or delete old ones.
 ```
 $ ip address show dev enp0s8 #shows the IP address assigned to the network interface enp0s8
