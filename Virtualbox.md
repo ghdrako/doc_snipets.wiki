@@ -62,6 +62,13 @@ VBoxManage createvm  --name <name>
 #### Cloning VM
 Uwaga - beda mialy taki sam MAC adres po sklonowaniu - trzeba zmienic bo dostana tego samego ip !!!!
 
+
+#### Konwersja dysków wirtualnych
+```
+VBoxManage clonemedium disk source.vdi destination.vhd --format VHD
+
+```
+
 #### Change relative VM time
 ```
 VBoxManage modifyvm <id> -biossystemtimeoffset <offset in [ms]>
