@@ -1,0 +1,30 @@
+`dgmgrl` (Data Guard Manager Command Line Interface) to narzędzie dostarczane przez Oracle, umożliwiające zarządzanie konfiguracjami Oracle Data Guard w sposób zcentralizowany i ustandaryzowany. Poniżej przedstawiamy szczegółowy opis funkcjonalności, zastosowań oraz wymagań tego narzędzia.
+
+dgmgrl (Data Guard Manager Command Line Interface) to główne narzędzie używane do:
+* Konfiguracji i zarządzania Data Guard Brokerem: Umożliwia tworzenie, modyfikację i monitorowanie konfiguracji Data Guard.
+* Monitorowania stanu konfiguracji: Pozwala sprawdzać, czy wszystkie bazy danych w konfiguracji działają prawidłowo oraz są poprawnie synchronizowane.
+* Przeprowadzania operacji administracyjnych: Narzędzie umożliwia wykonywanie operacji przełączeń (switchover), awaryjnego przełączenia (failover) czy weryfikacji integralności konfiguracji.
+
+dgmgrl upraszcza proces zarządzania rozproszonymi środowiskami, gdzie kilka baz danych musi współpracować w ramach jednej konfiguracji Data Guard.
+
+Łączenie się z konfiguracją:
+```
+dgmgrl sys/hasło@nazwa_aliasu_bazy
+
+DGMGRL> SHOW CONFIGURATION;   
+DGMGRL> SHOW DATABASE 'nazwa_bazy';           # szczegoly konfiguracji danej bazy
+
+
+
+
+DGMGRL> SWITCHOVER TO 'nazwa_bazy_zapasowej'; # przelaczenie na baze zapasowa
+DGMGRL> VALIDATE DATABASE 'nazwa_bazy';       #  weryfikacji konfiguracji
+
+```
+
+Aby móc korzystać z dgmgrl, należy spełnić następujące wymagania:
+* Oracle Enterprise Edition: Data Guard jest funkcjonalnością dostępną głównie w wersji Enterprise.
+* Skonfigurowany Data Guard Broker: Przed użyciem dgmgrl, system musi mieć poprawnie skonfigurowaną infrastrukturę Data Guard Broker, w tym odpowiednią konfigurację bazy głównej i zapasowych baz danych.
+* Odpowiednie uprawnienia: Użytkownik łączący się do konfiguracji powinien posiadać odpowiednie uprawnienia (np. SYSDBA), aby móc wykonywać operacje administracyjne.
+
+
