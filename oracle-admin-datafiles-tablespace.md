@@ -64,7 +64,19 @@ AUTOEXTEND ON
 NEXT 100M
 MAXSIZE UNLIMITED;
 ```
+```
+ALTER DATABASE DATAFILE '/u01/app/oracle/oradata/ORCL/users01.dbf'
+AUTOEXTEND ON
+NEXT 50M
+MAXSIZE 5G;
+```
 Opcje:
 * `AUTOEXTEND ON` – włącza auto-rozszerzanie
 * `NEXT 100M` – przyrost o 100 MB, gdy plik się zapełni
 * `MAXSIZE UNLIMITED` – brak ograniczenia rozmiaru (możesz też ustawić limit, np. MAXSIZE 10G)
+
+Wyłaczenie autoextend
+```
+ALTER DATABASE DATAFILE '/ścieżka/do/pliku.dbf'
+AUTOEXTEND OFF;
+```
