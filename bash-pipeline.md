@@ -28,6 +28,15 @@ Appends standard output and standard error to the end of a file | command >>file
 Sends (pipe) standard output of first command to input of second command | `command | command2` 
 Sends (pipe) standard output and standard error to input of second command | `command 2>&1 | command2`
 
+The > and >> redirection operators are used to redirect standard output. Also notice that the redirection operators > and >> are shorthand for 1> and 1>>.
+Table 2-4. Command Input and Output Redirection Operators Operation Bash Shell Redirection Syntax Reads standard input from a file command <file Reads standard input until end of marker command <<end of marker Writes standard output to a file command >file Appends standard output to end of file command >>file Writes standard output and standard error to separate files command >file 2>file2 Writes standard output and standard error to the same file command >file 2>&1 Writes standard output and standard error to the same file command &> file Appends standard output and standard error to the end of a file command >>file 2>&1 Sends (pipe) standard output of first command to input of second command command | command2 Sends (pipe) standard output and standard error to input of second command command 2>&1 | command2 The 2> and 2>> redirection operators are used to redirect standard error. The syntax 2>&1 instructs the shell to redirect the standard error stream to the same location as standard output. In the Bash shell, you can also use the syntax &> to send both standard error and standard output to the same file.
+The &0, &1, and &2 file descriptors are synonymous with the /dev/stdin, /dev/stdout, and /dev/stderr files, respectively. To illustrate this point, this example uses the file /dev/stdout to redirect standard error to the same location as standard output:
+```
+$ cat initBRDSTN.ora 1>myfile.txt 2>/dev/stdout The previous command is equivalent to the following:
+$ cat initBRDSTN.ora 1>myfile.txt 2>&1 The
+```
+
+
 ```
 $ set -o pipefail
 $ seq 1 1000000 | head -1
