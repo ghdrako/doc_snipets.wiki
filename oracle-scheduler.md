@@ -175,3 +175,89 @@ Nr | Obszar |   Punkt kontrolny
 2  | Zadania (Jobs) | Czy są joby, które nie uruchamiały się od X dni?
 3  | Harmonogramy   | Czy wszystkie harmonogramy mają poprawnie usta...
 4  |Logi i Historia | Czy logi jobów są przechowywane wystarczająco ...
+
+```
+# Przygotowanie zestawu skryptów SQL do audytu Oracle Scheduler
+sql_scripts = [
+    {
+        "Opis": "Joby w stanie innym niż ENABLED",
+        "Skrypt": """SELECT owner, job_name, enabled FROM dba_scheduler_jobs WHERE enabled = 'FALSE';"""
+    },
+    {
+        "Opis": "Joby z błędami w ostatnich uruchomieniach",
+        "Skrypt": """
+SELECT job_name, status, actual_start_date, run_duration, additional_info
+FROM dba_scheduler_job_run_details
+WHERE status != 'SUCCEEDED'
+ORDER BY actual_start_date DESC;
+"""
+    },
+    {
+        "Opis": "Joby, które nie uruchamiały się od 7 dni",
+        "Skrypt": """
+SELECT job_name, last_start_date, next_run_date
+FROM dba_scheduler_jobs
+WHERE last_start_date < SYSDATE - 7;
+"""
+    },
+    {
+        "Opis": "Harmonogramy z repeat_interval",
+        "Skrypt": """SELECT schedule_name, repeat_interval FROM dba_scheduler_schedules;"""
+    },
+    {
+        "Opis": "Zbyt wiele logów – potrzeba czyszczenia?",
+        "Skrypt": """
+SELECT COUNT(*) AS liczba_logow
+FROM dba_scheduler_job_log
+WHERE log_date < SYSDATE - 30;
+"""
+    },
+    {
+        "Opis": "Joby bez retry_count i max_failures",
+        "Skrypt": """
+SELECT job_name, retry_count, max_failures
+FROM dba_scheduler_jobs
+WHERE retry_count = 0 AND max_failures = 0;
+"""
+    },
+    {
+        "Opis": "Joby uruchamiane o tej samej godzinie (możliwy konflikt)",
+        "Skrypt": """
+SELECT job_name, repeat_interval
+FROM dba_scheduler_jobs
+WHERE repeat_interval LIKE '%BYHOUR=2%'; -- Można zmienić BYHOUR
+"""
+    },
+    {
+        "Opis": "Joby zdefiniowane w klasach (job_classes)",
+        "Skrypt": """
+SELECT job_name, job_class FROM dba_scheduler_jobs;
+"""
+    },
+    {
+        "Opis": "Poświadczenia używane przez joby",
+        "Skrypt": """
+SELECT job_name, credential_name FROM dba_scheduler_jobs WHERE credential_name IS NOT NULL;
+"""
+    },
+    {
+        "Opis": "Jednorazowe joby (run_once)",
+        "Skrypt": """
+SELECT job_name, repeat_interval
+FROM dba_scheduler_jobs
+WHERE repeat_interval IS NULL;
+"""
+    },
+    {
+        "Opis": "Joby z dynamicznymi PL/SQL repeat_interval",
+        "Skrypt": """
+SELECT job_name, repeat_interval
+FROM dba_scheduler_jobs
+WHERE repeat_interval LIKE 'SYSTIMESTAMP%' OR repeat_interval LIKE 'TO_TIMESTAMP%';
+"""
+    }
+]
+
+df_sql_scripts = pd.DataFrame(sql_scripts)
+tools.display_dataframe_to_user(name="Skrypty SQL do audytu Oracle Scheduler", dataframe=df_sql_scripts)
+```
