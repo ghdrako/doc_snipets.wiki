@@ -1,3 +1,4 @@
+Wylistowanie sesji
 ```
 SQL> SELECT b.spid, a.sid, a.serial#, a.username, a.program
      FROM v$session a, v$process b
@@ -99,4 +100,47 @@ BEGIN
         EXECUTE IMMEDIATE 'ALTER SYSTEM KILL SESSION ''' || r.SID || ',' || r.SERIAL# || ''' IMMEDIATE';
     END LOOP;
 END;
+```
+
+#### Która sesja powoduje obciazenie CPU
+```
+SELECT s.sid,
+       s.serial#,
+       s.username,
+       s.status,
+       s.osuser,
+       s.program,
+       p.spid AS os_pid,
+       s.sql_id,
+       s.module,
+       s.machine,
+       se.value AS cpu_time
+FROM v$session s
+JOIN v$sesstat se ON s.sid = se.sid
+JOIN v$statname sn ON se.statistic# = sn.statistic#
+JOIN v$process p ON s.paddr = p.addr
+WHERE sn.name = 'CPU used by this session'
+ORDER BY se.value DESC FETCH FIRST 10 ROWS ONLY;
+```
+Opis:
+* `s.sid, serial#` – identyfikatory sesji
+* `sql_id` – zapytanie, które aktualnie się wykonuje
+* `cpu_time` – ilość czasu CPU użyta przez sesję
+* `spid` – identyfikator procesu na systemie operacyjnym (do użycia np. z top/ps)
+
+Sprawdzenie treści zapytania (SQL_ID)
+
+Po zidentyfikowaniu SQL_ID z powyższego zapytania, możesz zobaczyć treść zapytania:
+```
+SELECT sql_id, sql_text
+FROM v$sql
+WHERE sql_id = 'twoj_sql_id';
+```
+Aktywnie używające CPU teraz
+
+Możesz też podejrzeć tylko aktywne sesje, które właśnie zużywają CPU:
+```
+SELECT sid, serial#, username, status, sql_id, wait_class
+FROM v$session
+WHERE state = 'ON CPU' AND type = 'USER';
 ```
