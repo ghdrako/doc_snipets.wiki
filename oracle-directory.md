@@ -22,3 +22,18 @@ BEGIN
   UTL_FILE.FCLOSE(f);
 END;
 ```
+
+#### Notes
+* The OS path must already exist and be accessible by the Oracle user (the system-level user that runs the Oracle DB).
+* Directories are database objects — you can see them using:
+```
+SELECT * FROM ALL_DIRECTORIES;
+SELECT * FROM USER_DIRECTORIES;
+SELECT * FROM DBA_DIRECTORIES;
+```
+### Uprawnienia
+```
+SELECT * 
+FROM DBA_TAB_PRIVS 
+WHERE TABLE_NAME IN (SELECT DIRECTORY_NAME FROM DBA_DIRECTORIES);
+```
