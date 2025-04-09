@@ -25,6 +25,54 @@ BEGIN
 END;
 ```
 
+### Widoki systemowe dla schedulera
+#### Informacje o zadaniach (jobs)
+Widok | Opis
+-- | --
+`DBA_SCHEDULER_JOBS` | Wszystkie zadania w bazie (dla DBA).
+`ALL_SCHEDULER_JOBS` | Zadania dostępne dla użytkownika (wraz z grantami).
+`USER_SCHEDULER_JOBS` | Zadania należące do aktualnego użytkownika.
+
+#### Harmonogramy i definicje czasu
+Widok | Opis
+-- | --
+`DBA_SCHEDULER_SCHEDULES` | Zdefiniowane harmonogramy (repeat_interval).
+`USER_SCHEDULER_SCHEDULES` | Harmonogramy utworzone przez użytkownika.
+#### Programy (programs)
+Widok | Opis
+-- | --
+`DBA_SCHEDULER_PROGRAMS` | Definicje programów (czyli co ma być wykonane).
+`USER_SCHEDULER_PROGRAMS` | Programy użytkownika.
+
+#### Klasy zadań i okna (job classes &amp; windows)
+Widok | Opis
+-- | --
+`DBA_SCHEDULER_JOB_CLASSES` | Klasy zadań do grupowania jobów.
+`DBA_SCHEDULER_WINDOWS` | Okna czasowe (np. backup w nocy).
+`DBA_SCHEDULER_WINDOW_GROUPS` | Grupowanie okien.
+
+#### Informacje o uruchomieniach i historii
+Widok | Opis
+-- | --
+`DBA_SCHEDULER_JOB_RUN_DETAILS` | Historia uruchomień – czy się udały, błędy itd.
+`DBA_SCHEDULER_JOB_LOG` | Logi jobów (start, stop, status).
+`DBA_SCHEDULER_RUNNING_JOBS` | Aktualnie uruchomione joby.
+
+#### Inne pomocne widoki
+Widok | Opis
+-- | --
+`DBA_SCHEDULER_CREDENTIALS` | Poświadczenia do uruchamiania zewnętrznych zadań (np. shell).
+`DBA_SCHEDULER_GLOBAL_ATTRIBUTE` | Atrybuty globalne schedulera.
+`DBA_SCHEDULER_JOB_ARGS` | Argumenty przekazywane do jobów.
+`DBA_SCHEDULER_CHAIN* `| Widoki związane z zaawansowanymi łańcuchami zadań.
+
+Przykład: Sprawdzenie wszystkich aktywnych jobów
+```
+SELECT job_name, enabled, state, last_start_date, next_run_date
+FROM dba_scheduler_jobs
+WHERE enabled = 'TRUE';
+```
+
 #### wyłączyć i włączyć Oracle Scheduler
 Wyłączenie Oracle Scheduler:
 ```
