@@ -1,4 +1,27 @@
 ```
+SELECT tablespace_name,
+       contents,
+       extent_management,
+       segment_space_management
+FROM dba_tablespaces;
+```
+
+Kolumna | Co oznacza
+-- | --
+
+CONTENTS | Typ przestrzeni: 🔹 PERMANENT – zwykła przestrzeń dla danych 🔹 TEMPORARY – dla sortowania, operacji tymczasowych 🔹 UNDO – do zarządzania transakcjami (rollback, undo)
+
+EXTENT_MANAGEMENT | Zarządzanie extentami:
+🔹 LOCAL – lokalnie zarządzana (zalecana)
+🔹 DICTIONARY – starszy typ, zarządzany przez katalog (niezalecany)
+
+SEGMENT_SPACE_MANAGEMENT | Zarządzanie segmentami:
+🔹 AUTO – automatyczne (zalecane)
+🔹 MANUAL – ręczne zarządzanie (starsze wersje)
+
+
+
+```
 SELECT file#, name FROM v$datafile;
      FILE# NAME
 ---------- -------------------------------------
@@ -9,6 +32,15 @@ SELECT file#, name FROM v$datafile;
          7 /u01/oracle/oradata/MITP/users01.dbf
 
 ```
+Lista plikow danej przestrzeni tabel
+```
+SELECT tablespace_name, file_name
+FROM dba_data_files
+WHERE tablespace_name = 'USERS';  -- wpisz nazwę swojej przestrzeni
+```
+
+
+
 
 ```
 
