@@ -8,13 +8,10 @@ FROM dba_tablespaces;
 
 Kolumna | Co oznacza
 -- | --
-
 CONTENTS | Typ przestrzeni: 🔹 PERMANENT – zwykła przestrzeń dla danych 🔹 TEMPORARY – dla sortowania, operacji tymczasowych 🔹 UNDO – do zarządzania transakcjami (rollback, undo)
-
 EXTENT_MANAGEMENT | Zarządzanie extentami:
 🔹 LOCAL – lokalnie zarządzana (zalecana)
 🔹 DICTIONARY – starszy typ, zarządzany przez katalog (niezalecany)
-
 SEGMENT_SPACE_MANAGEMENT | Zarządzanie segmentami:
 🔹 AUTO – automatyczne (zalecane)
 🔹 MANUAL – ręczne zarządzanie (starsze wersje)
