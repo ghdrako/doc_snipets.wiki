@@ -31,11 +31,11 @@ Istnieją dwa podstawowe typy przestrzeni tabel:
 * Locally Managed Tablespaces
 * Dictionary Managed Tablespaces
 
-Domyślnym typem jest Lokalnie zarządzana przestrzeń tabelowa. Wolną przestrzenią zarządza się za pośrednictwem mapy bitowej w nagłówku pliku danych. Segmentami w przestrzeni tabel można zarządzać automatycznie lub ręcznie. Standardem jest automatyczne zarządzanie przestrzenią segmentów (ASSM), z wyjątkiem przestrzeni tabel SYSTEM, UNDO i TEMP. Oprócz lepszej wydajności, ASSM oferuje zaletę wyeliminowania potrzeby ręcznego zarządzania parametrami pamięci masowej, co upraszcza administrację. Przestrzeń tabel zarządzana za pomocą słownika wykorzystuje katalog bazy danych do zarządzania zakresami. Był to domyślny typ w poprzednich wersjach i został zastąpiony lokalnie zarządzaną przestrzenią tabel w celu uzyskania lepszej wydajności i uniknięcia konfliktów w katalogu.
+Domyślnym typem jest **Lokalnie zarządzana przestrzeń tabelowa**. Wolną przestrzenią zarządza się za pośrednictwem mapy bitowej w nagłówku pliku danych. Segmentami w przestrzeni tabel można zarządzać automatycznie lub ręcznie. Standardem jest automatyczne zarządzanie przestrzenią segmentów (ASSM), z wyjątkiem przestrzeni tabel SYSTEM, UNDO i TEMP. Oprócz lepszej wydajności, ASSM oferuje zaletę wyeliminowania potrzeby ręcznego zarządzania parametrami pamięci masowej, co upraszcza administrację. Przestrzeń tabel zarządzana za pomocą słownika wykorzystuje katalog bazy danych do zarządzania zakresami. Był to domyślny typ w poprzednich wersjach i został zastąpiony lokalnie zarządzaną przestrzenią tabel w celu uzyskania lepszej wydajności i uniknięcia konfliktów w katalogu.
 
-Przestrzenie tabel zarządzane przez słownik nadal mogą być używane ze względów zgodności. 
+**Przestrzenie tabel zarządzane przez słownik** nadal mogą być używane ze względów zgodności. 
 
-W wersji 10g wprowadzono kolejny typ przestrzeni tabel:Bigfile Tablespace . Było to spowodowane głównie rosnącym rozmiarem baz danych. Plik danych małej przestrzeni tabelowej plików (domyślnie) może składać się maksymalnie z 4 milionów bloków danych. Przy rozmiarze bloku 8 KB oznacza to, że maksymalny rozmiar pliku danych nie może przekroczyć 32 GB. Plik danych dużej przestrzeni tabelowej plików może osiągnąć rozmiar 32 TB przy rozmiarze bloku 8 KB. Jednak w przestrzeni tabel dużego pliku nie może znajdować się więcej niż jeden plik danych.
+W wersji 10g wprowadzono kolejny typ przestrzeni tabel:**Bigfile Tablespace** . Było to spowodowane głównie rosnącym rozmiarem baz danych. Plik danych małej przestrzeni tabelowej plików (domyślnie) może składać się maksymalnie z 4 milionów bloków danych. Przy rozmiarze bloku 8 KB oznacza to, że maksymalny rozmiar pliku danych nie może przekroczyć 32 GB. Plik danych dużej przestrzeni tabelowej plików może osiągnąć rozmiar 32 TB przy rozmiarze bloku 8 KB. Jednak w przestrzeni tabel dużego pliku nie może znajdować się więcej niż jeden plik danych.
 
 Pliki dziennika redo tworzą dziennik transakcji bazy danych. Zmiany w bazie danych zwykle nie są zapisywane na dysku po zakończeniu transakcji (COMMIT), lecz pozostają w pamięci podręcznej bufora bazy danych aż do następnego punktu kontrolnego. Są one jednak zapisywane w plikach dziennika redo, tak aby w przypadku awarii bazy danych możliwe było odzyskanie wszystkich zakończonych transakcji. Pliki dziennika powtórzeń online mają zatem kluczowe znaczenie dla możliwości odzyskania bazy danych. Pliki dziennika powtórzeń online składają się z kilku grup. Każda grupa może zawierać wielu członków (plików). Pliki członków grupy są identycznymi lustrzanymi odbiciami, co zapewnia niezawodność. Jeśli członek grupy ulegnie uszkodzeniu lub zostanie przypadkowo usunięty, dostęp do pozostałych członków będzie nadal możliwy. Zazwyczaj w skład grupy wchodzą dwie osoby 
 
@@ -51,3 +51,20 @@ SQL> SELECT group#,sequence#,status,first_time
          2         71 INACTIVE         20.06.2019 21:00:16
          3         72 INACTIVE         23.06.2019 18:49:32
 ```
+
+#### Włączyć auto-rozszerzanie (autoextend) na poziomie datafile’a
+```
+SELECT tablespace_name, file_name, autoextensible, bytes/1024/1024 AS size_mb
+FROM dba_data_files;
+```
+Jeśli kolumna AUTOEXTENSIBLE ma wartość NO, to autoextend jest wyłączony.
+```
+ALTER DATABASE DATAFILE '/ścieżka/do/pliku.dbf'
+AUTOEXTEND ON
+NEXT 100M
+MAXSIZE UNLIMITED;
+```
+Opcje:
+* `AUTOEXTEND ON` – włącza auto-rozszerzanie
+* `NEXT 100M` – przyrost o 100 MB, gdy plik się zapełni
+* `MAXSIZE UNLIMITED` – brak ograniczenia rozmiaru (możesz też ustawić limit, np. MAXSIZE 10G)
