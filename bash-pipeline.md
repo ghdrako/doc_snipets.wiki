@@ -25,8 +25,8 @@ Writes standard output and standard error to separate files | command >file 2>fi
 Writes standard output and standard error to the same file | command >file 2>&1 
 Writes standard output and standard error to the same file | command &> file 
 Appends standard output and standard error to the end of a file | command >>file 2>&1 
-Sends (pipe) standard output of first command to input of second command | command | command2 
-Sends (pipe) standard output and standard error to input of second command | command 2>&1 | command2 
+Sends (pipe) standard output of first command to input of second command | `command | command2` 
+Sends (pipe) standard output and standard error to input of second command | `command 2>&1 | command2`
 
 ```
 $ set -o pipefail
