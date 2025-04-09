@@ -165,3 +165,13 @@ WHERE owner = 'SCHEMA_NAME';
 #### Czyszczenie przeterminowanych jobów
 * Czy masz zadania jednorazowe (run_once)?
 * Czy czyszczone są stare, niepotrzebne wpisy z historii?
+
+
+### Checklist
+Nr | Obszar |   Punkt kontrolny
+-- | --- | ---
+0  | Zadania (Jobs) | Czy wszystkie joby są w stanie ENABLED?
+1  | Zadania (Jobs) | Czy są joby z błędami w ostatnich uruchomieniach?
+2  | Zadania (Jobs) | Czy są joby, które nie uruchamiały się od X dni?
+3  | Harmonogramy   | Czy wszystkie harmonogramy mają poprawnie usta...
+4  |Logi i Historia | Czy logi jobów są przechowywane wystarczająco ...
