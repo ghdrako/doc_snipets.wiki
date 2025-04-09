@@ -119,3 +119,49 @@ SELECT job_name, enabled, state
 FROM dba_scheduler_jobs
 WHERE owner = 'SCHEMA_NAME';
 ```
+
+### Istotne kwestie
+#### Status i zarządzanie błędami
+* Czy job zakończył się błędem?
+  *  Można to sprawdzać w DBA_SCHEDULER_JOB_RUN_DETAILS albo DBA_SCHEDULER_JOB_LOG.
+
+* Co się dzieje w przypadku błędu?
+   * Czy job ma retry policy?
+   * Sprawdź pola: max_failures, retry_count, restartable.
+
+#### Zależności między jobami (łańcuchy – chains)
+* Czy używasz łańcuchów (chains) do tworzenia zależności między jobami? Oracle Scheduler pozwala na modelowanie skomplikowanych procesów ETL czy batchowych przy pomocy:
+   * `DBMS_SCHEDULER.CREATE_CHAIN`
+   * Widoki: `*_SCHEDULER_CHAINS`, `*_SCHEDULER_CHAIN_RULES`, `*_CHAIN_STEPS`
+
+#### Bezpieczeństwo i poświadczenia (credentials)
+* Jeśli scheduler uruchamia zewnętrzne procesy (np. skrypt shellowy), czy używasz credentials? Sprawdź: DBA_SCHEDULER_CREDENTIALS
+  * Czy są dobrze zabezpieczone hasła?
+
+#### Wydajność i limity
+* Czy joby nie kolidują ze sobą? – np. wiele intensywnych zadań o tej samej porze
+* Czy używasz job_class i resource_manager do nadzorowania, ile zasobów może zająć dana klasa jobów?
+
+#### Monitoring i alerting
+* Czy masz własny monitoring jobów?
+* Przykładowo:
+  * Joby, które się nie uruchomiły od X dni
+  * Joby, które kończą się błędem
+  *  Joby, które wykonują się dłużej niż zwykle
+
+#### Repeat Interval – czy używasz Calendar Expressions czy PL/SQL Expressions?
+* Typowe repeat_interval:
+```
+    'FREQ=DAILY; BYHOUR=2; BYMINUTE=0;'
+```
+* Ale można też używać dynamicznych wyrażeń PL/SQL.
+
+#### Logowanie i przechowywanie historii
+* Jak długo trzymasz historię jobów? Domyślnie Oracle przechowuje je w SCHEDULER$_EVENT_LOG i SCHEDULER$_JOB_RUN_DETAILS.
+* Można użyć:
+```
+    DBMS_SCHEDULER.set_scheduler_attribute('max_job_log_entries', 1000);
+```
+#### Czyszczenie przeterminowanych jobów
+* Czy masz zadania jednorazowe (run_once)?
+* Czy czyszczone są stare, niepotrzebne wpisy z historii?
