@@ -50,3 +50,9 @@ SELECT *
 FROM DBA_TAB_PRIVS 
 WHERE TABLE_NAME IN (SELECT DIRECTORY_NAME FROM DBA_DIRECTORIES);
 ```
+#### Info
+* Oracle nie pozwala na operacje na katalogach z poziomu SQL
+  * Nie możesz np. sprawdzić, czy plik istnieje – musisz użyć pakietów PL/SQL (np. UTL_FILE.FGETATTR lub DBMS_LOB.FILEEXISTS dla BFILE).
+  * Oracle nie wspiera ls, mkdir, rm w stylu Linuxa – potrzebne są zewnętrzne skrypty lub rozszerzenia (np. Java w Oracle).
+* Można utworzyć wiele katalogów wskazujących na ten sam folder
+  * Nazwy są unikalne w obrębie bazy, ale mogą wskazywać ten sam DIRECTORY_PATH.
