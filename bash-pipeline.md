@@ -1,3 +1,32 @@
+
+In Linux/Solaris, you can instruct a command to receive its input from a file with the < character. This technique is known as _redirection_. In this example, the mailx command is used to send a trace file named to an e-mail address:
+```
+$ mailx -s "trace file" dba@gmail.com <O1212_ora_21018.trc 
+```
+You can also use the output of one command as the input to another command. This technique is known as pipelining. The pipe (`|`) character instructs a process to receive its input from the output of another process. This example uses the output of the cat command as the input to the mail command:
+```
+$ cat O1212_ora_21018.trc | mailx -s "trace file" dba@gmail.com 
+```
+This technique of piping the output from one command to another is an extremely powerful tool. It is called a pipe because the output of the first command flows through the pipe and becomes the input of the next command. You can also think of the pipe as a temporary memory buffer that holds the output from the
+command to the left of the pipe. The command to the right of the pipe uses the output stored in the memory buffer as its input. Youuse this method to chain commands together to perform complex tasks. 
+ 
+In Linux/Solaris, there are three data streams associated with a process:
+* Standard input (also called standard in or stdin) 
+* Standard output (also called standard out or stdout) 
+* Standard error (also called stderr) 
+
+Operation Bash Shell | Redirection Syntax 
+Reads standard input from a file | command <file 
+Reads standard input until end of marker | command <<end of marker 
+Writes standard output to a file | command >file 
+Appends standard output to end of file | command >>file 
+Writes standard output and standard error to separate files | command >file 2>file2 
+Writes standard output and standard error to the same file | command >file 2>&1 
+Writes standard output and standard error to the same file | command &> file 
+Appends standard output and standard error to the end of a file | command >>file 2>&1 
+Sends (pipe) standard output of first command to input of second command | command | command2 
+Sends (pipe) standard output and standard error to input of second command | command 2>&1 | command2 
+
 ```
 $ set -o pipefail
 $ seq 1 1000000 | head -1
