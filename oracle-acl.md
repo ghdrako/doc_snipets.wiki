@@ -111,3 +111,34 @@ Jeśli nie ustawisz poprawnie ACL-i, możesz napotkać błędy typu:
 ```
 ORA-24247: network access denied by access control list (ACL)
 ```
+### Oracle 12c
+Od Oracle 12c wprowadzono rozszerzoną funkcjonalność Access Control Lists (ACL), która umożliwia precyzyjniejsze kontrolowanie dostępu do zasobów sieciowych – nie tylko na poziomie hosta, ale również z uwzględnieniem zakresów portów oraz protokołów komunikacyjnych (takich jak TCP czy UDP).
+
+Dzięki temu administratorzy mogą:
+* określić, z jakiego portu (lub zakresu portów) może korzystać dany użytkownik,
+* zdefiniować, do jakiego hosta lub adresu IP ten dostęp ma być przyznany,
+* wskazać, czy połączenie ma być realizowane przez protokół TCP, czy np. UDP (chociaż Oracle najczęściej pracuje z TCP),
+* skonfigurować różne ACL-e dla różnych aplikacji lub użytkowników w zależności od ich potrzeb i poziomu zaufania.
+
+#### Przykład (Oracle 12c i nowsze):
+```
+BEGIN
+  DBMS_NETWORK_ACL_ADMIN.create_acl(
+    acl         => 'smtp_acl.xml',
+    description => 'Allow mail access for SCOTT',
+    principal   => 'SCOTT',
+    is_grant    => TRUE,
+    privilege   => 'connect'
+  );
+
+  DBMS_NETWORK_ACL_ADMIN.assign_acl(
+    acl         => 'smtp_acl.xml',
+    host        => 'smtp.example.com',
+    lower_port  => 587,
+    upper_port  => 587,
+    protocol    => 'tcp'
+  );
+END;
+/
+```
+Dzięki tym rozszerzeniom możesz np. dopuścić wysyłanie maili przez port 587 (SMTP + TLS), ale jednocześnie zablokować port 25 (klasyczny, często blokowany przez providerów).
