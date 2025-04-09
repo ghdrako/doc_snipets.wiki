@@ -43,3 +43,31 @@ BEGIN
 END;
 ```
 Ale to działa tylko na konkretne joby.
+
+
+#### Włączenie Oracle Scheduler:
+Jeśli wcześniej użyłeś "_disable_scheduler" = TRUE, to cofnij to tak:
+```
+ALTER SYSTEM RESET "_disable_scheduler" SCOPE=MEMORY;
+```
+Lub:
+```
+ALTER SYSTEM SET "_disable_scheduler" = FALSE SCOPE=MEMORY;
+```
+I ewentualnie uruchom konkretne joby:
+```
+BEGIN
+  DBMS_SCHEDULER.enable('nazwa_joba');
+END;
+```
+
+#### Sprawdzenie statusu Scheduler'a:
+```
+SELECT VALUE FROM V$PARAMETER WHERE NAME = '_disable_scheduler';
+```
+Lub sprawdzenie, które joby są aktywne/nieaktywne:
+```
+SELECT job_name, enabled, state
+FROM dba_scheduler_jobs
+WHERE owner = 'SCHEMA_NAME';
+```
