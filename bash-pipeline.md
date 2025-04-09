@@ -16,6 +16,7 @@ In Linux/Solaris, there are three data streams associated with a process:
 * Standard error (also called stderr) 
 
 Operation Bash Shell | Redirection Syntax 
+---- | ----
 Reads standard input from a file | command <file 
 Reads standard input until end of marker | command <<end of marker 
 Writes standard output to a file | command >file 
