@@ -351,6 +351,11 @@ CREATE permissions on the public schema are assigned to bookkeeper.
 
 The joe role can now change the name of its table.
 
+#### Set default schema
+```
+set schema <schema_name>;
+```
+
 #### List schema-level privileges
 ```
 SELECT   
