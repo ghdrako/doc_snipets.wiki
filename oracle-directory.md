@@ -11,6 +11,13 @@ CREATE OR REPLACE DIRECTORY my_dir AS '/path/to/your/folder';
 ```
 GRANT READ, WRITE ON DIRECTORY my_dir TO your_user;
 ```
+* Tylko użytkownicy z przydzielonymi uprawnieniami READ, WRITE (i opcjonalnie EXECUTE) mogą używać danego katalogu.
+* Brak roli PUBLIC domyślnie – musisz jawnie przydzielić uprawnienia:
+
+#### Brak kontroli uprawnień na poziomie systemu operacyjnego
+* Jeśli Oracle ma dostęp do katalogu w systemie (z poziomu konta Oracle OS), użytkownik w bazie z przydzielonym WRITE może nadpisać plik.
+* Nie ma "sandboxa" – katalogi mogą wskazywać na dowolny folder (nawet wrażliwy), jeśli tylko Oracle ma tam dostęp.
+
 
 #### Use Case: UTL_FILE
 ```
@@ -21,6 +28,12 @@ BEGIN
   UTL_FILE.PUT_LINE(f, 'Hello, Oracle directory!');
   UTL_FILE.FCLOSE(f);
 END;
+```
+
+#### Use Case: Data Pump (expdp/impdp
+Musisz użyć DIRECTORY do określenia lokalizacji dumpa:
+```
+expdp user/password DIRECTORY=my_dir DUMPFILE=export.dmp LOGFILE=export.log
 ```
 
 #### Notes
