@@ -64,6 +64,24 @@ Możliwe wartości:
   * Rozliczanie za fizyczny rozmiar danych, czyli ile faktycznie zajmuje tabela na dysku (po kompresji, w wewnętrznym formacie BigQuery).
   * Może być korzystniejsze cenowo, szczególnie przy używaniu formatów zoptymalizowanych (np. kolumnowych lub z dużą kompresją).
   * Lepszy przy dużych, dobrze kompresowalnych zbiorach danych — można zaoszczędzić pieniądze.
+
+
+logical droższy, ale physical może nie działać na każdych dancyh dobrze, później więcej wydaje sie na zapytania jak nie będzie to optymalne przechowywane. Phisical nie ma  time travel tej fukcji BQ która do 7 dni umożliwia odzyskanie skasowanych danych. Nie st to prawda ale dziala inaczej:
+W modelu rozliczeń PHYSICAL funkcja Time Travel w BigQuery działa inaczej niż w modelu LOGICAL. W obu przypadkach Time Travel pozwala na odzyskiwanie danych przez maksymalnie 7 dni, jednak różnica polega na sposobie naliczania opłat za przechowywanie tych danych:​
+
+    Model LOGICAL: Koszty przechowywania danych obejmują zarówno aktywne dane, jak i te związane z Time Travel oraz Fail-safe. Opłaty są naliczane na podstawie logicznego (niekompresowanego) rozmiaru danych.​
+    [Google Cloud+1Masthead+1](https://cloud.google.com/bigquery/docs/time-travel?utm_source=chatgpt.com)
+
+    Model PHYSICAL: Koszty przechowywania danych są naliczane osobno dla aktywnych danych oraz dla danych związanych z Time Travel i Fail-safe. Opłaty są oparte na fizycznym (skomprymowanym) rozmiarze danych.​
+
+W praktyce oznacza to, że w modelu PHYSICAL, choć płacisz mniej za aktywne dane dzięki kompresji, to jednak dodatkowe opłaty za przechowywanie danych Time Travel mogą wpłynąć na całkowite koszty. Dlatego ważne jest dostosowanie długości okna Time Travel do rzeczywistych potrzeb, aby zoptymalizować koszty.​
+
+Należy również pamiętać, że minimalny czas trwania okna Time Travel to 2 dni, a całkowite wyłączenie tej funkcji nie jest możliwe. ​
+[Stack Overflow](https://stackoverflow.com/questions/78112040/gcp-bigquery-time-travel-how-to-disable-it-completely?utm_source=chatgpt.com)
+
+Podsumowując, w modelu PHYSICAL funkcja Time Travel jest dostępna, ale wiąże się z dodatkowymi kosztami, które warto uwzględnić przy wyborze modelu rozliczeń.​
+
+
 ```
 resource "google_bigquery_table" "example" {
   dataset_id          = "your_dataset"
