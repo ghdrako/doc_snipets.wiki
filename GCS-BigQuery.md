@@ -35,6 +35,19 @@ Access |Control is to Datasets not tables or Columns
 A user has to run job on query datasets
 
 
+#### External sources
+Możliwa integracja z innymi źródłami danych:
+* Apache Spark,
+* Amazon S3,
+* Azure Blob 
+* Cloud Spanner,
+* Cloud SQL,
+Koszt korzystania z zewnętrznego połączenia danych w BigQuery zależy od typu połączenia i ilości przetwarzanych danych. W przypadku połączeń Cloud SQL for Postgres cena jest oparta na liczbie bajtów przetwarzanych na zapytanie. Obecny cennik wynosi 0,05 USD za GB przetwarzanych danych.
+
+Uwierzytelnienie w BQ External Connection nie wykorzystuje kont IAM, a bezpośrednio użytkownika i hasło co powoduje wymóg ukrycia tych zmiennych w vault.
+
+
+
 #### Role - security - access control
 * https://cloud.google.com/bigquery/docs/access-control?utm_source
 
