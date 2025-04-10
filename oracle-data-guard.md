@@ -1,3 +1,9 @@
+(DGMGRL) to:
+* Create and enable Oracle Data Guard configurations, including setting up redo transport services and apply services 
+* Manage an entire Oracle Data Guard configuration from any system in the configuration 
+* Manage and monitor Oracle Data Guard configurations that contain Oracle RAC primary or standby databases * * Simplify switchovers and failovers by allowing you to invoke them using either a single key click in Oracle Enterprise Manager Cloud Control or a single command in the DGMGRL command-line interface.
+* Enable Oracle Data Guard fast-start failover to fail over automatically when the primary database becomes unavailable. When fast-start failover is enabled, the Oracle Data Guard broker determines if a failover is necessary and initiates the failover to the specified target standby database automatically,
+
 `dgmgrl` (Data Guard Manager Command Line Interface) to narzędzie dostarczane przez Oracle, umożliwiające zarządzanie konfiguracjami Oracle Data Guard w sposób zcentralizowany i ustandaryzowany. Poniżej przedstawiamy szczegółowy opis funkcjonalności, zastosowań oraz wymagań tego narzędzia.
 
 dgmgrl (Data Guard Manager Command Line Interface) to główne narzędzie używane do:
