@@ -1,3 +1,21 @@
+The types of standby databases are as follows:
+* Physical standby database
+* Logical standby database
+* Snapshot Standby Database A
+
+
+Oracle Data Guard Services
+* Redo Transport Services
+  * Transmit redo data from the primary system to the standby systems in the configuration 
+  * Manage the process of resolving any gaps in the archived redo log files due to a network failure 
+  * Automatically detect missing or corrupted archived redo log files on a standby system and automatically retrieve replacement archived redo log files from the primary database or another standby database.
+* Apply Services - automatically apply the redo data on the standby database to maintain consistency with the primary database.
+  * For physical standby databases, applies redo data on the standby database using standard recovery techniques of an Oracle database.
+  * For logical standby databases,first transforms the received redo data into SQL statements and then executes the generated SQL statements on the logical standby database.
+* Role Transitions
+
+
+
 (DGMGRL) to:
 * Create and enable Oracle Data Guard configurations, including setting up redo transport services and apply services 
 * Manage an entire Oracle Data Guard configuration from any system in the configuration 
