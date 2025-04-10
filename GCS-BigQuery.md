@@ -35,6 +35,32 @@ Access Control is through Cloud IAM (organization->Project->Datasets)
 Access |Control is to Datasets not tables or Columns
 A user has to run job on query datasets
 
+
+#### Storage model - cost
+Terraformowy parametr `storage_billing_model` odnosi się do sposobu rozliczania za przechowywanie danych w tabelach BigQuery.
+Możliwe wartości:
+1. LOGICAL:
+  * Oznacza rozliczanie za logiczny rozmiar danych — czyli taki, jaki użytkownik widzi na poziomie zapytań SQL.
+  * Ignoruje kompresję, format przechowywania itp.
+  * Przykład: tabela z kolumną STRING, zawierająca tekst "hello" będzie rozliczana za 5 bajtów (plus narzut metadanych).
+  * Domyślny model, bardziej przewidywalny, dobry jeśli dane są mało kompresowalne.
+2. PHYSICAL:
+  * Rozliczanie za fizyczny rozmiar danych, czyli ile faktycznie zajmuje tabela na dysku (po kompresji, w wewnętrznym formacie BigQuery).
+  * Może być korzystniejsze cenowo, szczególnie przy używaniu formatów zoptymalizowanych (np. kolumnowych lub z dużą kompresją).
+  * Lepszy przy dużych, dobrze kompresowalnych zbiorach danych — można zaoszczędzić pieniądze.
+```
+resource "google_bigquery_table" "example" {
+  dataset_id          = "your_dataset"
+  table_id            = "your_table"
+  deletion_protection = false
+
+  schema = file("schema.json")
+
+  storage_billing_model = "PHYSICAL"  # albo "LOGICAL"
+}
+```
+
+
 #### Cloud Audit Log
 * Admin activity
 * System events
