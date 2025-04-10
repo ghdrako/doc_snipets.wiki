@@ -12,7 +12,7 @@ Oracle Data Guard Services
 * Apply Services - automatically apply the redo data on the standby database to maintain consistency with the primary database.
   * For physical standby databases, applies redo data on the standby database using standard recovery techniques of an Oracle database.
   * For logical standby databases,first transforms the received redo data into SQL statements and then executes the generated SQL statements on the logical standby database.
-* Role Transitions
+* Role Transitions - change the role of a database using either a switchover or a failover operation. An Oracle database operates in one of two roles: primary or stand by. A switchover is a role reversal between the primary database and one of its standby databases.
 
 
 
