@@ -5,9 +5,7 @@ BigQuery also allows you to provide your own encryption keys.
 These are called Customer Managed Encryption Keys. 
 Inside BigQuery, you can monitor your team's BigQuery usage and running queries, and proactively limit access to data at a row and a column level.
 
- BigQuery also provides support for customer managed encryption keys (CMEKs), which enables you to encrypt tables using specific encryption keys. 
-
-
+BigQuery also provides support for customer managed encryption keys (CMEKs), which enables you to encrypt tables using specific encryption keys. 
 
 It's both a Fast SQL Query Engine, and also a fully managed storage layer for loading and storing your datasets.
 The two services are connected by Google's high-speed internal network. Recall that this super-fast network enables us to separate, compute and storage. 
@@ -15,7 +13,6 @@ BigQuery storage service.
 The storage service automatically manages the data that you ingest into the platform. Data is contained within a project, in what are called datasets, which could have zero to many tables or views. The tables are stored as highly-compressed columns, each column of that table highly compressed and Google's internal Colossus file system which provides durability and global availability.
 The storage service can do both bulk data ingestion and streaming data ingestion. So it'll work with huge amounts of data and also real-time data streams. 
 Native BigQuery storage. The storage service and the Query service work together to internally organize the data to make your queries and run efficiently on terabytes and petabytes. They even optimize your SQL statements syntax, whenever possible
-
 
 if you hold down at least on this Mac here, it's going to be the command key, the Windows key, it will highlight all the datasets in your query. Why is it useful? Because as soon as it's highlighted you can click on it. So if you have a bunch of different datasets that you just want to explore, or you inherited a query from somebody else, you can quickly get to the schema, the details in the preview of that particular table.
 
@@ -33,7 +30,13 @@ stream records into BigQuery via the API. Note that there are a few coder restri
 
 Access Control is through Cloud IAM (organization->Project->Datasets)
 Access |Control is to Datasets not tables or Columns
+
+
 A user has to run job on query datasets
+
+
+#### Role - security - access control
+* https://cloud.google.com/bigquery/docs/access-control?utm_source
 
 
 #### Storage model - cost
