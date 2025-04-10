@@ -80,6 +80,30 @@ VBoxManage controlvm <id> setlinkstate1 off
 Note: the difference of ``controlvm vs modifyvm`` is that the first one is for running machines. They both have the same parameter syntax, but controlvm doesn’t support all of them.
 
 
+#### Creating Additional Virtual Disks
+VMDK, VDI, VHD, and HDD disks types
+```
+$ VBoxManage createhd --filename asm1.vdi --size 4096 --format VDI --variant Fixed 0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100% Disk image created. UUID: 1e2ab785-7687-42a5-bfd9-28962820f0eb In
+```
+
+#### Provisioning/Sharing a Disk with Another VM
+One of the caveats about a shareable disk is that the virtual disk must be created as a fixed size disk in which the disk file fully consumes the allocated space at the time of creation.
+
+```
+
+$ VBoxManage modifyhd asm1.vdi --type shareable
+
+$ VBoxManage --help modifyhd To
+```
+#### Snapshots
+```
+$ vboxmanage snapshot den00 take "CLI Snapshot" --description "Snapshot was taken via CLI" 0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+$ vboxmanage snapshot den00 list
+
+$ vboxmanage --help snapshot
+
+```
+
 ### Network
 * https://www.nakivo.com/blog/virtualbox-network-setting-guide/
 
