@@ -132,6 +132,12 @@ t
 ```
 
 ### numbers
+* unsigned integer types extension for PostgreSQL  https://github.com/petere/pguint
+  * int1 (signed 8-bit integer)
+  * uint1 (unsigned 8-bit integer)
+  * uint2 (unsigned 16-bit integer)
+  * uint4 (unsigned 32-bit integer)
+  * uint8 (unsigned 64-bit integer)
 * https://www.postgresql.org/docs/current/datatype-numeric.html     
 * integer, 32 bits signed numbers 
 * bigint, 64 bits signed numbers 
