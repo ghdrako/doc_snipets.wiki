@@ -43,7 +43,12 @@ WHERE tablespace_name = 'USERS';  -- wpisz nazwę swojej przestrzeni
 
 
 
-
+Przeniesienie pliku do innej lokalizacji
+Od Oracle 12c (12.1 i nowsze) możesz użyć polecenia:
+```
+ALTER DATABASE MOVE DATAFILE 5 TO '/u02/oracle/oradata/MITP/tools01.dbf';
+```
+i wykonać przeniesienie online, bez odmontowywa i bez restartu bazy, o ile plik nie należy do systemowych przestrzeni tabel (np. SYSTEM, SYSAUX) i nie jest w użyciu w sposób, który to blokuje.
 ```
 
 SQL> ALTER DATABASE MOVE DATAFILE 5 TO
@@ -60,6 +65,42 @@ SELECT tablespace_name,file_name
   2  FROM dba_data_files
   3  ORDER BY 1,2;
 ```
+
+#### Ustawienie pliku jako autoextend
+```
+ALTER DATABASE DATAFILE '/ścieżka/do/plik_danych.dbf'
+AUTOEXTEND ON
+NEXT 100M
+MAXSIZE 2G;
+```
+* AUTOEXTEND ON – włącza automatyczne zwiększanie pliku danych, gdy kończy się miejsce.
+* NEXT 100M – ustala krok powiększania, czyli o ile ma rosnąć plik danych za każdym razem.
+* MAXSIZE 2G – ustala maksymalny rozmiar, do jakiego plik może urosnąć.
+
+Gdy mamy ustawiony data guard to na standby:
+```
+ALTER DATABASE RECOVER MANAGED STANDBY DATABASE CANCEL;
+
+-- Wykonaj zmianę, np. AUTOEXTEND:
+ALTER DATABASE DATAFILE '/u02/oracle/oradata/xyz01.dbf' AUTOEXTEND ON NEXT 100M MAXSIZE 2G;
+
+-- Wznów recovery w tle:
+ALTER DATABASE RECOVER MANAGED STANDBY DATABASE DISCONNECT FROM SESSION;
+```
+
+
+#### Utworzenie przestrzeni tabel z autoextend
+```
+CREATE TABLESPACE moja_przestrzen
+DATAFILE '/u01/app/oracle/oradata/moja_przestrzen01.dbf'
+SIZE 500M
+AUTOEXTEND ON
+NEXT 100M
+MAXSIZE 2G;
+```
+
+
+
 
 Istnieją dwa podstawowe typy przestrzeni tabel:
 * Locally Managed Tablespaces
