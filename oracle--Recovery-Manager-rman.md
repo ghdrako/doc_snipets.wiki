@@ -1,5 +1,39 @@
 rman
 
+
+### Lokalizacja backup-ow
+Jesli RMAN korzysta z parametru `DB_RECOVERY_FILE_DEST` - W takim przypadku backup trafi do Fast Recovery Area (FRA), czyli do lokalizacji określonej parametrem:
+```
+SHOW PARAMETER db_recovery_file_dest;
+```
+Przykład:
+```
+NAME                             TYPE        VALUE
+------------------------------   ----------  ----------------------------
+db_recovery_file_dest            string      /u01/app/oracle/fast_recovery_area
+db_recovery_file_dest_size       big integer 100G
+```
+Backupy wtedy trafią np. do:
+```
+/u01/app/oracle/fast_recovery_area/ORCL/backupset/...
+```
+RMAN automatycznie zarządza przestrzenią i strukturą katalogów w FRA.
+
+
+#### Gdzie RMAN przechowuje backupy
+```
+LIST BACKUP;
+```
+Albo dokładniej:
+```
+REPORT OBSOLETE;
+```
+lub w SQL:
+```
+SELECT HANDLE FROM V$BACKUP_PIECE;
+```
+
+
 ### Uzycie rman-a
 
 #### Skrypt shell
