@@ -174,9 +174,9 @@ AUTOEXTEND ON
 NEXT 100M
 MAXSIZE 2G;
 ```
-* AUTOEXTEND ON – włącza automatyczne zwiększanie pliku danych, gdy kończy się miejsce.
-* NEXT 100M – ustala krok powiększania, czyli o ile ma rosnąć plik danych za każdym razem.
-* MAXSIZE 2G – ustala maksymalny rozmiar, do jakiego plik może urosnąć.
+* `AUTOEXTEND ON` – włącza automatyczne zwiększanie pliku danych, gdy kończy się miejsce.
+* `NEXT 100M` – ustala krok powiększania, czyli o ile ma rosnąć plik danych za każdym razem.
+* `MAXSIZE 2G` – ustala maksymalny rozmiar, do jakiego plik może urosnąć.
 
 Gdy mamy ustawiony data guard to na standby:
 ```
