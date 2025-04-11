@@ -55,6 +55,7 @@ Using `citex` module extension we have new case-insensitive character type.
 create  table if not exist tab1 (
 email citext
 );
+```
 Jesli wyszukujemy to wielkosc liter jest nieistotna. Jesli zalozymy na kolumnie warunek UNIQUE to pozwoli wpisac email tylko raz niezaleznie od wielkosci liter.
 
 #### regular expresion
