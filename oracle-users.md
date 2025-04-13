@@ -137,3 +137,9 @@ F29;T:8EA88B8229AA7ED34FD832790C29C2EB4AAC37170F7CB9E7106D8B
 4459746932D59AC2EE0D3B68F7DAB5F9CD4A82154A001DB73D1B3E64E259
 39D41C1418154345CD68D3C0186463EE8F6FDF37BDC0FF';
 ```
+
+Kiedy to jest potrzebne?
+* Migracja danych lub użytkowników – Gdy przenosisz konta użytkowników między bazami danych i chcesz zachować ich hasła.
+* Odtwarzanie konta użytkownika – Jeśli przypadkowo usuniesz konto i chcesz je przywrócić z dokładnie tym samym hasłem.
+* Kopia zapasowa użytkowników – Możesz zapisać hashe użytkowników na potrzeby audytu, bezpieczeństwa lub późniejszego przywracania.
+* Przywracanie po rollbacku lub testach – W testowych środowiskach, gdzie przywracasz stan bazy do poprzedniego punktu.
