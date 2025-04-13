@@ -3,3 +3,5 @@
   * restoring acidently deleted commit
   * restoring a deleted branch
 * The log is maintained in chronological order
+
+![obraz](https://github.com/user-attachments/assets/80d3cd12-9c9c-446f-a528-40cc0b67204e)
