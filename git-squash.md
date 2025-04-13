@@ -39,3 +39,7 @@ Potem wystarczy:
 ```
 git commit -m "Add new feature"
 ```
+
+⚠️ Uwaga
+* Squash zmienia historię commitów, więc nie rób tego na branchu, który inni już pobrali i pracują na nim.
+* Jeśli pracujecie zespołowo, squashuj przed pushem, albo użyj --force (git push --force) z rozwagą.
