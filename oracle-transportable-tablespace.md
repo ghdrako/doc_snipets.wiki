@@ -73,3 +73,5 @@ SELECT TABLESPACE_NAME, STATUS FROM DBA_TABLESPACES WHERE TABLESPACE_NAME='IQS_T
 * Cannot transport System, Sysaux, Temp or Undo tablespaces
 * Source and target must have same character set
 * If ASM is used on source or on target, use RMAN to transport / convert the tablespace
+* Cannot transport if you have tablespace with same name on target
+* You must have same schema name on target as on source. If you are transporting tablespace owned by IQS schema on source, so you must have IQS schema on target.
