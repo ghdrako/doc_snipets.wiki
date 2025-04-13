@@ -65,5 +65,11 @@ impdp directory=temp_dir dumpfile=IQS_data.dmp logfile=import.log  transport_dat
 ALTER TABLESPACE IQS_TBS READ WRITE;
 ```
 Your tablespace is now available on test server as well!!
-
+```
 SELECT TABLESPACE_NAME, STATUS FROM DBA_TABLESPACES WHERE TABLESPACE_NAME='IQS_TBS';
+```
+
+#### Limitation of TTS
+* Cannot transport System, Sysaux, Temp or Undo tablespaces
+* Source and target must have same character set
+* If ASM is used on source or on target, use RMAN to transport / convert the tablespace
