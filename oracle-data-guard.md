@@ -1,3 +1,9 @@
+
+![obraz](https://github.com/user-attachments/assets/3282a10c-b26f-4c69-a280-8379fa63e763)
+
+
+
+
 The types of standby databases are as follows:
 * Physical standby database
 * Logical standby database
@@ -52,3 +58,29 @@ Aby móc korzystać z dgmgrl, należy spełnić następujące wymagania:
 * Odpowiednie uprawnienia: Użytkownik łączący się do konfiguracji powinien posiadać odpowiednie uprawnienia (np. SYSDBA), aby móc wykonywać operacje administracyjne.
 
 
+### Oracle Data Guard Startup & Shutdown Steps
+#### Data Guard Shutdown Sequence
+* Stop log apply service or MRP and shutdown the standby
+```
+SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE CANCEL;
+SQL> SHUT IMMEDIATE;
+```
+* Stop log shipping from primary and shutdown primary database
+```
+SQL> ALTER SYSTEM SET log_archive_dest_state_2='DEFER';
+SQL> SHUT IMMEDIATE;
+```
+
+#### Data Guard Startup Sequence
+* Startup primary database and enable log shipping
+```
+SQL> STARTUP;
+SQL> ALTER SYSTEM SET log_archive_dest_state_2='ENABLE';
+```
+* Startup standby and enable log apply service or MRP
+```
+SQL> startup nomount;
+SQL> alter database mount standby database;
+
+SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE DISCONNECT FROM SESSION;
+```
