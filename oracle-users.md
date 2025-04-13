@@ -115,6 +115,9 @@ SQL> select granted_role from role_role_privs where role='SALES_CLERK';
 
 
 #### Przywrócenie kontu użytkownika zaszyfrowanego hasła, jakie miał wcześniej.
+Oracle przechowuje zaszyfrowane hasła użytkowników w tabeli `USER$`, w kolumnie `SPARE4`` (dla hasła w formacie 12C, tzn. od Oracle 12c wzwyż). Hasła te są zapisane jako tzw. hash, a czasami z dodatkowymi metadanymi, jak S: (SHA1 hash) i T: (SHA512 hash).
+
+Polecenie `ALTER USER ... IDENTIFIED BY VALUES` pozwala przywrócić konto użytkownika z tym samym zaszyfrowanym hasłem, jakie miał wcześniej.
 
 ```
 SQL> SELECT username,password_versions FROM dba_users WHERE 
