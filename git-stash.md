@@ -17,3 +17,14 @@ git stash drop
 Keep in mind that applying stash might lead to conflicts if your working area introducted changes conflicting with stash. Therefore, its often safer to run ``git stash apply`` instead of ``git stash pop`` (the first one does not remove stashed changes).
 
 Last thing to remember is that stashes are only local - you can't push them to remote repository.
+
+
+Stash commands
+* git stash push - push entry to stash
+* git stash pop - take change from stash and apply them
+* git stash apply - applies change from stash but preserving them in stash. useful if you want to apply same changes to multiple branch
+
+Push to stash also untrack files
+```
+git stash push -u -k
+```  
