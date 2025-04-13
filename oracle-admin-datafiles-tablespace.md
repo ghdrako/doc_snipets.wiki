@@ -1,3 +1,5 @@
+https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-tablespaces.html#GUID-1C162C60-6698-44F2-B2A9-F3E2D2958D88
+
 ```
 SELECT tablespace_name,
        contents,
