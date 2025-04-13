@@ -1,4 +1,4 @@
-* https://support.dbagenesis.com/oracle-database/oracle-data-pump-expdp-impdp#viewer-3ikn
+* https://support.dbagenesis.com/oracle-database/oracle-data-pump-expdp-impdp
 
 #### Prepare
 ```
