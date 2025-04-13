@@ -8,7 +8,7 @@ git checkout v1.3 # tag
 ```
 It's a great way to look on old version of code.
 
-The only problem is when make commit because is orphaned and can be deleted by git gc. To fix thisjust create new branch:
+The only problem is when make commit because is orphaned and can be deleted by git gc. To fix this just create new branch:
 ```
-git switch -c newbranch
+git switch -c newbranch  -- lub git branch newbranch and git checkout newbranch
 ```
