@@ -1,9 +1,37 @@
+#### Import csv file
+
 ```
 load data
 infile '<file_path>' optionall enclosed by '"'
 truncate into table <tab>
 fields terminated by ";"trailing nullcols
 (field1,field2,...,field<n>)
+```
+
+Example
+```
+create table student(roll_no number(2), name varchar2(20));
+```
+```
+cat load_file.csv
+1,Mukesh
+2,Suresh
+3,Rajesh
+```
+```
+vi control.ctl
+LOAD DATA
+INFILE 'load_file.csv'
+INSERT INTO TABLE student
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+TRAILING NULLCOLS
+(
+roll_no,
+name
+)
+```
+```
+sqlldr userid=system/oracle control=control.ctl log=track.log
 ```
 
 ### Trimming Whitespace
