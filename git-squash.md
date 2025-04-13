@@ -7,7 +7,8 @@ Kiedy warto squashować?
 * Robisz pull requesta i chcesz, by historia była czysta i zrozumiała.
 * Chcesz uniknąć "śmieciowych" commitów typu fix, oops, debug, update.
 
-#### Uzycie
+### Uzycie
+#### Interaktywny rebase (najczęstszy sposób)
 ```
 git rebase -i HEAD~3
 ```
@@ -26,7 +27,7 @@ squash 789ghi Third commit
 (Słowo squash możesz też skrócić do s)
 
 
-### Squash przy mergowaniu gałęzi
+#### Squash przy mergowaniu gałęzi
 Jeśli robisz merge, możesz od razu squashować:
 ```
 git merge --squash feature-branch
