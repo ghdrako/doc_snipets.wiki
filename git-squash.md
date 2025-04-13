@@ -24,3 +24,17 @@ squash 456def Second commit
 squash 789ghi Third commit
 ```
 (Słowo squash możesz też skrócić do s)
+
+
+### Squash przy mergowaniu gałęzi
+Jeśli robisz merge, możesz od razu squashować:
+```
+git merge --squash feature-branch
+```
+To:
+* nie robi normalnego commita z historią,
+* tylko zbiera całą zawartość z feature-branch i tworzy jeden commit do zatwierdzenia.
+Potem wystarczy:
+```
+git commit -m "Add new feature"
+```
