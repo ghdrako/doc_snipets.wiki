@@ -1,0 +1,2 @@
+* https://oracle-base.com/articles/19c/data-guard-setup-using-broker-19c
+* https://github.com/Huachao/azure-content/blob/master/articles/virtual-machines/virtual-machines-configuring-oracle-data-guard.md
