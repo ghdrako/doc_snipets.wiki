@@ -1,13 +1,78 @@
-
-#### EKSPORT SCHEMATU
+#### Prepare
 ```
+mkdir -p /u02/dp_exp_dir
+create directory datapump as '/u02/dp_exp_dir';
+grant read,write on directory datapump to scott; 
+select * from dba_directories;
+```
+#### Export/Import table
+```
+expdp directory=datapump dumpfile=emp_bkp.dmp logfile=emp_bkp.log tables='SCOTT.EMP'
+```
+```
+impdp directory=datapump dumpfile=emp_bkp.dmp logfile=imp_emp.log tables='EMP'
+impdp directory=datapump dumpfile=emp_bkp.dmp logfile=imp_emp.log tables='EMP' remap_schema='SCOTT:HR'  -- to other schema
+impdp directory=datapump dumpfile=emp_bkp.dmp logfile=imp_emp.log tables='EMP' remap_schema='SCOTT:HR' remap_tablespace='USERS:MYTBS' -- to other tablespace
+impdp directory=datapump dumpfile=emp_bkp.dmp logfile=imp_emp.log tables='EMP' remap_table='SCOTT.EMP:HR.EMPLOYEE' -- rename table during import
+impdp directory=datapump dumpfile=emp_bkp.dmp logfile=imp_emp.log tables='EMP' content=DATA_ONLY -- import only data to existing table
+```
+
+#### EKSPORT/Import  SCHEMA
+```
+expdp directory=datapump dumpfile=scott_bkp.dmp logfile=scott_bkp.log schemas='SCOTT'
 expdp scott/tiger DIRECTORY=dmpdir DUMPFILE=scott.dmp 
 ```
-#### IMPORT SCHEMATU
+
 ```
 impdp system/oracle DIRECTORY=dmpdir DUMPFILE=scott.dmp
+impdp directory=datapump dumpfile=scott_bkp.dmp logfile=imp_schema.log remap_schema='SCOTT:SCOTT'  -- import do tego samego schematu
+impdp directory=datapump dumpfile=scott_bkp.dmp logfile=imp_schema.log remap_schema='SCOTT:HR'     -- import do innego schematu
 ```
-Network in source system:
+#### Import/Export Rows
+```
+expdp directory=datapump dumpfile=emprows_bkp.dmp logfile=emprows_bkp.log tables='SCOTT.EMP' query=\"where deptno=10\"
+```
+```
+impdp directory=datapump dumpfile=emprows_bkp.dmp logfile=imp_emprows.log tables='SCOTT.EMP'
+```
+#### Import/Export Full Database
+```
+expdp directory=datapump dumpfile=fullprod.dmp logfile=fullprod.log full=y
+```
+```
+Import full database
+
+-- On source
+SQL> select name from v$tablespace;
+
+-- On target
+SQL> select name from v$tablespace;
+
+-- Create missing tablespaces on target
+-- Make sure target tablespace has enough free space
+-- Drop all non-oracle schemas (done during refresh)
+-- DROP USER <username> CASCADE;
+
+$ impdp directory=datapump dumpfile=fullprod.dmp logfile=imp_fullprod.log full=y
+```
+
+### Data Pump Import Over Network
+* Use dblink with Oracle datapump to move data from one oracle database to another.
+* Note: when you use datapump with dblink, there are no dumpfiles created on source. The data is transferred from one database to another over network
+#### Network in source system:
+
+```
+devdb =
+ (DESCRIPTION = 
+   (ADDRESS_LIST =
+     (ADDRESS = (PROTOCOL = TCP)(HOST = 192.168.1.0)(PORT = 1521))
+   )
+ (CONNECT_DATA =
+   (SERVICE_NAME = devdb)
+ )
+)
+```
+
 ```
 create database link old_scott connect to scott identified by tiger  using 'orcl.oracle.com';
 ```
