@@ -1,3 +1,5 @@
+* https://support.dbagenesis.com/oracle-database/oracle-transportable-tablespace
+
 ### Transportable Tablespace (TTS)
 
 #### Create test tablespace to tts on source
