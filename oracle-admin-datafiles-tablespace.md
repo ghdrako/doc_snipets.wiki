@@ -191,5 +191,27 @@ ALTER DATABASE DATAFILE '/u02/oracle/oradata/xyz01.dbf' AUTOEXTEND ON NEXT 100M 
 -- Wznów recovery w tle:
 ALTER DATABASE RECOVER MANAGED STANDBY DATABASE DISCONNECT FROM SESSION;
 ```
+#### Create Tablespace
+```
+Create tablespace test_tbs datafile '/u01/test_tbs_01.dbf' size 50m;
+```
+#### Add Space to Tablespace
+!!! Make sure you have space at OS level before resizing or adding new datafile
+```
+Alter database datafile '/u01/test_tbs_01.dbf' resize 10g;
+```
+```
+Alter tablespace test_tbs add datafile '/u01/test_tbs_02.dbf' size 5g;
+```
+#### Drop Tablespace
+```
+drop tablespace test_tbs including contents and datafiles;
+```
 
-
+#### Tablespace Coalesce
+* Tablespace Coalesce combines all contiguous free extents into larger contiguous extents inside all datafiles
+* It takes any free extents that are right next to some other free extent and make one bigger free extent
+* SMON will perform this coalescing in the background but if you need it to happen right now, coalesce will do it
+```
+SQL> ALTER TABLESPACE USERS COALESCE;
+```
