@@ -1,11 +1,29 @@
+* git checkout
 * git restore
 * git reset
 * git revert
 
+### git checkout
+#### Cofnięcie zmian w pliku do ostatniego commita
+```
+git checkout -- nazwa_pliku
+```
+To polecenie:
+* usuwa wszystkie niezapisane zmiany w podanym pliku (czyli zmiany, które nie zostały dodane do stage'a ani zapisane w commicie),
+* przywraca plik do wersji z ostatniego commita (HEAD).
+#### Cofnięcie zmian we wszystkich plikach do ostatniego commit-a
+```
+git checkout .
+```
+
 ### git restore
-discard changes in working directory
+discard changes from file in working directory
 ```
 git restore file
+```
+discard changes from all file in working directory - so lost files not added to git
+```
+git restore .
 ```
 
 ### git reset
