@@ -114,6 +114,8 @@ SQL> select granted_role from role_role_privs where role='SALES_CLERK';
 ```
 
 
+#### Przywrócenie kontu użytkownika zaszyfrowanego hasła, jakie miał wcześniej.
+
 ```
 SQL> SELECT username,password_versions FROM dba_users WHERE 
 username='HR';
