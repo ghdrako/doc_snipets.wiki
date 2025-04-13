@@ -1,3 +1,5 @@
+* https://support.dbagenesis.com/oracle-database/oracle-data-pump-expdp-impdp#viewer-3ikn
+
 #### Prepare
 ```
 mkdir -p /u02/dp_exp_dir
@@ -61,6 +63,7 @@ $ impdp directory=datapump dumpfile=fullprod.dmp logfile=imp_fullprod.log full=y
 * Note: when you use datapump with dblink, there are no dumpfiles created on source. The data is transferred from one database to another over network
 #### Network in source system:
 
+* Add source database TNS entry into tnsnames.ora of the target database
 ```
 devdb =
  (DESCRIPTION = 
@@ -72,6 +75,29 @@ devdb =
  )
 )
 ```
+* On target, we need to create a database link using the TNS entry created above
+```
+create database link SOURCE_DB connect to scott identified by tiger  using 'devdb';
+```
+*  import source schema on target database via db link. Run below command on target database to start import
+```
+create or replace directory MY_DUMP_DIR as '/u01/dump_files';
+
+impdp directory=MY_DUMP_DIR LOGFILE=dblink_transfer.log network_link=SOURCE_DB remap_schema=scott:hr
+```
+* To import multiple schemas, make sure to use a DBA user (sys) to perform this action
+```
+impdp sys directory=MY_DUMP_DIR LOGFILE=dblink_transfer.log network_link=SOURCE_DB schemas=IJS,scott,hr
+```
+#### Data Pump Performance Tuning
+* You can always use `DIRECT=y` parameter to perform faster exports and imports. You can also use PARALLEL parameter to start multiple export and import process for faster performance.
+* Make sure to use `%U` with the `dumpfile` name so multiple dumpfiles can be read/write simultaneously 
+```
+expdp directory=DUMP_DIR DIRECT=y dumpfile=SCOTT_%U.dmp logfile=expdp_SCOTT.log schemas=SCOTT parallel=4
+impdp directory=DUMP_DIR DIRECT=y dumpfile=SCOTT_%U.dmp logfile=impdp_SCOTT.log schemas=SCOTT parallel=4
+```
+
+
 
 ```
 create database link old_scott connect to scott identified by tiger  using 'orcl.oracle.com';
