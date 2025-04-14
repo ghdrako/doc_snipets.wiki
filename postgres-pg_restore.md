@@ -100,7 +100,7 @@ gunzip -c backup_file.sql.gz | pg_restore -U username -d database_name
 
 
 #### Performance
-PG_RESTORE | always use tuning for `postgres.conf` and format-directory and `-j` options
+PG_RESTORE - always use tuning for `postgres.conf` and format-directory and `-j` options
 ```
 work_mem = 32MB
 shared_buffers = 4GB
