@@ -45,3 +45,23 @@ ALTER TABLE product_suppliers  DROP COLUMN address;
 ```
 ALTER TABLE products  ADD CONSTRAINT unique_product_name UNIQUE (product_name);
 ```
+
+
+### Alter table only
+W PostgreSQL słowo kluczowe ONLY w poleceniu ALTER TABLE służy do ograniczenia działania modyfikacji wyłącznie do wskazanej tabeli, bez wpływu na jej tabele potomne w hierarchii dziedziczenia.​
+#### Znaczenie ALTER TABLE ONLY
+
+Domyślnie, jeśli tabela posiada tabele potomne (np. w przypadku dziedziczenia), polecenie ALTER TABLE zastosuje zmiany zarówno do tabeli nadrzędnej, jak i wszystkich jej potomków. Dodanie słowa ONLY przed nazwą tabeli powoduje, że zmiana dotyczy tylko tej konkretnej tabeli, bez propagowania do tabel potomnych.​
+
+Przykład:
+```
+ALTER TABLE ONLY orders DROP CONSTRAINT chkamount;
+```
+To polecenie usunie ograniczenie chkamount tylko z tabeli orders, pozostawiając je nienaruszone w ewentualnych tabelach potomnych.​
+
+Kiedy używać `ONLY`?
+* Gdy chcesz zmodyfikować strukturę wyłącznie jednej tabeli, nie wpływając na jej potomków.​
+* Podczas usuwania lub dodawania ograniczeń, które nie powinny być dziedziczone przez tabele potomne.​
+* W sytuacjach, gdy zależy Ci na precyzyjnej kontroli nad zakresem modyfikacji w strukturze bazy danych.​
+
+Użycie `ONLY` zapewnia większą kontrolę nad modyfikacjami w bazie danych, szczególnie w strukturach z dziedziczeniem tabel.
