@@ -1,5 +1,9 @@
+* https://www.postgresql.org/docs/current/sql-createindex.html
 #### Tunning
 * https://www.cybertec-postgresql.com/en/postgresql-parallel-create-index-for-better-performance/
+* https://postgresqlco.nf/doc/en/param/max_parallel_maintenance_workers/?utm_source=chatgpt.com
+* https://www.postgresql.org/docs/current/runtime-config-resource.html
+* https://pgpedia.info/m/max_parallel_maintenance_workers.html
 
 Most operations have to do some sorting or memory allocation of some kind. The administrative ones, such as the `CREATE INDEX` clause, don’t rely on the `work_mem` variable and use the `maintenance_work_mem` variable instead.
 
