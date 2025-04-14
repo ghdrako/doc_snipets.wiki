@@ -7,7 +7,7 @@ Pole aktualizowane przez wewnetrzne mechanizmy db2 przy aktualizacji rekordu. ``
 
 
 This defines a special column with the following characteristics:
-* `TIMESTAMP NOT NUL`L
+* `TIMESTAMP NOT NULL'
   * The column stores a `TIMESTAMP`.
   * It cannot be null.
 * `IMPLICITLY HIDDEN`
