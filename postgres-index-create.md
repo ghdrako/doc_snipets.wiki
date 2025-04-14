@@ -43,8 +43,27 @@ SELECT * FROM pg_stat_progress_create_index;
 ```
 * jest odpowiednikiem widoku `pg_progress_vacuum`
 * Column 'phase' in example 'building index: scanning table' or `building index: loading tuples in  tree`
-* Columns `tuples_total` and `tuples_done` give a rough estimate of the percentage of work done.
-* na Postgres 15 `tuples_total` i `tuples_done` sa zerowe za to sa wypelnione `blocks_total` i `blocks_done`
+* Columns `tuples_total` and `tuples_done` give a rough estimate of the percentage of work done. `tuples_total` `tuples_done` wypwlnija sie gdy 
+
+Etapy
+1. Inicjalizacja procesu
+  * Jeśli używana jest opcja CONCURRENTLY, proces zostaje przygotowany do minimalizacji blokad na tabeli.
+2. Skanowanie tabeli
+  * Pełne przeszukanie tabeli w celu zebrania danych potrzebnych do budowy struktury indeksu.​
+  * W trybie `CONCURRENTLY` wykonywane są dwa skanowania: pierwsze do zebrania danych, drugie do uwzględnienia zmian, które zaszły podczas pierwszego skanowania.
+3. Budowa struktury indeksu
+  * Tworzenie struktury indeksu w pamięci na podstawie zebranych danych.​
+  * Dla indeksów B-tree, dane są sortowane, a następnie organizowane w strukturę drzewa.
+4. Zapis indeksu na dysku
+  * Zapisanie zbudowanej struktury indeksu na dysku w odpowiednim formacie.​
+  * W przypadku indeksów tworzonych z opcją CONCURRENTLY, po drugim skanowaniu i uwzględnieniu wszystkich zmian, indeks jest zapisywany na dysku.
+5. Walidacja i aktywacja indeksu
+  * Sprawdzenie integralności i poprawności zbudowanego indeksu.​
+  * Po pomyślnej walidacji, indeks zostaje oznaczony jako aktywny i jest dostępny dla zapytań.
+Phase
+* building index: scanning table - wypelnija sie `blocks_total` i `blocks_done`
+* building index: loading tuples in tree - wypelniaja sie `tuples_total` i `tuples_done`
+
 
 
 
