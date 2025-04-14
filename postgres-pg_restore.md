@@ -118,6 +118,8 @@ restore from a custom-format file with multiple jobs running in parallel:
 pg_restore -U username -d database_name -j 4 backup_file.custom
 ```
 
+
+####  monitorowanie bieżących zapytan wykonywanych przez pg_restore
 ```
 SELECT pid, query_start, state, query
 FROM pg_stat_activity
