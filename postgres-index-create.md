@@ -42,7 +42,7 @@ SELECT pg_reload_conf();
 SELECT * FROM pg_stat_progress_create_index;
 ```
 * jest odpowiednikiem widoku `pg_progress_vacuum`
-* Column 'phase' in example 'building index: scanning table' or `building index: loading tuples in  tree`
+* Column `phase` in example `building index: scanning table` or `building index: loading tuples in  tree`
 * Columns `tuples_total` and `tuples_done` give a rough estimate of the percentage of work done. `tuples_total` `tuples_done` wypwlnija sie gdy 
 
 Etapy
