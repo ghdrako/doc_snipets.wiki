@@ -44,6 +44,7 @@ SELECT * FROM pg_stat_progress_create_index;
 * jest odpowiednikiem widoku `pg_progress_vacuum`
 * Column 'phase' in example 'building index: scanning table' or `building index: loading tuples in  tree`
 * Columns `tuples_total` and `tuples_done` give a rough estimate of the percentage of work done.
+* na Postgres 15 `tuples_total` i `tuples_done` sa zerowe za to sa wypelnione `blocks_total` i `blocks_done`
 
 
 
