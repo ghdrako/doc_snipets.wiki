@@ -56,7 +56,7 @@ Etapy
   * Dla indeksów B-tree, dane są sortowane, a następnie organizowane w strukturę drzewa.
 4. Zapis indeksu na dysku
   * Zapisanie zbudowanej struktury indeksu na dysku w odpowiednim formacie.​
-  * W przypadku indeksów tworzonych z opcją CONCURRENTLY, po drugim skanowaniu i uwzględnieniu wszystkich zmian, indeks jest zapisywany na dysku.
+  * W przypadku indeksów tworzonych z opcją `CONCURRENTLY`, po drugim skanowaniu i uwzględnieniu wszystkich zmian, indeks jest zapisywany na dysku.
 5. Walidacja i aktywacja indeksu
   * Sprawdzenie integralności i poprawności zbudowanego indeksu.​
   * Po pomyślnej walidacji, indeks zostaje oznaczony jako aktywny i jest dostępny dla zapytań.
@@ -78,7 +78,7 @@ Ustawia globalny limit dla wszystkich pracowników równoległych w systemie. Je
 Określa maksymalną liczbę wszystkich procesów pracowników w systemie, w tym tych używanych przez funkcje równoległe. Jeśli suma wszystkich pracowników (równoległych i innych) przekroczy tę wartość, nowe procesy nie będą mogły zostać uruchomione. Dlatego warto upewnić się, że max_worker_processes jest ustawiony na wartość wystarczająco wysoką, aby pomieścić wszystkie potrzebne procesy.
 
 ##### maintenance_work_mem
-Określa ilość pamięci roboczej dostępnej dla operacji konserwacyjnych, takich jak tworzenie indeksów. W przypadku operacji równoległych, ta pamięć jest współdzielona między proces główny a pracowników równoległych. Każdy pracownik potrzebuje co najmniej 32 MB z tej puli. Dlatego, aby efektywnie wykorzystać większą liczbę pracowników, należy odpowiednio zwiększyć maintenance_work_mem.
+Określa ilość pamięci roboczej dostępnej dla operacji konserwacyjnych, takich jak tworzenie indeksów. W przypadku operacji równoległych, ta pamięć jest współdzielona między proces główny a pracowników równoległych. Każdy pracownik potrzebuje co najmniej 32 MB z tej puli. Dlatego, aby efektywnie wykorzystać większą liczbę pracowników, należy odpowiednio zwiększyć `maintenance_work_mem`.
 
 ##### parallel_workers (ustawienie na poziomie tabeli)
 Możesz ustawić liczbę pracowników równoległych dla konkretnej tabeli za pomocą polecenia:
