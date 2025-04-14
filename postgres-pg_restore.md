@@ -117,3 +117,9 @@ restore from a custom-format file with multiple jobs running in parallel:
 ```
 pg_restore -U username -d database_name -j 4 backup_file.custom
 ```
+
+```
+SELECT pid, query_start, state, query
+FROM pg_stat_activity
+WHERE application_name = 'pg_restore';
+```
