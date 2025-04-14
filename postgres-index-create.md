@@ -40,3 +40,25 @@ SELECT * FROM pg_stat_progress_create_index;
 * jest odpowiednikiem widoku `pg_progress_vacuum`
 * Column 'phase' in example 'building index: scanning table' or `building index: loading tuples in  tree`
 * Columns `tuples_total` and `tuples_done` give a rough estimate of the percentage of work done.
+
+
+
+#### Parametry
+##### max_parallel_maintenance_workers
+Określa maksymalną liczbę pracowników równoległych, którzy mogą być uruchomieni przez pojedyncze polecenie narzędziowe, takie jak CREATE INDEX czy VACUUM. Domyślna wartość to 2. Zwiększenie tej wartości może przyspieszyć tworzenie indeksów, o ile dostępne są odpowiednie zasoby systemowe. 
+
+#### max_parallel_workers
+Ustawia globalny limit dla wszystkich pracowników równoległych w systemie. Jeśli max_parallel_maintenance_workers jest ustawiony na wartość wyższą niż max_parallel_workers, to i tak nie zostanie wykorzystana większa liczba pracowników niż ta określona przez max_parallel_workers. Dlatego warto upewnić się, że max_parallel_workers jest ustawiony na wartość równą lub wyższą niż max_parallel_maintenance_workers.
+
+##### max_worker_processes
+Określa maksymalną liczbę wszystkich procesów pracowników w systemie, w tym tych używanych przez funkcje równoległe. Jeśli suma wszystkich pracowników (równoległych i innych) przekroczy tę wartość, nowe procesy nie będą mogły zostać uruchomione. Dlatego warto upewnić się, że max_worker_processes jest ustawiony na wartość wystarczająco wysoką, aby pomieścić wszystkie potrzebne procesy.
+
+##### maintenance_work_mem
+Określa ilość pamięci roboczej dostępnej dla operacji konserwacyjnych, takich jak tworzenie indeksów. W przypadku operacji równoległych, ta pamięć jest współdzielona między proces główny a pracowników równoległych. Każdy pracownik potrzebuje co najmniej 32 MB z tej puli. Dlatego, aby efektywnie wykorzystać większą liczbę pracowników, należy odpowiednio zwiększyć maintenance_work_mem.
+
+##### parallel_workers (ustawienie na poziomie tabeli)
+Możesz ustawić liczbę pracowników równoległych dla konkretnej tabeli za pomocą polecenia:
+```
+    ALTER TABLE nazwa_tabeli SET (parallel_workers = 4);
+```
+To ustawienie pozwala na określenie liczby pracowników równoległych używanych podczas operacji na tej tabeli, niezależnie od globalnych ustawień. Może to być przydatne, gdy chcesz dostosować równoległość dla konkretnych dużych tabel.
