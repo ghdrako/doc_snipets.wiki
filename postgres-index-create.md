@@ -47,7 +47,7 @@ SELECT * FROM pg_stat_progress_create_index;
 
 Etapy
 1. Inicjalizacja procesu
-  * Jeśli używana jest opcja CONCURRENTLY, proces zostaje przygotowany do minimalizacji blokad na tabeli.
+  * Jeśli używana jest opcja `CONCURRENTLY`, proces zostaje przygotowany do minimalizacji blokad na tabeli.
 2. Skanowanie tabeli
   * Pełne przeszukanie tabeli w celu zebrania danych potrzebnych do budowy struktury indeksu.​
   * W trybie `CONCURRENTLY` wykonywane są dwa skanowania: pierwsze do zebrania danych, drugie do uwzględnienia zmian, które zaszły podczas pierwszego skanowania.
