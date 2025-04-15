@@ -348,3 +348,17 @@ resource.type="cloudsql_database"
 logName="projects/(GCP Project)/logs/cloudaudit.googleapis.com%2Fdata_access"
 protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry"
 ```
+
+#### cloudsqlsuperuser
+
+Właściwość | Opis
+-- | --
+👑 Uprawnienia | Ma prawie wszystkie uprawnienia SUPERUSER, ale ograniczone przez Google
+🛡️ Nie jest prawdziwym SUPERUSER-em | Nie może np. modyfikować niektórych ustawień klastra
+🏗️ Używany przez Google | Google używa go wewnętrznie np. do replikacji, monitoringu, backupów
+🚫 Nie usuwaj / nie modyfikuj | Próby jego modyfikacji mogą prowadzić do problemów z instancją
+
+Jest tez rola `cloudsqladmin`
+```
+GRANT cloudsqlsuperuser TO ebkadm WITH ADMIN OPTION;
+```
