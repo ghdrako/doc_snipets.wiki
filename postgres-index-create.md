@@ -1,4 +1,11 @@
 * https://www.postgresql.org/docs/current/sql-createindex.html
+
+* `CREATE INDEX`, 
+* `CREATE INDEX CONCURRENTLY`, 
+* `REINDEX`, or 
+* `REINDEX CONCURRENTLY`
+
+
 #### Tunning
 * https://www.cybertec-postgresql.com/en/postgresql-parallel-create-index-for-better-performance/
 * https://postgresqlco.nf/doc/en/param/max_parallel_maintenance_workers/?utm_source=chatgpt.com
