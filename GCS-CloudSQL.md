@@ -349,7 +349,7 @@ logName="projects/(GCP Project)/logs/cloudaudit.googleapis.com%2Fdata_access"
 protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAuditEntry"
 ```
 
-#### cloudsqlsuperuser
+#### cloudsqlsuperuser  - in CloudSQL in Postgres
 
 Właściwość | Opis
 -- | --
