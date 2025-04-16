@@ -666,6 +666,14 @@ REASSIGN OWNED BY old_role [, ...] TO new_role
     REASSIGN OWNED BY [old_user] TO [new_user];
 ```
 
+
+#### Zmiana wlasciciela schematu
+Wykonac jako biezacy wlascciciel schematu:
+```
+ALTER SCHEMA <nazwa_schematu> OWNER TO <nowy_uzytkownik>;
+```
+
+#### Zmiana wlasciciela obiektow w schemacie
 ```
 DO $$DECLARE r record;
 DECLARE
