@@ -9,4 +9,4 @@ PSM /u [Txxxxxxx@bank.ad.pkobp.pl](mailto:Txxxxxxx@bank.ad.pkobp.pl)
 * ``/c Connection Component`` – to, co poprzednio z listy rozwijalnej (rozdzielczości
 
 
-RDCan korzysta z konfiguracji w plikach *.rdg. Wystarczy taki plik otworzyc i przywrocimy konfiguracje jesli znieknela. Mozna tez sprawdzic `File > Recent` files. Mozna tez sprawdzic w `C:\Users\TwojaNazwaUżytkownika\Documents\`
+RDCan korzysta z konfiguracji w plikach *.rdg. Wystarczy taki plik otworzyc i przywrocimy konfiguracje jesli znieknela.  Mozna tez sprawdzic w `C:\Users\TwojaNazwaUżytkownika\Documents\`. Rob buckau pliku *.rdg !!!
