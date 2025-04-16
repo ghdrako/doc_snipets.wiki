@@ -7,3 +7,6 @@ PSM /u [Txxxxxxx@bank.ad.pkobp.pl](mailto:Txxxxxxx@bank.ad.pkobp.pl)
 * ``/u użytkownik docelowy`` (techniczn /a adres.serwera.pkobp.pl /c PKO-PSM-SSH-FullScry Txxxxxxx) który ma zostać zalogowany na systemie, wraz z adresem domeny po „@”
 * ``/a adres docelowego systemu`` – domenowy lub IP
 * ``/c Connection Component`` – to, co poprzednio z listy rozwijalnej (rozdzielczości
+
+
+RDCan korzysta z konfiguracji w plikach *.rdg. Wystarczy taki plik otworzyc i przywrocimy konfiguracje jesli znieknela. Mozna tez sprawdzic File > Recent files. Mozna tez sprawdzic w `C:\Users\TwojaNazwaUżytkownika\Documents\`
