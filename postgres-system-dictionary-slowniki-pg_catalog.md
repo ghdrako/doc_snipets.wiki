@@ -25,7 +25,7 @@ pg_statio_user_indexes | Zawiera statystyki I/O dla indeksów użytkownika<br>Um
 pg_stat_database |  globalne statystyki dla każdej bazy danych w klastrze PostgreSQL. | Pokazuje takie dane jak liczba transakcji (xact_commit, xact_rollback), liczba zapytań, błędy, aktywność autovacuum, itp.
 
 
-'''
+```
 --Pokazuje 10 tabel z największą liczbą sekwencyjnych skanów.
 SELECT schemaname, relname, seq_scan, idx_scan, n_tup_ins, n_tup_upd, n_tup_del
 FROM pg_stat_all_tables
