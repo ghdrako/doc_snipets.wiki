@@ -271,6 +271,11 @@ shutdown -s -t 2
 6. When the computer turns off, unplug it for 20 seconds. Then plug it in again and boot up again.
 
 
+#### CredentialGuard
+VBox nie pracuje stabilnie z hyper-v, którego wymaga CG. Sprawdzic czy VB dziala w trybie native API. Jesli dziala nie trzeba wylaczac CG.
+
+
+
 ### Tworzenie maszyny wirtualnej
 #### OVA
 W menu plik-->importuj urzadzenie wirtualne(import appliance)
