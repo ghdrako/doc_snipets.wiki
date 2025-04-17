@@ -18,14 +18,14 @@ Backupy wtedy trafią np. do:
 /u01/app/oracle/fast_recovery_area/ORCL/backupset/...
 ```
 RMAN automatycznie zarządza przestrzenią i strukturą katalogów w FRA.
+
+
 ### Displaying Backups Stored in the RMAN Repository Use
 ```
 LIST BACKUP SUMMARY;
 LIST BACKUP OF DATAFILE 3;
 LIST COPY OF DATAFILE '/orcl/oradata/trgt/system01.dbf'; 
 LIST BACKUP BY FILE; -- display backups sorted by the type of database file
-
-
 ```
 
 #### Gdzie RMAN przechowuje backupy
@@ -43,7 +43,6 @@ SELECT HANDLE FROM V$BACKUP_PIECE;
 ### Validating Backups and Testing Your Backup Strategy
 ```
 VALIDATE DATAFILE '/ora112/oradata/users_02.dbf';
-
 ```
 #### Validating Backups for Restore Operations
 ```
