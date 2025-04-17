@@ -114,6 +114,16 @@ VALIDATE DATABASE; -- optional
 ADVISE FAILURE;
 REPAIR FAILURE;
 ```
+
+#### Restoring and Recovering the Database
+This example assumes that you are restoring and recovering your database after the loss of one or more data files, but you still have a usable server parameter file and control file.
+```
+SHUTDOWN IMMEDIATE;
+STARTUP MOUNTn
+RESTORE DATABASE;
+RECOVER DATABASE;
+ALTER DATABASE OPEN;
+```
 ### Uzycie rman-a
 
 #### Skrypt shell
