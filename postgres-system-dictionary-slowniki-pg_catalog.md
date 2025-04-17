@@ -15,6 +15,13 @@ views in the information schema often join many tables from the [system catalogs
 
 User information is created in the global area of the database cluster and is common to all databases in the cluster. Settings, such as whether each user is allowed to connect and whether operations on individual objects are allowed, can be set on each database. However, CREATE USER is a user creation for a database cluster, not an operation on individual database.
 
+Name | Description
+---- | ------------
+pg_stat_all_tables | Analiza aktywności na wszystkich tabelach.<br> Sprawdzanie liczby operacji seq_scan, idx_scan, n_tup_ins, n_tup_upd, n_tup_del itd.<br>Monitorowanie, które tabele są najczęściej używane.
+
+
+
+
 #### List databases
 ```
 select oid as database_id,
