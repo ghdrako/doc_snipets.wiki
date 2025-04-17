@@ -18,10 +18,11 @@ User information is created in the global area of the database cluster and is co
 Name | Description
 ---- | ------------
 pg_stat_all_tables | Analiza aktywności na wszystkich tabelach.<br> Sprawdzanie liczby operacji seq_scan, idx_scan, n_tup_ins, n_tup_upd, n_tup_del itd.<br>Monitorowanie, które tabele są najczęściej używane.
-
-
-
-
+pg_stat_user_tables | statystyki dotyczące tylko tabel utworzonych przez użytkownika (pomija systemowe)
+pg_stat_sys_tables | statystyki dotyczące tylko tabel systemowych PostgreSQL (np. pg_class, pg_attribute, itp.)
+pg_statio_user_tables | Zawiera dane dotyczące I/O (wejścia/wyjścia dysku) dla tabel użytkownika:<br>Pozwala sprawdzić, ile danych zostało załadowanych z dysku, a ile z cache (bufferów).<br>Analiza wydajności dyskowej – np. które tabele powodują najwięcej odczytów z dysku (heap_blks_read) vs z pamięci (heap_blks_hit).
+pg_statio_user_indexes | Zawiera statystyki I/O dla indeksów użytkownika<br>Umożliwia ocenę, które indeksy są najczęściej używane.<br>Pomaga zidentyfikować nieużywane indeksy (które można usunąć).<br>Może wskazać indeksy, które powodują dużo odczytów z dysku – potencjalnie do optymalizacji.<br>Przydatne przy diagnozowaniu problemów z wydajnością.
+pg_stat_database |  globalne statystyki dla każdej bazy danych w klastrze PostgreSQL. | Pokazuje takie dane jak liczba transakcji (xact_commit, xact_rollback), liczba zapytań, błędy, aktywność autovacuum, itp.
 #### List databases
 ```
 select oid as database_id,
