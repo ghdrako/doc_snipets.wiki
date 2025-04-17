@@ -71,6 +71,49 @@ Delete those backups that are listed as EXPIRED. Expired backups are those found
 ```
 DELETE EXPIRED BACKUP;
 ```
+
+#### Marking Backups as Available or Unavailable
+If one or more specific backups are unavailable because of a temporary condition, such as a disk drive that is temporarily offline or a tape stored offsite, then you can mark those backups as unavailable. Oracle Recovery Manager (RMAN) does not use unavailable backups to restore or recover data.
+Backups stored in the fast recovery area cannot be marked as unavailable.
+RMAN keeps the record of unavailable backups in the RMAN repository and does not delete backups listed as unavailable when you delete expired backups. If the unavailable backups become accessible again, then you can mark them as available.
+
+```
+CROSSCHECK BACKUP; -- optional provides RMAN with up-to-date information about which backups are expired.
+LIST BACKUP SUMMARY;
+CHANGE BACKUPSET 4 UNAVAILABLE;
+CHANGE BACKUPSET 4 AVAILABLE;
+```
+#### Deleting Obsolete Backups
+Obsolete means no longer needed by the configured retention policy. If you use a fast recovery area as your only disk-based backup destination, then you never have to delete obsolete backups from disk. The fast recovery area keeps files as specified by the retention policy, and deletes them only when space is needed.
+```
+DELETE OBSOLETE;
+```
+#### Monitoring Fast Recovery Area Space Usage
+It is important to monitor space usage in the fast recovery area to ensure that it is large enough to contain backups and other recovery-related files. Oracle Database provides two views to monitor fast recovery area space usage, V$RECOVERY_FILE_DEST and V$RECOVERY_AREA_USAGE.
+Use the V$RECOVERY_FILE_DEST view to obtain the following information about the fast recovery area: total number of files, current location, disk quota, space in use, and space reclaimable by deleting files.
+The space details are in bytes.
+Querying V$RECOVERY_FILE_DEST produces the following output.
+```
+SELECT * FROM V$RECOVERY_FILE_DEST;
+```
+The V$RECOVERY_AREA_USAGE view contains the percentage of disk quota used by different type of files, and the percentage of space that can be reclaimed by deleting files that are obsolete, redundant, or backed up to tape.
+Querying the V$RECOVER_AREA_USAGE view produces the following output.
+```
+SELECT * FROM V$RECOVERY_AREA_USAGE;
+```
+#### Performing Oracle Advised Recovery
+Recovery Advisor, which is an Oracle Database feature that automatically diagnoses data failures, determines and presents appropriate repair options, and performs repairs if requested by the user. By providing a centralized tool for automated data repair, Data Recovery Advisor improves the manageability and reliability of an Oracle database.
+
+You can use following RMAN commands to diagnose and repair data failures for the Oracle Database
+* ``LIST FAILURE`` Use this command to view problem statements for failures and the effect of these failures on database operations. Each failure is identified by a failure number.
+* ``ADVISE FAILURE`` Use this command to view repair options, including both automated and manual repair options.
+* ``REPAIR FAILURE`` Use this command to automatically repair failures listed by the most recent ADVISE FAILURE command.
+```
+LIST FAILURE;
+VALIDATE DATABASE; -- optional
+ADVISE FAILURE;
+REPAIR FAILURE;
+```
 ### Uzycie rman-a
 
 #### Skrypt shell
