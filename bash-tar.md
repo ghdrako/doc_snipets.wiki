@@ -18,7 +18,7 @@ The options are as follows:
 
 Spkakowaie wielu katalogow do archiwum
 ```
-tar -czvf archive.tar.gz ./bin ./src
+tar -czvf /tmp/archive.tar.gz ./bin ./src
 ```
 
 Rozpakowanie
