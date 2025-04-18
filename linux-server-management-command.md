@@ -1,5 +1,3 @@
-* https://github.com/ghdrako/doc_snipets/wiki/linux-disk-partition-filesystem-command
-
 #### Monitoring and Performance
 * sar - The sar command is used to collect, report, and save system activity information.
 ```
