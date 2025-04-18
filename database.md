@@ -26,14 +26,8 @@ Pavlo's CMU intro db course's labs are actually based on sqlite:
 
 * https://www.youtube.com/user/adamfowleruk/videos
 * https://github.com/adamfowleruk/groundupdb 
-* Let's Build a Simple Database - Writing a sqlite clone from scratch in C
-  * https://cstack.github.io/db_tutorial/parts/part1.html
-  * https://cstack.github.io/db_tutorial/parts/part2.html
-  * https://cstack.github.io/db_tutorial/parts/part3.html
-  * https://cstack.github.io/db_tutorial/parts/part4.html
-  * https://cstack.github.io/db_tutorial/parts/part5.html
-  * [Part 6 - The Cursor Abstraction](https://cstack.github.io/db_tutorial/parts/part6.html)](https://cstack.github.io/db_tutorial/parts/part6.html)
-  * [Part 7 - Introduction to the B-Tree](https://cstack.github.io/db_tutorial/parts/part7.html)
+* [Let's Build a Simple Database - Writing a sqlite clone from scratch in C in 15 parts](https://cstack.github.io/db_tutorial/)
+
 #### Ranking:
 * https://db-engines.com/en/ranking
 
