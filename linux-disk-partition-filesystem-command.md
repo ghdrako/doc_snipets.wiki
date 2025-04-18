@@ -1,3 +1,5 @@
+* https://github.com/ghdrako/doc_snipets/wiki/linux-disk-administration
+
 #### ``fdisk``
 command-line utility that’s used to partition disks.  It allows us
 to create and modify partition tables, enabling administrators to organize storage space as required. `` fdisk`` can create different types of partitions, including primary, logical, and extended partitions. Additionally, it can be used to change the partition size, delete partitions, and modify partition types. 
