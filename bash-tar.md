@@ -16,6 +16,10 @@ The options are as follows:
 * Specify the name of the archive file
 
 
+Spkakowaie wielu katalogow do archiwum
+```
+tar -czvf archive.tar.gz ./bin ./src
+```
 
 Rozpakowanie
 ```
