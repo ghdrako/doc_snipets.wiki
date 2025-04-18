@@ -1,4 +1,4 @@
-#### 
+#### Monitoring zabbix - safe_show_subscription_status zastepuje show_subscription_status bo zawiera connection string z haslem
 Za pomocą replicatin user:
 ```
 CREATE or replace FUNCTION zabbix.safe_show_subscription_status()
