@@ -108,6 +108,8 @@ impdp new_scott/tiger DIRECTORY=dmpdir NETWORK_LINK=old_scott remap_schema=scott
 ```
 
 ### PL/SQL API
+The Data Pump command-line clients expdp  and impdp  use the DBMS_DATAPUMP  and DBMS_METADATA  PL/SQL packages.
+
 ```
 DECLARE
   hand NUMBER;
