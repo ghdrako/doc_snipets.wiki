@@ -1,3 +1,5 @@
+* https://github.com/ghdrako/doc_snipets/wiki/linux-disk-partition-filesystem-command
+
 ### Prepping the disk for use
 ```
 sudo fdisk -l #  display all attached disks and partitions
