@@ -39,17 +39,17 @@ du -a | sort -rn | head –n 10  # identify the 10 largest files in the director
 ```
 
 #### ``mkfs``, ``mke2fs``, ``fdformat``
-* mkfs is a command that’s used to create a filesystem on a storage device. This command can be used
-to create a variety of filesystems, including ext2, ext3, ext4, XFS, btrfs, and more. 
+* `mkfs` is a command that’s used to create a filesystem on a storage device. This command can be used
+to create a variety of filesystems, including `ext2, ext3, ext4, XFS, btrfs`, and more. 
 
-* mke2fs is a variant of the mkfs command that is specifically designed to create ext2, ext3, and
-ext4 filesystems.With this command, administrators can specify the size of the filesystem, the block size, and other
+* `mke2fs` is a variant of the mkfs command that is specifically designed to create `ext2, ext3,` and
+`ext4` filesystems. With this command, administrators can specify the size of the filesystem, the block size, and other
 parameters to optimize the filesystem for specific use cases.
 ```
 mke2fs -t ext3 /dev/sdb1 # creates an ext3 filesystem on the /dev/sdb1 partition
 ```
 
-* fdformat command is primarily used for low-level formatting of floppy disks, which are legacy
+* `fdformat` command is primarily used for low-level formatting of floppy disks, which are legacy
 storage media. It writes a new disk geometry and sector layout to the floppy disk, preparing it for use.
 However, this command is not intended for formatting modern storage devices such as pen drives
 or USB flash drives.
@@ -114,4 +114,12 @@ dd if=/home/user1/backup.tar.gz of=/dev/sdb bs=4M
 ``bs`` option is used to specify the block size for data transfer. In this example, ``bs=4M`` indicates a block size of 4 megabytes.
 
 
+#### Resize filesystem (without lvm)
+```
+lsblk
+sfdisk -d /dev/sdb > backup_sdb_partitions.txt  # backup metadanych partycji
+sudo growpart /dev/sdb 1  # powiększy /dev/sdb1 do nowego rozmiaru dysku po powiekszeniu go 
+sudo resize2fs /dev/sdb1  # dla ext4
+sudo xfs_growfs /u01      # dla xfs-a
+```
 
