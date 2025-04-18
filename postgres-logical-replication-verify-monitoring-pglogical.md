@@ -1,3 +1,33 @@
+#### 
+Za pomocą replicatin user:
+```
+CREATE or replace FUNCTION zabbix.safe_show_subscription_status()
+RETURNS TABLE(subscription_name text, status text, provider_node text) 
+AS $$
+BEGIN
+    RETURN QUERY
+    SELECT s.subscription_name, s.status, s.provider_node
+    FROM pglogical.show_subscription_status() s; -- alias dla rozróżnienia
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+GRANT EXECUTE ON FUNCTION zabbix.safe_show_subscription_status() TO zabbix;
+
+--User Zabbix:
+Select * from zabbix.safe_show_subscription_status(); dziala
+Select * from pglogical.show_subscription_status(); blad
+```
+
+```
+SELECT sync_nspname||'.'||sync_relname AS table_name,
+    sync_status,
+    sync_statuslsn
+FROM pglogical.local_sync_status
+WHERE sync_relname IS NOT NULL
+ORDER BY table_name;
+
+```
+
 #### Monitor slots
 * [pg_replication_slots](https://www.postgresql.org/docs/current/view-pg-replication-slots.html)
 
