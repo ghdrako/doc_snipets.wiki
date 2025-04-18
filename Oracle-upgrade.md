@@ -1,0 +1,1 @@
+Dzięki funkcjonalności prawdziwego testowania aplikacji ‌ Możliwe jest zweryfikowanie zachowania bazy danych po aktualizacji przed faktycznym aktualizacją.
