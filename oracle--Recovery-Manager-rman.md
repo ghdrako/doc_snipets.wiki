@@ -1,4 +1,10 @@
-rman
+rman backup:
+* data files, 
+* control files,
+* server parameter files, 
+* archived redo log files, and 
+* RMAN backups of these files.
+
 
 
 ### Lokalizacja backup-ow
