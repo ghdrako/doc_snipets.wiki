@@ -4,8 +4,12 @@ rman backup:
 * server parameter files, 
 * archived redo log files, and 
 * RMAN backups of these files.
-
-
+Rman don't backup 
+* network configuration files, 
+* password files,  
+* the block change tracking file, and 
+* the contents of the Oracle home directory
+* external tables or the BFILE  data type, store data in files other than those in the preceding list.
 
 ### Lokalizacja backup-ow
 Jesli RMAN korzysta z parametru `DB_RECOVERY_FILE_DEST` - W takim przypadku backup trafi do Fast Recovery Area (FRA), czyli do lokalizacji określonej parametrem:
