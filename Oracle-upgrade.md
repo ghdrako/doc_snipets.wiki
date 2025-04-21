@@ -12,4 +12,4 @@ Aby zminimalizować ryzyko zmiany planów wykonania instrukcji SQL, parametr ``o
 
 
 
-Dzięki funkcjonalności prawdziwego testowania aplikacji ‌ Możliwe jest zweryfikowanie zachowania bazy danych po aktualizacji przed faktycznym aktualizacją.
+Dzięki funkcjonalności Real Application Testing ‌możliwe jest zweryfikowanie zachowania bazy danych po aktualizacji przed faktycznym aktualizacją.
