@@ -11,6 +11,56 @@ Rman don't backup
 * the contents of the Oracle home directory
 * external tables or the BFILE  data type, store data in files other than those in the preceding list.
 
+RMAN reports a message in ``V$RMAN_OUTPUT``  and in the output to the interactive session or log file when channel failover occurs.
+
+
+#### Backing Up a Database
+```
+rman
+RMAN> CONNECT TARGET /
+RMAN> BACKUP DATABASE PLUS ARCHIVELOG;
+```
+
+```
+DEVICE TYPE sbt  
+ARCHIVELOG LIKE '/disk%arc%'  
+DELETE ALL INPUT;
+```
+
+When backing up Oracle Database files to disk, the logical block size of the files must be an even multiple of the physical block size of the destination device. For example, a disk device with a block size of 2 KB can only be used as a destination for backups of Oracle files with logical block sizes of 2 KB, 4 KB, 6 KB and so on.
+
+
+#### Incremental Backups
+An incremental backup at level 0 is identical in content to a FULL  backup, but unlike a full backup the level 0 backup is a part of the incremental backup strategy.A level 1 backup copies only changed blocks. A level 1 incremental backup is either differential or CUMULATIVE . If cumulative, RMAN backs up all blocks changed since the most recent level 0 backup. If differential, RMAN backs up blocks updated since the most recent level 0 or level 1 incremental backup. You can apply a level 1 backup of a standby database to a level 0 backup of a primary database, and also apply a level 1 backup of a primary database to a level 0 backup of a standby database.
+
+Incremental backups at level 0 can be either **backup sets** or **image** copies, but incremental backups at level 1 can only be **backup sets**.
+
+
+The database performs checks when attempting to create a level 1 incremental backup to ensure that the incremental backup is usable by a subsequent RECOVER  command.
+
+You can improve incremental backup performance by enabling **block change tracking  on a primary or standby database**. In this case, RMAN keeps a record of which blocks have changed in the block change tracking file.
+
+* level 0
+
+```
+BACKUP  
+  INCREMENTAL LEVEL 0  
+  DATABASE
+```
+* differential incremental backup
+```
+BACKUP  
+  INCREMENTAL LEVEL 1 
+  TABLESPACE SYSTEM, tools;
+```
+* cumulative incremental backup
+```
+BACKUP  
+  INCREMENTAL LEVEL 1 CUMULATIVE  
+  TABLESPACE users;
+```
+
+
 ### Lokalizacja backup-ow
 Jesli RMAN korzysta z parametru `DB_RECOVERY_FILE_DEST` - W takim przypadku backup trafi do Fast Recovery Area (FRA), czyli do lokalizacji określonej parametrem:
 ```
@@ -124,6 +174,76 @@ VALIDATE DATABASE; -- optional
 ADVISE FAILURE;
 REPAIR FAILURE;
 ```
+
+#### RMAN Restore
+By default, RESTORE  chooses the most recent backup set or file copy, that is, the file copy or backup set that needs the least media recovery. RMAN only restores backups created on the same type of channels allocated by the RESTORE  command.
+
+If you do not manually allocate channels, then RMAN allocates all automatic channels that it possibly needs, subject to any restrictions imposed by the DEVICE TYPE  option.
+
+If data file names are symbolic links, then the control file stores the file names of the link files but RMAN performs I/O on the data files pointed to by the link files. If a link file is lost and you restore a data file without re-creating the symbolic link, then RMAN restores the data file to the location of the link file rather than to the location pointed to by the link file.
+
+To restore files to a nondefault location, use SETNEWNAME  commands to rename the restored files and then use a SWITCH  command to make the restored files current. If you do not issue SWITCH  commands, then RMAN considers the restored files as valid copies for use in future restore operations.
+
+If you use RMAN in a Data Guard environment, then RMAN transparently converts primary control files to standby control files and vice versa. RMAN automatically updates file names for data files, online redo logs, standby redo logs, and temp files when you issue RESTORE  and RECOVER . The recovery catalog always contains the correct information about the backup file names for each database.
+
+#### Example Restoring Data Files on the Primary Database 
+Using the StandbyThis example restores the data file users.dbf  that was lost on the primary database by restoring it, over the network, from the standby database: 
+```
+RESTORE DATAFILE '/oradata/files/users.dbf'          
+FROM SERVICE standby_tns          
+SECTION SIZE 200M          
+USING COMPRESSED BACKUPSET;
+```
+The service name of the remote database that contains the data file to be restored is standby_tns . The SECTION SIZE  clause indicates that the data file is restored using multisection backup sets. The USING COMPRESSED BACKUPSET  clause specifies that the backup sets are compressed using the default compression algorithm that is configured for RMAN.Example
+
+#### Example Recovering All Block Corruption in the Database
+Typically, block corruption is reported in the following locations:
+* Results of the LIST FAILURE, VALIDATE, or BACKUP ... VALIDATE command
+* The V$DATABASE_BLOCK_CORRUPTION view
+* Error messages in standard output
+* The alert log
+* User trace files
+* Results of the SQL commands ANALYZE TABLE and ANALYZE INDEX
+* Results of the DBVERIFY utility
+* Third-party media management output
+```
+SELECT NAME, VALUE FROM V$DIAG_INFO;
+```
+
+This example runs a backup validation to populate the V$DATABASE_BLOCK_CORRUPTION  view, then recovers any corrupt blocks recorded in the view. Sample output is included for both commands.
+
+
+* Recovering All Blocks in V$DATABASE_BLOCK_CORRUPTION
+```
+RMAN>SHOW All # confirm that the appropriate channels are preconfigured.
+RMAN>VALIDATE DATABASE
+RMAN>RECOVER CORRUPTION LIST;
+```
+* using  Data Recovery Advisor
+```
+LIST FAILURE;
+ADVISE FAILURE;
+REPAIR FAILURE; #
+REPAIR FAILURE USING ADVISE OPTION 2; #  repair actions only for a particular failure if muliple
+```
+Or Recovering Individual Blocks Using the RECOVER...BLOCK Command
+```
+SELECT NAME, VALUE FROM  V$DIAG_INFO; -- locate trace files and the alert log to obtain the data file numbers and block numbers of the corrupted blocks.
+RECOVER 
+  DATAFILE 8 BLOCK 13 
+  DATAFILE 2 BLOCK 19;
+```
+Restrict using backups
+```
+RECOVER 
+  DATAFILE 8 BLOCK 13 
+  DATAFILE 2 BLOCK 199
+  FROM TAG mondayam;
+```
+You could use the ``FROM BACKUPSET`` option to restrict the type of backup that RMAN searches, or the ``EXCLUDE FLASHBACK LOG`` option to restrict RMAN from searching the flashback logs.
+
+
+This example runs a backup validation to populate the V$DATABASE_BLOCK_CORRUPTION  view, then recovers any corrupt blocks recorded in the view. Sample output is included for both commands.
 
 #### Restoring and Recovering the Database
 This example assumes that you are restoring and recovering your database after the loss of one or more data files, but you still have a usable server parameter file and control file.
