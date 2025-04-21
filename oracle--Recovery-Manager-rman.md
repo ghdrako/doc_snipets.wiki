@@ -41,6 +41,59 @@ ESTIMATED_MTTR TARGET_MTTR
 ### Backup
 Kopie zapasowe można tworzyć na dysku lub bezpośrednio na taśmie za pośrednictwem biblioteki Media Management Library (MML). Biblioteki zarządzania multimediami są dostępne między innymi dla programów Tivoli Storage Manager, Netbackup i Legato Networker.
 
+Recovery Manager RMAN może być obsługiwany za pomocą repozytorium, zwanego także katalogiem RMAN. Zasadniczo wszystkie wymagane informacje i parametry konfiguracji znajdują się w pliku kontrolnym bazy danych, której kopię zapasową należy utworzyć. Repozytorium może również przechowywać dłuższą historię i skrypty RMAN. W większych środowiskach, w których trzeba wykonać kopię zapasową wielu baz danych, istotne jest użycie katalogu RMAN.
+
+#### Tworzenie RMAN Recovery Catalog
+Wybierz bazę danych dla katalogu odzyskiwania. Katalog można w zasadzie umieścić w dowolnej bazie danych; Zaleca się jednak korzystanie z bazy danych przeznaczonej do tego celu.
+```
+SQL> CREATE TABLESPACE rman
+  2  DATAFILE '/opt/oracle/oradata/DOAG/rman01.dbf'
+  3  SIZE 20M
+  4  AUTOEXTEND ON NEXT 20M
+  5  EXTENT MANAGEMENT LOCAL
+  6  SEGMENT SPACE MANAGEMENT AUTO;
+SQL> CREATE USER rman
+  2  IDENTIFIED BY rman
+  3  DEFAULT TABLESPACE rman
+  4  QUOTA UNLIMITED ON rman;
+```
+Uruchom klienta RMAN, aby utworzyć katalog. Katalog  zawsze powinien być tworzony przy użyciu najwyższej wersji klienta RMAN.
+```
+$ rman
+CONNECT CATALOG rman/rman@rman
+```
+Przed pierwszym użyciem należy zarejestrować bazę danych docelową. Aby to zrobić należy połączyć się z katalogiem i docelową bazą danych. Aby sprawdzić, czy rejestracja zakończyła się powodzeniem, możesz użyć polecenia REPORT SCHEMA.
+```
+rman target sys/manager@MITP catalog rman/rman@RMAN
+RMAN> REGISTER DATABASE
+RMAN> REPORT SCHEMA;
+```
+W razie potrzeby Recovery Manager automatycznie synchronizuje katalog odzyskiwania z docelową bazą danych. Polecenia takie jak BACKUP, COPY lub DELETE lub zmiana parametrów konfiguracji powodują automatyczną synchronizację. Synchronizację ręczną można wykonać w dowolnym momencie za pomocą polecenia RESYNCCATALOG.
+#### Konfiguracja RMAN
+RMAN> SHOW ALL;
+
+Włączenie automatycznego tworzenia kopii zapasowej pliku kontrolnego oznacza, że ​​za każdym razem, gdy tworzona jest kopia zapasowa pliku kontrolnego, obszaru tabeli systemowej lub pliku danych o numerze jeden, wykonywana jest automatyczna kopia zapasowa pliku kontrolnego i pliku SPFILE. 
+```
+RMAN> CONFIGURE CONTROLFILE AUTOBACKUP ON;  
+```
+Dla każdej operacji tworzenia kopii zapasowej i przywracania należy określić co najmniej jeden kanał. Od wersji 9i istnieje możliwość konfiguracji kanałów automatycznych. Ale kanały automatyczne można także nadpisać w skrypcie. Oprócz typu, przy definiowaniu kanału konieczne jest określenie formatu nazw plików kopii zapasowej. Poniższy przykład konfiguruje automatyczny kanał typu DISK.
+```
+RMAN> CONFIGURE CHANNEL DEVICE TYPE DISK
+2> FORMAT='/opt/oracle/backup/MITP/%U';
+```
+```
+RMAN> BACKUP INCREMENTAL LEVEL 0 DATABASE;
+```
+Za pomocą polecenia BACKUPDATABASE Recovery Manager wykonał pełną kopię zapasową bazy danych, łącznie z plikiem kontrolnym i SPFILE. Ponieważ nie określono żadnych innych opcji, RMAN użył kanału automatycznego. Następujący fragment kopii zapasowej znajduje się w katalogu kopii zapasowych:`MITP_14_1022685205_0euf9s0l_1_1_MITP.bck` 
+Podczas tworzenia kopii zapasowej bazy danych można również wykonać kopię zapasową plików archivelog. Polecenie do tego celu to BACKUPDATABASEPLUSARCHIVELOG. Jeżeli użyjesz dodatku DELETEINPUT, kopie zapasowe zarchiwizowanych plików dziennika redo zostaną usunięte z katalogu archiwum, dzięki czemu zwolni się miejsce na przyszłe pliki. 
+Wildcard | Beschreibung
+--- | ---
+%d | Name der Datenbank
+%s | Nummer des Backup-Sets
+%p | Nummer des Backup Piece
+%t | Timestamp des Backup-Sets als 4-Byte-Wert
+%u8 | Zeichen langer Name aus Backup-Set und Zeit
+%U | Zusammengesetztes eindeutiges Format %u_%p_%c
 #### Backing Up a Database
 ```
 rman
