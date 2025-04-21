@@ -94,6 +94,96 @@ Wildcard | Beschreibung
 %t | Timestamp des Backup-Sets als 4-Byte-Wert
 %u8 | Zeichen langer Name aus Backup-Set und Zeit
 %U | Zusammengesetztes eindeutiges Format %u_%p_%c
+
+```
+RMAN> ALTER DATABASE ENABLE BLOCK CHANGE TRACKING
+2> USING FILE ' /u01/oracle/backup/MITP/change_tracking.f ';
+```
+```
+BACKUP INCREMENTAL LEVEL 1 DATABASE;
+```
+Recovery Manager może wykonywać zarówno skumulowane, jak i niekumulowane przyrostowe kopie zapasowe. Zasady przechowywania danych są również zarządzane przez Recovery Manager. Zna następujące możliwości:
+* Recovery Window
+* Redundancy
+Jeśli używasz okna odzyskiwania, możesz określić przedział czasowy przechowywania kopii zapasowych. Zasada redundancji definiuje liczbę kopii zapasowych, których nie można nadpisać.
+```
+RMAN> CONFIGURE RETENTION POLICY TO REDUNDANCY 3;
+RMAN> CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF 7 DAYS;
+```
+Polityka przechowywania powoduje usunięcie odpowiednich wpisów z katalogu odzyskiwania. Odpowiadasz za usunięcie danych kopii zapasowej z nośnika kopii zapasowej. Elementy kopii zapasowej, które nie są już wymagane zgodnie z polityką przechowywania, otrzymują status PRZESTARZAŁE. Aby usunąć niepotrzebne już fragmenty kopii zapasowej, możesz użyć następującego skryptu:
+```
+RMAN> RUN {
+2> CROSSCHECK BACKUP OF DATABASE;
+3> DELETE NOPROMPT OBSOLETE;
+4> }
+```
+```
+RMAN> REPORT OBSOLETE; 
+```
+Czas tworzenia kopii zapasowych można dodatkowo skrócić poprzez włączenie optymalizacji tworzenia kopii zapasowych. Jeśli opcja jest włączona, Recovery Manager pomija pliki, które zostały już skopiowane na urządzenie tego samego typu.
+```
+RMAN> CONFIGURE BACKUP OPTIMIZATION ON;
+```
+Musisz zadbać o usunięcie zarchiwizowanych plików dziennika powtórzeń, które nie są już potrzebne, jeśli polityka usuwania nie jest włączona. Po aktywacji zarządzanie przejmuje Recovery Manager.
+```
+RMAN> CONFIGURE ARCHIVELOG DELETION POLICY 
+TO BACKED UP 1 TIMES TO DEVICE TYPE DISK;
+```
+W przykładzie zarchiwizowane pliki dziennika redo są usuwane po utworzeniu ich kopii zapasowej na urządzeniu typu DISK. Samo usuwanie nie odbywa się automatycznie, ale za pomocą znanych poleceń. Zasady usuwania zapobiegają usuwaniu plików, które nie są udostępniane. W przypadku wpisu 5.12 podjęto próbę usunięcia zarchiwizowanego pliku dziennika redo, którego kopia zapasowa nie została jeszcze utworzona. Recovery Manager odrzuca polecenie usunięcia i generuje komunikat o błędzie.
+```
+RMAN> DELETE ARCHIVELOG ALL; # zakończyło się błędem bo jeszcze nie zostaly zarchiwizowane 
+```
+W przypadku tworzenia kopii zapasowych i przywracania danych wydajność można zwiększyć, określając wiele kanałów. Następnie RMAN wykonuje kopię zapasową równolegle i dzięki temu może obsługiwać równolegle wiele napędów taśmowych w robocie taśmowym. Pracując z kanałami automatycznymi, można definiować kanały indywidualnie lub określić stopień paralelizacji za pomocą parametru w konfiguracji RMAN. W poniższym przykładzie zdefiniowano dwa kanały.
+```
+RMAN> CONFIGURE DEVICE TYPE DISK PARALLELISM 2;
+```
+Można również określić maksymalny rozmiar zestawów kopii zapasowych i ich fragmentów. Jeśli elementy kopii zapasowej staną się zbyt duże, staną się nieporęczne. Limit 20 gigabajtów jest rozsądnym rozmiarem. Pamiętaj: Jeśli chcesz przywrócić niewielki plik lub plik kontrolny, katalog RMAN zawiera jedynie informacje o tym, który fragment kopii zapasowej zawiera odpowiadające mu dane. Następnie RMAN musi sekwencyjnie przeszukać kopię zapasową w celu znalezienia danych. Przywrócenie zaledwie kilku kilobajtów może zająć bardzo dużo czasu.
+```
+RMAN> CONFIGURE CHANNEL DEVICE TYPE DISK MAXPIECESIZE 20G;
+```
+### Kopie zapasowe z RMAN
+* Gesamte Datenbank
+* Tablespaces
+* Datafiles
+* Kontrolldateien
+* Archived-Redo-Log-Dateien
+* Server-Parameter-File (SPFILE)
+* Fast Recovery Area
+* Backup-Set
+```
+Podczas tworzenia kopii zapasowej RMAN zapisuje pliki nazywane fragmentami kopii zapasowej. Format kopii zapasowej może zostać odczytany wyłącznie przez Recovery Manager. Nie ma wyraźnego związku między źródłem i miejscem docelowym. Bloki danych pliku danych można przechowywać w kilku częściach kopii zapasowej. Oprócz tworzenia kopii zapasowych RMAN może tworzyć tzw. kopie obrazu. Kopia obrazu to kopia pliku objętego kopią zapasową, tworzona za pomocą polecenia BACKUPASCOPY. 
+```
+RMAN> BACKUP TABLESPACE system;
+RMAN> BACKUP DATAFILE 1;
+RMAN> BACKUP AS COPY DATAFILE 1;
+RMAN> BACKUP CURRENT CONTROLFILE;
+RMAN> BACKUP SPFILE;
+RMAN> BACKUP AS COPY CURRENT CONTROLFILE;
+RMAN> BACKUP ARCHIVELOG UNTIL SEQUENCE 1053;
+RMAN> BACKUP ARCHIVELOG UNTIL TIME 
+"TO_DATE('23.03.2019 13:30:00','dd.mm.yyyy hh24:mi:ss')";
+RMAN> BACKUP ARCHIVELOG ALL DELETE INPUT;
+RMAN> BACKUP DATABASE PLUS ARCHIVELOG;
+RMAN> BACKUP RECOVERY AREA;
+```
+Polecenie BACKUPRECOVERYAREA wykonuje kopię zapasową plików z FRA. 
+
+RMAN obsługuje kompresję fragmentów kopii zapasowej. Dostępne poziomy to: BASIC, LOW, MEDIUM  i HIGH. Choć opcja BASIC jest dostępna w wersji Enterprise Edition, pozostałe poziomy wymagają opcji Advanced Compression Option.
+
+Metodę kompresji ustawia się za pomocą następującego polecenia:
+```
+RMAN> CONFIGURE COMPRESSION ALGORITHM 'MEDIUM' 
+AS OF RELEASE 'DEFAULT' OPTIMIZE FOR LOAD TRUE;
+```
+Konfiguracja określa tylko metodę kompresji. Fakt wykonania skompresowanej kopii zapasowej musi zostać określony w samym poleceniu BACKUP.
+```
+RMAN> BACKUP AS COMPRESSED BACKUPSET
+2> DATABASE PLUS ARCHIVELOG;
+```
+Gdy RMAN tworzy zestawy kopii zapasowych, może odczytywać i zapisywać wiele plików w tym samym zestawie kopii zapasowych jednocześnie. Proces ten nazywa się multipleksowaniem i zwiększa wydajność tworzenia kopii zapasowych.
+
+
+
 #### Backing Up a Database
 ```
 rman
@@ -139,7 +229,43 @@ BACKUP
   INCREMENTAL LEVEL 1 CUMULATIVE  
   TABLESPACE users;
 ```
-
+W jednym bloku uruchomieniowym można połączyć kilka powiązanych ze sobą poleceń. Ustawienia dokonane na początku bloku obowiązują dla całego bloku.
+```
+RMAN> RUN {
+2> ALLOCATE CHANNEL d1 DEVICE TYPE DISK FORMAT 
+'/opt/oracle/backup/MITP/%d_%s_%t_backup.bcp';
+3> BACKUP DATABASE;
+4> BACKUP ARCHIVELOG ALL DELETE INPUT;
+5> }
+```
+Zmienne podstawieniowe można stosować w skryptach RMAN. Umożliwia to przekazywanie parametrów ze skryptu powłoki lub z wiersza poleceń do skryptu RMAN. Funkcja ta ułatwia pisanie ogólnych skryptów, które można stosować w wielu bazach danych. Skrypt RMAN w poniższym przykładzie używa dwóch zmiennych zastępczych: nazwy instancji i poziomu przyrostowej kopii zapasowej.
+```
+CONNECT TARGET /
+CONNECT CATALOG rman/rman@rmancat
+RUN {
+ALLOCATE CHANNEL d1 DEVICE TYPE DISK FORMAT 
+'/opt/oracle/backup/&1/%d_%s_%t_backup.bcp';
+BACKUP INCREMENTAL LEVEL &2 DATABASE;
+```
+```
+#!/bin/ksh
+INC_LEVEL=$1
+rman @backup_database.rman USING $ORACLE_SID $INC_LEVEL
+```
+```
+$ echo $ORACLE_SID
+MITP
+$ ./run_backup.ksh 1
+```
+Skrypty RMAN można przechowywać i zarządzać nimi w katalogu odzyskiwania.
+```
+RMAN> CREATE SCRIPT backup_inc_1 {
+2> BACKUP INCREMENTAL LEVEL 1 DATABASE;
+3> BACKUP ARCHIVELOG ALL;
+4> DELETE NOPROMPT OBSOLETE;
+5> }
+RMAN> PRINT SCRIPT backup_inc_1;
+```
 
 ### Lokalizacja backup-ow
 Jesli RMAN korzysta z parametru `DB_RECOVERY_FILE_DEST` - W takim przypadku backup trafi do Fast Recovery Area (FRA), czyli do lokalizacji określonej parametrem:
@@ -280,6 +406,28 @@ The service name of the remote database that contains the data file to be restor
 ### Block Media Recovery (BMR) 
 Funkcja Block Media Recovery (BMR)  została wprowadzona w Oracle 9i. Stosuje się go w przypadku, gdy pewna liczba bloków danych jest nieużyteczna. Zaletą tej metody jest to, że nie ma potrzeby wyłączania przestrzeni tabel ani plików. Użytkownicy baz danych mogą kontynuować pracę bez ograniczeń, pod warunkiem, że nie zażądają żadnego z wadliwych bloków. W międzyczasie możliwe będzie przywrócenie uszkodzonych bloków.
 
+Podczas odczytu uszkodzonego bloku klient otrzymuje następujący komunikat o błędzie:
+```
+ORA-00604: error occurred at recursive SQL level 2
+ORA-01578: ORACLE data block corrupted (file # 1, block # 69914)
+ORA-01110: data file 1: '/opt/oracle/oradata/MITP/system01.dbf'
+```
+Jeżeli znany jest numer pliku i bloku, Recovery Manager wykonuje odzyskiwanie bloku za pomocą następującego polecenia:
+```
+RMAN> BLOCKRECOVER DATAFILE 1 BLOCK 69914 FROM BACKUPSET;
+```
+Uszkodzone bloki danych są zgłaszane w następujących plikach lub operacjach:
+* view V$DATABASE_BLOCK_CORRUPTION
+* DBVERIFY-Tools
+* plik alertu
+* podczas backup RMAN
+* Komunikat o błędzie w kliencie SQL
+Aby odzyskać wszystkie uszkodzone bloki wymienione w widoku V$DATABASE_BLOCK_CORRUPTION‌, możesz użyć następującego polecenia:
+```
+ RMAN> RECOVER CORRUPTION LIST; 
+```
+Następnie naprawione bloki zostaną usunięte z listy.
+
 #### Example Recovering All Block Corruption in the Database
 Typically, block corruption is reported in the following locations:
 * Results of the LIST FAILURE, VALIDATE, or BACKUP ... VALIDATE command
@@ -311,6 +459,8 @@ REPAIR FAILURE; #
 REPAIR FAILURE USING ADVISE OPTION 2; #  repair actions only for a particular failure if muliple
 ```
 Or Recovering Individual Blocks Using the RECOVER...BLOCK Command
+
+
 ```
 SELECT NAME, VALUE FROM  V$DIAG_INFO; -- locate trace files and the alert log to obtain the data file numbers and block numbers of the corrupted blocks.
 RECOVER 
