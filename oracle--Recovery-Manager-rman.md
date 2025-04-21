@@ -196,6 +196,10 @@ USING COMPRESSED BACKUPSET;
 ```
 The service name of the remote database that contains the data file to be restored is standby_tns . The SECTION SIZE  clause indicates that the data file is restored using multisection backup sets. The USING COMPRESSED BACKUPSET  clause specifies that the backup sets are compressed using the default compression algorithm that is configured for RMAN.Example
 
+
+### Block Media Recovery (BMR) 
+Funkcja Block Media Recovery (BMR)  została wprowadzona w Oracle 9i. Stosuje się go w przypadku, gdy pewna liczba bloków danych jest nieużyteczna. Zaletą tej metody jest to, że nie ma potrzeby wyłączania przestrzeni tabel ani plików. Użytkownicy baz danych mogą kontynuować pracę bez ograniczeń, pod warunkiem, że nie zażądają żadnego z wadliwych bloków. W międzyczasie możliwe będzie przywrócenie uszkodzonych bloków.
+
 #### Example Recovering All Block Corruption in the Database
 Typically, block corruption is reported in the following locations:
 * Results of the LIST FAILURE, VALIDATE, or BACKUP ... VALIDATE command
