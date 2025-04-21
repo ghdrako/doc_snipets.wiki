@@ -13,6 +13,33 @@ Rman don't backup
 
 RMAN reports a message in ``V$RMAN_OUTPUT``  and in the output to the interactive session or log file when channel failover occurs.
 
+Oracle rozróżnia następujące typy błędów w związku z tworzeniem kopii zapasowych i odzyskiwaniem:
+* Media Failure‌
+* Database Instance Failure
+* Statement Failure
+* Process Failure
+* User Error
+
+Złota zasada tworzenia kopii zapasowych i odzyskiwania Kompletny zestaw plików umożliwiający przywrócenie bazy danych nazywa się zestawem redundancyjnym. Na nośniku zewnętrznym musi znajdować się co najmniej jeden zestaw redundantny. W tym kontekście nie należy zapominać, że zestaw ten zawiera nie tylko pliki dziennika tabel, kontroli i redo, ale także SPFILE. Wykonaj również kopię zapasową pliku alertów. Mimo że nie jest on bezpośrednio wymagany do przywrócenia bazy danych, zawiera informacje niezbędne w niektórych scenariuszach odzyskiwania danych. Wykonaj również kopię zapasową plików sqlnet.ora, listener.ora i tnsnames.ora.
+Przydatny jest również numer identyfikacyjny bazy danych (DBID). Jeśli w momencie odzyskiwania nie ma dostępu do katalogu odzyskiwania, numer ten może okazać się na wagę złota. Identyfikator DBID można ustalić za pomocą zapytania SQL.
+```
+SQL> SELECT dbid FROM v$database;
+      DBID
+----------
+1420272361
+```
+Utrata plików kontrolnych lub plików dziennika redo online jest bardzo poważna, ponieważ przywrócenie bazy danych może być trudne. Utwórz co najmniej dwie kopie plików kontrolnych i zapisz je w różnych katalogach lub systemach plików. Postępuj analogicznie z plikami dziennika redo online.
+
+Odzyskiwanie danych po awarii po poleceniu SHUTDOWNABORT może zająć dużo czasu w przypadku baz danych o dużej liczbie transakcji, opóźniając ich uruchomienie. Parametr FAST_START_MTTR_TARGET można wykorzystać do ustawienia maksymalnego czasu odzyskiwania po awarii. Co 30 sekund Oracle dokonuje ponownej oceny średniego czasu odzyskiwania po awarii, znanego również jako średni czas odzyskiwania (MTTR), i zmienia zachowanie bazy danych w celu osiągnięcia wartości docelowej. Szacowana wartość jest przechowywana w widoku V$INSTANCE_RECOVERY‌.
+```
+SQL> SELECT estimated_mttr, target_mttr
+  2  FROM v$instance_recovery;
+ESTIMATED_MTTR TARGET_MTTR
+-------------- -----------
+            15           60
+```
+### Backup
+Kopie zapasowe można tworzyć na dysku lub bezpośrednio na taśmie za pośrednictwem biblioteki Media Management Library (MML). Biblioteki zarządzania multimediami są dostępne między innymi dla programów Tivoli Storage Manager, Netbackup i Legato Networker.
 
 #### Backing Up a Database
 ```
