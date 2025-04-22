@@ -1,5 +1,6 @@
 * https://www.ludovicocaldara.net/dba/dg23c-new-views/
 * https://mallik034.blogspot.com/p/data-guard.html
+* https://www.dbi-services.com/blog/troubleshooting-oracle-data-guard/
 
 
 
@@ -104,4 +105,76 @@ SQL> startup nomount;
 SQL> alter database mount standby database;
 
 SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE DISCONNECT FROM SESSION;
+```
+
+
+### Troubleshooting
+* SHOW CONFIGURATION LAG - show actual configuration (who is primary, who is standby) and the lag between the databases
+```
+. oraenv <<< DBTEST
+dgmgrl / "show configuration lag;"
+```
+If the lag is bigger than a couple of seconds or if you have errors in your configuration, you will need to do some troubleshooting.
+
+* Fast Recovery Area on your standby database
+```
+select  sum(PERCENT_SPACE_USED-PERCENT_SPACE_RECLAIMABLE) "Real FRA usage %" from v$flash_recovery_area_usage;
+```
+If the FRA is almost full, you can remove older archivelogs, for example those older than 2 days if your standby has a 1-day lag:
+```
+rman target /
+delete force noprompt archivelog all completed before 'sysdate-2';
+exit;
+```
+* standby_file_management -  it must be set to AUTOMATIC: it means that any file created on the primary will be created on the standby.
+```
+show parameter standby_file_management
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+standby_file_management 	     string	 AUTO
+```
+If standby_file_management is set to MANUAL, your standby will not be in sync anymore as soon as a new datafile is created on the primary. You will need to manually create the file on the standby to continue the sync.
+
+The MANUAL mode exists because some older configurations had different filesystems on primary and on standby and didn’t use OMF, meaning that standby database cannot guess where to put the new file.
+
+Both primary and standby databases must have this parameter set to AUTO nowadays.
+
+* Cross test connexions
+
+From your primary:
+```
+sqlplus sys@DBTEST_CR as sysdba
+sqlplus sys@DBTEST_IN as sysdba
+```
+From your standby:
+```
+sqlplus sys@DBTEST_CR as sysdba
+sqlplus sys@DBTEST_IN as sysdba
+```
+
+* Recover standby database from service
+
+If you still struggle to get your standby back in sync, because too many archivelogs are missing or because the archivelogs are not on the primary site anymore, you can use this nice RMAN command on your standby:
+```
+sqlplus / as sysdba
+alter system set dg_broker_start=false;
+exit;
+
+srvctl stop database -db DBTEST_CR
+sleep 10
+srvctl start database -db DBTEST_CR -o mount
+
+rman target /
+recover database from service 'DBTEST_IN';
+exit;
+
+sqlplus / as sysdba
+alter system set dg_broker_start=true;
+exit;
+```
+This `RECOVER DATABASE FROM SERVICE` will do an incremental backup on the primary to recover the standby without needing the missing archivelogs. It’s convenient and much faster than rebuilding the standby from scratch.
+
+* Check SCN - on primary and standby
+```
+select current_scn from v$database;
 ```
