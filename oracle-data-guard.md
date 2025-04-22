@@ -106,7 +106,55 @@ SQL> alter database mount standby database;
 
 SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE DISCONNECT FROM SESSION;
 ```
+### Dataguard Switch Over
+* Step 1:- Verify the database is ready for switch over or not?
+```
+SQL> alter database switchover to ORCLSB verify;
+```
+* Step 2:- Check database role and database name
+  * Primary DB:
+```
+select name,open_mode,database_role from v$database;
+```
+  * Standby DB:
+```
+select name,open_mode,database_role from v$database;
+```
 
+Precheck for Switchover:-
+
+* Step 3:- Verify the state of data guard on both the databases with following SQL queries:
+```
+ALTER SESSION SET nls_date_format='DD-MON-YYYY HH24:MI:SS';
+SELECT sequence#, first_time, next_time, applied FROM v$archived_log ORDER BY sequence#;
+```
+
+* Step 4:- select switchover_status from v$database;
+
+* Step 5:- on Primary DB
+```
+SQL> alter database commit to switchover to standby;
+```
+
+Step 6:- on Primary DB
+```
+shutdown immediate;
+startup nomount;
+alter database mount standby database;
+```
+* Step 7:- Primary DB 
+```
+select name,open_mode,database_role from v$database;
+alter database recover managed standby database disconnect from session;
+```
+* Step 8:- Standby DB:
+```
+alter database commit to switchover to primary;
+```
+* Step 9:- Standby DB:
+```
+select name,open_mode,database_role from v$database;
+```
 
 ### Troubleshooting
 * SHOW CONFIGURATION LAG - show actual configuration (who is primary, who is standby) and the lag between the databases
