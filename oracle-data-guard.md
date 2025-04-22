@@ -1,3 +1,7 @@
+* https://www.ludovicocaldara.net/dba/dg23c-new-views/
+* https://mallik034.blogspot.com/p/data-guard.html
+
+
 
 ![obraz](https://github.com/user-attachments/assets/3282a10c-b26f-4c69-a280-8379fa63e763)
 
@@ -8,6 +12,23 @@ The types of standby databases are as follows:
 * Physical standby database
 * Logical standby database
 * Snapshot Standby Database A
+
+
+Protection modes available in Oracle Data Guard
+1. Maximum Protection
+2. Maximum Availability
+3. Maximum Performance
+
+Show protection mode of primary database
+```
+SELECT PROTECTION_MODE FROM V$DATABASE;
+```
+Change protection mode
+```
+ALTER DATABASE SET STANDBY DATABASE TO MAXIMUM [PROTECTION|PERFORMANCE|AVAILABILITY];
+```
+
+DB_FILE_NAME_CONVERT parameter -  used when you are using different directory structure in standby database compare to primary database data files location.
 
 
 Oracle Data Guard Services
