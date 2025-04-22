@@ -112,16 +112,10 @@ SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE DISCONNECT FROM SESSION;
 SQL> alter database switchover to ORCLSB verify;
 ```
 * Step 2:- Check database role and database name
-  * Primary DB:
-```
-select name,open_mode,database_role from v$database;
-```
-  * Standby DB:
-```
-select name,open_mode,database_role from v$database;
-```
+  * Primary DB: `select name,open_mode,database_role from v$database;`
+  * Standby DB: `select name,open_mode,database_role from v$database;`
 
-Precheck for Switchover:-
+#### Precheck for Switchover:-
 
 * Step 3:- Verify the state of data guard on both the databases with following SQL queries:
 ```
@@ -129,7 +123,7 @@ ALTER SESSION SET nls_date_format='DD-MON-YYYY HH24:MI:SS';
 SELECT sequence#, first_time, next_time, applied FROM v$archived_log ORDER BY sequence#;
 ```
 
-* Step 4:- select switchover_status from v$database;
+* Step 4:- `select switchover_status from v$database;`
 
 * Step 5:- on Primary DB
 ```
