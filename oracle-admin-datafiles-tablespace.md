@@ -252,5 +252,57 @@ SELECT d.status
    AND d.tablespace_name = t.tablespace_name(+) 
    AND d.extent_management like 'LOCAL' 
    AND d.contents like 'TEMPORARY';
+```
 
+#### Uzycie tablespace (dla danych, nie undo/temp)
+```
+SELECT
+    df.tablespace_name,
+    ROUND(df.total_mb, 2) AS total_mb,
+    ROUND(df.total_mb - NVL(fs.free_mb, 0), 2) AS used_mb,
+    ROUND(NVL(fs.free_mb, 0), 2) AS free_mb,
+    ROUND((df.total_mb - NVL(fs.free_mb, 0)) / df.total_mb * 100, 2) AS pct_used
+FROM
+    (SELECT tablespace_name, SUM(bytes) / 1024 / 1024 AS total_mb
+     FROM dba_data_files
+     GROUP BY tablespace_name) df
+LEFT JOIN
+    (SELECT tablespace_name, SUM(bytes) / 1024 / 1024 AS free_mb
+     FROM dba_free_space
+     GROUP BY tablespace_name) fs
+ON df.tablespace_name = fs.tablespace_name
+ORDER BY pct_used DESC;
+```
+#### Uzycie tablespace uwzgledniajac AUTOEXTEND (czyli potencjalny wzrost)
+```
+SELECT
+    a.tablespace_name,
+    ROUND(a.used_mb, 2) AS used_mb,
+    ROUND(a.free_mb, 2) AS free_mb,
+    ROUND(a.max_mb, 2) AS max_mb,
+    ROUND((a.used_mb / a.max_mb) * 100, 2) AS pct_used
+FROM (
+    SELECT
+        df.tablespace_name,
+        SUM(df.bytes) / 1024 / 1024 AS max_mb,
+        SUM(df.bytes - NVL(fs.bytes, 0)) / 1024 / 1024 AS used_mb,
+        SUM(NVL(fs.bytes, 0)) / 1024 / 1024 AS free_mb
+    FROM dba_data_files df
+    LEFT JOIN dba_free_space fs
+        ON df.file_id = fs.file_id
+    GROUP BY df.tablespace_name
+) a
+ORDER BY pct_used DESC;
+```
+
+#### TEMP tablespace (bo tam dba_free_space nie działa)
+```
+SELECT
+    tablespace_name,
+    ROUND(SUM(bytes_used)/1024/1024, 2) AS used_mb,
+    ROUND(SUM(bytes_free)/1024/1024, 2) AS free_mb,
+    ROUND(SUM(bytes_used + bytes_free)/1024/1024, 2) AS total_mb,
+    ROUND(SUM(bytes_used) / SUM(bytes_used + bytes_free) * 100, 2) AS pct_used
+FROM v$temp_space_header
+GROUP BY tablespace_name;
 ```
