@@ -485,6 +485,7 @@ type oneshot, therefore only another file update will
 retrigger it.
 
 #### Diagnozowanie wolnego uruchamiania systemu
+Wyświetla usługi i czas ich uruchomienia.
 ```
 systemd-analyze blame
 systemd-analyze blame --user
