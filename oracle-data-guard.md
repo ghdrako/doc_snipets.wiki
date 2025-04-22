@@ -28,7 +28,7 @@ Change protection mode
 ALTER DATABASE SET STANDBY DATABASE TO MAXIMUM [PROTECTION|PERFORMANCE|AVAILABILITY];
 ```
 
-DB_FILE_NAME_CONVERT parameter -  used when you are using different directory structure in standby database compare to primary database data files location.
+`DB_FILE_NAME_CONVERT` parameter -  used when you are using different directory structure in standby database compare to primary database data files location.
 
 
 Oracle Data Guard Services
