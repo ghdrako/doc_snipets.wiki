@@ -203,6 +203,11 @@ Alter database datafile '/u01/test_tbs_01.dbf' resize 10g;
 ```
 Alter tablespace test_tbs add datafile '/u01/test_tbs_02.dbf' size 5g;
 ```
+#### Powieksz limit w autoextend
+```
+ALTER DATABASE DATAFILE '/ścieżka/do/pliku.dbf' AUTOEXTEND ON MAXSIZE 10G;
+```
+
 #### Drop Tablespace
 ```
 drop tablespace test_tbs including contents and datafiles;
