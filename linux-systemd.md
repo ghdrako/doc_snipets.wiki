@@ -1,3 +1,14 @@
+#### Verify systemd
+```
+stat /sbin/init
+sudo stat /proc/1/exe
+sudo stat /proc/1/comm
+ps -p 1
+pstree - p
+
+```
+
+
 #### Remove service
 * https://superuser.com/questions/513159/how-to-remove-systemd-services
 ```
