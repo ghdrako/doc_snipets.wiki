@@ -491,6 +491,6 @@ systemd-analyze blame --user
 ```
 #### Zatrzymanie procesów uslugi
 ```
-systemd kill nazwa-uslugi
-systemd kill -9 nazwa-uslugi
+systemctl kill nazwa-uslugi
+systemctl kill -9 nazwa-uslugi
 ```
