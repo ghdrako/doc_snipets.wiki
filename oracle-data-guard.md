@@ -178,3 +178,13 @@ This `RECOVER DATABASE FROM SERVICE` will do an incremental backup on the primar
 ```
 select current_scn from v$database;
 ```
+* Check alert_DBTEST.log and drcDBTEST.log on both servers
+
+Never miss an error reported in the `alert_DBTEST.log` on both sides. I would recommend disabling the Data Guard configuration, doing a `tail -f` on both `alert_DBTEST.log` files, and enabling back the configuration:
+```
+. oraenv <<< DBTEST
+dgmgrl / "disable configuration;"
+sleep 60
+dgmgrl / "enable configuration;"
+```
+There are also dedicated trace files for Data Guard, at the same place as a`lert_DBTEST.log: drcDBTEST.log`. You may find additional information for troubleshooting your configuration in these files.
