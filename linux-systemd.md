@@ -482,4 +482,15 @@ Apr 06 15:37:12 oem-virtual-machine bash[5340]: File /etc/
 ```
 But the process is no longer active as the service unit is of
 type oneshot, therefore only another file update will
-retrigger it. 
+retrigger it.
+
+#### Diagnozowanie wolnego uruchamiania systemu
+```
+systemd-analyze blame
+systemd-analyze blame --user
+```
+#### Zatrzymanie procesów uslugi
+```
+systemd kill nazwa-uslugi
+systemd kill -9 nazwa-uslugi
+```
