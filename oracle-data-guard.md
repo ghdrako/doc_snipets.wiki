@@ -150,6 +150,13 @@ alter database commit to switchover to primary;
 select name,open_mode,database_role from v$database;
 ```
 
+#### DB_UNIQUE_NAME
+In a Data Guard environment, the primary and standby databases share the same DBID and database name. To be eligible for registration in the recovery catalog, each database in the Data Guard environment must have different DB_UNIQUE_NAME values.
+
+The DB_UNIQUE_NAME parameter for a database is set in its initialization parameter file.
+
+
+
 ### Troubleshooting
 * SHOW CONFIGURATION LAG - show actual configuration (who is primary, who is standby) and the lag between the databases
 ```
