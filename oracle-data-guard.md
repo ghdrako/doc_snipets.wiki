@@ -244,4 +244,5 @@ Primary Database Change | Action Required on Physical Standby
 --- | ---
 Database Adding a Data File or Creating a Tablespace | No action is required if the STANDBY_FILE_MANAGEMENT database initialization parameter is set to AUTO. If this parameter is set to MANUAL, the new data file must be copied to the physical standby database.
 Dropping Tablespaces and Deleting Data Files | Delete data file from primary and physical standby database after the redo data containing the DROP or DELETE command is applied to the physical standby.
-Using Transportable | Move tablespace between the primary and the 
+Using Transportable <br> Tablespaces with a Physical Standby Database | Move tablespace between the primary and the
+<br>  physical standby database
