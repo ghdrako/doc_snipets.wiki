@@ -237,3 +237,11 @@ sleep 60
 dgmgrl / "enable configuration;"
 ```
 There are also dedicated trace files for Data Guard, at the same place as a`lert_DBTEST.log: drcDBTEST.log`. You may find additional information for troubleshooting your configuration in these files.
+
+#### Primary Database Changes That Require Manual Intervention at a Physical Standby
+
+Primary Database Change | Action Required on Physical Standby
+--- | ---
+Database Adding a Data File or Creating a Tablespace | No action is required if the STANDBY_FILE_MANAGEMENT database initialization parameter is set to AUTO. If this parameter is set to MANUAL, the new data file must be copied to the physical standby database.
+Dropping Tablespaces and Deleting Data Files | Delete data file from primary and physical standby database after the redo data containing the DROP or DELETE command is applied to the physical standby.
+Using Transportable | Move tablespace between the primary and the
