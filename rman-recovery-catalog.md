@@ -11,6 +11,13 @@ During the upgrade itself, no targets should be performing a backup to the catal
 
 You must use a recovery catalog to manage RMAN metadata for all physical databases, both primary and standby databases, in the Data Guard environment. RMAN uses the recovery catalog as the single source of truth for the Data Guard environment.
 
+#### Register database
+```
+RMAN> CONNECT TARGET sbu@dgprod2
+RMAN> CONNECT CATALOG rco@catdb
+RMAN> REGISTER DATABASE;
+```
+
 
 
 
