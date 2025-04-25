@@ -526,3 +526,17 @@ EOF
 rman target /
 BACKUP DATABASE;
 ```
+
+#### Kopia zapasowa na tasme
+```
+RMAN> run
+{
+    allocate channel ch1 type 'SBT_TAPE';
+    allocate channel ch2 type 'SBT_TAPE';
+    BACKUP INCREMENTAL LEVEL=0
+      FORMAT 'bk_u%u_s%s_p%p_t%t'
+      DATABASE PLUS ARCHIVELOG;
+    release channel ch1;
+    release channel ch2;
+}
+```
