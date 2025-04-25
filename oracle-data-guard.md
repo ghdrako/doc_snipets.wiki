@@ -239,7 +239,7 @@ dgmgrl / "enable configuration;"
 There are also dedicated trace files for Data Guard, at the same place as a`lert_DBTEST.log: drcDBTEST.log`. You may find additional information for troubleshooting your configuration in these files.
 
 #### Primary Database Changes That Require Manual Intervention at a Physical Standby
-
+* https://orababy.blogspot.com/2013/07/oracle-standby-file-management.html
 Primary Database Change | Action Required on Physical Standby
 --- | ---
 Database Adding a Data File or Creating a Tablespace | No action is required if the STANDBY_FILE_MANAGEMENT database initialization parameter is set to AUTO. If this parameter is set to MANUAL, the new data file must be copied to the physical standby database.
@@ -248,3 +248,21 @@ Using Transportable <br> Tablespaces with a Physical Standby Database | Move tab
 Renaming a Data File<br> in the Primary Database | Rename the data file on the physical standby database.
 Add or Drop a Redo Log File Group | Evaluate the configuration of the redo log and standby redo log on the physical standby database and adjust as necessary.
 NOLOGGING or Unrecoverable <br>Operation | Use the RMAN command RECOVER ... <br>NONLOGGED BLOCK to replace the invalid blocks on the standby with the changed blocks from the primary.
+#### Renaming a Data File in the Primary Database
+When you rename one or more data files in the primary database, the change is not propagated to the standby database. It must be done manually even if the STANDBY_FILE_MANAGEMENT initialization parameter is set to AUTO.
+```
+--on primary db
+SQL> ALTER TABLESPACE tbs_4 OFFLINE;
+% mv /disk1/oracle/oradata/payroll/tbs_4.dbf /disk1/oracle/oradata/payroll/tbs_x.dbf 3.
+SQL> ALTER TABLESPACE tbs_4 RENAME DATAFILE -> '/disk1/oracle/oradata/payroll/tbs_4.dbf' -> TO '/disk1/oracle/oradata/payroll/tbs_x.dbf';
+SQL> ALTER TABLESPACE tbs_4 ONLINE;
+
+-- on standby db
+SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE CANCEL;
+SQL> SHUTDOWN;
+% mv /disk1/oracle/oradata/payroll/tbs_4.dbf /disk1/oracle/oradata/payroll/tbs_x.dbf
+SQL> STARTUP MOUNT;
+SQL> 
+SQL> ALTER DATABASE RENAME FILE '/disk1/oracle/oradata/payroll/tbs_4.dbf' -> TO '/disk1/oracle/oradata/payroll/tbs_x.dbf';
+SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE -> DISCONNECT FROM SESSION;
+```
