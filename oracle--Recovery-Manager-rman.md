@@ -151,9 +151,6 @@ RMAN> CONFIGURE CHANNEL DEVICE TYPE DISK MAXPIECESIZE 20G;
 * Server-Parameter-File (SPFILE)
 * Fast Recovery Area
 * Backup-Set
-```
-
-
 
 Podczas tworzenia kopii zapasowej RMAN zapisuje pliki nazywane fragmentami kopii zapasowej. Format kopii zapasowej może zostać odczytany wyłącznie przez Recovery Manager. Nie ma wyraźnego związku między źródłem i miejscem docelowym. Bloki danych pliku danych można przechowywać w kilku częściach kopii zapasowej. Oprócz tworzenia kopii zapasowych RMAN może tworzyć tzw. kopie obrazu. Kopia obrazu to kopia pliku objętego kopią zapasową, tworzona za pomocą polecenia BACKUPASCOPY. 
 ```
