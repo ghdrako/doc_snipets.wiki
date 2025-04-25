@@ -1,0 +1,1 @@
+* https://support.dbagenesis.com/oracle-database/configuring-oracle-data-guard-broker-for-high-availability
