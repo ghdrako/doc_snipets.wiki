@@ -70,8 +70,9 @@ RMAN> REPORT SCHEMA;
 ```
 W razie potrzeby Recovery Manager automatycznie synchronizuje katalog odzyskiwania z docelową bazą danych. Polecenia takie jak BACKUP, COPY lub DELETE lub zmiana parametrów konfiguracji powodują automatyczną synchronizację. Synchronizację ręczną można wykonać w dowolnym momencie za pomocą polecenia RESYNCCATALOG.
 #### Konfiguracja RMAN
+```
 RMAN> SHOW ALL;
-
+```
 Włączenie automatycznego tworzenia kopii zapasowej pliku kontrolnego oznacza, że ​​za każdym razem, gdy tworzona jest kopia zapasowa pliku kontrolnego, obszaru tabeli systemowej lub pliku danych o numerze jeden, wykonywana jest automatyczna kopia zapasowa pliku kontrolnego i pliku SPFILE. 
 ```
 RMAN> CONFIGURE CONTROLFILE AUTOBACKUP ON;  
