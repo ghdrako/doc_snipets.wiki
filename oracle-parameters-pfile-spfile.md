@@ -88,7 +88,7 @@ System altered
   * ``SCOPE=SPFILE`` changes the value in the SPFILE only. The change will not take place until the database is restarted and the SPFILE is processed again. Some parameters can be changed only by using this option. For example, the processes parameter must use SCOPE=SPFILE, as you can’t change the active instance value.
   * ``SCOPE=BOTH`` means the parameter change takes place both in memory and in the SPFILE. The change will be reflected in the current instance, and, the next time you start, this change will still be in effect. This is the default value for scope when using an SPFILE. With an init.ora parameter file, the default and only valid value is SCOPE=MEMORY. This is the default if the instance was started with an SPFILE.
 
-Setting value andcomment
+Setting value and comment
 ```
 SQL> alter system set pga_aggregate_target=512m comment = 'AWR recommendation';
 System altered.
