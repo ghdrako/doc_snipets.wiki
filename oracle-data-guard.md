@@ -249,7 +249,7 @@ Renaming a Data File<br> in the Primary Database | Rename the data file on the p
 Add or Drop a Redo Log File Group | Evaluate the configuration of the redo log and standby redo log on the physical standby database and adjust as necessary.
 NOLOGGING or Unrecoverable <br>Operation | Use the RMAN command RECOVER ... <br>NONLOGGED BLOCK to replace the invalid blocks on the standby with the changed blocks from the primary.
 #### Renaming a Data File in the Primary Database
-When you rename one or more data files in the primary database, the change is not propagated to the standby database. It must be done manually even if the STANDBY_FILE_MANAGEMENT initialization parameter is set to AUTO.
+When you rename one or more data files in the primary database, the change is not propagated to the standby database. It must be done manually even if the STANDBY_FILE_MANAGEMENT  initialization parameter is set to AUTO.
 ```
 --on primary db
 SQL> ALTER TABLESPACE tbs_4 OFFLINE;
@@ -262,7 +262,8 @@ SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE CANCEL;
 SQL> SHUTDOWN;
 % mv /disk1/oracle/oradata/payroll/tbs_4.dbf /disk1/oracle/oradata/payroll/tbs_x.dbf
 SQL> STARTUP MOUNT;
-SQL> 
+SQL> Alter System set STANDBY_FILE_MANAGEMENT = MANUAL;
 SQL> ALTER DATABASE RENAME FILE '/disk1/oracle/oradata/payroll/tbs_4.dbf' -> TO '/disk1/oracle/oradata/payroll/tbs_x.dbf';
+SQL> Alter System set STANDBY_FILE_MANAGEMENT = AUTO;
 SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE -> DISCONNECT FROM SESSION;
 ```
