@@ -247,5 +247,5 @@ Dropping Tablespaces and Deleting Data Files | Delete data file from primary and
 Using Transportable <br> Tablespaces with a Physical Standby Database | Move tablespace between the primary and the<br>  physical standby database
 Renaming a Data File<br> in the Primary Database | Rename the data file on the physical standby database.
 Add or Drop a Redo Log File Group | Evaluate the configuration of the redo log and standby redo log on the physical standby database and adjust as necessary.
-NOLOGGING or Unrecoverable <br>Operations Use the RMAN command RECOVER ... |
+NOLOGGING or Unrecoverable <br>Operation | Use the RMAN command RECOVER ... <br>
 NONLOGGED BLOCK to replace the invalid blocks on the standby with the changed blocks from the primary.
