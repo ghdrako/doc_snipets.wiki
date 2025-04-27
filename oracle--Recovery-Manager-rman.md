@@ -637,3 +637,81 @@ UPGRADE CATALOG;
 *  służy do aktualizacji struktury i metadanych Recovery Catalog do wersji zgodnej z bieżącą wersją silnika Oracle/RMAN.
 * Gdy aktualizujesz bazę danych (i RMAN) do nowszej wersji Oracle, nowe wydanie może dodać nowe tabele, kolumny lub pakiety PL/SQL w katalogu odzyskiwania.
 * Aby RMAN mógł korzystać z tych nowych funkcji (np. nowych opcji backupu, metadanych), trzeba podnieść strukturę katalogu do tej samej wersji.
+* Operacja jednorazowa — uruchamiasz ją raz po upgrade’ie bazy/RMAN.
+* Nie da się cofnąć — po aktualizacji katalogu do nowszej wersji nie wrócisz do poprzedniej.
+* Sprawdzanie wersji
+  * Przed i po możesz zobaczyć wersję katalogu: `RMAN> REPORT CATALOG VERSION;` lub `SELECT * FROM rc_catalog_version;`
+* Jeśli katalog już jest w najnowszej wersji, RMAN odpowie, że nie ma nic do zrobienia.
+
+```
+CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF 5 DAYS;
+SHOW RETENTION POLICY;
+```
+ustawia w katalogu RMAN (lub w kontrolnym pliku bazy, jeśli nie używasz katalogu) politykę retencji w modelu „okno odtwarzania” na 5 dni. Oznacza to:
+* Backupy i archiwalne logi starsze niż 5 dni (licząc od momentu wykonania REPORT OBSOLETE lub DELETE OBSOLETE) zostaną uznane przez RMAN za obsolete (przestarzałe).
+* RMAN nie usunie nic automatycznie — ale przy komendach:
+```
+REPORT OBSOLETE; -- wyświetli listę backupów, które są już poza oknem 5-dniowym.
+DELETE OBSOLETE; -- skasuje te backupy faktycznie z dysku.
+```
+
+```
+CONFIGURE RETENTION POLICY TO REDUNDANCY 2;
+```
+* ustawić politykę opartą na liczbie kopii
+* RMAN będzie traktował jako obsolete wszystkie backupy poza dwoma najnowszymi (bez patrzenia na daty)
+
+
+
+```
+DUPLICATE TARGET DATABASE      — zacznij proces duplikacji bazy docelowej (primary)
+  FOR STANDBY                  — utwórz z niej fizyczną bazę standby
+  FROM ACTIVE DATABASE         — czytaj dane bezpośrednio z żywej bazy primary (bez konieczności uprzedniego backupu)
+  DORECOVER                    — po skopiowaniu plików wykonaj automatycznie recovery (dopasowanie do current SCN)
+  NOFILENAMECHECK;             — jeśli na docelowym serwerze pliki mają te same nazwy, pomiń sprawdzanie i pozwól RMAN wygenerować nowe ścieżki
+```
+Na utworzonej bazie stndby
+```
+sqlplus / as sysdba
+SQL> SELECT status FROM v$instance; -- powinno być MOUNTED
+SQL> RECOVER MANAGED STANDBY DATABASE DISCONNECT FROM SESSION; -- to odpali proces MRP0, który będzie czekał na nowe archiwalne logi i aplikował je na bieżąco
+```
+
+```
+CONFIGURE ARCHIVELOG DELETION POLICY TO APPLIED ON ALL STANDBY;
+RMAN> SHOW ARCHIVELOG DELETION POLICY;
+```
+ustawia politykę usuwania archiwalnych logów w taki sposób, że RMAN uzna archiwalne logi za usu­wal­ne tylko wtedy, gdy zostały one już zastosowane (applied) na wszystkich standby w konfiguracji Data Guard. Przy kolejnych poleceniach typu `DELETE ARCHIVELOG ALL;` RMAN sam sprawdzi, które logi są już zbędne z punktu widzenia wszystkich standby, i usunie tylko je.
+
+```
+SHOW ALL;
+```
+* wyświetla wszystkie aktualnie skonfigurowane parametry środowiska RMAN, zarówno te globalne (z katalogu RMAN, jeśli go używasz), jak i lokalne (z control file).
+* Dzięki SHOW ALL; masz natychmiastowy przegląd całej konfiguracji RMAN, bez potrzeby wypisywania każdej opcji osobno.
+
+
+```
+CROSSCHECK ARCHIVELOG ALL;
+```
+* służy do weryfikacji spójności metadanych archiwalnych logów w RMAN względem ich rzeczywistej dostępności na nośniku
+* Przegląda katalog RMAN (lub control file, jeśli nie używasz katalogu) i pobiera listę wszystkich zarejestrowanych archivelogów.
+  * Dla każdego wpisu sprawdza, czy odpowiadający mu plik fizycznie istnieje w miejscu, gdzie był utworzony.
+  * Oznacza stany:
+    * Jeśli plik jest dostępny → Status: `AVAILABLE`
+    * Jeśli plik nie występuje już na dysku (np. skasowany ręcznie, przeniesiony) → Status: `EXPIRED`
+* pomaga zidentyfikować wpisy, które odnoszą się do plików już nieistniejących, zanim spróbujesz ich użyć przy restore/recover
+* Przed usuwaniem starych backupów: zwykle robisz CROSSCHECK → DELETE EXPIRED → DELETE OBSOLETE, by oczyścić zarówno archiwalne logi, jak i kopie backupów, które już nie mają odzwierciedlenia na dysku.
+
+Przebieg pracy
+```
+Typowy przebieg pracy
+
+RMAN> CROSSCHECK ARCHIVELOG ALL;
+RMAN> REPORT OBSOLETE;           -- które archivelogi są przestarzałe wg polityki
+RMAN> DELETE EXPIRED;            -- usuwa z katalogu wpisy EXPIRED
+RMAN> DELETE ARCHIVELOG ALL;     -- (opcjonalnie) usuwa fizycznie zgodnie z polityką
+```
+
+```
+LIST BACKUP SUMMARY;
+```
