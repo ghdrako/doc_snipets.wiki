@@ -713,5 +713,18 @@ RMAN> DELETE ARCHIVELOG ALL;     -- (opcjonalnie) usuwa fizycznie zgodnie z poli
 ```
 
 ```
+CROSSCHECK BACKUP;
+```
+* służy do weryfikacji dostępności fizycznych plików backupu (backup sets i backup pieces) w odniesieniu do tego, co jest zarejestrowane w katalogu RMAN lub w control file.
+```
+RMAN> CROSSCHECK BACKUP;
+RMAN> DELETE EXPIRED BACKUP;  -- Usuń wpisy przeterminowane
+RMAN> REPORT OBSOLETE; -- 
+RMAN> DELETE OBSOLETE; -- Usuń stare backupy według polityki retencji
+```
+
+
+```
 LIST BACKUP SUMMARY;
 ```
+* wyświetla skrócony spis wszystkich backupów zarejestrowanych w Recovery Catalog lub w control‐file bazy. Daje Ci szybką, czytelną listę, bez zalewania szczegółowymi informacjami o każdym pliku.
