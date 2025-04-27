@@ -5,7 +5,7 @@
 #### Polecenia
 * Ogolne
 ```
-HELP - Wyświetla listę wszystkich dostępnych komend (możesz też użyć ?).
+HELP          - Wyświetla listę wszystkich dostępnych komend (możesz też użyć ?).
 EXIT lub QUIT - Kończy sesję dgmgrl.
 CONNECT [user/password]@service AS SYSDBA (lub CONNECT /; jeśli masz OS-auth) – loguje do bazy jako SYSDBA.
 ```
