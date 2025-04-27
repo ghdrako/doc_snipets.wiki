@@ -1,3 +1,52 @@
+
+#### Połączenie z instancją/control file
+```
+RMAN> CONNECT TARGET /;
+-- lub: RMAN> CONNECT TARGET sys@ORCL AS SYSDBA;
+```
+
+#### Podstawowa konfiguracja RMAN 
+```
+RMAN> SHOW ALL;                       -- Wyświetla wszystkie ustawienia konfiguracyjne (device type, RETENTION POLICY, etc.)
+RMAN> SHOW CONFIGURATION;             -- Pokazuje główne parametry repozytorium i kanałów
+RMAN> SHOW RETENTION POLICY;          -- Zasada przechowywania backupów (redundancy lub recovery window)
+RMAN> SHOW DELETION POLICY;           -- Reguły usuwania backupów przy operacjach DELETE OBSOLETE
+RMAN> SHOW SNAPSHOT CONTROLFILE NAME; -- Ścieżka do snapshot control file (jeśli używasz)
+```
+
+#### Informacje o backupach i kopiowaniu
+```
+RMAN> LIST BACKUP OF DATABASE SUMMARY;     -- Zestawienie backupów całej bazy (DATA + ARCH)
+RMAN> LIST BACKUP BY LEVEL;                -- Backupy z podziałem na poziomy (0,1,2…)
+RMAN> LIST BACKUP OF ARCHIVELOG ALL;       -- Backup wszystkich archiwów
+RMAN> LIST COPY OF DATAFILE 1;             -- Sprawdzenie kopii pliku danych nr 1
+RMAN> LIST INCARNATION OF DATABASE;         -- Historia incarnacji bazy (po rese
+```
+
+#### Raporty i diagnoza
+```
+RMAN> REPORT SCHEMA;          -- Struktura plików danych i archiwów w repozytorium RMAN
+RMAN> REPORT NEED BACKUP;     -- Pliki wymagające backupu (brak lub przeterminowane)
+RMAN> REPORT OBSOLETE;        -- Backupy, które można usunąć wg bieżącej polityki RETENTION
+RMAN> REPORT UNRECOVERABLE;   -- Pliki, dla których nie ma pełnej ścieżki odzyskiwania
+RMAN> REPORT CONFIGURATION;   -- Czy repozytorium jest skatalogowane w controlfile czy recovery catalog
+```
+#### Sprawdzanie archiwów i crosscheck
+```
+RMAN> LIST ARCHIVELOG ALL;       -- Lista wszystkich archiwów w repo
+RMAN> CROSSCHECK ARCHIVELOG ALL; -- Walidacja, czy archiwa fizycznie istnieją
+RMAN> CROSSCHECK BACKUP;         -- Walidacja backupów na urządzeniu/katalogu
+```
+
+#### Dodatkowe przydatne polecenia
+```
+RMAN> SHOW CONTROLFILE;              -- Wyświetla katalog pliku kontrolnego używanego przez RMAN
+RMAN> SHOW DEFAULT DEVICE TYPE;      -- Domyślny typ urządzenia backupowego (DISK, SBT_TAPE)
+RMAN> SHOW CHANNEL;                  -- Parametry aktualnie skonfigurowanych kanałów
+RMAN> SHOW ALL DEVICE TYPE sbt_tape; -- Ustawienia dla konkretnego typu urządzeń
+RMAN> LIST SCRIPT;                   -- Lista zapisanych skryptów RMAN
+```
+
 rman backup:
 * data files, 
 * control files,
