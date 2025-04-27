@@ -1,4 +1,97 @@
-Wylistowanie sesji
+
+#### Monitoring sesji
+```
+select
+    px.qcsid qcs
+  , decode(px.qcinst_id,NULL, ' QC', '(Slave)'||lpad(to_char(px.server#),4)) qcsl
+  , s.sid
+  , decode(px.qcinst_id,NULL,s.username, ' - '||lower(substr(s.program,length(s.program)-4,4) ) ) uname
+  , s.status
+  , decode(s.state,'WAITING',
+                 'WAITING '||decode(round(s.wait_time_micro/1000000,0),
+                                   0,round(s.wait_time_micro/1000,1)||' ms: ',
+                                     round(s.wait_time_micro/1000000,3)||' s: ')||event,
+                 'ON CPU'||decode(round(s.wait_time_micro/1000,0),
+                                   0,' ',
+                                     ': '||round(s.wait_time_micro/1000,0)||' ms') ) ||
+                 decode(s.sid, sys_context('userenv','sid'), ' (My session)','') state
+  , decode(s.final_blocking_session_status,'VALID',to_char(s.final_blocking_session),' ') bl_sid
+  , s.sql_id
+from
+   v$session s,
+   v$px_session px
+where
+     px.sid=s.sid (+) and px.serial#=s.serial# (+)
+ and
+     s.type = 'USER'
+order by
+     1,2
+```
+opis:
+* qcs - Identyfikatory sesji równoległych - numer „Query Coordinator” (QC) lub jego slave’a.
+* qcsl - Oznaczenie sesji równoległej vs. coordinator -  jeżeli px.qcinst_id jest NULL, to sesja jest koordynatorem (QC), w przeciwnym razie to slave i wypisujemy jego numer (server#).
+* sid
+* uname - dla sesji QC pokazujemy username, dla slave’a fragment nazwy programu z Oracle (np. „(solap)”).
+* status – zwykle ACTIVE lub INACTIVE.
+* state - Stan i czas oczekiwania jesli WAITING', to dopisuje nazwe eventu i czas oczekiwania inaczej ON CPU i czas CPU w ms
+* bl_sid - jeżeli final_blocking_session_status = 'VALID', to wypisuje SID sesji, która blokowała tę
+* SQL_ID -  identyfikator ostatniego lub aktualnie wykonującego się zapytania.
+
+```
+prompt
+set pagesize 999
+set linesize 180 trimout on
+set head on
+col sid for 9999
+col username for a12
+col bl_sid for a6
+col process for a16
+col state for a50
+
+prompt Active BACKGROUND sessions:
+select
+    s.sid
+  , p.pname||' '|| p.spid process
+  , decode(s.state,'WAITING',
+                   'WAITING '||round(s.wait_time_micro/1000,0)||' ms: '||s.event,
+                   'ON CPU: '||round(s.wait_time_micro/1000,3)||' ms') state
+  , decode(s.final_blocking_session_status,'VALID',to_char(s.final_blocking_session),' ') bl_sid
+from
+    v$session s
+  , v$process p
+where
+    s.paddr = p.addr
+and s.type = 'BACKGROUND'
+and s.status = 'ACTIVE'
+and s.wait_class <> 'Idle'
+order by sid
+/
+
+col state for a50
+col sql_id for a13
+prompt Active USER sessions:
+select
+    sid
+  , username
+  , decode(state,'WAITING',
+                 'WAITING '||decode(round(wait_time_micro/1000000,0),
+                                   0,round(wait_time_micro/1000,1)||' ms: ',
+                                     round(wait_time_micro/1000000,3)||' s: ')||event,
+                 'ON CPU'||decode(round(wait_time_micro/1000,0),
+                                   0,' ',
+                                     ': '||round(wait_time_micro/1000,0)||' ms') ) ||
+                 decode(sid, sys_context('userenv','sid'), ' (My session)','') state
+  , decode(final_blocking_session_status,'VALID',to_char(final_blocking_session),' ') bl_sid
+  , sql_id
+from
+   v$session
+where
+   type = 'USER' and status = 'ACTIVE'
+/
+```
+
+
+#### Wylistowanie sesji
 ```
 SQL> SELECT b.spid, a.sid, a.serial#, a.username, a.program
      FROM v$session a, v$process b
