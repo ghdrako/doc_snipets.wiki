@@ -26,3 +26,18 @@ $ORACLE_HOME/OPatch/opatch lsinventory
 ```
 
 2. Pobranie odpowiedniego patcha
+CSI trzeba miec zeby utworzyc konto i zalogowac sie do Oracle i pobrac patch
+
+
+3. Weryfikacja patchy zainstalowanych
+```
+export ORACLE_HOME=/ora/OraHome19000
+cd $ORACLE_HOME/OPatch
+opatch lsinventory
+```
+* podstawowe narzędzie z pakietu OPatch służące do wyświetlania listy wszystkich patchy (i ich detali) zainstalowanych w danym ORACLE_HOME.
+
+Opcje
+* -detail     Pokaże dodatkowe informacje (lista plików, komponentów, zależności), np. `./opatch lsinventory -detail`
+* -oh <ścieżka> Pozwala wskazać ORACLE_HOME, jeśli nie chcesz ustawiać zmiennej środowiskowej: `./opatch lsinventory -oh /ora/OraHome19000`
+* -invPtrLoc <plik> Jeżeli Twój oraInst.loc jest w niestandardowej lokalizacji.
