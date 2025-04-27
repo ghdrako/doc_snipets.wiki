@@ -588,6 +588,11 @@ RMAN> run
 }
 ```
 
+
+
+#### Komendy z history
+
+
 ```
 REGISTER DATABASE;
 ```
@@ -720,7 +725,7 @@ CROSSCHECK BACKUP;
 RMAN> CROSSCHECK BACKUP;
 RMAN> DELETE EXPIRED BACKUP;  -- Usuń wpisy przeterminowane
 RMAN> REPORT OBSOLETE; -- 
-RMAN> DELETE OBSOLETE; -- Usuń stare backupy według polityki retencji
+RMAN> DELETE OBSOLETE; -- Usuń stare backupy według polityki retencji - usuwa wszystkie backupy i archiwalne logi, które zostały oznaczone jako “obsolete”
 ```
 
 ```
@@ -729,8 +734,6 @@ CROSSCHECK DATAFILECOPY ALL;   -- tylko kopie plików danych
 CROSSCHECK BACKUPPIECE ALL;    -- pojedyncze kawałki backupu, jeśli chcesz precyzyjnie
 CROSSCHECK BACKUPSET ALL;      -- wszystkie zestawy backupu
 ```
-
-
 
 
 ```
