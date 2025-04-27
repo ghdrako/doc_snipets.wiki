@@ -630,3 +630,10 @@ DELETE ARCHIVELOG ALL;
 * Usuwa z dysku wszystkie pliki archiwalnych logów (archivelog)—te, które są obecnie zarejestrowane w katalogu RMAN.
 * Gdy chcesz zwolnić miejsce i nie potrzebujesz już starych archivelogów (na przykład po wykonaniu backupu typu BACKUP ARCHIVELOG ALL DELETE INPUT;, który najpierw backupuje, a potem je usuwa).
 * Uwaga! Ta komenda bezwarunkowo skasuje wszystkie archiwalne logi, także te które mogą być potrzebne do odtwarzania. Zwykle lepiej użyć `DELETE ARCHIVELOG ALL COMPLETED BEFORE 'SYSDATE-7';` — usunie tylko starsze niż 7 dni.
+
+```
+UPGRADE CATALOG;
+```
+*  służy do aktualizacji struktury i metadanych Recovery Catalog do wersji zgodnej z bieżącą wersją silnika Oracle/RMAN.
+* Gdy aktualizujesz bazę danych (i RMAN) do nowszej wersji Oracle, nowe wydanie może dodać nowe tabele, kolumny lub pakiety PL/SQL w katalogu odzyskiwania.
+* Aby RMAN mógł korzystać z tych nowych funkcji (np. nowych opcji backupu, metadanych), trzeba podnieść strukturę katalogu do tej samej wersji.
