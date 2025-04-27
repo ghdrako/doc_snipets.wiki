@@ -587,3 +587,46 @@ RMAN> run
     release channel ch2;
 }
 ```
+
+```
+REGISTER DATABASE;
+```
+* Rejestruje aktualnie podłączoną bazę w katalogu RMAN (Recovery Catalog).
+* Uzyc Gdy korzystasz z zewnętrznego katalogu RMAN (a nie z kontrolnego pliku bazy), i chcesz w nim mieć wpis o nowej (lub przeniesionej) instancji, żeby RMAN mógł śledzić jej backupy i metadane.
+
+```
+UNREGISTER DATABASE;
+```
+* Usuwa wpis bazy w katalogu RMAN.
+* Gdy baza została np. sklonowana lub zlikwidowana i nie chcesz, żeby RMAN trzymał w katalogu „martwy” wpis (unregister nie kasuje backupów fizycznie, tylko metadane).
+```
+SHOW ALL;
+```
+* Wyświetla wszystkie aktualne ustawienia RMAN (ze wszystkich bloków konfiguracji):
+```
+CONFIGURE RETENTION POLICY
+CONFIGURE DEVICE TYPE
+ALERT LOG ARCHIVE SETTINGS
+```
+Gdy chcesz szybko zweryfikować, jak RMAN jest skonfigurowany (gdzie trzyma kopie, jaka polityka retencji, jakie kanały itp.).
+```
+LIST INCARNATION;
+```
+* Pokazuje wszystkie inkarnacje bazy zarejestrowane w katalogu RMAN. Inkarnacja to jedno „życie” bazy między kolejnymi operacjami RESET DATABASE lub przywróceniami z backupu.
+* Aby zobaczyć historię zmian identyfikatora bazy (np. gdy była przywracana „point-in-time” lub resetowana), i ewentualnie przełączyć się na konkretną inkarnację do operacji odtwarzania.
+```
+RESET DATABASE;
+```
+* Inkrementuje numer inkarnacji bazy w katalogu RMAN (tworzy nową inkarnację), traktując aktualny stan jako punkt początkowy nowej „linii historii”.
+* Po point-in-time recovery lub restore z backupu na poziomie całej bazy, żeby zacząć śledzić kolejne backupy w nowej inkarnacji i nie mieszać starych i nowych backupów.
+```
+RESYNC CATALOG;
+```
+* Synchronizuje metadane między instancją RMAN (środowiskiem target) a katalogiem RMAN, pobierając nowe informacje o backupach, archiwach, zmianach.
+* Gdy ręcznie dodałeś/zmodyfikowałeś coś w katalogu (np. przez REGISTER), albo gdy backupy były wykonywane automatycznie przez inny host/kanał i chcesz odświeżyć widok w lokalnym RMAN.
+```
+DELETE ARCHIVELOG ALL;
+```
+* Usuwa z dysku wszystkie pliki archiwalnych logów (archivelog)—te, które są obecnie zarejestrowane w katalogu RMAN.
+* Gdy chcesz zwolnić miejsce i nie potrzebujesz już starych archivelogów (na przykład po wykonaniu backupu typu BACKUP ARCHIVELOG ALL DELETE INPUT;, który najpierw backupuje, a potem je usuwa).
+* Uwaga! Ta komenda bezwarunkowo skasuje wszystkie archiwalne logi, także te które mogą być potrzebne do odtwarzania. Zwykle lepiej użyć `DELETE ARCHIVELOG ALL COMPLETED BEFORE 'SYSDATE-7';` — usunie tylko starsze niż 7 dni.
