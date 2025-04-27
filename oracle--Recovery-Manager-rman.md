@@ -723,6 +723,15 @@ RMAN> REPORT OBSOLETE; --
 RMAN> DELETE OBSOLETE; -- Usuń stare backupy według polityki retencji
 ```
 
+```
+CROSSCHECK COPY ALL;           -- wszystkie image copies – np. datafile lub controlfile copies
+CROSSCHECK DATAFILECOPY ALL;   -- tylko kopie plików danych
+CROSSCHECK BACKUPPIECE ALL;    -- pojedyncze kawałki backupu, jeśli chcesz precyzyjnie
+CROSSCHECK BACKUPSET ALL;      -- wszystkie zestawy backupu
+```
+
+
+
 
 ```
 LIST BACKUP SUMMARY;
