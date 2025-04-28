@@ -37,3 +37,4 @@ exec DBMS_SQLTUNE.drop_tuning_task(task_name => '&&sqlid._tuning_task');
 spool off
 ```
 jako parametr &sqlid zapytania do tunningu
+define sqlid="zasedufv8kkvdbh"
