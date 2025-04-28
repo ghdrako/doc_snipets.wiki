@@ -7,6 +7,7 @@ alter user scott account unlock;
 alter user scott identified  by  "tiger" account unlock;
 alter user scott account lock;
 create user usr1 identified by usr1; -- create user
+select dbms_metadata.get_ddl('USER','scott') from dual;
 
 ```
 #### user with tablespace
