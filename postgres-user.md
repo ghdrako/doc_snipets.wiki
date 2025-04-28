@@ -67,4 +67,16 @@ ALTER ROLE nowy_uzytkownik NOLOGIN;
 
 -- usunięcie roli
 DROP ROLE nowy_uzytkownik;
+
+-- zmiana hasla
+ALTER ROLE nazwa_uzytkownika WITH PASSWORD 'noweTajneHaslo';
+
+-- Blokada poprzez NOLOGIN / przywrócenie LOGIN
+ALTER ROLE nazwa_uzytkownika NOLOGIN;
+ALTER ROLE nazwa_uzytkownika LOGIN;
+
+-- Blokada przez wygaśnięcie hasła (VALID UNTIL)
+ALTER ROLE nazwa_uzytkownika VALID UNTIL '2000-01-01';
+ALTER ROLE nazwa_uzytkownika VALID UNTIL 'infinity';
+
 ```
