@@ -1,4 +1,32 @@
 ```
+SELECT
+    NAME,
+    VALUE
+FROM
+    V$DATAGUARD_STATS
+WHERE
+    NAME IN ('transport lag', 'apply lag');
+
+SELECT
+    PROCESS,
+    STATUS,
+    THREAD#,
+    SEQUENCE#
+FROM
+    V$MANAGED_STANDBY
+WHERE
+    PROCESS LIKE 'MRP%';
+
+alter system switch logfile;
+
+set linesize 150
+col member for a50
+SELECT GROUP#, STATUS, MEMBER, TYPE FROM V$LOGFILE  ORDER BY GROUP#;
+```
+
+
+
+```
 $cat stb.sql
 prompt
 set linesize 140
