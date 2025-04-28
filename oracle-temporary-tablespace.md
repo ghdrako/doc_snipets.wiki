@@ -109,3 +109,11 @@ SELECT sample_time, session_id, temp_space_allocated/1024/1024 MB
 #### 3.4 Alerting & Thresholds
 
 Incorporate these queries into automated monitoring (e.g. Oracle Enterprise Manager, custom shell/PLSQL jobs) to alert when TEMP usage exceeds, say, 80% of tablespace capacity, or when any single session uses > X MB.
+
+## 4. Segment Types (SEGTYPE) Explained
+
+Common values in V$TEMPSEG_USAGE.SEGTYPE:
+* SORT – space for ORDER BY, GROUP BY, etc.-  [Oracle Forums](https://forums.oracle.com/ords/apexds/post/v-tempseg-usage-segtype-explanation-7247?utm_source=chatgpt.com)
+* HASH – for hash joins and hash‐based aggregation. - [Oracle Forums](https://forums.oracle.com/ords/apexds/post/v-tempseg-usage-segtype-explanation-7247?utm_source=chatgpt.com)
+* DATA / INDEX – for temporary LOB or index creation operations. - [jonathanlewis.wordpress.com](https://jonathanlewis.wordpress.com/2014/03/17/temporary-segments/?utm_source=chatgpt.com)
+* LOB_DATA / LOB_INDEX – for temporary storage of LOB columns. - [Oracle Forums](https://forums.oracle.com/ords/apexds/post/v-tempseg-usage-segtype-explanation-7247?utm_source=chatgpt.com)
