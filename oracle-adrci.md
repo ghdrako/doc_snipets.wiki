@@ -59,3 +59,13 @@ INCIDENT#  PROBLEM#  STATUS       DETECT_TIME
 ADRCI> PURGE -age 168;    -- 168 godzin = 7 dni
 Purged 345 files...
 ```
+
+```
+show homes
+show incident
+ips pack incident 39286 to '/tnp';
+ips create package incident 39286 to '/tnp';
+ips create package incident 39286;
+ips generate package 1 to '/tmp';
+ips generate package 1 in '/tmp';
+```
