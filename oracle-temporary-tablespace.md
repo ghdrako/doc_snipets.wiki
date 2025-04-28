@@ -35,13 +35,13 @@ Oracle’s `V$TEMPSEG_USAGE` describes temporary‐segment usage (i.e. space all
 * BLOCKS – number of blocks allocated to that segment
 * SESSION_ADDR and SESSION_NUM – identifiers to join back to session details
 
-2.1 Aggregate by Tablespace
-
+#### 2.1 Aggregate by Tablespace
+```
 SELECT tablespace,
        ROUND(SUM(blocks)*8/1024) MB
   FROM v$tempseg_usage
  GROUP BY tablespace;
-
+```
     Purpose: Shows total MB allocated per temporary tablespace.
     Database Journal
 
@@ -49,21 +49,21 @@ SELECT tablespace,
     Bobby Durrett's DBA Blog
 
 When to use: Good for a quick health check to see which TEMP tablespace is under pressure.
-2.2 Breakdown by Segment Type
-
+#### 2.2 Breakdown by Segment Type
+```
 SELECT segtype,
        ROUND(SUM(blocks)*8/1024) MB
   FROM v$tempseg_usage
  WHERE tablespace LIKE UPPER('&&1%')
  GROUP BY segtype;
-
+```
     Purpose: Within a given TEMP (entered as &&1), shows how much space each type of segment (e.g. SORT vs. HASH) is consuming.
     Paul Stuart's Oracle Blog
 
     Use case: Helps distinguish whether sorts, hash joins, LOB operations, etc., are driving temp usage.
 
-2.3 Session-Level, Segment-Type Threshold
-
+#### 2.3 Session-Level, Segment-Type Threshold
+```
 SELECT s.sid,
        t.segtype,
        ROUND(SUM(t.blocks)*8/1024) MB
@@ -72,7 +72,7 @@ SELECT s.sid,
  WHERE tablespace LIKE UPPER('&&1%')
  GROUP BY s.sid, t.segtype
 HAVING ROUND(SUM(t.blocks)*8/1024) > NVL(TO_NUMBER('&2'),0);
-
+```
     Purpose: Identifies sessions (SID) whose usage by SEGTYPE exceeds a user-supplied threshold (&2 MB).
     Stack Overflow
 
