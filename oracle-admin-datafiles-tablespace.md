@@ -332,3 +332,20 @@ group by tablespace_name) tu
 where df.tablespace_name = tu.tablespace_name
 /
 ```
+```
+$cat to.sql
+prompt
+prompt Tablespace: &&1
+prompt Object size > &&2 MB
+set pagesize 999
+set verify off
+col owner for a16
+col segment_name for a30
+col segment_type for a20
+select owner, segment_name, segment_type, round(bytes/1048576) MB
+from dba_segments
+where tablespace_name=upper('&&1')
+  and bytes > nvl(to_number('&&2'),0) * 1024 * 1204
+order by bytes desc
+/
+```
