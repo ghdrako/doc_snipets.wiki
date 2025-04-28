@@ -2,6 +2,15 @@
 
 * https://support.oracle.com/epmos/faces/DocumentDisplay?_afrLoop=169951559930843&parent=EXTERNAL_SEARCH&sourceId=FAQ&id=1362501.1&_afrWindowMode=0&_adf.ctrl-state=slvw1tnpi_4
 
+By default, RMAN stores all backup and recovery operational history in the database’s control file and retains it for **seven days**. To retain the backup and restore operational information for longer than the default timeframe, you can increase the ``CONTROL_FILE_RECORD_KEEP_TIME`` parameter value to a longer period, but no more than **365 days**.
+
+RMAN recovery catalog is essentially a copy of the RMAN information retained in the database’s control file, and it stores the metadata of database backup and recovery operations for a much longer period of time.
+
+* Another advantage of the recovery catalog is that if you were to lose all copies of your database’s control files, you can still restore and recover the database using the information stored in the catalog, including the control file. 
+
+* Additionally, you can develop RMAN scripts and store them in the catalog to use with different databases. 
+
+* Finally, if you are using Oracle Data Guard as your disaster recovery solution and plan to offload your backup processing to run against a corresponding physical standby database, a recovery catalog is required to capture all backup information to enable the primary database to leverage those backups.
 
 select * from rcver;
 
