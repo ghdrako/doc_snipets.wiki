@@ -794,5 +794,11 @@ CROSSCHECK BACKUPSET ALL;      -- wszystkie zestawy backupu
 
 ```
 LIST BACKUP SUMMARY;
+LIST BACKUP OF DATABASE SUMMARY;
 ```
 * wyświetla skrócony spis wszystkich backupów zarejestrowanych w Recovery Catalog lub w control‐file bazy. Daje Ci szybką, czytelną listę, bez zalewania szczegółowymi informacjami o każdym pliku.
+
+Column	| Description
+Key	| Unique identifier for the backup set or image copy.
+TY (Type) | Backup type:<BR>B = backup set (datafile image)<BR> D = data copy (image copy)<BR>A = archived redo log backup <BR>[Database Administrators Stack Exchange](https://dba.stackexchange.com/questions/157143/what-do-these-rman-listings-mean?utm_source=chatgpt.com) | | LV (Level) | Incremental level:<br> 0 = full backup<br> 1 = level 1 incremental<br>A = archivelog backup<Br>f = full via BACKUP DATABASE command [Geodata Master](https://geodatamaster.com/2019/11/05/rman-list-backup-summary-command/?utm_source=chatgpt.com)
+S (Status) | Availability: <br> A = AVAILABLE <br>U = UNAVAILABLE (missing or unusable piece)
