@@ -77,3 +77,21 @@ HAVING ROUND(SUM(t.blocks)*8/1024) > NVL(TO_NUMBER('&2'),0);
     Stack Overflow
 
     Benefit: Quickly spots runaway sessions monopolizing TEMP space.
+
+
+
+### Enhancements & Best Practices
+#### 3.1 Link to SQL Text via SQL_ID
+
+Add SQL_ID from V$TEMPSEG_USAGE (or join V$SORT_USAGE including that column) and then join to V$SQL/V$SQLTEXT to see the exact statement consuming temp.
+[Oracle Forums](https://forums.oracle.com/ords/apexds/post/problem-regarding-v-tempseg-usage-5162?utm_source=chatgpt.com)
+```
+SELECT tu.session_addr,
+       tu.sql_id,
+       sq.sql_text,
+       SUM(tu.blocks)*8192/1024 MB
+  FROM v$tempseg_usage tu
+  JOIN v$sql sq ON tu.sql_id = sq.sql_id
+ WHERE tu.tablespace = 'TEMP'
+ GROUP BY tu.session_addr, tu.sql_id, sq.sql_text;
+```
