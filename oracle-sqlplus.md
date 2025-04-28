@@ -2,6 +2,10 @@
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/SQL-Plus-quick-start.html
 * https://holowczak.com/oracle-sqlplus-tutorial/19/
 
+#### Uruchomienie polecenia basha
+```
+!df -h
+```
 Dziala bardzo wolno zrzut do pliku:
 ```
 sqlplus -s "${USER}/${PASS}@${DB}" <<EOF > "$OUTPUT_FILE"
