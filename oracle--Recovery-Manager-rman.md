@@ -795,6 +795,7 @@ CROSSCHECK BACKUPSET ALL;      -- wszystkie zestawy backupu
 ```
 LIST BACKUP SUMMARY;
 LIST BACKUP OF DATABASE SUMMARY;
+LIST BACKUP OF ARCHIVELOG ALL;
 ```
 * wyświetla skrócony spis wszystkich backupów zarejestrowanych w Recovery Catalog lub w control‐file bazy. Daje Ci szybką, czytelną listę, bez zalewania szczegółowymi informacjami o każdym pliku.
 
