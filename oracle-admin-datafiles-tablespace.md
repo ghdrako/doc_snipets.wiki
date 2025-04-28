@@ -208,7 +208,7 @@ Alter tablespace test_tbs add datafile '/u01/test_tbs_02.dbf' size 5g;
 ALTER DATABASE DATAFILE '/ścieżka/do/pliku.dbf' AUTOEXTEND ON MAXSIZE 10G;
 ```
 
-#### Dodanie pliku do tablespace
+#### Dodanie pliku do tablespace z autoextend
 ```
 alter tablespace sysaux add datafile '/ora/oradata/ora/sysaux02.dbf' size 64m autoextend on next 64m maxsize 32765m;
 ```
