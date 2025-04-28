@@ -22,6 +22,9 @@ alter system switch logfile;
 set linesize 150
 col member for a50
 SELECT GROUP#, STATUS, MEMBER, TYPE FROM V$LOGFILE  ORDER BY GROUP#;
+
+
+SELECT DEST_ID, STATUS, ERROR FROM V$ARCHIVE_DEST WHERE TARGET = 'STANDBY';
 ```
 
 
