@@ -9,6 +9,14 @@ RMAN> CONNECT TARGET /;
 ```
 rman target / catalog rman/rman@dbadb
 ```
+
+#### Polaczenie zbaza glowna i pomocnicza - w kontekscie Data Guard - standby
+```
+rman target sys@db1 auxiliary sys@db2
+```
+
+
+
 #### Podstawowa konfiguracja RMAN 
 ```
 RMAN> SHOW ALL;                       -- Wyświetla wszystkie ustawienia konfiguracyjne (device type, RETENTION POLICY, etc.)
