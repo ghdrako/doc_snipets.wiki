@@ -107,6 +107,53 @@ exec dbms_output.put_line('set feedback on');
 spool off
 
 @tmp_awr.sql
-
+```
 
 ```
+select  * from (
+select
+--'OPERTEST' baza,
+--SNAP.END_INTERVAL_TIME,
+---STAT.SNAP_ID,
+TO_CHAR(SNAP.END_INTERVAL_TIME,'YYYY-MM-DD HH24:MI:SS') as END_SNAPTIME, PARSING_SCHEMA_NAME
+---, STAT.MODULE
+,TXT.SQL_ID, PLAN_HASH_VALUE,
+--ELAPSED_TIME_DELTA/1000/1000 as ELAPSED_SEC,
+trunc((ELAPSED_TIME_DELTA/EXECUTIONS_DELTA)/1000/1000,4) as ELAPSED_SEC_per_exec,
+--executions_total,
+STAT.EXECUTIONS_DELTA,
+---rows_processed_total,
+CASE WHEN rows_processed_total = 0 THEN trunc(rows_processed_total)
+WHEN rows_processed_total > 0 THEN trunc(rows_processed_total/executions_total)
+ELSE rows_processed_total
+END AS zwr_wierszy,
+--substr(sql_text,0,20),
+SQL_TEXT
+from
+dba_hist_sqlstat stat,
+dba_hist_sqltext txt
+,dba_hist_snapshot snap
+where
+stat.sql_id=txt.sql_id
+and stat.snap_id=snap.snap_id
+and SNAP.END_INTERVAL_TIME > sysdate - 90
+and EXECUTIONS_DELTA > 0
+--order by zwr_wierszy desc
+order by 1
+)
+where
+sql_id='cuf4u8q0dp6qn';
+```
+Zapytanie pobiera historyczne statystyki dotyczące konkretnego zapytania SQL (identyfikowanego przez SQL_ID) z bazy Oracle, wykorzystując widoki AWR: DBA_HIST_SQLSTAT, DBA_HIST_SQLTEXT i DBA_HIST_SNAPSHOT. Oblicza średni czas wykonania pojedynczego wywołania (ELAPSED_SEC_per_exec) oraz średnią liczbę zwracanych wierszy na wywołanie (zwr_wierszy), a następnie prezentuje pełny tekst SQL wraz z wartością PLAN_HASH_VALUE i czasem wykonania snapshotu dla ostatnich 90 dni. Dzięki temu można analizować wydajność danego SQL-a w przekroju czasowym oraz porównywać plany wykonania.
+
+* end_interval_time odpowiada za czas zakończenia snapshotu, do którego odnoszą się statystyki [Dokumentacja Oracle](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_HIST_SNAPSHOT.html?utm_source=chatgpt.com)
+* `parsing_schema_name` wskazuje schemat, w którym zapytanie zostało pierwotnie parsowane [Dokumentacja Oracle](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_HIST_SQLSTAT.html?utm_source=chatgpt.com)
+* `elapsed_time_delta` i `executions_delta` to przyrosty łącznego czasu wykonania i liczby wykonań w ramach danego snapshotu [Dokumentacja Oracle](https://docs.oracle.com/cd/B19306_01/server.102/b14237/statviews_3183.htm?utm_source=chatgpt.com)
+* Wyrażenie `(elapsed_time_delta / executions_delta) / 1e6` zamienia mikrosekundy na sekundy i oblicza średni czas na wykonanie jednego wywołania [GitHub](https://github.com/CruGlobal/dba-scripts/blob/master/sql/oracle/find_sql_awr.sql?utm_source=chatgpt.com)
+* `rows_processed_total` i `executions_total` służą do wyliczenia średniej liczby zwróconych wierszy na jedno wywołanie; w przypadku braku zwrotów wynik zwraca zero [Carlos Sierra's Tools and Tips](https://carlos-sierra.net/2014/11/02/finding-sql-with-performance-changing-over-time/?utm_source=chatgpt.com)
+* `sql_text` pochodzi z widoku `DBA_HIST_SQLTEXT` i zawiera pełny tekst analizowanego SQL-a [Dokumentacja Oracle](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_HIST_SQLTEXT.html?utm_source=chatgpt.com)
+* `snap.end_interval_time > SYSDATE - 90` ogranicza dane do ostatnich 90 dni [Dokumentacja Oracle](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_HIST_SNAPSHOT.html?utm_source=chatgpt.com)
+* `executions_delta > 0` wyklucza snapshoty, w których zapytanie nie było wykonywane[Dokumentacja Oracle](https://docs.oracle.com/cd/B19306_01/server.102/b14237/statviews_3183.htm?utm_source=chatgpt.com)
+* Ostateczne `WHERE sql_id = '...'` filtruje wynik do interesującego nas konkretnego zapytania.
+* `ORDER BY 1` sortuje wynik rosnąco według czasu snapshotu.
+
