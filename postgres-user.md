@@ -80,3 +80,25 @@ ALTER ROLE nazwa_uzytkownika VALID UNTIL '2000-01-01';
 ALTER ROLE nazwa_uzytkownika VALID UNTIL 'infinity';
 
 ```
+
+Uprawnienia grupy do tabeli
+```
+WITH perms AS (
+  SELECT
+    (aclexplode(c.relacl)).grantee      AS grantee,
+    (aclexplode(c.relacl)).privilege_type AS privilege_type,
+    (aclexplode(c.relacl)).is_grantable   AS is_grantable
+  FROM pg_class c
+  JOIN pg_namespace n 
+    ON n.oid = c.relnamespace
+  WHERE
+    n.nspname = 'aci'
+    AND c.relname = 'e001'
+)
+SELECT
+  grantee::regrole::text AS role,
+  privilege_type,
+  is_grantable
+FROM perms
+WHERE grantee::regrole::text = 'acp_rw_grp';
+```
