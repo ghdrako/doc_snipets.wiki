@@ -1,4 +1,57 @@
-
+```
+$cat su.sql
+su.sql
+prompt
+set pagesize 999 linesize 80
+col l0  for a80
+col l1  for a80
+col l2  for a80
+col l3  for a80
+col l4  for a80
+col l5  for a80
+col l6  for a80
+col l7  for a80
+col l8  for a80
+col l9  for a80
+col l10 for a80
+col l11 for a80
+col tl for a80
+set head off
+set verify off
+prompt '--------------------------------------------------------------------------------'
+select
+    'SID, serial: ' || s.sid || ', ' || s.serial# l0
+  , 'OS pid:      ' || p.spid l1
+  , 'Oracle USER: ' || s.username l2
+  , 'Logon Time:  ' || to_char(s.logon_time,'Mon dd hh24:mi:ss') l3
+  , 'Client USER: ' || s.osuser || '@' || s.machine l4
+  , 'Program:     ' || s.program l5
+  , 'Module:      ' || s.module l6
+  , 'Action:      ' || s.action l7
+  , 'Client ID:   ' || s.client_identifier l8
+  , 'Status:      ' || s.status l9
+  , 'State:       ' || decode(state,'WAITING',
+                 'WAITING '||decode(round(wait_time_micro/1000000,0),
+                                   0,round(wait_time_micro/1000,1)||' ms: ',
+                                     round(wait_time_micro/1000000,3)||' sec ')||' seq#: '||s.seq#,
+                 'ON CPU'||decode(round(wait_time_micro/1000,0),
+                                   0,' ',
+                                     ': '||round(wait_time_micro/1000,0)||' ms') ) l10
+  , 'Wait event:  ' || decode(state,'WAITING', event||' ('||s.wait_class||')', ' ') l11
+  , rpad('-',80,'-') tl
+from
+    v$session s
+  , v$process p
+  , v$sql q
+where
+    s.paddr = p.addr
+and s.sql_address = q.address(+)
+and s.sql_hash_value = q.hash_value(+)
+and lower(s.osuser) like '%'||'&&1'||'%'
+order by s.sid
+/
+set head on
+```
 #### Monitoring sesji
 ```
 select
