@@ -89,7 +89,29 @@ where
    type = 'USER' and status = 'ACTIVE'
 /
 ```
+Active Background Sessions:
+* Purpose: Identifies background sessions that are currently active and not idle.
+* Key Columns:
+  * SID: Session Identifier.
+  * PROCESS: Concatenation of process name and OS process ID.
+  * STATE: Indicates if the session is waiting or on CPU, along with wait time and event.
+  * BL_SID: Final blocking session ID if applicable.
+* Filters Applied:
+  * s.type = 'BACKGROUND': Selects background sessions.
+  * s.status = 'ACTIVE': Ensures the session is active.
+  * s.wait_class <> 'Idle': Excludes idle wait classes.
 
+Active User Sessions:
+* Purpose: Lists user sessions that are active, detailing their current state and any blocking sessions.
+* Key Columns:
+  * SID: Session Identifier.
+  * USERNAME: Name of the user.
+  * STATE: Describes if the session is waiting or on CPU, including wait time and event.
+  * BL_SID: Final blocking session ID if applicable.
+  * SQL_ID: Identifier of the SQL statement being executed.
+ Filters Applied:
+  * type = 'USER': Selects user sessions.
+  * status = 'ACTIVE': Ensures the session is active.
 
 #### Wylistowanie sesji
 ```
