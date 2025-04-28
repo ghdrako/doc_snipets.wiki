@@ -117,7 +117,7 @@ rman target sys/manager@MITP catalog rman/rman@RMAN
 RMAN> REGISTER DATABASE
 RMAN> REPORT SCHEMA;
 ```
-W razie potrzeby Recovery Manager automatycznie synchronizuje katalog odzyskiwania z docelową bazą danych. Polecenia takie jak BACKUP, COPY lub DELETE lub zmiana parametrów konfiguracji powodują automatyczną synchronizację. Synchronizację ręczną można wykonać w dowolnym momencie za pomocą polecenia RESYNCCATALOG.
+W razie potrzeby Recovery Manager automatycznie synchronizuje katalog odzyskiwania z docelową bazą danych. Polecenia takie jak BACKUP, COPY lub DELETE lub zmiana parametrów konfiguracji powodują automatyczną synchronizację. Synchronizację ręczną można wykonać w dowolnym momencie za pomocą polecenia `RESYNC CATALOG`.
 #### Konfiguracja RMAN
 ```
 RMAN> SHOW ALL;
@@ -734,7 +734,6 @@ CROSSCHECK DATAFILECOPY ALL;   -- tylko kopie plików danych
 CROSSCHECK BACKUPPIECE ALL;    -- pojedyncze kawałki backupu, jeśli chcesz precyzyjnie
 CROSSCHECK BACKUPSET ALL;      -- wszystkie zestawy backupu
 ```
-
 
 ```
 LIST BACKUP SUMMARY;
