@@ -95,3 +95,17 @@ SELECT tu.session_addr,
  WHERE tu.tablespace = 'TEMP'
  GROUP BY tu.session_addr, tu.sql_id, sq.sql_text;
 ```
+
+#### 3.3 Historical Trending with ASH/AWR
+
+To see past high-temp usage events, use V$ACTIVE_SESSION_HISTORY’s TEMP_SPACE_ALLOCATED column or AWR’s DBA_HIST_ACTIVE_SESS_HISTORY.
+[Bobby Durrett's DBA Blog](https://www.bobbydurrettdba.com/2012/05/10/finding-query-with-high-temp-space-usage-using-ash-views/?utm_source=chatgpt.com)
+```
+SELECT sample_time, session_id, temp_space_allocated/1024/1024 MB
+  FROM dba_hist_active_sess_history
+ WHERE temp_space_allocated > 0
+ ORDER BY sample_time DESC;
+```
+#### 3.4 Alerting & Thresholds
+
+Incorporate these queries into automated monitoring (e.g. Oracle Enterprise Manager, custom shell/PLSQL jobs) to alert when TEMP usage exceeds, say, 80% of tablespace capacity, or when any single session uses > X MB.
