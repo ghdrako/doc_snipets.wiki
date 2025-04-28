@@ -205,3 +205,33 @@ union all
 select to_clob('/* Start profile creation script in case they are missing') AS ddl
 from   dba_users u
 ```
+
+```
+cat u.sql
+set linesize 160
+set pagesize 80
+set verify off
+set head on
+col username for a25
+col account_status for a14 word_wrapped
+col default_Tablespace for a25
+col temp_tablespace for a20
+col profile for a16
+
+prompt Database users like '%&1%':
+
+select
+        user_id,
+        username,
+        account_status,
+        created,
+        profile,
+        default_tablespace,
+        temporary_tablespace temp_tablespace
+from
+        dba_users
+where
+        upper(username) like upper('%&1%')
+order by username
+/
+```
