@@ -5,6 +5,10 @@ RMAN> CONNECT TARGET /;
 -- lub: RMAN> CONNECT TARGET sys@ORCL AS SYSDBA;
 ```
 
+#### Połączenie z instancją/control file i recovery catalog
+```
+rman target / catalog rman/rman@dbadb
+```
 #### Podstawowa konfiguracja RMAN 
 ```
 RMAN> SHOW ALL;                       -- Wyświetla wszystkie ustawienia konfiguracyjne (device type, RETENTION POLICY, etc.)
