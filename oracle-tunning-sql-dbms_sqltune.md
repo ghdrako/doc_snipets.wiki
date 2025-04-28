@@ -1,5 +1,5 @@
 ```
-tuning_task_awr.sql
+$cat tuning_task_awr.sql
 SET SERVEROUTPUT ON
 
 define sqlid=&1
@@ -36,5 +36,4 @@ select dbms_sqltune.report_tuning_task('&&sqlid._tuning_task') from dual;
 exec DBMS_SQLTUNE.drop_tuning_task(task_name => '&&sqlid._tuning_task');
 spool off
 ```
-
-```
+jako parametr &sqlid zapytania do tunningu
