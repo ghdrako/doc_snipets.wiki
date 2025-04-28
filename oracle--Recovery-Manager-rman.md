@@ -10,13 +10,58 @@ RMAN> CONNECT TARGET /;
 rman target / catalog rman/rman@dbadb
 ```
 
-#### Polaczenie zbaza glowna i pomocnicza - w kontekscie Data Guard - standby
+#### Polaczenie z baza glowna i pomocnicza - w kontekscie Data Guard - standby
 ```
 rman target sys@db1 auxiliary sys@db2
 ```
-
-
-
+* TARGET = Primary database: the source of datafiles and archived redo. RMAN connects as SYS (implicitly AS SYSDBA) to db1 to read existing files or backups and to archive current redo.
+* AUXILIARY = Standby database: the destination for duplication. You must start this instance in `NOMOUNT` (for DUPLICATE) so RMAN can create and mount its control file.
+You then issue a `DUPLICATE … FOR STANDBY` statement to build or re-build a physical standby, either by copying live datafiles (`FROM ACTIVE DATABASE`) or by restoring backups (`BACKUP LOCATION …`) and applying archived redo. This approach automates file renaming, control-file creation, password-file synchronization, and media recovery so that the standby has the same DBID and remains ready for real-time redo apply. 
+##### Active Database Duplication
+```
+DUPLICATE TARGET DATABASE 
+  FOR STANDBY 
+  FROM ACTIVE DATABASE 
+  DORECOVER;
+```
+* Copies datafiles over the network directly from the open primary to the standby host.
+* No prior backups needed; primary remains online[Dokumentacja Oracle](https://docs.oracle.com/en/database/oracle/oracle-database/19/sbydb/creating-data-guard-standby-database-using-RMAN.html?utm_source=chatgpt.com)
+##### Backup-Based Duplication
+```
+DUPLICATE TARGET DATABASE 
+  FOR STANDBY 
+  BACKUP LOCATION '/backup/arch' 
+  DORECOVER;
+```
+* Restores backups of datafiles and archived logs to the standby.
+* Useful if network bandwidth is limited or if you want to stage backups[Dokumentacja Oracle](https://docs.oracle.com/en/database/oracle/oracle-database/19/sbydb/creating-data-guard-standby-database-using-RMAN.html?utm_source=chatgpt.com)
+##### Typical Workflow
+* Prepare Standby Instance
+  * Create password file on standby (must match primary).
+  * Ensure FORCE LOGGING on primary so no data loss occurs during active duplication.[Bright DBA](https://www.br8dba.com/create-physical-standby-using-rman-backup-with-duplicate-command/?utm_source=chatgpt.com)
+  * Create standby redo logs on primary to support real-time apply.
+* Start Standby in NOMOUNT
+```
+SQL> STARTUP NOMOUNT PFILE='initdb2.ora';
+```
+* Launch RMAN with Both Connections
+```
+rman TARGET sys/password@db1 AUXILIARY sys/password@db2
+```
+* Run the DUPLICATE Command
+```
+--For active duplication:
+RMAN> DUPLICATE TARGET DATABASE FOR STANDBY 
+      FROM ACTIVE DATABASE DORECOVER;
+```
+or For backup-based duplication: include `BACKUP LOCATION`. 
+* Open Standby in READ ONLY
+```
+SQL> ALTER DATABASE MOUNT;
+SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE DISCONNECT;
+--lub bo robia to samo
+SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE DISCONNECT FROM SESSION; -- preferowana
+```
 #### Podstawowa konfiguracja RMAN 
 ```
 RMAN> SHOW ALL;                       -- Wyświetla wszystkie ustawienia konfiguracyjne (device type, RETENTION POLICY, etc.)
