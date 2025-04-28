@@ -41,3 +41,28 @@ Opcje
 * -detail     Pokaże dodatkowe informacje (lista plików, komponentów, zależności), np. `./opatch lsinventory -detail`
 * -oh <ścieżka> Pozwala wskazać ORACLE_HOME, jeśli nie chcesz ustawiać zmiennej środowiskowej: `./opatch lsinventory -oh /ora/OraHome19000`
 * -invPtrLoc <plik> Jeżeli Twój oraInst.loc jest w niestandardowej lokalizacji.
+
+
+```
+opatch
+opatch lsinventory
+opatch -help
+opatch lspatches -help
+opatch lspatches
+opatch lsinventory -help
+opatch lsinventory -patch_id
+opatch lsinventory -detail
+
+
+opatch prereq CheckConflictAgainstOHWithDetail -ph ./
+opatch prereq CheckConflictAgainstOHWithDetail -ph ./ > /tmp/Oracle_patch/opatch_checkconflict.txt
+
+opatch apply
+
+
+cd $ORACLE_HOME/OPatch
+./datapatch -sanity_checks
+./datapatch -sanity_checks >> /tmp/Oracle_patch/lsinventory.txt
+./datapatch -verbose
+./datapatch -sanity_checks
+```
