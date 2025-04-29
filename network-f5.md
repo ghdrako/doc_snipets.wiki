@@ -3,6 +3,36 @@
 
 
 #### Profile 
+```
+┌───────────────────┐
+   │   Zewnętrzny      │
+   │     Klient        │
+   │(prezentuje certyf.)│
+   └────────┬──────────┘
+            │ TLS (mTLS)
+            │ Client-SSL Profile
+            ▼
+   ┌───────────────────┐
+   │   F5 Big-IP       │
+   │ Virtual Server    │
+   │                   │
+   │ • client-side TLS │
+   │   (Client-SSL)    │
+   │ • server-side TLS │
+   │   (Server-SSL)    │
+   └────────┬──────────┘
+            │ TLS (mTLS)
+            │ Server-SSL Profile
+            ▼
+   ┌───────────────────┐
+   │  Serwer           │
+   │ Backendowy        │
+   │(weryfikuje certyf.)│
+   └───────────────────┘
+```
+
+
+
 Virtual Server to „punkt wejścia” (adres IP + port), na którym F5 odbiera ruch.
 * Zamiast ustawiać każde zachowanie ręcznie, przypinasz do VS’y profile:
   * Client-SSL do obsługi TLS od klienta
