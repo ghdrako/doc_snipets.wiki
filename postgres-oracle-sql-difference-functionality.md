@@ -2,11 +2,21 @@
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-orafce
 
 ### migration tools
-* ora2pg
+* ora2pg - schema migration data migration, sql and code conversion
 * code2pg https://github.com/societe‑generale/code2pg
+* oraMigrator - pyton based tool- conversion schema,data views tables, storage procedure ant other db objects
+* SQLAlchemy
+* Flyway
+
+* SQLines SQL Converter
+* ESF Database Migration Toolkit
+* Full Convert
+* Ispirer MnMTK
+
 ### Transactions
 * Oracle ends with COMMIT
 * PostgreSQL requires a BEGIN statement before a transaction and ends with COMMIT
+* Different isolation level and behavior
 ### Functins and sql syntax
 oracle | postgresql | desc
 ------ | ---------- | ----
