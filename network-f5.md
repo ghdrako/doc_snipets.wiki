@@ -4,10 +4,10 @@
 
 #### Profile 
 ```
-┌───────────────────┐
+   ┌───────────────────┐
    │   Zewnętrzny      │
    │     Klient        │
-   │(prezentuje certyf.)│
+   │(prezentuje cert.) │
    └────────┬──────────┘
             │ TLS (mTLS)
             │ Client-SSL Profile
@@ -27,7 +27,7 @@
    ┌───────────────────┐
    │  Serwer           │
    │ Backendowy        │
-   │(weryfikuje certyf.)│
+   │(weryfikuje cert.) │
    └───────────────────┘
 ```
 
