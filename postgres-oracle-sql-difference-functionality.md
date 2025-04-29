@@ -4,7 +4,10 @@
 ### migration tools
 * ora2pg
 * code2pg https://github.com/societe‑generale/code2pg
-
+### Transactions
+* Oracle ends with COMMIT
+* PostgreSQL requires a BEGIN statement before a transaction and ends with COMMIT
+### Functins and sql syntax
 oracle | postgresql | desc
 ------ | ---------- | ----
 ``to_number(col,'xxxxxxxxxxxxxxxx')`` | ``SELECT ('x' \|\| lpad(hex, 16, '0'))::bit(64)::bigint`` | conv 16 znakow hex na number
