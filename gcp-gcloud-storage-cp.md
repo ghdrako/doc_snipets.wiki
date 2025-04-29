@@ -1,5 +1,5 @@
-#### gcloud storage cp
 * https://cloud.google.com/sdk/gcloud/reference/storage/cp
+#### gcloud storage cp
 `gcloud storage cp` to nowa, natywna wierszowa komenda Google Cloud CLI do transferu danych, która w testach wykazuje znacznie wyższą wydajność niż tradycyjne `gsutil cp` (np. do 94 % szybsze pobieranie i 57 % szybsze wysyłanie dużych plików) dzięki zaawansowanej równoległości i nowej bibliotece haszującej, a Google oficjalnie rekomenduje ją jako domyślny sposób interakcji z Cloud Storage
 [Google Cloud](https://cloud.google.com/storage/docs/gsutil?utm_source=chatgpt.com)
 [Google Cloud Community](https://www.googlecloudcommunity.com/gc/Community-Hub/gsutils-vs-gcloud-storage-performance/m-p/598434?utm_source=chatgpt.com)
