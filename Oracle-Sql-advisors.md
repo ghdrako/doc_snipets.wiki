@@ -27,4 +27,14 @@ END;
 /
 
 BEGIN DBMS_SQLTUNE.EXECUTE_TUNING_TASK(task_name=>'totalsales_sql_sta_task');
+END;
+
+/
+
+SET LONGCHUNKSIZE 1500
+
+SET LINESIZE 250
+
+SELECT DBMS_SQLTUNE.REPORT_TUNING_TASK( 'totalsales_sql_sta_task' ) FROM DUAL;
+
 ```
