@@ -22,6 +22,13 @@ support archiving and physical replication.
 Default value `` wal_level=replica`` is for physical replication and `` wal_level=logical`` for logical.
 
 #### Streaming replication
+
+![obraz](https://github.com/user-attachments/assets/ce7daa40-1cc3-42e2-ab85-012d00102db1)
+![obraz](https://github.com/user-attachments/assets/112cf978-dcc5-4e61-b88b-e5b1f2947c40)
+![obraz](https://github.com/user-attachments/assets/92a65a11-1743-408b-98f2-a086eb4bd6c1)
+![obraz](https://github.com/user-attachments/assets/7d378f22-4a2c-4243-a184-aff93109116c)
+
+
 The idea behind streaming replication is to copy the WAL files from the primary server to another (replica) server.
 
 Streaming replication works by continuously transferring Write-Ahead Log (WAL) data from the primary server to the standby server in real-time, keeping the standby's database nearly identical to the primary.
