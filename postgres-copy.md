@@ -48,6 +48,13 @@ psql -U postgres -d postgres -c "COPY employees FROM 'path/to/employees.csv' CSV
 ```
 
 ```
+# COPY emp (empno,ename,job,sal,comm,hiredate) TO '/tmp/emp.csv' CSV HEADER;
+#\! cat /tmp/emp.csv
+# COPY emp (empno,ename,job,sal,comm,hiredate) FROM '/tmp/emp.csv' DELIMITER ',' CSV HEADER; 
+```
+
+
+```
 copy (select * from customers limit 5) to stdout with csv header;
 ```
 ``COPY`` command is very efficient in bulk loading of data
