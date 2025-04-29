@@ -130,3 +130,5 @@ DBMS_ADVISOR.ADVISOR_UNUSED);
   dbms_advisor.execute_task(taskname);
 END;
 ```
+#### SQL Repair Advisor
+SQL Repair Advisor is leveraged for repairing SQL statements at the database server tier that end up in critical failure. SQL Repair Advisor performs a comprehensive analysis on the failed SQL statement and may provide a SQL patch recommendation that fixes the failure issue by instructing the Query Optimizer to select a different execution plan that avoids failure.
