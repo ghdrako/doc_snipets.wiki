@@ -1,3 +1,5 @@
+
+#### Explain plan
 ```
  explain plan for
  select drv.forename
@@ -12,7 +14,7 @@
 
 ```
 
-Utworzenie tabeli dla planow
+##### Utworzenie tabeli dla planow
 ```
 <Oracle_Home>/rdbms/admin/utlxplan.sql 
 ```
@@ -49,6 +51,14 @@ Predicate Information (identified by operation id):
 2 - access("EMP_DEP_ID"="DEP_ID")
 ```
 
+##### Run time execution plan
+```
+ALTER session set timed_statistics=TRUE;
+ALTER session set statistics_level=ALL;
+
+SELECT count(*) from xtbl;
+SELECT * from table(DBMS_XPLAN.DISPLAY_CURSOR(null,null,'ADVANCED ALLSTATS LAST'));
+```
 ### Autotrace
 ```
 SQL> connect sys as sysdba
