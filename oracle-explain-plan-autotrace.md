@@ -12,6 +12,7 @@
 
 ```
 
+Utworzenie tabeli dla planow
 ```
 <Oracle_Home>/rdbms/admin/utlxplan.sql 
 ```
@@ -61,6 +62,12 @@ SQL> select *
 3 full join hr_departments
 4 on emp_dep_id = dep_id;
 ```
+```
+SQL> set autotrace on
+SQL> SELECT count(*) from xtbl;
+SQL>set autotrace off
+```
+
 
 To get the actual rowsorurce execution statistics (that's the data in the A-Row,A-Time -- and Buffers columns), you must either use the gather_pal_statistics hint in your query or you must set the statistics_level parameter to ALL (default TYPICAL). Notice ``serveroutput off`` - to ensure thet the execution pala is the last query execution plan 
 * STARTS - the number of times particular step is executed
@@ -74,3 +81,4 @@ set serveroutput off
 select /*+ gather_plan_statistics */ * from ord where order_no = 256769 ; 
 select * from table(dbms_xplan.display_cursor(null,null,'ALLSTATS LAST')); 
 ```
+
