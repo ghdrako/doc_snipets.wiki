@@ -39,5 +39,16 @@ By default, all of the users of an RMAN recovery catalog have full privileges to
 
 Each virtual private catalog is owned by a database schema user which is different than the user who owns the recovery catalog.
 
-
+#### script register
+```
+RMAN> CREATE SCRIPT backup_inc_1 {
+2> BACKUP INCREMENTAL LEVEL 1 DATABASE;
+3> BACKUP ARCHIVELOG ALL;
+4> DELETE NOPROMPT OBSOLETE;
+5> }
+RMAN> PRINT SCRIPT backup_inc_1;
+RUN {
+2> EXECUTE SCRIPT backup_inc_1;
+3> } 
+```
 
