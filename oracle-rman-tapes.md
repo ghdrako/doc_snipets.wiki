@@ -1,7 +1,7 @@
 Bezpośrednia kopia zapasowa RMAN w bibliotece taśmowej ma tę zaletę, że nie jest wymagana dodatkowa pojemność dysku. Aby móc bezpośrednio tworzyć kopie zapasowe i ponownie przechowywać, oprogramowanie do zarządzania nośnikami musi być zintegrowane. Istnieje wielu dostawców takich rozwiązań. Sam Oracle oferuje "Secure Backup", a "Tivoli Data Protection for Oracle" jest również szeroko stosowany jako komponent Tivoli Sto rage Manager firmy IBM. W poniższych krokach opisano sposób wdrażania TDP dla bazy danych Oracle.
 
 1. Oprócz klienta TSM należy zainstalować klienta TDP na serwerze bazy danych jako uzytkownik oracle.
-2. Oprogramowanie klienckie TDP zawiera bibliotekę zarządzania o nazwie libobk64.a. Utwórz łącze logiczne w katalogu `$ORACLE_HOME/lib`:
+2. Oprogramowanie klienckie TDP zawiera bibliotekę zarządzania o nazwie `libobk64.a`. Utwórz łącze logiczne w katalogu `$ORACLE_HOME/lib`:
 ```
  $ ln -s /usr/lib/libobk64.a $ORACLE_HOME/lib/libobk.a
 ```
