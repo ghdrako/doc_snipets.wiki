@@ -52,3 +52,7 @@ RUN {
 3> } 
 ```
 
+RMAN czasami ma problemy z wydajnością podczas odczytywania i edytowania katalogu odzyskiwania. Zjawisko to objawia się długim czasem oczekiwania na rozpoczęcie tworzenia kopii zapasowej. Przyczyną są źle zoptymalizowane instrukcje SQL. Informacje o tym, jak radzić sobie z tymi problemami, można znaleźć w metalinku. Bezpiecznym i szybkim obejściem, jest następujące polecenie na początku skryptu RMAN w wersji 19c
+```
+RMAN> SQL "ALTER SESSION SET OPTIMIZER_MODE=RULE";
+```
