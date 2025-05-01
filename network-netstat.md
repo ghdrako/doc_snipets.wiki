@@ -35,6 +35,11 @@ $ netstat -help
 $ netstat -natu | grep 'ESTABLISHED' # display all established connections from the server
 $ netstat -natu | grep 'ESTABLISHED' | grep 61.177.142.158
 
+
+$ sudo netstat -tn | awk '$6 == "ESTABLISHED" {print $5} | cut -d: -f1 | sort | uniq -c | sort -nr # wylistowanie ip polaczonych z naszym serwerem - potrzebny root
+
+
+
 $ netstat -an | grep 'LISTEN'  # listen on a particular IP:Port
 
 $ netstat -anlp |grep 3937 # show Port Number used by PID
