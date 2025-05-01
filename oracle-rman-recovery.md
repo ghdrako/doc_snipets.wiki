@@ -21,7 +21,7 @@ RMAN> RESTORE ARCHIVELOG ALL VALIDATE;
 
 ```
 SQL> SELECT name,item,sofar,total FROM v$recovery_progress;
-
+```
 
 ### Lost data file 
 Utrata pliku danych może nastąpić w wyniku przypadkowego usunięcia lub uszkodzenia pliku, zwłaszcza w nagłówku pliku. Ponieważ wszystkie inne części bazy danych są nienaruszone, wystarczy zapisać brakujący plik danych z ostatniej kopii zapasowej i zaktualizować go. Baza danych może być dostępna podczas procesu odzyskiwania. Jednak użytkownicy otrzymują komunikaty o błędach, gdy próbują uzyskać dostęp do pliku danych, którego dotyczy problem, lub skojarzonego obszaru tabel. 
@@ -88,7 +88,7 @@ RMAN> RUN {
  6> RECOVER DATABASE;
  7> ALTER DATABASE OPEN RESETLOGS;
  8> }
-
+```
 
 Łatwiej jest przywrócić, jeśli grupa dzienników ponawiania ze stanem `INACTIVE` zostanie utracona. Musisz jednak szybko zareagować, zanim grupa osiągnie status ACTIVE. Uruchom następujące polecenie, aby ponownie utworzyć grupę plików dziennika:
 ```
