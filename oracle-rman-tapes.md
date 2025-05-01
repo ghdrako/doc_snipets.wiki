@@ -5,13 +5,13 @@ Bezpośrednia kopia zapasowa RMAN w bibliotece taśmowej ma tę zaletę, że nie
 ```
  $ ln -s /usr/lib/libobk64.a $ORACLE_HOME/lib/libobk.a
 ```
-3. Przejdź do katalogu /usr/tivoli/tsm/client/oracle/bin64 i skopiuj plik `tdpo.opt.smp` do `tdpo.opt`. Edytuj plik i dołącz następujące opcje
+3. Przejdź do katalogu `/usr/tivoli/tsm/client/oracle/bin64` i skopiuj plik `tdpo.opt.smp` do `tdpo.opt`. Edytuj plik i dołącz następujące opcje
 ```
 dsmi_orc_config /usr/tivoli/tsm/client/oracle/bin64/dsm.opt
 dsmi_log <sciezka do katalogu logow>
 ```
 4. W tym samym katalogu utwórz plik dsm.opt. Wprowadź nazwę serwera: `Servername tdpo`
-5. Przejdź do katalogu /usr/tivoli/tsm/client/api/bin64 i utwórz dowiązanie symboliczne do pliku /usr/tivoli/tsm/client/ba/bin/dsm.sys i podaj następujące parametry:
+5. Przejdź do katalogu `/usr/tivoli/tsm/client/api/bin64` i utwórz dowiązanie symboliczne do pliku `/usr/tivoli/tsm/client/ba/bin/dsm.sys` i podaj następujące parametry:
 ```
 Servername tdpo
  CommMethod TCPIP
