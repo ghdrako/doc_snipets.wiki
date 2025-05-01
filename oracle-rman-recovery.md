@@ -90,7 +90,7 @@ RMAN> RUN {
  8> }
 ```
 
-Łatwiej jest przywrócić, jeśli grupa dzienników ponawiania ze stanem `INACTIVE` zostanie utracona. Musisz jednak szybko zareagować, zanim grupa osiągnie status ACTIVE. Uruchom następujące polecenie, aby ponownie utworzyć grupę plików dziennika:
+Łatwiej jest przywrócić, jeśli grupa dzienników ponawiania ze stanem `INACTIVE` zostanie utracona. Musisz jednak szybko zareagować, zanim grupa osiągnie status `ACTIVE`. Uruchom następujące polecenie, aby ponownie utworzyć grupę plików dziennika:
 ```
 SQL> ALTER DATABASE CLEAR LOGFILE GROUP 2;
 ```
