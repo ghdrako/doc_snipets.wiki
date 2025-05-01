@@ -36,8 +36,10 @@ $ netstat -natu | grep 'ESTABLISHED' # display all established connections from 
 $ netstat -natu | grep 'ESTABLISHED' | grep 61.177.142.158
 
 
-$ sudo netstat -tn | awk '$6 == "ESTABLISHED" {print $5} | cut -d: -f1 | sort | uniq -c | sort -nr # wylistowanie ip polaczonych z naszym serwerem - potrzebny root
-
+$ sudo netstat -tn | awk '$6 == "ESTABLISHED" {print $5} | cut -d: -f1 | sort | uniq -c | sort -nr # wylistowanie 
+                                                                                                   # ip polaczonych 
+                                                                                                   # z naszym serwerem - potrzebny root
+$ sudo netstat -un | print $5 | cut -d: -f1 | sort | uniq -c | sort -nr # wylistowanie ip udp connections
 
 
 $ netstat -an | grep 'LISTEN'  # listen on a particular IP:Port
