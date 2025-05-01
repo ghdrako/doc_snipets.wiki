@@ -1,4 +1,6 @@
 ### Block Media Recovery (BMR) 
+Alternatywą dla przywracania i odzyskiwania całych plików danych lub obszarów tabel jest Block Media Recovery. Ta metoda jest odpowiednia, jeśli pliki danych są nadal fizycznie obecne, a możliwa do opanowania liczba bloków danych jest uszkodzona. Zaletą tej metody jest to, że pliki danych, których dotyczy problem, pozostają w stanie ONLINE podczas procesu odzyskiwania, a zatem są nadal dostępne dla użytkowników bazy danych. Tylko wtedy, gdy żądany jest uszkodzony blok, klient otrzymuje komunikat o błędzie
+
 Funkcja Block Media Recovery (BMR)  została wprowadzona w Oracle 9i. Stosuje się go w przypadku, gdy pewna liczba bloków danych jest nieużyteczna. Zaletą tej metody jest to, że nie ma potrzeby wyłączania przestrzeni tabel ani plików. Użytkownicy baz danych mogą kontynuować pracę bez ograniczeń, pod warunkiem, że nie zażądają żadnego z wadliwych bloków. W międzyczasie możliwe będzie przywrócenie uszkodzonych bloków.
 
 Podczas odczytu uszkodzonego bloku klient otrzymuje następujący komunikat o błędzie:
