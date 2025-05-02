@@ -403,7 +403,7 @@ select ‘17:00:00.545454’::time(0), ‘17:00:00.545454+03’::timetz(0);  -- 
 An interval describes a duration, like a month or two weeks, or even a millisecond:
 
 Interval can be specify in two wys
-* INERVAL keyward
+* `INERVAL` keyward
 ```
 SELECT SUM(total_amount) 
 FROM orders
@@ -472,6 +472,13 @@ When you attach an interval to a date or timestamp in PostgreSQL then the number
 
 
 Interwal otrzymam jak odejmiemy dwa znaczniki czasowe od siebie
+
+```
+select '15:30:00'::time - '12:30:00'::time as inerwal_example, pg_typeof('15:30:00'::time - '12:30:00'::time)
+03:00:00 interval
+
+```
+
 ```
 Select TIMESTAMP '2024-03-01 00:00:00' - TIMESTAMP '2024-02-01' as deys_in_febuaryn;
 
