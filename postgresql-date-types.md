@@ -202,8 +202,8 @@ SQL>select date_truncate('month',DATE '2025-04-17');
 2025-04-01 00:00:00.000
 SQL>select date_truncate('year',DATE '2025-04-17');
 2025-01-01 00:00:00.000
-SQL>select date_truncate('year',TIMESTAMP '2025-04-17 14:25:23');
-2025-01-01 14:00:00.000
+SQL>select date_truncate('hour',TIMESTAMP '2025-04-17 14:25:23');
+2025-04-17 14:00:00.000
 ```
 
 
