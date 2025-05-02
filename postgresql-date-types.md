@@ -27,6 +27,13 @@ select date '2010-02-20';
 select timestamp '2024-10-01 00:00:00';
 seletc time '13:12:10';
 ```
+#### Cast 
+```
+select '2010-02-20'::date;
+select '2024-10-01 00:00:00'::timestamp;
+seletc '13:12:10'::time;
+```
+
 ### Overlaps operator
 * https://hakibenita.com/postgresql-unknown-features#find-overlapping-ranges
 * https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-TABLE
