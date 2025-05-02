@@ -492,8 +492,9 @@ age
 -----------------------
 1 year 1 mon 02:30
 
-select age(date '2025-05-03',current_date');
+select age(date '2023-04-03',current_date');
 age
+-2 year -1 month
 ```
 ```
 SELECT AGE('2017-01-01','2011-06-24');
