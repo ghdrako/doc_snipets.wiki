@@ -476,3 +476,72 @@ Select DATE '2024-03-01' - DATE '2024-02-01' as deys_in_febuaryn;
 
 29
 ```
+
+#### AGE()
+```
+AGE(timestamp,timestamp);
+```
+```
+select age(date '2025-05-03',date '2024-05-03');
+age
+-----------------------
+1 year
+```
+
+```
+SELECT AGE('2017-01-01','2011-06-24');
+age
+-----------------------
+ 5 years 6 mons 7 days
+```
+If you want to use the current date as the first argument, you can use the following form of the AGE() function:
+```
+AGE(timestamp); -- to samo co AGE(current_date,timestamp);
+```
+#### MAKE_DATE()
+```
+MAKE_DATE( year int, month int, day int ) → date
+```
+```
+SELECT MAKE_DATE(2023,3, 25);
+make_date
+------------
+ 2023-03-25
+(1 row)
+```
+The MAKE_DATE() function automatically handles the leap years
+```
+SELECT MAKE_DATE(2024, 2, 29);
+make_date
+------------
+ 2024-02-29
+(1 row)
+```
+Generate sequential dates
+```
+SELECT MAKE_DATE(2023, 1, day) dates
+FROM generate_series(1, 7) AS day;
+```
+#### MAKE_TIME()
+```
+MAKE_TIME ( hour int, min int, sec double precision ) → time
+```
+```
+SELECT MAKE_TIME(22,30,45);
+make_time
+-----------
+ 22:30:45
+(1 row)
+
+SELECT MAKE_TIME(25,30,45);
+Error:
+ERROR:  time field value out of range: 25:30:45
+```
+Even though the type of hour and minute parameters are integers and seconds are double precision, you can pass string arguments to the MAKE_TIME() function.
+```
+SELECT MAKE_TIME('8', '30', '59.999999');
+make_time
+-----------------
+ 08:30:59.999999
+(1 row)
+```
