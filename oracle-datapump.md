@@ -89,6 +89,17 @@ impdp directory=MY_DUMP_DIR LOGFILE=dblink_transfer.log network_link=SOURCE_DB r
 ```
 impdp sys directory=MY_DUMP_DIR LOGFILE=dblink_transfer.log network_link=SOURCE_DB schemas=IJS,scott,hr
 ```
+Example
+```
+SQL> CREATE DATABASE LINK hr_source
+     2  CONNECT TO hr IDENTIFIED BY manager
+     3  USING 'MITP';
+
+```
+```
+impdp hr/hr directory=hr_exp network_link=hr_source logfile=hrimp_link.log schemas=hr
+```
+
 #### Data Pump Performance Tuning
 * You can always use `DIRECT=y` parameter to perform faster exports and imports. You can also use PARALLEL parameter to start multiple export and import process for faster performance.
 * Make sure to use `%U` with the `dumpfile` name so multiple dumpfiles can be read/write simultaneously 
