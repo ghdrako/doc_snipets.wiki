@@ -25,6 +25,7 @@ we decorate the literal with its data type so that PostgreSQL doesn’t have to 
 ```
 select date '2010-02-20';
 select timestamp '2024-10-01 00:00:00';
+seletc time '13:12:10';
 ```
 ### Overlaps operator
 * https://hakibenita.com/postgresql-unknown-features#find-overlapping-ranges
