@@ -195,8 +195,13 @@ extract(y From current_date) as year
 
 
 
-#### date_trunc('datepart', field)
+#### date_trunc('datepart', field) -
 datepart: millennium,century,decade,year,quarter,month,week,day,hour,minute,second,milliseconds,microseconds
+```
+SQL>select date_truncate('month',DATE '2025-04-17');
+2025-04-01 00:00:00.000
+```
+
 
 ```
 DATE_TRUNC('month', now()) 
