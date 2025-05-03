@@ -1,3 +1,9 @@
+Popularne:
+* vsftpd
+* Pure-FTPd
+* ProFTPD
+
+
 1. Instalacja
 ```
 sudo apt update
