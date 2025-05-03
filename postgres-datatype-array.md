@@ -34,7 +34,15 @@ select *
 from array_test
 where array[1,3,4,6,8]::INTEGER[]= myarray; 
 
-```
+
+select id, unnest(myarray) as unnested
+from array_test;
+1 1
+1 2
+1 3
+1 4
+1 5
+``
 
 
 #### Inserting
