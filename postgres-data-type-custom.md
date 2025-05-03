@@ -30,7 +30,9 @@ UPDATE capitaines SET cp = '35400' WHERE nom LIKE '%Surcouf';
 UPDATE capitaines SET cp = '1420' WHERE nom = 'Haddock';
 ERROR: value for domain code_postal_francais violates check constraint "code_postal_francais_check" UPDATE capitaines SET cp = '01420' WHERE nom = 'Haddock';
 SELECT * FROM capitaines;
-id | nom | age | num_cartecredit | cp ----+----------------+-----+------------------+-------1 | Robert Surcouf | 20 | 1234567890123456 | 35400 1 | Haddock | 35 | | 01420 Les
+id | nom | age | num_cartecredit | cp 
+----+----------------+-----+------------------+-------
+1 | Robert Surcouf | 20 | 1234567890123456 | 35400 1 | Haddock | 35 | | 01420 Les
 
 ```
 
@@ -52,3 +54,14 @@ id | nom | age | num_cartecredit | cp | jour_sortie
 1 | Haddock | 35 | | | Samedi Les
 ```
 Enums umożliwia zdefiniowanie listy wartości statycznych w słowniku danych wcześnie tylko w zewnętrznej tabeli, w której powinniśmy dodać połączenia: W przykładzie możemy stworzyć dzień day_de_la_semaine i przechowywać klucz związany z planowaniem. Moglibyśmy również ustawić ograniczenie kontroli, ale nie moglibyśmy mieć uporządkowanej listy.
+
+```
+CREATE TYPE weekday AS ENUM ('Monday', 'Tuesday', 'Wednesday', 'Thurstday', 'Friday', 'Saturday', 'Sunday');
+
+create table enum_test (
+id serial primary key
+day_of_week weekday not null  -- wymusza kontrole wartosci nie wpiszemy nic z poza listy tego enum-a
+);
+select * from enum_test order by day_of_week; -- dane bedaw kolejnosci jak w enum a nie kolejnosci alfabetycznej
+
+```
