@@ -65,7 +65,7 @@ UPDATE  shopping_cart SET products[1] = 'product_f' WHERE cart_id = 2;
 SELECT home_coordinates[1] FROM students; # First element in array - index start from 1 not 0!!!
 ```
 
-* ANY - spawdzenie czy element wystepuje w tablicy
+* `ANY` - spawdzenie czy element wystepuje w tablicy
 Display the whole row where the latitude or longitude of a home is above 40 degrees
 ```
 SELECT * FROM students WHERE 40 < ANY (home_coordinates);
@@ -75,7 +75,7 @@ SELECT * FROM students WHERE 40 < ANY (home_coordinates);
 SELECT cart_id,  products FROM shopping_cart WHERE 'product_c' = ANY (products);
 ```
 
-##### Contains Operator @>
+##### Contains Operator `@>`
 ```
 SELECT cart_id, products FROM shopping_cart WHERE products  @> ARRAY['product_a', 'product_b'];
 ```
@@ -106,21 +106,21 @@ FROM
 
 
 #### [Array functions](https://www.postgresql.org/docs/current/functions-array.html)
-* array_cat function concatenates or merges multiple arrays and returns the merged array:
+* `array_cat` function concatenates or merges multiple arrays and returns the merged array:
 ```
 SELECT array_cat(array[1, 2], array[3, 4]);
 array_cat
 ----------
 {1,2,3,4}
 ```
-* array_dims function returns the dimensions of an array:
+* `array_dims` function returns the dimensions of an array:
 ```
 SELECT array_dims(array[[1, 2, 3], [4, 5, 6]]);
 array_cat
 ----------
 [1:2][1:3]
 ```
-* array_length function returns the length of an array:
+* `array_length` function returns the length of an array:
 ```
 SELECT array_length(home_coordinates, 1) AS total_coordinates FROM students;
 total_coordinates
