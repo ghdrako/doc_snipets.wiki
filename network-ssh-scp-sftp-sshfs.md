@@ -452,9 +452,15 @@ if you cannot maintain a TCP connection you cannot maintain an SSH session.
 If you want to keep your connection alive no matter what, cranking ``AliveCountMax`` to high values helps.
 
 ### sftp
+klient sftp. Usluga dziala w ramach sshd
 ```
 sftp user@address # using password
 sftp -i /path/to/key user@address #using key
+sftp> help
+sftp> ?
+sftp> cd path # change directory remote
+sftp> lcd path # change directory local
+
 ```
 
 ### sshfs ssh file system
