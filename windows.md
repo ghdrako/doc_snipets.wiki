@@ -5,19 +5,8 @@
 * Szybkie uruchomienie Menadżera zadań
   * Naciśnij Ctrl + Shift + Esc – otworzy się od razu Menadżer zadań w Twojej sesji zdalnej
 * Zabicie procesu z wiersza poleceń
-  * Wpisz tasklist i znajdź PID procesu, np.:
-```
-C:\> tasklist  
-Nazwa obrazu       PID    ...  
-notepad.exe       1234    ... 
-```
-  * Wykonaj:
-```
-taskkill /F /PID 1234  
-```
-Lub po nazwie:
-```
-taskkill /F /IM notepad.exe  
+  * Wpisz tasklist i znajdź PID procesu,:`C:\> tasklist `
+  * Wykonaj: `taskkill /F /PID 1234`   Lub po nazwie: `taskkill /F /IM notepad.exe`
 ```
 ### Ilosc ramu i cpu
 * https://spece.it/informacje-o-pamieci-ram-w-wierszu-polecen/
