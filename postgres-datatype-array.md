@@ -24,11 +24,12 @@ create table hashtag
 
 ```
 ```
-create array_test
+create table array_test
 (
 id serial PRIMARY KEY, 
 myarray INTEGER[]
 );
+insert into array_test(myarray) values(array[1,2,3,4,5]); 
 ```
 
 
