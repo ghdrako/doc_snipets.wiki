@@ -23,6 +23,15 @@ create table hashtag
  );
 
 ```
+```
+create array_test
+(
+id serial PRIMARY KEY, 
+myarray INTEGER[]
+);
+```
+
+
 #### Inserting
 * [Using ARRAY constructor](https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-ARRAY-CONSTRUCTORS)
 ```
