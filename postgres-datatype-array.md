@@ -30,6 +30,10 @@ id serial PRIMARY KEY,
 myarray INTEGER[]
 );
 insert into array_test(myarray) values(array[1,2,3,4,5]); 
+select *
+from array_test
+where array[1,3,4,6,8]::INTEGER[]= myarray; 
+
 ```
 
 
