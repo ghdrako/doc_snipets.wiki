@@ -50,7 +50,46 @@ Predicate Information (identified by operation id):
 ---------------------------------------------------
 2 - access("EMP_DEP_ID"="DEP_ID")
 ```
-
+```
+CREATE GLOBAL TEMPORARY TABLE PLAN_TABLE sharing=none (
+        statement_id       varchar2(30),
+        plan_id            number,
+        timestamp          date,
+        remarks            varchar2(4000),
+        operation          varchar2(30),
+        options            varchar2(255),
+        object_node        varchar2(128),
+        object_owner       varchar2(128),
+        object_name        varchar2(128),
+        object_alias       varchar2(261),
+        object_instance    numeric,
+        object_type        varchar2(30),
+        optimizer          varchar2(255),
+        search_columns     number,
+        id                 numeric,
+        parent_id          numeric,
+        depth              numeric,
+        position           numeric,
+        cost               numeric,
+        cardinality        numeric,
+        bytes              numeric,
+        other_tag          varchar2(255),
+        partition_start    varchar2(255),
+        partition_stop     varchar2(255),
+        partition_id       numeric,
+        other              long,
+        distribution       varchar2(30),
+        cpu_cost           numeric,
+        io_cost            numeric,
+        temp_space         numeric,
+        access_predicates  varchar2(4000),
+        filter_predicates  varchar2(4000),
+        projection         varchar2(4000),
+        time               numeric,
+        qblock_name        varchar2(128),
+        other_xml          clob
+) ON COMMIT DELETE ROWS;
+```
 ##### Run time execution plan
 ```
 ALTER session set timed_statistics=TRUE;
