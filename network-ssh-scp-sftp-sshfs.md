@@ -451,5 +451,11 @@ ServerAliveCountMax 4
 if you cannot maintain a TCP connection you cannot maintain an SSH session.
 If you want to keep your connection alive no matter what, cranking ``AliveCountMax`` to high values helps.
 
+### sftp
+```
+sftp user@address # using password
+sftp -i /path/to/key user@address #using key
+```
+
 ### sshfs ssh file system
 * using sftp in the background
