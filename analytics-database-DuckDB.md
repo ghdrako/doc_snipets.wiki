@@ -4,6 +4,7 @@
 
 #### Geospatial extension
 * https://duckdb.org/docs/stable/extensions/spatial/overview.html
+* https://overturemaps.org/
 ```
 install spatial; 
 load spatial;
