@@ -8,8 +8,21 @@
 ```
 VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 ```
+
+Show global vacum parameters
 ```
 select * FROM pg_settings where name like '%vacuum%';
+```
+show vacuum parameters on table
+```
+SELECT
+  split_part(opt, '=', 1) AS parameter,
+  split_part(opt, '=', 2) AS value
+FROM pg_catalog.pg_class c
+  JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+  CROSS JOIN unnest(coalesce(c.reloptions, ARRAY[]::text[])) AS t(opt)
+WHERE n.nspname = 'public'        -- your schema
+  AND c.relname  = 'your_table';  
 ```
 
 #### Autovacum
@@ -53,7 +66,7 @@ individual thread’s cost_limit = autovacuum_vacuum_cost_limit / autovacuum_max
 * https://blog.sentry.io/transaction-id-wraparound-in-postgres/
 
 Parametr has a default value of 200. This parameter is used when VACUUM is run manually from psql. Try running `VACUUM VERBOSE trips;` from psql. The `VERBOSE` option shows more information about what’s happening.
-Change the value of vacuum_cost_limit to 2000 (ten times increase). Vacuum now completes ten times the amount of work before stopping. This is a change to try if your Autovacuum jobs are not cleaning up dead tuples at a fast enough rate. This parameter can be changed without restarting PostgreSQL, so you can experiment with different values to see the effect.
+Change the value of `vacuum_cost_limit` to 2000 (ten times increase). Vacuum now completes ten times the amount of work before stopping. This is a change to try if your Autovacuum jobs are not cleaning up dead tuples at a fast enough rate. This parameter can be changed without restarting PostgreSQL, so you can experiment with different values to see the effect.
  The corresponding `autovacuum_vacuum_cost_limit` for `vacuum_cost_limit` is for Autovacuum VACUUM jobs instead of manual ones.
 You may also want to make global parameter changes. Try changing `autovacuum_vacuum_cost_limit` in your config file, which is a global change, then reloading the config file using `pg_ctl reload``
 
