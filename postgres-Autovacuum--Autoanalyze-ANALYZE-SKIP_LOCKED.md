@@ -7,7 +7,9 @@
 ```
 VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 ```
-
+```
+select * FROM pg_settings where name like '%vacuum%';
+```
 
 #### Autovacum
 Autovacuum can be thought of as the “garbage collection” process for PostgreSQL. 
