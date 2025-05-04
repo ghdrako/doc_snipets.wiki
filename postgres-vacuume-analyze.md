@@ -142,7 +142,7 @@ ALTER TABLE your_table
     autovacuum_vacuum_insert_scale_factor = 0.05
   );
 ```
-Be cautious—more frequent vacuums incur more I/O and CPU, so balance threshold and scale factor against your maintenance windows and system load.
+Be carefull — more frequent vacuums incur more I/O and CPU, so balance threshold and scale factor against your maintenance windows and system load.
 
 PostgreSQL może uruchomić VACUUM nawet na tabeli, w której dominują tylko insert’y z powodu:
 1. Frezowanie (tuple freezing) - zapobieganie wyczerpaniu identyfikatorów transakcji (wraparound)
@@ -150,7 +150,7 @@ PostgreSQL może uruchomić VACUUM nawet na tabeli, w której dominują tylko in
 3. Statystyki i planowanie zapytań - ANALYZE w ramach VACUUM może odświeżyć statystyki tabeli – także przyrostu liczby wierszy i rozkładu wartości kolumn. 
 
 
-
+```
 SELECT relname, n_dead_tup FROM pg_stat_user_tables;  -- nie wyczyszczone rekordy
 ```
 ```
