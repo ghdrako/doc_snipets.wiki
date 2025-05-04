@@ -180,3 +180,63 @@ final Statement st2 = connection.createStatement();
 st2.executeUpdate("VACUUM FULL ANALYZE VERBOSE");
 st2.close();
 ```
+
+
+### Tunning long running autovacum on big table
+Domyślnie autovacuum odpala się, gdy liczba „martwych” wierszy przekroczy:
+```
+autovacuum_vacuum_threshold + autovacuum_vacuum_scale_factor * row_count
+```
+1. Możesz na poziomie tabeli obniżyć oba te parametry:
+```
+ALTER TABLE big_schema.big_table
+  SET (
+    autovacuum_vacuum_threshold    = 100,    -- zamiast np. 50
+    autovacuum_vacuum_scale_factor = 0.01,   -- 1% zamiast domyślnych 20%
+    autovacuum_analyze_threshold    = 50,
+    autovacuum_analyze_scale_factor = 0.005
+  );
+```
+  * Dzięki temu vacuum uruchomi się znacznie wcześniej, zanim martwych wierszy będzie za dużo.
+
+2. Zwiększ zasoby przypisywane do vacuuma
+
+Jeżeli vacuum i tak długo trwa, warto dać mu więcej pamięci i mniejsze opóźnienia kosztowe:
+```
+# w postgresql.conf (globalnie)
+maintenance_work_mem        = 1GB      # większa pamięć na operacje vacuum
+vacuum_cost_limit           = 2000     # więcej operacji na raz
+vacuum_cost_delay           = 0        # bez celowych opóźnień
+```
+  * Upewnij się jednak, że serwer ma wolne zasoby, bo to zwiększy zużycie RAM i I/O.
+
+3. Skróć okno między kolejnymi autovacuumami
+
+Jeśli autovacuum odpada zbyt wcześnie (bo autovacuum_naptime = 1min), a masz bardzo dynamiczne wstawianie/usuwanie:
+  * Krótsze przerwy i więcej workerów = szybsze reagowanie.
+
+4. Rozważ partycjonowanie lub manualne vacuumy
+
+Jeśli tabela jest olbrzymia, rozbij ją na partycje (np. po dacie). Autovacuum operuje wtedy na mniejszych kawałkach:
+```
+-- przykład prostego range partitioningu
+CREATE TABLE big_table_y2025 PARTITION OF big_table
+  FOR VALUES FROM ('2025-01-01') TO ('2026-01-01');
+```
+Albo uruchamiaj manualnie:
+```
+VACUUM (VERBOSE, ANALYZE) big_schema.big_table;
+```
+poza godzinami szczytu – to da Ci pełną kontrolę i możesz monitorować postęp w pg_stat_progress_vacuum.
+
+5. Monitoruj efekty
+  * pg_stat_progress_vacuum – zobaczysz aktualny postęp bloków:
+```
+SELECT phase, heap_blks_total, heap_blks_scanned
+FROM pg_stat_progress_vacuum WHERE relid = 'big_schema.big_table'::regclass;
+```
+  * Logi autovacuum – włącz w `postgresql.conf`:
+```
+log_autovacuum_min_duration = 0
+```
+i analizuj, jak długo trwa, ile bloków usuwa itd.
