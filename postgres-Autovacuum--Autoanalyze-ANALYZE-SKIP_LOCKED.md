@@ -189,6 +189,15 @@ autovacuum_vacuum_threshold + autovacuum_vacuum_scale_factor * row_count
 ```
 1. Możesz na poziomie tabeli obniżyć oba te parametry:
 ```
+SELECT
+  split_part(opt, '=', 1) AS parameter,
+  split_part(opt, '=', 2) AS value
+FROM pg_catalog.pg_class c
+  JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+  CROSS JOIN unnest(coalesce(c.reloptions, ARRAY[]::text[])) AS t(opt)
+WHERE n.nspname = 'public'        -- your schema
+  AND c.relname  = 'your_table';  
+
 ALTER TABLE big_schema.big_table
   SET (
     autovacuum_vacuum_threshold    = 100,    -- zamiast np. 50
