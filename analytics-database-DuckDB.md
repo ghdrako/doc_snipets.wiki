@@ -2,6 +2,13 @@
 * https://www.infoq.com/articles/analytical-data-management-duckdb/
 * https://www.youtube.com/watch?v=egN4TwVyJss
 
+#### Geospatial extension
+* https://duckdb.org/docs/stable/extensions/spatial/overview.html
+```
+install spatial; 
+load spatial;
+```
+
 #### Query json
 * https://www.pgrs.net/2024/03/21/duckdb-as-the-new-jq/
 
