@@ -1,4 +1,58 @@
 ```
+ SQL> select username,
+            v$lock.sid,
+            trunc(id1/power(2,16)) rbs,
+            bitand(id1,to_number('ffff','xxxx'))+0 slot,
+            id2 seq,
+            lmode,
+            request,
+            block
+     from v$lock, v$session
+     where v$lock.type = 'TX'
+    and v$lock.sid = v$session.sid
+    and v$session.username = USER;
+ USERNAME       SID    RBS   SLOT       SEQ      LMODE    REQUEST      BLOCK
+----------- ------ ------ ------ --------- ---------- ---------- ---------
+YODA             6     16     31       571          6          0          0
+YODA             6     19      8       567          0          6          0
+YODA            36     19      8       567          6          0          1
+ SQL> select XIDUSN, XIDSLOT, XIDSQN from v$transaction;
+    XIDUSN    XIDSLOT     XIDSQN
+---------- ---------- ---------
+        16         31        571
+        19          8        567
+
+
+ SQL> select
+ (select username from v$session where sid=a.sid) blocker,
+ a.sid,
+ ' is blocking ',
+ (select username from v$session where sid=b.sid) blockee,
+ b.sid
+ from v$lock a, v$lock b
+ where a.block = 1
+ and b.request > 0
+ and a.id1 = b.id1
+ and a.id2 = b.id2;
+ BLOCKER        SID   'ISBLOCKING'   BLOCKEE        SID    
+--------------- ------ ------------- --------------- -----
+YODA                36  is blocking  YODA            6
+```
+
+#### DBA_WAITERS view
+DBA_WAITERS view  shows all sessions waiting for a lock, for example:
+```
+SQL> select holding_session, waiting_session, lock_type, mode_held,  mode_requested from dba_waiters;
+ HOLDING_SESSION   WAITING_SESSION   LOCK_TYPE     MODE_HELD   MODE_REQUE
+----------------- ----------------- ------------- ----------- ---------
+36                6                 Transaction   Exclusive   Exclusive
+```
+Sesja 6 czeka na sesje 36.
+
+
+
+#### Informacja na co sesje czekaja - na jaki event
+```
 $cat su.sql
 su.sql
 prompt
@@ -186,12 +240,16 @@ ORDER BY STATUS DESC;
    * SCHEMANAME – schemat, do którego sesja jest przypisana.
    * PROGRAM – aplikacja, która używa sesji.
 
-Polecenie nie kończy sesji w gwaltowny sposób, lecz prosi ją o zakończenie jej samodzielnie. Bardzo często oznacza to, że sesja próbuje dokończyć bieżącą transakcję. Następnie otrzymuje status MARKEDFORKILL. Opcja IMMEDIATE przywraca kontrolę bezpośrednio do sesji. Opcja ta nie zmienia jednak sposobu zakończenia sesji.
+#### Zakonczenie sesji
 
 ```
 ALTER SYSTEM KILL SESSION 'SID,SERIAL#' IMMEDIATE;
 ALTER SYSTEM KILL SESSION '105,3215' IMMEDIATE;
 ```
+Polecenie nie kończy sesji w gwałtowny sposób, lecz prosi ją o zakończenie jej samodzielnie. Bardzo często oznacza to, że sesja próbuje dokończyć bieżącą transakcję. Następnie otrzymuje status `MARKEDFORKILL`. Opcja IMMEDIATE przywraca kontrolę bezpośrednio do sesji. Opcja ta nie zmienia jednak sposobu zakończenia sesji.
+
+
+
 Aby zakończyć sesję w bazie danych Real Application Clusters, konieczne jest również podanie numeru instancji. Polecenie wygląda następująco: 
 ```
 Alter System KILL Session '<SID>,<SERIAL#>,@<N>'
