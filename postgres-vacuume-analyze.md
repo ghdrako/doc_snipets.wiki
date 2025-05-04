@@ -1,3 +1,4 @@
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-Autovacuum--Autoanalyze-ANALYZE-SKIP_LOCKED
 * https://www.postgresql.org/docs/current/routine-vacuuming.html
 * https://www.crunchydata.com/blog/managing-transaction-id-wraparound-in-postgresql
 * https://cloud.google.com/blog/products/databases/monitor-transaction-id-utilization-in-cloud-sql-postgresql
