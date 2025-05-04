@@ -168,9 +168,9 @@ DESC LIMIT 1;
 ```
 SELECT relname, last_vacuum, last_autovacuum FROM pg_stat_user_tables;
 ```
-```
-[pg_stat_progress_vacuum](https://www.postgresql.org/docs/10/static/progress-reporting.html)
-```
+
+* [pg_stat_progress_vacuum](https://www.postgresql.org/docs/10/static/progress-reporting.html)
+
 
 ```
 # Install pgstattuple extension  
@@ -188,11 +188,6 @@ Jak zwroci xmin to
 ```
 SELECT * FROM pg_stat_activity WHERE backend_xmin = '<xmin>';
 ```
-
-
-
-
-
 
 There are three reasons why dead tuples cannot be removed:
 * https://www.youtube.com/watch?v=D832gi8Qrv4
