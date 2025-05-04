@@ -1,3 +1,4 @@
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-vacuume-analyze
 * https://www.postgresql.org/docs/current/runtime-config-autovacuum.html
 * https://andreigridnev.com/blog/2016-04-01-analyze-reindex-vacuum-in-postgresql/
 * https://www.postgresql.org/docs/current/routine-vacuuming.html
