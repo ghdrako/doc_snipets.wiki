@@ -1,6 +1,23 @@
 * https://blog.mclaughlinsoftware.com/2021/05/25/sqlplus-tutorial/
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/SQL-Plus-quick-start.html
 * https://holowczak.com/oracle-sqlplus-tutorial/19/
+#### Polecenia edycji komendy
+
+Polecenie | Opis 
+--- | ---
+A[PPEND] tekst | Dołącza tekst do bieżącego wiersza 
+C[HANGE] /stary/nowy | Zmienia tekst określany przez stary na tekst nowy 
+CL[EAR] BUFF[ER] | Usuwa wszystkie wiersze z bufora 
+D 
+DEL | Usuwa bieżący wiersz 
+DEL x | Usuwa wiersz określany przez liczbę x (wiersze są numerowane od 1) 
+L[IST] | Wyświetla listę wszystkich wierszy przechowywanych w buforze 
+L[IST] x | Wyświetla wiersz nr x 
+R[UN] lub / | Uruchamia instrukcję przechowywaną w buforze. Można do tego użyć również polecenia / 
+x | Wiersz x staje się bieżący
+
+
+
 
 #### Uruchomienie polecenia basha
 ```
