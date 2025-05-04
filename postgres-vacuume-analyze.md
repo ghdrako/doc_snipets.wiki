@@ -118,11 +118,39 @@ Dla bardzo dużych tabel( miliard wierszy) współczynnik defaulowy 0.2 moze by�
 
 `autovacuum_vacuum_cost_delay` is the amount of time that the autovacuum process will halt processing when the `autovacuum_vacuum_cost_limit` is reached. In example a table reaches 10% bloat, meaning 10% of the tuples are dead. When the 10% threshold is reached, the autovacuum worker begins to work and starts accruing cost. When that cost reaches `autovacuum_vacuum_cost_limit`, it will pause for the duration specified by `autovacuum_vacuum_cost_delay`, and then continue working until it is complete.
 
-
+#### Triggered VACUUM
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/f7929002-4454-4b06-8a3d-bf1671af6caa)
 
-
 ```
+autovacuum_vacuum_threshold + autovacuum_vacuum_scale_factor * number_of_tuples
+autovacuum_vacuum_insert_threshold + autovacuum_vacuum_insert_scale_factor * number_of_tuples
+```
+
+Parameter | Default | Notes
+-- | -- | --
+`autovacuum_vacuum_scale_factor` | 0.2 (i.e. 20% of the table’s row count) | A fraction (floating-point) of the current table size (in tuples) that’s added to the base dead-tuple threshold.
+`autovacuum_vacuum_threshold` | 50 | Minimum dead tuples to consider a vacuum.
+`autovacuum_vacuum_insert_scale_facto` | 0.2 | A fraction (floating-point) of the current table size that’s added to the base insert-tuple threshold.
+`autovacuum_vacuum_insert_threshold` | 1000 | Minimum inserted tuples to consider a vacuum.
+
+* High-update workloads: Lower autovacuum_vacuum_scale_factor (or raise autovacuum_vacuum_threshold) to vacuum more often, preventing bloating.
+* Heavy-insert tables with few updates/deletes: Lower autovacuum_vacuum_insert_scale_factor (or set autovacuum_vacuum_insert_threshold = 0) so autovacuum can freeze tuples sooner, helping avoid wraparound delays.
+```
+ALTER TABLE your_table
+  SET (
+    autovacuum_vacuum_scale_factor = 0.05,
+    autovacuum_vacuum_insert_scale_factor = 0.05
+  );
+```
+Be cautious—more frequent vacuums incur more I/O and CPU, so balance threshold and scale factor against your maintenance windows and system load.
+
+PostgreSQL może uruchomić VACUUM nawet na tabeli, w której dominują tylko insert’y z powodu:
+1. Frezowanie (tuple freezing) - zapobieganie wyczerpaniu identyfikatorów transakcji (wraparound)
+2. Aktualizacja mapy widoczności (visibility map) ktora mówi silnikowi, które strony bloku danych zawierają wyłącznie wiersze już w pełni widoczne. Dzięki temu silnik może wykonywać index‐only scans – znacznie szybsze od standardowych odczytów.
+3. Statystyki i planowanie zapytań - ANALYZE w ramach VACUUM może odświeżyć statystyki tabeli – także przyrostu liczby wierszy i rozkładu wartości kolumn. 
+
+
+
 SELECT relname, n_dead_tup FROM pg_stat_user_tables;  -- nie wyczyszczone rekordy
 ```
 ```
