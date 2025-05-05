@@ -1,4 +1,5 @@
 * https://cloud.google.com/sql/docs/postgres/extensions#pg_cron
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-pg_cron-scheduler
 
 set the cloudsql.enable_pg_cron flag (see [guide](https://cloud.google.com/sql/docs/postgres/extensions#pg_cron)) and then create the extension in the postgres database.
 
