@@ -1,0 +1,26 @@
+* https://cloud.google.com/sql/docs/postgres/extensions#pg_cron
+
+set the cloudsql.enable_pg_cron flag (see [guide](https://cloud.google.com/sql/docs/postgres/extensions#pg_cron)) and then create the extension in the postgres database.
+
+You need to log onto the postgres database rather than the one you're using for your app. For me that's just replacing the name of my app database with 'postgres' e.g.
+```
+psql -U<username> -h<host ip> -p<port> postgres
+```
+Then simply run the create extension command and the cron.job table appears.  I'm using the cloudsql proxy to access the remote db:
+```
+127.0.0.1:2345 admin@postgres=> create extension pg_cron;
+CREATE EXTENSION
+Time: 268.376 ms
+127.0.0.1:2345 admin@postgres=> select * from cron.job;
+ jobid | schedule | command | nodename | nodeport | database | username | active | jobname 
+
+-------+----------+---------+----------+----------+----------+----------+--------+---------
+(0 rows)
+
+Time: 157.447 ms
+```
+Be careful to specify the correct target database when setting the schedule otherwise it will think that you want the job to run in the postgres database. The documentation has this example (but it's easily missed)
+```
+-- Vacuum every Sunday at 4:00am (GMT) in a database other than the one pg_cron is installed in
+SELECT cron.schedule_in_database('weekly-vacuum', '0 4 * * 0', 'VACUUM', 'some_other_database');
+```
