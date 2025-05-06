@@ -75,6 +75,11 @@ LIMIT
 This SQL command allows identifying the most critical queries for performance and thus represents a valuable first step in the optimization of the database.
 
 
+#### Monitoring in real time:
+You can watch the pg_stat_statements view in psql:
+```
+\watch 5 SELECT query, calls, total_time FROM pg_stat_statements ORDER BY total_time DESC LIMIT
+```
 #### Usage
 Once pg_stat_statements is installed, it begins silently going to work under the covers. Pg_stat_statements records queries that are run against your database, strips out a number of variables from them, and then saves data about the query, such as how long it took, as well as what happened to underlying reads/writes.
 
