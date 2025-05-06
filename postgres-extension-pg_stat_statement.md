@@ -1,3 +1,4 @@
+* https://www.postgresql.org/docs/current/pgstatstatements.html
 * https://www.timescale.com/blog/identify-postgresql-performance-bottlenecks-with-pg_stat_statements/
 * https://docs.yugabyte.com/preview/explore/query-1-performance/pg-stat-statements/
 
