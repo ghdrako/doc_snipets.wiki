@@ -504,6 +504,10 @@ $$
 
 Compared with stored functions, there is only one extra thing that procedures can do – transaction control.
 
+
+PostgreSQL version 11 and later supports the SQL standard form of the ``CALL`` statement. Up to version 13, stored procedures cannot return any values; only ``IN`` parameters are supported. Starting with PostgreSQL 14, stored procedures support ``OUT`` parameters, allowing the ``CALL`` statement to return values.
+
+
 #### Syntax
 ```
  CREATE [ OR REPLACE ] PROCEDURE
