@@ -42,6 +42,7 @@ oracle | postgresql | desc
 SELECT ROWNUM, * FROM employees; | SELECT ROW_NUMBER() OVER () AS rownum, * FROM employees; |
 brak | synonymes,hints | 
 status_zadluzenia varchar(4) NOT NULL DEFAULT 'OK'::character varying  | status_zadluzenia varchar2(4) DEFAULT 'OK' NOT NULL | w oracle najpierw musi byc default a potem not null - jak odwrotie to blad
+Minus, except | except | minus i except działają tak samo usuwają z wyniku jednego selecta wynik drugiego. Except jest szerzej wspierany więc lepiej go uzywac
 
 #### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
