@@ -1,3 +1,9 @@
+Konfiguracja w windiws aby pisac w c
+* https://shawnhymel.com/2096/how-to-set-up-raspberry-pi-pico-c-c-toolchain-on-windows-with-vs-code/
+
+
+
+
 ```
 sudo apt update
 sudo apt upgrade
