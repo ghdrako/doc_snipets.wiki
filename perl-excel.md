@@ -1,4 +1,5 @@
 * https://metacpan.org/pod/Excel::Writer::XLSX
+* https://metacpan.org/pod/Excel::Writer::XLSX::Examples
 * https://github.com/jmcnamara/excel-writer-xlsx
 
 he Excel::Writer::XLSX Perl module can be used to create an Excel 2007+ xlsx file on any platform that perl runs on. It supports a large range of Excel's features:
