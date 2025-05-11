@@ -16,6 +16,9 @@ pg_stat_statements is included in the contrib module, so it ships with standard 
 CREATE EXTENSION pg_stat_statements;
 ```
 
+When `pg_stat_statements` is active, it tracks statistics across all databases of the server. To access and manipulate these statistics, the module provides views `pg_stat_statements` and `pg_stat_statements_info`, and the utility functions `pg_stat_statements_reset` and `pg_stat_statements`. **These are not available globally but can be enabled for a specific database with CREATE EXTENSION pg_stat_statements.**
+
+
 
 #### Setting up pg_stat_statements
 Options offered by the extension to customize how it behaves.
