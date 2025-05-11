@@ -237,7 +237,7 @@ A tip from my colleague Greg Smith: if you want to use the **block read and writ
 
 To check how fast the timers in your system are, use the [pg_test_timing](https://www.postgresql.org/docs/current/pgtesttiming.html) utility. The overhead of collecting all this timing data is low for most hardware.
 
-I hadn't enabled track_io_timing, so we've focused on more simple examples for now. Do keep an eye out for a future deep dive into this topic on our blog.
+I hadn't enabled `track_io_timing`, so we've focused on more simple examples for now. Do keep an eye out for a future deep dive into this topic on our blog.
 
 
 #### Logs
