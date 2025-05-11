@@ -233,7 +233,7 @@ LIMIT 10;
 
 #### Note on I/O stats
 
-A tip from my colleague Greg Smith: if you want to use the block read and write time (blk_read_time and blk_write_time) statistics, you also need to turn on the track_io_timing parameter in postgresql.conf. That's recommended if you want all the features pg_stat_statements can deliver. It's disabled by default because timing things is very slow on some systems.
+A tip from my colleague Greg Smith: if you want to use the **block read and write time** (`blk_read_time` and `blk_write_time`) statistics, you also need to turn on the `track_io_timing` parameter in `postgresql.conf`. That's recommended if you want all the features `pg_stat_statements` can deliver. **It's disabled by default because timing things is very slow on some systems.**
 
 To check how fast the timers in your system are, use the [pg_test_timing](https://www.postgresql.org/docs/current/pgtesttiming.html) utility. The overhead of collecting all this timing data is low for most hardware.
 
