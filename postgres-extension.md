@@ -6,6 +6,10 @@ catalogs. Installing and enabling an extension can be done at run-time, making
 deploying extensions as simple as typing a single SQL command. Any SQL object can be part of an extension in example (Stored procedures
 ,Data type, Operator, operator class, operator family,Index access method)
 #### Managing extensions 
+```
+SHOW shared_preload_libraries;
+```
+
 Every extension is managed at a **database level**, meaning that every database that needs an extension must manage such an extension life cycle. In other words, **there is no per-cluster way of managing an extension and applying it to every database within the cluster**.
 Extensions are mainly managed by three SQL statements: ``CREATE EXTENSION, DROP EXTENSION, and ALTER EXTENSION,`` to respectively install an extension in a database, remove the extension from the database, and modify extension attributes or upgrade them.
 
