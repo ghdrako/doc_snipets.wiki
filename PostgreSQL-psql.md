@@ -47,12 +47,12 @@ export PGSSLMODE=require
 psql --host=twoj_host --username=twoj_uzytkownik --dbname=twoja_baza
 ```
 #### sslmode
-* disable – nie używaj SSL
-* allow – spróbuj po SSL, jeśli nie, łącz plain
-* prefer – (domyślnie) wolisz SSL, ale nie wymagasz
-* require – wymagasz SSL, ale nie weryfikujesz certyfikatu serwera
-* verify-ca – wymagasz SSL i ważnego certyfikatu CA
-* verify-full – jak verify-ca, plus nazwa hosta musi być zgodna z certyfikatem
+* `disable` – nie używaj SSL
+* `allow` – spróbuj po SSL, jeśli nie, łącz plain
+* `prefer` – (domyślnie) wolisz SSL, ale nie wymagasz
+* `require` – wymagasz SSL, ale nie weryfikujesz certyfikatu serwera
+* `verify-ca` – wymagasz SSL i ważnego certyfikatu CA
+* `verify-full` – jak verify-ca, plus nazwa hosta musi być zgodna z certyfikatem
 
 Dla `verify-ca` podaj ścieżkę do pliku CA:
 ```
