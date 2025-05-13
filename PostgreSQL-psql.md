@@ -32,6 +32,40 @@ postgresql           13 [e]          client [i], server [d]                   Po
 # w 13 jest [e] i da sie zainstalowac 13
 sudo yum module install postgresql:13/client
 ```
+#### Command
+```
+psql "host=twoj_host dbname=twoja_baza user=twoj_uzytkownik sslmode=require"
+
+psql \
+  --host=twoj_host \
+  --port=5432 \
+  --username=twoj_uzytkownik \
+  --dbname=twoja_baza \
+  --set=sslmode=require    # Note: --set przekazuje zmienną środowiskową do libpq, a biblioteka traktuje ją jak PGSSLMODE=require
+
+export PGSSLMODE=require
+psql --host=twoj_host --username=twoj_uzytkownik --dbname=twoja_baza
+```
+
+```
+#### sslmode
+* disable – nie używaj SSL
+* allow – spróbuj po SSL, jeśli nie, łącz plain
+* prefer – (domyślnie) wolisz SSL, ale nie wymagasz
+* require – wymagasz SSL, ale nie weryfikujesz certyfikatu serwera
+* verify-ca – wymagasz SSL i ważnego certyfikatu CA
+* verify-full – jak verify-ca, plus nazwa hosta musi być zgodna z certyfikatem
+
+Dla `verify-ca` podaj ścieżkę do pliku CA:
+```
+psql "host=db.example.com dbname=shop user=anna sslmode=verify-ca sslrootcert=/ścieżka/ca.pem"
+```
+Dla `verify-full` 
+```
+psql "host=db.example.com dbname=shop user=anna sslmode=verify-full sslrootcert=/ścieżka/ca.pem"
+```
+
+
 #### Configuration
 ```
 PGPORT=5432
