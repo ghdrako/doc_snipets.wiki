@@ -46,8 +46,6 @@ psql \
 export PGSSLMODE=require
 psql --host=twoj_host --username=twoj_uzytkownik --dbname=twoja_baza
 ```
-
-```
 #### sslmode
 * disable – nie używaj SSL
 * allow – spróbuj po SSL, jeśli nie, łącz plain
