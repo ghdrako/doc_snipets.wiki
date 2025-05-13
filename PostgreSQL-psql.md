@@ -59,8 +59,26 @@ Dla `verify-ca` podaj ścieżkę do pliku CA:
 psql "host=db.example.com dbname=shop user=anna sslmode=verify-ca sslrootcert=/ścieżka/ca.pem"
 ```
 Dla `verify-full` 
+* ca_chain.pem – plik zawierający po kolei (concatenate) certyfikat pośredni, a potem certyfikat główny CA, np.:
 ```
-psql "host=db.example.com dbname=shop user=anna sslmode=verify-full sslrootcert=/ścieżka/ca.pem"
+cat intermediate-ca.pem root-ca.pem > ca_chain.pem
+```
+```
+psql "host=twoj_host \
+      port=5432 \
+      dbname=twoja_baza \
+      user=twoj_uzytkownik \
+      sslmode=verify-full \
+      sslrootcert=/ścieżka/ca_chain.pem \
+      sslcert=/ścieżka/client.crt \
+      sslkey=/ścieżka/client.key"
+
+export PGSSLMODE=verify-full
+export PGSSLROOTCERT=/ścieżka/ca_chain.pem
+export PGSSLCERT=/ścieżka/client.crt
+export PGSSLKEY=/ścieżka/client.key
+psql --host=twoj_host --dbname=twoja_baza --username=twoj_uzytkownik
+
 ```
 
 
