@@ -3,10 +3,10 @@
 ```
 log_line_prefix = '%m [%p] %u@%d '  
 ```
-* %m to timestamp,
-* %p to PID procesu,
-* %u to user,
-* %d to database.
+* `%m` to timestamp,
+* `%p` to PID procesu,
+* `%u` to user,
+* `%d` to database.
 ```
 # loguj wszystkie pliki tymczasowe większe niż 0 KB
 log_temp_files = 0
