@@ -106,7 +106,7 @@ restore_command = 'cp /var/lib/pgsql/wal_archive/%f %p'
 ```
 
 * recovery_end_command (optional):
- * Runs once at the end of recovery (e.g. right before promoting a standby). %r is the last restart-point WAL filename.
+  * Runs once at the end of recovery (e.g. right before promoting a standby). %r is the last restart-point WAL filename.
 ```
 recovery_end_command = '/usr/local/bin/cleanup_after_recovery %r'
 ```
