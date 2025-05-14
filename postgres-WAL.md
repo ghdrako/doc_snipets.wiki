@@ -75,12 +75,12 @@ from pg_ls_dir('pg_xlog') as t(fname);
 ```
 
 #### WAL archive - buckup - parameters
-* archive_mode defaul off Wlaczenie
+* `archive_mode` defaul off Wlaczenie
 ```
 wal_level      = replica        # must be replica or higher
 archive_mode   = on
 ```
-* archive_command - A shell command (or script) that PostgreSQL runs each time a WAL segment is filled and ready.
+* `archive_command` - A shell command (or script) that PostgreSQL runs each time a WAL segment is filled and ready.
   * In the command string:
     * %p is replaced with the full path of the WAL file to archive.
     * %f is replaced with just the filename.
@@ -91,21 +91,21 @@ archive_mode   = on
 archive_command = 'test ! -f /var/lib/pgsql/wal_archive/%f && \
                    cp %p /var/lib/pgsql/wal_archive/%f'
 ```
-* archive_timeout - Forces PostgreSQL to switch to a new WAL file and invoke archive_command after the specified number of seconds, even if the current one isn’t full.
+* `archive_timeout` - Forces PostgreSQL to switch to a new WAL file and invoke archive_command after the specified number of seconds, even if the current one isn’t full.
   * Useful for low-traffic systems so you get regular archives.
   * Value is in seconds; 0 (the default) means “only archive when full.”
   * Example:
 ```
 archive_timeout = 300   # at least every 5 minutes
 ```
-* restore_command (required for PITR/archive-recovery):
+* `restore_command` (required for PITR/archive-recovery):
   * Runs every time the server needs a WAL segment during recovery or a standby needs it in streaming replication. %f is the WAL filename to fetch; %p is the path where PostgreSQL wants to place it.
 
 ```
 restore_command = 'cp /var/lib/pgsql/wal_archive/%f %p'
 ```
 
-* recovery_end_command (optional):
+* `recovery_end_command` (optional):
   * Runs once at the end of recovery (e.g. right before promoting a standby). %r is the last restart-point WAL filename.
 ```
 recovery_end_command = '/usr/local/bin/cleanup_after_recovery %r'
