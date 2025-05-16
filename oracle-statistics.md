@@ -35,6 +35,7 @@ EXEC DBMS_STATS.gather_table_stats('DBACLS','EMP',estimate_percent=>15,cascade=>
 EXEC DBMS_STATS.gather_table_stats(ownname=>'DBACLS',tabname=>'EMP',method_opt=> 'FOR ALL INDEXED COLUMNS SIZE 1',granularity='ALL',degree=>8,cascade=>TRUE);
 EXEC DBMS_STATS.gather_table_stats(ownname=>'DBACLS',tabname=>'EMP',method_opt=> 'FOR ALL COLUMNS SIZE 1',granularity='ALL',degree=>8,cascade=>TRUE);
 exec DBMS_STATS.GATHER_TABLE_STATS (ownname => 'SLOG',tabname => 'BASE',estimate_percent => 1);
+dbms_stats.gather_table_stats('ESSPLA_PROD','ESS_PLA_ACT_MON', METHOD_OPT => 'for all columns size 254');
 ```
 6. Gather stats for single partition of a table:
 ```
