@@ -7,3 +7,4 @@
 * https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
 * https://www.circle-lang.org/site/intro/
 * https://educatedguesswork.org/posts/memory-management-1/
+* https://blog.tartanllama.xyz/initialization-is-bonkers/
