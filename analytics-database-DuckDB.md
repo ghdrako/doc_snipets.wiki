@@ -1,6 +1,8 @@
 * https://duckdb.org
 * https://www.infoq.com/articles/analytical-data-management-duckdb/
 * https://www.youtube.com/watch?v=egN4TwVyJss
+* https://labs.quansight.org/blog/duckdb-when-used-to-frames
+* https://labs.quansight.org/blog/duckdb-when-used-to-frames_part2
 
 #### Geospatial extension
 * https://duckdb.org/docs/stable/extensions/spatial/overview.html
