@@ -120,3 +120,41 @@ ORDER BY SUM(
          ) DESC;
 
 ```
+#### Ilosc danych bez dead tuples i pustych przestrzeni
+```
+CREATE EXTENSION IF NOT EXISTS pgstattuple;
+```
+
+Pojedyncza tabel
+```
+SELECT * FROM pgstattuple('schemat.nazwa_tabeli');
+```
+Wszystkie w schemacie
+```
+WITH stats AS (
+  SELECT
+    n.nspname AS schemat,
+    c.relname AS tabela,
+    s.*
+  FROM pg_class c
+  JOIN pg_namespace n ON n.oid = c.relnamespace
+  -- bierzemy tylko zwykłe tabele
+  WHERE c.relkind = 'r'
+    AND n.nspname NOT IN ('pg_catalog','information_schema')
+  -- dla każdej tabeli wywołujemy pgstattuple
+  CROSS JOIN LATERAL pgstattuple(format('%I.%I', n.nspname, c.relname)) AS s
+)
+SELECT
+  schemat,
+  sum(tuple_len)       AS żywe_dane_bytes,
+  sum(dead_tuple_len)  AS dead_tuples_bytes,
+  sum(free_space)      AS wolna_przestrzeń_bytes,
+  pg_size_pretty(sum(tuple_len))      AS żywe_dane,
+  pg_size_pretty(sum(dead_tuple_len)) AS dead_tuples,
+  pg_size_pretty(sum(free_space))     AS wolna_przestrzeń
+FROM stats
+GROUP BY schemat
+ORDER BY sum(tuple_len) DESC;
+
+
+```
