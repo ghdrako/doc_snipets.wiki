@@ -556,7 +556,7 @@ The service name of the remote database that contains the data file to be restor
 This example assumes that you are restoring and recovering your database after the loss of one or more data files, but you still have a usable server parameter file and control file.
 ```
 SHUTDOWN IMMEDIATE;
-STARTUP MOUNTn
+STARTUP MOUNT;
 RESTORE DATABASE;
 RECOVER DATABASE;
 ALTER DATABASE OPEN;
