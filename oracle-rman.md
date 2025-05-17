@@ -338,6 +338,14 @@ DELETE ALL INPUT;
 
 When backing up Oracle Database files to disk, the logical block size of the files must be an even multiple of the physical block size of the destination device. For example, a disk device with a block size of 2 KB can only be used as a destination for backups of Oracle files with logical block sizes of 2 KB, 4 KB, 6 KB and so on.
 
+#### Backup Tablespace and Data files
+```
+BACKUP TABLESPACE users, tools;
+BACKUP DATAFILE 1,2,3,4;
+BACKUP DATAFILE '/u01/app/oradata/ORADB/users01.dbf';
+```
+
+
 
 #### Incremental Backups
 An incremental backup at level 0 is identical in content to a FULL  backup, but unlike a full backup the level 0 backup is a part of the incremental backup strategy.A level 1 backup copies only changed blocks. A level 1 incremental backup is either differential or CUMULATIVE . If cumulative, RMAN backs up all blocks changed since the most recent level 0 backup. If differential, RMAN backs up blocks updated since the most recent level 0 or level 1 incremental backup. You can apply a level 1 backup of a standby database to a level 0 backup of a primary database, and also apply a level 1 backup of a primary database to a level 0 backup of a standby database.
