@@ -3,6 +3,10 @@
 * https://support.oracle.com/epmos/faces/DocumentDisplay?_afrLoop=169951559930843&parent=EXTERNAL_SEARCH&sourceId=FAQ&id=1362501.1&_afrWindowMode=0&_adf.ctrl-state=slvw1tnpi_4
 
 By default, RMAN stores all backup and recovery operational history in the database’s control file and retains it for **seven days**. To retain the backup and restore operational information for longer than the default timeframe, you can increase the ``CONTROL_FILE_RECORD_KEEP_TIME`` parameter value to a longer period, but no more than **365 days**.
+```
+SHOW PARAMETER CONTROL_FILE_RECORD_KEEP_TIME
+ALTER SYSTEM SET CONTROL_FILE_RECORD_KEEP_TIME=60 SCOPE=BOTH;
+```
 
 RMAN recovery catalog is essentially a copy of the RMAN information retained in the database’s control file, and it stores the metadata of database backup and recovery operations for a much longer period of time.
 
