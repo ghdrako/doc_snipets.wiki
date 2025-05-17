@@ -64,6 +64,10 @@ SQL> ALTER DATABASE RECOVER MANAGED STANDBY DATABASE DISCONNECT FROM SESSION; --
 ```
 #### Podstawowa konfiguracja RMAN 
 ```
+select * from V$RMAN_CONFIGURATION;
+```
+
+```
 RMAN> SHOW ALL;                       -- Wyświetla wszystkie ustawienia konfiguracyjne (device type, RETENTION POLICY, etc.)
 RMAN> SHOW CONFIGURATION;             -- Pokazuje główne parametry repozytorium i kanałów
 RMAN> SHOW RETENTION POLICY;          -- Zasada przechowywania backupów (redundancy lub recovery window)
@@ -94,6 +98,17 @@ RMAN> LIST ARCHIVELOG ALL;       -- Lista wszystkich archiwów w repo
 RMAN> CROSSCHECK ARCHIVELOG ALL; -- Walidacja, czy archiwa fizycznie istnieją
 RMAN> CROSSCHECK BACKUP;         -- Walidacja backupów na urządzeniu/katalogu
 ```
+
+#### Modyfikacja ustawien
+```
+CONFIGURE DEVICE TYPE sbt PARALLELISM 3;
+```
+ Use the CLEAR option of the CONFIGURE command to reset any
+persistent setting to its default value:
+```
+CONFIGURE BACKUP OPTIMIZATION CLEAR;
+```
+
 
 #### Dodatkowe przydatne polecenia
 ```
