@@ -124,15 +124,18 @@ RMAN> LIST SCRIPT;                   -- Lista zapisanych skryptów RMAN
 
 
 
-rman backup:
-* data files, 
+RMAN Supported Backup Target Files:
+* data files, (not temp files) 
 * control files,
 * server parameter files, 
 * archived redo log files, and 
 * RMAN backups of these files.
 Rman don't backup 
-* network configuration files, 
-* password files,  
+* Online redo log files 
+* Auxiliary files: 
+  * network configuration files, 
+  * password files, 
+  * Keystore (wallet) 
 * the block change tracking file, and 
 * the contents of the Oracle home directory
 * external tables or the BFILE  data type, store data in files other than those in the preceding list.
