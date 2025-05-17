@@ -1,6 +1,11 @@
 
 #### Połączenie z instancją/control file
 ```
+rman target /
+rman target "'/ as SYSBACKUP'"
+```
+
+```
 RMAN> CONNECT TARGET /;
 -- lub: RMAN> CONNECT TARGET sys@ORCL AS SYSDBA;
 ```
