@@ -264,10 +264,10 @@ Można również określić maksymalny rozmiar zestawów kopii zapasowych i ich 
 RMAN> CONFIGURE CHANNEL DEVICE TYPE DISK MAXPIECESIZE 20G;
 ```
 ### Kopie zapasowe z RMAN
-* Gesamte Datenbank
+* Entire database
 * Tablespaces
 * Datafiles
-* Kontrolldateien
+* Controlfiles
 * Archived-Redo-Log-Dateien
 * Server-Parameter-File (SPFILE)
 * Fast Recovery Area
