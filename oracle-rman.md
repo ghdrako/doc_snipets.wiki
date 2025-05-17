@@ -206,15 +206,21 @@ Włączenie automatycznego tworzenia kopii zapasowej pliku kontrolnego oznacza, 
 ```
 RMAN> CONFIGURE CONTROLFILE AUTOBACKUP ON;  
 ```
-Dla każdej operacji tworzenia kopii zapasowej i przywracania należy określić co najmniej jeden kanał. Od wersji 9i istnieje możliwość konfiguracji kanałów automatycznych. Ale kanały automatyczne można także nadpisać w skrypcie. Oprócz typu, przy definiowaniu kanału konieczne jest określenie formatu nazw plików kopii zapasowej. Poniższy przykład konfiguruje automatyczny kanał typu DISK.
+Dla każdej operacji tworzenia kopii zapasowej i przywracania należy określić co najmniej jeden kanał. Od wersji 9i istnieje możliwość konfiguracji kanałów automatycznych. Ale kanały automatyczne można także nadpisać w skrypcie. 
+
+##### Specifying a Format for RMAN Backups
+Oprócz typu, przy definiowaniu kanału konieczne jest określenie formatu nazw plików kopii zapasowej. Poniższy przykład konfiguruje automatyczny kanał typu DISK.
 ```
 RMAN> CONFIGURE CHANNEL DEVICE TYPE DISK
 2> FORMAT='/opt/oracle/backup/MITP/%U';
 ```
 ```
+BACKUP DATABASE FORMAT "/u02/orcl_%U";
+BACKUP DATABASE FORMAT '+BACKUP1';
+```
 RMAN> BACKUP INCREMENTAL LEVEL 0 DATABASE;
 ```
-Za pomocą polecenia BACKUPDATABASE Recovery Manager wykonał pełną kopię zapasową bazy danych, łącznie z plikiem kontrolnym i SPFILE. Ponieważ nie określono żadnych innych opcji, RMAN użył kanału automatycznego. Następujący fragment kopii zapasowej znajduje się w katalogu kopii zapasowych:`MITP_14_1022685205_0euf9s0l_1_1_MITP.bck` 
+Za pomocą polecenia `BACKUP DATABASE` Recovery Manager wykonał pełną kopię zapasową bazy danych, łącznie z plikiem kontrolnym i SPFILE. Ponieważ nie określono żadnych innych opcji, RMAN użył kanału automatycznego. Następujący fragment kopii zapasowej znajduje się w katalogu kopii zapasowych:`MITP_14_1022685205_0euf9s0l_1_1_MITP.bck` 
 Podczas tworzenia kopii zapasowej bazy danych można również wykonać kopię zapasową plików archivelog. Polecenie do tego celu to BACKUPDATABASEPLUSARCHIVELOG. Jeżeli użyjesz dodatku DELETEINPUT, kopie zapasowe zarchiwizowanych plików dziennika redo zostaną usunięte z katalogu archiwum, dzięki czemu zwolni się miejsce na przyszłe pliki. 
 Wildcard | Beschreibung
 --- | ---
