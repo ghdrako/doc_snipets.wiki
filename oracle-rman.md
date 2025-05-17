@@ -119,6 +119,11 @@ RMAN> SHOW ALL DEVICE TYPE sbt_tape; -- Ustawienia dla konkretnego typu urządze
 RMAN> LIST SCRIPT;                   -- Lista zapisanych skryptów RMAN
 ```
 
+#### Backups
+![obraz](https://github.com/user-attachments/assets/dc0b4e72-43d4-4280-98bb-c6fdace75de1)
+
+
+
 rman backup:
 * data files, 
 * control files,
