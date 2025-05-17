@@ -14,6 +14,9 @@ ALTER SYSTEM SET LOG_ARCHIVE_FORMAT='arc_%t_%s.arc' SCOPE=SPFILE; -- opcjonalnie
 ```
 ALTER SYSTEM SWITCH LOGFILE;
 ALTER SYSTEM ARCHIVE LOG CURRENT; --- od razu archiwizuje zamknięty plik (działa tylko w trybie ARCHIVELOG).
+
+# checkout the generated archive log file
+SELECT NAME FROM V$ARCHIVED_LOG;
 ```
 #### Informacje o logach
 ```
