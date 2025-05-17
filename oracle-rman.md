@@ -281,7 +281,7 @@ RMAN> CONFIGURE CHANNEL DEVICE TYPE DISK MAXPIECESIZE 20G;
 * Fast Recovery Area
 * Backup-Set
 
-Podczas tworzenia kopii zapasowej RMAN zapisuje pliki nazywane fragmentami kopii zapasowej. Format kopii zapasowej może zostać odczytany wyłącznie przez Recovery Manager. Nie ma wyraźnego związku między źródłem i miejscem docelowym. Bloki danych pliku danych można przechowywać w kilku częściach kopii zapasowej. Oprócz tworzenia kopii zapasowych RMAN może tworzyć tzw. kopie obrazu. Kopia obrazu to kopia pliku objętego kopią zapasową, tworzona za pomocą polecenia BACKUPASCOPY. 
+Podczas tworzenia kopii zapasowej RMAN zapisuje pliki nazywane fragmentami kopii zapasowej. Format kopii zapasowej może zostać odczytany wyłącznie przez Recovery Manager. Nie ma wyraźnego związku między źródłem i miejscem docelowym. Bloki danych pliku danych można przechowywać w kilku częściach kopii zapasowej. Oprócz tworzenia kopii zapasowych RMAN może tworzyć tzw. kopie obrazu. Kopia obrazu to kopia pliku objętego kopią zapasową, tworzona za pomocą polecenia `BACKUPASCOPY`. 
 ```
 RMAN> BACKUP TABLESPACE system;
 RMAN> BACKUP DATAFILE 1;
@@ -296,9 +296,9 @@ RMAN> BACKUP ARCHIVELOG ALL DELETE INPUT;
 RMAN> BACKUP DATABASE PLUS ARCHIVELOG;
 RMAN> BACKUP RECOVERY AREA;
 ```
-Polecenie BACKUPRECOVERYAREA wykonuje kopię zapasową plików z FRA. 
+Polecenie `BACKUPRECOVERYAREA` wykonuje kopię zapasową plików z FRA. 
 
-RMAN obsługuje kompresję fragmentów kopii zapasowej. Dostępne poziomy to: BASIC, LOW, MEDIUM  i HIGH. Choć opcja BASIC jest dostępna w wersji Enterprise Edition, pozostałe poziomy wymagają opcji Advanced Compression Option.
+RMAN obsługuje kompresję fragmentów kopii zapasowej. Dostępne poziomy to: `BASIC`, `LOW`, `MEDIUM`  i `HIG`H. Choć opcja `BASIC` jest dostępna w wersji Enterprise Edition, pozostałe poziomy wymagają opcji Advanced Compression Option.
 
 Metodę kompresji ustawia się za pomocą następującego polecenia:
 ```
@@ -315,10 +315,19 @@ Gdy RMAN tworzy zestawy kopii zapasowych, może odczytywać i zapisywać wiele p
 
 
 #### Backing Up a Database
+* Inconsistent (online, hot) backup
 ```
 rman
 RMAN> CONNECT TARGET /
 RMAN> BACKUP DATABASE PLUS ARCHIVELOG;
+```
+
+* Consistent (offline, cold) backup:
+```
+SHUTDOWN IMMEDIATE;
+STARTUP MOUNT;
+BACKUP DATABASE;
+ALTER DATABASE OPEN;
 ```
 
 ```
