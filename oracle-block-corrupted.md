@@ -50,8 +50,16 @@ Oracle Recovery Manager (RMAN) może sprawdzić integralność danych w bazie.
 
 1️⃣ Skanowanie uszkodzonych bloków w całej bazie danych:
 ```
+RMAN> VALIDATE DATABASE;
+```
+Najbardziej dokładna forma weryfikacji spójności bazy danych, bez faktycznego tworzenia backupu.
+```
 RMAN> BACKUP VALIDATE CHECK LOGICAL DATABASE;
 ```
+Polecenia symuluje backup, ale zamiast zapisywać dane na dysk:
+🔍 Czyta wszystkie bloki danych (czyli pełny skan datafile’ów),
+✅ Sprawdza integralność fizyczną (np. I/O, checksum, struktura bloku),
+🧠 Sprawdza spójność logiczną danych — np. czy:  indeksy pasują do danych, relacje logiczne w strukturze są poprawne, dane nie są uszkodzone wewnętrznie.
 📌 CHECK LOGICAL – sprawdza zarówno korupcję fizyczną, jak i logiczną.
 
 2️⃣ Sprawdzenie integralności konkretnego pliku danych:
@@ -60,7 +68,7 @@ RMAN> BACKUP VALIDATE CHECK LOGICAL DATAFILE 5;
 ```
 3️⃣ Znalezienie uszkodzonych bloków w backupie RMAN:
 ```
-RMAN> VALIDATE DATABASE;
+
 ```
 e) DBVERIFY – narzędzie do sprawdzania bloków
 
