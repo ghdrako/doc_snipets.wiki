@@ -176,7 +176,30 @@ V$BACKUP_PIECE | View backup pieces
 V$DATAFILE_COPY | View copies of data files on disk
 V$BACKUP_FILES | View information about all files created when creating backups
 
-
+```
+set linesize 180
+col backup_type for a4 heading "TYPE"
+col incremental_level heading "INCR LEVEL"
+col pieces for 99 heading "PCS"
+col elapsed_seconds heading "SECONDS"
+col output_mbytes for 999,999 heading "MBYTES"
+SELECT
+D.BS_KEY, D.BACKUP_TYPE, D.INCREMENTAL_LEVEL, D.PIECES,
+TO_CHAR(D.START_TIME, 'DD-MM-RR HH24:MI:SS') START_TIME,
+TO_CHAR(D.COMPLETION_TIME, 'DD-MM-RR HH24:MI:SS') COMPLETION_TIME,
+ROUND(D.ELAPSED_SECONDS,3) ELAPSED_SECONDS, (D.OUTPUT_BYTES/1024/1024) OUTPUT_MBYTES
+FROM V$BACKUP_SET_DETAILS D
+JOIN V$BACKUP_SET S ON S.SET_STAMP = D.SET_STAMP AND S.SET_COUNT = D.SET_COUNT
+ORDER BY D.BS_KEY;
+```
+```
+col TAG format a18
+SELECT FILE#, STATUS, CREATION_TIME, COMPLETION_TIME,
+TAG, BLOCKS*BLOCK_SIZE/1024/1024 SIZE_MB, INCREMENTAL_LEVEL
+FROM V$DATAFILE_COPY
+WHERE DELETED ='NO'
+ORDER BY FILE#, RECID;
+```
 #### Querying Past and Current RMAN Jobs
 *  backup type, status, and start and end time
 ```
