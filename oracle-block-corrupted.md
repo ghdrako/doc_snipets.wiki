@@ -65,6 +65,7 @@ Polecenia symuluje backup, ale zamiast zapisywać dane na dysk:
 2️⃣ Sprawdzenie integralności konkretnego pliku danych lub tablespace:
 ```
 RMAN> BACKUP VALIDATE CHECK LOGICAL DATAFILE 5;
+RMAN> BACKUP VALIDATE CHECK LOGICAL DATAFILE '/u02/oradata/user_01.dbf'
 RMAN> BACKUP VALIDATE CHECK LOGICAL TABLESPACE users;
 ```
 Sprawdzenie wynikow
@@ -92,7 +93,7 @@ dbv file=/u01/oradata/prod/data01.dbf blocksize=8192
 🔹 Przykładowy wynik w przypadku błędów:
 ```
 DBVERIFY - Verification starting : FILE = /u01/oradata/prod/data01.dbf
-Page 123456 is corrupt
+Pag-e 123456 is corrupt
 ```
 
 #### Naprawa
