@@ -492,16 +492,63 @@ RMAN> BACKUP ARCHIVELOG ALL DELETE INPUT;
 RMAN> BACKUP DATABASE PLUS ARCHIVELOG;
 RMAN> BACKUP RECOVERY AREA;
 ```
-Polecenie `BACKUPRECOVERYAREA` wykonuje kopię zapasową plików z FRA. 
+Polecenie `BACKUP RECOVERY AREA` wykonuje kopię zapasową plików z FRA. 
 
-RMAN obsługuje kompresję fragmentów kopii zapasowej. Dostępne poziomy to: `BASIC`, `LOW`, `MEDIUM`  i `HIG`H. Choć opcja `BASIC` jest dostępna w wersji Enterprise Edition, pozostałe poziomy wymagają opcji Advanced Compression Option.
+#### Compressing Backups
+Compression algorithms:
+* BASIC covered by standard license - Enterprise Edition
+* HIGH, MEDIUM, LOW, requires "Oracle Advanced Compression Option" license
+
+* Configure compression algorithm in the persistent settings:
+```
+CONFIGURE COMPRESSION ALGORITHM '[BASIC|HIGH|MEDIUM|LOW]'
+SET COMPRESSION ALGORITHM '[BASIC|HIGH|MEDIUM|LOW]';
+```
+* Compression algorithm can be set in an RMAN session:
+```
+SET COMPRESSION ALGORITHM '[BASIC|HIGH|MEDIUM|LOW]';
+```
+* Creating a compressed backupset:
+```
+BACKUP AS COMPRESSED BACKUPSET DATABASE PLUS ARCHIVELOG;
+```
+
+#### RMAN Precompression Block Processing
+Zanim RMAN skompresuje blok danych, "czyści" go z niepotrzebnych pustych fragmentów — tak, aby kompresja zadziałała lepiej.
+RMAN analizuje dane w bloku i:
+* Konsoliduje wolne miejsce (np. usunięte rekordy, puste strony),
+* Zastępuje puste bajty "zerami" (lepiej się kompresują),
+* Pomija niepotrzebne fragmenty, które nic nie wnoszą do backupu.
+
+Zaleta | Opis
+-- | --
+Lepszy współczynnik kompresji | Backupy są mniejsze, bo puste lub "rozrzedzone" bloki są uporządkowane
+Szczególnie skuteczne dla często zmienianych bloków | np. tabele OLTP, systemy z DELETE/INSERT
+
+
+Wada | Opis
+-- | --
+Większe zużycie CPU | Proces "czyszczenia" bloków wymaga więcej operacji
+ Brak efektu dla nowo załadowanych danych | Bo są już "upakowane" – bez pustych miejsc
+
+
+To enabled it, set OPTIMIZE FOR LOAD to false:
+```
+CONFIGURE COMPRESSION ALGORITHM 'BASIC' OPTIMIZE FOR LOAD FALSE;
+BACKUP AS COMPRESSED BACKUPSET DATABASE PLUS ARCHIVELOG;
+```
+* `OPTIMIZE FOR LOAD TRUE` – kompresja "lekka", mniej CPU, gorszy efekt (domyślne)
+* `OPTIMIZE FOR LOAD FALSE` – włączona precompression block processing, czyli lepsza kompresja, ale kosztem CPU
+
+
+
 
 Metodę kompresji ustawia się za pomocą następującego polecenia:
 ```
 RMAN> CONFIGURE COMPRESSION ALGORITHM 'MEDIUM' 
 AS OF RELEASE 'DEFAULT' OPTIMIZE FOR LOAD TRUE;
 ```
-Konfiguracja określa tylko metodę kompresji. Fakt wykonania skompresowanej kopii zapasowej musi zostać określony w samym poleceniu BACKUP.
+Konfiguracja określa tylko metodę kompresji. **Fakt wykonania skompresowanej kopii zapasowej musi zostać określony w samym poleceniu BACKUP za pomoca `BACKUP AS COMPRESSED BACKUPSET`.**
 ```
 RMAN> BACKUP AS COMPRESSED BACKUPSET
 2> DATABASE PLUS ARCHIVELOG;
