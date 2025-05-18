@@ -18,11 +18,11 @@ RMAN recovery catalog is essentially a copy of the RMAN information retained in 
 * Additionally, you can develop RMAN scripts and store them in the catalog to use with different databases. 
 
 * Finally, if you are using Oracle Data Guard as your disaster recovery solution and plan to offload your backup processing to run against a corresponding physical standby database, a recovery catalog is required to capture all backup information to enable the primary database to leverage those backups. **Required for Data Guard enviroment**
-
+```
 select * from rcver;
 
 upgrade catalog;
-
+```
 During the upgrade itself, no targets should be performing a backup to the catalog. Otherwise you may encounter issues caouse need to restore catalog from backup and perform upgrade once again.
 
 You must use a recovery catalog to manage RMAN metadata for all physical databases, both primary and standby databases, in the Data Guard environment. RMAN uses the recovery catalog as the single source of truth for the Data Guard environment.
