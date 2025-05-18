@@ -223,6 +223,7 @@ RMAN> CONFIGURE CHANNEL DEVICE TYPE DISK
 BACKUP DATABASE FORMAT "/u02/orcl_%U";
 BACKUP DATABASE FORMAT '+BACKUP1';
 ```
+```
 RMAN> BACKUP INCREMENTAL LEVEL 0 DATABASE;
 ```
 Za pomocą polecenia `BACKUP DATABASE` Recovery Manager wykonał pełną kopię zapasową bazy danych, łącznie z plikiem kontrolnym i SPFILE. Ponieważ nie określono żadnych innych opcji, RMAN użył kanału automatycznego. Następujący fragment kopii zapasowej znajduje się w katalogu kopii zapasowych:`MITP_14_1022685205_0euf9s0l_1_1_MITP.bck` 
