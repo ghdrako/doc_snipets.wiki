@@ -177,6 +177,9 @@ V$DATAFILE_COPY | View copies of data files on disk
 V$BACKUP_FILES | View information about all files created when creating backups
 
 
+
+
+
 #### Sprawdzanie archiwów i crosscheck
 ```
 RMAN> LIST ARCHIVELOG ALL;       -- Lista wszystkich archiwów w repo
@@ -196,8 +199,25 @@ BACKUP DATABASE;
 }
 ```
 ```
-
-
+id=server1,rman channel=c1
+```
+```
+SELECT SID, SPID, CLIENT_INFO,...
+FROM V$PROCESS p, V$SESSION s
+WHERE p.ADDR = s.PADDR
+AND CLIENT_INFO LIKE 'rman%'
+AND CLIENT_INFO LIKE '%id=server1%';
+```
+Job progress
+```
+SELECT SID, SERIAL#, CONTEXT, SOFAR, TOTALWORK,
+ROUND(SOFAR/TOTALWORK*100,2) "COMPLETE%"
+FROM V$SESSION_LONGOPS
+WHERE OPNAME LIKE 'RMAN%'
+AND OPNAME NOT LIKE '%aggregate%'
+AND TOTALWORK != 0
+AND SOFAR <> TOTALWORK;
+```
 #### Kasowanie archiwow
 * `DELETE EXPIRED` Removes only files whose status in the repository is EXPIRED
 * `DELETE OBSOLETE` Deletes backups that are no longer needed by the retention policy
