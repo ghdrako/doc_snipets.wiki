@@ -27,6 +27,33 @@ During the upgrade itself, no targets should be performing a backup to the catal
 
 You must use a recovery catalog to manage RMAN metadata for all physical databases, both primary and standby databases, in the Data Guard environment. RMAN uses the recovery catalog as the single source of truth for the Data Guard environment.
 
+#### Steps
+* Create Tablespace and users
+```
+create tablespace recoverytbs;
+create user rman identified by oracle temporary_tablespace temp default tasblespace recoverytbs;
+grant recovery_catalog_owner to rman;
+```
+* Connect to recovery catalog
+```
+rman catalog rman/oracle@orcpdb
+```
+* Create the catalog schema
+```
+RMAN> create catalog;
+
+```
+* Register target database
+```
+rman target / catalog  rman/oracle@orcpdb
+RMAN> register database;
+RMAN> report schema;
+RMAN> show all;
+```
+
+
+
+
 #### Register database
 RMAN registers the physical standby database and also performs a full resynchronization using the standby control file.
 ```
