@@ -1,0 +1,3 @@
+```
+SELECT CDB FROM V$DATABASE;
+```
