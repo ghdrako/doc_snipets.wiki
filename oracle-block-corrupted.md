@@ -13,9 +13,9 @@ SELECT * FROM V$DATABASE_BLOCK_CORRUPTION;
     BLOCKS – liczba uszkodzonych bloków.
     CORRUPTION_TYPE – typ korupcji (np. CORRUPT, LOGICAL_CORRUPT).
 
-c) DBMS_REPAIR – wykrywanie uszkodzonych bloków
+c) `DBMS_REPAIR` – wykrywanie uszkodzonych bloków
 
-Oracle udostępnia pakiet DBMS_REPAIR, który pozwala zidentyfikować i oznaczyć uszkodzone bloki.
+Oracle udostępnia pakiet `DBMS_REPAIR`, który pozwala zidentyfikować i oznaczyć uszkodzone bloki.
 
 1️⃣ Tworzenie tabeli logów dla błędów bloków:
 ```
@@ -62,13 +62,24 @@ Polecenia symuluje backup, ale zamiast zapisywać dane na dysk:
 🧠 Sprawdza spójność logiczną danych — np. czy:  indeksy pasują do danych, relacje logiczne w strukturze są poprawne, dane nie są uszkodzone wewnętrznie.
 📌 CHECK LOGICAL – sprawdza zarówno korupcję fizyczną, jak i logiczną.
 
-2️⃣ Sprawdzenie integralności konkretnego pliku danych:
+2️⃣ Sprawdzenie integralności konkretnego pliku danych lub tablespace:
 ```
 RMAN> BACKUP VALIDATE CHECK LOGICAL DATAFILE 5;
+RMAN> BACKUP VALIDATE CHECK LOGICAL TABLESPACE users;
 ```
-3️⃣ Znalezienie uszkodzonych bloków w backupie RMAN:
+Sprawdzenie wynikow
+```
+SELECT * FROM V$DATABASE_BLOCK_CORRUPTION;
 ```
 
+
+3️⃣ Znalezienie uszkodzonych bloków w backupie RMAN:
+```
+RMAN> VALIDATE BACKUP OF DATABASE;
+RMAN> VALIDATE BACKUP OF ARCHIVELOG ALL;
+RMAN> VALIDATE BACKUPSET 42; -- sprawdzenie konkretnego backupset-u
+RMAN> VALIDATE BACKUP OF CONTROLFILE;
+RMAN> VALIDATE BACKUP OF SPFILE;
 ```
 e) DBVERIFY – narzędzie do sprawdzania bloków
 
