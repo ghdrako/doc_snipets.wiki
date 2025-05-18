@@ -19,8 +19,8 @@ rman target / catalog rman/rman@dbadb
 ```
 rman target sys@db1 auxiliary sys@db2
 ```
-* TARGET = Primary database: the source of datafiles and archived redo. RMAN connects as SYS (implicitly AS SYSDBA) to db1 to read existing files or backups and to archive current redo.
-* AUXILIARY = Standby database: the destination for duplication. You must start this instance in `NOMOUNT` (for DUPLICATE) so RMAN can create and mount its control file.
+* `TARGET` = Primary database: the source of datafiles and archived redo. RMAN connects as SYS (implicitly AS SYSDBA) to db1 to read existing files or backups and to archive current redo.
+* `AUXILIARY` = Standby database: the destination for duplication. You must start this instance in `NOMOUNT` (for DUPLICATE) so RMAN can create and mount its control file.
 You then issue a `DUPLICATE … FOR STANDBY` statement to build or re-build a physical standby, either by copying live datafiles (`FROM ACTIVE DATABASE`) or by restoring backups (`BACKUP LOCATION …`) and applying archived redo. This approach automates file renaming, control-file creation, password-file synchronization, and media recovery so that the standby has the same DBID and remains ready for real-time redo apply. 
 ##### Active Database Duplication
 ```
