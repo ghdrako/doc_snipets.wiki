@@ -4,6 +4,7 @@
 
 
 ![obraz](https://github.com/user-attachments/assets/87231bf5-0d5e-4f2d-b097-e59c418ce413)
+
 By default, RMAN stores all backup and recovery operational history in the database’s control file and retains it for **seven days**. To retain the backup and restore operational information for longer than the default timeframe, you can increase the ``CONTROL_FILE_RECORD_KEEP_TIME`` parameter value to a longer period, but no more than **365 days**.
 ```
 SHOW PARAMETER CONTROL_FILE_RECORD_KEEP_TIME
