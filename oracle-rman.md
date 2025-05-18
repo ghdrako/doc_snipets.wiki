@@ -89,9 +89,9 @@ RMAN> LIST COPY OF DATAFILE 1;             -- Sprawdzenie kopii pliku danych nr 
 RMAN> LIST INCARNATION OF DATABASE;         -- Historia incarnacji bazy (po rese
 ```
 ```
-LIST BACKUP; -- pokaże backupsety i image copy
-LIST BACKUPSET; -- tylko backupsety
-LIST COPY; -- tylko image copy (czyli np. /u02/copy_df1.dbf)
+LIST BACKUP; -- pokaże backupsety  kawalki i image copy
+LIST BACKUPSET; -- tylko backupsety kawalki
+LIST COPY; -- tylko image copy (czyli np. /u02/copy_df1.dbf) BACKUP AS COPY
 ```
 
 #### Raporty i diagnoza
