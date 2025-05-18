@@ -88,6 +88,11 @@ RMAN> LIST BACKUP OF ARCHIVELOG ALL;       -- Backup wszystkich archiwów
 RMAN> LIST COPY OF DATAFILE 1;             -- Sprawdzenie kopii pliku danych nr 1
 RMAN> LIST INCARNATION OF DATABASE;         -- Historia incarnacji bazy (po rese
 ```
+```
+LIST BACKUP; -- pokaże backupsety i image copy
+LIST BACKUPSET; -- tylko backupsety
+LIST COPY; -- tylko image copy (czyli np. /u02/copy_df1.dbf)
+```
 
 #### Raporty i diagnoza
 ```
