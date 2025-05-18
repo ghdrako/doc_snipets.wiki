@@ -464,6 +464,41 @@ lub w SQL:
 ```
 SELECT HANDLE FROM V$BACKUP_PIECE;
 ```
+
+#### V$BACKUP_PIECE - fizyczne pliki backupu
+* HANDLE - sciezka do pliku
+* TAG
+Kolumna | Opis
+-- | --
+SET_STAMP, SET_COUNT | Klucz obcy do V$BACKUP_SET – łączy plik z zestawem backupu.
+PIECE# | Numer pliku (jeśli zestaw składa się z wielu części).
+HANDLE | **Ścieżka do fizycznego pliku backupu** (.bkp, w FRA lub wskazanej lokalizacji).
+TAG | **TAG backupu **– bardzo przydatny do grupowania backupów logicznych (`BACKUP DATABASE TAG 'XXX'`).
+DEVICE_TYPE | Zwykle DISK, ale może być SBT_TAPE (jeśli używasz taśm).
+START_TIME, COMPLETION_TIME | Kiedy backup piece został utworzony.
+STATUS | 'A' = available, 'D' = deleted (niedostępny).
+BYTES |  Rozmiar pliku backupu.
+COMPRESSED | 'YES' lub 'NO' – czy backup był kompresowany.
+IS_RECOVERY_DEST_FILE | 'YES' jeśli plik znajduje się w FRA.
+DELETED | 'YES' jeśli został usunięty z dysku, ale metadane są widoczne.
+ENCRYPTED | 'YES' jeśli backup był szyfrowany.
+
+#### V$BACKUP_SET - logiczny zestaw backupu 
+Zawiera zbiorcze informacje o zestawach backupowych.
+
+Kolumna | Opis
+-- | --
+SET_STAMP, SET_COUNT | Unikalny identyfikator zestawu backupu – klucz główny, używany do łączenia z V$BACKUP_PIECE.
+BACKUP_TYPE | Typ backupu: 'D' = datafile, 'L' = archivelog, 'F' = controlfile.
+START_TIME, COMPLETION_TIME | Początek i koniec backupu — dobrze grupować operacje po czasie.
+PIECES | Ile fizycznych plików (backup piece) należy do zestawu.
+CONTROLFILE_INCLUDED | Czy zestaw zawiera controlfile (YES/NO)
+INCREMENTAL_LEVEL | 0 = full, 1 = incremental, NULL = n/a (np. archivelog)
+KEEP, KEEP_UNTIL, KEEP_OPTIONS | Czy backup został oznaczony jako "KEEP" – czyli niepodlegający rotacji (retention policy)
+
+
+
+
 ### Validating Backups and Testing Your Backup Strategy
 ```
 VALIDATE DATAFILE '/ora112/oradata/users_02.dbf';
