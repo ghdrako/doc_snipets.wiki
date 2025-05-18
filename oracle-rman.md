@@ -80,28 +80,103 @@ RMAN> SHOW DELETION POLICY;           -- Reguły usuwania backupów przy operacj
 RMAN> SHOW SNAPSHOT CONTROLFILE NAME; -- Ścieżka do snapshot control file (jeśli używasz)
 ```
 
-#### Informacje o backupach i kopiowaniu
+### RMAN Reporting tools
+
+#### LIST command  - Informacje o backupach i kopiowaniu
+LIST command objects:
+* BACKUP
+* COPY
+* ARCHIVELOG
+* FAILURE
+* SCRIPT NAMES
+
+LIST command options:
+* EXPIRED
+* BY FILE
+* SUMMARY
+
+Display all backup sets
 ```
+RMAN> LIST BACKUP;                          -- pokaże backupsety  kawalki i image copy
+RMAN> LIST BACKUPSET;                       -- tylko backupsety kawalki
+RMAN> LIST BACKUPSET 123;                   -- lists specified backup set number
+RMAN> LIST BACKUPSET TAG 'monthly_full_db_backup'; -- specify a backup set by tag
+
+RMAN> LIST BACKUP OF DATABASE;              -- lists backups of all files in database
 RMAN> LIST BACKUP OF DATABASE SUMMARY;     -- Zestawienie backupów całej bazy (DATA + ARCH)
 RMAN> LIST BACKUP BY LEVEL;                -- Backupy z podziałem na poziomy (0,1,2…)
 RMAN> LIST BACKUP OF ARCHIVELOG ALL;       -- Backup wszystkich archiwów
 RMAN> LIST COPY OF DATAFILE 1;             -- Sprawdzenie kopii pliku danych nr 1
 RMAN> LIST INCARNATION OF DATABASE;         -- Historia incarnacji bazy (po rese
+RMAN> LIST BACKUP SUMMARY;
+RMAN> LIST EXPIRED BACKUP;
 ```
+
+Display data file copies, archived redo log files, and image copies of archived redo log files
 ```
-LIST BACKUP; -- pokaże backupsety  kawalki i image copy
-LIST BACKUPSET; -- tylko backupsety kawalki
 LIST COPY; -- tylko image copy (czyli np. /u02/copy_df1.dbf) BACKUP AS COPY
+LIST COPY OF DATAFILE 2 COMPLETED BETWEEN '1-OCT-2018' AND '10-OCT-2018'; -- by a range of completion dates
 ```
 
 #### Raporty i diagnoza
+Data files that need backup under the configured policy:
 ```
 RMAN> REPORT SCHEMA;          -- Struktura plików danych i archiwów w repozytorium RMAN
 RMAN> REPORT NEED BACKUP;     -- Pliki wymagające backupu (brak lub przeterminowane)
-RMAN> REPORT OBSOLETE;        -- Backupy, które można usunąć wg bieżącej polityki RETENTION
+RMAN> REPORT NEED BACKUP TABLESPACE users; 
+```
+Data files that need backup under specific policy
+```
+REPORT NEED BACKUP REDUNDANCY n;
+REPORT NEED BACKUP RECOVERY WINDOW OF n DAYS;
+REPORT NEED BACKUP RECOVERY WINDOW OF 2 DAYS DATABASE SKIP TABLESPACE examples;
+REPORT NEED BACKUP REDUNDANCY 2 DATAFILE 1;
+```
+Specifying the Device Type
+```
+REPORT NEED BACKUP RECOVERY WINDOW OF 3 DAYS DATABASE DEVICE TYPE sbt;
+REPORT NEED BACKUP DEVICE TYPE disk;
+REPORT NEED BACKUP TABLESPACE users DEVICE TYPE sbt;
+```
+Reporting on Data Files Affected by Unrecoverable Operations
+* Unrecoverable operations cannot be recovered using the redo log
+* To make the operations recoverable, affected objects must be backed up.
+```
 RMAN> REPORT UNRECOVERABLE;   -- Pliki, dla których nie ma pełnej ścieżki odzyskiwania
+```
+Reporting on Obsolete Files
+* Obsolete files are not needed to satisfy a retention policy
+* Based on the configured retention policy:
+```
+RMAN> REPORT OBSOLETE;        -- Backupy, które można usunąć wg bieżącej polityki RETENTION
+```
+* Under given retention policy:
+```
+REPORT OBSOLETE RECOVERY WINDOW OF 2 DAYS;
+REPORT OBSOLETE REDUNDANCY 1;
+```
+Reporting on Database Tablespaces and Datafiles
+```
+REPORT SCHEMA;
+# recovery catalog required:
+REPORT SCHEMA AT TIME 'SYSDATE-14';
+REPORT SCHEMA AT SCN 1000;
+REPORT SCHEMA AT SEQUENCE 100 THREAD 1;
+# in a Data Guard environment:
+REPORT SCHEMA FOR DB_UNIQUE_NAME standby1;
+```
+```
 RMAN> REPORT CONFIGURATION;   -- Czy repozytorium jest skatalogowane w controlfile czy recovery catalog
 ```
+#### Using Dynamic Views
+View | Description
+---- | --------------
+V$BACKUP_SET | View RMAN backup sets
+V$BACKUP_PIECE | View backup pieces
+V$DATAFILE_COPY | View copies of data files on disk
+V$BACKUP_FILES | View information about all files created when creating backups
+
+
 #### Sprawdzanie archiwów i crosscheck
 ```
 RMAN> LIST ARCHIVELOG ALL;       -- Lista wszystkich archiwów w repo
@@ -109,6 +184,23 @@ RMAN> CROSSCHECK ARCHIVELOG ALL; -- Walidacja, czy archiwa fizycznie istnieją
 RMAN> CROSSCHECK BACKUP;         -- Walidacja backupów na urządzeniu/katalogu
 ```
 
+#### Monitoring Active RMAN Jobs
+* RMAN sessions have `V$SESSION.CLIENT_INFO` has the following format: `rman channel=<channel_id>`
+• To specify a user-define session identifier, use SET COMMAND ID: `rman channel=<channel_id>`
+```
+RUN
+{
+ALLOCATE CHANNEL c1 TYPE disk;
+SET COMMAND ID TO 'server1';
+BACKUP DATABASE;
+}
+```
+```
+
+
+#### Kasowanie archiwow
+* `DELETE EXPIRED` Removes only files whose status in the repository is EXPIRED
+* `DELETE OBSOLETE` Deletes backups that are no longer needed by the retention policy
 #### Modyfikacja ustawien
 ```
 CONFIGURE DEVICE TYPE sbt PARALLELISM 3;
@@ -118,7 +210,26 @@ persistent setting to its default value:
 ```
 CONFIGURE BACKUP OPTIMIZATION CLEAR;
 ```
-
+```
+id=server1,rman channel=c1
+```
+```
+SELECT SID, SPID, CLIENT_INFO,...
+FROM V$PROCESS p, V$SESSION s
+WHERE p.ADDR = s.PADDR
+AND CLIENT_INFO LIKE 'rman%'
+AND CLIENT_INFO LIKE '%id=server1%';
+```
+#### Monitoring RMAN Job Progress
+```
+SELECT SID, SERIAL#, CONTEXT, SOFAR, TOTALWORK,
+ROUND(SOFAR/TOTALWORK*100,2) "COMPLETE%"
+FROM V$SESSION_LONGOPS
+WHERE OPNAME LIKE 'RMAN%'
+AND OPNAME NOT LIKE '%aggregate%'
+AND TOTALWORK != 0
+AND SOFAR <> TOTALWORK;
+```
 
 #### Dodatkowe przydatne polecenia
 ```
