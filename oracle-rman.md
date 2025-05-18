@@ -43,9 +43,9 @@ DUPLICATE TARGET DATABASE
 ##### Typical Workflow
 * Prepare Standby Instance
   * Create password file on standby (must match primary).
-  * Ensure FORCE LOGGING on primary so no data loss occurs during active duplication.[Bright DBA](https://www.br8dba.com/create-physical-standby-using-rman-backup-with-duplicate-command/?utm_source=chatgpt.com)
+  * Ensure `FORCE LOGGING` on primary so no data loss occurs during active duplication.[Bright DBA](https://www.br8dba.com/create-physical-standby-using-rman-backup-with-duplicate-command/?utm_source=chatgpt.com)
   * Create standby redo logs on primary to support real-time apply.
-* Start Standby in NOMOUNT
+* Start Standby in `NOMOUNT`
 ```
 SQL> STARTUP NOMOUNT PFILE='initdb2.ora';
 ```
