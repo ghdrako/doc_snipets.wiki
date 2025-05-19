@@ -152,7 +152,7 @@ Jeśli kolumna AUTOEXTENSIBLE ma wartość NO, to autoextend jest wyłączony.
 #### Dodanie pliku
 Rozmiar podawac w m - megabajty lug g - gigabyty
 ```
-alter tablespace data add datafile '/ora/oradata/dip/data06.dbf' size 32765m autoextend on next 128m maxsize 32765m;
+alter tablespace data add datafile '/ora/oradata/dip/data06.dbf' size 128m autoextend on next 128m maxsize 32765m;
 ```
 ```
 ALTER DATABASE DATAFILE '/ścieżka/do/pliku.dbf'
