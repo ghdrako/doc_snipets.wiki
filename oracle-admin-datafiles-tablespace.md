@@ -224,6 +224,7 @@ ALTER DATABASE DATAFILE '/ścieżka/do/pliku.dbf' AUTOEXTEND ON MAXSIZE 10G;
 alter tablespace sysaux add datafile '/ora/oradata/ora/sysaux02.dbf' size 64m autoextend on next 64m maxsize 32765m;
 ```
 #### Drop Tablespace
+* https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/DROP-TABLESPACE.html?utm_source=chatgpt.com
 ```
 drop tablespace test_tbs including contents and datafiles;
 ```
