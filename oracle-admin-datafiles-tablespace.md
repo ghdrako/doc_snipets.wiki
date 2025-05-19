@@ -245,7 +245,7 @@ SQL> ALTER TABLESPACE USERS COALESCE;
 #### Find Tablespace Utilization
 
 W Oracle 12c Release 2 (12.2) i nowszych został wprowadzony wygodny widok, który od razu pokazuje wielkość i faktyczne użycie każdej przestrzeni tabel:
-
+* https://docs.oracle.com/en/database/oracle/oracle-database/12.2/refrn/DBA_TABLESPACE_USAGE_METRICS.html?utm_source=chatgpt.com
 * `DBA_TABLESPACE_USAGE_METRICS`
   * `TABLESPACE_NAME` – nazwa przestrzeni
   * `USED_SPACE` – liczba bloków zajętych przez obiekty
