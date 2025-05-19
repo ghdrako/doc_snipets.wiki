@@ -462,10 +462,10 @@ SQL> ALTER DATABASE DATAFILE 72 RESIZE 1G;
 Database altered.
 ```
 
-### 
-
-
-
-
-sss
-
+### Reclaim Space from Undo Tablespace
+Reclaiming space from UNDO tablespace is very simple. Create a new undo tablespace and drop the old one
+```
+CREATE UNDO TABLESPACE undo2 DATAFILE '/u01/orcl/undo02.dbf' SIZE 1G;
+ALTER SYSTEM SET UNDO_TABLESPACE=undo2;
+DROP TABLESPACE undo1 INCLUDING CONTENTS AND DATAFILES;
+```
