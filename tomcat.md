@@ -8,3 +8,9 @@ tomcat ALL=(root) NOPASSWD: /usr/bin/systemctl start tomcat.service, \
                           /usr/bin/systemctl status tomcat.service
 
 ```
+```
+http://<host>:<port>/manager/html
+http://<host>:<port>/host-manager/html
+http://<host>:<port>/docs
+http://<host>:<port>/examples
+```
