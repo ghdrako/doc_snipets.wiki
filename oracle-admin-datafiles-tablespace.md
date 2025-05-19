@@ -404,11 +404,68 @@ Adding the `CASCADE` option to the `SHRINK SPACE` command extends the shrink ope
 ```
 ALTER INDEX twoj_indeks SHRINK SPACE;
 ```
+````
+ANALYZE INDEX idx_empid VALIDATE STRUCTURE;
+
+SELECT name,height,lf_rows,lf_blks,del_lf_rows FROM INDEX_STATS;
+   
+  NAME          HEIGHT      LF_ROWS    LF_BLKS    DEL_LF_ROW
+  ------------- ----------- ---------- ---------- ----------
+  IDX_EMPID               2          1          3          6 
+   
+  1 row selected.
+```
+Rebuild index only if you see HEIGHT is above 4 and Deleted Leaf Row is less than 20. You can simply rebuild an index to reclaim space
+```
+ALTER INDEX idx_empid REBUILD ONLINE;
+```
+
 ####  Tabela z LOB-em (BLOB, CLOB)
 ```
 ALTER TABLE twoja_tabela MODIFY lob(kolumna_lob) (SHRINK SPACE);
+ALTER TABLE table_name MODIFY LOB(lob_column) (SHRINK SPACE CASCADE);
 ```
 #### Można też shrinkować cały LOB segment:
 ```
 ALTER LOB (kolumna_lob) STORE AS (SHRINK SPACE);
 ```
+
+#### Shrink tablespcase
+Even though SMON performs tablespace coalesce time to time, still our first step is to try it out
+```
+SQL> alter tablespace users coalesce;
+```
+```
+SQL> ALTER DATABASE DATAFILE 72 RESIZE 1G;
+ALTER DATABASE DATAFILE 72 RESIZE 1G
+*
+ERROR at line 1:
+ORA-03297: file contains used data beyond requested RESIZE value 
+```
+Objects belonging to a tablespace might reside under Recyclebin which does not allow you to shrink the datafile. We must remove the tablespace specific segments from recycle bin first
+```
+SQL> purge tablespace users;
+```
+```
+SQL> ALTER DATABASE DATAFILE 72 RESIZE 1G;
+ALTER DATABASE DATAFILE 72 RESIZE 1G
+*
+ERROR at line 1:
+ORA-03297: file contains used data beyond requested RESIZE value 
+```
+PURGE TABLESPACE command only removes recyclebin segments belonging to the currently connected user. There might be other users who have deleted objects from the tablespace that reside in recyclebin. Its a good idea to purge recyclebin as sysdba
+```
+SQL purge recyclebin;
+```
+```
+SQL> ALTER DATABASE DATAFILE 72 RESIZE 1G;
+Database altered.
+```
+
+### 
+
+
+
+
+sss
+
