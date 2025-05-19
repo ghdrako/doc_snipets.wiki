@@ -404,7 +404,7 @@ Adding the `CASCADE` option to the `SHRINK SPACE` command extends the shrink ope
 ```
 ALTER INDEX twoj_indeks SHRINK SPACE;
 ```
-````
+```
 ANALYZE INDEX idx_empid VALIDATE STRUCTURE;
 
 SELECT name,height,lf_rows,lf_blks,del_lf_rows FROM INDEX_STATS;
@@ -431,6 +431,7 @@ ALTER LOB (kolumna_lob) STORE AS (SHRINK SPACE);
 ```
 
 #### Shrink tablespcase
+* https://support.dbagenesis.com/oracle-database/reclaim-unused-space-in-oracle
 Even though SMON performs tablespace coalesce time to time, still our first step is to try it out
 ```
 SQL> alter tablespace users coalesce;
