@@ -1,6 +1,7 @@
 * https://www.ludovicocaldara.net/dba/dg23c-new-views/
 * https://mallik034.blogspot.com/p/data-guard.html
 * https://www.dbi-services.com/blog/troubleshooting-oracle-data-guard/
+* https://oracle-base.com/articles/19c/data-guard-setup-using-broker-19c
 
 
 
