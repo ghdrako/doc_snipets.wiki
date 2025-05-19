@@ -379,3 +379,21 @@ WHERE TABLESPACE_NAME = 'DIP_DATA'
 GROUP BY OWNER
 ORDER BY TOTAL_SIZE_MB DESC;
 ```
+
+#### Shrink tables
+```
+ALTER TABLE twoja_tabela ENABLE ROW MOVEMENT;
+ALTER TABLE twoja_tabela SHRINK SPACE;
+```
+#### Shrink indexes
+```
+ALTER INDEX twoj_indeks SHRINK SPACE;
+```
+####  Tabela z LOB-em (BLOB, CLOB)
+```
+ALTER TABLE twoja_tabela MODIFY lob(kolumna_lob) (SHRINK SPACE);
+```
+#### Można też shrinkować cały LOB segment:
+```
+ALTER LOB (kolumna_lob) STORE AS (SHRINK SPACE);
+```
