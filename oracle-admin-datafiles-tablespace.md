@@ -223,6 +223,12 @@ alter tablespace sysaux add datafile '/ora/oradata/ora/sysaux02.dbf' size 64m au
 ```
 drop tablespace test_tbs including contents and datafiles;
 ```
+* If `INCLUDING CONTENTS` is specified, all objects within the tablespace are deleted.
+* If INCLUDING DATAFILES is specified, physical files on disk are also removed.
+* Ensure there are no cross-tablespace references (e.g., indexes in another tablespace pointing to tables in the one being dropped).
+* Cannot drop an active undo tablespace; switch to a new undo tablespace first.
+
+
 
 #### Tablespace Coalesce
 * Tablespace Coalesce combines all contiguous free extents into larger contiguous extents inside all datafiles
@@ -233,6 +239,7 @@ SQL> ALTER TABLESPACE USERS COALESCE;
 ```
 
 #### Find Tablespace Utilization
+* https://support.dbagenesis.com/oracle-database/tablespace-administration
 ```
 set colsep |
 set linesize 100 pages 100 trimspool on numwidth 14 
