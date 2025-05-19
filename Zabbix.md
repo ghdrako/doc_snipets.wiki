@@ -31,3 +31,37 @@ Zabbix monitors the main parameters of the [hardware hosts](https://www.virtuozz
 **Zabbix proxy** is a process that may collect monitoring data from one or more monitored devices and send the information to the Zabbix server, essentially working on behalf of the server. All collected data is buffered locally and then transferred to the Zabbix server the proxy belongs to.
 
 In the latest release of Zabbix, Prometheus integration is available out of the box. It allows us to easily collect and parse metrics from collectors.
+
+W Zabbixie trigger (wyzwalacz) to reguła, która na podstawie danych zebranych przez itemy (np. CPU, pamięć, stan usługi) decyduje, czy wystąpił stan „problemowy”. Gdy wyrażenie triggera zwróci wartość TRUE, generowane jest zdarzenie (event) i – jeśli jest skonfigurowana akcja – wysyłane powiadomienie.
+
+Budowa triggera
+*  Nazwa
+  * Opisowa nazwa stanu, np.
+```
+Wysokie obciążenie CPU na {HOST.NAME} 
+```
+Możesz użyć wbudowanych makr ({HOST.NAME}, {ITEM.LASTVALUE} itp.).
+
+* Wyrażenie (Expression)
+  * Składnia opiera się na:
+```
+{<host or template>:<key>.<function>(<args>).<operator>(<value>)}
+    <host or template> – nazwa hosta lub szablonu,
+    <key> – klucz itemu, np. system.cpu.load[percpu,avg1],
+    <function> – funkcja agregująca, np. last(), avg(5m), min(),
+    <operator> – =, >, <, >=, <=, <>,
+    <value> – wartość progowa.
+```
+Przykład:
+```
+    {Template OS Linux:system.cpu.load[percpu,avg1].avg(5m)}>2
+```
+    — jeśli średnie obciążenie CPU w ciągu ostatnich 5 min przekroczy 2, trigger przejdzie w stan PROBLEM.
+
+* Severity (Poziom ważności)
+  *  Wybierz spośród: Not classified, Information, Warning, Average, High, Disaster.
+  *  Dzięki temu łatwo filtrować i zarządzać powiadomieniami.
+
+*  Dependencies (Zależności)
+  *  Pozwalają unikać „burzy” powiadomień: np. trigger o utracie łączności do hosta (ping) może być predefiniowany jako nadrzędny, a pozostałe trigger’y jako zależne – w razie braku odpowiedzi hostu nie dostaniesz dodatkowych alertów o usługach.
+
