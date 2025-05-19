@@ -240,6 +240,7 @@ There are also dedicated trace files for Data Guard, at the same place as a`lert
 
 #### Primary Database Changes That Require Manual Intervention at a Physical Standby
 * https://orababy.blogspot.com/2013/07/oracle-standby-file-management.html
+
 Primary Database Change | Action Required on Physical Standby
 --- | ---
 Database Adding a Data File or Creating a Tablespace | No action is required if the STANDBY_FILE_MANAGEMENT database initialization parameter is set to AUTO. If this parameter is set to MANUAL, the new data file must be copied to the physical standby database.
