@@ -1,6 +1,10 @@
 * https://support.dbagenesis.com/oracle-database/tablespace-administration
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-tablespaces.html#GUID-1C162C60-6698-44F2-B2A9-F3E2D2958D88
 
+
+
+
+
 ```
 SELECT tablespace_name,
        contents,
@@ -239,6 +243,44 @@ SQL> ALTER TABLESPACE USERS COALESCE;
 ```
 
 #### Find Tablespace Utilization
+
+W Oracle 12c Release 2 (12.2) i nowszych został wprowadzony wygodny widok, który od razu pokazuje wielkość i faktyczne użycie każdej przestrzeni tabel:
+
+* `DBA_TABLESPACE_USAGE_METRICS`
+  * `TABLESPACE_NAME` – nazwa przestrzeni
+  * `USED_SPACE` – liczba bloków zajętych przez obiekty
+  * `TABLESPACE_SIZE` – maksymalna liczba bloków (uwzględnia autoextend i wolne miejsce w ASM/FS)
+  * `USED_PERCENT` – procent wykorzystania
+Bloki można przeliczyć na megabajty mnożąc przez wartość parametru `db_block_size` i dzieląc przez 1024²
+
+W środowisku Multitenant (CDB/PDB) analogiczny widok to: `CDB_TABLESPACE_USAGE_METRICS` – identyczne kolumny plus CON_ID, pozwalające rozróżnić kontenery.
+
+```
+SELECT ut.tablespace_name,
+       ROUND(ut.used_space * ts.block_size/1024/1024,2)   AS used_mb,
+       ROUND(ut.tablespace_size * ts.block_size/1024/1024,2) AS size_mb,
+       ROUND(ut.used_percent,2)                            AS pct_used
+FROM   dba_tablespace_usage_metrics ut
+JOIN   dba_tablespaces             ts
+  ON   ut.tablespace_name = ts.tablespace_name
+ORDER  BY pct_used DESC;
+```
+ekwiwalent
+```
+SELECT df.tablespace_name,
+       ROUND(SUM(df.bytes)/1024/1024,2)                            AS total_mb,
+       ROUND((SUM(df.bytes) - NVL(SUM(fs.bytes),0)) /1024/1024,2)   AS used_mb,
+       ROUND(NVL(SUM(fs.bytes),0) / SUM(df.bytes) *100,2)           AS pct_free
+FROM   dba_data_files df
+LEFT   JOIN dba_free_space fs
+  ON   df.tablespace_name = fs.tablespace_name
+GROUP  BY df.tablespace_name;
+```
+
+
+
+
+
 * https://support.dbagenesis.com/oracle-database/tablespace-administration
 ```
 set colsep |
