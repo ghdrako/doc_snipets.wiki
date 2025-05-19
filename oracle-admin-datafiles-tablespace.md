@@ -360,3 +360,12 @@ where tablespace_name=upper('&&1')
 order by bytes desc
 /
 ```
+
+#### Lista segmentow ktore zajmoja najwiecej
+```
+SELECT OWNER, SEGMENT_NAME, SEGMENT_TYPE, ROUND(BYTES/1024/1024, 2) AS SIZE_MB
+FROM DBA_SEGMENTS
+WHERE TABLESPACE_NAME = 'DIP_DATA'
+ORDER BY SIZE_MB DESC
+FETCH FIRST 30 ROWS ONLY;
+```
