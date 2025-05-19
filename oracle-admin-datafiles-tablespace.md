@@ -231,7 +231,7 @@ drop tablespace test_tbs including contents and datafiles;
 * If INCLUDING DATAFILES is specified, physical files on disk are also removed.
 * Ensure there are no cross-tablespace references (e.g., indexes in another tablespace pointing to tables in the one being dropped).
 * Cannot drop an active undo tablespace; switch to a new undo tablespace first.
-
+* If `CASCADE CONSTRAINTS` - drop all referential integrity constraints from tables outside tablespace that refer to primary and unique keys of tables inside tablespace. If you omit this clause and such referential integrity constraints exist, then Oracle Database returns an error and does not drop the tablespace. 
 Zeby wykonac to polecenie najpierw sprawdz
 * Żaden użytkownik nie ma  test_tbs jako domyślnej przestrzeni
 * Nie istnieją żadne klucze obce (FOREIGN KEY) łączące obiekty w  test_tbs z obiektami w innych tablespace’ach
