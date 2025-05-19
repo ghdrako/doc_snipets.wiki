@@ -392,6 +392,13 @@ WHERE tablespace_name = 'DIP_DATA';
 ALTER TABLE twoja_tabela ENABLE ROW MOVEMENT;
 ALTER TABLE twoja_tabela SHRINK SPACE;
 ```
+#### Shrink Space with Cascade
+```
+ALTER TABLE ali.deneme SHRINK SPACE CASCADE;
+```
+Adding the `CASCADE` option to the `SHRINK SPACE` command extends the shrink operation beyond just the table. It includes any associated indexes and dependent objects related to the table. This comprehensive shrink operation ensures that all related structures are optimized, providing a more thorough space reclamation.
+
+
 #### Shrink indexes
 ```
 ALTER INDEX twoj_indeks SHRINK SPACE;
