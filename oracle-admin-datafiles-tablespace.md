@@ -380,6 +380,13 @@ GROUP BY OWNER
 ORDER BY TOTAL_SIZE_MB DESC;
 ```
 
+### Shrink segments
+SHRINK SPACE działa tylko dla segmentów w tablespace z segment space management typu AUTO
+```
+SELECT tablespace_name, segment_space_management
+FROM dba_tablespaces
+WHERE tablespace_name = 'DIP_DATA';
+```
 #### Shrink tables
 ```
 ALTER TABLE twoja_tabela ENABLE ROW MOVEMENT;
