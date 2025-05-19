@@ -232,7 +232,61 @@ drop tablespace test_tbs including contents and datafiles;
 * Ensure there are no cross-tablespace references (e.g., indexes in another tablespace pointing to tables in the one being dropped).
 * Cannot drop an active undo tablespace; switch to a new undo tablespace first.
 
+Zeby wykonac to polecenie najpierw sprawdz
+* Żaden użytkownik nie ma  test_tbs jako domyślnej przestrzeni
+* Nie istnieją żadne klucze obce (FOREIGN KEY) łączące obiekty w  test_tbs z obiektami w innych tablespace’ach
+* (opcjonalnie) Jeśli używasz Data Guard i chcesz też usunąć pliki na standby, sprawdź STANDBY_FILE_MANAGEMENT=’AUTO’.
+```
+SELECT username
+FROM   dba_users
+WHERE  default_tablespace = 'RECLAIM_TS';
 
+ALTER USER <nazwa_użytkownika> DEFAULT TABLESPACE users;
+```
+```
+WITH fk AS (
+  SELECT c.owner          AS child_owner,
+         c.constraint_name,
+         c.table_name      AS child_table,
+         c.r_owner         AS parent_owner,
+         c.r_constraint_name
+  FROM   dba_constraints c
+  WHERE  c.constraint_type = 'R'
+)
+SELECT fk.constraint_name,
+       fk.child_owner     AS child_schema,
+       fk.child_table     AS child_table,
+       s1.tablespace_name AS child_ts,
+       pc.table_name      AS parent_table,
+       s2.tablespace_name AS parent_ts
+FROM   fk
+  JOIN dba_segments  s1 
+    ON s1.owner        = fk.child_owner
+   AND s1.segment_name = fk.child_table
+  JOIN dba_constraints pc
+    ON pc.owner        = fk.parent_owner
+   AND pc.constraint_name = fk.r_constraint_name
+  JOIN dba_segments  s2 
+    ON s2.owner        = pc.owner
+   AND s2.segment_name = pc.table_name
+WHERE  (s1.tablespace_name = 'RECLAIM_TS' AND s2.tablespace_name <> 'RECLAIM_TS')
+   OR (s1.tablespace_name <> 'RECLAIM_TS' AND s2.tablespace_name = 'RECLAIM_TS');
+```
+Jeśli to zapytanie zwróci wiersze, oznacza to, że jakieś relacje FK krzyżują się z twoją przestrzenią – najpierw musisz je usunąć lub zmodyfikować (ALTER TABLE … DROP CONSTRAINT … lub przenieść tabele do innej TS).
+
+
+Połącz się do standby (np. w SQL*Plus jako SYSDBA):
+```
+SQL> SHOW PARAMETER standby_file_management;
+
+SQL> SELECT name, value
+     FROM   v$parameter
+     WHERE  name = 'standby_file_management';
+```
+lub
+```
+DGMGRL> SHOW CONFIGURATION;
+```
 
 #### Tablespace Coalesce
 * Tablespace Coalesce combines all contiguous free extents into larger contiguous extents inside all datafiles
