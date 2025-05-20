@@ -1,6 +1,6 @@
 * kubectl
 * kustomize
-* helm
+* helm https://github.com/ghdrako/doc_snipets/wiki/kubernetes-helm
 * kubes
 * [ytt](https://carvel.dev/ytt/)
 
