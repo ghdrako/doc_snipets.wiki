@@ -28,3 +28,9 @@ Check the Cron Logs
 /var/log/cron  # redhat
 tail -f /var/log/cron
 ```
+
+List not commented crontab jobs
+```
+crontab -l | grep -v -E '^[[:space:]]*#'
+crontab -l | sed '/^[[:space:]]*#/d'
+```
