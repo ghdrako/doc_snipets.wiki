@@ -1,3 +1,5 @@
+* https://oracledbwr.com/purging-cleaning-sysaux-tablespace-in-oracle/
+
 #### Sprawdzenie czy SYSAUX może się jeszcze rozrastać, czy już doszło do limitu
 ```
 SET LINESIZE 150
@@ -15,7 +17,7 @@ SELECT file_name, autoextensible AUTO,
 
 #### Sprawdź co zajmuje miejsce w sysaux
 ```
-SELECT occupant_name, space_usage_kbytes/1024 AS MB_USED
+SELECT occupant_name,occupant_desc, space_usage_kbytes/1024 AS MB_USED
 FROM v$sysaux_occupants
 ORDER BY MB_USED DESC;
 ```
