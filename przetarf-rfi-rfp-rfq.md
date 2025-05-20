@@ -25,16 +25,20 @@ Analiza potrzeb → RFI → (PQQ/EOI) → RFP → RFQ → Ocena ofert → Negocj
    * Formalne otwarcie ofert (w przetargu publicznym zgodnie z regulacjami).
    * Ocena merytoryczna i cenowa według wcześniej ustalonych kryteriów (waga cen, jakości, terminu, wsparcia itp.).
 
-7. Negocjacje
+7. Proof of Concept / Pilot
+   *  na przykład: wdrożenie prototypu lub testowe uruchomienie kluczowego modułu w Twoim środowisku
+   * celem jest weryfikacja realnych parametrów (wydajność, integracje, UX) i ostateczne odsianie ryzyka
+
+8. Negocjacje
    * Wyjaśnienie niejasności, doprecyzowanie zakresu, negocjacja cen i warunków umowy.
 
-8. Wybór dostawcy i podpisanie umowy
+9. Wybór dostawcy i podpisanie umowy
    * Formalne zatwierdzenie zwycięzcy procesu.
    * Podpisanie kontraktu/PO (Purchase Order).
 
-9. Realizacja zamówienia / Wdrożenie
+10. Realizacja zamówienia / Wdrożenie
    * Monitorowanie postępów, raportowanie, odbiory kolejnych etapów.
 
-10. Zamknięcie i ocena wykonania
+11. Zamknięcie i ocena wykonania
    * Odbiór końcowy, rozliczenie faktur, ewaluacja dostawcy.
    * Lekcje wyciągnięte na przyszłość (lessons learned).
