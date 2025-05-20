@@ -1,3 +1,26 @@
+Oracle Database 10g Oracle introduced the SYSAUX tablespace.
+
+#### Size prediction for the SYSAUX tablespace - `utlsyxsz.sql`
+The script `$ORACLE_HOME/rdbms/admin/utlsyxsz.sql` can help to estimate the required size of the `SYSAUX` tablespace
+* You have to provide some information like snapshot interval, retention etc.
+* Interval Setting (minutes)
+* AWR Retention Setting (days)
+* Number of Instances
+* Average Number of Active Sessions
+* Number of tables in the database
+* Number of partitions
+* Number of Datafiles
+* Statistics Retention
+* DML activity (low/medium/high)
+
+
+
+
+
+
+
+
+
 * https://oracledbwr.com/purging-cleaning-sysaux-tablespace-in-oracle/
 * https://taliphakanozturken.wordpress.com/2024/03/26/how-to-clean-sysaux-tablespace-purging-data-from-wri_adv_objects/
 
@@ -24,7 +47,9 @@ SELECT occupant_name,
        --occupant_desc, 
        space_usage_kbytes/1024 AS MB_USED
 FROM v$sysaux_occupants
-ORDER BY MB_USED DESC;
+where SPACE_USAGE_KBYTES>0
+ORDER BY MB_USED DESC
+fetch first 10 rows only;;
 ```
 
 * SM/ADVISOR - Dane z SQL Tuning Advisor, Segment Advisor itd.
