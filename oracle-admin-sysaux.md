@@ -15,12 +15,7 @@ The script `$ORACLE_HOME/rdbms/admin/utlsyxsz.sql` can help to estimate the requ
 
 
 
-
-
-
-
-
-
+#### Cleanup SYSAUX
 * https://oracledbwr.com/purging-cleaning-sysaux-tablespace-in-oracle/
 * https://taliphakanozturken.wordpress.com/2024/03/26/how-to-clean-sysaux-tablespace-purging-data-from-wri_adv_objects/
 
