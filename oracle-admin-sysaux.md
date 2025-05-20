@@ -44,7 +44,22 @@ SELECT occupant_name,
 FROM v$sysaux_occupants
 where SPACE_USAGE_KBYTES>0
 ORDER BY MB_USED DESC
-fetch first 10 rows only;;
+fetch first 10 rows only;
+
+
+OCCUPANT_NAME OCCUPANT_DESC USED_KB
+--------------- ------------------------------------------------------- ---------
+SM/AWR Server Manageability - Automatic Workload Repository 137024
+SDO Oracle Spatial 132096
+XDB XDB 104448
+AO Analytical Workspace Object Table 49536
+AUDSYS AUDSYS schema objects 47680
+SM/OPTSTAT Server Manageability - Optimizer Statistics History 39680
+SM/OTHER Server Manageability - Other Components 33088
+SM/ADVISOR Server Manageability - Advisor Framework 13440
+LOGMNR LogMiner 11264
+WM 
+
 ```
 
 * SM/ADVISOR - Dane z SQL Tuning Advisor, Segment Advisor itd.
