@@ -1,4 +1,5 @@
 * https://oracledbwr.com/purging-cleaning-sysaux-tablespace-in-oracle/
+* https://taliphakanozturken.wordpress.com/2024/03/26/how-to-clean-sysaux-tablespace-purging-data-from-wri_adv_objects/
 
 #### Sprawdzenie czy SYSAUX może się jeszcze rozrastać, czy już doszło do limitu
 ```
@@ -17,7 +18,11 @@ SELECT file_name, autoextensible AUTO,
 
 #### Sprawdź co zajmuje miejsce w sysaux
 ```
-SELECT occupant_name,occupant_desc, space_usage_kbytes/1024 AS MB_USED
+SET LINES 120
+COL OCCUPANT_NAME FORMAT A30
+SELECT occupant_name,
+       --occupant_desc, 
+       space_usage_kbytes/1024 AS MB_USED
 FROM v$sysaux_occupants
 ORDER BY MB_USED DESC;
 ```
@@ -40,4 +45,40 @@ END;
 ```
 EXEC DBMS_STATS.PURGE_STATS(SYSDATE - 7);  --  Usunąć dane starsze niż 7 dni
 EXEC DBMS_STATS.ALTER_STATS_HISTORY_RETENTION(7); --  Zmienić czas trzymania historii
+```
+
+#### WRI$ is optimizer history (OPTSTAT) that keeps old statistics info.
+```
+--How long old stats are kept
+select dbms_stats.get_stats_history_retention from dual;
+
+--Set retention of old stats to 10 days
+exec dbms_stats.alter_stats_history_retention(10);
+
+--Purge stats older than 10 days (best to do this in stages if there is a lot of data (sysdate-30,sydate-25 etc)
+exec DBMS_STATS.PURGE_STATS(SYSDATE-10);
+
+--Show available stats that have not been purged
+select dbms_stats.get_stats_history_availability from dual;
+
+--Reorg tables to reduce segment sizes and release space
+alter table WRI$_OPTSTAT_TAB_HISTORY  move tablespace sysaux;
+alter table WRI$_OPTSTAT_IND_HISTORY  move tablespace sysaux;
+alter table WRI$_OPTSTAT_HISTHEAD_HISTORY  move tablespace sysaux;
+alter table WRI$_OPTSTAT_HISTGRM_HISTORY  move tablespace sysaux;
+alter table WRI$_OPTSTAT_AUX_HISTORY  move tablespace sysaux;
+alter table WRI$_OPTSTAT_OPR  move tablespace sysaux;
+alter table WRH$_OPTIMIZER_ENV  move tablespace sysaux;
+
+-- the HIST*HISTORY tables may be partitioned. eg:
+select partition_name from dba_tab_partitions where table_Name = 'WRI$_OPTSTAT_HISTGRM_HISTORY';
+alter table WRI$_OPTSTAT_HISTGRM_HISTORY move partition p_permanent;
+alter index I_WRI$_OPTSTAT_IND_OBJ#_ST rebuild;
+alter index I_WRI$_OPTSTAT_H_OBJ#_ICOL#_ST rebuild;
+alter index I_WRI$_OPTSTAT_H_ST rebuild;
+
+--get DDL to rebuild any unusable indexes
+select 'alter index '||segment_name||'  rebuild;' from dba_segments where tablespace_name = 'SYSAUX'
+and segment_name like '%OPT%' and segment_type='INDEX' 
+
 ```
