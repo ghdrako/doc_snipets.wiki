@@ -1,3 +1,12 @@
+find in oracle
+```
+find . -name "log_*xml" ! -newer log_1873.xml                   # pasuje do wzorca log_*xml, i które są starsze lub równe wiekiem (czyli nie nowsze) niż plik log_1873.xml
+find . -name "log_*xml" ! -newer log_1873.xml -exec rm -f {} \; # Czyszczenie starych logów XML na podstawie punktu referencyjnego
+
+
+
+```
+
 * `-name` case-sensitive searches
 * `-iname` case-insensitive searches
 ```
