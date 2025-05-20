@@ -26,31 +26,17 @@ END;
 ```
 
 ```
-SET LINESIZE 150
-COL FILE_NAME FORMAT A35
-SELECT file_name, autoextensible AUTO,
-         (increment_by * (SELECT VALUE
-                            FROM v$parameter
-                           WHERE UPPER (NAME) = 'DB_BLOCK_SIZE'))
-       / 1024
-       / 1024 przyrost_mb,
-       ROUND (BYTES / 1024 / 1024 / 1024) gb,
-       ROUND (maxbytes / 1024 / 1024 / 1024) maxgb,
-       ROUND ((maxbytes - BYTES) / 1024 / 1024 / 1024) wolne_gb
-  FROM dba_data_files
- WHERE tablespace_name = 'SYSAUX';
 select
       extract( day from snap_interval) *24*60+
       extract( hour from snap_interval) *60+
-      extract( minute from snap_interval ) "Snapshot Interval min",
+      extract( minute from snap_interval ) "Snapshot Interval min", -- Co ile minut tworzony jest snapshot AWR
       extract( day from retention) *24*60+
       extract( hour from retention) *60+
-      extract( minute from retention ) "Retention Interval min",
+      extract( minute from retention ) "Retention Interval min", -- ile minut snapshoty są przechowywane
       (extract( day from retention) *24*60+
       extract( hour from retention) *60+
-      extract( minute from retention ))/60/24 "Ret Interv days"
+      extract( minute from retention ))/60/24 "Ret Interv days"  -- To samo co wyżej, ale w dniach
 from dba_hist_wr_control;
-
 ```
 
 ### AWR (Automatic Workload Repository) 
