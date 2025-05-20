@@ -1,4 +1,4 @@
-#### oceny, czy SYSAUX może się jeszcze rozrastać, czy już doszło do limitu
+#### Sprawdzenie czy SYSAUX może się jeszcze rozrastać, czy już doszło do limitu
 ```
 SET LINESIZE 150
 COL FILE_NAME FORMAT A35
