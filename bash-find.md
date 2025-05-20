@@ -4,6 +4,7 @@ find . -name "log_*xml" ! -newer log_1873.xml                   # pasuje do wzor
 find . -name "log_*xml" ! -newer log_1873.xml -exec rm -f {} \; # Czyszczenie starych logów XML na podstawie punktu referencyjnego
 find /find /sciezka/do/katalogu -type f -exec du -h {} + | sort -rh | head -n 20 -type f -exec du -h {} + | sort -rh | head -n 20
 find / -type f -exec du -h {} + | sort -rh | head -n 20
+find /var -type f -exec du -h {} + | sort -rh | head -n 20
 ```
 
 * `-name` case-sensitive searches
