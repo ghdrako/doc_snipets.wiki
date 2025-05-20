@@ -25,6 +25,7 @@ select
 from dba_hist_wr_control;
 ```
 
+#### oceny, czy SYSAUX może się jeszcze rozrastać, czy już doszło do limitu
 ```
 SELECT file_name, autoextensible AUTO,
        (increment_by * (SELECT VALUE
