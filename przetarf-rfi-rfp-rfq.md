@@ -42,3 +42,6 @@ Analiza potrzeb → RFI → (PQQ/EOI) → RFP → RFQ → Ocena ofert → Negocj
 11. Zamknięcie i ocena wykonania
    * Odbiór końcowy, rozliczenie faktur, ewaluacja dostawcy.
    * Lekcje wyciągnięte na przyszłość (lessons learned).
+
+
+Możesz PoC zintegrować bezpośrednio w RFP, deklarując jako część kryteriów oceny (np. „dostawca przygotuje i przeprowadzi PoC na koszt własny w terminie X”), albo potraktować jako odrębny, płatny etap – zależnie od skali i ryzyka.
