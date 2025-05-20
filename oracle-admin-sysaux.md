@@ -45,6 +45,12 @@ FROM v$sysaux_occupants
 where SPACE_USAGE_KBYTES>0
 ORDER BY MB_USED DESC
 fetch first 10 rows only;
+
+
+select distinct owner from
+dba_segments where
+tablespace_name='SYSAUX'
+order by owner;
 ```
 
 Przykladowy output:
@@ -68,10 +74,40 @@ WM Workspace Manager 7488
 
 ```
 
-* SM/ADVISOR - Dane z SQL Tuning Advisor, Segment Advisor itd.
-* SM/OPTSTAT - Historyczne dane statystyk zbieranych przez DBMS_STATS
+#### TOP Occupants – the usual suspects:
+* SM/OPTSTAT- old optimizer statistics. Dane z SQL Tuning Advisor, Segment Advisor itd.
+* SM/ADVISOR – the various advisors. Historyczne dane statystyk zbieranych przez DBMS_STATS
+* SM/AWR – AWR data
+* SM/OTHER - DB Feature Usage, Alert History etc.
+* SQL_MANAGEMENT_BASE – SQL baselines
+* AUDSYS – audit data
+
+##### Detailed analysis of AWR data in SYSAUX
+The script `$ORACLE_HOME/rdbms/admin/awrinfo.sql` provides more information about the AWR components in SYSAUX
+
+
+##### SM/AWR 
+```
+SELECT retention FROM dba_hist_wr_control;                                 -- jaka biezaca retencja
+exec DBMS_WORKLOAD_REPOSITORY.MODIFY_SNAPSHOT_SETTINGS(retention=>8*1440); -- zmiana retencji na 8 dni
+```
+
+```
+DBMS_WORKLOAD_REPOSITORY.DROP_SNAPSHOT_RANGE(
+low_snap_id IN NUMBER,
+high_snap_id IN NUMBER
+dbid IN NUMBER DEFAULT NULL);
+```
 
 ##### Czyszczenie SM/ADVISOR (Segment Advisor, SQL Advisor)
+* By default, old data will be purged automatically after 30 days
+```
+EXEC DBMS_ADVISOR.SET_TASK_PARAMETER
+ (task_name=> 'AUTO_STATS_ADVISOR_TASK',
+ parameter=> 'EXECUTION_DAYS_TO_EXPIRE', value => 10);
+```
+
+Do sprawdzenia co to robi ????
 ```
 BEGIN
   FOR r IN (SELECT task_name FROM dba_advisor_tasks WHERE owner = 'SYS')
@@ -85,7 +121,7 @@ END;
 ##### usunąć stare dane SM/OPTSTAT (historia statystyk)
 ```
 EXEC DBMS_STATS.PURGE_STATS(SYSDATE - 7);  --  Usunąć dane starsze niż 7 dni
-EXEC DBMS_STATS.ALTER_STATS_HISTORY_RETENTION(7); --  Zmienić czas trzymania historii
+EXEC DBMS_STATS.ALTER_STATS_HISTORY_RETENTION(7); --  Zmienić czas trzymania historii - Default retention period is 31 days
 ```
 
 #### WRI$ is optimizer history (OPTSTAT) that keeps old statistics info.
