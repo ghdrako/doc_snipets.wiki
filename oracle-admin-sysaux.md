@@ -45,8 +45,14 @@ FROM v$sysaux_occupants
 where SPACE_USAGE_KBYTES>0
 ORDER BY MB_USED DESC
 fetch first 10 rows only;
+```
 
-
+Przykladowy output:
+```
+SQL> select OCCUPANT_NAME,OCCUPANT_DESC, SPACE_USAGE_KBYTES USED_KB
+2 from V$SYSAUX_OCCUPANTS where SPACE_USAGE_KBYTES>0
+3 order by SPACE_USAGE_KBYTES desc
+4 fetch first 10 rows only;
 OCCUPANT_NAME OCCUPANT_DESC USED_KB
 --------------- ------------------------------------------------------- ---------
 SM/AWR Server Manageability - Automatic Workload Repository 137024
@@ -58,7 +64,7 @@ SM/OPTSTAT Server Manageability - Optimizer Statistics History 39680
 SM/OTHER Server Manageability - Other Components 33088
 SM/ADVISOR Server Manageability - Advisor Framework 13440
 LOGMNR LogMiner 11264
-WM 
+WM Workspace Manager 7488
 
 ```
 
