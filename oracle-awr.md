@@ -1,3 +1,34 @@
+### Clean up AWR
+#### dba_hist_wr_control
+* zawiera ustawienia przechowywania danych AWR (Automatic Workload Repository) w Oracle
+```
+select * from dba_hist_wr_control; 
+```
+Kolumna | Opis
+-- | --
+DBID | ID bazy danych (Database ID)
+RETENTION | Czas przechowywania snapshotów AWR (np. 7 00:00:00)
+INTERVAL | Czas między snapshotami (np. 1 00:00:00 = co godzinę)
+TOPNSQL | Liczba TOP SQL przechowywanych per snapshot (np. 30)
+
+#### Zmiana retencji
+```
+EXEC DBMS_WORKLOAD_REPOSITORY.MODIFY_SNAPSHOT_SETTINGS(
+  retention => 20160,   -- 14 dni * 24 * 60
+  interval  => 120      -- co 2 godziny
+);
+
+BEGIN
+  DBMS_WORKLOAD_REPOSITORY.modify_snapshot_settings(
+    retention => 72000,  -- 172800 120 dni; 129600 90 dni;  86400 60 dni; 72000 50dni; 43200 30 dni. Current value retained if NULL.
+    interval  => 60);    -- Minutes. Current value retained if NULL.
+END;
+```
+
+
+
+
+
 ### AWR (Automatic Workload Repository) 
 
 AWR zbiera dane o obciążeniu systemu i zapytaniach SQL co określony interwał (domyślnie 1 godzina) i przechowuje je w historycznych migawkach (snapshots). Możemy te dane wykorzystać do:
