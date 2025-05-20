@@ -12,3 +12,10 @@ SELECT file_name, autoextensible AUTO,
   FROM dba_data_files
  WHERE tablespace_name = 'SYSAUX';
 ```
+
+#### Sprawdź co zajmuje miejsce w sysaux
+```
+SELECT occupant_name, space_usage_kbytes/1024 AS MB_USED
+FROM v$sysaux_occupants
+ORDER BY MB_USED DESC;
+```
