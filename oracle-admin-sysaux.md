@@ -19,3 +19,23 @@ SELECT occupant_name, space_usage_kbytes/1024 AS MB_USED
 FROM v$sysaux_occupants
 ORDER BY MB_USED DESC;
 ```
+
+* SM/ADVISOR - Dane z SQL Tuning Advisor, Segment Advisor itd.
+* SM/OPTSTAT - Historyczne dane statystyk zbieranych przez DBMS_STATS
+
+##### Czyszczenie SM/ADVISOR (Segment Advisor, SQL Advisor)
+```
+BEGIN
+  FOR r IN (SELECT task_name FROM dba_advisor_tasks WHERE owner = 'SYS')
+  LOOP
+    DBMS_ADVISOR.DELETE_TASK(task_name => r.task_name);
+  END LOOP;
+END;
+/
+```
+
+##### usunąć stare dane SM/OPTSTAT (historia statystyk)
+```
+EXEC DBMS_STATS.PURGE_STATS(SYSDATE - 7);  --  Usunąć dane starsze niż 7 dni
+EXEC DBMS_STATS.ALTER_STATS_HISTORY_RETENTION(7); --  Zmienić czas trzymania historii
+```
