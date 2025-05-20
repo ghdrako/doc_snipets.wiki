@@ -6,6 +6,7 @@ find /find /sciezka/do/katalogu -type f -exec du -h {} + | sort -rh | head -n 20
 find / -type f -exec du -h {} + | sort -rh | head -n 20
 find /var -type f -exec du -h {} + | sort -rh | head -n 20
 find /ora/audit/dip -type f -name "ora_audit*bin" ! -mtime +5
+find /ora/audit/dip -type f -name "ora_audit*bin" ! -mtime +5 -exec rm {} \;
 ```
 
 * `-name` case-sensitive searches
