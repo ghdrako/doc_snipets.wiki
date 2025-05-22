@@ -83,6 +83,39 @@ LOG_DATE                        JOB_NAME       STATUS
 09.03.19 13:30:01,449053 +01:00 MITP_BATCH_RUN SUCCEEDED
 ```
 
+```
+BEGIN
+    DBMS_SCHEDULER.CREATE_CHAIN(chain_name => 'BATCH_CHAIN');
+END;
+/
+
+DBMS_SCHEDULER.DEFINE_CHAIN_STEP(
+      chain_name => 'BATCH_CHAIN',
+      step_name => 'STEP_1',
+      program_name => 'BATCH_1');
+END;
+/
+BEGIN
+    DBMS_SCHEDULER.DEFINE_CHAIN_RULE(
+    chain_name => 'BATCH_CHAIN',
+      condition => '1 = 1',
+      rule_name => 'Regel_1',
+      action => 'START STEP_1');
+END;
+/
+
+BEGIN
+    DBMS_SCHEDULER.DEFINE_CHAIN_RULE(
+      chain_name => 'BATCH_CHAIN',
+      condition => 'STEP_1 COMPLETED',
+      rule_name => 'Regel_2',
+      action => 'START STEP_2');
+END;
+/
+
+
+```
+
 ### Widoki systemowe dla schedulera
 #### Informacje o zadaniach (jobs)
 Widok | Opis
