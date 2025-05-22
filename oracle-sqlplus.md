@@ -16,6 +16,30 @@ L[IST] x | Wyświetla wiersz nr x
 R[UN] lub / | Uruchamia instrukcję przechowywaną w buforze. Można do tego użyć również polecenia / 
 x | Wiersz x staje się bieżący
 
+#### Export to csv
+```
+SQL> SET COLSEP ','
+SET ECHO OFF
+SET FEEDBACK OFF
+SET TERMOUT OFF
+SET PAGESIZE 32766
+SET LINESIZE 200
+SET VERIFY OFF
+SET TERM OFF
+SET TRIMSPOOL ON
+SET HEADING OFF
+SPOOL emp.csv
+SELECT * FROM hr.employees;
+SPOOL OFF
+```
+Output
+```
+100,Steven    ,King         ,SKING                  ,515.123.4567
+```
+
+```
+$ cat emp.csv | awk '$1=$1' | sed -e 's/,\s\+/,/g' | sed -e 's/\s\+,/,/g' | awk '!a[$0]++' > emp_final.csv
+```
 
 
 
