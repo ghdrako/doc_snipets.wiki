@@ -6,6 +6,7 @@
 
 #### Standard Auditing
 * Enabled by setting the parameter `AUDIT_TRAIL` to `DB, OS, or XML`
+* When `DB` audit records are saved in SYS.AUD$
 * To configure the standard auditing option, use the AUDIT SQL statement
 * Standard Auditing Levels:
   * Statement
