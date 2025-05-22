@@ -26,6 +26,21 @@ END;
 ```
 
 ```
+CREATE TABLE mitp.log_table(
+  log_date DATE, 
+  log_msg VARCHAR2(200)
+);
+
+GRANT SCHEDULER_ADMIN TO mitp;
+
+CREATE OR REPLACE PROCEDURE mitp.run_batch
+AS
+BEGIN 
+  INSERT INTO log_table VALUES (sysdate, 'Batch Run erfolgreich ausgeführt');
+  COMMIT;
+END;
+/
+
 BEGIN
     DBMS_SCHEDULER.CREATE_JOB (
      job_name           =>  'MITP_Batch_Run',
@@ -48,9 +63,24 @@ BEGIN
 END;
  /
 
+SELECT job_name,state,run_count FROM user_scheduler_jobs;
 JOB_NAME                       STATE            RUN_COUNT
 ------------------------------ --------------- ----------
 MITP_BATCH_RUN                 SCHEDULED                0
+
+SELECT job_name,state,next_run_date FROM user_scheduler_jobs;
+JOB_NAME       STATE           NEXT_RUN_DATE
+-------------- --------------- -----------------------------
+MITP_BATCH_RUN SCHEDULED       12.03.14 13:30:00,000000 +01:00
+
+BEGIN
+  DBMS_SCHEDULER.DISABLE('MITP_Batch_Run');
+END;
+/
+SELECT log_date,job_name,status FROM user_scheduler_job_log;
+LOG_DATE                        JOB_NAME       STATUS
+------------------------------- -------------- ---------
+09.03.19 13:30:01,449053 +01:00 MITP_BATCH_RUN SUCCEEDED
 ```
 
 ### Widoki systemowe dla schedulera
