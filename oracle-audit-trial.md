@@ -1,3 +1,70 @@
+#### Oracle Database Auditing Types
+* Standard auditing (traditional)
+* Unified Auditing
+* Fine-grained auditing FGA
+* Triggers
+
+#### Standard Auditing
+* Enabled by setting the parameter `AUDIT_TRAIL` to `DB, OS, or XML`
+* To configure the standard auditing option, use the AUDIT SQL statement
+* Standard Auditing Levels:
+  * Statement
+  * Privilege
+  * Object
+  * Network
+![obraz](https://github.com/user-attachments/assets/2c335c09-81f9-4d83-9408-7f27b3c7016b)
+
+#### Unified Audit
+* Introduced in 12c to provide a full set of enhanced auditing features
+* Audit trail is captured from multiple sources
+* By default, databases operate in mixed mode
+* You can create named audit policies
+* If possible, use it and do not use the standard audit
+* You still must learn standard audit
+![obraz](https://github.com/user-attachments/assets/7118a6d9-c008-4e31-930c-183120d80a5f)
+
+#### Fine-grained Auditing FGA
+* Fine-grained auditing enables you to create policies that define specific conditions (could be content based) that must take place for the audit to occur
+• Can be linked to one or more columns in a table or view
+• May execute a procedure when an audit entry is produced
+• Audits SELECT, INSERT, UPDATE, DELETE, and MERGE
+• Is administered with the DBMS_FGA package
+```
+DBMS_FGA.ADD_POLICY (
+OBJECT_SCHEMA => 'HR',
+OBJECT_NAME => 'EMPLOYEES',
+POLICY_NAME => 'AUDIT_SALES_SALARY',
+AUDIT_CONDITION => 'DEPARTMENT_ID=30',
+AUDIT_COLUMN => 'SALARY,COMMISSION_PCT',
+HANDLER_SCHEMA => 'SECURE',
+...
+```
+#### Auditing Using Triggers (Value-Based)
+* Table triggers create an audit row which could contain the new and old values
+* Must be written manually by a DBA or developer
+* Could introduce performance impact
+```
+CREATE OR REPLACE TRIGGER sysaudit.hrsalary_audit
+AFTER UPDATE OF salary ON hr.employees
+REFERENCING NEW AS NEW OLD AS OLD FOR EACH ROW
+BEGIN
+IF :OLD.SALARY != :NEW.SALARY THEN
+INSERT INTO sysaudit.AUDIT_EMPLOYEES
+VALUES (SYS_CONTEXT('USERENV','OS_USER'), SYSDATE,
+SYS_CONTEXT('USERENV','IP_ADDRESS'),
+:NEW.EMPLOYEE_ID || ' SALARY CHANGED FROM '||:OLD.SALARY||
+' TO '||:NEW.SALARY);
+END IF;
+END;
+```
+
+#### Auditing Modes (Standard and Unified Auditing):
+* Mixed Mode: traditional and unified auditing are supported.
+* Enabled Unified Auditing: pure unified audit mode
+* Standard Auditing only: the unified auditing is disabled
+
+
+
 ### Typy audit trail w Oracle
 parametr AUDIT_TRAIL
 * NONE - audyt wylaczony
