@@ -25,6 +25,34 @@ BEGIN
 END;
 ```
 
+```
+BEGIN
+    DBMS_SCHEDULER.CREATE_JOB (
+     job_name           =>  'MITP_Batch_Run',
+     job_type           =>  'STORED_PROCEDURE',
+     job_action         =>  'run_batch',
+     start_date         =>  '09.03.14 13:30:00 +01:00',
+     repeat_interval    =>  'FREQ=DAILY;INTERVAL=3',
+     auto_drop          =>   FALSE,
+     comments           =>  'MITP Batch Job');
+END;
+/
+SELECT job_name,state,run_count FROM user_scheduler_jobs;
+JOB_NAME                       STATE            RUN_COUNT
+------------------------------ --------------- ----------
+MITP_BATCH_RUN                 DISABLED
+
+
+BEGIN
+    DBMS_SCHEDULER.ENABLE('MITP_Batch_Run');
+END;
+ /
+
+JOB_NAME                       STATE            RUN_COUNT
+------------------------------ --------------- ----------
+MITP_BATCH_RUN                 SCHEDULED                0
+```
+
 ### Widoki systemowe dla schedulera
 #### Informacje o zadaniach (jobs)
 Widok | Opis
