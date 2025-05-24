@@ -5,7 +5,10 @@ startap restrict mount;
 drop database;
 ```
 
-#### Create databse
+### Create databse
+
+##### dbca
+* https://docs.oracle.com/en/database/oracle/oracle-database/21/multi/dbca-command.html#GUID-0A94814D-032B-4F6A-8B54-A35223A1E3EF
 ```
 dbca -silent \
   -createDatabase \
@@ -19,13 +22,36 @@ dbca -silent \
   -systemPassword Oracle \
   -createAsContainerDatabase false \
   -databaseType MULTIPURPOSE \
-  -automaticMemoryManagement false \
+  -memoryMgmtType auto_sga \
   -memoryPercentage 30 \
   -storageType FS \
   -datafileDestination /u01/app/oracle/oradata \
   -redoLogFileSize 50 \
   -emConfiguration NONE
 ```
+
+```
+$ dbca -silent -createDatabase \
+ -templateName General_Purpose.dbc \
+ -gdbname cdb3 -sid cdb3 -responseFile NO_VALUE \
+ -characterSet AL32UTF8 \
+ -sysPassword OraPasswd1 \
+ -systemPassword OraPasswd1 \
+ -createAsContainerDatabase true \
+ -numberOfPDBs 1 \
+ -pdbName pdb3 \
+ -pdbAdminPassword OraPasswd1 \
+ -databaseType MULTIPURPOSE \
+ -memoryMgmtType auto_sga \
+ -totalMemory 1536 \
+ -storageType FS \
+ -datafileDestination "/u01/app/oracle/oradata/" \
+ -redoLogFileSize 50 \
+ -emConfiguration NONE \
+ -ignorePreReqs
+
+```
+
 
 ```
 dbca -createDatabase \
