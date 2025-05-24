@@ -1,0 +1,15 @@
+wal2json has several limitations when used with PostgreSQL, primarily related to its processing of large transactions and the nature of logical decoding. Here's a breakdown:
+1. Large Transactions:
+  * Memory Limit:     wal2json, by default, processes entire transactions at once. If a transaction is larger than 1 GB (or the configured memory limit), it can lead to out-of-memory errors, according to PostgreSQL. 
+  * Chunking: To address this, wal2json offers the write-in-chunks option. However, this option results in a non-well-formed JSON output, requiring clients to handle parsing and stitching together the chunks. 
+  * Performance Degradation: Very large transactions can also cause wal2json performance to degrade significantly, with throughput decreasing as the number of changes processed increases, [according to GitHub](https://github.com/eulerto/wal2json/issues/133). 
+
+2. Logical Decoding Restrictions:
+  * Excluded Operations: Logical decoding, which wal2json relies on, has limitations regarding what it replicates, including schema/DDL changes, sequences, TRUNCATE statements, and Large Objects, [according to IBM](https://cloud.ibm.com/docs/databases-for-postgresql?topic=databases-for-postgresql-wal2json). 
+  * TOAST Columns: Logical decoding may not include unchanged TOAST columns (e.g., long text fields) for performance reasons. 
+  * Overhead: Enabling wal_level to logical to use wal2json increases the size of WAL files, potentially requiring more disk space. 
+
+3. Other Considerations:
+  * HA Switchover:   During a controlled HA switchover, it's possible for replication events to be delivered multiple times. Downstream applications must be able to handle this. 
+  * Replication Slots: Creating logical replication slots and not having consumers consume the changes can lead to disk space exhaustion as PostgreSQL continues to collect WAL logs. 
+  * Monitoring: It's crucial to monitor replication slots to ensure they are not consuming excessive disk space and to check if there are active consumers.
