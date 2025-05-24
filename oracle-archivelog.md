@@ -8,7 +8,7 @@ ALTER DATABASE ARCHIVELOG;
 ALTER SYSTEM SET LOG_ARCHIVE_DEST_1='LOCATION=/u01/app/oracle/oradata/DBNAME/archivelog'; -- skonfiguruj katalog do archiwizacji
 ALTER DATABASE OPEN;
 ARCHIVE LOG LIST; -- powinno byc -> Database log mode: Archive Mode
-ALTER SYSTEM SET LOG_ARCHIVE_FORMAT='arc_%t_%s.arc' SCOPE=SPFILE; -- opcjonalnie trzeba wykonac shutdown bazy aby zadzialalo
+ALTER SYSTEM SET LOG_ARCHIVE_FORMAT='arc_%t_%s_%r.arc' SCOPE=SPFILE; -- opcjonalnie trzeba wykonac shutdown bazy aby zadzialalo
 ```
 #### Wymuszenie przelaczenia
 ```
