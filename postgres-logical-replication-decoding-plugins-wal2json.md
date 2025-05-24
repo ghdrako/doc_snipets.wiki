@@ -1,7 +1,7 @@
 wal2json has several limitations when used with PostgreSQL, primarily related to its processing of large transactions and the nature of logical decoding. Here's a breakdown:
 1. Large Transactions:
   * Memory Limit:     wal2json, by default, **processes entire transactions at once**. **If a transaction is larger than 1 GB (or the configured memory limit), it can lead to out-of-memory errors, according to PostgreSQL.** 
-  * Chunking: To address this, wal2json offers the write-in-chunks option. However, this option results in a non-well-formed JSON output, requiring clients to handle parsing and stitching together the chunks. 
+  * Chunking: To address this, wal2json offers the **write-in-chunks option**. However, this option results in a non-well-formed JSON output, requiring clients to handle parsing and stitching together the chunks. 
   * Performance Degradation: Very large transactions can also cause wal2json performance to degrade significantly, with throughput decreasing as the number of changes processed increases, [according to GitHub](https://github.com/eulerto/wal2json/issues/133). 
 
 2. Logical Decoding Restrictions:
