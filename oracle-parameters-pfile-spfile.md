@@ -13,6 +13,12 @@ Oracle domyślnie próbuje uruchomić bazę danych z spfile, a jeśli go nie zna
 ```
 SHOW PARAMETER spfile;  -- jesli pusta wartosc instancja zostala uruchomiona z PFile
 ```
+```
+STARTUP;
+```
+1. Szuka: `$ORACLE_HOME/dbs/spfile<SID>.ora`
+2. Jeśli nie znajdzie → szuka: `$ORACLE_HOME/dbs/init<SID>.ora`
+```
 
 Wyświetl niestandardowe i przestarzałe parametry
 ```
