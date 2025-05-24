@@ -14,6 +14,7 @@ dbca -silent \
   -sid noCBM \
   -responseFile NO_VALUE \
   -characterSet AL32UTF8 \
+  -nationalCharacterSet=AL16UTF16
   -sysPassword Oracle \
   -systemPassword Oracle \
   -createAsContainerDatabase false \
@@ -57,3 +58,46 @@ totalMemory=1536
 # Some init.ora parameters - disable auditing to save space, enable FS optimizations
 initParams=audit_trail=none,audit_sys_operations=false,filesystemio_options=setall,commit_logging=batch,commit_wait=nowait
 ```
+
+#### Manula (sqlplus)
+```
+export ORACLE_SID=noCBM
+sqlplus / as sysdba
+
+STARTUP NOMOUNT;
+```
+```
+CREATE DATABASE noCBM
+   USER SYS IDENTIFIED BY Oracle123
+   USER SYSTEM IDENTIFIED BY Oracle123
+   LOGFILE GROUP 1 ('/u01/app/oracle/oradata/noCBM/redo01.log') SIZE 50M,
+           GROUP 2 ('/u01/app/oracle/oradata/noCBM/redo02.log') SIZE 50M
+   MAXLOGFILES 5
+   MAXLOGMEMBERS 5
+   MAXDATAFILES 100
+   CHARACTER SET AL32UTF8
+   NATIONAL CHARACTER SET AL16UTF16
+   DATAFILE '/u01/app/oracle/oradata/noCBM/system01.dbf' SIZE 700M REUSE
+   SYSAUX DATAFILE '/u01/app/oracle/oradata/noCBM/sysaux01.dbf' SIZE 550M REUSE
+   DEFAULT TABLESPACE users
+      DATAFILE '/u01/app/oracle/oradata/noCBM/users01.dbf' SIZE 200M REUSE
+   UNDO TABLESPACE undotbs1
+      DATAFILE '/u01/app/oracle/oradata/noCBM/undotbs01.dbf' SIZE 200M REUSE
+   DEFAULT TEMPORARY TABLESPACE temp
+      TEMPFILE '/u01/app/oracle/oradata/noCBM/temp01.dbf' SIZE 100M REUSE;
+```
+Uruchom skrypty inicjalizujące katalogi:
+```
+@?/rdbms/admin/catalog.sql
+@?/rdbms/admin/catproc.sql
+@?/sqlplus/admin/pupbld.sql
+```
+weryfikacja
+```
+SELECT name FROM v$database;
+```
+Dodaj do pliku oratab (Linux):
+```
+noCBM:/u01/app/oracle/product/19.0.0/dbhome_1:Y
+```
+
