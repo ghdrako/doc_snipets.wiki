@@ -9,6 +9,7 @@ CREATE SPFILE FROM PFILE;
 CREATE PFILE FROM SPFILE;
 STARTUP PFILE='/u01/app/oracle/product/19/dbs/initorcl.ora'
 ```
+Oracle domyślnie próbuje uruchomić bazę danych z spfile, a jeśli go nie znajdzie, sięga po pfile (init.ora).
 
 Wyświetl niestandardowe i przestarzałe parametry
 ```
