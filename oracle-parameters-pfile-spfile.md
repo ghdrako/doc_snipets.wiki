@@ -1,3 +1,14 @@
+Default location
+```
+$ORACLE_HOME/dbs
+```
+
+```
+CREATE SPFILE='/u01/app/oracle/product/19/dbs/spfileorcl.ora' FROM PFILE='/u01/app/oracle/product/19/dbs/pfileorcl.ora';
+CREATE SPFILE FROM PFILE;
+CREATE PFILE FROM SPFILE;
+STARTUP PFILE='/u01/app/oracle/product/19/dbs/initorcl.ora'
+```
 
 Wyświetl niestandardowe i przestarzałe parametry
 ```
@@ -15,7 +26,7 @@ select value from v$parameter where name = 'db_block_size';
 
 show parameter db_block_s
 ```
-SHOW PARAMETER adds % to the front and back.
+`SHOW PARAMETER` adds % to the front and back.
 
 “Normal” accounts are not granted access to the V$ performance views by default. 
 You’ll have to grant select on V$PARAMETER to SCOTT.
