@@ -42,7 +42,13 @@ Normally, the remote replication slot is created automatically when the subscrip
 
 Replication slots provide an automated way to ensure that the primary does not remove WAL segments until they have been received by all standbys.
 
+If you create a logical replication slot, and **a consumer is not connected and consuming the changes, you run the risk of running your deployment out of disk space**. The replication slot tells PostgreSQL to keep all the transaction logs that have the changes that the consumer needs. If nothing is consuming those changes, PostgreSQL continues collecting them until it is out of disk space.
+You can check how much disk space is being used by a specific replication slot and whether that replication slot has an active consumer. 
+```
+SELECT slot_name, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(),restart_lsn)) AS lag, active from pg_replication_slots WHERE slot_type='logical';
+```
 
+Setting wal_level to logical increases the size of the WAL files because PostgreSQL needs more data to accomplish logical decoding.
 
 
 Logical decoding outputs data changes as a stream. That stream is called a [logical replication slot](https://www.postgresql.org/docs/current/logicaldecoding-explanation.html#LOGICALDECODING-REPLICATION-SLOTS).
