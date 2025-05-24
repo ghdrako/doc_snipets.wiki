@@ -25,3 +25,10 @@ dbca -silent \
   -redoLogFileSize 50 \
   -emConfiguration NONE
 ```
+
+```
+dbca -createDatabase -silent -responseFile /media/sf_staging/oradb-noncdb.rsp
+-dbOptions
+JSERVER:true,DV:false,APEX:false,OMS:false,SPATIAL:false,IMEDIA:false,ORACLE_
+TEXT:false,CWMLITE:false -sampleSchema true
+```
