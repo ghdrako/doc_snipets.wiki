@@ -13,3 +13,7 @@ wal2json has several limitations when used with PostgreSQL, primarily related to
   * HA Switchover:   During a controlled HA switchover, it's possible for replication events to be delivered multiple times. Downstream applications must be able to handle this. 
   * Replication Slots: Creating logical replication slots and not having consumers consume the changes can lead to disk space exhaustion as PostgreSQL continues to collect WAL logs. 
   * Monitoring: It's crucial to monitor replication slots to ensure they are not consuming excessive disk space and to check if there are active consumers.
+
+
+
+format 1 writes the entire transaction to a single buffer, and that buffer has a 1 GB limit. This limitation can cause issues with large transactions, potentially leading to errors or slow performance.
