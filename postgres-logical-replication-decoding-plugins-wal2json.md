@@ -51,6 +51,7 @@ SELECT * FROM pg_logical_slot_get_changes('test_slot', NULL, NULL, 'format-versi
 ```
 
 ```
+-- inserted 2 rows
 INSERT INTO inventory (product_name, quantity) VALUES
     ('Widget D', 200),
     ('Gizmo E', 75);
