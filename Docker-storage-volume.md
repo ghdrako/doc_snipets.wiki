@@ -59,6 +59,9 @@ This might be fine for a single machine deployment, but production deployments t
 ### Docker Volumes (Zarządzane wolumeny)
 Wolumeny Dockera są lepszym rozwiązaniem dla przechowywania danych, ponieważ są zarządzane przez Dockera i mogą być współdzielone między kontenerami.
 
+When you create a named volume, Docker automatically manages its lifecycle, ensuring the data persists even if the container is removed. This is especially 
+useful when updating or replacing containers without losing critical data.
+
 Docker Volumes are similar to bind mounts in some regards: each persists data outside the container’s union filesystem. The differences lie in capabilities and management. While bind mounts are directories on the host filesystem, Docker Volumes are Docker objects and must be created ahead of time,5 adding a step to container creation. The default location for Docker Volumes is the host’s private /var/lib/docker area. Using the /var/lib/docker for storage was one of the indictments against union filesystems, though! If volumes use this location, we’re back in the same boat, putting data in a limited destination! But that’s merely the default location. We have the opportunity to create volumes on the local filesystem, just like bind mounts. Volumes can also reference storage beyond the reach of binds, including Object Storage buckets on cloud sources.
 
  Docker Volumes are objects in the Docker environment, managed through the Docker CLI, primarily the docker volume command.
@@ -173,6 +176,16 @@ docker volume ls # wyswietlenie wolumenow dostepnych
 For windows convert C: -> //c/
 docker run -it -v //d/projects/docker/flask/app:/app python:alpine sh
 ````
+
+Create volume (named volume)
+```
+docker run -v postgres-data:/var/lib/postgresql/data postgres:15
+```
+Named volumes also support **data sharing between multiple containers**. You can attach the same named volume to different containers, enabling seamless data communication and consistency across your application’s components.
+```
+ docker run -v postgres-data:/pgdata alpine ls /pgdata
+```
+
 Instead of specifying a volume with the -v flag, it's possible to specify it as an 
 instruction in the Dockerfile, as in the following example:
 ```
