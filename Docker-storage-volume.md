@@ -6,6 +6,20 @@ Docker offers various strategies to persist the data outside image.
 * Bind mounts
 * Volumes
 
+* Volumes (aka named volumes): These volumes provide user-defined and identifiable storage for data. Docker manages them and offers data persistence even when containers are removed or replaced. Named volumes are well-suited for long-term data storage and sharing between multiple containers, ensuring data consistency across your application.
+* Host Bind Mounts: Host bind mounts directly link a directory on the host 
+machine to the container. This type of volume allows seamless sharing 
+of files between the host and container, enabling quick development 
+iterations and real-time updates. Host bind mounts are advantageous 
+during development and debugging, offering access to the host’s file 
+system features.
+* tmpfs (aka Anonymous Volumes): Docker automatically creates 
+Anonymous volumes during container startup and has randomly 
+assigned identifiers. They are perfect for temporary data storage within 
+the container’s lifecycle. Anonymous volumes are ideal when data 
+persistence is needed only during the container’s runtime and don’t 
+require long-term retention or sharing.
+
 ### tmpfs Mounts
 Docker supports two types of mounts that are specific to the operating system used by the host system: 
 * tmpfs (or “temporary filesystem”) - are available when running Docker on Linux
