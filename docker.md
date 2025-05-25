@@ -1,5 +1,28 @@
 ## Docker
 
+### Architecture
+![obraz](https://github.com/user-attachments/assets/7bcc1858-8f0b-4ba0-ad2c-605a80ec9134)
+ Two fundamental concepts drive Docker’s containerization: namespace and chroot.
+* Docker uses namespaces to create separate spaces for processes, network interfaces, mount points, and more. This isolation ensures that each container operates independently, with its process space, network setup, and filesystem view.
+*  Chroot enables Docker to change the root directory of a process, effectively isolating it from the rest of the filesystem.
+* cgroups -  utilizes control groups (cgroups) for resource management, capabilities for fine-grained permissions, and creates a secure runtime environment.
+```
+ # source: https://btholt.github.io/complete-intro-to-containers/namespaces
+ # First, installing the prerequisites
+ apt-get update -y 
+apt-get install debootstrap -y 
+debootstrap --variant=minbase bionic /better-root 
+# Head into the new namespace’d, chroot’ed environment 
+unshare --mount --uts --ipc --net --pid --fork --user --map-root-user 
+chroot /better-root bash # this also chroot’s for us 
+mount -t proc none /proc # process namespace 
+mount -t sysfs none /sys # filesystem 
+mount -t tmpfs none /tmp # filesystem
+```
+
+
+
+### Commands
 In Docker, there are two sets of commands: the old and the new. 
 * **The old or the legacy set** is only two levels. The first level is docker, and the second one is the subcommand, as ```docker pull <image name>```.
 * **The new and standard one** is three levels. The first level is docker, the second is the object, and the third is the subcommand. Images, containers, networks, nodes, and volumes are examples of Docker objects. In this case, the command to pull an image is ```docker image pull <image name>```
