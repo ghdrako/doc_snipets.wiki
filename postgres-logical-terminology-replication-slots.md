@@ -52,7 +52,10 @@ To find replication slots that are not connected to any consumer in PostgreSQL. 
 ```
 SELECT * FROM pg_replication_slots WHERE active = false;
 ```
-
+To drop not using slot:
+```
+SELECT 'stop' FROM pg_drop_replication_slot('test_slot');
+```
 Setting wal_level to logical increases the size of the WAL files because PostgreSQL needs more data to accomplish logical decoding.
 
 
