@@ -1,3 +1,6 @@
+* https://neon.tech/docs/extensions/wal2json
+* [wal2json GitHub Repository](https://github.com/eulerto/wal2json)
+
 creates a replication slot named test_slot using the wal2json plugin.
 ```
 SELECT 'start' FROM pg_create_logical_replication_slot('test_slot', 'wal2json');
