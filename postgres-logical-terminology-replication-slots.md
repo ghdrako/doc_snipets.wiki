@@ -47,6 +47,11 @@ You can check how much disk space is being used by a specific replication slot a
 ```
 SELECT slot_name, pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(),restart_lsn)) AS lag, active from pg_replication_slots WHERE slot_type='logical';
 ```
+To find replication slots that are not connected to any consumer in PostgreSQL. If a slot's active status is false, it indicates that no consumer is currently using that slot. 
+
+```
+SELECT * FROM pg_replication_slots WHERE active = false;
+```
 
 Setting wal_level to logical increases the size of the WAL files because PostgreSQL needs more data to accomplish logical decoding.
 
