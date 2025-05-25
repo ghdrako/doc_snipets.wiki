@@ -75,12 +75,32 @@ SELECT * FROM pg_logical_slot_get_changes('test_slot', NULL, NULL, 'pretty-print
 lsn    | xid  |                                                                                                                                                                  data
 -----------+------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
  0/24F18D8 | 3078 | {"action":"B"}
+
  0/24F1940 | 3078 | {"action":"I","schema":"public","table":"inventory","columns":[{"name":"id","type":"integer","value":8},{"name":"product_name","type":"character varying(100)","value":"Widget D"},{"name":"quantity","type":"integer","value":200},{"name":"last_updated","type":"timestamp without time zone","value":"2024-07-30 10:27:45.428407"}]}
- 0/24F1A48 | 3078 | {"action":"I","schema":"public","table":"inventory","columns":[{"name":"id","type":"integer","value":9},{"name":"product_name","type":"character varying(100)","value":"Gizmo E"},{"name":"quantity","type":"integer","value":75},{"name":"last_updated","type":"timestamp without time zone","value":"2024-07-30 10:27:45.428407"}]}
+ 
+0/24F1A48 | 3078 | {"action":"I","schema":"public","table":"inventory","columns":[{"name":"id","type":"integer","value":9},{"name":"product_name","type":"character varying(100)","value":"Gizmo E"},{"name":"quantity","type":"integer","value":75},{"name":"last_updated","type":"timestamp without time zone","value":"2024-07-30 10:27:45.428407"}]}
+
  0/24F1B10 | 3078 | {"action":"C"}
 (4 rows)
 ```
 
+Version 2 is more granular and allows for processing changes on a row-by-row basis. B - begin C - commit I - insert In wersion 1 this will be single json per transaction contains both inserts
+
+Version 1:
+* Outputs a single JSON object per transaction.
+* Includes all new and old tuples within that JSON object.
+* Useful when processing entire transactions as atomic units.
+
+Version 2:
+* Outputs a JSON object for each tuple (row).
+* Includes optional JSON objects for the beginning and end of each transaction.
+* More granular, allowing for row-by-row processing of changes. 
+
+Version 2 can enable faster decoding and shorter peak slot size duration in some cases.
+
+
+
+#### REPLICA IDENTITY
 REPLICA IDENTITY is a table property that determines what information is written to the WAL when a row is updated or deleted. This property is crucial for wal2json when working with tables that don't have a primary key.
 
 REPLICA IDENTITY has four possible settings:
