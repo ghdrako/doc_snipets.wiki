@@ -1,3 +1,9 @@
+creates a replication slot named test_slot using the wal2json plugin.
+```
+SELECT 'start' FROM pg_create_logical_replication_slot('test_slot', 'wal2json');
+```
+
+
 To test the plug-in run `pg_recvlogical` from the command-line. The command is available with an installation of PostgreSQL. Use the host and port from your deployment, and the database and slot name you created through the API,
 ```
 PGSSLMODE=require pg_recvlogical -d <DATABASE NAME> -U repl -h <HOST> -p <PORT> --slot <SLOT NAME> --start -o pretty-print=1 -f -
