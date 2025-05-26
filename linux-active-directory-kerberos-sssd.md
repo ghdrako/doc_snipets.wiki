@@ -8,8 +8,15 @@ Uslugi
 * Kerberos
 * IPA (FreeIPA)
 
-
-
+Do czego służy SSSD?
+* Logowanie użytkowników z domeny-  Pozwala użytkownikom z AD/LDAP logować się do systemu Linux, np. przez SSH.
+* Cache użytkowników i grup
+  * Umożliwia logowanie użytkowników nawet w trybie offline.
+  * Przechowuje dane z serwera tożsamości (np. AD), więc nie trzeba za każdym razem odpytywać domeny.
+* Zarządzanie uprawnieniami (PAM, NSS)
+  * Integruje się z mechanizmami uwierzytelniania i rozpoznawania użytkowników systemu (PAM, NSS).
+* Obsługa polityk logowania
+  * Można ograniczyć dostęp tylko dla określonych użytkowników lub grup (realm permit, realm deny).
 
 
 dolaczenie maszyny do domeny
@@ -70,4 +77,6 @@ służy do sprawdzenia informacji o grupie systemowej lub domenowej (np. z Activ
 Szuka grupy UXmiddle w:
 * lokalnych plikach systemowych (np. /etc/group)
 * zewnętrznych źródłach tożsamości (np. LDAP, AD), jeśli są skonfigurowane przez SSSD
+
+sssd.conf
 
