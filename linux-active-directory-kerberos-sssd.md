@@ -2,6 +2,15 @@ Uslugi
 * realmd
 * sssd - klent
 
+#### SSSD (System Security Services Daemon) to usługa w systemach Linux, która umożliwia uwierzytelnianie i zarządzanie tożsamością użytkowników z zewnętrznych źródeł, takich jak:
+* Active Directory (AD)
+* LDAP
+* Kerberos
+* IPA (FreeIPA)
+
+
+
+
 
 dolaczenie maszyny do domeny
 ```
