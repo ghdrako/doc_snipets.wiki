@@ -2,6 +2,17 @@
 * http://selinuxproject.org/page/Main_Page
 * https://students.mimuw.edu.pl/SO/Projekt05-06/temat5-g4/selinux.html
 
+
+wylaczenie tymczasowe SELinux
+```
+setenforce 0
+```
+`setenforce 0` — ustawia SELinux w tryb permissive, co oznacza:
+* Działania, które byłyby zablokowane w trybie enforcing, teraz są dozwolone.
+* Zamiast blokować, SELinux tylko loguje naruszenia.
+To polecenie nie przetrwa restartu. Po restarcie systemu SELinux znów będzie działał zgodnie z ustawieniem w pliku konfiguracyjnym (/etc/selinux/config).
+
+
 ### selinux
 SELinux jest implementacją kilku modeli polityk bezpieczeństwa m.in.:
 * Mandatory Access Control (MAC) – model ochrony i zabezpieczania procesów, danych i urządzeń systemowych przed szkodliwym nadużyciem lub wykorzystaniem. MAC rozszerza model DAC, który jest aktualnie używany jako podstawowy model bezpieczeństwa w Linuksie
