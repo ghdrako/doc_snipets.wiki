@@ -12,6 +12,19 @@ setenforce 0
 * Zamiast blokować, SELinux tylko loguje naruszenia.
 To polecenie nie przetrwa restartu. Po restarcie systemu SELinux znów będzie działał zgodnie z ustawieniem w pliku konfiguracyjnym (/etc/selinux/config).
 
+wylaczenie na stale selinux
+wyłączyć SELinux na stałe:
+```
+sudo nano /etc/selinux/config
+```
+```
+SELINUX=enforcing
+```
+na:
+```
+SELINUX=permissive   # lub disabled, jeśli chcesz całkowicie wyłączyć SELinux
+```
+Zapisz plik i zrestartuj system.
 
 ### selinux
 SELinux jest implementacją kilku modeli polityk bezpieczeństwa m.in.:
