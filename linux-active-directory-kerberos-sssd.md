@@ -51,3 +51,5 @@ realm permit user@domain
 ```
 
 ```
+sss_cache -E; systemctl stop sssd; rm -rf /var/lib/sss/db/* ; systemctl start sssd; systemctl status sssd
+```
