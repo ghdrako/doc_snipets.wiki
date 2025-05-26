@@ -14,3 +14,7 @@ http://<host>:<port>/host-manager/html
 http://<host>:<port>/docs
 http://<host>:<port>/examples
 ```
+Location in rpm instalation:
+```
+cd /usr/share/tomcat/
+```
