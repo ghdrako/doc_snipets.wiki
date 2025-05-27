@@ -51,11 +51,12 @@ WHERE grantee IN (
 ORDER BY grantee;
 ```
 
-
+```
 SELECT grantee, granted_role, admin_option
 FROM dba_sys_privs
 WHERE grantee IN (
     SELECT role FROM dba_roles
     WHERE ORACLE_MAINTAINED = 'N'
 )
-  7  ORDER BY role;
+ORDER BY role;
+```
