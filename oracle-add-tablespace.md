@@ -39,20 +39,17 @@ DIP_DATA        /ora/oradata/dip/dip_data08.dbf           3200        128       
 
 8 rows selected.
 
-
-
-```
-```
-SELECT tablespace_name,
-       SUM(bytes)/1024/1024 AS free_space_mb
-FROM dba_free_space
-WHERE tablespace_name = 'DIP_DATA'
-GROUP BY tablespace_name;
 ```
 
-Jeśli ostatni plik danych osiągnął MAXSIZE, dodaj nowy plik uzywajac parametrow ostatniego pliku
+Jeśli ostatni plik danych osiągnął MAXSIZE, czyli SIZE_MB=MAXSIZE dodaj nowy plik używając parametrów ostatniego pliku
 
-3. Dodanie nowego pliku
+3. Weryfikacja miejsca w filesystemie
+Na postawie katalogu z plikami danych zidentyfikować system plików i sprawdzić czy wystarczy miejsca aby plik się mógł rozszerzyć
+```
+df -h  /ora/oradata/dip
+```
+
+4. Dodanie nowego pliku
 Format polecenia
 ```
 alter tablespace data add datafile '<FILE_NAME z inkrenenowanym nr pliku>' size <NEXT_MB>m autoextend on next <NEXT_MB>m maxsize <MAX_SIZE_MB>m;
@@ -61,3 +58,4 @@ Przykładowo jak plik data06.dbf sie wypełni dodajemy kolejny
 ```
 alter tablespace data add datafile '/ora/oradata/dip/data07.dbf' size 128m autoextend on next 128m maxsize 32765m;
 ```
+
