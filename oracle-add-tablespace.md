@@ -43,9 +43,9 @@ DIP_DATA        /ora/oradata/dip/dip_data08.dbf           3200        128       
 
 ```
 
-Jeśli ostatni plik danych osiągnął MAXSIZE, czyli SIZE_MB=MAXSIZE dodaj nowy plik używając parametrów ostatniego pliku
+Brak miejsca oznacza ze ostatni plik danych osiągnął `MAXSIZE`, czyli `SIZE_MB=MAXSIZE`. 
 
-3. Weryfikacja miejsca w filesystemie
+3. Weryfikacja miejsca w systemie plików
 Na postawie katalogu z plikami danych zidentyfikować system plików i sprawdzić czy wystarczy miejsca aby plik się mógł rozszerzyć
 ```
 df -h  /ora/oradata/dip
@@ -61,7 +61,7 @@ alter tablespace data
   next <NEXT_MB>m 
   maxsize <MAX_SIZE_MB>m;
 ```
-Przykładowo jak plik data06.dbf sie wypełni dodajemy kolejny
+Przykładowo jak plik `data06.dbf` sie wypełni dodajemy kolejny
 ```
 alter tablespace 
   data add datafile '/ora/oradata/dip/data07.dbf' 
@@ -70,4 +70,4 @@ alter tablespace
   next 128m 
   maxsize 32765m;
 ```
-
+5. Weryfikacja dodania pliku zapytaniem z pkt. 2
