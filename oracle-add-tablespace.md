@@ -52,10 +52,20 @@ df -h  /ora/oradata/dip
 4. Dodanie nowego pliku
 Format polecenia
 ```
-alter tablespace data add datafile '<FILE_NAME z inkrenenowanym nr pliku>' size <NEXT_MB>m autoextend on next <NEXT_MB>m maxsize <MAX_SIZE_MB>m;
+alter tablespace data 
+  add datafile '<FILE_NAME z inkrenenowanym nr pliku>' 
+  size <NEXT_MB>m 
+  autoextend on 
+  next <NEXT_MB>m 
+  maxsize <MAX_SIZE_MB>m;
 ```
 Przykładowo jak plik data06.dbf sie wypełni dodajemy kolejny
 ```
-alter tablespace data add datafile '/ora/oradata/dip/data07.dbf' size 128m autoextend on next 128m maxsize 32765m;
+alter tablespace 
+  data add datafile '/ora/oradata/dip/data07.dbf' 
+  size 128m 
+  autoextend on 
+  next 128m 
+  maxsize 32765m;
 ```
 
