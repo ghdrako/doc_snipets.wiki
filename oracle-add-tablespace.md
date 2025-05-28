@@ -5,7 +5,7 @@
 ORA-01653: unable to extend table DIPOCKET.CLICALL_2025 by 8192 in tablespace DIP_DATA
 ```
 
-2. Sprawdź wolne miejsce w tablespace
+2. Sprawdź wolne miejsce w tablespace DIP_DATA
 ```
 SET LINESIZE 200
 SET PAGESIZE 100
