@@ -1,3 +1,5 @@
+### Dodanie pliku do przestrzeni tabel
+
 1. Zidentyfikuj problematyczną przestrzeń tabel (tablespace)
 ```
 ORA-01653: unable to extend table DIPOCKET.CLICALL_2025 by 8192 in tablespace DIP_DATA
