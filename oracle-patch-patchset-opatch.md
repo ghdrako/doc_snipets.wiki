@@ -66,3 +66,71 @@ cd $ORACLE_HOME/OPatch
 ./datapatch -verbose
 ./datapatch -sanity_checks
 ```
+
+#### Out-of-Place Patching (OOP) 
+W Oracle polega na:
+* instalacji patcha w nowym katalogu ORACLE_HOME (obok starego),
+* a następnie przepięciu binariów (czyli zmiany ORACLE_HOME, tzw. „switch home”),
+* bez nadpisywania aktualnego środowiska.
+
+To podejście jest szczególnie bezpieczne i zalecane przez Oracle dla systemów produkcyjnych – minimalizuje czas niedostępności i pozwala na szybki rollback (powrót do starego katalogu).
+
+1. Sprawdź aktualne środowisko
+```
+echo $ORACLE_HOME
+echo $ORACLE_SID
+```
+2. Skopiuj istniejący ORACLE_HOME
+```
+cp -rp /u01/app/oracle/product/19.20.0/dbhome_1 /u01/app/oracle/product/19.22.0/dbhome_1_patch
+```
+3. Zainstaluj patch do nowego katalogu
+
+Przejdź do nowego katalogu:
+```
+cd /u01/app/oracle/product/19.22.0/dbhome_1_patch
+```
+Zastosuj patch np. za pomocą opatch:
+```
+./opatch apply -silent
+```
+Potem:
+```
+./datapatch -verbose
+```
+4. Zaktualizuj środowisko – oratab i .bash_profile
+
+W `/etc/oratab`:
+
+* Zmień ścieżkę ORACLE_HOME dla SID:
+```
+ORCL:/u01/app/oracle/product/19.22.0/dbhome_1_patch:Y
+```
+W .bash_profile:
+
+Zmień:
+```
+export ORACLE_HOME=/u01/app/oracle/product/19.22.0/dbhome_1_patch
+```
+5. Restart instancji bazy
+```
+sqlplus / as sysdba
+SHUTDOWN IMMEDIATE;
+STARTUP;
+```
+6. Potwierdź, że baza działa z nowego ORACLE_HOME:
+```
+SELECT * FROM v$version;
+```
+6. (Opcjonalnie) Test rollbacku
+
+Jeśli coś pójdzie nie tak, wystarczy:
+* Zmienić zmienne środowiskowe na stare ORACLE_HOME
+* Przełączyć /etc/oratab
+* Wystartować bazę z powrotem
+
+
+
+Dokumentacja Oracle:
+* Oracle 19c Patch Strategy: [MOS Doc ID 2695484.1](https://support.oracle.com/)
+* OOP dla RAC: [Doc ID 2419319.1](https://support.oracle.com/)
