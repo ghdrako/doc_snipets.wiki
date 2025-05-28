@@ -5,6 +5,9 @@ DEFAULT TABLESPACE USERS
 TEMPORARY TABLESPACE TEMP
 QUOTA UNLIMITED ON USERS;
 
+-- wymuszenie wygasniecia hasla
+ALTER USER nowy_user PASSWORD EXPIRE;
+
 -- Role standardowe
 GRANT CONNECT TO nowy_user;
 GRANT RESOURCE TO nowy_user;
