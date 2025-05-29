@@ -130,7 +130,13 @@ Jeśli coś pójdzie nie tak, wystarczy:
 * Wystartować bazę z powrotem
 
 
-
+```
+* Install New Oracle Home
+* Apply Patch to New Oracle Home
+* Update Configuration
+* Switch Oracle Database to New Home -  downtime,
+* Run Post-Patch Steps -  na działającej bazie
+```
 Dokumentacja Oracle:
 * Oracle 19c Patch Strategy: [MOS Doc ID 2695484.1](https://support.oracle.com/)
 * OOP dla RAC: [Doc ID 2419319.1](https://support.oracle.com/)
