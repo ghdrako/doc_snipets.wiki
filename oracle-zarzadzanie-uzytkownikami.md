@@ -8,7 +8,7 @@ potraktuje ja jako separator schematu i obiektu i zwróci błąd.
 ```
 SELECT username FROM dba_users;
 ```
-#### Wyświetlenie danych użytkownika
+#### Wyświetlenie danych konta użytkownika i jego uprawnień
 ```
 SELECT account_status,created FROM dba_users WHERE username = 'NAZWA_UZYTKOWNIKA';
 SELECT privilege FROM dba_sys_privs WHERE grantee='NAZWA_UZYTKOWNIKA';
@@ -61,13 +61,17 @@ GRANT SELECT,INSERT,UPDATE,DELETE ON <schemat>.<tabela> TO <nazwa_uzytkownika>; 
 ```
 * Wygenerowanie uprawnien select dla wszyskich tabel danego schematu 
 ```
-SELECT 'grant select on '||<nazwa_schematu>||'.'||table_name||' to ''<nazwa_uzytkownika>'';' FROM all_tables WHERE owner = '<nazwa_schematu>';
+SELECT 'grant select on '||<nazwa_schematu>||'.'||table_name||' to ''<nazwa_uzytkownika>'';' 
+  FROM all_tables 
+ WHERE owner = '<nazwa_schematu>';
 ```
 wynik zapytania to polecenia grant nadajace uprawnienia
 
 przyklad
 ```
-select 'grant select on '||owner||'.'||table_name||' to ''JAN.NOWAK'';' from all_tables where owner = 'DIPOCKET';
+SELECT 'grant select on '||owner||'.'||table_name||' to ''JAN.NOWAK'';' 
+  FROM all_tables 
+ WHERE owner = 'DIPOCKET';
 ```
 
 
