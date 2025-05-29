@@ -1,11 +1,11 @@
 ### Dodanie pliku do przestrzeni tabel
 
-1. Zidentyfikuj problematyczną przestrzeń tabel (tablespace) - na podstawie zgloszenia uzytkownika
+1. Problem miejsca w przestrzeń tabel objawia sie u użytkownika błedem:
 ```
 ORA-01653: unable to extend table DIPOCKET.CLICALL_2025 by 8192 in tablespace DIP_DATA
 ```
 
-2. Sprawdź wolne miejsce w tablespace DIP_DATA
+2. Sprawdź wolne miejsce w plikach przestrzrni tabel DIP_DATA
 ```
 SET LINESIZE 200
 SET PAGESIZE 100
@@ -61,7 +61,7 @@ alter tablespace data
   next <NEXT_MB>m 
   maxsize <MAX_SIZE_MB>m;
 ```
-Przykładowo jak plik `data08.dbf` sie wypełni dodajemy kolejny
+Przykładowo plik `data08.dbf` sie wypełnił wiec dodajemy kolejny
 ```
 alter tablespace 
   data add datafile '/ora/oradata/dip/data09.dbf' 
@@ -72,8 +72,6 @@ alter tablespace
 ```
 5. Weryfikacja dodania pliku zapytaniem z pkt. 2
 Oczekiwany wynik
-```
-rzykładowy wynik zapytania:
 ```
 TABLESPACE_NAME FILE_NAME                              SIZE_MB    NEXT_MB MAX_SIZE_MB AUT
 --------------- ----------------------------------- ---------- ---------- ----------- ---
@@ -88,5 +86,4 @@ DIP_DATA        /ora/oradata/dip/dip_data08.dbf          32765        128       
 DIP_DATA        /ora/oradata/dip/dip_data09.dbf            128        128       32765 YES
 
 9 rows selected.
-
 ```
