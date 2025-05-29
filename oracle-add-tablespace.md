@@ -1,6 +1,6 @@
 ### Dodanie pliku do przestrzeni tabel
 
-1. Zidentyfikuj problematyczną przestrzeń tabel (tablespace) - na podstawie zgloszenia urzystkownika
+1. Zidentyfikuj problematyczną przestrzeń tabel (tablespace) - na podstawie zgloszenia uzytkownika
 ```
 ORA-01653: unable to extend table DIPOCKET.CLICALL_2025 by 8192 in tablespace DIP_DATA
 ```
@@ -37,7 +37,7 @@ DIP_DATA        /ora/oradata/dip/dip_data04.dbf     32767.9844        200  32767
 DIP_DATA        /ora/oradata/dip/dip_data05.dbf          32765        128       32765 YES
 DIP_DATA        /ora/oradata/dip/dip_data06.dbf          32765        128       32765 YES
 DIP_DATA        /ora/oradata/dip/dip_data07.dbf          32765        128       32765 YES
-DIP_DATA        /ora/oradata/dip/dip_data08.dbf           3200        128       32765 YES
+DIP_DATA        /ora/oradata/dip/dip_data08.dbf          32765        128       32765 YES
 
 8 rows selected.
 
@@ -61,13 +61,32 @@ alter tablespace data
   next <NEXT_MB>m 
   maxsize <MAX_SIZE_MB>m;
 ```
-Przykładowo jak plik `data06.dbf` sie wypełni dodajemy kolejny
+Przykładowo jak plik `data08.dbf` sie wypełni dodajemy kolejny
 ```
 alter tablespace 
-  data add datafile '/ora/oradata/dip/data07.dbf' 
+  data add datafile '/ora/oradata/dip/data09.dbf' 
   size 128m 
   autoextend on 
   next 128m 
   maxsize 32765m;
 ```
 5. Weryfikacja dodania pliku zapytaniem z pkt. 2
+Oczekiwany wynik
+```
+rzykładowy wynik zapytania:
+```
+TABLESPACE_NAME FILE_NAME                              SIZE_MB    NEXT_MB MAX_SIZE_MB AUT
+--------------- ----------------------------------- ---------- ---------- ----------- ---
+DIP_DATA        /ora/oradata/dip/dip_data01.dbf     32767.9844         10  32767.9844 YES
+DIP_DATA        /ora/oradata/dip/dip_ob_data02.dbf  32767.9844       2048  32767.9844 YES
+DIP_DATA        /ora/oradata/dip/dip_ob_data03.dbf       32767       1024       32767 YES
+DIP_DATA        /ora/oradata/dip/dip_data04.dbf     32767.9844        200  32767.9844 YES
+DIP_DATA        /ora/oradata/dip/dip_data05.dbf          32765        128       32765 YES
+DIP_DATA        /ora/oradata/dip/dip_data06.dbf          32765        128       32765 YES
+DIP_DATA        /ora/oradata/dip/dip_data07.dbf          32765        128       32765 YES
+DIP_DATA        /ora/oradata/dip/dip_data08.dbf          32765        128       32765 YES
+DIP_DATA        /ora/oradata/dip/dip_data09.dbf            128        128       32765 YES
+
+9 rows selected.
+
+```
