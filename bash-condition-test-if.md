@@ -112,6 +112,12 @@ works without needing * to be quoted, whereas `[ ... ]` requires careful quoting
 ```
 
 #### Wyrażenia regularne
+To samo o powyzej
+```
+[[ $FILE =~ \.pl$ ]] && cp "$FILE" /scripts
+```
+Kropka ma znaczenie w wyrażeniu regularnym została poprzedzone \ aby je dezaktywowac
+
 ```
 # There is also the `=~` operator, which tests a string against a Regex pattern:
 Email=me@example.com
