@@ -23,13 +23,13 @@ Po naciśnięciu dowolnego klawisza bez e tera skrypt pójdzie dalej.
 
 ```
 read -p "What is your name? " name
-echo “Your name is” $name
+echo "Your name is” $name" 
 ```
 or
 ```
 echo “Please type your name”
 read name
-echo “Your name is” $name
+echo "Your name is $name" 
 ```
 
 * ``-s`` flag can be used to hide the input of the user
@@ -70,6 +70,14 @@ fi
 ```
 
 ### Read from files
+```
+while read line
+do
+  echo $line
+done < yourfile.txt
+```
+
+
 ```
 $cat file.csv
 car,car model,car year,car vin
