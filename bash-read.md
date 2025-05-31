@@ -1,4 +1,11 @@
 * https://www.baeldung.com/linux/read-command
+Standardowo read wymaga po wpisaniu tekstu naciśnięcia enter żeby
+żeby zmienna była ustawiona wpisany tekstem. 
+```
+read -n1 -p "Aby kontynuować naciśnij dowolny klawisz" 
+```
+Po naciśnięciu dowolnego klawisza bez e tera skrypt pójdzie dalej. 
+
 ### Options
 
 * ``-a array``: stores the results of the word split operation in an array rather than separate variables
