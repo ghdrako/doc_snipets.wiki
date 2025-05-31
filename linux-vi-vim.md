@@ -22,6 +22,8 @@
 
 
 #### Vim configuration
+* https://gist.github.com/simonista/8703722
+
 ```
 $cat $HOME/.vimrc:
 "This breaks compatibility with vi, saying that we want to use the benefits of vim
@@ -45,6 +47,7 @@ set hlsearch
 " Use case insensitive search
 set ignorecase
 " Don't use case insensitive search use when using capital letters
-
+" Show line numbers
+set number
 
 ```
