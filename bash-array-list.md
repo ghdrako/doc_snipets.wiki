@@ -4,6 +4,15 @@ $ files=(~/*.jpg); cp "${files[@]}" /backups/
 ```
 
 ## Array
+Numeracja elementów tablicy od zera. 
+```
+myarray=(jeden dwa trzy cztery) 
+echo ${myarray[1]}   # wyświetla drugi element tablicy
+echo ${myarray[*]}   # wyświetl wszystkie elementy tablicy
+unset myarray[1] # usuwa 2 element z tablicy
+unset myarray # usuwa wszystkie elementy z tablicy
+```
+
 #### Declare
 ```
 # Declare a list
