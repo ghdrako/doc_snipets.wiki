@@ -103,10 +103,9 @@ Nie musimy otaczać zmiennych cudzysłowiem ale jest to dobra praktyka. Dodatkow
 
 `[[ ... ]]` is specific to Bash and not available in all shells. In POSIX-
 compliant scripts, `[ ... ]` should be used.Inside `[[ ... ]]`, pattern matching
-works without needing * to be quoted, whereas `[ ... ]` requires careful
-quoting to avoid globbing and expansion.
+works without needing * to be quoted, whereas `[ ... ]` requires careful quoting to avoid globbing and expansion.
 
-
+```
 # There is also the `=~` operator, which tests a string against a Regex pattern:
 Email=me@example.com
 if [[ "$Email" =~ [a-z]+@[a-z]{2,}\.(com|net|org) ]]
