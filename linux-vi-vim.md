@@ -24,19 +24,20 @@
 #### Vim configuration
 ```
 $cat $HOME/.vimrc:
-"This breaks compatibility with vi, saying that we want to use the
-benefits of vim
+"This breaks compatibility with vi, saying that we want to use the benefits of vim
 set nocompatible
-" Enable syntax highlighting
-syntax on
+" Enable syntax highlighting syntax on
 " Increase the command history to be very big
 set history=10000
 " Indent based on the previous line
 set autoindent
+" set tab to 4 space
+set tabstop=4
+" automatic convert tab to space
+set expandtab
 " Make it so searches wrap around at the end of the file
 set wrapscan
-" Show the current mode in the command line
-set showmode
+" Show the current mode in the command linę set showmode
 " Displays partial commands in the last line
 set showcmd
 " Highlight searches
@@ -44,4 +45,6 @@ set hlsearch
 " Use case insensitive search
 set ignorecase
 " Don't use case insensitive search use when using capital letters
+
+
 ```
