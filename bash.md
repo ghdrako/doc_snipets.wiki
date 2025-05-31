@@ -34,6 +34,15 @@ source ~/.profile
 ```
 running the ``$SHELL -l`` command would "apply" those changes. Running ``source ~/.profile`` would do so similarly without starting a new shell, except any variables or functions in your config that are not overwritten will remain set as they were initially.
 
+### Quotation
+* `"` cudzysłowu powoduje ochronę wszystkich znaków specjalnych oprócz $ czyli umożliwia rozwijanie zmiennych
+* `'` apostrof powoduje ochronę wszystkich znaków specjalnych czyli tekst wewnątrz nich jest traktowany jako literal
+```
+export USER=Tom
+echo "$User zarobił $4" # Tom zarobil
+echo "$User zarobił \$4" # Tom zarobił $4
+echo '$User zarobił $4' # Tom zarobił $4
+```
 ### Variables
 Case Sensitivity: Variable names in shell scripts are case-sensitive.
 This means that VAR and var are considered two distinct variables.
