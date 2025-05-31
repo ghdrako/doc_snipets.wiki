@@ -84,6 +84,7 @@ Parameter Name | Usage | Description
 -- | -- | --
 0 | "$0" | Contains the name, or the path, of the script.  This is not always reliable.
 1 2 etc. | "$1" etc. | Positional Parameters contain the arguments that were passed to the current script or function.
+10,11.. | ${10} | use syntax when positional parametr has 2 digits
 \* | "$*" | Expands to all the words of all the positional  parameters.  Double quoted, it expands to a single string containing  them all, separated by the first character of the IFS variable (discussed later).
 \@ | "$@" | Expands to all the words of all the positional  parameters.  Double quoted, it expands to a list of them all as  individual words.
 \# | $# | Expands to the number of positional parameters that are currently set.
