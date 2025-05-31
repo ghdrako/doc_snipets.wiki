@@ -130,6 +130,12 @@ fi
 # See http://www.gnu.org/software/bash/manual/bashref.html#Conditional-Constructs for more on this.
 ```
 ```
+shopt -s nocasematch # wyłączenie rozróżnianie wielkości liter w wrażeniach regularnych
+
+shopt -u nocasematch # wlaczenie
+```
+
+```
 # Numeric Conditions
 [[ NUM -eq NUM ]] Equal
 [[ NUM -ne NUM ]] Not equal
