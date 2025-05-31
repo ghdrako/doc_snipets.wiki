@@ -80,7 +80,7 @@ if [ "$Name" == "Daniya" ] || [ "$Name" == "Zach" ]
 then
     echo "This will run if $Name is Daniya OR Zach."
 fi
-
+```
 #### [[ ... ]]
 Nie są kompatybilne z Bourn Shell. 
 
