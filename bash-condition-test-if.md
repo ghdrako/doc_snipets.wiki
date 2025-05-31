@@ -81,7 +81,9 @@ then
     echo "This will run if $Name is Daniya OR Zach."
 fi
 ```
-#### [[ ... ]]
+#### 
+
+#### ``[[ ... ]]``
 Nie są kompatybilne z Bourn Shell. 
 
 `[[ ... ]]` is more robust than `[ ... ]` because it handles special characters
