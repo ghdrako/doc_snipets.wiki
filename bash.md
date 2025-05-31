@@ -310,12 +310,41 @@ fgrep "foobar" file.txt
 
 
 ### Condition
+* && and operator
+* || or operator
+
 ```
 # succeed with the cd or bail with a message
 cd $DIR || { echo "cd to $DIR failed." ;  exit ; }
 # the && and || operators are of equal precedence and are left Associated
 [ -n "$DIR" ] && [ -d "$DIR" ] && cd "$DIR" || exit 2
 ```
+
+### test
+Istnieją dwie wersje test. Jedna jako polecenie wbudowane w powloke i drugie jako samodzielny program. Domyślnie pierwszeństwo mają polecenia wbudowane. Aby wywołać wersję samodzielna trzeba podać ścieżkę. 
+
+Polecenie test zawsze zwraca true lub false czyli odpowiednio 0 lub 1. Bez argumentów test zwraca false. 
+
+Podstawowa skladnia
+```
+test wyrazenie
+```
+Aby odwrócić dzialanie
+```
+test ! wyrazenie
+```
+Połączenie wielu wyrażenie za pomocą opcji -a i -o odpowiednio and i or. 
+```
+test wyr1 -a wyr2
+test wyr1 -o wyr2
+```
+Skrócona forma polecenia test to nawiasy kwadratowe
+```
+test ! wyrażenie
+[! wyrażenie] 
+```
+
+
 
 ### IF structure
 ``[`` is a Bash builtin, while ``[[`` is a Bash keyword
