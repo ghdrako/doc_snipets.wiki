@@ -6,6 +6,20 @@ read -n1 -p "Aby kontynuować naciśnij dowolny klawisz"
 ```
 Po naciśnięciu dowolnego klawisza bez e tera skrypt pójdzie dalej. 
 
+#### Wybranie czy kontynuować y/n
+```
+read -p "Are you sure you want to merge 'develop' into 'staging'? (y/N)" -n 1 -r
+echo # we like having a new line
+
+if [[ $REPLY =~ ^[Yy]$ ]]
+then
+  git merge develop --ff-only
+  git push
+fi
+```
+
+
+
 ### Options
 
 * ``-a array``: stores the results of the word split operation in an array rather than separate variables
