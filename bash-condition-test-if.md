@@ -42,7 +42,7 @@ test -f /etc/hosts -a -r /etc/hosts
 ### IF structure
 ``[`` is a Bash builtin, while ``[[`` is a Bash keyword
 
-#### [...]
+### [...]
 
 ```
 if [ $Name != $USER ]
@@ -81,9 +81,9 @@ then
     echo "This will run if $Name is Daniya OR Zach."
 fi
 ```
-#### 
 
-#### ``[[ ... ]]``
+
+### ``[[ ... ]]``
 Nie są kompatybilne z Bourn Shell. 
 
 `[[ ... ]]` is more robust than `[ ... ]` because it handles special characters
@@ -105,6 +105,13 @@ Nie musimy otaczać zmiennych cudzysłowiem ale jest to dobra praktyka. Dodatkow
 compliant scripts, `[ ... ]` should be used.Inside `[[ ... ]]`, pattern matching
 works without needing * to be quoted, whereas `[ ... ]` requires careful quoting to avoid globbing and expansion.
 
+
+#### Dopasowanie wzorca
+```
+[[ $FILE = *.pl ]] && cp "$FILE" /scripts
+```
+
+#### Wyrażenia regularne
 ```
 # There is also the `=~` operator, which tests a string against a Regex pattern:
 Email=me@example.com
