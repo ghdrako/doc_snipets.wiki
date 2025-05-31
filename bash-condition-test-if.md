@@ -32,7 +32,11 @@ Skrócona forma polecenia test to nawiasy kwadratowe
 test ! wyrażenie
 [! wyrażenie] 
 ```
-
+```
+test -f /etc/hosts -a -r /etc/hosts
+[ -f /etc/hosts -a -r /etc/hosts ] 
+[ -f /etc/hosts -a -r /etc/hosts ] && Cat /etc/hosts
+```
 
 
 ### IF structure
