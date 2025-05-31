@@ -82,11 +82,22 @@ then
 fi
 
 #### [[ ... ]]
+Nie są kompatybilne z Bourn Shell. 
+
 `[[ ... ]]` is more robust than `[ ... ]` because it handles special characters
 and logical operators more gracefully. It avoids issues like word
 splitting and allows for advanced features such as regex-style pattern
-matching (==, !=). Unlike [ ... ], it does not require special quoting
-for variables containing spaces.
+matching (==, !=). Unlike [ ... ], it does not require special quoting for variables containing spaces.
+
+Jako słowo kluczowe [[ pasuje swoje argumenty zanim powłoka je rozwinie stąd też każdy ponedynczy parametr będzie reprezentowany jako pojedynczy argument. 
+
+```
+echo "zawartość pliku" >"moj plik" 
+FILE="moj plik" 
+[[ -f $FILE && -r $FILE ]] && Cat "$FILE" 
+[ -f "$FILE" -a -r "$FILE" ] && Cat "$FILE" 
+```
+Nie musimy otaczać zmiennych cudzysłowiem ale jest to dobra praktyka. Dodatkowo [[ obsługuje && więc nie trzeba używać -a. 
 
 `[[ ... ]]` is specific to Bash and not available in all shells. In POSIX-
 compliant scripts, `[ ... ]` should be used.Inside `[[ ... ]]`, pattern matching
@@ -207,4 +218,16 @@ npm run sync
 # one-liner
 [-z "${CIRCLE_BRANCH}"] && npm run redis-cli flushall; npm run sync
 ```
+
+#### Przypisanie wartości domyslnej
+```
+name=$1
+[ -z $name ] && name="Anonymous" 
+```
+prosciej
+```
+name={$1-"Anonymous"} 
+```
+
+
 
