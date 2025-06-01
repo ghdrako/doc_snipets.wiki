@@ -3,6 +3,8 @@ It is a resource management technique that acquires the resource during the cons
 
 This technique is widely used no matter whether exceptions are available in the system or not. You can wrap your resources using RAII and be assured that they will be automatically released whenever you leave the scope where the RAII object lives.
 
+The Standard Library has many examples of RAII objects, such as std::unique_ptr, std::lock_guard, and std::fstreams.
+
 
 ```
 using namespace std;
