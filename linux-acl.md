@@ -50,6 +50,12 @@ setfacl [opcje] ACL file
 * `-x` usuniecie
 * `-d` oznacza domyślne ACL (dotyczy plików/katalogów tworzonych w katalog).
 - `-b` usuwa wszystkie ACL
+The important parameters are modify “-m” , remove “-x” , default “-d” , and the recursive parameter “-R” .
+
+```
+# setfacl -m ken:rwx .
+```
+
 ```
 setfacl -m u:user1:r plik.txt    # Dodanie uprawnień do odczytu dla użytkownika user1 do pliku plik.txt
 setfacl -x u:user1 plik.txt      # Usunięcie uprawnień ACL dla użytkownika user1
