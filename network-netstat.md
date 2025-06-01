@@ -1,5 +1,9 @@
 * https://www.howtogeek.com/513003/how-to-use-netstat-on-linux/
 
+check the legitimacy of all listening processes on your systems:
+```
+$ netstat -an | grep LISTEN | grep tcp
+```
 Graph # of connections for each hosts
 ```
 netstat -an | awk '/ESTABLISHED/ { split($5,ip,":"); if (ip[1] !~ /^$/) print ip[1] }' | \
