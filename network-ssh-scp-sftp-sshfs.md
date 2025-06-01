@@ -465,3 +465,56 @@ sftp> lcd path # change directory local
 
 ### sshfs ssh file system
 * using sftp in the background
+
+#### Disable Password Login on Server
+
+In etc/ssh/sshd_config:
+```
+ChallengeResponseAuthentication no
+PasswordAuthentication no
+```
+```
+service sshd restart This
+```
+
+#### Run a Command on Connection
+```
+ssh user@server.com "touch /tmp/testing123"
+```
+```
+ssh user@server.com "touch /tmp/testing123; bash"
+```
+
+#### Server Nicknames with SSH Config File
+Use client-side SSH config file to create default username, server IP, and authentication key file for each server you regularly log in to.
+
+```
+touch ~/.ssh/config
+chmod 600 ~/.ssh/config
+```
+
+```
+Host aws  
+ Hostname ec2-35-174-116-189.compute-1.amazonaws.com  
+ User ubuntu
+ IdentityFile ~/.ssh/file.pem
+```
+
+```
+ssh aws
+```
+
+Note the IdentityFile can also be used to specify the rsa key for public/ private key login. though by default the value will be ~/.ssh/id_rsa. so if you’re using the default location for your key, you don’t need to add it.
+#### ssh proxy jump
+your destination server might not be available on the public Internet. In this case, the jump box acts as a DMZ (demilitarized zone) from which you can connect.
+
+```
+ssh -J user@server1.com user@server2.com
+```
+Making use of SSH config file will come in handy when using a jump server as you don’t have the ability to specify an identity file to the jump server directly using the -i flag, but if you’re using an SSH config file
+
+
+You can use multiple jump servers by providing multiple separated by a comma:
+```
+ssh -J user@jump1.com,user@jump2.com user@server.com Chapter 5 Using ssh
+```
