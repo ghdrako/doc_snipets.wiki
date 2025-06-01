@@ -1,5 +1,48 @@
 * https://betterstack.com/community/guides/logging/how-to-manage-log-files-with-logrotate-on-ubuntu-20-04/
 
+#### Install logrotate
+```
+sudo apt-get update sudo apt-get install logrotate
+```
+
+#### Create a log rotation conf i guration fi le:
+
+```
+sudo vi /etc/logrotate.d/myapp_logrotate
+/path/to/your/logfile.log { 
+rotate <N>   # Number of log files to keep before removal 
+
+daily        # Frequency of rotation (daily, weekly, monthly, etc.) 
+
+missingok    # Don't throw an error if the log file is missing 
+
+notifempty   # Do not rotate an empty log file 
+
+compress     # Compress the rotated log files using gzip 
+
+create <mode> <user> <group> # Create new empty log file with  specified permissions, user, and group 
+}
+```
+Replace <N> with the desired number of log fi les to keep before removal (for example, rotate 7 to keep 7 days’ worth of logs). Replace <mode>, <user>, and <group> with the appropriate permissions and ownership for the newly created log file.
+
+#### Test the configuration:
+```
+sudo logrotate -d /etc/logrotate.d/myapp_logrotate
+```
+
+#### Perform a manual log rotation:
+```
+sudo logrotate /etc/logrotate.d/myapp_logrotate
+```
+#### Set up a cron job:
+```
+sudo crontab -e
+
+0 0 * * * /usr/sbin/logrotate /etc/logrotate.conf
+```
+
+
+
 
 Cron
 ```
