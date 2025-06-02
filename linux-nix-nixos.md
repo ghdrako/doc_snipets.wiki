@@ -7,6 +7,10 @@
 * https://gvolpe.com/blog/nixos-server/
 * https://search.nixos.org/packages
 
+
+Install
+* https://michael.stapelberg.ch/posts/2025-06-01-nixos-installation-declarative/
+
 ### Shell
 #### immediately use any program packaged with Nix, without installing it permanently
 ```
