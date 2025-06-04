@@ -1,3 +1,5 @@
+* https://pgpedia.info/p/predefined-role.html
+
 ```
 \du          -- lista ról (użytkowników i grup)
 \du+         -- lista ról z dodatkowymi kolumnami (opis, uprawnienia)
