@@ -1,4 +1,4 @@
-#### Weryfikacja czy resource manager wlaczony
+#### Weryfikacja czy resource manager włączony
 ```
 SELECT VALUE 
 FROM V$PARAMETER 
@@ -9,13 +9,13 @@ SHOW PARAMETER RESOURCE_MANAGER_PLAN;
 Jeśli wynik to (null) lub pusty → Resource Manager jest wyłączony
 
 
-#### Wlaczenie resource manager
+#### Właczenie resource manager
 ```
 ALTER SYSTEM SET RESOURCE_MANAGER_PLAN = 'LIMIT_TABLEAU_CPU' SCOPE=BOTH;
 ```
 Bez tego zmiany w resource manager spowoduja blad: ORA-29364: pending area is not active
 
-#### Wlaczenie tranzakcji resource manager - wymagane przy z mianach w resource manager
+#### Właczenie tranzakcji resource manager - wymagane przy z mianach w resource manager
 ```
 EXEC DBMS_RESOURCE_MANAGER.CREATE_PENDING_AREA();
 ```
@@ -41,7 +41,7 @@ END;
 /
 ```
 
-#### Utworz plan zasobow 
+#### Utwórz plan zasobów 
 ```
 Utwórz plan zasobów (Resource Plan)
 
