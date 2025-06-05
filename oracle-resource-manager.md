@@ -35,10 +35,8 @@ END;
 /
 ```
 
-#### Utwórz plan zasobów 
+#### Utwórz plan zasobów (Resource Plan)
 ```
-Utwórz plan zasobów (Resource Plan)
-
 BEGIN
   DBMS_RESOURCE_MANAGER.CREATE_PLAN(
     PLAN    => 'LIMIT_TABLEAU_CPU',
