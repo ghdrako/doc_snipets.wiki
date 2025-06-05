@@ -20,7 +20,40 @@ Bez tego zmiany w resource manager spowoduja blad: ORA-29364: pending area is no
 EXEC DBMS_RESOURCE_MANAGER.CREATE_PENDING_AREA();
 ```
 
-#### Utworzenie planu z dynamicznym t
+#### Utworzenie consumer grupy
+```
+BEGIN
+  DBMS_RESOURCE_MANAGER.CREATE_CONSUMER_GROUP(
+    CONSUMER_GROUP => 'TABLEAU_GROUP',
+    COMMENT        => 'Grupa dla użytkownika Tableau');
+END;
+/
+```
+
+####  Przypisz użytkownika do tej grupy
+```
+BEGIN
+  DBMS_RESOURCE_MANAGER.SET_CONSUMER_GROUP_MAPPING(
+    ATTRIBUTE      => 'ORACLE_USER',
+    VALUE          => 'TABLEAU_USER',
+    CONSUMER_GROUP => 'TABLEAU_GROUP');
+END;
+/
+```
+
+#### Utworz plan zasobow 
+```
+Utwórz plan zasobów (Resource Plan)
+
+BEGIN
+  DBMS_RESOURCE_MANAGER.CREATE_PLAN(
+    PLAN    => 'LIMIT_TABLEAU_CPU',
+    COMMENT => 'Plan ograniczający Tableau do 10% CPU');
+END;
+/
+```
+
+#### Utworzenie planu z dynamicznym throttlingiem CPU
 ```
 
 BEGIN
@@ -44,6 +77,10 @@ END;
 EXEC DBMS_RESOURCE_MANAGER.SUBMIT_PENDING_AREA();
 ```
 
+#### Właczenie planu zasobow
+```
+ALTER SYSTEM SET RESOURCE_MANAGER_PLAN = 'LIMIT_TABLEAU_CPU' SCOPE=BOTH;
+```
 
 #### Weryfikacja
 ```
