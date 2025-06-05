@@ -9,13 +9,7 @@ SHOW PARAMETER RESOURCE_MANAGER_PLAN;
 Jeśli wynik to (null) lub pusty → Resource Manager jest wyłączony
 
 
-#### Właczenie resource manager
-```
-ALTER SYSTEM SET RESOURCE_MANAGER_PLAN = 'LIMIT_TABLEAU_CPU' SCOPE=BOTH;
-```
-
-
-#### Właczenie tranzakcji resource manager - wymagane przy z mianach w resource manager
+#### Właczenie tranzakcji resource manager - wymagane przy zmianach w resource manager
 ```
 EXEC DBMS_RESOURCE_MANAGER.CREATE_PENDING_AREA();
 ```
