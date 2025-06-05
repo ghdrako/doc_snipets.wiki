@@ -14,6 +14,11 @@ Jeśli wynik to (null) lub pusty → Resource Manager jest wyłączony
 ALTER SYSTEM SET RESOURCE_MANAGER_PLAN = 'LIMIT_TABLEAU_CPU' SCOPE=BOTH;
 ```
 
+#### Wlaczeniee tranzakcji resource manager
+```
+EXEC DBMS_RESOURCE_MANAGER.CREATE_PENDING_AREA();
+```
+
 #### Utworzenie planu z dynamicznym t
 ```
 
@@ -32,6 +37,12 @@ BEGIN
 END;
 /
 ```
+#### Zatwierdzenie zmian w planie
+```
+
+EXEC DBMS_RESOURCE_MANAGER.SUBMIT_PENDING_AREA();
+```
+
 
 #### Weryfikacja
 ```
