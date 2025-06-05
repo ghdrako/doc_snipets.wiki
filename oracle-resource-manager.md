@@ -13,6 +13,7 @@ Jeśli wynik to (null) lub pusty → Resource Manager jest wyłączony
 ```
 ALTER SYSTEM SET RESOURCE_MANAGER_PLAN = 'LIMIT_TABLEAU_CPU' SCOPE=BOTH;
 ```
+Bez tego zmiany w resource manager spowoduja blad: ORA-29364: pending area is not active
 
 #### Wlaczenie tranzakcji resource manager - wymagane przy z mianach w resource manager
 ```
