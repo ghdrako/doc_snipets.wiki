@@ -1,3 +1,17 @@
+
+![obraz](https://github.com/user-attachments/assets/036c19a2-e796-4c59-9d2b-5b85daa42008)
+
+Oracle Resource Manager składa się z następujących komponentów: 
+* **Resource Consumer Group**: Grupa sesji bazy danych o jednakowych lub podobnych potrzebach dotyczących zasobów. Zasoby są przypisywane grupom konsumentów, a nie indywidualnym sesjom. 
+* **Resource Plan**: Kontener dla dyrektyw, które określają, jakie zasoby mają być przypisane grupom konsumentów. 
+* **Resource Plan Directive**: Łączy grupę konsumentów z planem zasobów i określa, jak mają być przypisywane zasoby.
+
+#### Uprawnienia
+Domyślnie tylko użytkownik SYS ma prawo zarządzać planami zasobów. W tym przykładzie użytkownik MITP ma otrzymać to prawo.
+```
+ EXEC  DBMS_RESOURCE_MANAGER_PRIVS.GRANT_SYSTEM_PRIVILEGE(grantee_name => 'MITP', admin_option => TRUE);
+```
+
 #### Weryfikacja czy resource manager włączony
 ```
 SELECT VALUE 
@@ -10,6 +24,8 @@ Jeśli wynik to (null) lub pusty → Resource Manager jest wyłączony
 
 
 #### Właczenie tranzakcji resource manager - wymagane przy zmianach w resource manager
+Pending Area to tymczasowy obszar roboczy do konfiguracji. Dopóki konfiguracja znajduje się w Pending Area, plan nie jest jeszcze aktywowany. Przed zmianami w Resourec Manager utwórz Pending Area. Zmiany można w dowolnym momencie anulować, wywołując procedurę `CLEAR_PENDING_AREA`.
+
 ```
 EXEC DBMS_RESOURCE_MANAGER.CREATE_PENDING_AREA();
 ```
