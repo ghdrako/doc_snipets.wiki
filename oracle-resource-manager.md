@@ -1,4 +1,4 @@
-#### Weryfikacja czy wlaczony
+#### Weryfikacja czy resource manager wlaczony
 ```
 SELECT VALUE 
 FROM V$PARAMETER 
@@ -14,7 +14,7 @@ Jeśli wynik to (null) lub pusty → Resource Manager jest wyłączony
 ALTER SYSTEM SET RESOURCE_MANAGER_PLAN = 'LIMIT_TABLEAU_CPU' SCOPE=BOTH;
 ```
 
-#### Wlaczeniee tranzakcji resource manager
+#### Wlaczenie tranzakcji resource manager - wymagane przy z mianach w resource manager
 ```
 EXEC DBMS_RESOURCE_MANAGER.CREATE_PENDING_AREA();
 ```
