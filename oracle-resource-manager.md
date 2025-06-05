@@ -1,0 +1,62 @@
+#### Weryfikacja czy wlaczony
+```
+SELECT VALUE 
+FROM V$PARAMETER 
+WHERE NAME = 'resource_manager_plan';
+
+SHOW PARAMETER RESOURCE_MANAGER_PLAN;
+```
+Jeśli wynik to (null) lub pusty → Resource Manager jest wyłączony
+
+
+#### Wlaczenie resource manager
+```
+ALTER SYSTEM SET RESOURCE_MANAGER_PLAN = 'LIMIT_TABLEAU_CPU' SCOPE=BOTH;
+```
+
+#### Utworzenie planu z dynamicznym t
+```
+
+BEGIN
+  DBMS_RESOURCE_MANAGER.CREATE_PLAN_DIRECTIVE(
+    PLAN            => 'LIMIT_TABLEAU_CPU',
+    GROUP_OR_SUBPLAN=> 'TABLEAU_GROUP',
+    COMMENT         => 'Ograniczenie Tableau – niski priorytet',
+    MGMT_P1         => 1);
+
+  DBMS_RESOURCE_MANAGER.CREATE_PLAN_DIRECTIVE(
+    PLAN            => 'LIMIT_TABLEAU_CPU',
+    GROUP_OR_SUBPLAN=> 'OTHER_GROUPS',
+    COMMENT         => 'Reszta systemu – wysoki priorytet',
+    MGMT_P1         => 9);
+END;
+/
+```
+
+#### Weryfikacja
+```
+SELECT PLAN, STATUS FROM DBA_RSRC_PLANS WHERE PLAN = 'LIMIT_TABLEAU_CPU'; -- STATUS = ACTIVE => plan jest aktywny
+SELECT CONSUMER_GROUP FROM DBA_RSRC_CONSUMER_GROUPS WHERE CONSUMER_GROUP = 'TABLEAU_GROUP';  -- weryfikacja istnienia grupy
+SELECT * FROM DBA_RSRC_GROUP_MAPPINGS WHERE ATTRIBUTE = 'ORACLE_USER' AND VALUE = 'TABLEAU_USER'; -- weryfikacja czu user przypisany do grupy
+```
+Weryfikacja ograniczen planu:
+```
+SELECT GROUP_OR_SUBPLAN, CPU_P1 
+FROM DBA_RSRC_PLAN_DIRECTIVES 
+WHERE PLAN = 'LIMIT_TABLEAU_CPU';
+```
+
+```
+SELECT SESSION_ID, CONSUMER_GROUP 
+FROM V$RSRC_SESSION_INFO 
+WHERE CONSUMER_GROUP = 'TABLEAU_GROUP';
+```
+
+Oracle nie raportuje wprost % CPU per user, ale możesz użyć:
+```
+SELECT s.username, r.consumer_group, r.cpu_waits, r.cpu_wait_time
+FROM v$session s
+JOIN v$rsrc_session_info r ON s.sid = r.session_id
+WHERE s.username = 'TABLEAU_USER';
+```
+CPU_WAITS i CPU_WAIT_TIME pokazują, jak często sesja musiała czekać na przydział CPU – co oznacza throttling.
