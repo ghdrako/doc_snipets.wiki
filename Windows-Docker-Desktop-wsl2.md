@@ -1,5 +1,6 @@
 
 * https://learn.microsoft.com/pl-pl/windows/wsl/setup/environment#set-up-your-linux-user-info
+* https://gitlab.archlinux.org/archlinux/archlinux-wsl
 
 ### WSL2 - lightweight VM
 WSL 2 uses the Windows Host Compute Service, an API built on Hyper-V and exposed by enabling the Virtual Machine Platform in Windows 10.
