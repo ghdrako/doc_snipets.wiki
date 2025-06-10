@@ -47,6 +47,9 @@ However, when we invoke a new shell on an already logged-in shell, we get an int
 
 When a shell doesn’t need any human intervention to execute commands, we call it a non-interactive shell.  For example, **when a script forks a child shell for the execution of commands, the child shell is a non-interactive shell. This shell doesn’t execute any startup file**. It inherits environment variables from the shell that created it.
 
+ Any shell that does not have its stdin, stdout, and stderr attached to a terminal is generally called a non-interactive shell. The most common example of 
+non-interactive shells you’ve seen so far are shells that run shell scripts.
+
 ### Bash Startup Files
 Startup files contain commands that are to be executed on shell startup. This happens even before displaying the command prompt.
 
@@ -90,6 +93,11 @@ An _interactive shell_ is any shell that has its input, output, and error standa
  alias l=′ls -CF′
  ...
 ```
+The first part of the file checks to see if the shell is running interactively. Only interactive shells should be customized, so if the shell isn’t running interactively, then return (“exit function or sourced script”) is called to stop processing the configuration file. Since this file is sourced by the shell—that is, executed by the current shell’s environment—you must use return to stop processing it. If you use exit instead, the shell will close as soon as it reads this file on startup, which is definitely not what you want. 
+
+
+
+
 
 #### .profile
 
