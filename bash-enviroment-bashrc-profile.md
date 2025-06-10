@@ -61,8 +61,35 @@ If Bash doesn’t find ```.bash_profile```, then it looks for ```.bash_login``` 
 
 #### .bashrc
 
-bashrc contains commands that are specific to the Bash shells. Every interactive non-login shell reads .bashrc first. Normally ```.bashrc``` is the best place to add aliases and Bash related functions.
+bashrc contains commands that are specific to the Bash shells. Every_ interactive non-login shell_ reads `.bashrc` first. Normally ```.bashrc``` is the best place to add aliases and Bash related functions.
 
+An _interactive shell_ is any shell that has its input, output, and error standard streams (stdin, stdout, and stderr, respectively) connected to a terminal, which really just means that an interactive shell is one you interact with through a keyboard and monitor.
+
+ When an interactive shell starts, one of the operations it performs is to run all of the commands in the file `~/.bashrc`.
+
+ The rc in the filename stands for “run commands” (some people also refer to it as “run configuration”). 
+
+```
+ # If not running interactively, don′t do anything.
+ case $- in
+    *i*) ;;
+      *) return;;
+ esac
+ # Don′t put duplicate lines or lines starting with space in the history.
+ # See bash(1) for more options.
+ HISTCONTROL=ignoreboth
+ # Append to the history file; don′t overwrite it.
+ shopt -s histappend
+ # For setting history length, see HISTSIZE and HISTFILESIZE in bash(1).
+ HISTSIZE=1000
+ HISTFILESIZE=2000
+ ...
+ # some more ls aliases
+ alias ll=′ls -alF′
+ alias la=′ls -A′
+ alias l=′ls -CF′
+ ...
+```
 
 #### .profile
 
