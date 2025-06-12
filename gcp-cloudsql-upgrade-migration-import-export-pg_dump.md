@@ -154,6 +154,14 @@ ORDER BY function_name;
 
 
 
+#### Weryfikacja logu
+w log explorer:
+```
+resource.type="cloudsql_database"
+logName="projects/<project name>/logs/cloudsql.googleapis.com%2Fpostgres-upgrade.log"
+```
+
+
 ### Migration export/import way
 
 #### Using pg_dump pg_dumpall pg_restore 
