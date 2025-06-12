@@ -121,3 +121,84 @@ JOIN v$rsrc_session_info r ON s.sid = r.session_id
 WHERE s.username = 'TABLEAU_USER';
 ```
 CPU_WAITS i CPU_WAIT_TIME pokazują, jak często sesja musiała czekać na przydział CPU – co oznacza throttling.
+
+
+
+
+
+```
+-- Wejdź do trybu modyfikacji (pending area)
+BEGIN
+  DBMS_RESOURCE_MANAGER.CLEAR_PENDING_AREA;
+  DBMS_RESOURCE_MANAGER.CREATE_PENDING_AREA;
+END;
+/
+
+-- Utwórz plan zasobów (jeśli nie istnieje)
+BEGIN
+  DBMS_RESOURCE_MANAGER.CREATE_PLAN(
+    plan    => 'LIMIT_TABLEAU_CPU',
+    comment => 'CPU throttling for Tableau only');
+EXCEPTION
+  WHEN OTHERS THEN
+    IF SQLCODE != -20001 THEN -- already exists
+      RAISE;
+    END IF;
+END;
+/
+
+-- Utwórz grupę TABLEAU_GROUP (jeśli nie istnieje)
+BEGIN
+  DBMS_RESOURCE_MANAGER.CREATE_CONSUMER_GROUP(
+    consumer_group => 'TABLEAU_GROUP',
+    comment        => 'Group for Tableau user');
+EXCEPTION
+  WHEN OTHERS THEN
+    IF SQLCODE != -20001 THEN
+      RAISE;
+    END IF;
+END;
+/
+
+-- Dyrektywa: Twardy limit 10% CPU dla TABLEAU
+BEGIN
+  DBMS_RESOURCE_MANAGER.CREATE_PLAN_DIRECTIVE(
+    plan              => 'LIMIT_TABLEAU_CPU',
+    group_or_subplan  => 'TABLEAU_GROUP',
+    comment           => 'Strict 10% CPU cap for Tableau',
+    utilization_limit => 10);
+END;
+/
+
+-- Dyrektywa: OTHER_GROUPS – bez ograniczeń
+BEGIN
+  DBMS_RESOURCE_MANAGER.CREATE_PLAN_DIRECTIVE(
+    plan              => 'LIMIT_TABLEAU_CPU',
+    group_or_subplan  => 'OTHER_GROUPS',
+    comment           => 'No CPU limit for rest of system');
+END;
+/
+
+-- Walidacja i zatwierdzenie planu
+BEGIN
+  DBMS_RESOURCE_MANAGER.VALIDATE_PENDING_AREA;
+  DBMS_RESOURCE_MANAGER.SUBMIT_PENDING_AREA;
+END;
+/
+
+-- Przypisz TABLEAU_USER do grupy
+BEGIN
+  DBMS_RESOURCE_MANAGER_PRIVS.GRANT_SWITCH_CONSUMER_GROUP(
+    grantee_name    => 'TABLEAU_USER',
+    consumer_group  => 'TABLEAU_GROUP',
+    grant_option    => TRUE);
+
+  DBMS_RESOURCE_MANAGER.SET_INITIAL_CONSUMER_GROUP(
+    user_name       => 'TABLEAU_USER',
+    consumer_group  => 'TABLEAU_GROUP');
+END;
+/
+
+-- Włącz plan zasobów
+ALTER SYSTEM SET RESOURCE_MANAGER_PLAN = 'LIMIT_TABLEAU_CPU' SCOPE=BOTH;
+```
