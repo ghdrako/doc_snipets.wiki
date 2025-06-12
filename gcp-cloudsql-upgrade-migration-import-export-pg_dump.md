@@ -162,7 +162,8 @@ logName="projects/<project name>/logs/cloudsql.googleapis.com%2Fpostgres-upgrade
 ```
 ```
 resource.type="cloudsql_database"
-logName=("projects/prd-biz-acp-gcp-pr/logs/cloudsql.googleapis.com%2Fpostgres-upgrade.log" OR "projects/prd-biz-acp-gcp-pr/logs/cloudsql.googleapis.com%2Fpostgres.log")
+logName=("projects/prd-biz-acp-gcp-pr/logs/cloudsql.googleapis.com%2Fpostgres-upgrade.log" 
+OR "projects/prd-biz-acp-gcp-pr/logs/cloudsql.googleapis.com%2Fpostgres.log")
 ```
 
 ### Migration export/import way
