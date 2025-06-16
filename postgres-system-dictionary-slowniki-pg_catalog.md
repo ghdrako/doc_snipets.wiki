@@ -119,6 +119,23 @@ SELECT *
    AND table_name   = 'your_table'
      ;
 ```
+
+Szukanie kolumn o podanej mzawie
+```
+SELECT 
+    table_schema,
+    table_name,
+    column_name,
+    data_type
+FROM 
+    information_schema.columns
+WHERE 
+    table_schema = 'ebk'  -- ← podaj swój schemat
+    AND column_name ILIKE '%client%';  -- ← szukany fragment kolumny
+```
+
+
+
 Information schema is slow 
 ```
 SELECT attrelid::regclass AS tbl
