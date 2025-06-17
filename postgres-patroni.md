@@ -2,3 +2,117 @@
 * [Patroni: Setting up a highly availability PostgreSQL clusters](https://www.cybertec-postgresql.com/en/patroni-setting-up-a-highly-available-postgresql-cluster/)
 * https://www.cybertec-postgresql.com/en/introduction-and-how-to-etcd-clusters-for-patroni/
 * https://docs.percona.com/postgresql/17/solutions/ha-setup-apt.html#configure-patroni
+
+### Example
+
+#### Architecture Overview
+```
+           +-----------------------------+
+           |       Load Balancer        |  <-- Optional (e.g., HAProxy/Keepalived)
+           +-------------+---------------+
+                         |
+           +-------------+-------------+
+           |                           |
+   +-------v-------+         +---------v-------+
+   | Patroni Node 1|         |  Patroni Node 2 |
+   | PostgreSQL 17 |         | PostgreSQL 17   |
+   +-------+-------+         +--------+--------+
+           |                          |
+           +-----------+-------------+
+                       |
+              +--------v--------+
+              |   ETCD Cluster   |
+              |  (3 Docker nodes)|
+              +--------+--------+
+                       |
+      +----------------+----------------+
+      |     ETCD Node 1 (Docker)        |
+      |     ETCD Node 2 (Docker)        |
+      |     ETCD Node 3 (Docker)        |
+      +--------------------------------+
+```
+
+#### Components
+Components
+* Patroni
+   * Manages PostgreSQL HA.
+   * Talks to ETCD for distributed state (leader election).
+   * Runs on each DB node.
+   * Controls PostgreSQL startup, promotion, and replication settings.
+* PostgreSQL 17
+   * One node is primary, others are replicas.
+   * Patroni handles failover/promote operations.
+
+* ETCD (3 nodes in Docker)
+  * Distributed key-value store.
+  * Holds cluster state and leader election info.
+  * Minimum 3 nodes recommended for quorum
+
+#### Configs
+* ETCD Docker Run Example (on each host) - Do this similarly for etcd2, etcd3
+```
+docker run -d \
+  --name etcd1 \
+  -p 2379:2379 -p 2380:2380 \
+  --network host \
+  quay.io/coreos/etcd \
+  /usr/local/bin/etcd \
+  --name etcd1 \
+  --initial-advertise-peer-urls http://<ip>:2380 \
+  --listen-peer-urls http://<ip>:2380 \
+  --listen-client-urls http://<ip>:2379 \
+  --advertise-client-urls http://<ip>:2379 \
+  --initial-cluster-token etcd-cluster-1 \
+  --initial-cluster etcd1=http://<ip1>:2380,etcd2=http://<ip2>:2380,etcd3=http://<ip3>:2380 \
+  --initial-cluster-state new
+```
+
+* Patroni Config Example (YAML)
+```
+scope: pgcluster
+name: node1
+
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: <node1_ip>:8008
+
+etcd:
+  host: <etcd1_ip>:2379,<etcd2_ip>:2379,<etcd3_ip>:2379
+
+postgresql:
+  listen: 0.0.0.0:5432
+  connect_address: <node1_ip>:5432
+  data_dir: /var/lib/postgresql/data
+  bin_dir: /usr/lib/postgresql/17/bin
+  authentication:
+    replication:
+      username: replicator
+      password: secret
+    superuser:
+      username: postgres
+      password: supersecret
+
+  parameters:
+    wal_level: replica
+    hot_standby: "on"
+    max_wal_senders: 10
+    max_replication_slots: 10
+
+tags:
+  nofailover: false
+  noloadbalance: false
+  clonefrom: false
+
+```
+
+Repeat for Node 2 with respective IPs and name changes.
+
+
+#### Validation & Operations
+* Ensure ETCD cluster reaches quorum (etcdctl endpoint status --cluster).
+* Start Patroni on both PostgreSQL nodes.
+* Use curl localhost:8008 to view Patroni status.
+* Failover test: stop primary node → check if secondary promotes.
+
+
+#### konfigurację HAProxy + Keepalived z VIP i przełączaniem
