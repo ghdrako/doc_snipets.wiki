@@ -20,3 +20,24 @@ General Steps for Patching PostgreSQL:
   * Remove any temporary files or directories created during the upgrade process. 
 8. Test the Application:
   * Thoroughly test your applications to ensure they work correctly with the upgraded database. 
+
+```
+# Backup the database (using pg_dump)
+pg_dump -U your_user -d your_database > backup.sql
+
+# Stop the service
+sudo systemctl stop postgresql
+
+# Install the new binaries (using apt, for example)
+sudo apt update
+sudo apt upgrade postgresql-14
+
+# Start the service
+sudo systemctl start postgresql
+
+# Verify the upgrade
+psql -U your_user -d your_database -c "SELECT version();"
+
+# Clean up (remove old binaries if no longer needed)
+sudo apt remove postgresql-13  # Example
+```
