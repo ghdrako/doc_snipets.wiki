@@ -88,6 +88,43 @@ select * from part_tags_level_1;
 
 ### Range partitioning
 ```
+CREATE TABLE erp.payments_p (
+id bigint GENERATED ALWAYS AS IDENTITY,
+tstamp timestamp with time zone NOT NULL,
+amount numeric NOT NULL,
+ invoice bigint NOT NULL
+) PARTITION BY RANGE (tstamp);
+
+DO $$
+BEGIN
+  FOR i IN 0..28
+  LOOP
+    EXECUTE format('CREATE TABLE erp.%s PARTITION OF erp.payments_p
+      FOR VALUES FROM (''%s'') TO (''%s'')',
+      'payments_p_' ||
+      extract('year' FROM date_trunc('month', now()) -
+        (i * INTERVAL '1 month')) || '_' ||
+      extract('month' FROM date_trunc('month', now()) -
+        (i * INTERVAL '1 month')),
+      date_trunc('month', now()) - (i * INTERVAL '1 month'),
+      date_trunc('month', now()) + ((1 - i) * INTERVAL '1 month'));
+  END LOOP;
+END;
+$$;
+DO
+
+```
+The script’s loop starts 28 months before the current month and creates
+each month’s partition like so:
+```
+CREATE TABLE erp.payments_p_<year>_<month>
+PARTITION OF erp.payments_p
+FOR VALUES FROM (<first day of month>) TO (<last day of month>)
+```
+
+
+
+```
 DROP TABLE IF EXISTS part_tags cascade;
 
 CREATE TABLE part_tags (
