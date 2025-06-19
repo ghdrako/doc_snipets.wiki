@@ -1,3 +1,14 @@
+Rule system that allows you to rewrite and modify the execution of queries. This is a Postgres extension of the SQL Standard for defining actions such as "when we UPDATE table a, also INSERT into table b" or "when we SELECT from table x, instead SELECT from table y".
+```
+CREATE OR REPLACE RULE log_order_insertions AS
+  ON INSERT TO erp.order_groups
+  DO ALSO
+    INSERT INTO audit.audit_log (what, who, id, tstamp) VALUES ('Manual order insertion',CURRENT_ROLE::text, NEW.id, clock_timestamp());
+```
+Zaloguj dodanie wiersza do tabeli w tabeli audytowej
+
+
+
 Rules are simple event handlers. At the user level, it is possible to manage all the events that perform write operations, which are as follows:
 * INSERT
 * DELETE
