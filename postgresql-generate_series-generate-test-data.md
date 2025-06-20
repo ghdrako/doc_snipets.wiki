@@ -30,6 +30,66 @@ COMMIT ;
 VACUUM ( ANALYZE ) temp.users;
 ```
 
+
+#### generate data
+```
+ SELECT id, random(1,10) AS buyer_id FROM generate_series(1,5) AS id;
+id | buyer_id
+----+----------
+  1 |        5
+  2 |        6
+  3 |        1
+  4 |        6
+  5 |       10
+ (5 rows)
+```
+
+ The `random(min_value, max_value)` function, was added to Postgres in version 17. If you are using an earlier version of the
+ database, use `floor(random()*(max_value - min_value + 1) + min_value)` instead to generate a random integer in the [min_value,
+ max_value] range.
+
+Generate random stoc symbol
+```
+ SELECT id, 
+(array['AAPL','F','DASH'])[random(1,3)] AS symbol 
+FROM generate_series(1,5) AS id;
+ The output might be as follows:
+ id | symbol
+----+--------
+ 1 | AAPL
+ 2 | DASH
+ 3 | F
+ 4 | DASH
+ 5 | F
+ (5 rows
+```
+The value of the symbol column is randomly selected from the array of text values– ['AAPL', 'F', 'DASH'].
+
+```
+ CREATE TABLE trade(
+ id bigint,
+ buyer_id integer,
+ symbol text,
+ order_quantity integer,
+ bid_price numeric(5,2),
+ order_time timestamp
+ );
+ INSERT INTO trade (id, buyer_id, symbol, order_quantity, bid_price, order_ti
+    SELECT
+        id,   
+        random(1,10) as buyer_id,  
+        (array['AAPL','F','DASH'])[random(1,3)] as symbol,  
+        random(1,20) as order_quantity,  
+        round(random(10.00,20.00), 2) as bid_price,  
+        now() as order_time  
+    FROM generate_series(1,1000) AS id;  
+```
+
+```
+ generate_series (start integer, stop integer [, step integer ])
+```
+Function creates a set of integers in the range  from start to stop (inclusive). The step argument is optional and set to 1 by default.
+
 ### [Generate Reproducible Random Data](https://hakibenita.com/postgresql-unknown-features#generate-reproducible-random-data)
 * https://hakibenita.com/postgresql-unknown-features#generate-reproducible-random-data 
 
