@@ -35,7 +35,10 @@ $ \conninfo
 $ \q
 docker cp my_sample_dataset.sql postgres:/home
 docker exec -it postgres psql -U postgres -f /home/my_sample_data
-
+```
+conect to specific database in postgres
+```
+ docker exec -it postgres psql -U postgres -d  mydb
 ```
 
 verify
