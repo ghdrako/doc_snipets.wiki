@@ -44,6 +44,11 @@ two choices:
 * Drop the index and try to re-build it again (suggested).
 #### Index types
 * [Multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) Index that includes multiple columns in the definition
+```
+CREATE INDEX idx_region_score_win_count ON game.player_stats (region, score DESC, win_count DESC);
+```
+
+
 * Partial indexes — An expression that reduces the set of rows covered for a table, in the index definition Sshow using example:https://hakibenita.com/postgresql-unused-index-size
 * Covering indexes — An index that covers all columns needed for a query
 * Function  index
