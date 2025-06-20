@@ -13,7 +13,10 @@
 * A query plan visualizer is built-in to the PgAdmin
 * https://www.depesz.com/tag/unexplainable/
 * https://explain.depesz.com/
- * https://www.pgmustard.com
+* https://www.pgmustard.com
+* https://flame-explain.com/visualize/input
+* [explain.dalibo.com](https://explain.dalibo.com/)
+* https://github.com/chriserin/pg_explain/ - cli visualizer
 
 
 #### Fast Row Count Estimates
