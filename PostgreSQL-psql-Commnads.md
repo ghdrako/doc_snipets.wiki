@@ -36,7 +36,7 @@ Description | Meta-Command
 `\g` | Execute the last command again
 `\s` | Display command history
 `\s filename` | Save the command history to a file
-`\i filename` | Execute psql commands from a file
+`\i filename` | Execute psql commands from a file - sql
 `\?` | Know all available psql commands
 `\h` | Get help
 `\e` | Edit command in your own editor
