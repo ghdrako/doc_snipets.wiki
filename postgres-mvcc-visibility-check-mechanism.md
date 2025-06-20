@@ -1,5 +1,13 @@
 * https://www.highgo.ca/2024/04/19/a-deeper-look-inside-postgresql-visibility-check-mechanism/
 
+With MVCC, reading from the database never has to wait. Writing to the DB doesn’t block reading, and reading doesn’t block writing.
+
+MVCC system works is that each write creates a new version of a tuple (row). We therefore have what’s called _snapshot isolation_: each transaction has a point-in-time consistent view (or snapshot) of the data. Postgres uses timestamps and transaction IDs (XIDs) to enable the activity tracking that makes
+enforcing these consistent views possible, that is, determine which tuples are visible from each transaction. A snapshot, which contains the earliest still-active transaction, the first as-yet-unassigned transaction, and the list of active transactions, is obtained by each transaction from the Transaction Manager. You can get a fresh snapshot via the function `pg_current_snapshot()`.
+
+
+
+
 MVCC is implemented by creating multiple versions of individual 
 transaction data with two virtual columns, `xmin` and `xmax`. `xmin` has the 
 identity (transaction ID) of the inserting transaction for this row version 
@@ -16,8 +24,8 @@ managed by PostgreSQL Server.
 
 The default isolation level is **READ COMMITTED**.
 
-For the alter system command, the scope is for the entire database, 
-and with the set transaction command, the scope is for individual sessions. 
+For the `alter system` command, the scope is for the entire database, 
+and with the `set transaction` command, the scope is for individual sessions. 
 Here are examples:
 ```
 postgres=# ALTER SYSTEM SET default_transaction_isolation TO 'REPEATABLE READ';
@@ -46,8 +54,8 @@ default_transaction_isolation
 read committed
 ```
 
-With Postgres catalog views, pg_locks, pg_blocking_pids(),  
-pg_blocked_pid(), pgrowlocks, and pg_stat_activity, you can identify 
+With Postgres catalog views, `pg_locks`, `pg_blocking_pids()`,  
+`pg_blocked_pid()`, `pgrowlocks`, and `pg_stat_activity`, you can identify 
 the row level, table level, page level, and block level lock.
 You have to determine the age of the long-running transactions and 
 advise the application team to disconnect or terminate long-running 
