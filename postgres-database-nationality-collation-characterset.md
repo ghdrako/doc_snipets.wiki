@@ -3,6 +3,8 @@
 * https://www.postgresql.org/docs/current/collation.html
 *  https://www.postgresql.org/docs/current/multibyte.html#MULTIBYTE-CONVERSIONS-SUPPORTED
 
+#### SQL_ASCII
+
 SQL_ASCII "encoding" in PostgreSQL, the database interprets byte values 0–127 as ASCII, and simply ignores byte values 128–255, not interpreting them as anything. The fact that these bytes are uninterpreted characters means that no conversion to other encodings will be performed.This means that in Postgres SQL_ASCII is not so much an encoding, but rather a lack thereof, and it behaves significantly differently from all other supported encodings. Input data is not validated, and encoding conversion is not possible. Using the SQL_ASCII setting with non-ASCII data from other languages means that it allowed us to "mix and match" encoded data with no way to decode it.
 
 It is unfortunate that, in the absence of a locale configuration, PostgreSQL defaults to using SQL_ASCII
