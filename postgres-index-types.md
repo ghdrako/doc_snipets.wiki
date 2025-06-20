@@ -20,7 +20,42 @@ Algorithms supported:
 *  Bloom (version 9.6)
 
 #### Index types
-* **Balanced Tree (B-Tree)** -  default index PostgreSQL uses. Along with _equal-to(=)_ BTREE works well with the below operators as well:
+* **Balanced Tree (B-Tree)** -  default index PostgreSQL uses. 
+
+
+The search through the index has an algorithmic complexity of
+O(logbN), where N is the total number of index entries, and b is the
+branching factor, representing the average number of entries per branch
+node. Branch nodes point to leaf nodes, which contain references to the
+actual table records.
+
+![obraz](https://github.com/user-attachments/assets/2ea3ac81-d52b-42ef-a226-06f917156529)
+
+Assuming the sample index in Figure stores 100 index entries (N)
+and has a branching factor of 3 (b), the algorithmic complexity of the
+search operation is O(log3100) = 4. This means it will take up to 4
+lookups to reach the leaf node holding a table reference for ID = 5.
+
+Figure also illustrates the search path through the index to reach the
+leaf node containing the index entry for ID = 5. That index entry
+stores the table reference (tr) to the actual record in the table, which is
+represented as tr31—essentially an address.
+
+Algorithmic complexity of O(log10N)
+Table size | Number of index lookups
+100 records | 2
+1000 records | 3
+1,000,000 records | 6
+10,000,000 records | 7
+1,000,000,000 records | 9
+
+In real-world implementations, database indexes such as B-trees
+typically have a much larger branching factor, capable of storing
+hundreds or even thousands of entries per branch node. This means the
+database needs to traverse even fewer index nodes to find a specific
+record.
+
+Along with _equal-to(=)_ BTREE works well with the below operators as well:
   * ``<``
   * ``>``
   * ``<=``
@@ -29,6 +64,10 @@ Algorithms supported:
   * ``IS NOT NULL``
   * ``BETWEEN``
   * ``IN``
+
+
+
+
 
 B-tree indexes can also be used to retrieve data in sorted order.B-Tree indexes are sorted in ascending order by default.NULL values are ordered in the front by default. To put them in the back, use NULLS LAST in SQL
 * https://evgeniydemin.medium.com/postgresql-indexes-hash-vs-b-tree-84b4f6aa6d61
@@ -71,6 +110,8 @@ Wystarczy użyć właściwości sort indeksu, aby przejść przez liście, zaczy
 Indeks wielokolumnowh
 * bezpośredni dostęp do pierwszych kolumn indeksu 
 * w przypadku pozostałych kolumn PostgreSQL odczyta cały indeks lub zignoruje indeks.
+
+Note Postgres not implement (yet) Index Skip Scan (implement in Orace,MySQL,DB2..) - technika umożliwiająca użycie indeksu wielokolumnowego, nawet jeśli pierwsza kolumna nie jest w zapytaniu.
 
 
 
