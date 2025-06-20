@@ -41,8 +41,34 @@
 
 ![obraz](https://github.com/user-attachments/assets/f0cc7d53-9443-4e27-a2ce-e1d935da6c93)
 
-   * work_mem - usawiac na poziomie sessi ktore tego potrzebuja a nie globalnie
+   * work_mem - usawiac na poziomie sesii które tego potrzebują a nie globalnie
 ![obraz](https://github.com/user-attachments/assets/d3f49fe2-fc20-48f3-8937-ab31ff1fa09a)
+```
+SHOW work_mem;
+```
+set in session
+```
+SET work_mem TO '16MB'; 
+```
+set globally
+```
+in postgresql.conf:
+work_mem = 16MB
+
+# Then reload the config using a query:
+select pg_reload_conf();
+
+# Or run the reload from the command line:
+pg_ctl reload -D postgres\data
+```
+
+It refers to the memory available to a single operation – one individual hash, bitmap scan or sort – and so even a single query can use several times the defined value. 
+
+If this value is specified without units, it is taken as **kilobytes**.. Possible units available are “kB”, “MB”, “GB” and “TB” The default value is four megabytes (4MB). This is generally acknowledged to be too small for most modern systems. For example, [ Christophe Pettus](https://youtu.be/XUkTUMZRBE8?t=304) suggests that 16MB is a good starting point for most people.
+
+Hash-based operations are generally more sensitive to memory availability than equivalent sort-based operations. The memory limit for a hash table is computed by multiplying `work_mem` by `hash_mem_multiplier`(>=PostgreSQL 13). This makes it possible for hash-based operations to use an amount of memory that exceeds the usual work_mem base amount.
+
+
 
    * maintenance_work_mem
 
