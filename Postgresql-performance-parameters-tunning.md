@@ -40,7 +40,7 @@
    * shared_buffers
 
 ![obraz](https://github.com/user-attachments/assets/f0cc7d53-9443-4e27-a2ce-e1d935da6c93)
-OLTP usage may benefit from having a large shared memory that can fit the part of the dataset that’s in use, whereas the same large shared_buffers may be wasted on an OLAP workload that only visits each buffer once.
+OLTP usage may benefit from having a large shared memory that can fit the part of the dataset that’s in use, whereas the same large shared_buffers may be wasted on an OLAP workload that only visits each buffer once. The default unit used for shared_buffers is the buffer (8192 bytes), so you’re specifying how many buffers to allocate.
 
    * work_mem - usawiac na poziomie sesii które tego potrzebują a nie globalnie
 ![obraz](https://github.com/user-attachments/assets/d3f49fe2-fc20-48f3-8937-ab31ff1fa09a)
