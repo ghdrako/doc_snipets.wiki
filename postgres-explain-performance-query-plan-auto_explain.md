@@ -19,6 +19,8 @@
 * https://github.com/chriserin/pg_explain/ - cli visualizer
 
 
+* https://pganalyze.com/docs/explain
+
 #### Fast Row Count Estimates
 ```
 EXPLAIN SELECT * FROM movies WHERE rating = 'NC-17' AND price < 4.99;
