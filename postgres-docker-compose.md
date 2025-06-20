@@ -11,22 +11,28 @@ https://github.com/docker-library/docs/tree/master/postgres#initialization-scrip
 
 * for linux
 ```
-mkdir ~/postgres-volume  #A
+mkdir ~/postgres-volume  
                     
-docker run --name postgres \    #B
-    -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=password \    #C
-    -p 5432:5432 \    #D
-    -v ~/postgres-volume/:/var/lib/postgresql/data \    #E
-    -d postgres:latest   #F
+docker run --name postgres \    
+    -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=password \    
+    -p 5432:5432 \    
+    -v ~/postgres-volume/:/var/lib/postgresql/data \    
+    -d postgres:latest   
 ```
 * for windows (powershell)
 ```
-mkdir ~/postgres-volume  #A
-docker run --name postgres `  #A
-    -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=password `  #B
-    -p 5432:5432 `  #C
-    -v ${PWD}/postgres-volume:/var/lib/postgresql/data `  #D
-    -d postgres:latest  #E
+mkdir ~/postgres-volume  
+docker run --name postgres `  
+    -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=password `  
+    -p 5432:5432 `  
+    -v ${PWD}/postgres-volume:/var/lib/postgresql/data `  
+    -d postgres:latest  
+```
+connect to postgres
+```
+docker exec -it postgres psql -U postgres
+$ \conninfo
+ 
 ```
 
 verify
