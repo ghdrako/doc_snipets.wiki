@@ -64,6 +64,11 @@ WHERE datname = current_database();
 ```
 
 
+#### Encoding 
+* Server side encoding - in db configuration during create
+* Client side encoding - `SET client_encoding`
+
+
 #### Change encoding/collation - safe way
 ```
 $ pg_dump your_database > your_database.sql
