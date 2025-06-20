@@ -77,6 +77,10 @@ def create_user():
 ```
 #### Random UUIDs
 There are a lot of [versions of UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier#Versions), but let's discuss the ones we're more likely to use/see day to day.
+
+Compared to BigInt UUID is very slow(requires generating the next value randomly) and bigger(16byte vs 8byte) so is not good using in tables. That can cause either TOAST
+
+
 * UUIDv1
 
 [Version 1 UUIDs](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_1_(date-time_and_MAC_address)) have three two components:
@@ -103,7 +107,7 @@ db=# SELECT uuid_generate_v4() AS uuid;
  8e55146d-0ce5-40ab-a346-5dbd466ff5f2
 
 ```
-
+#### UUID v4
 Starting at version 13 there is a [built-in function to generate random (version 4) UUIDs](https://www.postgresql.org/docs/current/functions-uuid.html):
 ```
 db=# SELECT gen_random_uuid() AS uuid;
@@ -112,3 +116,6 @@ db=# SELECT gen_random_uuid() AS uuid;
  ba1ac0f5-5d4d-4d80-974d-521dbdcca2b2
 ```
 The `uuid-ossp` extension is still needed if you want to generate UUIDs other than version 4.
+
+####  Snowflake ID or UUIDv7 (at the time of writing, coming soon to Postgres)
+Snowflake IDs and UUIDv7s encode within them precise timestamps, and are sortable by time. Additionally, Snowflakes encode a machine-specific ID and local sequence number, enabling greater collision detection and control for distributed systems.
