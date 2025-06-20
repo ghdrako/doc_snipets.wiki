@@ -2,6 +2,12 @@
 * https://www.postgresql.org/docs/current/runtime-config-replication.html
 * https://stackoverflow.com/a/21686285
 
+
+Long queries can cause query conflicts in a replication scenario. For instance, when heavy updates on the primary are changing datathat is simultaneously being selected on the standby server, this can lead to the queries on the standby being cancelled. The query cancellation is due to the conflict caused by needing to apply WAL that will affect the data being selected. Wynika to z tego ze na standby nie ma takiej swobody jak na masterze gdzi moga powsatac dead tuple. Standby jest w trybie recovery i nie tworzy dead tuples. Jesli jest w trybie synchronicznym lub z opoznieniem ktore minelo musi zaaplikowac zmiany z WAL-a tym samym modyfikujac dane tranzakcji z dlugim selectem. To powoduje ze select sie przerywa.
+
+
+
+
 In PostgreSQL, there are two kinds of physical replication techniques:
 * **Asynchronous replication**: In asynchronous replication, the primary device (source) sends a continuous flow of data to the secondary one (target), without receiving any return code from the target. This type of copying has the advantage of speed, but it brings with it greater risks of data loss because the received data is not acknowledged.
 * **Synchronous replication**: In synchronous replication, a source sends the data to a target, that is, the second server; at this point, the server acknowledges that the changes are correctly written. If the check is successful, the transfer is completed.
