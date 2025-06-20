@@ -33,7 +33,7 @@ Options offered by the extension to customize how it behaves.
 
 * ``pg_stat_statements.save`` – On or Off. This sets whether the data should reset when the instance restarts, setting to off will reset the * pg_stat_statements table after instance restart.
 
-
+* ``pg_stat_statements.track_planning`` - planning controls whether planning operations and duration are tracked by the module. Enabling this parameter may incur a noticeable performance penalty
 ```
 $ cat postgresql.conf 
 pg_stat_statements.max = 10000
@@ -185,6 +185,25 @@ FROM pg_stat_statements
 ORDER BY 1 DESC 
 LIMIT 100;
 ```
+
+Top 50 queries by their approximate p99 timings:
+```
+select	mean_exec_time::int,
+	mean_plan_time::int,
+	stddev_exec_time::int,
+	stddev_plan_time::int,
+	((mean_exec_time + mean_plan_time) + 
+	2.33 * sqrt(stddev_exec_time^2 + stddev_plan_time^2))::int 
+	as approx_p99, 
+	calls,
+	query
+from	pg_stat_statements
+where	calls > 100
+order by approx_p99 desc
+limit 50;
+```
+For the approximation, this sums the mean execution and planning times, and adds 2.33 times the square root of the sum of their standard deviations squared (yay maths). If you’d like to approximate a different percentile, simply substitute the 2.33 multiple.
+
 
 
 Long-Running Queries
