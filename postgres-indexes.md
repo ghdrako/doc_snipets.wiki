@@ -61,7 +61,28 @@ The difference in ordering index and query prevents Postgres from using the exis
 CREATE INDEX partial_index_name ON table_name(columnA) WHERE condition;
 ```
 * Covering indexes — An index that covers all columns needed for a query
-* Function  index
+* Function  index/Expression Index
+```
+CREATE INDEX functional_index_name ON table_name(function_or_expression(columnA ,[additional_columns]))
+```
+The function can be a built-in Postgres function, such as sum(expression) or lower(text) as well as a custom function or expression defined by your application.
+
+```
+CREATE INDEX idx_perf_margin
+ON game.player_stats ((win_count - loss_count));
+```
+```
+SELECT username, win_count, loss_count, (win_count - loss_count) as margin
+FROM game.player_stats
+WHERE (win_count - loss_count) BETWEEN 300 and 450
+ORDER BY margin DESC;
+```
+
+
+
+
+
+
 
 Operator classes — Operators to be used by the indexes, specific to a column
 * https://www.postgresql.org/docs/current/indexes-index-only-scans.html
