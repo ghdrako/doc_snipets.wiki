@@ -75,9 +75,25 @@ Add the BUFFERS argument to EXPLAIN to get insight into the amount of data
 being  fetched  (the  IO).  The  amount  of  data  being  fetched  adds  latency  to
 retrieval speed. Selecting less data will likely result in faster queries.
 
+Using to check whether Postgres reads data from shared memory buffers or retrieves it from disk.
 ```
 EXPLAIN (ANALYZE, BUFFERS on) SELECT * FROM posts;
 ```
+```
+ QUERY PLAN----------------------------------------------------------------------------
+ Index Scan using player_stats_pkey on player_stats  (cost=0.29..8.30 rows=1
+                                             (actual time=0.042..0.044 rows=
+   Index Cond: (player_id = 250)
+   Buffers: shared hit=3
+ Planning Time: 0.119 ms
+ Execution Time: 0.076 ms
+ (5 rows)
+```
+The `Buffers: shared hit = 3` metric implies that Postgres read all the data  from memory without needing to access the disk. Specifically, it read three
+ pages while scanning the index and retrieving the requested data from the table.
+
+
+
 * `WAL` option
 ```
 EXPLAIN (ANALYZE on, WAL on, FORMAT yaml) INSERT INTO... 
