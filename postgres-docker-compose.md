@@ -32,7 +32,10 @@ connect to postgres
 ```
 docker exec -it postgres psql -U postgres
 $ \conninfo
- 
+$ \q
+docker cp my_sample_dataset.sql postgres:/home
+docker exec -it postgres psql -U postgres -f /home/my_sample_data
+
 ```
 
 verify
