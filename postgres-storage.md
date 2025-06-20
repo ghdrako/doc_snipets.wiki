@@ -43,7 +43,9 @@ There are several standard types of forks.
 The first bit is set for pages that contain only up-to-date row versions. Vac-uum skips such pages because there is nothing to clean up. Besides, when a transaction tries to read a row from such a page, there is no point in checking its visibility, so an index-only scan can be used. The second bit is set for pages that contain only frozen row versions. I will use the term freeze map to refer to this part of the fork.
 Visibility map files have the ``_vm`` suffix
 
-#### TOAST
+#### TOAST (The Oversized-Attribute Storage Technique)
+TOAST is solution for storing large values inside columns when the page size is just 8 kB and individual rows cannot spill over into the next pages. It
+supports in-line compression of the values, but also storing them out-of-line (in a different, associated table).
 * A page size of 8KB is used for storing tuples, indexes, and queries execution plan.
 * A row or tuple cannot extend across multiple pages, but there are no restrictions on the size of individual database rows.
 * Index ca by use TOAST but we want generally avoid that. 
