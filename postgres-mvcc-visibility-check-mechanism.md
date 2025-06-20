@@ -1,9 +1,9 @@
 * https://www.highgo.ca/2024/04/19/a-deeper-look-inside-postgresql-visibility-check-mechanism/
 
 MVCC is implemented by creating multiple versions of individual 
-transaction data with two virtual columns, xmin and xmax. xmin has the 
+transaction data with two virtual columns, `xmin` and `xmax`. `xmin` has the 
 identity (transaction ID) of the inserting transaction for this row version 
-and xmax has the identity (transaction ID) of the deleting transaction, 
+and `xmax` has the identity (transaction ID) of the deleting transaction, 
 or zero for an undeleted row version [1]. With these virtual columns, 
 PostgreSQL tracks changes that occurred during insert, updates, and 
 deletes inside the transaction block for commit as well as for rollback and 
@@ -14,7 +14,7 @@ The main advantage of MVCC concurrency control is that its readers
 don’t block writers and vice versa where user action is not required and is 
 managed by PostgreSQL Server.
 
-The default isolation level is READ COMMITTED.
+The default isolation level is **READ COMMITTED**.
 
 For the alter system command, the scope is for the entire database, 
 and with the set transaction command, the scope is for individual sessions. 
