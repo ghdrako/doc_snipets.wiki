@@ -119,6 +119,42 @@ postgres=# SELECT content->>'title' as title, content->> 'content' as content, c
 ```
 #### JSON operator
 
+The `->` and `->>` operators allow us to extract fields from a JSON object by specifying a field key. The main difference between these operators is that `->` returns the extracted field in JSON format, while `->>` converts the field into the text data type.
+```
+SELECT
+ order_id, order_item_id,
+ pizza->'size' as pizza_size,
+ pizza->>'crust' as pizza_crust
+ FROM pizzeria.order_items
+ WHERE order_id = 100;
+
+ order_id | order_item_id |  pizza_size   | pizza_crust
+----------+---------------+---------------+------------
+100 |           1 | "small"       | thin
+100 |           2 | "small"       | gluten_free
+100 |           3 | "extra_large" | thin
+ (3 rows)
+```
+* The pizza_size value was extracted using the -> operator, which  returns the field in JSON format. According to the JSON specification, text values must be enclosed in double quotes (").
+* The pizza_crust value was extracted using the ->> operator, which converts the field into Postgres' text data type. In this format, text values
+ are not enclosed in double quotes.
+
+ Filtering data with -> and ->> operators
+```
+SELECT
+ order_id, 
+ order_item_id,
+ pizza->'size' as pizza_size,
+ pizza->>'crust' as pizza_crust
+FROM pizzeria.order_items
+WHERE order_id = 100 
+  AND pizza->'size' = '"small"' 
+  AND pizza->>'crust' = 'gluten_free';
+```
+The `pizza->'size'` value is compared to the "small" JSON object with double quotes, while the `pizza->>'crust'` value is checked against a regular gluten_free text value.
+
+
+
 Operator | Right Operand Type | Description
 -- | -- | --
 -> | int | Get JSON array element
