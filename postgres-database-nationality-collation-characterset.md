@@ -2,6 +2,25 @@
 * http://peter.eisentraut.org/blog/2022/09/26/icu-features-in-postgresql-15
 
 
+SQL_ASCII "encoding" in PostgreSQL, the database interprets byte values 0–127 as ASCII, and simply ignores byte values 128–255, not interpreting them as anything. The fact that these bytes are uninterpreted characters means that no conversion to other encodings will be performed.This means that in Postgres SQL_ASCII is not so much an encoding, but rather a lack thereof, and it behaves significantly differently from all other supported encodings. Input data is not validated, and encoding conversion is not possible. Using the SQL_ASCII setting with non-ASCII data from other languages means that it allowed us to "mix and match" encoded data with no way to decode it.
+
+It is unfortunate that, in the absence of a locale configuration, PostgreSQL defaults to using SQL_ASCII
+
+Convert SQL_ASCII to UTF8
+```
+SELECT id,
+convert_from(convert(content::bytea, 'ISO-8859-1', 'UTF8'), 'UTF8')
+FROM support.tickets
+WHERE id = 1;
+```
+Export and import to new database
+```
+CREATE DATABASE db_new ENCODING UTF8 LC_COLLATE 'en_US.UTF-8'
+LC_CTYPE 'en_US.UTF-8' TEMPLATE template0;
+```
+
+
+
 ```
 CREATE DATABASE ebkdb WITH OWNER postgres ENCODING 'UTF8' LC_COLLATE = 'pl_PL.UTF-8' LC_CTYPE = 'pl_PL.UTF-8' TEMPLATE template0;
 ```
