@@ -47,9 +47,19 @@ two choices:
 ```
 CREATE INDEX idx_region_score_win_count ON game.player_stats (region, score DESC, win_count DESC);
 ```
-
+```
+EXPLAIN (analyze, costs off)
+SELECT DISTINCT ON (region)
+username, region, score, win_count
+FROM game.player_stats
+ORDER BY region, win_count DESC, score DESC;
+```
+The difference in ordering index and query prevents Postgres from using the existing composite index.
 
 * Partial indexes — An expression that reduces the set of rows covered for a table, in the index definition Sshow using example:https://hakibenita.com/postgresql-unused-index-size
+```
+CREATE INDEX partial_index_name ON table_name(columnA) WHERE condition;
+```
 * Covering indexes — An index that covers all columns needed for a query
 * Function  index
 
