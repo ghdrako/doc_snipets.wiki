@@ -4,7 +4,7 @@
 ```
 pg_reload_conf ()
 pg_cancel_backend ( pid integer ) 
-pg_terminate_backend ( pid integer, timeout bigint DEFAULT 0 )
+pg_terminate_backend ( pid integer, timeout bigint DEFAULT 0 )  -- safer then kill -9 pid
 ```
 #### Drop process
 ``SELECT pg_cancel_backend(<process_id>);``
