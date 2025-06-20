@@ -80,7 +80,8 @@ Using to check whether Postgres reads data from shared memory buffers or retriev
 EXPLAIN (ANALYZE, BUFFERS on) SELECT * FROM posts;
 ```
 ```
- QUERY PLAN----------------------------------------------------------------------------
+ QUERY PLAN
+----------------------------------------------------------------------------
  Index Scan using player_stats_pkey on player_stats  (cost=0.29..8.30 rows=1
                                              (actual time=0.042..0.044 rows=
    Index Cond: (player_id = 250)
