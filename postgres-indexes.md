@@ -108,7 +108,7 @@ Kolejne zainteresowanie Index only scan: poszukiwane rekordy są ciągłe w inde
 
 
 
-#### Partia index
+#### Partial index
 ```
 CREATE TABLE evenements ( id int primary key, traite bool NOT NULL, type text NOT NULL, payload text );
 -- 10 000 événements traités 
