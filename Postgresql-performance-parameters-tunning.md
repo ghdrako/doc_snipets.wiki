@@ -43,6 +43,8 @@
 
    * work_mem - usawiac na poziomie sesii które tego potrzebują a nie globalnie
 ![obraz](https://github.com/user-attachments/assets/d3f49fe2-fc20-48f3-8937-ab31ff1fa09a)
+The memory is only allocated as it's used rather than in a big up-front allocation.So effectively the `work_mem` value is the maximum, while the minimum is always zero.
+
 ```
 SHOW work_mem;
 ```
