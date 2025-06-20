@@ -364,7 +364,7 @@ create index concurrently on employee ((lower (name)));
 SELECT
     tablename,
     indexname,
-    indexdef
+    indexdef  -- index definition
 FROM
     pg_indexes
 WHERE
