@@ -1,9 +1,35 @@
 * https://www.postgresql.org/docs/current/pgupgrade.html
 * https://www.crunchydata.com/blog/examining-postgres-upgrades-with-pg_upgrade
 
-#### Weryfikacja prze dprerequisits
-1. Nie ma prepared tranactions
+#### Minor upgrade
+1. Backup
+```
+pg_basebackup -D /backup/base_bkp_b4_minor_upg -F tar fetch
+```
+2. Stop server
+```
+select version();
 
+pg_ctl stop
+```
+3. Install binaries
+```
+yum list postgresql15-server*
+sudo yum install postgresql15-15.7-1PDGD.rhe17*
+```
+4. Start server
+```
+pg_ctl starty
+```
+5. Verification
+```
+psql --version
+
+select version();
+```
+
+#### Weryfikacja prerequisits
+1. Nie ma prepared tranactions
 
 #### Upgrade
 ```
