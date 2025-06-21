@@ -23,6 +23,17 @@ newline
 
 select $$Maria’s dogs$$ As col; --If a string contains many single quotes or backslashes then Postgres has an alternative called “dollar quoting”.
 ````
+
+
+####  IS DISTINCT FROM clause
+The `IS DISTINCT FROM` clause considers `NULL` as a distinct value instead of an unknown one, permitting direct comparisons
+```
+ SELECT name, setting
+  FROM pg_settings
+ WHERE boot_val IS DISTINCT FROM setting;
+```
+`!=` or `<>` evaluates to NULL when either side of the equation is NULL. Thus, if the default boot_val value is NULL, we would fail to obtain the entire list of modified settings.
+
 ### Filter - Multiple Aggregates In One Query
 * https://sqlfordevs.com/multiple-aggregates-in-one-query
 * https://www.postgresql.org/docs/current/functions-aggregate.html
