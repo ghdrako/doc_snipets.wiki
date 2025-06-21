@@ -1,3 +1,10 @@
+* https://www. postgresql.org/docs/current/static/view-pg-settings.html 
+
+The pg_settings view also provides the short_desc and extra_desc columns.
+ We can use these as shortcuts to remember why we might have changed a setting,
+ without pulling up the PostgreSQL documentation.
+
+
 #### obtain a list of settings that require a server restart and their current value:
 ```
  SELECT name, setting
