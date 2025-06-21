@@ -28,6 +28,10 @@ psql --version
 select version();
 ```
 
+
+### Major upgrade
+
+
 #### Weryfikacja prerequisits
 1. Nie ma prepared tranactions
 
@@ -38,6 +42,23 @@ Upgrade method
 * Copy ( Copies data ${PGDATA} from old cluster to new cluster)
 
 ![obraz](https://github.com/user-attachments/assets/80142632-8ccf-4987-a3a5-36413bf2800d)
+
+
+1. Create backup
+2. Install new binaries
+3. pg upgrade check
+4. stop db
+5. pg_upgrade
+6. start db
+7. post upgrade steps
+8. delete old binaries
+
+
+
+
+
+
+
 
 
 ```
