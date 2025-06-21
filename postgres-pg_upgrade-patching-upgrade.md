@@ -32,6 +32,14 @@ select version();
 1. Nie ma prepared tranactions
 
 #### Upgrade
+
+Upgrade method
+* Link (Use hard link to references data files ${PGDATA})
+* Copy ( Copies data ${PGDATA} from old cluster to new cluster)
+
+![obraz](https://github.com/user-attachments/assets/80142632-8ccf-4987-a3a5-36413bf2800d)
+
+
 ```
 pg_upgrade --clone
 ```
