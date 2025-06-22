@@ -11,9 +11,14 @@ Think of wall segment as a notebook. An LSN can be thought of as a page number w
 
 
 
-
-
-
+Find Current LSN
+```
+select pg_current_wal_lsn();
+```
+Find segment
+```
+select pg_walfile_name(pg_current_wal_lsn());
+```
 
 
 
