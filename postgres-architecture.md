@@ -53,3 +53,6 @@ created, which is used during creation of the tablespace.
 
 #### Proces functions
 ![obraz](https://github.com/user-attachments/assets/2afc9e72-72cc-40d4-ba87-1d906a9e52b1)
+
+#### Spawn new proces - conection client - by postmaster - not need separate listener as in oracle
+![obraz](https://github.com/user-attachments/assets/cc1715f3-82b8-4db6-85b4-6a7526835859)
