@@ -50,3 +50,6 @@ created, which is used during creation of the tablespace.
 
 #### Postmaster proces function
 ![obraz](https://github.com/user-attachments/assets/b2e82c36-518c-4c5b-80c6-d0b8df11cb2e)
+
+#### Proces functions
+![obraz](https://github.com/user-attachments/assets/2afc9e72-72cc-40d4-ba87-1d906a9e52b1)
