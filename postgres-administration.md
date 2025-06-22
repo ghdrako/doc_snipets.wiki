@@ -43,6 +43,10 @@ SELECT pg_terminate_backend(1207);
 ```
 #### Enable Archive Log mode
 ![obraz](https://github.com/user-attachments/assets/82641f3f-2084-4c5e-8a8a-cfb29bc077ee)
+Parameters like wall_keep_segments and wall_keep_size influence how long Postgres retains wall segments locally before recycling them.By enabling archiving, we will basically be copying the wall log files from the PG underscore wall to a separate location.There are three parameters to change to enable archiving.
+* archive_mode
+* archive_command
+* wal_level
 
 
 #### manage users
