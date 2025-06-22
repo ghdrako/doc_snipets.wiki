@@ -4,6 +4,8 @@
 ### Comprare process
 ![obraz](https://github.com/user-attachments/assets/c2c3597c-f829-470f-846a-77e590721861)
 
+### Compare memory
+![obraz](https://github.com/user-attachments/assets/77205e04-7b43-42f6-81b3-9b7f4a82158e)
 
 
 ### migration tools
