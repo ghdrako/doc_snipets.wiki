@@ -20,7 +20,8 @@ Find segment
 ```
 select pg_walfile_name(pg_current_wal_lsn());
 ```
-![obraz](https://github.com/user-attachments/assets/d9290577-1bd6-4b9f-bb60-151dbbc7ad11)
+![obraz](https://github.com/user-attachments/assets/b9d60226-00a3-4ecc-8985-56e647bc7b78)
+
 LSN format is of x, y. The x represents the log file sequence number, and y is the offset of the transaction within the lsn file.The wall segment name can be divided into three sections. The first section represents the timeline ID. The second section is the log file sequence number.In this case it is one and it matches with the Lsn. The third segment is the physical segment. In this case it is 075, which we saw was the last wall segment generated.To further drill down to correlate between both lsn and wall segments, if we convert Y portion of the list to a decimal number, and then we divide that number to the 16 MB in bytes, it gives us 075 in hexadecimal.
 
 
