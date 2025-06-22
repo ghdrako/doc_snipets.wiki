@@ -1,10 +1,27 @@
 * [System Administration Functions](https://www.postgresql.org/docs/current/functions-admin.html)
 * https://momjian.us/main/writings/pgsql/administration.pdf
 
+
+#### Stop instance
 ```
 pg_reload_conf ()
 pg_cancel_backend ( pid integer ) 
 pg_terminate_backend ( pid integer, timeout bigint DEFAULT 0 )  -- safer then kill -9 pid
+```
+
+#### Inicializing postgres second cluster
+```
+initdb --pgdata /var/lib/pgsql/15/data2 
+```
+Modify port in postgresql.conf because 5432 is lock by first cluster
+
+pgctl start -D /var/lib/pgsql/15/data2 
+```
+#### Verify that postgres is running
+```
+ps -ef |grep postgres # verify ranong postmaster proces
+ipcs -a   # verify postgres shared memory segment
+
 ```
 #### Drop process
 ``SELECT pg_cancel_backend(<process_id>);``
