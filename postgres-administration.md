@@ -14,7 +14,7 @@ pg_terminate_backend ( pid integer, timeout bigint DEFAULT 0 )  -- safer then ki
 initdb --pgdata /var/lib/pgsql/15/data2 
 ```
 Modify port in postgresql.conf because 5432 is lock by first cluster
-
+```
 pgctl start -D /var/lib/pgsql/15/data2 
 ```
 #### Verify that postgres is running
@@ -41,6 +41,8 @@ SELECT pg_cancel_backend(1207);
 SELECT pg_terminate_backend(1207);
 
 ```
+#### Enable Archive Log mode
+![obraz](https://github.com/user-attachments/assets/82641f3f-2084-4c5e-8a8a-cfb29bc077ee)
 
 
 #### manage users
