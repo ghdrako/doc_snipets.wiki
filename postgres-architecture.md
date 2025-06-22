@@ -1,3 +1,8 @@
+
+![obraz](https://github.com/user-attachments/assets/99351b81-b143-4141-a5b5-4577d1141f04)
+
+
+
 Cluster > Catalog > Schema > Table > Columns & Rows
 
 So in both Postgres and the SQL Standard we have this containment hierarchy:
