@@ -48,3 +48,5 @@ non-default locations. For non-default tablespace, a symbolic link is
 created, which is used during creation of the tablespace.
 
 
+#### Postmaster proces function
+![obraz](https://github.com/user-attachments/assets/b2e82c36-518c-4c5b-80c6-d0b8df11cb2e)
