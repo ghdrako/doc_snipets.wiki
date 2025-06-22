@@ -1,6 +1,11 @@
 * https://www.crunchydata.com/blog/oracle-to-postgres-post-migration-improvements
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-orafce
 
+### Comprare process
+![obraz](https://github.com/user-attachments/assets/c2c3597c-f829-470f-846a-77e590721861)
+
+
+
 ### migration tools
 * ora2pg - schema migration data migration, sql and code conversion
 * code2pg https://github.com/societe‑generale/code2pg
