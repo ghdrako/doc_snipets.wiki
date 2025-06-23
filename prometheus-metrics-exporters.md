@@ -2,6 +2,7 @@
 * https://www.digitalocean.com/community/tutorials/how-to-use-alertmanager-and-blackbox-exporter-to-monitor-your-web-server-on-ubuntu-16-04
 * https://linuxczar.net/blog/2017/06/15/prometheus-histogram-2/ 
 * https://grafana.com/grafana/dashboards/8670-cluster-cost-utilization-metrics/
+![obraz](https://github.com/user-attachments/assets/3646ae6c-ead7-4519-8121-eae13ebcfbad)
 
 #### exporter
 The term “exporter” in Prometheus refers to any application that runs independently to expose metrics from some other data source that is not exposing Prometheus metrics natively.
