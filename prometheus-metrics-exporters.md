@@ -7,6 +7,17 @@
 #### exporter
 The term “exporter” in Prometheus refers to any application that runs independently to expose metrics from some other data source that is not exposing Prometheus metrics natively.
 *  https://prometheus.io/docs/instrumenting/exporters/
+
+Exporters work by collecting data from their respective sources, which can
+include operating system metrics, application-specific metrics, network
+statistics, and more. Once collected, these metrics are exposed on an HTTP
+endpoint, typically in a plain text format. For instance, an exporter might make
+metrics available at a URL like `http://localhost:9100/metrics`. Prometheus
+then periodically scrapes these metrics by sending an HTTP request to the
+exporter’s endpoint, with the scraped data subsequently stored in Prometheus’
+time-series database.
+
+
 #### node exporter
 Node Exporter is only useful for systems with *NIX kernels (e.g., Linux, FreeBSD, MacOS, etc.). For Windows systems, a similar – but separate – exporter exists called the Windows Exporter (https://github.com/prometheus-community/windows_exporter).
 
@@ -27,6 +38,29 @@ Most monitoring systems use a pushing mechanism where clients (applications /ser
 Prometheus uses the **pulling** approach to metrics generation. That means that any system that produces metrics will run its own internal Prometheus client that keeps track of metrics.
 
 The Prometheus server will pull periodically for metrics to all the configured applications that are collecting their metrics. These elements are called targets by Prometheus.
+
+
+Node Exporter Installation
+```
+wget https://github.com/prometheus/node_exporter/releases/download/v1.6.0/node_exporter-1.6.0.linux-amd64.tar.gz
+tar -xvzf node_exporter-1.6.0.linux-amd64.tar.gz
+mv node_exporter-1.6.0.linux-amd64/node_exporter /usr/local/bin/
+```
+Create a Systemd Service File
+```
+vi /etc/systemd/system/node_exporter.service
+[Unit]
+Description=node_exporter
+Wants=network-online.target
+After=network-online.target
+[Service]
+User=prometheus
+Group=prometheus
+Type=simple
+ExecStart=/usr/local/bin/node_exporter-*.*-amd64/node_exporter
+[Install]
+WantedBy=multi-user.target
+```
 
 The easiest way to start a Prometheus server is to start the official Docker image.
 1. set up the configuration in the ``prometheus.yml``
