@@ -166,7 +166,37 @@ Key characteristics of histograms:
 • **Cumulative Counts** : The count in each bucket includes all observations that fall into that bucket and any preceding buckets. This cumulative count allows for efficient computation of percentiles.
 • **Sum and Count** : In addition to bucket counts, histograms also track the total sum of all observed values and the total count of observations, facilitating the calculation of averages and other statistics.
 
+`prometheus_http_request_duration_seconds_bucket{handler="/graph",instance="prometheus:9090",job="prometheus",le="1"}` retrieves the cumulative count of requests handled by the /graph endpoint, with durations less than or equal to 1 second. This helps visualize the frequency of such requests and understand the performance of the monitored endpoint.
+![obraz](https://github.com/user-attachments/assets/16d7e649-266f-4fff-a396-fceaf58e3a28)
 
+Common use cases include:
+• Request Latency : Measure the distribution of request durations to identify performance bottlenecks.
+• Response Sizes : Analyze the distribution of response sizes to understand data transfer patterns.
+• Processing Times : Track the time taken for tasks or operations to complete, providing insights into system efficiency.
+• Resource Usage : Monitor distributions of resource usage, such as CPU or memory consumption over time.
+
+Examples:
+* Request Latency:
+```
+http_request_duration_seconds_bucket{le="0.1"}
+http_request_duration_seconds_bucket{le="1"}
+http_request_duration_seconds_bucket{le="+Inf"}
+http_request_duration_seconds_sum
+http_request_duration_seconds_count
+```
+This histogram tracks HTTP request durations. Buckets represent ranges of
+request durations (for example, up to 0.1 seconds, up to 1 seconds, and more).
+The ` +Inf ` bucket includes all requests, ensuring all observations are counted.
+* Response Sizes :
+```
+http_response_size_bytes_bucket{le="500"}
+http_response_size_bytes_bucket{le="10000"}
+http_response_size_bytes_bucket{le="+Inf"}
+http_response_size_bytes_sum
+http_response_size_bytes_count
+This histogram tracks the size of HTTP responses, with buckets representing
+different size ranges.
+```
 ### Selectors
 #### Filter by labels
 Limiting by labels is done using **selectors**.
