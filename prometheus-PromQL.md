@@ -193,22 +193,22 @@ http_response_size_bytes_count
 This summary measures the size of HTTP responses, with quantiles indicating the median, 90th, and 99th percentiles.
 
 Functions
-* quantile() Function : Although summaries already calculate quantiles on the client side, the quantile() function can be used to extract quantile
+* `quantile()` Function : Although summaries already calculate quantiles on the client side, the quantile() function can be used to extract quantile
 information from other data series.
 ```
 quantile(0.99, http_request_duration_seconds)
 ```
-* rate() Function : Calculates the per-second rate of increase of the count or sum of observations in a summary.
+* `rate()` Function : Calculates the per-second rate of increase of the count or sum of observations in a summary.
 ```
 rate(http_request_duration_seconds_sum[5m])
 rate(http_request_duration_seconds_count[5m])
 ```
-* sum() and count() Functions : Aggregate the sum and count of observations across different dimensions.
+* `sum() and count()` Functions : Aggregate the sum and count of observations across different dimensions.
 ```
 sum(rate(http_request_duration_seconds_sum[5m])) by (job)
 count(rate(http_request_duration_seconds_count[5m])) by (job)
 ```
-* increase() Function : Calculates the total increase of the sum or count of observations over a specified time range.
+* `increase()` Function : Calculates the total increase of the sum or count of observations over a specified time range.
 ```
 increase(http_request_duration_seconds_sum[1h])
 increase(http_request_duration_seconds_count[1h])
