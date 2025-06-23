@@ -194,9 +194,8 @@ http_response_size_bytes_bucket{le="10000"}
 http_response_size_bytes_bucket{le="+Inf"}
 http_response_size_bytes_sum
 http_response_size_bytes_count
-This histogram tracks the size of HTTP responses, with buckets representing
-different size ranges.
 ```
+This histogram tracks the size of HTTP responses, with buckets representing different size ranges.
 ### Selectors
 #### Filter by labels
 Limiting by labels is done using **selectors**.
