@@ -75,6 +75,10 @@ scrape_interval: 10s
 static_configs:
 - targets: ['localhost:9100']
 ```
+* Verification - Go to the " Status "> " Targets " page to see if the targets are up and running.
+![obraz](https://github.com/user-attachments/assets/9c18da64-4331-4a28-b671-364d23c3c4b8)
+
+
 
 The easiest way to start a Prometheus server is to start the official Docker image.
 1. set up the configuration in the ``prometheus.yml``
@@ -242,6 +246,20 @@ The blackbox exporter allows blackbox probing of endpoints over HTTP, HTTPS, DNS
 * https://github.com/prometheus/blackbox_exporter
 * https://www.opsramp.com/guides/prometheus-monitoring/prometheus-blackbox-exporter/
 * Download: https://prometheus.io/download/#blackbox_exporter
+
+Prometheus Blackbox Exporter is a specialized tool within the Prometheus
+ecosystem designed for probing endpoints over various protocols to assess their
+availability, performance, and reliability. Unlike other exporters that gather
+metrics from specific services or systems, the Blackbox Exporter actively tests
+the reachability and responsiveness of endpoints from an external perspective.
+
+Examples:
+* ` probe_success ` : Indicates whether the probe was successful or not.
+* ` probe_duration_seconds ` : The total time taken by the probe, in seconds.
+* ` probe_dns_lookup_time_seconds ` : The time taken for the DNS lookup phase, in seconds.
+* ` probe_ssl_earliest_cert_expiry ` : The timestamp for the earliest SSL certificate expiration date in Unix time.
+* ` probe_http_redirects ` : The number of HTTP redirects encountered during an HTTP probe.
+
 
 #### Database exporters
 * [Oracle DB Exporter](https://github.com/iamseth/oracledb_exporter)
