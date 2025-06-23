@@ -94,6 +94,7 @@ Functions:
 #### Counter
 Metryki tego typu reprezentują kumulacyjnie rosnące wartości, które nigdy nie maleją.
 
+Functions:
 * ``rate`` - Oblicza średnią szybkość zmiany danej metryki na sekundę w danym okresie czasu. Jest przydatna do obserwowania tempa wzrostu lub spadku danej metryki w określonym interwale czasowym.Przykład użycia: ``rate(http_requests_total[5m])`` - obliczy średnią liczbę żądań HTTP na sekundę w ciągu ostatnich 5 minut.
 * ``increase`` - Oblicza całkowitą zmianę danej metryki w danym okresie czasowym. Zwraca wartość bezwzględną różnicy między początkową a końcową wartością metryki w określonym przedziale czasowym. increase jest użyteczne do określenia całkowitej ilości zmian danej metryki w określonym czasie.
 Przykład użycia: ``increase(http_requests_total[5m])`` - zwróci całkowitą liczbę żądań HTTP w ciągu ostatnich 5 minut.
