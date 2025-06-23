@@ -3,6 +3,9 @@
 ### Improvments:
 #### logical replication [pg_createsubscriber](https://www.postgresql.org/docs/current/app-pgcreatesubscriber.html)
 allows users to create a new logical replica from a physical standby server. The main advantage of this tool over a common logical replication setup is the initial data copy, which can take longer on large databases and have side effects, like autovacuum issues, due to the long-running transaction to copy data from one server to another. This tool will also help reduce the catchup phase.
+
+Skoro jest z replikacji fizycznej to bazy musza byc w tej samej wersji i na takim samym systemie - zgodnosc binarna.
+
 #### Support for MERGE PARTITIONS and SPLIT PARTITIONS
 Two new commands: MERGE PARTITIONS and SPLIT PARTITIONS merge or split several partitions. Limitation: It works as a single process and holds the ACCESS EXCLUSIVE LOCK on the parent table during all operations. This is why the new DDL commands are not advisable for large partitioned tables under a high load.
 #### Add support for incremental file system backup
@@ -10,7 +13,10 @@ Backup capabilities are expanded, with [pg_basebackup](https://www.postgresql.or
 
 
 #### Enable the failover of logical slots 
+* https://amitkapila16.blogspot.com/2024/10/failover-slots-in-postgresql-17.html
 Enabling the failover of logical replication slots in PostgreSQL enhances the robustness and reliability of logical replication setups by allowing logical slots to be transferred and maintained across different database instances.
+
+This feature ensures that logical replication continues seamlessly even if the publisher node fails and its physical standby is promoted as the new publisher.
 
 #### Vacuum improvements
 Improvements is the new memory management system for vacuum processes, which reduces memory usage by up to 20 times, accelerating operations and freeing resources
