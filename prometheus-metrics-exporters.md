@@ -61,6 +61,20 @@ ExecStart=/usr/local/bin/node_exporter-*.*-amd64/node_exporter
 [Install]
 WantedBy=multi-user.target
 ```
+```
+# systemctl daemon-reload
+# systemctl start prometheus
+# systemctl enable prometheus
+# systemctl status prometheus
+```
+* Configure prometheus: 'vi /etc/prometheus/prometheus.yml`
+```
+scrape_configs:
+- job_name: 'node_exporter_metrics'
+scrape_interval: 10s
+static_configs:
+- targets: ['localhost:9100']
+```
 
 The easiest way to start a Prometheus server is to start the official Docker image.
 1. set up the configuration in the ``prometheus.yml``
