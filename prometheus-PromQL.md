@@ -84,6 +84,12 @@ Example
 • Queue Length :`queue_length{queue="task_queue"}` - This gauge tracks the number of items currently in a task queue.
 * `free_disk_space_bytes{disk="/dev/sda1"}`
 
+Functions:
+* `avg_over_time()` Function : Calculates the average value of a gauge over a specified time range. `avg_over_time(memory_usage_bytes[5m])`
+• `min_over_time()` Function : Finds the minimum value of a gauge over a specified time range. `min_over_time(cpu_utilization_percentage[1h])`
+• `max_over_time()` Function : Finds the maximum value of a gauge over a specified time range. `max_over_time(temperature_celsius[1d])`
+• `deriv()` Function : Calculates the derivative of a gauge (the rate of change) over a specified time range. `deriv(queue_length[5m])`
+• `predict_linear()` Function : Predicts the future value of a gauge based on linear regression. `predict_linear(free_disk_space_bytes[1h], 3600)`
 
 #### Counter
 Metryki tego typu reprezentują kumulacyjnie rosnące wartości, które nigdy nie maleją.
