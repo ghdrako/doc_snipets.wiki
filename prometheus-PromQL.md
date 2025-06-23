@@ -76,13 +76,24 @@ max without(device, fstype, mountpoint)
 {instance="localhost:9100",job="node"} 30792601600
 ```
 
+Example
+* Memory Usage : `memory_usage_bytes{instance="localhost:9090"}` - tracks the current memory usage in bytes on an instance running on localhost at port 9090
+* CPU Utilization :`cpu_utilization_percentage{instance="localhost:9090"}` - This gauge represents the current CPU utilization as a percentage of the same instance.
+* Concurrent Requests : `concurrent_requests{service="webserver"}` - This gauge measures the number of concurrent requests being handled by a web server.
+• Temperature Reading : `temperature_celsius{sensor="sensor1"}` -This gauge records the current temperature in Celsius from a sensor named “sensor1”.
+• Queue Length :`queue_length{queue="task_queue"}` - This gauge tracks the number of items currently in a task queue.
+* `free_disk_space_bytes{disk="/dev/sda1"}`
+
+
 #### Counter
 Metryki tego typu reprezentują kumulacyjnie rosnące wartości, które nigdy nie maleją.
 
 * ``rate`` - Oblicza średnią szybkość zmiany danej metryki na sekundę w danym okresie czasu. Jest przydatna do obserwowania tempa wzrostu lub spadku danej metryki w określonym interwale czasowym.Przykład użycia: ``rate(http_requests_total[5m])`` - obliczy średnią liczbę żądań HTTP na sekundę w ciągu ostatnich 5 minut.
 * ``increase`` - Oblicza całkowitą zmianę danej metryki w danym okresie czasowym. Zwraca wartość bezwzględną różnicy między początkową a końcową wartością metryki w określonym przedziale czasowym. increase jest użyteczne do określenia całkowitej ilości zmian danej metryki w określonym czasie.
 Przykład użycia: ``increase(http_requests_total[5m])`` - zwróci całkowitą liczbę żądań HTTP w ciągu ostatnich 5 minut.
-
+* `irate()` Function : Similar to `rate()` , but calculates the per-second rate of increase based on the two most recent data points. Useful for high-
+resolution queries.`irate(http_requests_total[1m])`
+* `resets()` Function : Calculates the number of times a counter has reset over a specified time range.`resets(http_requests_total[1d])`
 
 
 Counters track the number or size of events, and the value your applications
