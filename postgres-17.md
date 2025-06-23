@@ -14,6 +14,7 @@ Backup capabilities are expanded, with [pg_basebackup](https://www.postgresql.or
 
 #### Enable the failover of logical slots 
 * https://amitkapila16.blogspot.com/2024/10/failover-slots-in-postgresql-17.html
+* https://www.pgedge.com/blog/setting-up-failover-slots-in-postgresql-17
 Enabling the failover of logical replication slots in PostgreSQL enhances the robustness and reliability of logical replication setups by allowing logical slots to be transferred and maintained across different database instances.
 
 This feature ensures that logical replication continues seamlessly even if the publisher node fails and its physical standby is promoted as the new publisher.
