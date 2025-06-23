@@ -48,6 +48,9 @@ Every metric name in Prometheus must match the following regular expression:
 #### Gauge
 Metryki typu Gauge reprezentują wartości, które mogą zarówno rosnąć, jak i maleć. Wskazuja biezacy stan.
 
+![obraz](https://github.com/user-attachments/assets/dd9280ae-57cd-4822-949b-c3d054ea7aca)
+
+
 Gauges are a snapshot of state, and usually when aggregating them you want to take a sum, average, minimum, or maximum.
 Consider the metric node_filesystem_size_bytes from your Node Exporter, which reports the size of each of your mounted filesystems, and
 has device, fstype, and mountpoint labels. You can calculate total filesystem size on each machine with:
