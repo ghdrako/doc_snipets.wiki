@@ -260,6 +260,12 @@ Examples:
 * ` probe_ssl_earliest_cert_expiry ` : The timestamp for the earliest SSL certificate expiration date in Unix time.
 * ` probe_http_redirects ` : The number of HTTP redirects encountered during an HTTP probe.
 
+##### Instalation
+The Prometheus Blackbox Exporter can be installed on any server that needs to
+perform the probes. Once installed, it runs as a service, exposing metrics on a
+specified HTTP endpoint (by default, localhost:9115/metrics). You configure it
+by defining probes in a YAML configuration file, specifying the targets and
+types of checks (for example, HTTP, TCP, ICMP) you want to perform.
 
 #### Database exporters
 * [Oracle DB Exporter](https://github.com/iamseth/oracledb_exporter)
