@@ -156,6 +156,64 @@ label remains as you did not ask for it to be removed:
 #### Summary
 A summary metric will usually contain both a ``_sum`` and ``_count``, and sometimes a time series with no suffix with a quantile label. The ``_sum`` and ``_count`` are both counters.
 
+A summary in Prometheus is a type of metric that captures the distribution of
+observed values over a sliding time window and calculates configurable
+quantiles (for example, median, 90th percentile). Summaries are useful for
+measuring the total count, sum, and specific quantiles of a set of observations,
+providing a comprehensive view of the distribution and trends.
+
+Key characteristics of summaries:
+* Quantile Calculation : Summaries calculate quantiles directly on the client side, allowing for real-time quantile estimation.
+* Sliding Time Window : Observations are kept over a configurable sliding time window, meaning older observations are eventually discarded.
+* Total Count and Sum : Summaries track the total count of observations and their sum, enabling the calculation of averages and other statistics.
+* Precision : Quantiles can be configured to have different error tolerances, offering flexibility in balancing precision and resource consumption.
+
+`prometheus_engine_query_duration_seconds{job="prometheus",quantile="0.5", slice="queue_time"}` provides the median queue time for queries processed by Prometheus. This means it tells you the middle value of the queue times for all the queries: half of the queries had a queue time less than or equal to this value, and the other half had a queue time greater than this value.
+![obraz](https://github.com/user-attachments/assets/8b52076e-9538-42f8-84b7-64b832849eda)
+
+Examples:
+* Request Latency:
+```
+http_request_duration_seconds{quantile="0.5"}
+http_request_duration_seconds{quantile="0.9"}
+http_request_duration_seconds{quantile="0.99"}
+http_request_duration_seconds_sum
+http_request_duration_seconds_count
+```
+This summary tracks HTTP request durations, with quantiles representing the 50th (median), 90th, and 99th percentiles. It also tracks the total sum of
+request durations and the total count of requests.
+• Response Size:
+```
+http_response_size_bytes{quantile="0.5"}
+http_response_size_bytes{quantile="0.9"}
+http_response_size_bytes{quantile="0.99"}
+http_response_size_bytes_sum
+http_response_size_bytes_count
+```
+This summary measures the size of HTTP responses, with quantiles indicating the median, 90th, and 99th percentiles.
+
+Functions
+* quantile() Function : Although summaries already calculate quantiles on the client side, the quantile() function can be used to extract quantile
+information from other data series.
+```
+quantile(0.99, http_request_duration_seconds)
+```
+* rate() Function : Calculates the per-second rate of increase of the count or sum of observations in a summary.
+```
+rate(http_request_duration_seconds_sum[5m])
+rate(http_request_duration_seconds_count[5m])
+```
+* sum() and count() Functions : Aggregate the sum and count of observations across different dimensions.
+```
+sum(rate(http_request_duration_seconds_sum[5m])) by (job)
+count(rate(http_request_duration_seconds_count[5m])) by (job)
+```
+* increase() Function : Calculates the total increase of the sum or count of observations over a specified time range.
+```
+increase(http_request_duration_seconds_sum[1h])
+increase(http_request_duration_seconds_count[1h])
+```
+
 
 #### Histogram
 Histogram metrics allow you to track the distribution of the size of events,allowing you to calculate quantiles from them. For example, you can use
