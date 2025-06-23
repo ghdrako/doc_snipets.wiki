@@ -155,10 +155,17 @@ A summary metric will usually contain both a ``_sum`` and ``_count``, and someti
 
 
 #### Histogram
-Histogram metrics allow you to track the distribution of the size of events,
-allowing you to calculate quantiles from them. For example, you can use
-histograms to calculate the 0.9 quantile (which is also known as the 90th
-percentile) latency.
+Histogram metrics allow you to track the distribution of the size of events,allowing you to calculate quantiles from them. For example, you can use
+histograms to calculate the 0.9 quantile (which is also known as the 90th percentile) latency.
+
+A histogram in Prometheus is a type of metric that collects and counts observations, such as the time that requests take or the sizes of responses, and
+sorts them into different groups called buckets. This helps in understanding how the values are spread out, which is especially useful for analyzing factors such as response times or data sizes.
+
+Key characteristics of histograms:
+* **Buckets** : Histograms group observations into predefined buckets. Each bucket represents a range of values, and the histogram tracks the count of observations falling into each bucket.
+• **Cumulative Counts** : The count in each bucket includes all observations that fall into that bucket and any preceding buckets. This cumulative count allows for efficient computation of percentiles.
+• **Sum and Count** : In addition to bucket counts, histograms also track the total sum of all observed values and the total count of observations, facilitating the calculation of averages and other statistics.
+
 
 ### Selectors
 #### Filter by labels
