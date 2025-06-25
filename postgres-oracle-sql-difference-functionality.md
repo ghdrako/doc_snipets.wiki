@@ -126,3 +126,38 @@ To simulate use for postgres partia index that exclude null values and for oracl
 Index where function convert null to something other and indexing.
 
 PostgreSQL does not create indexes on foreign keys automatically!!!
+
+#### Update tables from another tables 
+In oracle corelate query
+```
+UPDATE table1 t1
+   SET (name, desc) = (SELECT t2.name, t2.desc
+                         FROM table2 t2
+                        WHERE t1.id = t2.id)
+ WHERE EXISTS (
+    SELECT 1
+      FROM table2 t2
+     WHERE t1.id = t2.id )
+```
+or marge
+```
+MERGE INTO table1 t1
+USING
+(
+-- For more complicated queries you can use WITH clause here
+SELECT * FROM table2
+)t2
+ON(t1.id = t2.id)
+WHEN MATCHED THEN UPDATE SET
+t1.name = t2.name,
+t1.desc = t2.desc;
+```
+In postgres and oracle 23 update from
+```
+
+update t1
+set    t1.c2 = t2.c2
+from   t2
+where  t1.c1 = t2.c1;
+
+```
