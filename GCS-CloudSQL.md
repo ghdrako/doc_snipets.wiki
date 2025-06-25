@@ -350,7 +350,12 @@ protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAudi
 ```
 
 #### cloudsqlsuperuser  - in CloudSQL in Postgres
-cloudsqlsuperuser to najwyższy poziom uprawnień dostępny dla użytkownika w Cloud SQL
+cloudsqlsuperuser to najwyższy poziom uprawnień dostępny dla użytkownika w Cloud SQL. The cloudsqlsuperuser role is a special role that is managed by Cloud SQL. It grants some of the privileges of a superuser, but it does not grant all of the privileges.
+
+```
+GRANT cloudsqlsuperuser TO your_username;
+```
+
 
 Właściwość | Opis
 -- | --
