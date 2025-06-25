@@ -30,3 +30,16 @@ jordan.barber@example.com | NY
  therefore, TRUE. Adding a NULL makes the predicate unknown because NOT (state IN
  ('Fake state', null)) evaluates to NOT (NULL), which is the same as NULL, and so it
  cannot be TRUE. 
+```
+ SELECT ccd.email
+ FROM erp.customer_contact_details ccd
+ WHERE NOT EXISTS (SELECT FROM erp.suppliers s
+ WHERE ccd.state = s.state)
+ AND ccd.state IS NOT NULL;
+ email
+--------------------------
+river.smith@example.com
+ drew.anderson@example.com
+ (2 rows)
+```
+ This query finally gives the correct results. It should also be faster to execute, as the query planner this time chooses an anti-join. 
