@@ -25,6 +25,37 @@ select $$Maria’s dogs$$ As col; --If a string contains many single quotes or b
 ````
 
 
+#### 
+```
+ SELECT * FROM (VALUES ('Harper', 'salesperson'),
+ ('Parker', 'driver'),
+ ('Riley', 'electrician'),
+ ('Skyler', 'manager'))
+ AS t(first_name, job_title)
+ WHERE job_title IN ('salesperson', 'driver', 'electrician');
+ first_name | job_title
+------------+------------
+Harper | salesperson
+ Parker  | driver
+ Riley  | electrician
+ (3 rows)
+
+
+ SELECT * FROM (VALUES ('Harper', 'salesperson'),
+ ('Parker', 'driver'),
+ ('Riley', 'electrician'),
+ ('Skyler', 'manager'))
+ AS t(first_name, job_title)
+ WHERE job_title NOT IN ('manager');
+ first_name | job_title
+------------+------------
+Harper | salesperson
+Parker | driver
+Riley  | electrici
+ (3 rows)
+```
+
+
 ####  IS DISTINCT FROM clause
 The `IS DISTINCT FROM` clause considers `NULL` as a distinct value instead of an unknown one, permitting direct comparisons
 ```
