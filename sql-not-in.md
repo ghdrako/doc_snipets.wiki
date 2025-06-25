@@ -42,4 +42,12 @@ river.smith@example.com
  drew.anderson@example.com
  (2 rows)
 ```
- This query finally gives the correct results. It should also be faster to execute, as the query planner this time chooses an anti-join. 
+This query finally gives the correct results. It should also be faster to execute, as the query planner this time chooses an anti-join. 
+
+The following alternative query explicitly demonstrates the anti-join mechanism and allows you to better visualize how rows are getting excluded based on the lack of matches:
+```
+ SELECT ccd.email
+ FROM erp.customer_contact_details ccd
+ LEFT JOIN erp.suppliers s USING (state)
+ WHERE s.state IS NULL;
+```
