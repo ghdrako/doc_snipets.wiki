@@ -350,6 +350,7 @@ protoPayload.request.@type="type.googleapis.com/google.cloud.sql.audit.v1.PgAudi
 ```
 
 #### cloudsqlsuperuser  - in CloudSQL in Postgres
+cloudsqlsuperuser to najwyższy poziom uprawnień dostępny dla użytkownika w Cloud SQL
 
 Właściwość | Opis
 -- | --
@@ -362,3 +363,22 @@ Jest tez rola `cloudsqladmin`
 ```
 GRANT cloudsqlsuperuser TO ebkadm WITH ADMIN OPTION;
 ```
+
+Cecha | cloudsqlsuperuser | SUPERUSER w klasycznym PostgreSQL
+-- | -- | --
+Pełnia uprawnień | ❌ Nie – ograniczona wersja superusera | ✅ Tak – pełny dostęp do wszystkiego
+Tworzenie rozszerzeń (extensions) | ✅ Tak, ale tylko z listy dozwolonych przez GCP | ✅ Tak, dowolne (jeśli są dostępne na serwerze)
+Zarządzanie użytkownikami | ✅ Tak | ✅ Tak
+Zmiana parametrów serwera | ❌ Nie – parametry konfiguruje się przez GCP (Cloud SQL flags) | ✅ Tak – dowolna zmiana przez ALTER SYSTEM lub postgresql.conf
+Dostęp do systemowych katalogów i plików | ❌ Nie – brak dostępu do plików serwera | ✅ Tak – dostęp do katalogów, plików logów itp.
+Tryb COPY TO/FROM FILE | ❌ Nie – operacje plikowe są zablokowane | ✅ Tak – pełny dostęp do systemu plików
+Zarządzanie walidacją SSL, certyfikatami, logami | ❌ Nie – robione tylko przez interfejs GCP | ✅ Tak – użytkownik może to sam konfigurować
+Włączanie replikacji | ❌ Nie | ✅ Tak
+
+
+GCP celowo blokuje możliwość utworzenia prawdziwego SUPERUSER, aby:
+* zapewnić izolację między użytkownikami,
+* zwiększyć bezpieczeństwo (np. zapobiec zmianom globalnym lub dostępowi do innych baz),
+* zachować kontrolę nad infrastrukturą, ponieważ to GCP zarządza hostami i konfiguracją.
+
+
