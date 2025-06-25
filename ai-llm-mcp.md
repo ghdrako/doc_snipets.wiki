@@ -1,6 +1,8 @@
+* https://github.com/modelcontextprotocol
 * https://github.com/modelcontextprotocol/python-sdk
 * https://github.com/dgellow/mcp-front
 
+#### FastMCP
     Something that makes it easy to define tools (decorators for Python functions)
     A runtime to start the MCP Server
     A basic MCP Client to interface with the server
