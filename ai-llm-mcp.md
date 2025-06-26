@@ -2,6 +2,9 @@
 * https://github.com/modelcontextprotocol/python-sdk
 * https://github.com/dgellow/mcp-front
 
+#### MCP
+the standard for providing context to LLMs and AI agents, allowing them to function at a high level in real world, operational scenarios
+
 #### FastMCP
     Something that makes it easy to define tools (decorators for Python functions)
     A runtime to start the MCP Server
