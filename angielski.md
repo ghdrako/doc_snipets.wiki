@@ -1,2 +1,2 @@
-Kindly note that - uprzejmie informuj ze
-bias - uprzedzenia
+* Kindly note that - uprzejmie informuj ze
+* bias - uprzedzenia
