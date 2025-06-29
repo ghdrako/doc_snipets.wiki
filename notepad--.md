@@ -1,0 +1,15 @@
+```
+def trim_trailing_whitespace():
+  editor.beginUndoAction()
+  line_count = editor.getLineCount()
+  for line in range(line_count):
+    line_text = editor.getLine(line)
+    trimmed = line_text.rstrip(’ \t\r\n’)
+    if trimmed != line_text:
+      editor.setTargetStart(editor.positionFromLine(line))
+      editor.setTargetEnd(editor.getLineEndPosition(line))
+      editor.replaceTarget(trimmed)
+      editor.endUndoAction()
+# Hook to file save event
+notepad.callback(trim_trailing_whitespace, [NOTIFICATION.FILEBEFORESAVE])
+```
