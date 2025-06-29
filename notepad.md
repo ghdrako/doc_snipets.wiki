@@ -1,6 +1,8 @@
 ### Notepad++
  * `NPPN_FILEOPENED` notification allows detection immediately after a file is loaded into the editor
  * `NPPN_SHUTDOWN` signals impending exit, usable for finalization tasks
+ * `FILEBEFORESAVE` event can perform cleanup transforms, while 
+ * `FILECLOSETARGET` hooks enable resource deallocation or session state serialization
 ```
 def trim_trailing_whitespace():
   editor.beginUndoAction()
