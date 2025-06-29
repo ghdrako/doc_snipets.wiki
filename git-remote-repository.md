@@ -154,9 +154,20 @@ git fetch remote_name
 git checkout --track remote_name/remote_branch_name
 ```
 
+### Ustawienie galezi sledzacej
+Podczas wypychania zmian z galezi lokalnej do zdalnej Git musi wiedziec jaka gałaz masz na mysli. Jesli galez lokalna ma zdefiniowana galez upstream mozna uzyc `git push` bez argumentow. Galezie upstream sa automatycznie konfigurowane podczas klonowania repozytorium jednak nie gdy repozytorium zostanie zainicjowane lokalnie. Wtedy albo w `git push` za kazdym razem trzeba podawac galaz upstream albo zdefiniowac galaz upstream i uzywac `git push` bez argumentu.
+
+Aby zdefiniowac galaz upstrem trzeba uzyc polecenia `git branch` z opcja `-u` lub `--set-upstream-to`. Jako argument przekazujemy skrot repozytorium zdalnego ukosnik a nastepnie nazwe galezi zdalnej.
+```
+git branch -u <skrot>/<nazwa galezi>  # definjuje balaz upstream dla biezacej galezi lokalnej
+```
+Weryfikacja czy galaz upstream ostala zdefiniowana
+```
+git branch -vv
+```
 
 
-Ustawienie galezi sledzacej o innej nazwie - 
+Ustawienie galezi sledzacej (upstream) o innej nazwie - 
 * Sposób 1 - checkout nowej gałęzi wykorzystujący zdalną gałąź jako określoną referencję. Polecenie
 ```
 git checkout -b totallyNotMain origin/main
