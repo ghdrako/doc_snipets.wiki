@@ -38,6 +38,7 @@
 *  https://www.sqlite.org/wal.html
 ### Tools
 #### SQL Browser / Cli
+* https://github.com/ZetloStudio/ZeQLplus
 * https://sqlitestudio.pl/
 * https://sqlitebrowser.org/
 * https://dbgate.org/
