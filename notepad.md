@@ -1,3 +1,5 @@
+ * `NPPN_FILEOPENED` notification allows detection immediately after a file is loaded into the editor
+ * `NPPN_SHUTDOWN` signals impending exit, usable for finalization tasks
 ```
 def trim_trailing_whitespace():
   editor.beginUndoAction()
