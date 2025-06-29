@@ -6,6 +6,7 @@
 * https://earthly.dev/blog/awk-examples/
 * https://ferd.ca/awk-in-20-minutes.html
 * https://ketancmaheshwari.github.io/posts/2020/05/24/SMC18-Data-Challenge-4.html
+* [JSON parser](https://akr.am/blog/posts/parsing-json-in-forty-lines-of-awk)
 
 
 Sprawdzenie czy wiersze maja dlugosc inna niz 1600 bajtow
