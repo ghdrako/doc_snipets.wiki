@@ -3,6 +3,11 @@
  * `NPPN_SHUTDOWN` signals impending exit, usable for finalization tasks
  * `FILEBEFORESAVE` event can perform cleanup transforms, while 
  * `FILECLOSETARGET` hooks enable resource deallocation or session state serialization
+
+PythonScript example for trimming trailing
+whitespace before every save operation leverages the FILEBEFORESAVE
+hook to iterate over each line buffer, removing extraneous spaces:
+
 ```
 def trim_trailing_whitespace():
   editor.beginUndoAction()
