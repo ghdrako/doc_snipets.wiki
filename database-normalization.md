@@ -82,3 +82,84 @@ that are not part of the primary key. After addressing all determinants, our tab
 In more complex scenarios, where every column in the table is part of the primary key or where
 tables contain time-dependent data, other normalization forms are used. However, the 3NF is usually
 enough to achieve a robust data model.
+
+#NF zapewnia:
+1. Kazda kolumna jest atomowa (przechowuje pojedyncza wartosc)
+2. Kazda kolumna zalezy tylko od klucza glownego
+3. Zadna kolumna nie zalezy atrybotow nie bedacych kluczam glownym
+
+#### One-to-One Relationships
+A one-to-one relationship means that each record in one table corresponds to exactly one record in
+another table. This type of relationship is less common but incredibly useful for separating data
+that doesn’t need to be accessed together frequently.
+When to Use It
+* Storing sensitive information separately (e.g., user credentials).
+* Splitting rarely accessed data into its own table to improve performance.
+
+Example application where users have detailed proﬁles:
+```
+CREATE TABLE User (
+id SERIAL PRIMARY KEY,
+name VARCHARU E10) NUT NULL,
+email VAF.CHAR(2 5 5) UNIQUE NOT NULL
+);
+CREATE TABLE Proﬁle (
+id SERIAL PRIMARY KEY,
+bio TEXT,
+avatar_url VARCHAR(255),
+set_id INT UNIQUE REFERENCES User(id) ON DELETE CASCADE
+);
+```
+In this example:
+* The User table contains core user data like name and email.
+* The Proﬁle table contains optional details like a bio and avatar_url.
+* The user_id column in the Proﬁle table ensures each proﬁle is linked to exactly one
+user.
+#### One-to-Many Relationships
+This is the most common type ofrelationship. One record in the parent table corresponds to mul-
+tiple records in the child table. Think ofa blog where one user can write multiple posts.
+When to Use It
+* Modeling hierarchical data (e.g., categories and products).
+* Tracking historical events (e.g., orders and order items).
+Code Example: Users and Posts
+Here’s how you might model a blogging platform:
+```
+CREATE TABLE User (
+id SERIAL PRIMARY KEY,
+name YARCHAR(1UU) NOT NULL,
+email VARCHAR(25 5) UNIQUE NOT NULL
+);
+
+CREATE TABLE Post (
+id SERIAL PRIMARY KEY,
+title VARCHARQOU) NOT NULL,
+content TEXT NOT NULL,
+created_at TIMESTAMP DEFAULT NOW(),
+user_id INT REFERENCES User(id) UN DELETE CASCADE
+);
+```
+Key details:
+* Each post is linked to a user through the user_id foreign key.
+* The ON DELETE CASCADE ensures that if a user is deleted, their posts are automatically removed.
+
+For better query performance, consider adding an index on the user_id column in the Post table.
+
+```
+CREATE TABLE Student (
+id SERIAL PRIMARY KEY,
+name VARCHAR(1UD) NOT NULL
+);
+CREATE TABLE Course (
+id SERIAL PRIMARY KEY,
+title VARCHARQDU) NOT NULL
+);
+CREATE TABLE Enrollment (s11L1de11t_id INT REFERENCES Student(id) ON DELETE CASCADE,
+course_id INT REFERENCES Course(id) ON DELETE CASCADE,
+enrolled_at TIMESTAMP DEFAULT NOT NULL,
+PRIMARY KEY (student_id, course_id)
+);
+```
+Details to note:
+* The Enrollment table serves as the join table, linking Student and CULITSE.
+* The composite primary key ( student_id , course_id ) ensures each student can enroll in a course only once.
+* The enrolled_at column tracks when the relationship was created, adding valuable contest.
