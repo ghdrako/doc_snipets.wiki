@@ -1,3 +1,9 @@
+Shot version select * from table
+```
+Table <table_name>;  -- select * from <table_name>
+```
+
+
 ````
 --Location of specified substring [ position(substring in string) ]
 select position('pan' in 'japan') As pos;
