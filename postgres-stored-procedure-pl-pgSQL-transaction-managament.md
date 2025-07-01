@@ -1,0 +1,25 @@
+* https://www.postgresql.fastware.com/postgresql-insider-mgr-sto-prc
+
+Use `CALL` to execute the stored procedure.
+
+
+#### Transaction control
+```
+CREATE PROCEDURE proc2()
+LANGUAGE plpgsql
+AS $$
+BEGIN
+   FOR idx IN 1..100 LOOP
+       INSERT INTO my_tbl(col_num) VALUES(idx);
+       IF idx % 10 = 0 THEN A
+            COMMIT; B
+        ELSE
+            ROLLBACK; C 
+        END IF;
+    END LOOP;
+END
+$$;
+```
+
+
+
