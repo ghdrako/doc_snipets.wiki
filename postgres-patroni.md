@@ -6,6 +6,7 @@
 
 Patroni is a template for high availability (HA) PostgreSQL solutions using Python. For maximum accessibility, Patroni supports a variety of distributed configuration stores like [ZooKeeper](https://zookeeper.apache.org/), [etcd](https://github.com/coreos/etcd), [Consul](https://github.com/hashicorp/consul) or [Kubernetes](https://kubernetes.io/).
 
+![obraz](https://github.com/user-attachments/assets/c487bb92-0905-4ddb-b93b-da3148bb171b)
 
 
 ### Example
