@@ -21,5 +21,21 @@ END
 $$;
 ```
 
-
-
+#### Call (nest) another stored procedure in a stored procedure.
+```
+CREATE PROCEDURE proc3() LANGUAGE plpgsql AS $$
+BEGIN
+INSERT INTO my_tbl VALUES(1); A 
+ CALL proc4();
+INSERT INTO my_tbl VALUES(4); D 
+ COMMIT;
+END;
+$$;
+CREATE PROCEDURE proc4() LANGUAGE plpgsql AS $$
+BEGIN
+INSERT INTO my_tbl VALUES(2); B 
+ ROLLBACK;
+INSERT INTO my_tbl VALUES(3); C 
+END;
+$$;
+```
