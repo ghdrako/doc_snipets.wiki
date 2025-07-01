@@ -7,7 +7,6 @@ If CALL is executed in a transaction block, then the called procedure cannot exe
 
 Transaction control is only possible in `CALL` or `DO` invocations from the top level or nested CALL or DO invocations without any other intervening command. For example, if the call stack is` CALL proc1() → CALL proc2() → CALL proc3()`, then the second and third procedures can perform transaction control actions. But if the call stack is `CALL proc1() → SELECT func2() → CALL proc3()`, then the last procedure cannot do transaction control, because of the SELECT in between.
 
-
 ```
 call proc_with_commit();   -- ok
 begin;  -- synonim start transaction
@@ -16,12 +15,7 @@ end;    -- synonnym commit
 begin;  -- synonim start transaction
 call proc_without_commit();  -- ok
 end;    -- synonnym commit 
-
-
-
-
-
-
+```
 
 #### Transaction control
 ```
