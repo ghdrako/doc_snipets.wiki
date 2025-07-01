@@ -8,6 +8,17 @@ Patroni is a template for high availability (HA) PostgreSQL solutions using Pyth
 
 ![obraz](https://github.com/user-attachments/assets/c487bb92-0905-4ddb-b93b-da3148bb171b)
 
+Patroni is a cluster manager that can customize and automate the deployment and maintenance of PostgreSQL HA (High Availability) clusters. It supports database automatic failover and streaming replication. 
+
+HAProxy or a load balancer offers load balancing and proxying for TCP and HTTP-based applications.
+
+Etcd is a strongly consistent, distributed key-value store that provides a reliable way to store data that a distributed system or cluster of machines needs to access. Use Etcd to store the state of the PostgreSQL cluster to keep the Postgres cluster up and running.
+
+To use this architecture, you must specify the HAProxy virtual IP address and port (5000 by default) as the database server host IP address and port.
+
+To connect to the read-only database server, you must specify the HAProxy virtual IP address and the read-only port (6000 by default) as the read-only database server host IP address and port.
+
+
 
 ### Example
 
