@@ -1,4 +1,5 @@
 * https://www.postgresql.fastware.com/postgresql-insider-mgr-sto-prc
+* https://www.cybertec-postgresql.com/en/subtransactions-and-performance-in-postgresql/
 
 Use `CALL` to execute the stored procedure.
 
