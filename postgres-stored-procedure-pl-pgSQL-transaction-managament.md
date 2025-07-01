@@ -59,3 +59,43 @@ $$;
 #### Restrictions on transaction control
 `COMMIT/ROLLBACK` cannot be written between `BEGIN` and `EXCEPTION`. Instead, use `EXCEPTION` to make necessary processing into a subblock from `BEGIN` to `END`, and write `COMMIT/ROLLBACK` outside the subblock.
 ![obraz](https://github.com/user-attachments/assets/1bf1717d-8107-4dae-aed5-5f79ab895ac4)
+
+
+#### Return cursor from prcedure
+There are two kinds of CURSORs: `WITH HOLD` outlive transactions and` WITHOUT HOLD` (the default) don't. You may point a refcursor variable to a `WITH HOLD` cursor in plpgsql with a bit of dynamic SQL. Here's a modified version of your procedure doing that:
+```
+CREATE OR REPLACE PROCEDURE public.build_and_populate(INOUT cresults refcursor)
+ LANGUAGE plpgsql
+AS $procedure$
+    BEGIN
+        DROP TABLE IF EXISTS procsampledata;
+        CREATE TABLE procsampledata as select x,1 as c2,2 as c3, md5(random()::text) from generate_series(1,10) x;
+        COMMIT;
+        EXECUTE 'DECLARE ' || quote_ident(cresults::text) || ' CURSOR WITH HOLD FOR SELECT * FROM procsampledata';                                               
+    END;
+$procedure$
+
+postgres=# call BUILD_AND_POPULATE('res');
+ cresults 
+----------
+ res
+(1 row)
+
+postgres=# fetch all from res;
+ x  | c2 | c3 |               md5                
+----+----+----+----------------------------------
+  1 |  1 |  2 | 11a3d2e637332a25118c2f4d5dac49c0
+  2 |  1 |  2 | 4c5b9cb5ec79479a9daa9ae7a131a078
+  3 |  1 |  2 | 320b49912e94de90c3370836706c5494
+  4 |  1 |  2 | a9ccf45dbbbbec19d18b69cf4a0fc26b
+  5 |  1 |  2 | 1a52801f1761cb0e357a4468803473e1
+  6 |  1 |  2 | 96c395dad11ee19526bc08b5ad114905
+  7 |  1 |  2 | 7d0da9a0cf2520ee871185677d7062cf
+  8 |  1 |  2 | 65ecf1e68806a0b9133fa0e47056574e
+  9 |  1 |  2 | bae5c688e1ef6b9c389b37ecc7a18342
+ 10 |  1 |  2 | ed07142f3b51a282c05370890a8af468
+(10 rows)
+
+postgres=# close res;
+CLOSE CURSOR
+```
