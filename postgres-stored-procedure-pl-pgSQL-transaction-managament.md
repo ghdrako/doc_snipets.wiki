@@ -39,3 +39,4 @@ INSERT INTO my_tbl VALUES(3); C
 END;
 $$;
 ```
+![obraz](https://github.com/user-attachments/assets/6ae65eb1-a3e1-468b-af7a-c184b5ec0731)
