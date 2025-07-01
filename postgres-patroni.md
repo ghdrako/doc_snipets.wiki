@@ -4,6 +4,11 @@
 * https://www.cybertec-postgresql.com/en/introduction-and-how-to-etcd-clusters-for-patroni/
 * https://docs.percona.com/postgresql/17/solutions/ha-setup-apt.html#configure-patroni
 
+#### Configuration on VM-s
+* https://docs.microfocus.com/doc/424/25.1/hasqlpatroni
+
+
+
 Patroni is a template for high availability (HA) PostgreSQL solutions using Python. For maximum accessibility, Patroni supports a variety of distributed configuration stores like [ZooKeeper](https://zookeeper.apache.org/), [etcd](https://github.com/coreos/etcd), [Consul](https://github.com/hashicorp/consul) or [Kubernetes](https://kubernetes.io/).
 
 ![obraz](https://github.com/user-attachments/assets/c487bb92-0905-4ddb-b93b-da3148bb171b)
