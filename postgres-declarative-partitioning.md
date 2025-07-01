@@ -728,3 +728,5 @@ AND  "created_at" <  '2024-01-01' :: date
 ```
 ALTER   TABLE  trip_positions   ADD   PRIMARY   KEY  (id, created_at);
 ```
+
+#### Limitation
