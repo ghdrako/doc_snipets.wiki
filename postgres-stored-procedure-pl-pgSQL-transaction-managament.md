@@ -49,5 +49,5 @@ $$;
 
 
 #### Restrictions on transaction control
-COMMIT/ROLLBACK cannot be written between BEGIN and EXCEPTION. Instead, use EXCEPTION to make necessary processing into a subblock from BEGIN to END, and write COMMIT/ROLLBACK outside the subblock.
+`COMMIT/ROLLBACK` cannot be written between `BEGIN` and `EXCEPTION`. Instead, use `EXCEPTION` to make necessary processing into a subblock from `BEGIN` to `END`, and write `COMMIT/ROLLBACK` outside the subblock.
 ![obraz](https://github.com/user-attachments/assets/1bf1717d-8107-4dae-aed5-5f79ab895ac4)
