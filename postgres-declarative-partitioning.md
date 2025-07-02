@@ -756,6 +756,12 @@ ALTER TABLE public.event_type
     ADD CONSTRAINT "FK_1" FOREIGN KEY (id) REFERENCES public.event(type_id);
 ERROR:  there is no unique constraint matching given keys for referenced table "event"
 ```
+Dodanie pk nic nie da bo w pk oprocz kolumny id musza sie znalezc wszystkie kolumny po ktorych partycjonujemy wiec nadal nie zapewni unikalnosci. 
+Ewentualnie juz na samych partycjach zalozyc pk tylko na polu id i na kazdej partycji zalozyc fk.
+
+
+
+
 
 ```
 CREATE TABLE items (
