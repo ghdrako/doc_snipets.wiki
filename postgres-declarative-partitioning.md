@@ -87,6 +87,7 @@ select * from part_tags_level_1;
 ```
 
 ### Range partitioning
+
 ```
 CREATE TABLE erp.payments_p (
 id bigint GENERATED ALWAYS AS IDENTITY,
@@ -121,9 +122,7 @@ CREATE TABLE erp.payments_p_<year>_<month>
 PARTITION OF erp.payments_p
 FOR VALUES FROM (<first day of month>) TO (<last day of month>)
 ```
-
-
-
+Example 1
 ```
 DROP TABLE IF EXISTS part_tags cascade;
 
@@ -169,26 +168,7 @@ CREATE TABLE partitioned_payments(
      status varchar(255) DEFAULT NULL
 ) PARTITION BY RANGE (created_at);
 ```
-Example 3
-```
-CREATE TABLE data (
-   payload  integer
- )  PARTITION BY RANGE (payload);
-CREATE TABLE negatives PARTITION
-  OF data FOR VALUES FROM (MINVALUE) TO (0);
-CREATE TABLE positives PARTITION
-  OF data FOR VALUES FROM (0) TO (MAXVALUE);
-INSERT INTO data VALUES (5);
- SELECT * FROM positives;
---move between partition
-UPDATE data
-              SET     payload = -10
-              WHERE   payload = 5
-              RETURNING *;
- SELECT * FROM negatives;
- DROP TABLE negatives
- CREATE TABLE p_def PARTITION OF data DEFAULT; 
-```
+
 2. Create partitions. It makes sense to create a few more partitions in advance::
 ```
 CREATE TABLE payments_2020_1_1_7 PARTITION OF partitioned_payments
@@ -278,7 +258,31 @@ Index Scan using payments_2020_1_1_7_created_at_idx on payments_2020_1_1_7 parti
 So only partitioned_payments and payments_2020_1_1_7  tables are being accessed to find the rows.
 
 
-Example
+
+Example 3
+```
+CREATE TABLE data (
+   payload  integer
+ )  PARTITION BY RANGE (payload);
+CREATE TABLE negatives PARTITION
+  OF data FOR VALUES FROM (MINVALUE) TO (0);
+CREATE TABLE positives PARTITION
+  OF data FOR VALUES FROM (0) TO (MAXVALUE);
+INSERT INTO data VALUES (5);
+ SELECT * FROM positives;
+--move between partition
+UPDATE data
+              SET     payload = -10
+              WHERE   payload = 5
+              RETURNING *;
+ SELECT * FROM negatives;
+ DROP TABLE negatives
+ CREATE TABLE p_def PARTITION OF data DEFAULT; 
+```
+
+
+
+Example 4
 ```
 CREATE TABLE log (
   log_id integer NOT NULL GENERATED ALWAYS AS IDENTITY,
@@ -729,4 +733,51 @@ AND  "created_at" <  '2024-01-01' :: date
 ALTER   TABLE  trip_positions   ADD   PRIMARY   KEY  (id, created_at);
 ```
 
-#### Limitation
+#### Foreign key
+```
+CREATE TABLE event (
+  id integer NOT NULL GENERATED ALWAYS AS IDENTITY,
+  type_id int,-- REFERENCES event_type(id),
+  occurred_at date
+) PARTITION BY RANGE (occurred_at);
+
+CREATE TABLE event_2025_m6 PARTITION OF event
+     FOR VALUES FROM ('2023-06-01') TO ('2025-07-01'); --- Creation of  Child table
+CREATE TABLE event_2023_m7 PARTITION OF event
+    FOR VALUES FROM ('2025-07-01') TO ('2025-08-01');
+CREATE TABLE event_default PARTITION OF event DEFAULT ;
+
+ALTER TABLE event
+ADD CONSTRAINT fk_event FOREIGN KEY (event_id) REFERENCES event_type(id);
+```
+W druga strone nie zadziala bo tabela partycjonowana nie ma pk
+```
+ALTER TABLE public.event_type
+    ADD CONSTRAINT "FK_1" FOREIGN KEY (id) REFERENCES public.event(type_id);
+ERROR:  there is no unique constraint matching given keys for referenced table "event"
+```
+
+```
+CREATE TABLE items (
+    item_id integer PRIMARY KEY,
+    description text NOT NULL
+) PARTITION BY hash (item_id);
+CREATE TABLE items_0 PARTITION OF items FOR VALUES WITH (modulus 3, remainder 0);
+CREATE TABLE items_1 PARTITION OF items FOR VALUES WITH (modulus 3, remainder 1);
+CREATE TABLE items_2 PARTITION OF items FOR VALUES WITH (modulus 3, remainder 2);
+
+CREATE TABLE warehouses (warehouse_id integer primary key, location text not null);
+
+CREATE TABLE stock (
+    item_id integer not null REFERENCES items,
+    warehouse_id integer not null REFERENCES warehouses,
+    amount int not null
+) partition by hash (warehouse_id);
+CREATE TABLE stock_0 PARTITION OF stock FOR VALUES WITH (modulus 5, remainder 0);
+CREATE TABLE stock_1 PARTITION OF stock FOR VALUES WITH (modulus 5, remainder 1);
+CREATE TABLE stock_2 PARTITION OF stock FOR VALUES WITH (modulus 5, remainder 2);
+CREATE TABLE stock_3 PARTITION OF stock FOR VALUES WITH (modulus 5, remainder 3);
+CREATE TABLE stock_4 PARTITION OF stock FOR VALUES WITH (modulus 5, remainder 4);
+
+```
+
