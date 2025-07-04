@@ -720,11 +720,82 @@ SELECT p.relname AS partition_name,
 ```
 
 #### Attach a new partition
-create the new regular table with the desired schema and partition constraints, and then use the ALTER TABLE command with the ATTACH PARTITION option to attach it to the partitioned table. 
+```
+ALTER TABLE … ATTACH PARTITION … FOR VALUES … ;
+```
+* tabela musi istniec wczesniej
+* przy dodawaniu jako partycja weryfikacja czy dane spelniaja ograniczenia dla tej partycji chyba ze istnieje na tabeli takie ograniczenie CHECK
+* jesli defaultowa partycja zawiera juz dane ktore sa w tej tabeli to dodanie zakonczy sie bledem
+  * odpiac partycje domyslna
+  * dodac tabele jako partycje
+  * usunac z domyslnej dane ktore sa w nowej
+  * przypiac oczyszczona domyslna
+
+Dodanie tabeli jako partycji do partycjonowanej tabeli jest możliwe, ale wymaga upewnienia się, że warunek partycjonowania jest ważny dla całej dołączonej tabeli oraz że partycja domyślna nie zawiera danych, które powinny znajdować się w tej nowej partycji. To skutkuje pełnym przeszukaniem dołączonej tabeli oraz, jeśli istnieje, partycji domyślnej, co będzie tym bardziej wolne, im są większe. Może to być bardzo kosztowne w obliczeniach, ale największym problemem jest czas trwania blokady na partycjonowanej tabeli podczas tej całej operacji. Dlatego zaleca się dodanie odpowiedniego warunku CHECK przed DOŁĄCZENIEM: czas trwania blokady będzie znacznie krótszy. Jeśli w tej nowej partycji znajdują się już wiersze w partycji domyślnej, należy przeprowadzić dodatkowe operacje, aby je przenieść. To nie jest automatyczne.
+```
+ CREATE TABLE t1 (c1 integer, filler char (10)) PARTITION BY LIST (c1);
+ CREATE TABLE t1_123 PARTITION OF t1 FOR VALUES IN (1, 2, 3);
+ CREATE TABLE t1_45 PARTITION OF t1 FOR VALUES IN (4, 5);
+ CREATE TABLE t1_default PARTITION OF t1 DEFAULT ;
+
+ INSERT INTO t1 SELECT 1+mod(i,5) FROM generate_series (1,5000000) i;
+
+ SELECT tableoid::regclass, c1, count(*) FROM t1
+ GROUP BY 1,2 ORDER BY c1 ;
+
+ CREATE TABLE t1_6 (LIKE t1 INCLUDING ALL) ;
+ INSERT INTO t1_6 SELECT 6 FROM generate_series (1,1000000);
+
+\dt+ t1*
+\timing on
+-- tabela przy dolaczeniu jest skanowana - co trwa dlugo
+ ALTER TABLE t1 ATTACH PARTITION t1_6 FOR VALUES IN (6) ;
+-- po dolaczeniu pojawi sie nowe ograniczenie na tabeli
+ \d+ t1_6
+-- po odlaczeniu ograniczenie znika
+ ALTER TABLE t1 DETACH PARTITION t1_6 ;
+ \d+ t1_6
+-- recznie nakladamy to samo ograniczenie co powyzej-- (co jest długotrwałe, ale nie stanowi blokady na t1)
+ ALTER TABLE t1_6 ADD CONSTRAINT t1_6_ck CHECK(c1 IS NOT NULL AND c1 = 6) ;
+ \d+ t1_6-- l'
+-- zalaczenie tabeli z odpowiednim CHECK jest prawie natychmiastowe
+ALTER TABLE t1 ATTACH PARTITION t1_6 FOR VALUES IN (6) ;
+ \timing off
+
+-- wprowadzmy omylkowo wiersze z warosci 7 klucza partycjonujacego ktora trafia do domyslnej partycji
+INSERT INTO t1 SELECT 7 FROM generate_series (1,100);
+-- dodanie partycji dla 7 nie powiedzie sie
+CREATE TABLE t1_7 PARTITION OF t1 FOR VALUES IN (7);
+
+-- Aby to poprawić, w ramach transakcji,
+-- przenosi się dane z domyślnej partii
+-- do nowej tabeli, która jest następnie dołączana.
+
+CREATE TABLE t1_7 (LIKE t1 INCLUDING ALL) ;
+ ALTER TABLE t1_7 ADD CONSTRAINT t1_7_ck CHECK(c1 IS NOT NULL AND c1 = 7) ;
+ BEGIN ;
+ INSERT INTO t1_7 SELECT * FROM t1_default WHERE c1=7 ;
+ DELETE FROM t1_default WHERE c1=7 ;
+ ALTER TABLE t1 ATTACH PARTITION t1_7 FOR VALUES IN (7) ;
+ COMMIT ;
+```
 ```
 CREATE TABLE part_tags_date_05_2020 PARTITION OF part_tags FOR VALUES FROM ('2020-05-01') TO ('2020-05-30');
 ```
 #### Detach an existing partition
+* https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DETACH-PARTITION
+```
+ ALTER TABLE … DETACH PARTITION …
+```
+Operacja jest szybka. Z opcja  'CONCURRENTLY` (v14+) nie wymaga exclusive lock.
+
+
+Odłączenie partycji jest znacznie szybsze niż jej podłączenie. W rzeczywistości nie ma potrzeby przeprowadzania weryfikacji danych z partycji. Odłączona partycja staje się zwykłą tabelą. Zachowuje indeksy, ograniczenia itp., które mogła odziedziczyć po oryginalnej tabeli partycjonowanej. Jednak nadal konieczne jest uzyskanie wyłącznego zablokowania na tabeli partycjonowanej, co może zająć czas, jeśli trwają jakieś transakcje. Opcja `CONCURRENTLY` (od PostgreSQL 14) łagodzi problem, mimo kilku ograniczeń, w tym: brak użycia w transakcji, niekompatybilność z obecnością partycji domyślnej, oraz konieczność użycia polecenia `FINALIZE`, jeśli polecenie nie powiodło się lub zostało przerwane.
+
+
+
+
+
 ```
  ALTER TABLE part_tags DETACH PARTITION part_tags_date_05_2020 ;
 ```
@@ -736,6 +807,15 @@ ALTER TABLE t_data
     ATTACH PARTITION payments_3
     FOR VALUES WITH (MODULUS 12, REMAINDER 3);
 ```
+
+#### Usuniecie partycji
+```
+ DROP TABLE nom_partition;
+```
+
+Podział będący tabelą, usunięcie tabeli odpowiada usunięciu podziału, a oczywiście danych, które ona zawiera. Nie ma potrzeby wcześniej jej odłączać. Operacja jest prosta i szybka, lecz wymaga wyłącznej blokady. Często dzieli się w czasie, aby skorzystać z tej możliwości podczas usuwania starych danych, a także aby znacznie zmniejszyć czas ich przechowywania, ale także zapisy w dziennikach.
+
+
 * archive data
 ```
 pg_dump -c -Fc  \    --table rideshare.trip_positions_202309  \    $PGSLICE_URL > trip_positions_202309.dump
