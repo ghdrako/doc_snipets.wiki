@@ -87,6 +87,46 @@ select * from part_tags_level_1;
 ```
 
 ### Range partitioning
+*  `MINVALUE/MAXVALUE`
+* wyzsza wartosc wyłaczona 
+
+```
+CREATE TABLE t2(c1 integer, c2 text) PARTITION BY RANGE (c1);
+CREATE TABLE t2_1 PARTITION OF t2 FOR VALUES FROM (1) TO (100);  -- <1,100)
+CREATE TABLE t2_2 PARTITION OF t2 FOR VALUES FROM (100) TO (MAXVALUE); -- <100, inf)
+
+ INSERT INTO t2 VALUES (0);
+ ERROR: no PARTITION OF relation "t2" found for row
+ DETAIL: Partition key of the failing row contains (c1) = (0).
+ INSERT INTO t2 VALUES (10, 'dix');
+ INSERT INTO t2 VALUES (100, 'cent');
+ INSERT INTO t2 VALUES (10000, 'dix mille');
+ SELECT * FROM t2 ;
+ c1 | c2
+-------+----------
+10 | dix
+100 | cent
+10000 | dix mille
+ (3 lignes)
+SELECT * FROM t2_2 ;
+ c1 | c2
+-------+----------
+100 | cent
+10000 | dix mille
+ (2 lignes)
+```
+Columna ` tableoid` pokazuje partycje do ktorej trafil wiersz:
+```
+SELECT ctid, tableoid::regclass, * FROM t2 ;
+ ctid | tableoid | c1 | c2
+-------+----------+-------+----------
+(0,1) | t2_1 |  10 | dix
+(0,1) | t2_2 | 100 | cent
+(0,2) | t2_2 | 10000 | dix mille
+
+```
+Górne granice przedziałów są wyłączone! Wartość 100 trafi więc do drugiego przedziału.
+
 
 ```
 CREATE TABLE erp.payments_p (
@@ -316,6 +356,27 @@ SELECT tableoid, tableoid::regclass, * FROM  log;
 
 ```
 #### Hash partitioning
+Aby równomiernie rozkladac dane po partycjach aklucz partycjonowania nie jest oczywisty: – Haszowanie wartości według partycji – wskazać moduł i resztę – klucz partycjonowania jedno- lub wielokolumnowy.
+
+```
+ CREATE TABLE t3(c1 integer, c2 text) PARTITION BY HASH (c1);
+ CREATE TABLE t3_a PARTITION OF t3 FOR VALUES WITH (modulus 3,remainder 0);
+ CREATE TABLE t3_b PARTITION OF t3 FOR VALUES WITH (modulus 3,remainder 1);
+ CREATE TABLE t3_c PARTITION OF t3 FOR VALUES WITH (modulus 3,remainder 2);
+```
+```
+INSERT INTO t3 SELECT generate_series(1, 1000000);
+ SELECT relname, count(*) FROM t3
+ JOIN pg_class ON t3.tableoid=pg_class.oid
+ GROUP BY 1;
+ relname | count
+---------+-------
+t3_1  | 333263
+t3_2  | 333497
+t3_3  | 333240
+
+```
+
 1. Create parent table:
 ```
 CREATE TABLE partitioned_payments_hash(
@@ -551,6 +612,101 @@ amount) VALUES
 SELECT * FROM global1;
 ```
 
+#### Partycjonowanie wielokolumnowe
+```
+ CREATE TABLESPACE ts0 LOCATION '/tablespaces/ts0';
+ CREATE TABLESPACE ts1 LOCATION '/tablespaces/ts1';
+ CREATE TABLESPACE ts2 LOCATION '/tablespaces/ts2';
+ CREATE TABLESPACE ts3 LOCATION '/tablespaces/ts3';
+
+CREATE TABLE t2(c1 integer, c2 text, c3 date not null)
+ PARTITION BY RANGE (c1, c3);
+ CREATE TABLE t2_1 PARTITION OF t2
+ FOR VALUES FROM (1,'2017-08-10') TO (100, '2017-08-11')
+ TABLESPACE ts1;
+ CREATE TABLE t2_2 PARTITION OF t2
+ FOR VALUES FROM (100,'2017-08-11') TO (200, '2017-08-12')
+ TABLESPACE ts2;
+ CREATE TABLE t2_0 PARTITION OF t2
+ FOR VALUES FROM (MINVALUE, MINVALUE) TO (1,'2017-08-10')
+ TABLESPACE ts0;
+ CREATE TABLE t2_3 PARTITION OF t2
+ FOR VALUES FROM (200,'2017-08-12') TO (MAXVALUE, MAXVALUE)
+ TABLESPACE ts3;
+
+ INSERT INTO t2 VALUES (1, 'test', '2017-08-10');
+ INSERT INTO t2 VALUES (150, 'test2', '2017-08-11');
+
+```
+```
+ ANALYZE t2;
+ SELECT relname,relispartition,relkind,reltuples
+ FROM pg_class WHERE relname LIKE 't2%';
+  relname | relispartition | relkind | reltuples 
+---------+----------------+---------+-----------
+ t2      | f              | p       | 0
+ t2_0    | t              | r       | 2
+ t2_1    | t              | r       | 1
+ t2_2    | t              | r       | 1
+ t2_3    | t              | r       | 0
+
+```
+* relname: nazwa relacji (tabela główna i partycje)
+* relispartition: czy jest partycją (t = true, f = false)
+* relkind: typ relacji (p = partitioned table, r = ordinary table)
+* reltuples: szacowana liczba wierszy
+
+
+#### Subpartycje 
+Partycja jest pelnoprawna tabela ktora mozna dalej partycjonowac
+```
+CREATE TABLE objets (id int, statut int, annee int, t text)
+ PARTITION BY LIST (statut) ;
+CREATE TABLE objets_123
+ PARTITION OF objets FOR VALUES IN (1, 2, 3)
+ PARTITION BY LIST (annee) ;
+CREATE TABLE objets_123_2023
+ PARTITION OF objets_123 FOR VALUES IN (2023) ;
+CREATE TABLE objets_123_2024
+ PARTITION OF objets_123 FOR VALUES IN (2024) ;
+CREATE TABLE objets_45
+ PARTITION OF objets FOR VALUES IN (4,5) ;
+```
+Nie ma obowiązku poddzielania przy użyciu tej samej techniki (list, range, hash...) co podział na wyższym poziomie. Nie ma potrzeby dostarczania pierwszego klucza partycjonowania, aby poddziały były bezpośrednio dostępne.
+
+
+#### Partycja domyslna
+Przy partycjonowaniu typu list lub range - wszystkie dane, które nie mieszczą się w zdefiniowanych partycjach, trafią do partii domyślnej.
+```
+ CREATE TABLE t1(c1 integer, c2 text) PARTITION BY LIST (c1);
+ CREATE TABLE t1_a PARTITION OF t1 FOR VALUES IN (1, 2, 3);
+ CREATE TABLE t1_b PARTITION OF t1 FOR VALUES IN (4, 5);
+ INSERT INTO t1 VALUES (0);
+ ERROR: no PARTITION OF relation "t1" found for row
+ DETAIL: Partition key of the failing row contains (c1) = (0).
+ INSERT INTO t1 VALUES (6);
+ ERROR: no PARTITION OF relation "t1" found for row
+ DETAIL: Partition key of the failing row contains (c1) = (6).-- partition par défaut
+```
+```
+ CREATE TABLE t1_defaut PARTITION OF t1 DEFAULT ;-- on réessaie l'insertion
+
+ INSERT INTO t1 VALUES (0);
+ INSERT INTO t1 VALUES (6);
+```
+``` 
+SELECT tableoid::regclass, * FROM t1;
+ tableoid   | c1 | c2 
+------------+----+----
+ t1_a       | 1  |    
+ t1_a       | 2  |     
+ t1_b       | 5  |    
+ t1_defaut  | 0  |    
+ t1_defaut  | 6  |    
+```
+Podział na partycje według haszowania nie może posiadać domyślnej tabeli, ponieważ dane są nieuchronnie kierowane do jednej lub drugiej partycji.
+
+
 ### Maintenance partition 
 #### List partition
 use the ``pg_partition_tree`` function to get the list of partition names in the table:
@@ -562,6 +718,7 @@ SELECT p.relname AS partition_name,
   FROM pg_partition_tree('sales') AS t  
   JOIN pg_class AS p ON p.oid = t.relid;
 ```
+
 #### Attach a new partition
 create the new regular table with the desired schema and partition constraints, and then use the ALTER TABLE command with the ATTACH PARTITION option to attach it to the partitioned table. 
 ```
