@@ -891,7 +891,60 @@ Partycjonowanie narzuca istotne ograniczenie na modelowanie: klucz podziału mus
 
 W wielu przypadkach nie powinno to stanowić problemu, zwłaszcza jeśli podzielimy na podstawie klucza głównego. W innych przypadkach może być to bardziej uciążliwe. Jeśli prawdziwy klucz główny jest identyfikatorem zarządzanym przez bazę w momencie wstawiania (serial lub IDENTITY), ryzyko jest ograniczone. Jednakże w przypadku identyfikatorów generowanych po stronie aplikacji istnieje ryzyko wprowadzenia duplikatu. W sytuacji, gdy wartości klucza partycjonowania nie są prostą stałą (na przykład daty zamiast jednego roku), problem można złagodzić, dodając ograniczenie unikalności bezpośrednio na każdej partycji, zapewniając unikalność rzeczywistego klucza głównego przynajmniej w obrębie partycji.
 
-Ogólnym rozwiązaniem jest stworzenie innej, niepartycjonowanej tabeli z prawdziwym kluczem podstawowym oraz ograniczeniem do tej tabeli z tabeli partycjonowanej. Koncepcyjnie, jest to równoważne niepartycjonowaniu dużej tabeli, ale 'wyjęciu' danych do podtabeli partycjonowanej z nałożonym ograniczeniem.
+Ogólnym rozwiązaniem jest stworzenie innej, niepartycjonowanej tabeli z prawdziwym kluczem podstawowym oraz ograniczeniem do tej tabeli z tabeli partycjonowanej. Koncepcyjnie, jest to równoważne niepartycjonowaniu dużej tabeli, ale 'wyjęciu' danych do podtabeli partycjonowanej z nałożonym ograniczeniem. Czyli zeby wstawic wiersz do tabeli partycjonowanej trzeba wstawic taki klucz do niepartycjonowanej a tam unikalnosc jest pilnowana przez pk. Do partycjonowanej nie da sie wstawic bo ma klucz obcy na pk tabeli niepartycjonowanej
+
+```
+-- nie moza utworzyc w tabeli partycjonowanej pk ktore nie zawiera kolun partycjonujacych
+ CREATE TABLE factures_p
+ (id bigint PRIMARY KEY,
+ d timestamptz,
+ id_client int NOT NULL,
+ montant_c int NOT NULL DEFAULT 0)
+ PARTITION BY RANGE (d);
+ ERROR: unique constraint on partitioned table must include all partitioning columns
+ DÉTAIL : PRIMARY KEY constraint on table "factures_p" lacks column "d" which is part
+ of the partition key.
+
+-- dodajac do pk kolumny partycjonujace unikalnosc zapewniamy tylko w ramach partycji
+
+ CREATE TABLE factures_p
+ (id bigint NOT NULL,
+ d timestamptz NOT NULL,
+ id_client int,
+ montant_c int,
+ PRIMARY KEY (id, d)
+ )
+ PARTITION BY RANGE (d);
+
+ CREATE TABLE factures_p_202310 PARTITION OF factures_p
+ FOR VALUES FROM ('2023-10-01') TO ('2023-11-01');
+ CREATE TABLE factures_p_202311 PARTITION OF factures_p
+ FOR VALUES FROM ('2023-11-01') TO ('2023-12-01');
+ 
+ ALTER TABLE factures_p_202310 ADD CONSTRAINT factures_p_202310_uq UNIQUE (id);-- mozna unikalnosc dodac w partycji
+ ALTER TABLE factures_p_202311 ADD CONSTRAINT factures_p_202311_uq UNIQUE (id);-- Ajout de quelques lignes de 1 à 5 sur les deux partitions
+ INSERT INTO factures_p (id, d, id_client)
+ SELECT i, '2023-10-26'::timestamptz+i*interval '2 days', 42 FROM generate_series
+ (1,5) i;
+ BEGIN ;-- Ce doublon est accepté car les deux valeurs 3 ne sont pas dans la même partition
+ INSERT INTO factures_p (id, d, id_client)
+ SELECT 3, '2023-11-01'::timestamptz-interval '1s', 42 ;-- Vérification que 3 est en double
+ SELECT tableoid::regclass, id, d FROM factures_p ORDER BY id ;
+ ROLLBACK ;-- Cette table permet de garantir l'unicité dans toutes les partitions
+ CREATE TABLE factures_ref (id bigint NOT NULL PRIMARY KEY,
+ d timestamptz NOT NULL,
+ UNIQUE (id,d)-- nécessaire pour la contrainte
+ ) ;
+ INSERT INTO factures_ref SELECT id,d FROM factures_p ;-- Contrainte depuis la table partitionnée
+ ALTER TABLE factures_p ADD CONSTRAINT factures_p_id_fk
+ FOREIGN KEY (id, d) REFERENCES factures_ref (id,d);-- Par la suite, il faut insérer chaque nouvelle valeur de `id`-- dans les deux tables-- Ce doublon est à présent correctement rejeté :
+ WITH ins AS (
+ INSERT INTO factures_p (id, d, id_client)
+ SELECT 3, '2023-11-01'::timestamptz-interval '1s', 42
+ RETURNING id,d )
+ INSERT INTO factures_ref
+ SELECT id, d FROM ins ;
+```
 
 * archive data
 ```
