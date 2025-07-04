@@ -960,16 +960,11 @@ postgres=# CREATE INDEX idx_emp_sales on employee(sale_amount);
 CREATE INDEX
 postgres=# \di
                                   List of relations
- Schema |             Name             |       Type        
-|  Owner   |    Table
---------+------------------------------+-------------------+---
--------+--------------
- public | emp_feb_2023_sale_amount_idx | index             | 
-postgres | emp_feb_2023
- public | emp_jan_2023_sale_amount_idx | index             | 
-postgres | emp_jan_2023
- public | emp_mar_2023_sale_amount_idx | index             | 
-postgres | emp_mar_2023
+ Schema |             Name             |       Type        |  Owner   |    Table
+--------+------------------------------+-------------------+----------+--------------
+ public | emp_feb_2023_sale_amount_idx | index             | postgres | emp_feb_2023
+ public | emp_jan_2023_sale_amount_idx | index             | postgres | emp_jan_2023
+ public | emp_mar_2023_sale_amount_idx | index             | postgres | emp_mar_2023
 (9 rows)
 ```
 
