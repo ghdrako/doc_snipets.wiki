@@ -816,6 +816,83 @@ ALTER TABLE t_data
 Podział będący tabelą, usunięcie tabeli odpowiada usunięciu podziału, a oczywiście danych, które ona zawiera. Nie ma potrzeby wcześniej jej odłączać. Operacja jest prosta i szybka, lecz wymaga wyłącznej blokady. Często dzieli się w czasie, aby skorzystać z tej możliwości podczas usuwania starych danych, a także aby znacznie zmniejszyć czas ich przechowywania, ale także zapisy w dziennikach.
 
 
+#### Funkcje do zarzadzania partycjami
+* psql: `\dP`
+* `pg_partition_tree ('logs')`: kompletna lista partycji
+* `pg_partition_root ('logs_2019')`: tablica głowna korzen partycji
+* `pg_partition_ancestors ('logs_201901')`: tablica/partycja nadrzedna dla danej partycji
+```
+-- Tabla partycjonowana 
+ CREATE TABLE logs (dreception timestamptz, contenu text) PARTITION BY  RANGE(dreception);
+-- Partition 2018, elle-même partitionnée
+ CREATE TABLE logs_2018 PARTITION OF logs FOR VALUES FROM ('2018-01-01') TO ('2019-01-01') PARTITION BY range(dreception);
+-- Sous-partitions 2018
+ CREATE TABLE logs_201801 PARTITION OF logs_2018 FOR VALUES FROM ('2018-01-01') TO ('2018-02-01');
+ CREATE TABLE logs_201802 PARTITION OF logs_2018 FOR VALUES FROM ('2018-02-01') TO ('2018-03-01');
+ …-- Idem en 2019
+ CREATE TABLE logs_2019 PARTITION OF logs FOR VALUES FROM ('2019-01-01') TO ('2020-01-01')
+ PARTITION BY range(dreception);
+ CREATE TABLE logs_201901 PARTITION OF logs_2019 FOR VALUES FROM ('2019-01-01') TO ('2019-02-01');
+```
+
+```
+SELECT pg_partition_root('logs_2019');
+pg_partition_root
+------------------
+logs
+SELECT pg_partition_root('logs_201901');
+pg_partition_root
+------------------
+logs
+SELECT pg_partition_ancestors('logs_2018');
+pg_partition_ancestors
+-----------------------
+logs_2018
+logs
+
+SELECT pg_partition_ancestors('logs_201901');
+pg_partition_ancestors
+-----------------------
+logs_201901
+logs_2019
+logs
+
+SELECT * FROM pg_partition_tree('logs');
+     relid     | parentrelid | isleaf | level 
+---------------+-------------+--------+-------
+ logs          |             | f      | 0
+ logs_2018     | logs        | f      | 1
+ logs_2019     | logs        | f      | 1
+ logs_201801   | logs_2018   | t      | 2
+ logs_201802   | logs_2018   | t      | 2
+ logs_201901   | logs_2019   | t      | 2
+```
+Drzewo partycji gdzie level to poziom zaglebienia w partycjonowaniu
+
+psql: `\d` wyświetli wszystkie tabele, w tym partycje, które mogą szybko zaśmiecić widok. 
+
+psql: `\dP` wyświetla tylko tabele i indeksy podzielone na partycje: =# \dP
+```
+ =# \dP
+ Liste des relations partitionnées
+ Schéma | Nom   | Propriétaire |        Type         
+--------+--------+--------------+---------------------
+ public | logs   | postgres     | table partitionnée
+ public | t2     | postgres     | table partitionnée
+ public | bigtabl| postgres     | index partitionné
+```
+
+Tabela systemowa [`pg_partitioned_table`](https://www.postgresql.org/docs/current/catalog‑pg‑partitioned‑table.html) umożliwia bardziej złożone zapytania. Pole [`pg_class.relpartbound`](https://www.postgresql.org/docs/current/catalog-pg-class.html) zawiera definicje kluczy partycjonowania.
+
+Aby ukryć partycje w niektórych narzędziach, może być interesujące zadeklarowanie partycji w innym schemacie niż główny schemat tabeli. W środowisku "multi-tenant" z wieloma schematami i partycjami o tych samych nazwach, każda w swoim schemacie, ustawienie search_path umożliwia niejawne wybranie partycji, co ułatwia życie deweloperowi lub pozwala "kłamać" aplikacji.
+
+#### Klucz podstawowy i klucz partycjonowania
+Partycjonowanie narzuca istotne ograniczenie na modelowanie: klucz podziału musi bezwzględnie być częścią klucza głównego (a także unikalnych ograniczeń i indeksów). W rzeczywistości PostgreSQL nie utrzymuje globalnego indeksu obejmującego wszystkie partycje. Może więc zapewnić unikalności pola tylko w ramach każdej partycji.
+
+W wielu przypadkach nie powinno to stanowić problemu, zwłaszcza jeśli podzielimy na podstawie klucza głównego. W innych przypadkach może być to bardziej uciążliwe. Jeśli prawdziwy klucz główny jest identyfikatorem zarządzanym przez bazę w momencie wstawiania (serial lub IDENTITY), ryzyko jest ograniczone. Jednakże w przypadku identyfikatorów generowanych po stronie aplikacji istnieje ryzyko wprowadzenia duplikatu. W sytuacji, gdy wartości klucza partycjonowania nie są prostą stałą (na przykład daty zamiast jednego roku), problem można złagodzić, dodając ograniczenie unikalności bezpośrednio na każdej partycji, zapewniając unikalność rzeczywistego klucza głównego przynajmniej w obrębie partycji.
+
+Ogólnym rozwiązaniem jest stworzenie innej, niepartycjonowanej tabeli z prawdziwym kluczem podstawowym oraz ograniczeniem do tej tabeli z tabeli partycjonowanej. Koncepcyjnie, jest to równoważne niepartycjonowaniu dużej tabeli, ale 'wyjęciu' danych do podtabeli partycjonowanej z nałożonym ograniczeniem.
+
 * archive data
 ```
 pg_dump -c -Fc  \    --table rideshare.trip_positions_202309  \    $PGSLICE_URL > trip_positions_202309.dump
