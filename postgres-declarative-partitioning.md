@@ -1130,6 +1130,16 @@ Gather
  Planning Time: 12.449 ms
 ```
 
+Dla wielu partycji gdy trzeba je laczyc ze soba czes wykonania zapytan bedzie mniejszy ale wzrosnie czas planowania.
+
+Inna parametru musi być aktywowany, jeśli należy przeprowadzić agregacje na wielu partycjach.
+```
+SET enable_partitionwise_aggregate TO on;
+```
+
+`enable_partitionwise_aggregate` i `enable_partitionwise_join` są domyślnie wyłączone ze względu na ich koszt planowania w przypadku małych zapytań, ale ich włączenie często jest opłacalne. Można to ustalać na poziomie zapytania za pomocą `SET`.
+
+
 ### Default partition
 use a default partition where all the values that are not reflected in the mapping of the child tables will be inserted. 
 ```
@@ -1144,7 +1154,7 @@ When creating indexes on partitioned tables, there are caveats to be aware of. C
 
 Because the parent doesn’t contain data rows and because the indexes were created on all children prior to this statement, this technique avoids locking on children for index creation and minimizes the lock duration when creating the corresponding index on the parent.
 
-### Moving rów between partitions
+### Moving row between partitions
 * https://pgdash.io/blog/partition-postgres-11.html
 PostgreSQL 11+ is able to move a row from one partition to the other. However, keep in mind that moving data between partitions may not be the best idea in general.
 
@@ -1197,6 +1207,51 @@ SELECT tableoid::regclass, * FROM log;
  log_q1_2024 |    200 | test                           | 2024-03-20
  log_q2_2024 |    100 | test                           | 2024-06-21
 ```
+
+
+### Management partitions
+
+Operacje administracyjne zyskują znacznie na możliwości podzielenia operacji na tyle kroków, ile jest partycji. Dane 'zimne' mogą być przenoszone do innej przestrzeni tabel na tańsze dyski, partycja po partycji, co jest niemożliwe w przypadku monolitycznej tabeli:
+```
+ ALTER TABLE pgbench_accounts_8 SET TABLESPACE hdd 
+```
+
+Autovacuum i autoanalyze działają normalnie i niezależnie na każdej partycji, tak jak w przypadku klasycznych tabel. Dzięki temu mogą być wyzwalane częściej na aktywnych partycjach. W porównaniu do dużej monolitycznej tabeli, rzadziej zachodzi potrzeba regulacji autovacuum. Polecenia `ANALYZE` i `VACUUM` mogą być wykonywane na jednej partycji, ale również na tabeli partycjonowanej, w takim przypadku polecenie zostanie przekazane kaskadowo na partycje (opcja `VERBOSE` pozwala to sprawdzić). Statystyki będą obliczane według partycji, więc będą bardziej dokładne. Odbudowa tabeli partycjonowanej za pomocą `VACUUM FULL` zazwyczaj będzie się odbywać partycja po partycji. Partycjonowanie umożliwia zatem rozwiązanie przypadków, w których blokada na tabeli monolitycznej byłaby zbyt długa lub całkowita przestrzeń dyskowa byłaby niewystarczająca. 
+
+Należy jednak zauważyć te specyfikacje dotyczące tabel partycjonowanych.
+* Począwszy od PostgreSQL 14, REINDEX na tabeli partycjonowanej automatycznie reindeksuje wszystkie partycje. W poprzednich wersjach trzeba reindeksować partycję po partycji.
+* Autovacuum nie tworzy statystyk dla całej tabeli partycjonowanej automatycznie, lecz jedynie partycja po partycji. Aby uzyskać statystyki dla całej jeśli tabela jest partycjonowana, trzeba to wykonać ręcznie
+```
+ANALYZE table_partitionnée ;
+```
+
+Dzięki partycjonowaniu eksport za pomocą `pg_dump --jobs` staje się wydajny, ponieważ wiele partycji może być zapisywanych jednocześnie. 
+
+pg_dump opcje do zarządzania eksportem tabel partycjonowanych
+* `--load-via-partition-rootp`  pozwala generować polecenia COPY, celując w tabelę główną, a nie w partycję. Może to być przydatne do przywracania danych w bazie, gdzie tabela jest partycjonowana osobno.
+
+* Począwszy od PostgreSQL 16, eksportowanie tylko jednej tabeli partycjonowanej odbywa się za pomocą `--table-and-children` (a nie `--table/-t`, które dotyczyłyby tylko tabeli macierzystej). Wykluczanie tabel partycjonowanych odbywa się za pomocą `--exclude-table-and-children` (a nie `--exclude-table/-T`). Aby wykluczyć tylko dane z tabeli partycjonowanej, zachowując jej strukturę, należy użyć `--exclude-table-data-and-children`. Te trzy opcje akceptują wzór (na przykład: pgbench_accounts_*) i mogą być powtarzane w poleceniu.
+
+
+Ograniczenia:
+* Polecenie CLUSTER, aby przekształcić tabelę w kolejności danej indeksu, działa dla tabel partycjonowanych dopiero od PostgreSQL 15. Może jednak być wykonywane ręcznie, tabela po tabeli.
+
+* Możliwe jest dołączenie jako partycji zdalnych tabel, zazwyczaj deklarowanych przy użyciu `postgres_fdw`; jednak propagacja indeksów nie będzie działać na tych tabelach. Należy je stworzyć ręcznie na zdalnych instancjach. (Dodatkowe ograniczenie w wersji 10: zdalne partycje są dostępne tylko do odczytu, jeśli są uzyskiwane przez tabelę macierzystą.
+
+* Triggery wierszy nie propagują się w wersji 10. W wersji 11 możemy tworzyć triggery `AFTER UPDATE...` `FOR EACH ROW`, ale triggery `BEFORE UPDATE...` `FOR EACH ROW` nadal nie mogą być tworzone na tabeli głównej. Można je nadal tworzyć partycja po partycji. Od wersji 13 możliwe są wyzwalacze BEFORE UPDATE … FOR EACH ROW, ale nie pozwalają na modyfikację docelowej partycji.
+
+* WPg 10 nie pozwala na aktualizację (UPDATE) wiersza, w której klucz partycjonowania jest zmieniany w taki sposób, że wiersz musi zmienić partycję. Należy wykonać DELETE i INSERT w tym miejscu.
+
+Aby uzywac partycjonowania, zaleca się używanie jak najnowszej wersji, co najmniej PostgreSQL 13.
+
+#### 
+Rozszerzenie `pg_partman` firmy Crunchy Data jest uzupełnieniem dla systemów partycjonowania PostgreSQL. Pojawiło się początkowo, aby zautomatyzować partycjonowanie przez dziedziczenie. Może być przydatne przy deklaratywnym partycjonowaniu, aby uprościć utrzymanie partycjonowania na osi czasu lub według wartości (przez zakres).
+
+
+
+
+
+
 
 #### Migrating data to partitioned table
 * https://github.com/ankane/pgslice
