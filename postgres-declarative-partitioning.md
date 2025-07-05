@@ -723,6 +723,10 @@ SELECT p.relname AS partition_name,
 ```
 ALTER TABLE … ATTACH PARTITION … FOR VALUES … ;
 ```
+
+```
+alter table stock attach partition stock_default default;
+```
 * tabela musi istniec wczesniej
 * przy dodawaniu jako partycja weryfikacja czy dane spelniaja ograniczenia dla tej partycji chyba ze istnieje na tabeli takie ograniczenie CHECK
 * jesli defaultowa partycja zawiera juz dane ktore sa w tej tabeli to dodanie zakonczy sie bledem
