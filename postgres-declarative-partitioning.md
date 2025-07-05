@@ -921,29 +921,41 @@ Ogólnym rozwiązaniem jest stworzenie innej, niepartycjonowanej tabeli z prawdz
  CREATE TABLE factures_p_202311 PARTITION OF factures_p
  FOR VALUES FROM ('2023-11-01') TO ('2023-12-01');
  
- ALTER TABLE factures_p_202310 ADD CONSTRAINT factures_p_202310_uq UNIQUE (id);-- mozna unikalnosc dodac w partycji
- ALTER TABLE factures_p_202311 ADD CONSTRAINT factures_p_202311_uq UNIQUE (id);-- Ajout de quelques lignes de 1 à 5 sur les deux partitions
+ ALTER TABLE factures_p_202310 ADD CONSTRAINT factures_p_202310_uq UNIQUE (id);
+-- mozna unikalnosc dodac w partycji
+ ALTER TABLE factures_p_202311 ADD CONSTRAINT factures_p_202311_uq UNIQUE (id);
+-- Dodanie paru wierszy z id 1-5 do tabeli partycjonowanej
  INSERT INTO factures_p (id, d, id_client)
  SELECT i, '2023-10-26'::timestamptz+i*interval '2 days', 42 FROM generate_series
  (1,5) i;
- BEGIN ;-- Ce doublon est accepté car les deux valeurs 3 ne sont pas dans la même partition
+ BEGIN ;
+-- Ten duplikat id=3 jest akceptowany bo dt= 2023-11-01 a ten wyzej mial 2023-10-26 czyli trafia do osobnych partycji
  INSERT INTO factures_p (id, d, id_client)
- SELECT 3, '2023-11-01'::timestamptz-interval '1s', 42 ;-- Vérification que 3 est en double
+ SELECT 3, '2023-11-01'::timestamptz-interval '1s', 42 ;
+-- Weryfikacja duubli id=3 
  SELECT tableoid::regclass, id, d FROM factures_p ORDER BY id ;
- ROLLBACK ;-- Cette table permet de garantir l'unicité dans toutes les partitions
- CREATE TABLE factures_ref (id bigint NOT NULL PRIMARY KEY,
- d timestamptz NOT NULL,
- UNIQUE (id,d)-- nécessaire pour la contrainte
+ ROLLBACK ;
+-- Utworzenie tej tabeli pozwala zachowac unikalnosc we wszystkich partycjach
+ CREATE TABLE factures_ref (
+   id bigint NOT NULL PRIMARY KEY,
+   d timestamptz NOT NULL,
+   UNIQUE (id,d) -- niezbedne ograniczenie unikalnosci id ktore to zapewnia
  ) ;
- INSERT INTO factures_ref SELECT id,d FROM factures_p ;-- Contrainte depuis la table partitionnée
+ INSERT INTO factures_ref SELECT id,d FROM factures_p ;
+-- utworzenie klucza obcego w tabeli partycjonowanej do tabeli niepartycjonowanej
  ALTER TABLE factures_p ADD CONSTRAINT factures_p_id_fk
- FOREIGN KEY (id, d) REFERENCES factures_ref (id,d);-- Par la suite, il faut insérer chaque nouvelle valeur de `id`-- dans les deux tables-- Ce doublon est à présent correctement rejeté :
+ FOREIGN KEY (id, d) REFERENCES factures_ref (id,d);
+-- Kazda nowa wartosc id wprowadzamy do obu tabel 
+-- Duplikat zostanie prawidłowo odrzucony :
  WITH ins AS (
  INSERT INTO factures_p (id, d, id_client)
  SELECT 3, '2023-11-01'::timestamptz-interval '1s', 42
  RETURNING id,d )
  INSERT INTO factures_ref
  SELECT id, d FROM ins ;
+
+ ERROR: duplicate key value violates unique constraint "factures_ref_pkey"
+ DÉTAIL : Key (id)=(3) already exists.
 ```
 
 * archive data
