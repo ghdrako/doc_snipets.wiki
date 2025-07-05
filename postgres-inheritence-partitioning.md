@@ -65,3 +65,40 @@ CREATE TRIGGER insert_weather_data_trigger
 BEFORE INSERT ON weather_data
 FOR EACH ROW EXECUTE FUNCTION weather_insert_trigger();
 ```
+
+#### Constraint exclusion
+* https://postgresqlco.nf/doc/en/param/constraint_exclusion/
+* https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-CONSTRAINT-EXCLUSION
+
+Dla nowoczesnego partycjonowania(PG12+) parametr nieprzydatny
+
+To parametr planisty zapytań w PostgreSQL, który mówi optymalizatorowi, czy może pominąć niektóre tabele/podtabele przy wykonywaniu zapytania, na podstawie ograniczeń (constraints).
+```
+CREATE TABLE faktury (
+  id serial,
+  data date,
+  amount int
+);
+
+CREATE TABLE faktury_2023_01 (
+  CHECK (data >= '2023-01-01' AND data < '2023-02-01')
+) INHERITS (faktury);
+
+CREATE TABLE faktury_2023_01 (
+  CHECK (data >= '2023-02-01' AND data < '2023-03-01')
+) INHERITS (faktury);
+
+SELECT * FROM faktury WHERE data = '2023-01-10';
+```
+
+Aby planista(optymalizator) mogl odrzucic niepotrzebne partycje i szukac tylko w faktury_2023_01 potrzebne jest ustawienie `constraint exclusion`
+
+Wartości constraint_exclusion
+* off – nie pomija niczego (wszystkie partycje brane pod uwagę),
+* on – pomija na podstawie constraintów w zapytaniach niezależnie od typu zapytania (SELECT, INSERT, UPDATE),
+* partition – domyślne od PostgreSQL 12; pomija tylko przy klasycznym partycjonowaniu (PARTITION BY).
+
+Set parameter ``constraint exclusion`` to ``on`` or ``partition``. If WHERE clause contain partition key optimizer using check constraint to remove partition from scaning
+```
+select * from pg_setting where name = 'constraint_exclusion';
+```
