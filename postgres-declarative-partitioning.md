@@ -958,7 +958,26 @@ Ogólnym rozwiązaniem jest stworzenie innej, niepartycjonowanej tabeli z prawdz
  DÉTAIL : Key (id)=(3) already exists.
 ```
 
-* archive data
+#### Indeksowanie
+Indeksy są propagowane z tabeli macierzystej do partycji: każdy indeks utworzony w tabeli partycjonowanej zostanie automatycznie utworzony w istniejących partycjach. Każda nowa partycja będzie miała indeksy tabeli partycjonowanej. Usunięcie indeksu odbywa się na tabeli partycjonowanej i dotyczy wszystkich partycji. Nie jest możliwe usunięcie takiego indeksu tylko z jednej partycji.
+
+Ręczne zarządzanie indeksami na niektórych partycjach jest możliwe. Na przykład, można nie mieć potrzeby tworzenia niektórych indeksów tylko na partycjach z danymi bieżącymi, a nie tworzyć ich na partycjach z danymi archiwalnymi.
+
+Klucz podstawowy(PK) lub unikalny(unique) może istnieć na podzielonej tabeli (ale musi zawierać wszystkie kolumny klucza partycjonowania); oraz klucz obcy z tabeli partycjonowanej do tabeli normalnej.
+
+Od PostgreSQL 12 możliwe jest tworzenie klucza obcego do partycjonowanej tabeli w taki sam sposób jak między dwiema normalnymi tabelami. Na przykład, jeśli tabele sprzedaży i linie_sprzedaży są obie partycjonowane.
+
+```
+ALTER TABLE lignes_ventes
+ ADD CONSTRAINT lignes_ventes_ventes_fk
+ FOREIGN KEY (vente_id) REFERENCES ventes (vente_id) ;
+```
+
+Wersje 10 i 11 mają ograniczenia dotyczące tych funkcji, które często można obejść, tworząc indeksy i ograniczenia ręcznie na każdej partycji.
+
+
+
+#### archive data
 ```
 pg_dump -c -Fc  \    --table rideshare.trip_positions_202309  \    $PGSLICE_URL > trip_positions_202309.dump
 ```
@@ -973,12 +992,6 @@ drop table rideshare.trip_positions_202309;
 ```
 ALTER TABLE part_tags ATTACH PARTITION part_tags_already_exists FOR
 VALUES FROM ('1970-01-01') TO ('2019-12-31');
-```
-
-#### Constraint exclusion
-Set parameter ``constraint exclusion`` to ``on`` or ``partition``. If WHERE clause contain partition key optimizer using check constraint to remove partition from scaning
-```
-select * from pg_setting where name = 'constraint_exclusion';
 ```
 
 #### Partition pruning
@@ -999,7 +1012,123 @@ parameters defined in a PREPARE statement, using a value obtained from
 a subquery or using a parameterized value on the inner side of a
 nested loop join. 
 
+W przypadku, gdy klucz partycjonowania zależy od wyniku obliczenia, podzapytania lub złączenia, PostgreSQL przewiduje plan dotyczący wszystkich partycji, ale podczas wykonywania odrzuci wywołania partycji, które nie są dotknięte. Poniżej tylko pgbench_accounts_8 jest zapytane (i w zależności od powtórzenia zapytania może to być inna partycja):
+```
+EXPLAIN (ANALYZE,COSTS OFF)
+ SELECT * FROM pgbench_accounts WHERE aid = (SELECT (random()*1000000)::int ) ;
+```
 
+Poważnym ograniczeniem partycjonowania jest to, że czas planowania szybko rośnie wraz z liczbą partycji, nawet tych małych. Rzeczywiście, każda partycja dodaje swoje statystyki i często kilka indeksów do tabel systemowych. Na przykład, w najbardziej niekorzystnym przypadku sesji, która się uruchamia.
+```
+-- Tabela niepartycjonowana
+ EXPLAIN (ANALYZE, BUFFERS, COSTS OFF)
+ SELECT * FROM pgbench_accounts WHERE aid = 123 LIMIT 1 ;
+ 
+ QUERY PLAN
+--------------------------------------------------------------------------------
+Limit (actual time=0.021..0.022 rows=1 loops=1)
+ Buffers: shared hit=4-> Index Scan using pgbench_accounts_pkey on pgbench_accounts (actual
+ time=0.021..0.021 rows=1 loops=1)
+ Index Cond: (aid = 123)
+ Buffers: shared hit=4
+ Planning:
+ Buffers: shared hit=70
+ Planning Time: 0.358 ms
+ Execution Time: 0.063 ms
+-- tabela 100 partycji
+ EXPLAIN (ANALYZE, BUFFERS, COSTS OFF)
+ SELECT * FROM pgbench_accounts WHERE aid = 123 LIMIT 1 ;
+ 
+ QUERY PLAN
+--------------------------------------------------------------------------------
+Limit (actual time=0.015..0.016 rows=1 loops=1)
+ Buffers: shared hit=3-> Index Scan using pgbench_accounts_1_pkey on pgbench_accounts_1
+ pgbench_accounts (actual time=0.015..0.015 rows=1 loops=1)
+ Index Cond: (aid = 123)
+ Buffers: shared hit=3
+ Planning:
+ Buffers: shared hit=423
+ Planning Time: 1.030 ms
+ Execution Time: 0.061 ms
+```
+
+W sekcji planowania ilosc blokow do zbuforowania  Buffers: shared hit=423 dla partycjonowanej i  Buffers: shared hit=70 dla niepartycjonowanej wiaze sie z systemowymi tabelami i statystykami ktore trzeba zapytac przy planowaniu.
+
+Ogólnie przyjmuje się, że nie należy przekraczać 100 partycji, jeśli nie chce się aby czas planowania bardzo wpływal na kótkie tranzakcje. Jednak najnowsze wersje PostgreSQL są w tym zakresie lepsze.
+
+Ten problem z planowaniem jest mniej uciążliwy dla długich zapytań (analitycznych). Aby obejść to ograniczenie, można bezpośrednio używać partycji, jeśli programista (lub generator kodu...) łatwo może znaleźć ich nazwę, oprócz zawsze dostarczania klucza. Bezpośrednie zapytanie do partycji jest bowiem tak samo szybkie w planowaniu jak zapytanie do monolitycznej tabeli.
+
+```
+ EXPLAIN (ANALYZE, BUFFERS, COSTS OFF)
+ SELECT * FROM pgbench_accounts_1 WHERE aid = 123 LIMIT 1 ;
+ 
+ QUERY PLAN
+--------------------------------------------------------------------------------
+Limit (actual time=0.006..0.007 rows=1 loops=1)
+ Buffers: shared hit=3-> Index Scan using pgbench_accounts_1_pkey on pgbench_accounts_1 (actual
+ time=0.006..0.006 rows=1 loops=1)
+ Index Cond: (aid = 123)
+ Buffers: shared hit=3
+ Planning Time: 0.046 ms
+ Execution Time: 0.016 ms
+```
+Bezpośrednie korzystanie z partycji jest szczególnie oszczędne, jeśli ich liczba jest duża, ale tracimy wtedy aspekt „przezroczystości” partycjonowania, co zwiększa złożoność kodu aplikacji.
+
+W bardziej skomplikowanych przypadkach, szczególnie w przypadku łączenia z partycjonowanymi tabelami, czas planowania może eksplodować. Na przykład, w przypadku poniższego zapytania, gdzie partycjonowana tabela jest łączona sama z sobą, plan na tabeli niepartycjonowanej, gorący cache sesji, zwraca
+```
+ EXPLAIN (BUFFERS, COSTS OFF, SUMMARY ON) SELECT *
+ FROM pgbench_accounts a INNER JOIN pgbench_accounts b USING (aid)
+ WHERE a.bid = 55 ;
+
+ QUERY PLAN
+--------------------------------------------------------------------------------
+Gather
+ Workers Planned: 4-> Nested Loop-> Parallel Seq Scan on pgbench_accounts a
+ Filter: (bid = 55)-> Index Scan using pgbench_accounts_pkey on pgbench_accounts b
+ Index Cond: (aid = a.aid)
+ Planning:
+ Buffers: shared hit=16
+ Planning Time: 0.168 ms
+```
+Z setką partytur czas planowania jest tutaj pomnożony przez 50:
+```
+ Gather
+ Workers Planned: 4-> Parallel Hash Join
+ Hash Cond: (b.aid = a.aid)-> Parallel Append-> Parallel Seq Scan on pgbench_accounts_1 b_1
+-> Parallel Seq Scan on pgbench_accounts_2 b_2
+ …-> Parallel Seq Scan on pgbench_accounts_99 b_99-> Parallel Seq Scan on pgbench_accounts_100 b_100-> Parallel Hash-> Parallel Append-> Parallel Seq Scan on pgbench_accounts_1 a_1
+ Filter: (bid = 55)-> Parallel Seq Scan on pgbench_accounts_2 a_2
+ Filter: (bid = 55)
+ …-> Parallel Seq Scan on pgbench_accounts_99 a_99
+ Filter: (bid = 55)-> Parallel Seq Scan on pgbench_accounts_100 a_100
+ Filter: (bid = 55)
+ Planning Time: 5.513 ms
+```
+Ten plan zapytania nie jest idealny: pobiera całą tabelę pgbench_accounts i łączy ją z całą drugą tabelą. Byłoby inteligentniej wykonać łączenie partycja po partycji, skoro klucz łączenia jest jednocześnie kluczem partycjonowania.
+
+Aby PostgreSQL próbował wykonać takie łączenie między odpowiadającymi sobie partycjami, należy włączyć specjalny parametr:
+```
+SET enable_partitionwise_join TO on;
+```
+Po jego aktywacji, łączenia będą wykonywane między odpowiednimi partycjami, a nie na całych tabelach.
+```
+Gather
+ Workers Planned: 4
+ -> Parallel Append
+    -> Parallel Hash Join
+        Hash Cond: (a_55.aid = b_55.aid)
+        -> Parallel Seq Scan on pgbench_accounts_55 a_55
+        Filter: (bid = 55)-> Parallel Hash-> Parallel Seq Scan on pgbench_accounts_55 b_55
+ …
+
+ -> Nested Loop-> Parallel Seq Scan on pgbench_accounts_100 a_100
+ Filter: (bid = 55)-> Index Scan using pgbench_accounts_100_pkey on pgbench_accounts_100
+ b_100
+ Planning:
+ Index Cond: (aid = a_100.aid)
+ Buffers: shared hit=1200
+ Planning Time: 12.449 ms
+```
 
 ### Default partition
 use a default partition where all the values that are not reflected in the mapping of the child tables will be inserted. 
