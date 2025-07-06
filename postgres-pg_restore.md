@@ -19,7 +19,7 @@ pg_restore -d target_database /path/to/the/backup.dbbackup
 * `-t` or `--table` to restore only specific tables, 
 * `-n` or `--schema` to restore specific schemas
 * `-l` or `--list`: to view the table of contents of the backup file,
-
+* `-h` or `--host`: podanie ip host wymusza laczenie nie z konta lokalnego linuxa tylko za pomoca user/password
 #### Reorder restore or change to specified objects
 Generate list object in backup
 ```
