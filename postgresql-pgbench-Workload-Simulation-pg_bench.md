@@ -19,6 +19,21 @@ This command simulates 10 clients (`-c 10`), each executing 1,000 transactions (
 *    Latency: Measures the response time for each transaction, helping identify potential delays.
 *    Client-side and server-side performance: Allows you to evaluate both sides of the transaction process.
 
+
+```
+pgbench -i -I g -s 10
+```
+* `-I` init_steps 
+  * d (Drop) 
+  * t (create Tables)
+  * g  or G (Generate data, client-side or server-side)
+  * v (Vacuum)
+  * p (create Primary keys)
+  * f (create Foreign keys) 
+
+
+
+
 #### Using partitioned tables
 
 Initialization:
