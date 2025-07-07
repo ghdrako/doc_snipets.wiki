@@ -4,6 +4,9 @@
 * [blog post about EXCLUDE USING gist... WITH](https://www.cybertec-postgresql.com/en/postgresql-exclude-beyond-unique/) exclusion constraints
 * https://www.cybertec-postgresql.com/en/exclusion-constraints-in-postgresql-and-a-tricky-problem/
 
+
+
+
 Constraints types:
 * CHECK – `prix > 0` 
 * NOT NULL – `id_client NOT NULL` – 
@@ -102,8 +105,24 @@ On the other hand, if you don't use partitioning, and you have no check constrai
 
 
 
-#### Exclusion constraint
-* https://gist.github.com/fphilipe/0a2a3d50a9f3834683bf
+### Exclusion constraint
+* https://gist.github.com/fphilipe/
+
+Whereas a CHECK constraint evaluates an expression based on a single row of the table, an EXCLUDE constraint evaluates a comparison of two rows in the table. Think of it like a generalised UNIQUE constraint: instead of "no two rows can be equal", you can say things like "no two rows overlap", or even "no two rows can be different".
+
+In order to achieve this without checking every possible combination of values, it needs an appropriate index structure which allows it to find possible violations when you insert or update a row. This is what the gist part of the declaration refers to: [a particular type of index](https://www.postgresql.org/docs/current/static/indexes-types.html) which can be used to speed up operations other than equality.
+
+The constraint `EXCLUDE USING gist (c WITH &&)` translates to "no two values of c must overlap each other (more precisely, A.c && B.c must return false or null for all distinct rows A and B), and please use a gist index to monitor this constraint".
+
+
+
+Use Cases for Exclusion Constraints:
+* Avoid overlapping date range : Prevent two bookings from overlapping in time.
+* Enforce geometric constraints: Ensure that geometric figures do not intersect each other.
+* Prevent confliction values in complex data types: For instance, ensuring no two students are assigned the same task.
+
+
+
 
 Exclusion constraints are used to define an expression returning a true/false result and only insert data if you get a false response. A true response will mean that this data already exists, so you can’t insert. A false response will mean the data does not yet exist and you can insert. Common uses for constraint exclusions are adding roles for a user that can only have one role or adding a calendar reservation for someone that already has that time booked.
 
