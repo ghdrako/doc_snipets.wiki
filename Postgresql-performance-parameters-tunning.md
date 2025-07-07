@@ -79,6 +79,7 @@ Hash-based operations are generally more sensitive to memory availability than e
    * maintenance_work_mem
 
 ![obraz](https://github.com/user-attachments/assets/246722fa-d964-4ae2-8350-19b02c03b7ed)
+The optimal way for this would be to perform as many operations as possible in memory and write the final output to disk, thereby reducing the expensive disk I/O operations. So having at least 1 GB of memory for maintenance work is a good starting point.
 
 * Logging
    * log_min_duration_statement
@@ -93,6 +94,8 @@ Hash-based operations are generally more sensitive to memory availability than e
    * wal_buffers
 
 ![obraz](https://github.com/user-attachments/assets/d9edd6f1-34f0-49a3-819c-c959ad794ee6)
+
+ This cannot be less than 64 KB or more than the size of one WAL segment, which is typically 16 MB.
 
    * checkpoint_timeout
 
