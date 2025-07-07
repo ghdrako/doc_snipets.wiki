@@ -3,7 +3,7 @@
 
 
 
-#### Rów estimation
+#### Row estimation
 * https://postgres.fm/episodes/row-estimates
 
 ### default_statistics_target 
