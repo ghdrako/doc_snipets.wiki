@@ -31,6 +31,9 @@
    * max_connections
 
 ![obraz](https://github.com/user-attachments/assets/e0a8375b-7e2b-4039-a5d5-b56b8e19993f)
+```
+max_connections = max(4 * number of CPU cores, 100)
+```
 
    * idle_in_transaction_session_timeout  
 
