@@ -79,6 +79,7 @@ Hash-based operations are generally more sensitive to memory availability than e
    * maintenance_work_mem
 
 ![obraz](https://github.com/user-attachments/assets/246722fa-d964-4ae2-8350-19b02c03b7ed)
+The amount of memory allocated to perform maintenance activities on the database, like creating indexes, altering tables, vacuuming, data loading, etc. Usually, when these operations are being performed, there’s an increase in disk I/O operations, as the changes have to be written to disk. 
 The optimal way for this would be to perform as many operations as possible in memory and write the final output to disk, thereby reducing the expensive disk I/O operations. So having at least 1 GB of memory for maintenance work is a good starting point.
 
 * Logging
