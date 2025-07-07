@@ -1,3 +1,8 @@
+* https://www.postgresql.org/docs/current/runtime-config-query.html#RUNTIME-CONFIG-QUERY
+
+
+
+
 #### Rów estimation
 * https://postgres.fm/episodes/row-estimates
 
