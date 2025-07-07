@@ -1,6 +1,7 @@
 * https://www.postgresql.org/docs/current/runtime-config-query.html#RUNTIME-CONFIG-QUERY
 
-
+#### Disable nested loop
+* https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-ENABLE-NESTLOOP
 
 
 #### Row estimation
