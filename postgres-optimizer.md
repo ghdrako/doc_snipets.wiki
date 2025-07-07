@@ -1,3 +1,4 @@
+* https://github.com/postgres/postgres/blob/master/src/backend/optimizer/README
 * https://www.postgresql.org/docs/current/runtime-config-query.html#RUNTIME-CONFIG-QUERY
 
 #### Disable nested loop
