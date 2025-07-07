@@ -107,6 +107,7 @@ On the other hand, if you don't use partitioning, and you have no check constrai
 
 ### Exclusion constraint
 * https://gist.github.com/fphilipe/
+* https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-CONSTRAINT-EXCLUSION
 
 Whereas a CHECK constraint evaluates an expression based on a single row of the table, an EXCLUDE constraint evaluates a comparison of two rows in the table. Think of it like a generalised UNIQUE constraint: instead of "no two rows can be equal", you can say things like "no two rows overlap", or even "no two rows can be different".
 
