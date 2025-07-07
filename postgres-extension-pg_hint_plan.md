@@ -1,4 +1,5 @@
 * https://github.com/ossc-db/pg_hint_plan
+* https://www.postgresql.fastware.com/postgresql-insider-tun-hint-plan
 
 Query plan hinting is not available in core PostgreSQL but can be added using the widely supported pg_hint_plan extension.
 
