@@ -59,3 +59,10 @@ NoteCompression is only supported for the tar format and compression is CPU boun
 
 You need all the transaction logs (WALs) generated on your system from the beginning of the backup to the end of the backup. PostgreSQL basically takes an inconsistent copy of your data directory and then it uses the transaction log to make it consistent. So, if you do not have the transaction log, it is not a consistent backup, which means you don’t have a valid backup.
 
+#### BACKUP THROTTLING
+By default, pg_basebackup will operate at full speed. This can lead to trouble, because your network connection or your disk might run at peak capacity. The way to fix this problem is by reducing the speed of pg_basebackup in the first place:
+
+```
+ -r, --max-rate=RATE    maximum transfer rate to transfer data directory
+                        (in kB/s, or use suffix 'k' or 'M')
+```
