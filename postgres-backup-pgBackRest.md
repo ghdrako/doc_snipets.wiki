@@ -24,9 +24,11 @@ Both are created thanks to the `-R` parameter.
 ```
 #!/bin/bash
 set -e 
-pg_basebackup -D /backup/$(date +%Y%m%d) -Ft -X fetch-X 
+pg_basebackup -D /backup/$(date +%Y%m%d) -Ft -X fetch
+ 
 ```
-includes required WALs in the backup. "fetch" indicates that WALs are collected at the end of the backup.
+* -X includes required WALs in the backup. 
+* "fetch" indicates that WALs are collected at the end of the backup.
 
 To make this work you need to have replication enabled in the hba file. You should have a line like this:
 ```
@@ -50,3 +52,4 @@ pg_basebackup    can also support compressed backups. It uses standard gzip comp
 NoteCompression is only supported for the tar format and compression is CPU bound.
 
 You need all the transaction logs (WALs) generated on your system from the beginning of the backup to the end of the backup. PostgreSQL basically takes an inconsistent copy of your data directory and then it uses the transaction log to make it consistent. So, if you do not have the transaction log, it is not a consistent backup, which means you don’t have a valid backup.
+
