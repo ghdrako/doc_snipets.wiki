@@ -1,9 +1,3 @@
-* https://pgbackrest.org/
-
-- ma własny protokół transferu plików - wymaga instancji agenta na serwerach
-- odtworzenia się z katalogu - czyli uruchomieniu bazy z katalogu backupu na szybko
-- backup ze standby (wal-e z mastera)
-- backup różnicowy na poziomie blocku
 
 #### basebackup
 make a complete binary copy of a PostgreSQL instance. This command does its job without affecting other clients in the database and can be used both for point-in-time recovery and as the starting point for log shipping or streaming replication standby servers.
