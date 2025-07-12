@@ -1,4 +1,16 @@
 
+When you start pg_basebackup, it will wait for the server to do a checkpoint, and then start to copy the Postgres data directory over. 
+
+We are copying data while it is modified and this will return broken, incomplete and wrong data files.
+The content of the base backup is something like a mixture of the data as it was at the beginning of the base backup and of the data as it was at the end of the base backup. Since there is a transaction log entry for every change, we can always repair any inconsistencies using the PostgreSQL transaction log. In other words: corrupted base backup + WAL = consistent data.
+
+Backup everything it needs for a consistent restore without an external WAL archive.
+
+To make sure that the base backup contains enough WAL to reach at least a consistent state, I recommend adding `--wal-method=stream` when you call `pg_basebackup`. It will open a second stream which fetches the WAL created during the backup. The advantage is that the backup now has everything it needs for a consistent restore without an external WAL archive.
+```
+pg_basebackup -D /target_dir -h master.example.com --checkpoint=fast --wal-method=stream -R
+```
+
 #### basebackup
 make a complete binary copy of a PostgreSQL instance. This command does its job without affecting other clients in the database and can be used both for point-in-time recovery and as the starting point for log shipping or streaming replication standby servers.
 ```
