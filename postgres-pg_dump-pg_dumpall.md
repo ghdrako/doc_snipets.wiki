@@ -1,6 +1,6 @@
 #### Monitoring progres pv
 * https://gist.github.com/kmatt/2783910
-
+https://wiki.postgresql.org/wiki/Automated_Backup_on_Linux.
 
 ### pg_dumpall
 
@@ -29,6 +29,9 @@ postgres -A -t)
 
 ### pg_dump
 * global objects such as roles and tablespaces are **excluded** from the dump
+
+
+
 
 
 `pg_dump` connects to the database and opens a large, **repeatable read transaction** that simply reads all of the data committed before the start of the transaction. Remember, a repeatable read ensures that PostgreSQL creates a consistent snapshot of the data, which does not change throughout  the transactions. In other words, a dump is always consistent—no foreign keys will be violated. The output is a snapshot of data as it was when the dump started. Consistency is a key factor here. It also implies that changes made to the data when the dump is running won’t make it to the backup anymore.
