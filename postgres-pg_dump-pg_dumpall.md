@@ -1,6 +1,8 @@
 #### Monitoring progres pv
 * https://gist.github.com/kmatt/2783910
-https://wiki.postgresql.org/wiki/Automated_Backup_on_Linux.
+
+Script to automatem backup
+* https://wiki.postgresql.org/wiki/Automated_Backup_on_Linux.
 
 ### pg_dumpall
 
