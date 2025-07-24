@@ -1,3 +1,13 @@
+#### Manager urzadzen
+```
+devmgmt.msc
+```
+or 
+1. Otwórz Ustawienia (Windows + I).
+2. Wejdź w System > Informacje.
+3. Kliknij Menedżer urządzeń po prawej stronie (na dole strony).
+
+
 #### Zabicie procesu
 * Wywołanie ekranu zabezpieczeń zdalnie
   * Naciśnij Ctrl + Alt + End (zamiast Ctrl+Alt+Del).
