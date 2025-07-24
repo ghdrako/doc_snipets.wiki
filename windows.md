@@ -7,7 +7,6 @@
 * Zabicie procesu z wiersza poleceń
   * Wpisz tasklist i znajdź PID procesu,:`C:\> tasklist `
   * Wykonaj: `taskkill /F /PID 1234`   Lub po nazwie: `taskkill /F /IM notepad.exe`
-```
 ### Ilosc ramu i cpu
 * https://spece.it/informacje-o-pamieci-ram-w-wierszu-polecen/
 ```
@@ -24,7 +23,7 @@ wmic computersystem get TotalPhysicalMemory
 wmic OS get TotalVisibleMemorySize /Value
 wmic OS get FreePhysicalMemory,FreeVirtualMemory,FreeSpaceInPagingFiles /VALUE
 ```
-cpu
+#### cpu
 ```
 echo %NUMBER_OF_PROCESSORS%
 msinfo32
@@ -33,7 +32,7 @@ wmic cpu get loadpercentage /format:value
 wmic os get freephysicalmemory /format:value
 wmic os get freevirtualmemory /format:value
 ```
-tasklist.exe or pslist.exe from the [sysinternals suite](http://technet.microsoft.com/en-us/sysinternals)
+`tasklist.exe` or `pslist.exe` from the [sysinternals suite](http://technet.microsoft.com/en-us/sysinternals)
 
 ### Sesje
 ```
