@@ -3,8 +3,9 @@ There are 3 types of sort algorithms in PostgreSQL:
 * quicksort
 * top-N heapsort
 
-
-`temp_tablespaces` is a parameter, which allows administrators to control the location of temporary files sent to disk. Using a separate tablespace for temporary files can also help to speed up sorting.
+#### Parameters
+* `temp_tablespaces` is a parameter, which allows administrators to control the location of temporary files sent to disk. Using a separate tablespace for temporary files can also help to speed up sorting.
+* `temp_file_limit` -  By default, this has a value of -1 which means there is no limit on the size of the temp file. Set value to this parameter !!!
 
 
 Disk-Based Storage for Sorting:
@@ -16,7 +17,8 @@ Disk-Based Storage for Sorting:
 
 If you run out of temp file space you could see a PGError that reads something like could not write to temporary file: No space left on device. This will cause the queries in question to fail to execute entirely.
 
-#### How knowing if you’re using temp files 
+#### How knowing if you’re using temp files \
+* In `EXPLAIN ANALYZE`  E.g Sort Method: external merge Disk:
 * By enabling `log_temp_file`s on your database, you will be able to search your Postgres logs for temporary file to see if your queries are using them.
 * Some of the things returned from running `SELECT * FROM pg_stat_database;` is temp_files and temp_bytes, referring respectively to the number of temp files and the number of bytes written to temp files. These numbers however, return an aggregation of all the files created over the lifetime of the database, and do not reflect the current temp file usage. These stats can be reset with select `pg_stat_statements_reset()`
 
