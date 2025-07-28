@@ -142,6 +142,7 @@ The optimal way for this would be to perform as many operations as possible in m
 Tunning
 * https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server
 * https://pgtune.leopard.in.ua
+* https://pgconfigurator.cybertec.at/
 * https://severalnines.com/blog/pgtune-alternatives-clustercontrol-postgresql-configuration/
 Tuning tools
 * [dbForge Studio for PostgreSQL](https://www.devart.com/dbforge/postgresql/studio/query-profiler.html) helps to identify productivity bottlenecks, and provides PostgreSQL performance tuning.
