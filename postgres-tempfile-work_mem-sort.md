@@ -1,3 +1,38 @@
+There are 3 types of sort algorithms in PostgreSQL:
+* external sort Disk
+* quicksort
+* top-N heapsort
+
+
+`temp_tablespaces` is a parameter, which allows administrators to control the location of temporary files sent to disk. Using a separate tablespace for temporary files can also help to speed up sorting.
+
+
+Disk-Based Storage for Sorting:
+* When `work_mem` is insufficient, PostgreSQL uses temporary disk files (not temporary tables) to handle the excess data.
+* The data is divided into manageable chunks that fit into `work_mem`, each chunk is sorted in memory, and the sorted chunks are written to disk.
+* A merge sort is performed on these disk-based sorted chunks to produce the final sorted output.
+
+
+
+If you run out of temp file space you could see a PGError that reads something like could not write to temporary file: No space left on device. This will cause the queries in question to fail to execute entirely.
+
+#### How knowing if you’re using temp files 
+* By enabling `log_temp_file`s on your database, you will be able to search your Postgres logs for temporary file to see if your queries are using them.
+* Some of the things returned from running `SELECT * FROM pg_stat_database;` is temp_files and temp_bytes, referring respectively to the number of temp files and the number of bytes written to temp files. These numbers however, return an aggregation of all the files created over the lifetime of the database, and do not reflect the current temp file usage. These stats can be reset with select `pg_stat_statements_reset()`
+
+```
+SELECT interval '1 millisecond' * total_time AS total_exec_time,
+to_char(calls, 'FM999G999G999G990') AS ncalls,
+total_time / calls AS avg_exec_time_ms,
+interval '1 millisecond' * (blk_read_time + blk_write_time) AS sync_io_time,
+temp_blks_written,
+query AS query
+FROM pg_stat_statements WHERE userid = (SELECT usesysid FROM pg_user WHERE usename = current_user LIMIT 1)
+AND temp_blks_written > 0
+ORDER BY temp_blks_written DESC
+LIMIT 20;
+```
+
 1. Włączenie logowania tworzenia plików tymczasowych
 
 ```
