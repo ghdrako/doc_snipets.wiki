@@ -10,7 +10,7 @@ Name | Description
 `LAG` | Return a value evaluated at the row that is at a specified physical offset row before the current row within the partition.
 `LEAD` | Return a value evaluated at the row that is offset rows after the current row within the partition.
 `NTILE` | Divide rows in a partition as equally as possible and assign each row an integer starting from 1 to theargument value.
-
+`NTH_VALUE` |  Retrieve the value from the nth row in an ordered set within a specified window. This functionality is invaluable when we need to pinpoint specific data points, such as the nth highest value or nth row in a group
 ```
 SELECT ...
 agregation OVER (PARTITION BY <columnes>) 
