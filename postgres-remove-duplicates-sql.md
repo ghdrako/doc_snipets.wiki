@@ -46,6 +46,14 @@ USING duplicates
 WHERE contacts.id = duplicates.id AND duplicates.rownum > 1;
 ```
 
+```
+WITH CTE AS (
+ SELECT *, ROW_NUMBER() OVER (PARTITION BY Email ORDER BY ID) AS rn 
+ FROM Users
+) 
+DELETE FROM CTE WHERE rn > 1;
+```
+
 MySQL
 ```
 WITH duplicates AS (
