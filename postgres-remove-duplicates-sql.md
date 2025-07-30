@@ -39,6 +39,13 @@ Konstrukcja w PostgreSQL, która pozwala usuwać dane z jednej tabeli na podstaw
 PostgreSQL does not support the [DELETE JOIN statement like MySQL](https://www.mysqltutorial.org/mysql-basics/mysql-delete-join/)
 . Instead, it offers the USING clause in the [DELETE](https://neon.com/postgresql/postgresql-tutorial/postgresql-delete) statement that provides similar functionality to the DELETE JOIN.
 
+```
+DELETE FROM table1
+USING table2
+WHERE condition
+RETURNING returning_columns;
+```
+
 
 ```
 WITH duplicates AS (
