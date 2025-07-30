@@ -61,6 +61,8 @@ WHERE contacts.id = duplicates.id AND duplicates.rownum > 1;
 ```
 
 
+#### Delete join using a subquery 
+The` USING` clause is not a part of the SQL standard, meaning that it may not be available in other database systems. To ensure compatibility with various database products use subquery 
 ```
 DELETE FROM Users
 WHERE ID IN (
