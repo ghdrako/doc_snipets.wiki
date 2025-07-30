@@ -45,7 +45,18 @@ DELETE FROM contacts
 USING duplicates
 WHERE contacts.id = duplicates.id AND duplicates.rownum > 1;
 ```
+```
+DELETE FROM Users
+WHERE ID IN (
+  SELECT ID FROM (
+    SELECT ID, ROW_NUMBER() OVER (PARTITION BY Email ORDER BY ID) AS rn
+    FROM Users
+  ) sub
+  WHERE rn > 1
+);
+```
 
+Zapytanie nie zadziala w Postgres bo nie mozna usuwac rekordow z CTE. Moze zadzialac w SQL Server
 ```
 WITH CTE AS (
  SELECT *, ROW_NUMBER() OVER (PARTITION BY Email ORDER BY ID) AS rn 
