@@ -8,6 +8,12 @@ pstree - p
 
 ```
 
+```
+systemctl -t help # show unit types
+systemctl show-unit-files # list all instaled units
+systemctl show-unit # list active units
+```
+
 
 #### Remove service
 * https://superuser.com/questions/513159/how-to-remove-systemd-services
