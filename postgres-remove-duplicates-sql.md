@@ -33,6 +33,12 @@ This simple way of deleting duplicate rows will not work when additional require
 3. The sorted rows within a partition are assigned an incrementing number by the ROW_NUMBER window function.
 4. Any row can be deleted according to the desired number of remaining rows. When e.g. only the last five rows should be kept, any row with a row number greater than five can be deleted.
 
+
+##### DELETE ... USING
+Konstrukcja w PostgreSQL, która pozwala usuwać dane z jednej tabeli na podstawie danych z drugiej (lub z CTE). Działa trochę jak JOIN w DELETE.
+
+
+
 ```
 WITH duplicates AS (
   SELECT id, ROW_NUMBER() OVER(
@@ -45,6 +51,8 @@ DELETE FROM contacts
 USING duplicates
 WHERE contacts.id = duplicates.id AND duplicates.rownum > 1;
 ```
+
+
 ```
 DELETE FROM Users
 WHERE ID IN (
