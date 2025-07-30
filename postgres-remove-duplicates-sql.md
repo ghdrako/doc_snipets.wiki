@@ -36,7 +36,8 @@ This simple way of deleting duplicate rows will not work when additional require
 
 ##### DELETE ... USING
 Konstrukcja w PostgreSQL, która pozwala usuwać dane z jednej tabeli na podstawie danych z drugiej (lub z CTE). Działa trochę jak JOIN w DELETE.
-
+PostgreSQL does not support the [DELETE JOIN statement like MySQL](https://www.mysqltutorial.org/mysql-basics/mysql-delete-join/)
+. Instead, it offers the USING clause in the [DELETE](https://neon.com/postgresql/postgresql-tutorial/postgresql-delete) statement that provides similar functionality to the DELETE JOIN.
 
 
 ```
