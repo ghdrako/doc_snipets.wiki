@@ -2,6 +2,10 @@
 * https://wiki.postgresql.org/wiki/COPY
 * https://postgrespro.com/docs/postgresql/10/libpq-copy
 
+
+W copy i \copy nie mozna ignorowac kolumn trzeba wszystkie zaladowac. Preprocsingiem usunac kolumny ktore nie chcemy lub zaladowc wszystko do tabeli tymczasowej i z  niej wybrac kolumny do odcelowej
+
+
 ```
  [ [ WITH ] 
           [ BINARY ]
@@ -24,7 +28,9 @@
 
 Examples
 ```
-\COPY my_table FROM PROGRAM 'awk -F ''::'' ''{print $1,$2,$3}'' my_file.dat' delimiter ' '
+\COPY my_table FROM PROGRAM 'awk -F ''::'' ''{print $1,$2,$3}'' my_file.dat' delimiter ' 
+
+
 awk -F "::" '{print $1"%"$2"%"$3}' ratings_copy.dat | psql -d db "COPY my_table FROM STDIN"
 ```
 
