@@ -16,6 +16,8 @@
 
 
 ### \copy
+`\COPY` is psql's commands - it can be executed only from psql and it prepares internal environment for a possible read/write from client side streams, and it execute COPY commands.
+
 ```
 \copy { table | ( query ) } { from | to } { 'filename' | PROGRAM 'command' | STDOUT|STDIN  } [ [ with ] ( option [, ...] ) ]
 ```
