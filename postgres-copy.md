@@ -42,6 +42,7 @@ psql -c "\copy sample FROM /home/MyUser/data/TableName.csv WITH (DELIMITER ',')"
 
 
 ## Copy
+The COPY command is executed fully on server side - input/output is related to server side streams. 
 ```
 psql -U postgres -d mydb -c "COPY customers TO 'customers.csv' CSV HEADER;"
 psql -U postgres -d postgres -c "COPY employees FROM 'path/to/employees.csv' CSV HEADER;" 
