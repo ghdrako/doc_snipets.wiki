@@ -55,13 +55,13 @@ SELECT * FROM pg_stat_progress_create_index;
 Etapy
 1. Inicjalizacja procesu
   * Jeśli używana jest opcja `CONCURRENTLY`, proces zostaje przygotowany do minimalizacji blokad na tabeli.
-2. Skanowanie tabeli
+2. Skanowanie tabeli (Scanning heap)
   * Pełne przeszukanie tabeli w celu zebrania danych potrzebnych do budowy struktury indeksu.​
   * W trybie `CONCURRENTLY` wykonywane są dwa skanowania: pierwsze do zebrania danych, drugie do uwzględnienia zmian, które zaszły podczas pierwszego skanowania.
-3. Budowa struktury indeksu
+3. Budowa struktury indeksu (Sorting live tuples dla indeksow B-Tree)
   * Tworzenie struktury indeksu w pamięci na podstawie zebranych danych.​
   * Dla indeksów B-tree, dane są sortowane, a następnie organizowane w strukturę drzewa.
-4. Zapis indeksu na dysku
+4. Zapis indeksu na dysku Building index
   * Zapisanie zbudowanej struktury indeksu na dysku w odpowiednim formacie.​
   * W przypadku indeksów tworzonych z opcją `CONCURRENTLY`, po drugim skanowaniu i uwzględnieniu wszystkich zmian, indeks jest zapisywany na dysku.
 5. Walidacja i aktywacja indeksu
