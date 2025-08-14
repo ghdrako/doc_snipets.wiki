@@ -48,7 +48,10 @@ Example:
 * [Envoy](https://www.envoyproxy.io/)
 
 
-
+* Envoy/Linkerd for service mesh
+* Nginx/HAProxy for edge proxy
+* ATS for caching proxy
+* HAProxy shines in load balancing among different database instances 
            
 * https://www.haskellforall.com/2024/08/firewall-rules-not-as-secure-as-you.html
 * https://www.haskellforall.com/2021/09/forward-and-reverse-proxies-explained.html
