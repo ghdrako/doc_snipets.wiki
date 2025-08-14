@@ -105,6 +105,7 @@ cert = /path/to/your-certificate.pem
 
 
 #### Reverse proxy
+* https://startwithawhy.com/reverseproxy/2024/01/15/ReverseProxy-Deep-Dive.html
 Dostanie sie do srodka z zewnatrz - inbound connections
 
 reverse tunnel which lets you tunnel inbound connections over outbound connections. Most reverse tunnels exploit two properties of TCP connections:
