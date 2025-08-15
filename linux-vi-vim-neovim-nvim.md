@@ -1,3 +1,7 @@
+### nvim
+* https://medium.com/@dinithwalpitagama/a-vim-haters-guide-to-neovim-6f235551689e
+
+### vim
 *  https://www.youtube.com/watch?v=ggSyF1SVFr4
 
 :se number
