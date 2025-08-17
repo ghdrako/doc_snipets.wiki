@@ -1,0 +1,1 @@
+* https://github.com/stripe/pg-schema-diff
