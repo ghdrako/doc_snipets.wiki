@@ -551,3 +551,51 @@ SELECT  ts,
 FROM generate_series('2021-01-01','2021-01-30',INTERVAL '1 day') WITH ORDINALITY AS t(ts, rownum);
 ```      
     
+
+```
+CREATE TABLE page_hits (
+    id SERIAL,
+    site_id INT NOT NULL,
+    ingest_time TIMESTAMPTZ NOT NULL,
+    url TEXT NOT NULL,
+    request_country TEXT,
+    ip_address INET,
+    status_code INT,
+    response_time_msec INT,
+    PRIMARY KEY (id, ingest_time)
+) PARTITION BY RANGE (ingest_time);
+
+-- create a set of partitions for us for the last 30 days.
+DO $$
+DECLARE
+  d DATE;
+BEGIN
+  FOR d IN SELECT generate_series(DATE '2025-04-20', DATE '2025-05-19', INTERVAL '1 day') LOOP
+    EXECUTE format($f$
+      CREATE TABLE IF NOT EXISTS page_hits_%s PARTITION OF page_hits
+      FOR VALUES FROM ('%s') TO ('%s');
+    $f$, to_char(d, 'YYYY_MM_DD'), d, d + INTERVAL '1 day');
+  END LOOP;
+END $$;
+
+-- generate 1000 rows per day for each of our tables
+
+DO $$
+DECLARE
+  d DATE;
+BEGIN
+  FOR d IN
+    SELECT generate_series(DATE '2025-04-20', DATE '2025-05-19', '1 day'::INTERVAL)
+  LOOP
+    INSERT INTO page_hits (site_id, ingest_time, url, request_country, ip_address, status_code, response_time_msec)
+    SELECT
+        (RANDOM() * 30)::INT,
+        d + (i || ' seconds')::INTERVAL,
+        'http://example.com/' || substr(md5(random()::text), 1, 12),
+        (ARRAY['China', 'India', 'Indonesia', 'USA', 'Brazil'])[1 + (random() * 4)::INT],
+        inet '10.0.0.0' + (random() * 1000000)::INT,
+        (ARRAY[200, 200, 200, 404, 500])[1 + (random() * 4)::INT],
+        (random() * 300)::INT
+    FROM generate_series(1, 1000) AS s(i);
+  END LOOP;
+END $$;
