@@ -667,6 +667,12 @@ WHERE indrelid = (
 ```
 UPDATE <TABLE_NAME> SET ...;
 ```
+`OVERRIDING SYSTEM VALUE` pozwala nadpiac wartosc autogenerowana wartoscia z tabeli zrodlowej
+```
+INSERT INTO ebk.rl_incoming_bak
+OVERRIDING SYSTEM VALUE
+SELECT * FROM ebk.rl_incoming;
+```
 3. Reenable all table indexes
 
 UPDATE pg_index
