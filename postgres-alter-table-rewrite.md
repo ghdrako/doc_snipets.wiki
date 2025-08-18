@@ -1,3 +1,4 @@
+* https://dev.to/mongodb/alter-table-add-column-2nlp
 #### Table rewrite
 Every table in Postgres is mapped to one or more physical files in the Postgres data directory. We can see the file for the table with the pg_relation_filenode function. If the output changes, we know that it has been rewritten.
 
