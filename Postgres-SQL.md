@@ -63,6 +63,11 @@ Riley  | electrici
 
 
 ####  IS DISTINCT FROM clause
+`IS DISTINCT FROM` rozni sie od `!=` tym ze jest odporny na null:
+* zwraca TRUE, jeśli wartości są różne, albo jedna jest NULL, a druga nie
+* zwraca FALSE, jeśli wartości są równe albo oba są NULL.
+
+
 The `IS DISTINCT FROM` clause considers `NULL` as a distinct value instead of an unknown one, permitting direct comparisons
 ```
  SELECT name, setting
