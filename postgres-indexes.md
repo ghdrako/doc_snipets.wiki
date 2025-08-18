@@ -650,3 +650,33 @@ If you want to make use of the new feature after upgrading with pg_upgrade, you'
 If you want to retain the old behavior, you can disable deduplication by setting `deduplicate_items = off` on the index.
 
 
+#### Temporarily disable all indexes of a postgresql table
+
+potrzeba uprawnien usera postgres-a
+1. Disable all table indexes
+```
+UPDATE pg_index
+SET indisready=false
+WHERE indrelid = (
+    SELECT oid
+    FROM pg_class
+    WHERE relname='<TABLE_NAME>'
+);
+```
+2.  Run your query
+```
+UPDATE <TABLE_NAME> SET ...;
+```
+3. Reenable all table indexes
+
+UPDATE pg_index
+SET indisready=true
+WHERE indrelid = (
+    SELECT oid
+    FROM pg_class
+    WHERE relname='<TABLE_NAME>'
+);
+4. Reindex table
+
+REINDEX <TABLE_NAME>;
+
