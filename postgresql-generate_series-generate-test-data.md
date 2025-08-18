@@ -551,7 +551,7 @@ SELECT  ts,
 FROM generate_series('2021-01-01','2021-01-30',INTERVAL '1 day') WITH ORDINALITY AS t(ts, rownum);
 ```      
     
-
+#### Fil partitioned table sample data
 ```
 CREATE TABLE page_hits (
     id SERIAL,
