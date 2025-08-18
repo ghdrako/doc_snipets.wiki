@@ -599,3 +599,6 @@ BEGIN
     FROM generate_series(1, 1000) AS s(i);
   END LOOP;
 END $$;
+```
+
+`FROM generate_series(1, 1000) AS s(i);` oznacza aliasowanie outputu jako tabela s i kolumna i czyli mozna sie odwolc do niej s.u
