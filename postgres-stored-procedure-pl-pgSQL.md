@@ -282,9 +282,9 @@ unnest function  is variadic so can take an unlimited number of arguments
 #### RETURN Type
 Return Type | Structure | Usage 
 --- | --- | ---
-returns | Custom record type |  returns a single row with a custom structure 
-returns setOF | Custom record type | returns a set of rows, each of which is a record with a specific structure 
-returns table | Custom table type | returns a set of rows, each of which has columns defined by the table type Out parameters Custom record type | returns a single row with a custom structure
+`returns` | Custom record type |  returns a single row with a custom structure 
+`returns setOF` | Custom record type | returns a set of rows, each of which is a record with a specific structure 
+`returns table` | Custom table type | returns a set of rows, each of which has columns defined by the table type Out parameters Custom record type | returns a single row with a custom structure
 ##### RETURNS TABLE
 ```
 CREATE OR REPLACE FUNCTION <function_name> 
@@ -302,6 +302,57 @@ RETURNS TABLE (id INTEGER, username VARCHAR)
 END;
 $$ LANGUAGE plpgsql;
 SELECT * FROM get_users_return_TABLE();
+```
+
+#### Return SETOF
+```
+CREATE FUNCTION get_persons() RETURNS SETOF person AS $$
+BEGIN
+RETURN QUERY SELECT * FROM person
+RETURN;
+END;
+$$ LANGUAGE 'plpgsql';
+
+\df get_persons
+
+SELECT get_persons();
+```
+
+```
+create function get_len_films(len_from int, len_to int)
+returns int
+language plpgsql
+as
+$$
+declare
+   film_count integer;
+begin
+   select count(*) 
+   into film_count
+   from film
+   where length between len_from and len_to;
+   
+   return film_count;
+end;
+$$;
+
+select get_len_films(40,90);
+
+select get_len_films(
+    len_from => 40, 
+     len_to => 90
+);
+
+select get_len_films(
+    len_from := 40, 
+    len_to := 90
+);
+
+select ver_tempo_filme(40, len_to => 90);  -- dziala najpierw argumenty pozycyjne a potem nazwane
+
+select ver_tempo_filme(len_from => 40, 90); -- nie dziala
+ERROR: positional argument cannot follow named argument
+
 ```
 
 
