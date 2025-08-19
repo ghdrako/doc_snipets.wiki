@@ -163,7 +163,24 @@ CREATE TABLE my_table_bk AS (SELECT *, 1 as my_new_column FROM my_table WHERE fa
 ```
 CREATE TABLE my_table_bk AS (SELECT *, 1 as my_new_column FROM my_table with no data;
 ```
+
 ```
 pg_dump -Ox --schema-only -t myTable myDatabase |
   sed -ne'/^CREATE TABLE/,/);/p' -e's/^NOT NULL//';
+```
+
+Using INHERIT
+```
+CREATE TABLE child_table(
+col_name data_type constraint
+) 
+INHERITS (parent_table);
+
+REATE TABLE child_table()
+INHERITS (parent_table);
+
+CREATE TABLE author_info_copy(
+author_age SMALLINT
+) 
+INHERITS (author_info);
 ```
