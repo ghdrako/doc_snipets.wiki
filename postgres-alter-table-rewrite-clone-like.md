@@ -160,3 +160,10 @@ CREATE TABLE t_new ( LIKE t_test INCLUDING CONSTRAINTS INCLUDING INDEXES EXCLUDI
 ```
 CREATE TABLE my_table_bk AS (SELECT *, 1 as my_new_column FROM my_table WHERE false);
 ```
+```
+CREATE TABLE my_table_bk AS (SELECT *, 1 as my_new_column FROM my_table with no data;
+```
+```
+pg_dump -Ox --schema-only -t myTable myDatabase |
+  sed -ne'/^CREATE TABLE/,/);/p' -e's/^NOT NULL//';
+```
