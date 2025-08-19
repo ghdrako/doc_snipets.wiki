@@ -91,3 +91,70 @@ SELECT
 FROM pg_stat_progress_alter_table;
 ```
 
+#### Cloning table
+```
+CREATE TABLE nowa_tabela (LIKE stara_tabela); -- Kopiowanie tylko struktury (bez danych) , nie kopiuje indeksów, kluczy, sekwencji
+CREATE TABLE nowa_tabela (LIKE stara_tabela INCLUDING ALL); -- Kopiowanie tylko struktury (bez danych) , kopiuje indeksy, klucze, sekwencje
+CREATE TABLE nowa_tabela AS TABLE stara_tabela; -- same struktury
+CREATE TABLE nowa_tabela AS SELECT * FROM stara_tabela WHERE id < 1000; -- struktury z danymi
+```
+Klonowane z dopasowaniem sekwencji
+```
+CREATE TABLE nowa_tabela (LIKE stara_tabela INCLUDING ALL);
+
+INSERT INTO nowa_tabela SELECT * FROM stara_tabela;
+
+-- Dopasowanie sekwencji do ostatniego ID
+SELECT setval(pg_get_serial_sequence('nowa_tabela', 'id'),
+              COALESCE(MAX(id), 1), true)
+FROM nowa_tabela;
+```
+
+Klonowanie struktury z dodatkowymi polami
+```
+CREATE TABLE users_history (
+  LIKE users,
+  modified_at timestamptz NOT NULL,
+  change_type text NOT NULL
+);
+```
+By default, `LIKE` only copies over column names and types. By specifying the optional setting `INCLUDING <x>`, you can also copy over specified properties:
+```
+-- Copy over everything mentioned below
+CREATE TABLE users_history (LIKE users INCLUDING ALL);
+ 
+-- Copy over comments
+CREATE TABLE users_history (LIKE users INCLUDING COMMENTS);
+ 
+-- Copy over the compression method of the columns
+CREATE TABLE users_history (LIKE users INCLUDING COMPRESSION);
+-- Copy over CHECK constraints
+CREATE TABLE users_history (LIKE users INCLUDING CONSTRAINTS);
+ 
+-- Copy over column defaults
+CREATE TABLE users_history (LIKE users INCLUDING DEFAULTS);
+ 
+-- Copy over generation expressions of copied columns
+CREATE TABLE users_history (LIKE users INCLUDING GENERATED);
+ 
+-- Copy over identity specifications of copied columns
+CREATE TABLE users_history (LIKE users INCLUDING IDENTITY);
+ 
+-- Copy over indexes, as well as primary key, unique, and exclude constraints
+CREATE TABLE users_history (LIKE users INCLUDING INDEXES);
+ 
+-- Copy over extended statistics
+CREATE TABLE users_history (LIKE users INCLUDING STATISTICS);
+ 
+-- Copy over storage settings
+CREATE TABLE users_history (LIKE users INCLUDING STORAGE);
+```
+You can also specify `EXCLUDING <x>` to exclude certain properties. This is most useful when used in conjunction with `INCLUDING ALL`
+```
+-- Copy over everything, except for indexes and
+-- primary key + unique + exclude constraints
+CREATE TABLE users_history (LIKE users INCLUDING ALL EXCLUDING INDEXES);
+
+CREATE TABLE t_new ( LIKE t_test INCLUDING CONSTRAINTS INCLUDING INDEXES EXCLUDING DEFAULTS);
+```
+
