@@ -92,6 +92,8 @@ FROM pg_stat_progress_alter_table;
 ```
 
 #### Cloning table
+* https://www.postgresql.org/docs/current/sql-createtable.html
+
 ```
 CREATE TABLE nowa_tabela (LIKE stara_tabela); -- Kopiowanie tylko struktury (bez danych) , nie kopiuje indeksów, kluczy, sekwencji
 CREATE TABLE nowa_tabela (LIKE stara_tabela INCLUDING ALL); -- Kopiowanie tylko struktury (bez danych) , kopiuje indeksy, klucze, sekwencje
