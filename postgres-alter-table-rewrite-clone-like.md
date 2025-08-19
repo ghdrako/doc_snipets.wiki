@@ -165,9 +165,32 @@ CREATE TABLE my_table_bk AS (SELECT *, 1 as my_new_column FROM my_table with no 
 ```
 
 ```
+select * into newtable from oldtable;
+```
+
+
+
+Copy table struct with remove not null constraints
+```
 pg_dump -Ox --schema-only -t myTable myDatabase |
   sed -ne'/^CREATE TABLE/,/);/p' -e's/^NOT NULL//';
 ```
+```
+pg_dump dbname -s -t table_to_clone > /tmp/temp.sql
+
+psql:
+
+begin work;
+\i /tmp/temp.sql
+-- verify
+commit
+```
+
+```
+pg_dump -s -t old databases | sed 's/old/new/g' | psql
+```
+
+
 
 Using INHERIT
 ```
