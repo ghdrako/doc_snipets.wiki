@@ -6,8 +6,23 @@ Script to automatem backup
 
 ### pg_dumpall
 
+pg_dumpall backs up all databases in a PostgreSQL cluster, including global objects like roles and tablespaces.
+
+The output of pg_dumpall is a plain-text script containing SQL commands that can be fed into [psql](https://www.postgresql.org/docs/current/app-psql.html) to recreate all the databases and their contents. Under the hood, pg_dumpall achieves this by internally calling pg_dump for each individual database in the cluster.
+
+
+```
+pg_dumpall -U admin --data-only -f all_databases_data.sql
+pg_dumpall -U admin --schema-only -f all_databases_schema.sql
+```
+
+
+
 The key difference between pg_dump and pg_dumpall is that pg_dumpall includes cluster-level objects like user roles and permissions while pg_dump focuses on a single database. 
 
+
+
+#### g, -globals-only: Dump only global objects (roles and tablespaces), no databases
 Generally need to run `pg_dump` on each database individually, plus `pg_dumpall -g` to save all of your globals, plus back up any configuration files like pg_hba.conf or postgresql.conf that aren't saved by either pg_dump or by pg_dumpall.
 
 Users live at the instance level. If you create a normal database dump, you will get all of the permissions, but you won’t get all of the CREATE 
