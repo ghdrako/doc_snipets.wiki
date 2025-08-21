@@ -47,10 +47,6 @@ postgres -A -t)
 ### pg_dump
 * global objects such as roles and tablespaces are **excluded** from the dump
 
-
-
-
-
 `pg_dump` connects to the database and opens a large, **repeatable read transaction** that simply reads all of the data committed before the start of the transaction. Remember, a repeatable read ensures that PostgreSQL creates a consistent snapshot of the data, which does not change throughout  the transactions. In other words, a dump is always consistent—no foreign keys will be violated. The output is a snapshot of data as it was when the dump started. Consistency is a key factor here. It also implies that changes made to the data when the dump is running won’t make it to the backup anymore.
 
 A dump simply reads everything—therefore, there are no separate permissions to be able to dump something. As long as you can read it, you can back it up.
@@ -69,6 +65,29 @@ pg_dump -Fc | gzip -9 -c > dumpfile.gz
 ```
 
 * [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html)
+
+Dump only selected schemas 
+```
+pg_dump -U admin -d company -n 'p*' -f company_backup.sql
+pg_dump -U admin -d company -n 'schema1' -n 'schema2' -f company_backup.sql
+```
+Exclude Specific Tables -T
+```
+pg_dump -U admin -d company -T logs -f company_backup.sql
+```
+Select tables
+```
+pg_dump -U admin -d company -t '*order*' -f company_backup.sql
+```
+Keep in mind that `-n` and `-N` flags have no effect when specifying a `-t` option.
+
+Dump remote database using SSH tunnel
+```
+ssh user@remote_host "pg_dump -U admin -d company" > company_backup.sql
+```
+
+
+
 
 Creating logical backups of your PostgreSQL database
 
