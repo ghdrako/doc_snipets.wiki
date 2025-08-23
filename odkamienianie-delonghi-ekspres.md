@@ -1,10 +1,10 @@
-Jesli po walczeniu przycisk pary migota to znaczy ze ekspres wymaga odkamienienia. To jest raz na 2-3 miesiace powinno sie odkamieniac.
+Jeśli po walczeniu przycisk pary migotał to znaczy ze ekspres wymaga odkamienienia. To jest raz na 2-3 miesiące powinno się odkamieniać.
 
 
-1. Nalac odkamieniacz wod 1:5 do max
-2. Wajcha srebrna do siebie i naciskamy pare 10s az po koleji wszystkie przyciski zaczna migac
-3. Wajcha do typlu
-4. Nacisnac przycisk pary
-5. Zaczyna sie odkamienianie - wajcha raz do siebie raz do tylu aby przeplukiwac rozne czesci
-6. Jak sie skonczy nalac wode i nacisna przycisk pary aby przeplukac
-7. Powtarxamy 2-3 razy
+1. Nalać odkamieniacz wod 1:5 do max
+2. Wajcha srebrna do siebie i naciskamy przycisk pary ok 10s aż po koleji wszystkie przyciski zaczyna migać
+3. Wajcha do tyłu
+4. Nacisnąć przycisk pary
+5. Zaczyna się odkamienianie - wajcha raz do siebie raz do tylu aby przepłukiwać rożne części
+6. Jak się skończy wyjąc pojemnik umyć woda i nalać wodę i nacisnac przycisk pary aby przepłukać
+7. Powtarzamy 2-3 razy
