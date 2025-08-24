@@ -6,3 +6,17 @@ Modin to narzędzie zaprojektowane w celu przyspieszenia operacji na danych w Py
 [boringowl.io](https://boringowl.io/blog/czym-jest-modin-i-jak-moze-przyspieszyc-prace-z-pythonem?utm_source=chatgpt.com)
 
 W przeciwieństwie do Modin, Polars to inna biblioteka do analizy danych, która oferuje wysoką wydajność, ale posiada własne API, różniące się od pandas. Oznacza to, że migracja do Polars wymagałaby przepisania istniejącego kodu.
+
+
+DataFrame
+* Two-dimensional data structure.
+* Heterogeneous data (columns can have different data types).
+* Indexed by both row and column labels.
+* Supports advanced operations like filtering, grouping, and merging.
+```
+ data = {'Name': ['Alice', 'Bob', 'Charlie'],
+         'Age': [25, 30, 35], 
+         'City': ['New York', 'Los Angeles', 'Chicago']}
+ df = pd.DataFrame(data)
+ print(df)
+```
