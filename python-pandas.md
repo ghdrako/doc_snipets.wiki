@@ -20,3 +20,19 @@ DataFrame
  df = pd.DataFrame(data)
  print(df)
 ```
+
+#### Reading Data
+*  CSV Files
+```
+ df = pd.read_csv('data.csv')
+```
+* Excel Files
+```
+ df = pd.read_excel('data.xlsx', sheet_name='Sheet1')
+```
+* SQL Databases
+```
+ import sqlite3
+ conn = sqlite3.connect('database.db')
+ df = pd.read_sql('SELECT * FROM table_name', conn)
+```
