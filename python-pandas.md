@@ -21,18 +21,27 @@ DataFrame
  print(df)
 ```
 
-#### Reading Data
+#### Reading and Writing Data
 *  CSV Files
 ```
  df = pd.read_csv('data.csv')
 ```
+```
+ df.to_csv('output.csv', index=False)
+```
 * Excel Files
 ```
  df = pd.read_excel('data.xlsx', sheet_name='Sheet1')
+```
+```
+ df.to_excel('output.xlsx', sheet_name='Sheet1')
 ```
 * SQL Databases
 ```
  import sqlite3
  conn = sqlite3.connect('database.db')
  df = pd.read_sql('SELECT * FROM table_name', conn)
+```
+```
+ df.to_sql('table_name', conn, if_exists='replace', index=False)
 ```
