@@ -4,6 +4,7 @@
 * https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13
 * https://oauth2simplified.com/
 * https://infosec.mozilla.org/guidelines/iam/openid_connect.html
+* https://www.stevetecharc.com/blog-posts/understanding-oauth-web-server-flow-a-beer-garden-analogy
 
 * https://github.com/lastlogin-io/obligator?tab=readme-ov-file#comparison-is-the-thief-of-joy
 
