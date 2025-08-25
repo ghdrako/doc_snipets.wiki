@@ -264,6 +264,14 @@ PostgreSQL provides you with two temporal [data types](https://www.postgresqltut
 * timestamp: a timestamp without timezone one.
 * timestamptz: timestamp with a timezone.
 
+timestamptz nie jest pełnoprawnym „timestamp with time zone” tak jak w oracle i nie nadaje się do przyszłych dat, jeśli potrzebujesz zachować reguły strefowe. Trzeba dodatkowej kolumny na strefę. Utrata strefy przy zapisie powoduje ze timestamptz nie nadaje się do przechowywania „planowanych lokalnych czasów”
+
+timestamp without time zone ma dokładnie ten sam format binarny jak timestampz. Roznica jest przy parserze wejsciowym i wyjsciowym. 
+* przy zapisie: Jeśli podasz `2025-03-01 00:00:00 America/New_York`, Postgres weźmie reguły strefy (`tzdata`), przeliczy ten moment na "mikrosekundy od epoki UTC" i zapisze wynik. Oryginalna informacja o nazwie strefy i jej regułach zostaje utracona.
+* przy odczycie: Przy SELECT Postgres używa TimeZone sesji, by wyświetlić z powrotem w lokalnym czasie (chyba że użyjesz AT TIME ZONE). Zawsze można „sformatować” wartość na inną strefę, bo wewnętrznie to instant.
+
+
+
 PostgreSQL stores the timestamptz in UTC value. 
 * When you insert a value into a timestamptz column, PostgreSQL converts the timestamptz value into a UTC value and stores the UTC value in the table.
 * When you query timestamptz from the database, PostgreSQL converts the UTC value back to the time value of the timezone set by the database server, the user, or the current database connection.
