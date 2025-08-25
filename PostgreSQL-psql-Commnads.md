@@ -42,6 +42,7 @@ Description | Meta-Command
 `\e` | Edit command in your own editor
 `\a` | Switch from aligned to non-aligned column output
 `\H` | Switch the output to HTML format
+`watch  <numsec>` | repeats the previous command at the specified interval
 `\q` | Exit psql shell
 
 <!--EndFragment-->
@@ -52,6 +53,39 @@ Description | Meta-Command
 <!--EndFragment-->
 </body>
 </html>
+
+##### watch
+```
+tom=# select count(*);
+  count 
+--------
+    726
+(726 rows)
+
+tom=# \watch 5
+Mon Nov 16 13:50:36 2020 (every 2s)
+
+  count 
+--------
+    726
+(726 rows)
+
+Mon Nov 16 13:50:38 2020 (every 2s)
+
+  count 
+--------
+    726
+(726 rows)
+
+Mon Nov 16 13:50:40 2020 (every 2s)
+
+  count 
+--------
+    726
+(726 rows)
+```
+
+
 
 ### ECHO_HIDDEN option
 turn on the `ECHO_HIDDEN` option in psql to see the queries used to retrieve information from system catalogs when you use meta-commands (\d, \dt, \dn, etc).
