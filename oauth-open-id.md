@@ -3,6 +3,7 @@
 * https://datatracker.ietf.org/doc/html/rfc9700
 * https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13
 * https://oauth2simplified.com/
+* https://infosec.mozilla.org/guidelines/iam/openid_connect.html
 
 * https://github.com/lastlogin-io/obligator?tab=readme-ov-file#comparison-is-the-thief-of-joy
 
