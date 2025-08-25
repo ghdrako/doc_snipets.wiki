@@ -1,5 +1,8 @@
 * https://www.ducktyped.org/p/an-illustrated-guide-to-oauth
-
+* https://speakerdeck.com/caseysoftware/the-many-layers-of-oauth-2024
+* https://datatracker.ietf.org/doc/html/rfc9700
+* https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13
+* https://oauth2simplified.com/
 
 * https://github.com/lastlogin-io/obligator?tab=readme-ov-file#comparison-is-the-thief-of-joy
 
