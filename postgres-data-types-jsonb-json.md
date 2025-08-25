@@ -70,6 +70,17 @@ INSERT INTO products (..., attributes) VALUES (..., '{ "tags":[2] }');
 
 ```
 #### JSON use cases
+
+👉 Złota zasada: JSONB to świetne uzupełnienie relacyjnego modelu, ale słaby zamiennik.
+
+* Logi i surowe odpowiedzi API - np. na potrzeby audytowe
+* Dane przejściowe / pół-tymczasowe np. stan sesji, konfiguracje, cache, feature flags.
+* Pola dodatkowe od użytkowników (extensible fields) 
+* Modelowanie struktur złożonych / sum types. SQL nie wspiera typów wariantowych (np. event może być Meeting | Task | Reminder).
+* Prototypowanie / szybki start - JSONB może być „tymczasową protezą” do czasu ustabilizowania modelu.
+
+
+
 * Storing Flexible Schema Data - For example, a survey application that collects answers from users could store the answers in JSON format,
 * Storing Metadata - For example, an image gallery application could store metadata for each image in JSON format
 ```
