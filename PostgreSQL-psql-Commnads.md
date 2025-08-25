@@ -45,14 +45,6 @@ Description | Meta-Command
 `watch  <numsec>` | repeats the previous command at the specified interval
 `\q` | Exit psql shell
 
-<!--EndFragment-->
-</body>
-</html>
-
-
-<!--EndFragment-->
-</body>
-</html>
 
 ##### watch
 ```
