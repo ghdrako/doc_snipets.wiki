@@ -1,3 +1,6 @@
+* https://www.ducktyped.org/p/an-illustrated-guide-to-oauth
+
+
 * https://github.com/lastlogin-io/obligator?tab=readme-ov-file#comparison-is-the-thief-of-joy
 
 #### Kyecloak
