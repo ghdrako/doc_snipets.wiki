@@ -1,5 +1,5 @@
 * https://dev.to/mongodb/alter-table-add-column-2nlp
-#### Table rewrite - jak zweryfikowac czy alter spowoduje prepisanie tabeli czy nie
+#### Table rewrite - jak zweryfikowac czy alter spowoduje przepisanie tabeli czy nie
 Every table in Postgres is mapped to one or more physical files in the Postgres data directory. We can see the file for the table with the pg_relation_filenode function. If the output changes, we know that it has been rewritten.
 
 ```
@@ -201,7 +201,7 @@ col_name data_type constraint
 ) 
 INHERITS (parent_table);
 
-REATE TABLE child_table()
+CREATE TABLE child_table()
 INHERITS (parent_table);
 
 CREATE TABLE author_info_copy(
