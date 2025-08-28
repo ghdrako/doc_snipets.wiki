@@ -72,7 +72,7 @@ These operations are fast because:
 
 #### Monitoring ALTER Progress
 * Using pg_stat_progress_alter_table (PostgreSQL 13+)
-```
+
 Monitoring ALTER Progress
 Using pg_stat_progress_alter_table (PostgreSQL 13+)
 ```
