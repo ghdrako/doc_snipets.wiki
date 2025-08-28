@@ -70,6 +70,21 @@ These operations are fast because:
 * Renames only change metadata
 
 
+#### ALTER
+```
+ALTER TABLE table_name ALTER COLUMN column_name TYPE new_data_type;
+ALTER TABLE users ALTER COLUMN age TYPE TEXT USING age::TEXT; -- change data type with data conversion if needed
+ALTER TABLE table_name ALTER COLUMN column_name SET DEFAULT default_value;
+ALTER TABLE table_name ALTER COLUMN column_name DROP DEFAULT;
+ALTER TABLE table_name ALTER COLUMN column_name SET NOT NULL;
+ALTER TABLE table_name ALTER COLUMN column_name DROP NOT NULL;
+ALTER TABLE old_table_name RENAME TO new_table_name;
+
+ALTER TABLE users
+ALTER COLUMN username SET NOT NULL,
+ALTER COLUMN username TYPE VARCHAR(100),
+ALTER COLUMN username SET DEFAULT 'guest';
+```
 #### Monitoring ALTER Progress
 * Using pg_stat_progress_alter_table (PostgreSQL 13+)
 
