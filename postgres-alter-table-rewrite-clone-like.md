@@ -74,6 +74,7 @@ These operations are fast because:
 ```
 ALTER TABLE table_name ALTER COLUMN column_name TYPE new_data_type;
 ALTER TABLE users ALTER COLUMN age TYPE TEXT USING age::TEXT; -- change data type with data conversion if needed
+ALTER TABLE ohio.cust_address ALTER COLUMN country_ocd TYPE char(3) USING country_ocd::char(3); -- from TEXT type need conversion
 ALTER TABLE table_name ALTER COLUMN column_name SET DEFAULT default_value;
 ALTER TABLE table_name ALTER COLUMN column_name DROP DEFAULT;
 ALTER TABLE table_name ALTER COLUMN column_name SET NOT NULL;
