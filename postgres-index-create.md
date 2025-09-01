@@ -15,12 +15,16 @@
 Most operations have to do some sorting or memory allocation of some kind. The administrative ones, such as the `CREATE INDEX` clause, don’t rely on the `work_mem` variable and use the `maintenance_work_mem` variable instead.
 
 ```
-SET maintenance_work_mem = '40GB'; -- zwiekszenie pamięć dostępną do budowy indeksów, co przyspieszy operację i pozwoli uniknąć problemów z pamięcią.
+SET maintenance_work_mem = '10GB'; -- zwiekszenie pamięć dostępną do budowy indeksów, co przyspieszy operację i pozwoli uniknąć problemów z pamięcią.
 --SET work_mem = '1GB'; -- więcej pamięci na operacje sortowania przy selectach - nie jest uzywana przy budowie indeksow
 
 SHOW maintenance_work_mem;
 SELECT current_setting('maintenance_work_mem');
 SELECT name, setting, unit, context, source FROM pg_settings WHERE name = 'maintenance_work_mem';
+
+
+set max_parallel_maintenance_workers = 16;
+ SHOW max_parallel_maintenance_workers;
 
 ```
  PostgreSQL 11+ - build btree indexes in parallel, which can dramatically speed up the indexing of large tables.
