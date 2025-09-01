@@ -17,6 +17,11 @@ Most operations have to do some sorting or memory allocation of some kind. The a
 ```
 SET maintenance_work_mem = '40GB'; -- zwiekszenie pamięć dostępną do budowy indeksów, co przyspieszy operację i pozwoli uniknąć problemów z pamięcią.
 --SET work_mem = '1GB'; -- więcej pamięci na operacje sortowania przy selectach - nie jest uzywana przy budowie indeksow
+
+SHOW maintenance_work_mem;
+SELECT current_setting('maintenance_work_mem');
+SELECT name, setting, unit, context, source FROM pg_settings WHERE name = 'maintenance_work_mem';
+
 ```
  PostgreSQL 11+ - build btree indexes in parallel, which can dramatically speed up the indexing of large tables.
 ```
