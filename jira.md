@@ -34,7 +34,7 @@ priority in (Blocker, Critical)
 assignee is EMPTY and created < -1d  # issues are unassigned and have not been updated in the last day
 ```
 #### Export przestrzeni do pdf-a
-Lewy dolny rog na przetstzrni
+* Lewy dolny rog na przetstzrni \code space lub 
 <img width="300" height="141" alt="obraz" src="https://github.com/user-attachments/assets/30cfa946-91be-4e9d-97cc-02c74788bd15" />
 tam powinien być link Space tools (lub w polskiej wersji np. „Narzędzia przestrzeni”).
 
