@@ -54,7 +54,7 @@ Auth method | Description
 ----------- | -------------
 trust | Allow the connection unrestrictedly. Using this, there is no need for a password or other authentication.** Not use to authenticate external users!!!!!**
 reject | Reject the connection unconditionally. Using it, there won’t be anyauthentication requirement, and the connection request is immediately rejected. It is helpful to filter out a host or an IP address range.
-scram-sha-256 | This performs a SCRAM-SHA-256 challenge-response authentication that prevents password sniffing and supports storing the password on the server in a cryptographically hashed form that is considered very secure. Currently, it is the most secure method, but some old client libraries don’t support it.
+*scram-sha-256* | This performs a SCRAM-SHA-256 challenge-response authentication that prevents password sniffing and supports storing the password on the server in a cryptographically hashed form that is considered very secure. *Currently, it is the most secure method, but some old client libraries don’t support it.*
 md5 | It uses a challenge-response mechanism that prevents password sniffing and doesn’t store the passwords on the server in plain text. However, it doesn’t protect if an attacker steals the password hash. If md5 is set, but the password was encrypted for SCRAM, then SCRAM-based authentication is used.
 password | This method sends the password in clear text, so it is vulnerable to sniffing attacks. It should be avoided unless the connection is protected using SSL.
 gss | Uses GSSAPI to authenticate the user; it is only available when using TCP/IP connections.
