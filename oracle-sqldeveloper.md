@@ -1,3 +1,7 @@
+#### Wlaczenie numerowania lini w edytorze
+* Otwórz ustawienia: Narzędzia (Tools) → Preferencje (Preferences)
+* Przejdź do edytora kodu: Code Editor → Line Gutter
+* Zaznacz opcję: Show Line Numbers (Pokaż numery linii)
 
 #### Dozyskanie hasel
 * https://abskmj.github.io/sqldev-pw-decryptor/
