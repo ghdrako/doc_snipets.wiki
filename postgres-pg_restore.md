@@ -21,6 +21,12 @@ Pg_restore -U postgres -d dvdrental < /var/lib/postgresql/backup/dvdrental.dump
 pg_dump -d dvdrental -U postgres > /var/lib/postgresql/backup/dvdrental.sql       # dump in sql format
 psql -U postgres -d dvdrental < /var/lib/postgresql/backup/dvdrental.sql
 ```
+
+```
+# restoring dingle table
+pg_dump -d dvdrental -t actor > /var/lib/postgresql/backup/actor.sql
+psql -U postgres -d dvdrental -t actor < /var/lib/postgresql/backup/actor.sql
+```
 #### Restore to existing database
 In example with change collation
 ```
