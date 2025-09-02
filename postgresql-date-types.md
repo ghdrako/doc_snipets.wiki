@@ -27,7 +27,7 @@ select date '2010-02-20';
 select timestamp '2024-10-01 00:00:00';
 seletc time '13:12:10';
 ```
-#### Cast - postgresql only
+#### `Cast` - postgresql only
 ```
 select '2010-02-20'::date;
 select '2024-10-01 00:00:00'::timestamp;
