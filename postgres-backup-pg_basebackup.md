@@ -1,3 +1,26 @@
+It is designed to perform consistent online backups of the file system. These consistent backups are essential for setting up a secondary/slave server during streaming replication and for point-in-time recovery. pg_basebackup is employed to back up the entire cluster. It does not support backing up individual databases or database objects. The backups created by pg_basebackup can be in tar or plain text formats. Using tar and compressed formats is beneficial for minimizing the disk space required to back up and store the data directory, tablespaces, and WAL segments.
+
+Steps to perform a successful base backup:
+1. Create a backup directory and an archive location. `mkdir -pv /pgbackup/archivedir` as postgres user
+2. Set up continuous WAL archiving. 
+  * find postgresql.conf location `ps -ef | grep postgres` or prom psql:`show config_file;`
+  * change in postgresql.conf 
+```
+archive_mode = on 
+archive_command = 'cp %p /pgbackup/archivedir/%f'
+wal_level = replica
+max_wal_sender = 3
+```
+  * `cd /pgbackup/archivedir`
+  * `select pg_switch_wal();`
+
+3. Execute the base backup.
+```
+pg_basebackup -Ft -p5432 -v -D /pgbackup/basebackup
+```
+
+
+
 
 When you start pg_basebackup, it will wait for the server to do a checkpoint, and then start to copy the Postgres data directory over. 
 
