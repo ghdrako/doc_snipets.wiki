@@ -64,8 +64,7 @@ peer | This one gets the operating system user name for the client from the kern
 pam | This method performs the user authentication via the Pluggable Authentication Modules (PAM) service from the operating system.
 ldap | Authenticates by using a Lightweight Directory Access Protocol or LDAP external server.
 radius | Authenticates by using a Remote Authentication Dial-In User Service or RADIUS external server.
-cert | Authenticates by using SSL client certificates, the server and the client have to interchange valid certificates. Only available when SSL
-connections type is used.
+cert | Authenticates by using SSL client certificates, the server and the client have to interchange valid certificates. Only available when SSL connections type is used.
 bsd | This method uses the BSD service from the operating system to perform the authentication.
 #### [Options]
 Some authentication methods accept these
