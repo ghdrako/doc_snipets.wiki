@@ -17,6 +17,11 @@ A query has three basic parts: fields, operators, and values.
 * Value – Values are the actual data in the query. They are usually the item for which we are looking.
 * [Keyword](https://confluence.atlassian.com/jira064/advanced-searching-720416661.html#AdvancedSearching-keywordkeywordsKeywordsReference) – Keywords are specific words in the language that have special meaning. In this post we will be focused on AND and OR.
 
+
+Zgloszenia ktore sa przypisane do mnie
+```
+assignee = currentUser() ORDER BY updated DESC
+```
 ```
 assignee = currentUser()
 assignee=captainjoe
