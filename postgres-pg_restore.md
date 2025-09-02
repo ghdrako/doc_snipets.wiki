@@ -5,6 +5,22 @@
 
 **pg_restore** is a PostgreSQL utility that restores a backup file created by pg_dump or a similar tool. It reads the SQL statements from the backup file and applies them to a new or existing database, creating a copy of the original database. pg_restore can be used to restore the entire database, specific tables or schemas, or even individual records.
 
+```
+# -Ft - dump in tar format
+pg_dump -d dbname -U user_name -Ft> /path_to_backup/fileName.tar
+pg_restore -U userName -d databaseName < /path_to_backup/fileName.tar
+```
+```
+pg_dump dbname | gzip > /path_to_backup_location/filename.gz
+```
+```
+pg_dump -Fc -d dvdrental -U postgres > /var/lib/postgresql/backup/dvdrental.dump  # dump in dump format
+Pg_restore -U postgres -d dvdrental < /var/lib/postgresql/backup/dvdrental.dump
+```
+```
+pg_dump -d dvdrental -U postgres > /var/lib/postgresql/backup/dvdrental.sql       # dump in sql format
+psql -U postgres -d dvdrental < /var/lib/postgresql/backup/dvdrental.sql
+```
 #### Restore to existing database
 In example with change collation
 ```
