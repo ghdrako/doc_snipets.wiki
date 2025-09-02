@@ -59,8 +59,7 @@ md5 | It uses a challenge-response mechanism that prevents password sniffing and
 password | This method sends the password in clear text, so it is vulnerable to sniffing attacks. It should be avoided unless the connection is protected using SSL.
 gss | Uses GSSAPI to authenticate the user; it is only available when using TCP/IP connections.
 sspi | It uses SSPI, the full form is Security Support Provider Interface, to perform the user authentication. This option only applies to systems running Windows.
-ident | Operates by obtaining the operating system user name for the client from an external ident server and using it as the database user. A user
-name mapping (see next section pg_ident.conf) can be used in conjunction optionally. This method only is available in TCP/IP connections.
+ident | Operates by obtaining the operating system user name for the client from an external ident server and using it as the database user. A user name mapping (see next section pg_ident.conf) can be used in conjunction optionally. This method only is available in TCP/IP connections.
 peer | This one gets the operating system user name for the client from the kernel and verifies if matches with the database user. This is only available for local connections.
 pam | This method performs the user authentication via the Pluggable Authentication Modules (PAM) service from the operating system.
 ldap | Authenticates by using a Lightweight Directory Access Protocol or LDAP external server.
