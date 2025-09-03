@@ -42,6 +42,34 @@ method such as btree, hash, gist, spgist, gin, and brin. PostgreSQL uses btree b
 two choices:
 * Use the REINDEX command (not suggested);
 * Drop the index and try to re-build it again (suggested).
+
+Several scenarios may necessitate the use of the REINDEX command. For
+instance, if an index becomes corrupted due to a system failure or application
+error, rebuilding the index ensures its proper functioning and improves query
+performance. Additionally, if an index contains many empty or nearly empty
+pages, it can slow down query processing due to increased disk I/O. Rebuilding
+the index with the REINDEX command consolidates these empty pages,
+thereby enhancing overall database performance.
+
+Another scenario involves changing a storage parameter for an index. For
+example, increasing the fill factor of an index to reduce fragmentation and
+boost performance. In such cases, the REINDEX command rebuilds the index
+with the new storage parameter, ensuring it is optimized for the current
+database configuration.
+
+* Recreate a single index:`REINDEX INDEX index_name;`
+* Recreate all indexes in a table:`REINDEX TABLE table_name;`
+* Recreate all indexes in a schema:`REINDEX SCHEMA public;`
+* Recreate all indexes in a database:`REINDEX DATABASE postgres;`
+* Recreate all indexes on system catalogs in a database:`REINDEX SYSTEM postgres;`
+
+
+
+
+
+
+
+
 #### Index types
 * [Multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) Index that includes multiple columns in the definition
 ```
