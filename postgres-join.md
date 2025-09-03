@@ -62,5 +62,16 @@ The problem here is that all of the values have to be hashed and stored somewher
 ```
 enable_parallel_hash = [on|off]
 ```
+```
+show enable_parallel_hash;
+set work_mem = '10240MB';
+show work_mem;
+```
 
-
+Brak monitoringu dla operacji hash join
+Mozna monitorowac po eventach w pg_stat_activity
+```
+select pid, datname, usename, state, wait_event_type, wait_event, query
+from pg_stat_activity
+where state = 'active';
+```
