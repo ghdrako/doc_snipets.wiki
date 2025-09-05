@@ -19,8 +19,12 @@ If you run out of temp file space you could see a PGError that reads something l
 
 #### How knowing if you’re using temp files \
 * In `EXPLAIN ANALYZE`  E.g Sort Method: external merge Disk:
-* By enabling `log_temp_file`s on your database, you will be able to search your Postgres logs for temporary file to see if your queries are using them.
+* By enabling `log_temp_files` on your database, you will be able to search your Postgres logs for temporary file to see if your queries are using them.
 * Some of the things returned from running `SELECT * FROM pg_stat_database;` is temp_files and temp_bytes, referring respectively to the number of temp files and the number of bytes written to temp files. These numbers however, return an aggregation of all the files created over the lifetime of the database, and do not reflect the current temp file usage. These stats can be reset with select `pg_stat_statements_reset()`
+
+
+`log_temp_files` - ustawienie w `postgresql.conf`, np. `log_temp_files = 0` loguje każdy taki plik z jego rozmiarem
+
 
 ```
 SELECT interval '1 millisecond' * total_time AS total_exec_time,
