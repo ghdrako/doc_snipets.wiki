@@ -253,3 +253,18 @@ i analizuj, jak długo trwa, ile bloków usuwa itd.
 
 #### Autovacuum_work_mem
 `Autovacuum_work_mem` is the chunk of memory reserved for each autovacuum worker process. The default value of `autovacuum_work_mem` is set to −1. This setting means that the `maintenance_work_mem` should be used instead of `autovacuum_work_mem`.
+
+* `maintenance_work_mem` - limit pamięci dla wszystkich operacji utrzymaniowych, uruchamianych ręcznie (VACUUM, CREATE INDEX, REINDEX, CLUSTER, ALTER TABLE …). Zakłada się, że DBA świadomie uruchamia te operacje i zwykle robi to rzadziej, ale intensywniej → dlatego można im dać więcej pamięci.
+
+* `autovacuum_work_mem` - Autovacuum działa automatycznie, w tle, równolegle i potrafi uruchomić wiele procesów jednocześnie (autovacuum_max_workers) dlatego potrzbuje wydzielonego parametru. Gdyby autovacuum używał zawsze pełnego maintenance_work_mem, to przy kilku workerach mogłoby zająć gigantyczne ilości RAM i wyssać zasoby serwera.Dlatego PostgreSQL pozwala osobno ograniczyć pamięć dla autovacuum, a w razie potrzeby zostawić domyślne -1 → wtedy korzysta z maintenance_work_mem.
+
+Dwa parametry istnieją, żeby odseparować koszty pamięciowe autovacuum (ciągłego, wielosesyjnego) od ciężkich manualnych operacji utrzymaniowych.
+
+Dzięki temu można ustawić np.:
+```
+maintenance_work_mem = 1GB
+autovacuum_work_mem  = 128MB
+```
+
+* Ręczny VACUUM/CREATE INDEX będzie szybki (duży bufor),
+* Autovacuum nie zaleje RAM, gdy odpali 5 workerów równocześnie.
