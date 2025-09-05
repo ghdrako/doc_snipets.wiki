@@ -25,6 +25,7 @@ for frequently accessed objects.
   * A file for sorting table data called OID file.
   * A file for managing table free space called OID_fsm .
   * The visibility of the table block is managed by the OID_vm file.
+
 OID is the name of the file at the time of creation of index and table creation.
 
 
