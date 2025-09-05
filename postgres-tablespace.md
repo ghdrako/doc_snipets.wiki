@@ -16,6 +16,19 @@ age performances for specific objects. For instance, you can create a tablespace
 contain infrequently accessed objects and tables, keeping fast storage within another tablespace
 for frequently accessed objects.
 
+* There are two default tablespaces namely `pg_default` and `pg_global` tablespaces which are created immediately after PostgreSQL initialization.
+* All tables created without assigned tablespaces at the time of creation are stored in the `pg_default` tablespace.
+* The `pg_global` tablespace stores all the tables that are managed at the database cluster level. 
+* `$PGDATAbase` is the physical location of the `pg_default` tablespace and `$PGDATAglobal` is that of `pg_global` tablespace.
+* Multiple databases can use a single tablespace.
+* A symbolic link to the user tablespace is created linking the user tablespace in the `$PGDATAtblspc` directory when a user tablespace is created when a user tablespace is created. This also creates a symbolic link to Items related to the table. Each table contains the following three files:
+  * A file for sorting table data called OID file.
+  * A file for managing table free space called OID_fsm .
+  * The visibility of the table block is managed by the OID_vm file.
+OID is the name of the file at the time of creation of index and table creation.
+
+
+
 
 #### Create tablespace
 When you create tablespace(s), the database files are created outside 
