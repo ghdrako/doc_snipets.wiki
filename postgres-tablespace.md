@@ -1,7 +1,7 @@
 By default, PostgreSQL stores its data in a directory that is defined in 
-the environmental variable called PGDATA. Tables and other objects are 
+the environmental variable called `PGDATA`. Tables and other objects are 
 created within this directory in a separate file. You can create tablespaces 
-outside of the default PGDATA data directory for larger systems, to isolate 
+outside of the default `PGDATA` data directory for larger systems, to isolate 
 data from indexes, to create storage for application-related subject areas, 
 to improve performance by creating tables on SSD devices, and to specify 
 separate storage for partitions.
