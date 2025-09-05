@@ -249,3 +249,7 @@ FROM pg_stat_progress_vacuum WHERE relid = 'big_schema.big_table'::regclass;
 log_autovacuum_min_duration = 0
 ```
 i analizuj, jak długo trwa, ile bloków usuwa itd.
+
+
+#### Autovacuum_work_mem
+`Autovacuum_work_mem` is the chunk of memory reserved for each autovacuum worker process. The default value of `autovacuum_work_mem` is set to −1. This setting means that the `maintenance_work_mem` should be used instead of `autovacuum_work_mem`.
