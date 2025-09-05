@@ -46,7 +46,7 @@ max_connections = max(4 * number of CPU cores, 100)
 OLTP usage may benefit from having a large shared memory that can fit the part of the dataset that’s in use, whereas the same large shared_buffers may be wasted on an OLAP workload that only visits each buffer once. The default unit used for shared_buffers is the buffer (8192 bytes), so you’re specifying how many buffers to allocate.
 
 * systemy oltp 25-40% ram-u maszyny
-* systemy olap 15-25% ram-u maszyny - dominuja full scany i lepiej pamiec dac do workmem
+* systemy olap 15-25% ram-u maszyny - dominuja full scany i lepiej pamiec dac do work_mem
 
 Im większy shared_buffers, tym większy powinien być max_wal_size, żeby checkpointy nie były za częste - minimalizacja disk IO.
 
@@ -78,7 +78,9 @@ It refers to the memory available to a single operation – one individual hash,
 
 If this value is specified without units, it is taken as **kilobytes**.. Possible units available are “kB”, “MB”, “GB” and “TB” The default value is four megabytes (4MB). This is generally acknowledged to be too small for most modern systems. For example, [ Christophe Pettus](https://youtu.be/XUkTUMZRBE8?t=304) suggests that 16MB is a good starting point for most people.
 
-Hash-based operations are generally more sensitive to memory availability than equivalent sort-based operations. The memory limit for a hash table is computed by multiplying `work_mem` by `hash_mem_multiplier`(>=PostgreSQL 13). This makes it possible for hash-based operations to use an amount of memory that exceeds the usual work_mem base amount.
+Hash-based operations are generally more sensitive to memory availability than equivalent sort-based operations. The memory limit for a hash table is computed by multiplying `work_mem` by `hash_mem_multiplier`(>=PostgreSQL 13). This makes it possible for hash-based operations to use an amount of memory that exceeds the usual work_mem base amount. 
+
+Sort-based(Order by, distinct, and merge joins)operations are generally less sensitive to memory availability than the hash-based operations. 
 
 
 
@@ -87,6 +89,15 @@ Hash-based operations are generally more sensitive to memory availability than e
 ![obraz](https://github.com/user-attachments/assets/246722fa-d964-4ae2-8350-19b02c03b7ed)
 The amount of memory allocated to perform maintenance activities on the database, like creating indexes, altering tables, vacuuming, data loading, etc. Usually, when these operations are being performed, there’s an increase in disk I/O operations, as the changes have to be written to disk. 
 The optimal way for this would be to perform as many operations as possible in memory and write the final output to disk, thereby reducing the expensive disk I/O operations. So having at least 1 GB of memory for maintenance work is a good starting point.
+
+Vacuum, create index and add foreign keys are maintenance operations, and `maintenance_work_mem` is the amount of memory for these operations. 
+
+The default setting is 64 MB.Because a database session can only process one of these operations at a time, its value can be set larger than work_mem . Vacuuming performance and restoration of database dumps can be improved by having higher settings set. It is advisable to say do not set the value too
+high because the `autovacuum_max_workers` times this memory may be assigned when an autovacuum runs.
+
+* Temp_buffers
+The space used for temporary tables is called `temp_buffers` . Each database session requires a certain amount of memory for temporary buffers. The default setting of this value is 8 MB.For this setting to be changed, it must be done before the first use of the temporary tables within the session and can only be changed within individual sessions. There will be no effect, if there are any subsequent changes of this value during the session. Temporary buffers are allocated in the session as needed up to the limit given by `temp_buffers`.
+
 
 * Logging
    * log_min_duration_statement
