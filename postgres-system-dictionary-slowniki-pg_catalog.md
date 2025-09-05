@@ -10,6 +10,8 @@ public: A default Schema; Tables will get created in public schema by default if
 * `information_schema`:Views in information_schema are based on pg_catalog.INFORMATION_SCHEMA data dictionary is SQL standard and doesn't change between postgres versions. Contains information about the database objects defined in the current database. An information schema, named information_schema, contains information about **tables, columns, users, and other aspects of the database**. Because the information schema does not contain information specific to the database management software, the system catalog should be checked for more detailed information.And pg_catalog is much faster!!!!
 views in the information schema often join many tables from the [system catalogs](https://www.postgresql.org/docs/current/catalogs.html) to meet a strictly standardized format - why are slow
 * `pg_catalog`: Stores the metadata information about the database and cluster. Updated when ANALYZE or VACUM are performed. Catalogs in pg_catalog are typically prefixed with 'pg_' in example pg_database. 
+
+
 * `pg_toast`: Hold TOAST storage for large tables.
 
 
