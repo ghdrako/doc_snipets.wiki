@@ -143,6 +143,10 @@ The space used for temporary tables is called `temp_buffers` . Each database ses
 
 ![obraz](https://github.com/user-attachments/assets/c9fe4134-000c-40ff-9fb7-f02345e769ff)
 
+System operacyjny też cache’uje dane (np. kiedy pliki są czytane z dysku). Gdyby optymalizator patrzył tylko na `shared_buffers`, to widziałby np. 4 GB cache, podczas gdy system realnie ma np. 64 GB RAM i trzyma w nim masę danych tabeli. Wtedy optymalizator zaniżyłby realne szanse na cache hit, przez co wybrałby np. pełny scan zamiast index scana. Czyli `effective_cache_size` = prognoza „ile danych realnie zmieści się w RAM, licząc razem z OS cache”. Wyznaczanie jako effective_cache_size ≈ shared_buffers (Postgres) + średnia ilość pamięci używanej przez systemowy page cache. Najczęściej ustawia się go na 50–75% całej pamięci RAM serwera. W linuksie mozna sprawdzic ile jest na page cache za pomoca `cat /proc/meminfo | grep -E "MemTotal|Cached|Buffers"`.
+Tam „Cached” to pamięć trzymana przez system na dane z plików.
+
+
    * random_page_cost
 
 ![obraz](https://github.com/user-attachments/assets/9ed9ac06-5fd9-431a-9bd1-24a7a8835107)
