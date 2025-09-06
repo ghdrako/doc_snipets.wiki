@@ -4,8 +4,8 @@
 #### Locating config files
 File in the `$PGDATA` directory. In postgres you can use `SHOW data_directory`. You can also check `ps -ef | grep postgres` as postgres user.
 
-
-There are over 350 configurable parameters for the PostgreSQL database.
+* Always take a backup of config files before making any changes.!!!
+* There are over 350 configurable parameters for the PostgreSQL database.
 
 At a minimum, you have to add values for the following:
   1.  Database port (the default values is 5432)
