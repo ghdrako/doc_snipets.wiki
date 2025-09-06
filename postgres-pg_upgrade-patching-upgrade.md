@@ -80,7 +80,7 @@ checks and upgrade are completed successfully, we will need to analyze and optim
 #### Upgrade
 
 Upgrade method
-* Link (Use hard link to references data files ${PGDATA})
+* Link (Use hard link to references data files ${PGDATA}) `--link` - is risky!!!
 * Copy ( Copies data ${PGDATA} from old cluster to new cluster)
 
 ![obraz](https://github.com/user-attachments/assets/80142632-8ccf-4987-a3a5-36413bf2800d)
@@ -91,6 +91,10 @@ Upgrade method
 ```
 sudo apt-get update
 sudo apt-get install postgresql-16 postgresql-server-dev-16 -y
+```
+3. Set different port in postgressq.conf
+```
+port = 5433
 ```
 3. stop db
 ```
@@ -119,12 +123,94 @@ postgresql.conf' \
   * `--old-options '-c config_file=/etc/postgresql/13/main/postgresql.conf '` : This shows the configuration file to be used by the old server during the upgrade process.
   * `--new-options '-c config_file=/etc/postgresql/16/main/postgresql.conf '` : This shows the configuration file for the new server during the upgrade process.
   * `--check` : This flag tells pg_upgrade to perform a " dry run " of the upgrade. It checks for potential issues that might prevent the upgrade from being successful but does not actually perform the upgrade. This is an important step to identify any incompatibilities or problems before proceeding with the actual upgrade.
+
+All checks must be marked as " OK " for the upgrade to be successful. This is also indicated at the end as " Clusters are compatible ".
+
 5. pg_upgrade
+To perform the upgrade from versions 13 to 16, we will take off the `--check` or `-c` from the command block and then execute it to upgrade our Postgresql
+database.
+```
+/usr/lib/postgresql/16/bin/pg_upgrade \
+--old-datadir=/var/lib/postgresql/13/main \
+--new-datadir=/var/lib/postgresql/16/main \
+--old-bindir=/usr/lib/postgresql/13/bin \
+--new-bindir=/usr/lib/postgresql/16/bin \
+--old-options '-c config_file=/etc/postgresql/13/main/
+postgresql.conf' \
+--new-options '-c config_file=/etc/postgresql/16/main/
+postgresql.conf'
+```
+If any of the checks do not return an ok status, then you must reinstall the new server.
+<img width="637" height="59" alt="obraz" src="https://github.com/user-attachments/assets/e0a92236-bbcd-4346-8ff0-8c418d2cca31" />
+
+
+All items upgraded are marked with a status of " ok ", and at the end, it is also shown the successful statement of " upgrade complete ". You are also prompted to optimize the statistics by running the vacuumdb command provided at the end.
+
+5. Zmiana portow nowy klaster 5432 a stary 5433 w postgresql.conf
 6. start db
+```
+sudo systemctl status postgresql.service
+sudo systemctl start postgresql.service
+sudo systemctl status postgresql.service
+```
 7. post upgrade steps
+Check verion
+```
+select version();
+```
+Run the recommended vacuumdb command that was provided at the end of the upgrade results  to gather statistics.
+```
+/usr/lib/postgresql/16/bin/vaccumdb --all --analyze-in-stages
+```
+
 8. delete old binaries
+```
+apt list --installed| grep postgresql
+sudo apt-get remove postgresql-13 postgresql-server-dev-13
+```
+Next, remove the old configuration, and then switch to user Postgres and delete the old cluster using the last command " ./delete_old_cluster.sh "
+provided at the end of the upgraded result.
+```
+sudo rm  -rf /etc/postgresql/13/
+sudo su - postgres
+./delete_old_cluster.sh
+```
 
 
+#### The -j Option
+* The `-j` (short for " jobs ") option in `pg_upgrade` is a feature that enables parallel processing during the upgrade. This means that multiple database objects (such as tables and indexes) can be processed simultaneously, instead of one at a time.
+* Parallel processing uses multiple threads to carry out the upgrade tasks in parallel, which can drastically reduce the overall time needed, particularly for databases with a large number of objects or high data volume.
+* When you run pg_upgrade with the `-j` option, you specify the number of threads that should be used.The syntax is as shown as follows:
+```
+pg_upgrade -b /path/to/old/bin -B /path/to/new/bin -d /
+path/to/old/data -D /path/to/new/data -j 4
+```
+* The `-j 4` option tells pg_upgrade to use 4 threads to process the upgrade tasks in parallel.
+* Each thread will independently work on upgrading different database objects. This is especially helpful for systems with multiple CPU cores , as it takes
+advantage of the hardware’s ability to process multiple tasks concurrently. We did not use the `-j` option as our database was not big.
+
+#### The --link Option
+When you use the `--link` option during pg_upgrade , it creates hard links for the database files instead of duplicating (copying) them. A hard link
+essentially creates another directory entry that points to the same underlying data on disk. This means:
+1. There is no physical duplication of data, saving disk space.
+2. The process is faster because files aren’t physically copied.
+The syntax is as shown as follows:
+```
+pg_upgrade -b /path/to/old/bin -B /path/to/new/bin -d /path/to/old/data -D /path/to/new/data -j 4 --link
+/usr/lib/postgresql/16/bin/pg_upgrade \
+--old-datadir=/var/lib/postgresql/13/main \
+--new-datadir=/var/lib/postgresql/16/main \
+--old-bindir=/usr/lib/postgresql/13/bin \
+--new-bindir=/usr/lib/postgresql/16/bin \
+--old-options '-c config_file=/etc/postgresql/13/main/
+postgresql.conf' \
+--new-options '-c config_file=/etc/postgresql/16/main/
+postgresql.conf' \
+-j 4 --link
+```
+If you use the `--link` option, once the upgrade completes, any changes to the files in the new database cluster will also affect the old cluster (since both use the same hard-linked files). This means you cannot safely roll back to the old cluster unless you back it up beforehand. Always backup your database before using `--link` , even though it saves disk space. If anything goes wrong during or after the upgrade, you’ll have a recovery path. Like with any upgrade process, test the `--link` upgrade in a staging environment before applying it to production.
+
+Using `--link` is highly efficient but best suited for cases where you are confident in the upgrade process and the new cluster’s stability. If you are unsure or need to preserve the old cluster independently, it may be better to avoid `--link` and rely on the traditional copy-based approach.
 
 
 
