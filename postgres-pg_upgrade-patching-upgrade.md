@@ -37,7 +37,7 @@ sudo yum install postgresql15-15.7-1PDGD.rhe17*
 or
 ```
 sudo apt-get update
-sudo apt-get install postgresql-13
+sudo apt-get install postgresql-15
 ```
 4. Start server
 ```
@@ -85,11 +85,40 @@ Upgrade method
 
 ![obraz](https://github.com/user-attachments/assets/80142632-8ccf-4987-a3a5-36413bf2800d)
 
-
+0. Check current verion
 1. Create backup
 2. Install new binaries
-3. pg upgrade check
-4. stop db
+```
+sudo apt-get update
+sudo apt-get install postgresql-16 postgresql-server-dev-16 -y
+```
+3. stop db
+```
+sudo systemctl status postgresql.service
+sudo systemctl stop postgresql.service
+sudo systemctl status postgresql.service
+```
+4. pg upgrade check
+```
+/usr/lib/postgresql/16/bin/pg_upgrade \
+--old-datadir=/var/lib/postgresql/13/main \
+--new-datadir=/var/lib/postgresql/16/main \
+--old-bindir=/usr/lib/postgresql/13/bin \
+--new-bindir=/usr/lib/postgresql/16/bin \
+--old-options '-c config_file=/etc/postgresql/13/main/
+postgresql.conf' \
+--new-options '-c config_file=/etc/postgresql/16/main/
+postgresql.conf' \
+--check
+```
+  * `/usr/lib/postgresql/16/bin/pg_upgrade` : This is the path to the pg_upgrade executable from PostgreSQL 16. The tool is responsible for performing the upgrade from one major version of PostgreSQL to another.
+  * `--old-datadir=/var/lib/postgresql/13/main` : Shows the data directory of the old PostgreSQL version (13). This directory contains the database files for PostgreSQL 13.
+  * `--new-datadir=/var/lib/postgresql/16/main` : Shows the data directory where the new PostgreSQL version (16) will store its database files.
+  * `--old-bindir=/usr/lib/postgresql/13/bin` : Shows the binary directory of the old PostgreSQL version (13). This is where the executables (such as postgres , pg_ctl , and so on) for PostgreSQL13 are located.
+  * `--new-bindir=/usr/lib/postgresql/16/bin` : Specifies the binary directory of the new PostgreSQL version (16). This directory contains the executables for PostgreSQL 16.
+  * `--old-options '-c config_file=/etc/postgresql/13/main/postgresql.conf '` : This shows the configuration file to be used by the old server during the upgrade process.
+  * `--new-options '-c config_file=/etc/postgresql/16/main/postgresql.conf '` : This shows the configuration file for the new server during the upgrade process.
+  * `--check` : This flag tells pg_upgrade to perform a " dry run " of the upgrade. It checks for potential issues that might prevent the upgrade from being successful but does not actually perform the upgrade. This is an important step to identify any incompatibilities or problems before proceeding with the actual upgrade.
 5. pg_upgrade
 6. start db
 7. post upgrade steps
