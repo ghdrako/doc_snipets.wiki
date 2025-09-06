@@ -29,6 +29,8 @@ Going through to a relation(table)
 
 
 ### Handling instance-level security
+* In PostgreSQL, user accounts are represented by roles. Roles can log in equally as users do and are called login roles. Group roles are roles that contain other roles. Once a role is created, it is valid in the cluster (all the databases in that server).
+
 * Users in PostgreSQL exist at the **instance level**.If we create a user, it is not just visible inside one database; it can be seen by all the databases. A user might have permission to access just a single database, but users are essentially created at the **instance level**.
 
 * Users and roles are the same things. The ``CREATE ROLE`` and ``CREATE USER`` clauses have different default values (the only difference being that roles do not get the ``LOGIN`` attribute by default), but, at the end of the day, users and roles are the same. Therefore, the ``CREATE ROLE`` and ``CREATE USER`` clauses support the very same syntax.
