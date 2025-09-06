@@ -2,7 +2,9 @@
 ![obraz](https://github.com/user-attachments/assets/87bc6ec8-4af4-49b0-a8fa-6cde75e6ead5)
 
 
-File in the `$PGDATA` directory.
+File in the `$PGDATA` directory. In postgres you can use `SHOW data_directory`
+
+
 There are over 350 configurable parameters for the PostgreSQL database.
 
 At a minimum, you have to add values for the following:
