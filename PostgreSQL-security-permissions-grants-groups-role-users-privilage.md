@@ -72,7 +72,7 @@ If you want to inherit from some roles but not for others, use an intermediary r
 CREATE ROLE noinherit_proxy NOLOGIN NOINHERIT IN ROLE admin_role;
 CREATE ROLE myuser LOGIN INHERIT IN ROLE noinherit_proxy;
 ```
-From PostgreSQL v16 on, you can configure inheritance per role you are a member of:
+From PostgreSQL v16 on, you can configure inheritance per role you are a member of using `WITH INHERIT TRUE` or `WITH INHERIT FALSE`:
 ```
 CREATE ROLE myuser LOGIN;
 GRANT admin_role TO myuser WITH INHERIT FALSE;
