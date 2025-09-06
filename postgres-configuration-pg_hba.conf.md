@@ -1,14 +1,14 @@
+The Host-Based Authentication ( hba ) file determines which users can connect to which databases. It governs from which hosts or networks a user can connect and determines which authentication methods, such as md5, password, peer, and so on, can be used. All connections to the PostgreSQL server are checked against the pg_hba file to determine if the connection should be allowed or rejected.
+
 Use to specify and limit connections to the server from particular IP addresses or ranges. By utilizing this well-established feature, the server’s attack surface is effectively minimized, ensuring that access remains confined to trusted sources and contributing to enhanced overall security.
 
-By default, this file is located in the ``PGDATA`` directory.
+By default, this file is located in the ``$PGDATA`` directory.
 
  HBA - Host-Based Authentication
 
 Any change made to the pg_hba.conf file **will not become**
 **active immediately**. This file is read during the PostgreSQL server
 startup or after the SIGHUP signal. This can be done with the ``pg_ctl reload`` command or by using the database function ``pg_reload_conf()``
-
-
 
 The authentication rules contain one per line (or row),each divided into columns:
 * The type of connection.
