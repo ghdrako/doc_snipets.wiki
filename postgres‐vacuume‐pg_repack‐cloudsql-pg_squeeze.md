@@ -9,6 +9,17 @@
 * https://andyatkinson.com/blog/2021/09/28/pg-repack
 * https://www.percona.com/blog/pg_repack-rebuild-postgresql-database-objects-online
 
+`pg_repack` offers a more efficient and non-disruptive alternative for eliminating database bloat and reclaiming disk space then `vacuum full`.
+
+`pg_repack` requires additional disk space and specific prerequisites, such as a primary key or unique index, which are not mandatory for `VACUUM FULL` .
+
+pg_repack is a PostgreSQL extension designed to address bloat caused by frequent updates and deletes while allowing normal operations to continue. It
+achieves this by creating a temporary log table to track changes during the process, ensuring data consistency. The tool generates a new, optimized version
+of the table, applies logged changes, and performs a quick final swap to replace the old table. This efficient, minimal downtime approach makes pg_repack
+an excellent choice for maintaining performance and reclaiming space in large databases. Its key benefits include flexibility to target specific tables or indexes, online operation with reduced downtime, and improvements in disk usage and query efficiency. Despite its advantages, it is essential to test pg_repack in a controlled environment and ensure sufficient resources are available to mitigate potential performance impacts during the process.
+
+
+
 pg_repack works by creating a new copy of the table being processed, setting up triggers to replicate new data while it fills up with the existing data. An exclusive full table lock is required both at the start and finish of the process when swapping the old and new tables.
 
 pg_repack is very effective in reclaiming space and can work with all types of bloat. It's available out of the box both on Amazon RDS and Google Cloud SQL.
