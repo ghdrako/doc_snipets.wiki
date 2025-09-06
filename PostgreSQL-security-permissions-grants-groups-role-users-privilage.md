@@ -40,7 +40,7 @@ Going through to a relation(table)
 * Note that when somebody creates a database, this user will automatically be the owner of the database.
 The rule is this: the creator is always automatically the owner of an object (unless specified otherwise, as can be done with the ``CREATE DATABASE`` clause).
 
-* The ``CREATEROLE`` or ``NOCREATEROLE`` clause defines whether somebody is allowed to create new users/roles.
+* The ``CREATEROLE`` or ``NOCREATEROLE`` clause defines whether somebody is allowed to create new users/roles. `CREATE ROLE role_name CREATEROLE;`
 
 * The ``INHERIT`` or ``NOINHERIT`` - if the INHERIT clause is set (which is the default value), a user can inherit permissions from some other user. Using inherited permissions allows us to use roles, which is a good way to abstract permissions. 
 
@@ -231,7 +231,8 @@ SELECT rolname, rolinherit FROM pg_roles;
 
 
 #### Superusers
-* By default postgres, without a password (!)
+* except for the right to log in, a database `superuser` bypasses all permission checks. It is best practice to work as a non-superuser because of the danger of its privileges.
+* By default user  postgres, without a password (!)
 * Can by given to any role using the SUPERUSER attribute:
 ```
 ALTER ROLE ROLE role_name SUPERUSER;
