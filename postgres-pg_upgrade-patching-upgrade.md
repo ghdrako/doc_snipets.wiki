@@ -6,20 +6,46 @@
 ```
 pg_basebackup -D /backup/base_bkp_b4_minor_upg -F tar fetch
 ```
+Polecany backup fizyczny calego klastra. 
+
+Backup logiczny jest wolniejszy i tylko pojedyncze bazy ewentualnie pg_dump_al;
+```
+mkdir upgrade_backup
+cd upgrade_backup
+pwd
+pg_dump -U postgres -d <debname> -F -c -f <dbname>_buckup.dump 
+```
+
 2. Stop server
 ```
 select version();
 
 pg_ctl stop
 ```
+or
+```
+sudo systemctl status postgres
+sudo systemctl stop postgres
+sudo systemctl status postgres
+```
+
 3. Install binaries
 ```
 yum list postgresql15-server*
 sudo yum install postgresql15-15.7-1PDGD.rhe17*
 ```
+or
+```
+sudo apt-get update
+sudo apt-get install postgresql-13
+```
 4. Start server
 ```
 pg_ctl starty
+```
+```
+sudo systemctl start postgres
+sudo systemctl status postgres
 ```
 5. Verification
 ```
@@ -27,6 +53,15 @@ psql --version
 
 select version();
 ```
+```
+psql -U postgres -c "select version();"
+```
+
+Post upgrade task to update statistics
+```
+ANALYZE VERBOSE;
+```
+
 
 
 ### Major upgrade
