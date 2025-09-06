@@ -1,4 +1,17 @@
 * https://www.postgresql.org/docs/current/runtime-config.html
+
+Key areas of Postgres tunning include:
+* **Configuration Parameter Tuning**: This involves modifying variables such as memory allocation, disk I/O settings, and concurrent connections based on specific hardware and requirements.
+* **Query Optimization**: This includes analyzing query execution plans, identifying slow queries, and optimizing them through appropriate indexing techniques, query rewriting, or utilizing advanced features such as partial indexes or materialized views.
+* **Hardware Optimization**: Ensuring that the CPU, memory, and storage components meet the performance requirements of the database workload is essential.
+* **Statistics and Monitoring**: By enabling and analyzing performance statistics and using monitoring tools such as Grafana, Datadog, and Foglight Monitoring and Management, you can identify bottlenecks and track query performance over time.
+* **Index Tuning**: PostgreSQL offers various types of indexes, including B-tree, hash, and generalized inverted indexes (GIN/GiST). Selecting the appropriate index type, creating composite indexes, and regularly analyzing and reindexing the database can significantly improve query speed.
+* **Schema Design**: Evaluating the database schema design and making adjustments such as partitioning large tables, eliminating redundant data, and denormalizing tables for frequently accessed information can enhance performance.
+* **Connection Pooling**: Minimizing connection overhead and improving response times for frequently accessed data can be achieved bymimplementing connection pooling and caching strategies.
+* **Load Balancing and Replication**: Scaling the database system horizontally by distributing the workload across multiple servers using techniques such as connection pooling, read replicas, or a primary replica replication setup.
+* **Memory Management**: Since PostgreSQL’s performance heavily relies on efficient memory usage, monitoring and adjusting key memory-related configuration parameters such as `shared_buffers` , `work_mem` , and `effective_cache_size` can have a significant impact on performance.
+
+
 #### Setting parameters:
 * Cluster level - `postgresql.conf` or `ALTER SYSTEM SET param=val`
 * Database level - `ALTER DATABASE db1 SET param=val`
