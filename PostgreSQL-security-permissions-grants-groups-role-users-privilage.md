@@ -76,7 +76,10 @@ change to
 ```
 local all all scram-sha-256
 ```
-
+and reload config
+```
+SELECT pg_reload_conf();
+```
 
 
 Note !!!!  Be aware of the fact that ``ALTER ROLE`` changes the attributes of a role. ``PASSWORD`` will actually make the password show up in the log file if **Data Definition Language (DDL) logging** has been configured. This is not too desirable. **It is better to change the password using a visual tool.** 
