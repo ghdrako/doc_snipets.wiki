@@ -15,6 +15,20 @@ views in the information schema often join many tables from the [system catalogs
 * `pg_toast`: Hold TOAST storage for large tables.
 
 
+#### pg_catalog
+Components of pg_catalog :
+* System Tables:
+  * pg_class : This table contains metadata about tables, indexes,sequences, and other similar objects within the database.
+  * pg_attribute : Stores detailed information about table columns,such as their names, data types, and properties.
+  * pg_proc : Contains information about functions and stored procedures defined in the database.
+  * pg_type : Maintains data about all data types, including built-in and user-defined types.
+  * pg_index : Holds details about the indexes created on tables.
+  * pg_namespace : Lists all schemas available in the database.
+* Built-in Data Types: The pg_catalog schema includes definitions for all built-in data types, ensuring that they are readily available for use in database operations.
+* Functions and Operators: This schema contains built-in functions and operators that can be utilized in SQL queries, supporting a wide range of database operations and calculations.
+
+
+
 User information is created in the global area of the database cluster and is common to all databases in the cluster. Settings, such as whether each user is allowed to connect and whether operations on individual objects are allowed, can be set on each database. However, CREATE USER is a user creation for a database cluster, not an operation on individual database.
 
 Name | Description
