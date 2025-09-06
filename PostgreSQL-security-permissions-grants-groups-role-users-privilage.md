@@ -44,6 +44,40 @@ The rule is this: the creator is always automatically the owner of an object (un
 
 * The ``INHERIT`` or ``NOINHERIT`` - if the INHERIT clause is set (which is the default value), a user can inherit permissions from some other user. Using inherited permissions allows us to use roles, which is a good way to abstract permissions. 
 
+Example
+```
+CREATE ROLE read_only;  
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO read_only;
+
+CREATE ROLE alice;  -- by default is INHERIT
+GRANT read_only TO alice; -- alice od razu po zalogowaniu może wykonywać SELECT na tabelach czyli ma wlaczone uprawnienia roli read_only
+```
+```
+CREATE ROLE admin;
+GRANT CREATE, DROP ON DATABASE mydb TO admin;
+
+CREATE ROLE bob LOGIN NOINHERIT; -- czyli role do ktorych ma granta musza byc wlaczone SET ROLE aby korzystac z uprawnien
+GRANT admin TO bob; -- bob się loguje i jeszcze nie ma uprawnień admina.
+SET ROLE admin;     -- korzysta z uprawnień roli admin
+RESET ROLE;         -- powrot do standardowych uprawnien
+```
+Czyli globalnie nadajemy roli INHERIT/NOINHERIT i wszystkie rol ktore jej nadamy beda respektowaly to ustawienie.
+
+Before PostgreSQL v16, you can only disable all inheritance for a certain role:
+```
+CREATE ROLE myuser LOGIN NOINHERIT IN ROLE admin_role;
+```
+If you want to inherit from some roles but not for others, use an intermediary role:
+```
+CREATE ROLE noinherit_proxy NOLOGIN NOINHERIT IN ROLE admin_role;
+CREATE ROLE myuser LOGIN INHERIT IN ROLE noinherit_proxy;
+```
+From PostgreSQL v16 on, you can configure inheritance per role you are a member of:
+```
+CREATE ROLE myuser LOGIN;
+GRANT admin_role TO myuser WITH INHERIT FALSE;
+```
+
 * The ``LOGIN``, or ``NOLOGIN``, clause defines whether a role is allowed to log in to the instance.Note that the LOGIN clause is not enough to actually connect to a database. For ROLE default option is NOLOGIN.
 
 ##### Example
