@@ -35,7 +35,7 @@ VACUUM VERBOSE table_name; -- Will show details of the vacuuming process.
 
 
 
-Show global vacum parameters
+Show global vacuum parameters
 ```
 select * FROM pg_settings where name like '%vacuum%';
 ```
