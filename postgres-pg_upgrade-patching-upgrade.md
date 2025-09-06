@@ -65,6 +65,13 @@ ANALYZE VERBOSE;
 
 
 ### Major upgrade
+For the pg_upgrade utility to work effectively in upgrading the major version to another, the following needs to be done.
+* Prepare the environment by stopping the old server (current version server), installing the new server, and making sure that the old cluster is compatible with the new one.
+* `pg_upgrade` utility copies the old cluster’s data to the new cluster’s data directory. It also copies the old bin directory to the new cluster. Once the
+checks and upgrade are completed successfully, we will need to analyze and optimize the new cluster by running the vacuumdb command provided at the end of the upgrade process. We also need to perform necessary testing of the application to ensure everything with the new version works as expected.
+
+
+
 
 
 #### Weryfikacja prerequisits
