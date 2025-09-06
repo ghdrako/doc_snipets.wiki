@@ -46,6 +46,7 @@ The rule is this: the creator is always automatically the owner of an object (un
 
 * The ``LOGIN``, or ``NOLOGIN``, clause defines whether a role is allowed to log in to the instance.Note that the LOGIN clause is not enough to actually connect to a database. For ROLE default option is NOLOGIN.
 
+##### Example
 bookkeeper might be marked as NOLOGIN. People as the LOGIN clause, but can inherit all the permissions from the bookkeeper role.
 * https://www.postgresql.org/docs/current/sql-createrole.html
 * https://www.postgresql.org/docs/current/sql-droprole.html
@@ -56,6 +57,27 @@ GRANT  bookkeeper TO joe;  # bookkeeper role is assigned to the joe role, so tha
 ALTER  ROLE  joe PASSWORD 'abc';  
 GRANT ROLE group_name TO user_name;  # To add a role to another
 ```
+#### Example
+```
+CREATE ROLE Narmada WITH LOGIN PASSWORD 'Welcome@2023';
+
+psql -U Narmada -W  # -W prompts for a password to be entered
+```
+After entering the password, the following error message pops up.
+```
+Error:Connection to server on socket "/var/run/postgresql/.s.PGSQL.5432 " failed: F ATAL: Peer authentication failed for user “Narmada”
+```
+This error means that user "Narmada" has not been authenticated in an authentication file called pg_hba.conf ( hba = host-based authentication).
+To fix this error in pg_hba.conf:
+```
+local all all peer
+```
+change to
+```
+local all all scram-sha-256
+```
+
+
 
 Note !!!!  Be aware of the fact that ``ALTER ROLE`` changes the attributes of a role. ``PASSWORD`` will actually make the password show up in the log file if **Data Definition Language (DDL) logging** has been configured. This is not too desirable. **It is better to change the password using a visual tool.** 
 
