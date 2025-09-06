@@ -21,11 +21,11 @@ Schema (USAGE)
 ----------------------
 Tables | Views| other objects
 ```
-Going through to a relation
-* Provides HBA says ok and the database allows connections, the role:
-1. Must have the CONNECT right to the database
-2. Must have the USAGE on the schema containing the object
-3. Must have the ownership or right to access or modify the contents of the relation
+Going through to a relation(table)
+* Provides `HBA`(Hostbased Authentication) says ok and the database allows connections, the role:
+1. Must have the `CONNECT` right to the database
+2. Must have the `USAGE` on the schema containing the object
+3. Must have the ownership or right(grant) to access or modify the contents of the relation
 
 
 
