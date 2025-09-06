@@ -1,3 +1,7 @@
+The search path effectively sets a search order, and PostgreSQL uses the first matching object it finds. This mechanism allows you to control which schema’s objects take precedence when multiple schemas contain objects with the same name.
+
+
+
 There are various ways to set the runtime variable [search_path](https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-PATH).
 1. Set a cluster-wide default for all roles in all databases in [postgresql.conf](https://www.postgresql.org/docs/current/runtime-config-client.html) (and reload). Careful with that!
 ```
