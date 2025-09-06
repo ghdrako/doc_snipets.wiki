@@ -9,6 +9,32 @@
 VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 ```
 
+The VACUUM command removes dead tuples but does not release the unused space back to the operating system. Instead, it marks the space as available for
+future use by new rows. The syntax is `VACUUM table_name`. It can run concurrently with other database operations, making it less disruptive and non-blocking, and does not cause any downtime.
+
+VACUUM FULL reclaims the unused space and returns it to the operating system. It is more aggressive than VACUUM by holding exclusive locks on a table before vacuuming. It physically shrinks the table by compacting it. Due to its Blocking operation, it is not suitable to run on large tables in production,  as the locking can be very disruptive for production operations. It is typically used when tables have become very bloated or significant space needs to be
+reclaimed.
+The syntax is `VACUUM [FULL] [FREEZE] [VERBOSE] [ANALYZE][table_name];`
+
+The `FULL` option rewrites the entire table to reclaim all unused space, which is returned to the operating system. Transaction ID wraparound is prevented by using the FREEZE option. The VERBOSE option reviews details about the VACUUM process when it is running. The ANALYZE option updates PostgreSQL statistics for the query planner to produce a good execution plan while vacuuming the table.
+
+Note that `VACUUM` or `VACUUM FULL` can be executed on an entire database or single tables. For the entire database, these commands are executed without specifying the table name.
+Entire database vacuuming:
+```
+VACUUM;
+VACUUM FULL;
+```
+
+For individual tables:
+```
+VACUUM table_name;
+VACUUM FULL table_name;
+VACUUM ANALYZE table_name; --This will update the statistics for the query planner.
+VACUUM VERBOSE table_name; -- Will show details of the vacuuming process.
+```
+
+
+
 Show global vacum parameters
 ```
 select * FROM pg_settings where name like '%vacuum%';
