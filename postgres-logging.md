@@ -1,3 +1,11 @@
+PostgreSQL provides several configuration parameters for logging that can aid in maintaining the database. These parameters include:
+* `log_statement` : Controls the types of queries logged into log files. Options include `none , ddl , mod , and all`. DDL queries involve creating, altering, or dropping tables, while MOD queries pertain to inserting, updating, deleting, truncating, and similar operations on a table.
+* `logging_collector` : Captures all log messages sent to the standard error logger and redirects them to a log file. This ensures that all log messages are recorded, even those not appearing in the syslog.
+* `log_checkpoints` : Logs checkpoints and restart points to the server log, including the number of buffers written and the time taken to write these buffers, which helps in better understanding and debugging.
+* `log_min_error_statement` : Sets the minimum logging level for SQL queries generating errors to be logged into the system log. Values include `DEBUG1 , DEBUG2 , INFO , NOTICE , WARNING , ERROR , FATAL` , and so on.
+* `log_line_prefix` : Defines the format of the database logs, enhancing readability.
+* `log_lock_waits` : Identifies slow performance and lock waits caused by locking delays.
+
 PostgreSQL allows you to send logs to an external component named the ``syslog``. The idea is that there could be, in your own infrastructure, a component or a machine that is responsible for collecting logs from all the available services, including databases, web servers, application servers, and so on. T
 
 `syslog` can lost log entry. Postgres provide own solution``logging collector`` to store logs and its prefered. 
