@@ -28,10 +28,8 @@ Going through to a relation(table)
 3. Must have the ownership or right(grant) to access or modify the contents of the relation
 
 
-
-
 ### Handling instance-level security
-* Users in PostgreSQL exist at the instance level.If we create a user, it is not just visible inside one database; it can be seen by all the databases. A user might have permission to access just a single database, but users are essentially created at the instance level.
+* Users in PostgreSQL exist at the **instance level**.If we create a user, it is not just visible inside one database; it can be seen by all the databases. A user might have permission to access just a single database, but users are essentially created at the **instance level**.
 
 * Users and roles are the same things. The ``CREATE ROLE`` and ``CREATE USER`` clauses have different default values (the only difference being that roles do not get the ``LOGIN`` attribute by default), but, at the end of the day, users and roles are the same. Therefore, the ``CREATE ROLE`` and ``CREATE USER`` clauses support the very same syntax.
 
@@ -54,7 +52,8 @@ GRANT  bookkeeper TO joe;  # bookkeeper role is assigned to the joe role, so tha
 ALTER  ROLE  joe PASSWORD 'abc';  
 GRANT ROLE group_name TO user_name;  # To add a role to another
 ```
-Be aware of the fact that ``ALTER ROLE`` changes the attributes of a role. ``PASSWORD`` will actually make the password show up in the log file if **Data Definition Language (DDL) logging** has been configured. This is not too desirable. It is better to change the password using a visual tool. 
+
+Note !!!!  Be aware of the fact that ``ALTER ROLE`` changes the attributes of a role. ``PASSWORD`` will actually make the password show up in the log file if **Data Definition Language (DDL) logging** has been configured. This is not too desirable. **It is better to change the password using a visual tool.** 
 
 * PostgreSQL provides a feature called **Row Level Security (RLS)**. The idea is that we can exclude rows from the scope of a user. If a user is explicitly supposed to bypass RLS, set this value to ``BYPASSRLS``. The default value is ``NOBYPASSRLS``.
 
