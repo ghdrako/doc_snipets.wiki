@@ -31,5 +31,5 @@ This shows the age of the oldest unfrozen XID for each table, sorted by age. Tab
 #### Avoiding XID Wraparound Issues
 * Ensure the Autovacuum is Running
 * Run Manual VACUUM if Necessary `VACUUM FREEZE table_name;`
-* Monitor XID Age Regularly - Use the pg_database and pg_class system views to monitor the age of XIDs and ensure they remain far from the wraparound limit.
+* Monitor XID Age Regularly - Use the `pg_database` and `pg_class` system views to monitor the age of XIDs and ensure they remain far from the wraparound limit.
 * Handle Long-Running Transactions Carefully
