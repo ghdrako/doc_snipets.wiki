@@ -1,5 +1,6 @@
 * https://www.crunchydata.com/blog/oracle-to-postgres-post-migration-improvements
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-orafce
+* https://www.sqlines.com/oracle-to-postgresql
 
 ### Comprare process
 ![obraz](https://github.com/user-attachments/assets/c2c3597c-f829-470f-846a-77e590721861)
@@ -30,6 +31,9 @@ oracle | postgresql | desc
 ``to_number(col,'xxxxxxxxxxxxxxxx')`` | ``SELECT ('x' \|\| lpad(hex, 16, '0'))::bit(64)::bigint`` | conv 16 znakow hex na number
 ``len(col_str)``  | ``lenght(col_str)`` | dlugosc stringu
 ``123 \|\| 456`` -> 123456  | ``123 \|\| 456`` -> Error  | concatenation
+SELECT 'A' || NULL || 'B' FROM dual; -> AB |  SELECT 'A' || NULL || 'B'; -> NULL | concatenation with null
+SELECT 'A' || NULL || 'B' FROM dual; -> AB |  SELECT CONCAT('A', NULL, 'B'); -> AB | concatenation with null 
+SELECT 'A' || NULL || 'B' FROM dual; -> AB |  SELECT 'A' || COALESCE(NULL, '') || 'B'; -> AB | concatenation with null -replace to ``
 ``nvl(MY_FIELD,'N/A')`` | `coalesce(MY_FIELD,'N/A')` | default value
 ` is not equal to NULL` | `is equal to NULL` | empty string
 `upper(description) like '%DISCUSS%'`  |  `description ilike '%DISCUSS%'` | case-insensitive like query 
@@ -43,13 +47,14 @@ oracle | postgresql | desc
 `ALTER TABLE tbl_name ALTER COLUMN col_name TYPE varchar (11), ALTER COLUMN col_name2 TYPE varchar (11),ALTER COLUMN col_name3 TYPE varchar (11);` | `ALTER TABLE place MODIFY (street_name VARCHAR2(20), county VARCHAR2(20), city VARCHAR2(20))` | modify multiple column typ/size
 `create table t(id serial primary key);`| `create sequence seq start with 1; create table t(id number primary key); insert into t(id) values(seq.NEXVAL);`| autoincrementacja
 `STRING_AGG` | `LISTAGG` | f. analityczna
-`::` or function `CAST`  `selet '123':INTEGER;`| `selet cast('123' as number) from dual;`| rzutowanie typow
-`LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wynikow zapytan
+`::` or function `CAST`  `selet '123':INTEGER;`| `selet cast('123' as number) from dual;`| rzutowanie typów
+`LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wyników zapytań
 `ALTER TABLE table_name RENAME TO new_table_name;` | `ALTER TABLE table_name RENAME TO new_table_name;' `alter table ebk.jeden rename to temp_jeden;`| rename table
 SELECT ROWNUM, * FROM employees; | SELECT ROW_NUMBER() OVER () AS rownum, * FROM employees; |
 brak | synonymes,hints | 
-status_zadluzenia varchar(4) NOT NULL DEFAULT 'OK'::character varying  | status_zadluzenia varchar2(4) DEFAULT 'OK' NOT NULL | w oracle najpierw musi byc default a potem not null - jak odwrotie to blad
+status_zadluzenia varchar(4) NOT NULL DEFAULT 'OK'::character varying  | status_zadluzenia varchar2(4) DEFAULT 'OK' NOT NULL | w oracle najpierw musi być default a potem not null - jak odwrotnie to błąd
 Minus, except | except | minus i except działają tak samo usuwają z wyniku jednego selecta wynik drugiego. Except jest szerzej wspierany więc lepiej go uzywac
+INSTR(title,'Bright') | POSITION('Bright' IN title) | position substring in strin
 
 #### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
@@ -69,6 +74,9 @@ numeric(p,s) / decimal(p,s) / number(p,s)| number(p,s)
 numeric(p) / decimal(p) / number(p) | number(p)
 real | float
 xml | xmltype
+text | clob
+text | long
+
 
 * w PostgreSQL typ danych char(n) jest w praktyce taki sam jak bpchar(n), ponieważ oba oznaczają ciąg znaków o stałej długości, który jest dopełniany spacjami z prawej strony. Różnica polega jedynie na wewnętrznej implementacji — bpchar to wewnętrzna nazwa typu używana w metadanych PostgreSQL.
 
