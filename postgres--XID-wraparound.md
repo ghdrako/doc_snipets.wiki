@@ -1,4 +1,4 @@
-Usage Transaction ID:
+#### Usage Transaction ID:
 * is a 32-bit integer assigned to each transaction in PostgreSQL.
 * It tracks the relative timing of transactions, helping PostgreSQL determine the visibility of rows to specific transactions.
 * they can represent around 4.2 billion (2^32) transactions. After reaching this limit, the XID counter resets to zero.
@@ -27,3 +27,9 @@ WHERE relkind = 'r'
 ORDER BY age(relfrozenxid) DESC;
 ```
 This shows the age of the oldest unfrozen XID for each table, sorted by age. Tables with very old XIDs should be vacuumed to prevent wraparound.
+
+#### Avoiding XID Wraparound Issues
+* Ensure the Autovacuum is Running
+* Run Manual VACUUM if Necessary `VACUUM FREEZE table_name;`
+* Monitor XID Age Regularly - Use the pg_database and pg_class system views to monitor the age of XIDs and ensure they remain far from the wraparound limit.
+* Handle Long-Running Transactions Carefully
