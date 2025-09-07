@@ -17,3 +17,8 @@ WHERE r.customer_id = get_rented_films.customer_id;
 END;
 $$ LANGUAGE plpgsql;
 ```
+
+Calling the set returning function.
+```
+SELECT * FROM get_rented_films(1);
+```
