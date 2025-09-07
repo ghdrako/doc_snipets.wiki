@@ -25,3 +25,12 @@ assuming no further changes occur.
 * When Rows are Modified:
     * When a page is modified (for example, rows inserted, updated, or deleted), the bit in the VM for that page is cleared. This signals that the page may contain rows requiring further visibility checks, and it cannot be skipped by future VACUUM operations or index-only scans.
     * The bit will be set again after the next successful VACUUM run if no further changes have been made to the page.
+
+#### Example Use Case: VACUUM Optimization
+* Suppose you have a large table with 1 million pages, but only 100,000 have been modified recently (updated or deleted rows).
+* The VM will mark the 900,000 unmodified pages as " all visible ."
+* When VACUUM runs, it only needs to scan the 100,000 modified pages, significantly reducing work and speeding up the process.
+#### Example Use Case: Index-Only Scan
+* For a query like:`SELECT id FROM users WHERE id > 1000;`
+ *If an index exists on the id column and the corresponding pages in the table are marked " all visible " in the VM, PostgreSQL can perform an index-only scan.
+* Instead of fetching actual rows from the table, PostgreSQL uses the index alone to satisfy the query, improving performance by avoiding disk I/O.
