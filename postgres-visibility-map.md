@@ -1,7 +1,7 @@
 In PostgreSQL, the Visibility Map (VM) is a specialized data structure that optimizes the VACUUM process and enhances the performance of index-only
 scans. The VM tracks whether all tuples (rows) on a specific page of a table are visible to all active transactions. This enables PostgreSQL to skip unnecessary operations during VACUUM and perform faster index-only scans when possible.
 
-Key Functions Visibility Map
+#### Key Functions Visibility Map
 * Optimizing VACUUM
   * The VM indicates whether a page contains any dead tuples (deleted or updated rows that need cleanup).
   * If a page is marked as " all visible ," the VACUUM process can skip it entirely since there are no dead tuples to remove. This increases VACUUM efficiency, especially for large tables, by avoiding unnecessary scans.
