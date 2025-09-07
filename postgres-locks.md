@@ -21,14 +21,14 @@ Locks can be created:
 
 A “lock” or “mutex” (short for “mutual exclusion”) ensures only one client can do something dangerous at a time. 
 
-Lock Mode | Example Statements
--- | --
-ACCESS SHARE | SELECT
-ROW SHARE | SELECT ... FOR UPDATE
-ROW EXCLUSIVE | UPDATE, DELETE, INSERT
-SHARE UPDATE EXCLUSIVE | CREATE INDEX CONCURRENTLY
-SHARE | CREATE INDEX (not CONCURRENTLY)
-ACCESS EXCLUSIVE | Many forms of ALTER TABLE and ALTER INDEX
+Lock Mode | Example Statements | Description 
+-- | -- | --
+ACCESS SHARE | SELECT | Allows concurrent queries to read data or create indexes but prevents data modification.
+ROW SHARE | SELECT ... FOR UPDATE/SHARE | allowing concurrent access for other queries that do not modify the locked rows.
+ROW EXCLUSIVE | UPDATE, DELETE, INSERT | Acquired by INSERT , UPDATE , or DELETE queries on specific rows.
+SHARE UPDATE EXCLUSIVE | CREATE INDEX CONCURRENTLY | Blocks vacuum operations but allows regular SELECT , INSERT , or UPDATE queries.
+SHARE | CREATE INDEX (not CONCURRENTLY) | Allows concurrent queries to read data or create indexes but prevents data modification.
+ACCESS EXCLUSIVE | Many forms of ALTER/DROP TABLE and ALTER INDEX | The most restrictive lock
 
 how they conflict (X means they are conflicting):
 
