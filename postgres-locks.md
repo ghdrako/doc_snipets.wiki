@@ -236,6 +236,7 @@ where pid in (select pid
 
 #### LWLocks - lightweight locks
 * https://github.com/postgres/postgres/blob/master/src/backend/storage/lmgr/README
+
 Lightweight locks and these are typically used for controlling access to data structures in shared memory. Shared memory is the memory area in Postgres that's shared between different connections.It is helpful to understand which resource in Postgres is busy, and which part the system is doing a lot of work.
 
 LWLock DataRead,BufferContent LWLock -  Postgres internal locks
