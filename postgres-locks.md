@@ -3,7 +3,16 @@
 * https://postgres-locks.husseinnasser.com/
 * https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-TABLES
 
-PostgreSQL generally uses pessimistic locking (although it’s also possible to use optimistic locking), which means lockable resources like tables or rows are locked upfront before they’re modified. When queries try to access lockable resources, depending on the query type, it will require either a `shared lock` or `exclusive lock`.
+PostgreSQL generally uses** pessimistic locking** (although it’s also possible to use optimistic locking), which means lockable resources like tables or rows are locked upfront before they’re modified. When queries try to access lockable resources, depending on the query type, it will require either a `shared lock` or `exclusive lock`.
+
+#### Types of Locks in PostgreSQL
+* Row-Level Locks
+  * `SELECT FOR UPDATE` : Locks selected rows for updates, preventing other transactions from modifying or locking them until the current transaction completes.
+  * `SELECT FOR SHARE` : Allows other transactions to read the rows but prevents them from acquiring exclusive locks (for example, updates or deletions).
+* Table Locks
+  * `ACCESS EXCLUSIVE` : Blocks all other operations, including SELECTs . Used for operations such as DROP TABLE .
+  * ACCESS SHARE : Allows other transactions to read the table but blocks schema modifications.
+  * SHARE ROW EXCLUSIVE : Used for operations such as CREATE INDEX , blocking other modifications but allowing SELECT queries.
 
 Locks can be created:
 * Explicit: https://www.postgresql.org/docs/current/explicit-locking.html
