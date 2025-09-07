@@ -22,6 +22,6 @@ scans. The VM tracks whether all tuples (rows) on a specific page of a table are
   * When VACUUM processes a table, it identifies pages containing only live tuples (visible to all active transactions) and updates the VM to mark those pages as " all visible ."
     * If dead tuples are found on a page, VACUUM cleans them up, but thepage will not be marked " all visible " until the next VACUUM ,
 assuming no further changes occur.
-  • When Rows are Modified:
+  * When Rows are Modified:
     * When a page is modified (for example, rows inserted, updated, or deleted), the bit in the VM for that page is cleared. This signals that the page may contain rows requiring further visibility checks, and it cannot be skipped by future VACUUM operations or index-only scans.
     * The bit will be set again after the next successful VACUUM run if no further changes have been made to the page.
