@@ -131,11 +131,18 @@ The space used for temporary tables is called `temp_buffers` . Each database ses
    * checkpoint_timeout
 
 ![obraz](https://github.com/user-attachments/assets/d4f555b5-b423-44f4-bff4-bed91a525135)
+sets the interval between checkpoints
+
+  * checkpoint_completion_target 
+defines the fraction of time
+between checkpoints dedicated to completing a checkpoint. 
    
    * max_wal_size
 
 ![obraz](https://github.com/user-attachments/assets/50045809-2896-4b07-895e-2bb34aa24bac)
 
+   * synchronous_commit
+This parameter determines whether commits wait for WAL to be written to disk before returning a success status to the client. Disabling synchronous_commit can improve performance at the cost of reliability, as data might be lost if a crash occurs before the WAL is flushed.
 
 * Query Tunning
 
