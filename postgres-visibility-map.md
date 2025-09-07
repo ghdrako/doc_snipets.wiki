@@ -36,6 +36,6 @@ assuming no further changes occur.
 * Instead of fetching actual rows from the table, PostgreSQL uses the index alone to satisfy the query, improving performance by avoiding disk I/O.
 
 #### Limitations and Considerations
-* Visibility Map is Approximate: The VM provides a broad indication of tuple visibility at the page level but does not store tuple-level visibility information. If even a single tuple on a page is not visible to all transactions, the entire page will be marked as not " all visible ."
-* Needs VACUUM to be Effective: For the VM to remain accurate, VACUUM (or autovacuum) must run periodically. Without VACUUM , the map will not be updated, impacting both index-only scans and VACUUM efficiency.
-* Disk Space Overhead: The VM is stored in a separate file on disk, introducing a small storage overhead (approximately 1 byte per page of the table).
+* `Visibility Map is Approximate`: The VM provides a broad indication of tuple visibility at the page level but does not store tuple-level visibility information. If even a single tuple on a page is not visible to all transactions, the entire page will be marked as not " all visible ."
+* `Needs VACUUM to be Effective`: For the VM to remain accurate, VACUUM (or autovacuum) must run periodically. Without VACUUM , the map will not be updated, impacting both index-only scans and VACUUM efficiency.
+* `Disk Space Overhead`: The VM is stored in a separate file on disk, introducing a small storage overhead (approximately 1 byte per page of the table).
