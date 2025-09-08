@@ -9,10 +9,11 @@ deploying extensions as simple as typing a single SQL command. Any SQL object ca
 ```
 SHOW shared_preload_libraries;
 ```
+if you dont see extension
 ```
 alter system set shared_preload_libraries='pg_stat_statements';
 ```
-need restart
+and need restart
 ```
 sudo systemctl status postgresql
 sudo systemctl stop postgresql
