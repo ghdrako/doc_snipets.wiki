@@ -10,7 +10,11 @@ pg_stat_statements is useed for monitoring your queries, and extract information
 
 pg_stat_statements is included in the contrib module, so it ships with standard Postgres, but might not be automatically enabled:
 
-1. If you're using a managed Postgres system such as [Crunchy Bridge](https://www.crunchydata.com/products/crunchy-bridge/), pg_stat_statements may have already been added in postgresql.conf. (Tip: run `SHOW shared_preload_libraries`; to check.) In that case you can skip to the next step.
+1. If you're using a managed Postgres system such as [Crunchy Bridge](https://www.crunchydata.com/products/crunchy-bridge/), pg_stat_statements may have already been added in postgresql.conf. (Tip: run `SHOW shared_preload_libraries`; to check.) If is not added the easyst way:
+```
+alter system set shared_preload_libraries='pg_stat_statements'; -- need restart cluster
+```
+In that case you can skip to the next step.
 2. Log back in to Postgres. In the database which you want to access pg_stat_statements, run:
 ```
 CREATE EXTENSION pg_stat_statements;
