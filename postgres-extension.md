@@ -26,6 +26,13 @@ sudo systemctl status postgresql
 SHOW shared_preload_libraries;
 alter system set shared_preload_libraries='pg_stat_statements';
 create extension pg_stat_statements;
+ \d
+                  List of relations
+ Schema |          Name           | Type  |  Owner
+--------+-------------------------+-------+----------
+ public | pg_stat_statements      | view  | postgres
+ public | pg_stat_statements_info | view  | postgres
+
 ```
 
 
