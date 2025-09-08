@@ -12,6 +12,7 @@ SHOW shared_preload_libraries;
 ```
 alter system set shared_preload_libraries='pg_stat_statements';
 ```
+need restart
 ```
 sudo systemctl status postgresql
 sudo systemctl stop postgresql
@@ -19,9 +20,10 @@ sudo systemctl status postgresql
 sudo systemctl start postgresql
 sudo systemctl status postgresql
 ```
-```
-alter system set shared_preload_libraries='pg_stat_statements';
 
+```
+SHOW shared_preload_libraries;
+alter system set shared_preload_libraries='pg_stat_statements';
 create extension pg_stat_statements;
 ```
 
