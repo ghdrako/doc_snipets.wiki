@@ -61,7 +61,7 @@ drop extension pg_stat_statements;
 #### Reset stats:
 ```
 SELECT pg_stat_reset(); -- Local database
-SELECT pg_stat_statements_reset(); -- For Google Cloud SQL
+SELECT pg_stat_statements_reset(); -- For Google Cloud SQL and local cluster
 ```
 Useful after a significant optimization effort to see if the new query performs better.
 
