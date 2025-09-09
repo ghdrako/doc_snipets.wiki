@@ -134,7 +134,7 @@ Indeks pokrywający może zatem umożliwić skanowanie tylko indeksu(Index only 
 
 Kolejna zaleta `Index only scan`: poszukiwane rekordy są ciągłe w indeksie (ponieważ jest sortowane), liczba dostępu do dysku jest znacznie niższa, co może zapewnić ogromne korzyści w selekcji.
 
-
+* Need you make sure you are vacuuming frequently enough to keep visibility map as up to date as possible.
 
 #### Partial index
 ```
