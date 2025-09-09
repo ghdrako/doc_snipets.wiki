@@ -80,9 +80,10 @@ database configuration.
 * https://www.postgresql.org/docs/current/indexes-index-only-scans.html
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-pg_trgm
 
-#### [Multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) 
+#### Multicolumn indexes
+* https://www.postgresql.org/docs/current/indexes-multicolumn.html
 
-Index that includes multiple columns in the definition
+Index that includes multiple columns in the definition:
 ```
 CREATE INDEX idx_region_score_win_count ON game.player_stats (region, score DESC, win_count DESC);
 ```
