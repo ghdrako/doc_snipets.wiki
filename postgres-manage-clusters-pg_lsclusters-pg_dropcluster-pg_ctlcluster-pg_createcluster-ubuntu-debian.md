@@ -1,4 +1,5 @@
 * https://manpages.ubuntu.com/manpages/questing/en/man1/pg_lsclusters.1.html
+* https://manpages.ubuntu.com/manpages/questing/man1/pg_createcluster.1.html
 
 pg_lsclusters specifically looks for clusters managed by the pg_createcluster tool
 
