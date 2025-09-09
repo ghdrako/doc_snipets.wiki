@@ -71,7 +71,18 @@ database configuration.
 
 
 #### Index types
-* [Multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) Index that includes multiple columns in the definition
+* [Multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) 
+* Partial indexes — An expression that reduces the set of rows covered for a table, in the index definition show using example:https://hakibenita.com/postgresql-unused-index-size
+* Covering indexes — An index that covers all columns needed for a query
+* Function  index/Expression Index
+
+#### Operator classes — Operators to be used by the indexes, specific to a column
+* https://www.postgresql.org/docs/current/indexes-index-only-scans.html
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-pg_trgm
+
+#### [Multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) 
+
+Index that includes multiple columns in the definition
 ```
 CREATE INDEX idx_region_score_win_count ON game.player_stats (region, score DESC, win_count DESC);
 ```
@@ -84,37 +95,8 @@ ORDER BY region, win_count DESC, score DESC;
 ```
 The difference in ordering index and query prevents Postgres from using the existing composite index.
 
-* Partial indexes — An expression that reduces the set of rows covered for a table, in the index definition Sshow using example:https://hakibenita.com/postgresql-unused-index-size
-```
-CREATE INDEX partial_index_name ON table_name(columnA) WHERE condition;
-```
-* Covering indexes — An index that covers all columns needed for a query
-* Function  index/Expression Index
-```
-CREATE INDEX functional_index_name ON table_name(function_or_expression(columnA ,[additional_columns]))
-```
-The function can be a built-in Postgres function, such as sum(expression) or lower(text) as well as a custom function or expression defined by your application.
-
-```
-CREATE INDEX idx_perf_margin
-ON game.player_stats ((win_count - loss_count));
-```
-```
-SELECT username, win_count, loss_count, (win_count - loss_count) as margin
-FROM game.player_stats
-WHERE (win_count - loss_count) BETWEEN 300 and 450
-ORDER BY margin DESC;
-```
 
 
-
-
-
-
-
-Operator classes — Operators to be used by the indexes, specific to a column
-* https://www.postgresql.org/docs/current/indexes-index-only-scans.html
-* https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-pg_trgm
 
 #### Covering index
 * https://www.postgresql.org/docs/current/indexes-index-only-scans.html
@@ -249,7 +231,31 @@ Ogólnie rzecz biorąc, częściowy indeks musi indeksować kolumnę inną niż 
 
 Celem jest uzyskanie bardzo ukierunkowanego i kompaktowego indeksu, a także oszczędność miejsca na dysku i mniejsze obciążenie procesora. Jednakże indeksy częściowe muszą być znacznie mniejsze od indeksów „ogólnych” (przynajmniej o połowę). Dzięki specjalistycznym indeksom częściowym możliwe jest „wstępne obliczenie” niektórych krytycznych zapytań. 
 
-#### Index funkcyjny
+#### Functional index - Index funkcyjny
+```
+CREATE INDEX partial_index_name ON table_name(columnA) WHERE condition;
+```
+
+
+
+```
+CREATE INDEX functional_index_name ON table_name(function_or_expression(columnA ,[additional_columns]))
+```
+The function can be a built-in Postgres function, such as sum(expression) or lower(text) as well as a custom function or expression defined by your application.
+
+```
+CREATE INDEX idx_perf_margin
+ON game.player_stats ((win_count - loss_count));
+```
+```
+SELECT username, win_count, loss_count, (win_count - loss_count) as margin
+FROM game.player_stats
+WHERE (win_count - loss_count) BETWEEN 300 and 450
+ORDER BY margin DESC;
+```
+
+
+
 ```
 CREATE INDEX ON commandes (date_commande) ;
 EXPLAIN (COSTS OFF) SELECT * FROM commandes WHERE extract('year' from date_commande) = 2011;
