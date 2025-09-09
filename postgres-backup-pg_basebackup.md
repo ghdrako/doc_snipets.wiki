@@ -1,4 +1,4 @@
-It is designed to perform consistent online backups of the file system. These consistent backups are essential for setting up a secondary/slave server during streaming replication and for point-in-time recovery. pg_basebackup is employed to back up the entire cluster. It does not support backing up individual databases or database objects. The backups created by pg_basebackup can be in tar or plain text formats. Using tar and compressed formats is beneficial for minimizing the disk space required to back up and store the data directory, tablespaces, and WAL segments.
+It is designed to perform consistent online backups of the file system. These consistent backups are essential for setting up a secondary/slave server during streaming replication and for point-in-time recovery. `pg_basebackup` is employed to back up the entire cluster. It does not support backing up individual databases or database objects. The backups created by `pg_basebackup` can be in tar or plain text formats. Using tar and compressed formats is beneficial for minimizing the disk space required to back up and store the data directory, tablespaces, and WAL segments.
 
 Steps to perform a successful base backup:
 1. Create a backup directory and an archive location. `mkdir -pv /pgbackup/archivedir` as postgres user
@@ -22,7 +22,7 @@ pg_basebackup -Ft -p5432 -v -D /pgbackup/basebackup
 
 
 
-When you start pg_basebackup, it will wait for the server to do a checkpoint, and then start to copy the Postgres data directory over. 
+When you start `pg_basebackup`, it will wait for the server to do a checkpoint, and then start to copy the Postgres data directory over. 
 
 We are copying data while it is modified and this will return broken, incomplete and wrong data files.
 The content of the base backup is something like a mixture of the data as it was at the beginning of the base backup and of the data as it was at the end of the base backup. Since there is a transaction log entry for every change, we can always repair any inconsistencies using the PostgreSQL transaction log. In other words: corrupted base backup + WAL = consistent data.
@@ -89,3 +89,13 @@ By default, pg_basebackup will operate at full speed. This can lead to trouble, 
  -r, --max-rate=RATE    maximum transfer rate to transfer data directory
                         (in kB/s, or use suffix 'k' or 'M')
 ```
+
+#### Recovery procedure
+* https://www.postgresql.org/docs/current/continuous-archiving.html#BACKUP-PITR-RECOVERY
+
+
+#### Incremental backup Postgres 17+
+* https://www.postgresql.org/docs/current/continuous-archiving.html#BACKUP-INCREMENTAL-BACKUP
+pg_basebackup can take a full or incremental base backup of the database. When used to take a full backup, it makes an exact copy of the database cluster's files. When used to take an incremental backup, some files that would have been part of a full backup may be replaced with incremental versions of the same files, containing only those blocks that have been modified since the reference backup. An incremental backup cannot be used directly; instead, [pg_combinebackup](https://www.postgresql.org/docs/current/app-pgcombinebackup.html) must first be used to combine it with the previous backups upon which it depends.
+
+Incremental backups typically only make sense for relatively large databases where a significant portion of the data does not change, or only changes slowly. For a small database, it's simpler to ignore the existence of incremental backups and simply take full backups, which are simpler to manage. For a large database all of which is heavily modified, incremental backups won't be much smaller than full backups.
