@@ -94,7 +94,7 @@ select * from pg_ls_waldir();
 select * FROM pg_stat_archiver;
 ```
 
-Use tools like ``pg_stat_bgwriter__ and ``pg_stat_progress_vacuum`` to analyze the checkpoint activity and vacuuming process.
+Use tools like `pg_stat_bgwriter__` and `pg_stat_progress_vacuum` to analyze the checkpoint activity and vacuuming process.
 
 #### WAL size
 ```
