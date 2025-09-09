@@ -5,11 +5,11 @@
 * https://www.crunchydata.com/blog/postgres-wal-files-and-sequuence-numbers
 
 #### Command
-* pg_current_wal_lsn -  is the location of the last write
-* pg_current_wal_insert_lsn is the logical location and reflects data in the buffer that has not been written to disk. There is also a flush value that shows what has been written to durable storage.
-* pg_walfile_name - name of the WAL file based select pg_walfile_name(pg_current_wal_insert_lsn());
-* pg_switch_wal
-* pg_waldump
+* `pg_current_wal_lsn()` -  is the location of the last write
+* `pg_current_wal_insert_lsn()` is the logical location and reflects data in the buffer that has not been written to disk. There is also a flush value that shows what has been written to durable storage.
+* `pg_walfile_name` - name of the WAL file based `select pg_walfile_name(pg_current_wal_insert_lsn());`
+* `pg_switch_wal()`
+* `pg_waldump()`
 
 
 ```
