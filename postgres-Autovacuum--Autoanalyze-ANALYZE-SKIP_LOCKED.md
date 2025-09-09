@@ -33,13 +33,15 @@ autovacuum_vacuum_cost_limit | 200 | 2000
 autovacuum_vacuum_cost_delay | 20ms | 2ms
 
 The parameters `autovacuum_vacuum_threshold` and `autovacuum_vacuum_scale_factor` are related to the amount of dead tuples as a fraction of the total tuples. These values express a threshold that when exceeded, acts as triggering logic for a vacuum worker to run.
-These values may be changed for all tables or on individual tables. Changing the value first for individual tables that are heavily updated is a good place to start.
-The default scale factor value is 0.2. This means that when 20 percent of the table size is made up of dead tuples, VACUUM is triggered for that table.
+**These values may be changed for all tables or on individual tables.** Changing the value first for individual tables that are heavily updated is a good place to start.
+
+#### autovacuum_vacuum_scale_factor
+The default scale factor value is `0.2`. This means that when 20 percent of the table size is made up of dead tuples, VACUUM is triggered for that table.
 A good place to start is by following a common recommendation to lower the autovacuum_scale_factor so that VACUUM runs when there are fewer dead tuples. A value of 0.01 (1 percent) or even less causes VACUUM to run earlier than it would have otherwise.This parameter can be changed as the owner user. 
 ```
-ALTER   TABLE  trips  SET  (autovacuum_vacuum_scale_factor = 0.01);
+ALTER TABLE trips SET (autovacuum_vacuum_scale_factor = 0.01);
 ```
-
+#### autovacuum_vacuum_cost_limit
 The parameter `autovacuum_vacuum_cost_limit` specifies a cost of work that Autovacuum completes before it stops running (and goes to sleep). Raising this value increases the cost before Autovacuum stops, which means the worker completes more work (higher cost) and runs longer before it sleeps.
 [autovacuum_vacuum_cost_limit](https://www.postgresql.org/docs/current/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-COST-LIMIT), which has a default value of 200. Each autovacuum thread is assigned a cost limit using this formula shown below:
 ```
@@ -62,7 +64,7 @@ parameters mean is this:
 * If the data page is not in the shared buffer, but the OS cache, the cost will be 10. 
 * If the page has to be marked dirty because the vacuum thread had to delete dead rows, the cost will be 20.
 
-
+#### autovacuum_vacuum_cost_delay
 `autovacuum_vacuum_cost_delay` controls the length of time Autovacuum is paused. A lower value means Autovacuum is paused for shorter periods of time. In the table, the value is reduced from 20ms to 2ms. In PostgreSQL 15, the default value for this parameter became 2ms, so this parameter change isn’t necessary on version 15 or newer.
 * https://blog.sentry.io/transaction-id-wraparound-in-postgres/
 
