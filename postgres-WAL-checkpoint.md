@@ -73,6 +73,9 @@ SHOW wal_level;
 SHOW max_wal_size;   
 SHOW min_wal_size;
 ```
+
+
+
 #### Checkpoint configuration
 ```
 SHOW checkpoint_timeout;  
@@ -80,6 +83,10 @@ SHOW checkpoint_warning;
 SHOW checkpoint_completion_target;  
 SHOW checkpoint_flush_after;
 ```
+```
+checkpoint;  -- wymuszenie wykonania checkpoint-a
+```
+
 #### WAL monitoring
 Monitor database performance metrics such as transaction throughput, checkpoint frequency, and disk I/O.
 
