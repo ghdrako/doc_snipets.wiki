@@ -19,11 +19,19 @@ PostgreSQL database tables are auto-vacuumed by default when 20% of the rows plu
 
 Autovacuum does not recover the disk space taken up by dead tuples.When Autovacuum processes dead tuples, the space they used is marked for re-use and the visibility map (VM) is updated.The visibility map is a data structure that tracks information about heap (table) pages.
 
- information about the last time the ebk schema tables were vacuumed or analyzed:
+Information about the last time the ebk schema tables were vacuumed or analyzed:
 ```
-select relname,last_vacuum, last_autovacuum, last_analyze, vacuum_count, autovacuum_count,
+select relname
+      ,last_vacuum
+      ,last_autovacuum
+      ,last_analyze
+      ,last_autoanalyze
+      ,vacuum_count
+      ,autovacuum_count,
   last_autoanalyze from pg_stat_user_tables where schemaname = 'ebk' order by relname ASC;
 ```
+Zapytanie pozwala stwierdzic czy vacuum jest wystarczajaco czesto wykonywany czy trzeba tunningowac parametry. Dobra praktyka jest monitorowanie tego.
+
 
 #### Autovacuum Database Parameters
 Parameter Name | Original Value | Tuned Value
