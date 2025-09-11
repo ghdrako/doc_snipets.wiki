@@ -79,8 +79,11 @@ COMMIT
 ```
 Sesja Nr 2
 ```
-postgres=*# commit;
-COMMIT
+postgres=*# select *,xmin,xmax from test where id=1;
+ id | produkt | date | xmin | xmax 
+----+---------+------+------+------
+  1 | czajnik |      |  864 |    0
+(1 row)
 ```
 
 
