@@ -249,20 +249,19 @@ LWLock DataRead,BufferContent LWLock -  Postgres internal locks
 Lock contention occurs when multiple transactions compete for access to the same database resource (like a table or row), and at least one transaction has to wait because it requires a lock that conflicts with locks held by other transactions. In PostgreSQL, this commonly happens during schema modifications (DDL operations) that require exclusive locks, or during heavy concurrent DML operations on the same rows. When contention occurs, transactions form a queue, waiting for their turn to acquire the needed lock. High lock contention can lead to decreased throughput, increased latency, and in severe cases, application timeouts or downtime.
 
 ##### [Reducing locking impact](https://xata.io/blog/anatomy-of-locks-reduce#reducing-locking-impact)
-* Use CONCURRENTLY commands
-Commands like CREATE INDEX CONCURRENTLY or ALTER TABLE DETACH PARTITION CONCURRENTLY acquire less-restrictive locks compared to the same statements without CONCURRENTLY, allowing other operations to proceed. However, these commands:
+* Use `CONCURRENTLY` commands
+Commands like `CREATE INDEX CONCURRENTLY` or `ALTER TABLE DETACH PARTITION CONCURRENTLY` acquire less-restrictive locks compared to the same statements without `CONCURRENTLY`, allowing other operations to proceed. However, these commands:
    * Take longer to complete.
    * Are non-transactional (can't be in transaction block, can’t be rolled back).
-   *  Require additional care to handle failures, which can leave partial changes (there are commands like FINALIZE to clean up or finish the work).
+   * Require additional care to handle failures, which can leave partial changes (there are commands like FINALIZE to clean up or finish the work).
 * Split complex operations
 ```
 ALTER TABLE mytable ADD COLUMN newcol timestamptz NOT NULL DEFAULT clock_timestamp();
 ```
-his single command requires an ACCESS EXCLUSIVE lock and will rewrite the entire table. For large tables, this can lead to significant downtime as it:
-
-    Blocks all concurrent access (even SELECTs)
-    Holds the lock for the entire duration of the table rewrite
-    Can take minutes or hours for large tables
+This single command requires an  `ACCESS EXCLUSIVE` lock and will rewrite the entire table. For large tables, this can lead to significant downtime as it:
+* Blocks all concurrent access (even SELECTs)
+* Holds the lock for the entire duration of the table rewrite
+* Can take minutes or hours for large tables
 
 Instead of a single heavy operation we chose above, we can break it into three less-blocking steps:
 ```
@@ -288,4 +287,39 @@ Even better
 ```
 ALTER TABLE mytable ADD COLUMN newcol int NOT NULL DEFAULT 1;
 ```
-This command still requires an ACCESS EXCLUSIVE lock and blocks other operations. However, in modern PostgreSQL versions, it executes very quickly because Postgres recognizes that a constant default value (like 1) can be stored as metadata without rewriting the table. The lock duration is minimal, making this operation much less disruptive in production.
+This command still requires an `ACCESS EXCLUSIVE` lock and blocks other operations. However, in modern PostgreSQL versions, it executes very quickly because Postgres recognizes that a constant default value (like 1) can be stored as metadata without rewriting the table. The lock duration is minimal, making this operation much less disruptive in production.
+
+#### Setting Columns to NOT NULL
+```
+-- Step 1: Add a check constraint (fast with NOT VALID)
+ALTER TABLE users ADD CONSTRAINT users_email_not_null
+  CHECK (email IS NOT NULL) NOT VALID;
+
+-- Step 2: Validate the constraint (allows concurrent operations)
+ALTER TABLE users VALIDATE CONSTRAINT users_email_not_null;
+
+-- Step 3: Set NOT NULL (fast since constraint guarantees no nulls)
+ALTER TABLE users ALTER COLUMN email SET NOT NULL;
+
+-- Step 4: Drop the redundant check constraint
+ALTER TABLE users DROP CONSTRAINT users_email_not_null;
+```
+
+Postgres 18 Update: The upcoming Postgres 18 introduces a [simplified form](https://git.postgresql.org/gitweb/?p=postgresql.git;a=commitdiff;h=a379061a2) that allows NOT NULL constraints to use the NOT VALID attribute directly:
+```
+-- Postgres 18+ - Simplified approach
+ALTER TABLE users ALTER COLUMN email SET NOT NULL NOT VALID;
+ALTER TABLE users VALIDATE CONSTRAINT users_email_not_null;
+```
+
+#### Foreign key constraints
+```
+-- Step 1: Add foreign key without validation
+-- Fast - only updates catalog, doesn't validate existing data
+ALTER TABLE orders ADD CONSTRAINT orders_user_id_fk
+  FOREIGN KEY (user_id) REFERENCES users(id) NOT VALID;
+
+-- Step 2: Validate existing relationships
+-- Can take time but allows concurrent operations
+ALTER TABLE orders VALIDATE CONSTRAINT orders_user_id_fk;
+```
