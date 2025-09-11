@@ -40,12 +40,54 @@ You can log any time your query is waiting on a lock by turning on log_lock_wait
 ```
 log_lock_waits = on
 ```
-#### [Set a lock timeout](https://www.crunchydata.com/blog/one-pid-to-lock-them-all-finding-the-source-of-the-lock-in-postgres#set-a-lock-timeout)
+#### [Set a lock_timeout](https://www.crunchydata.com/blog/one-pid-to-lock-them-all-finding-the-source-of-the-lock-in-postgres#set-a-lock-timeout)
 
-We generally recommend clients set a lock_timeout within a session so that it will cancel the transaction and relinquish any locks it was holding after a certain period of time. This helps to prevent other processes from getting caught up behind them in a chain.
+We generally recommend clients set a `lock_timeout` within a session so that it will cancel the transaction and relinquish any locks it was holding after a certain period of time. This helps to prevent other processes from getting caught up behind them in a chain.
 ```
+-- Option 3: Database level (applies to all connections)
 ALTER SYSTEM SET lock_timeout = '10s';
+
+-- Option 1: Session level (temporary)
+SET lock_timeout = '5s';
+
+-- Option 2: Role level (recommended - persistent across sessions)
+CREATE ROLE ddl_user WITH LOGIN PASSWORD 'secure_password';
+ALTER ROLE ddl_user SET lock_timeout = '5s';
 ```
+
+
+#####  Retry logic
+```
+-- Example DDL script with retry logic
+DO $$
+DECLARE
+    max_attempts INTEGER := 10;
+    attempt INTEGER := 1;
+    success BOOLEAN := FALSE;
+BEGIN
+    WHILE attempt <= max_attempts AND NOT success LOOP
+        BEGIN
+            SET lock_timeout = '2s';
+            ALTER TABLE users ALTER COLUMN description TYPE text;
+            success := TRUE;
+            RAISE NOTICE 'DDL succeeded on attempt %', attempt;
+        EXCEPTION
+            WHEN lock_not_available THEN
+                RAISE NOTICE 'Attempt % failed, retrying in 30 seconds...', attempt;
+                PERFORM pg_sleep(30);
+                attempt := attempt + 1;
+        END;
+    END LOOP;
+
+    IF NOT success THEN
+        RAISE EXCEPTION 'DDL failed after % attempts', max_attempts;
+    END IF;
+END $$;
+```
+
+
+
+
 
 Find the source of the lock
 ```
