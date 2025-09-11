@@ -2,6 +2,7 @@
 * https://github.com/steve-chavez/socnet/blob/master/security/friendships.sql
 * https://www.postgresql.org/docs/current/rules-privileges.html
 * https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+* https://www.bytebase.com/blog/postgres-row-level-security-footguns/
 
 ### Enable on table
 ```
