@@ -33,9 +33,9 @@ Sesja NR 1. | Sesja NR 2.
 `postgres=*# select *,xmin,xmax from test where id=1;` |
 ` id | produkt | date | xmin | xmax ` |
 `----+---------+------+------+------`
-`  1 |         |      |  860 |    0 ` |
+`  1 ;         ;      ;  860 ;    0 ` |
 `(1 row)` |
-
+```
 postgres=*# update test set produkt='czajnik' where id=1;
 UPDATE 1
 postgres=*# select *,xmin,xmax from test where id=1; 
