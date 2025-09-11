@@ -72,6 +72,17 @@ postgres=*# select *,xmin,xmax from test where id=1;
 ```
 Sesja NR 2 ciagle widzi wartość ID=1. PostgreSQL, żeby rozpoznać jakie dane powinien pokazać używa kolumn xmin i xmax. Popatrzmy na nie, w transakcji NR 1 mamy xmin 860 oraz xmax 0, w NR 2 xmin 860 i xmax 864. Dzięku temu PG wie, żę ktoś dokonały zmian ale ich nie pokazuje.
 
+Sesja NR 1
+```
+postgres=*# commit;
+COMMIT
+```
+Sesja Nr 2
+```
+postgres=*# commit;
+COMMIT
+```
+
 
 #### Isolation level
 
