@@ -26,16 +26,23 @@ managed by PostgreSQL Server.
 
 The default isolation level is **READ COMMITTED**.
 #### Example
-Sesja NR 1. | Sesja NR 2.
------------ | -------------
-`postgres=# start transaction ;` |
-`START TRANSACTION` |
-`postgres=*# select *,xmin,xmax from test where id=1;` |
-` id | produkt | date | xmin | xmax ` |
-`----+---------+------+------+------`
-`  1 ;         ;      ;  860 ;    0 ` |
-`(1 row)` |
+tabela
 ```
+ id | produkt |    date    
+----+---------+------------
+  1 |         | 
+```
+
+Sesja NR 1. | Sesja NR 2.
+```
+postgres=# start transaction ;
+START TRANSACTION
+postgres=*# select *,xmin,xmax from test where id=1; 
+ id | produkt | date | xmin | xmax 
+----+---------+------+------+------
+  1 |         |      |  860 |    0
+(1 row)
+
 postgres=*# update test set produkt='czajnik' where id=1;
 UPDATE 1
 postgres=*# select *,xmin,xmax from test where id=1; 
@@ -45,7 +52,25 @@ postgres=*# select *,xmin,xmax from test where id=1;
 (1 row)
 ```
 
+Sesja NR 2.
 
+W tym samym czasie:
+```
+postgres=# start transaction ;
+START TRANSACTION
+postgres=*# select *,xmin,xmax from test where id=1;
+ id | produkt | date | xmin | xmax 
+----+---------+------+------+------
+  1 |         |      |  860 |    0
+(1 row)
+-- po update w sesji 1
+postgres=*# select *,xmin,xmax from test where id=1;
+ id | produkt | date | xmin | xmax 
+----+---------+------+------+------
+  1 |         |      |  860 |  864
+(1 row)
+```
+Sesja NR 2 ciagle widzi wartość ID=1. PostgreSQL, żeby rozpoznać jakie dane powinien pokazać używa kolumn xmin i xmax. Popatrzmy na nie, w transakcji NR 1 mamy xmin 860 oraz xmax 0, w NR 2 xmin 860 i xmax 864. Dzięku temu PG wie, żę ktoś dokonały zmian ale ich nie pokazuje.
 
 
 
