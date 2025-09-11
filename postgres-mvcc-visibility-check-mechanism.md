@@ -1,4 +1,5 @@
 * https://www.postgresql.org/docs/current/ddl-system-columns.html
+* https://www.postgresql.org/docs/current/transaction-iso.html
 * https://www.highgo.ca/2024/04/19/a-deeper-look-inside-postgresql-visibility-check-mechanism/
 
 With MVCC, reading from the database never has to wait. Writing to the DB doesn’t block reading, and reading doesn’t block writing.
@@ -24,6 +25,31 @@ don’t block writers and vice versa where user action is not required and is
 managed by PostgreSQL Server.
 
 The default isolation level is **READ COMMITTED**.
+#### Example
+Sesja NR 1. | Sesja NR 2.
+----------- | -------------
+`postgres=# start transaction ;` |
+
+START TRANSACTION
+postgres=*# select *,xmin,xmax from test where id=1; 
+ id | produkt | date | xmin | xmax 
+----+---------+------+------+------
+  1 |         |      |  860 |    0
+(1 row)
+
+postgres=*# update test set produkt='czajnik' where id=1;
+UPDATE 1
+postgres=*# select *,xmin,xmax from test where id=1; 
+ id | produkt | date | xmin | xmax 
+----+---------+------+------+------
+  1 | czajnik |      |  864 |    0
+(1 row)
+```
+
+
+
+
+
 
 For the `alter system` command, the scope is for the entire database, 
 and with the `set transaction` command, the scope is for individual sessions. 
