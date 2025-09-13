@@ -1,6 +1,8 @@
 * https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
 * https://djot.net/
 * https://johnmacfarlane.net/beyond-markdown.html
+* https://www.markdowntutorial.com/
+* https://daringfireball.net/projects/markdown/
 #### Tables
 
 Tables aren't part of the core Markdown spec, but they are part of GFM and Markdown Here supports them. They are an easy way of adding tables to your email -- a task that would otherwise require copy-pasting from another application.
