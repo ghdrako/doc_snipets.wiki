@@ -1,3 +1,6 @@
+* https://www.baeldung.com/linux/qemu-from-terminal
+
+
 #### QEMU
 
 Emulator + wirtualizator - Potrafi emulować dowolną architekturę procesora (x86, ARM, RISC-V, MIPS, PowerPC itd.).
