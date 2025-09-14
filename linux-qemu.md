@@ -50,4 +50,13 @@ qemu-system-riscv64 \
 ```
 (gdzie bbl to bootloader+kernel RISC-V Linuxa)
 
-
+```
+curl -O https://nl.alpinelinux.org/alpine/v3.8/releases/x86_64/alpine-standard-3.8.0-x86_64.iso qemu-img create -f qcow2 alpine.qcow2 16G
+qemu-system-x86_64 \
+    -enable-kvm \
+    -m 2048 \
+    -nic user,model=virtio \
+    -drive file=alpine.qcow2,media=disk,if=virtio \
+    -cdrom alpine-standard-3.8.0-x86_64.iso \
+    -sdl
+```
