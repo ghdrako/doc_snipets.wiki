@@ -1,7 +1,22 @@
 * https://public.dalibo.com/exports/formation/manuels/formations/dba2/dba2.handout.html
 <img width="897" height="557" alt="obraz" src="https://github.com/user-attachments/assets/efdd20c1-5387-40f1-ad3a-63d183faf150" />
 
+Architektura PostgreSQL jest wieloprocesowa, a nie wielowątkowa.Oznacza to, że każdy proces PostgreSQL jest wykonywany w odizolowanym kontekście pamięci, a komunikacja między tymi procesami opiera się na mechanizmach układu międzyprocesowego: semaforach, obszarach pamięci współdzielonej, gniazdach. Kontrastuje to z architekturą wielowątkową, w której cały silnik działa w jednym procesie, z wieloma wątkami egzekucyjnymi (kontekstami), gdzie wszystko jest domyślnie współdzielone.
 
+Główną zaletą tej architektury wieloprocesowej jest stabilność: jeden proces, w przypadku problemu, uszkadza tylko pamięć (lub pamięć współdzieloną), awaria jednego procesu nie wpływa bezpośrednio na innych. Jego główną wadą jest statyczna alokacja zasobów pamięci współdzielonej: nie są one do wielkości gorącej wielkości.
+
+Wszystkie procesy PostgreSQL uzyskują dostęp do obszaru „wspólnej pamięci”. Obszar ten zawiera informacje, które należy udostępnić między klientami, takie jak pamięć podręczna danych, na przykład informacje o stanie każdej sesji.
+
+PostgreSQL korzysta z architektury klienta i serwera. Połączymy się tylko z PostgreSQL za pomocą dobrze zdefiniowanego protokołu, nigdy nie uzyskujemy dostępu do plików danych.
+```
+# ps f -e --format=pid,command | grep -E "postgres|postmaster"
+```
+W Ubuntu głowny proces nie nazywa sie postmaster tylko postgres.
+
+* **postmaster** -  jest odpowiedzialny za nadzorowanie innych procesów, a także biorąc pod uwagę połączenia przychodzące.
+* **background writer** and **checkpointer** - realizuja zapisy w tle
+* **walwriter** - pisze z wyprzedzeniem do dziennika transakcji, w celu ograniczenia pracy operacji COMMIT.
+* **autovacuum launcher** - zarzadza wykonywaniem operacji autovacuum
 
 ![obraz](https://github.com/user-attachments/assets/99351b81-b143-4141-a5b5-4577d1141f04)
 
