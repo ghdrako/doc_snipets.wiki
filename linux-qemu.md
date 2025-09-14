@@ -1,0 +1,35 @@
+#### QEMU
+
+Emulator + wirtualizator - Potrafi emulować dowolną architekturę procesora (x86, ARM, RISC-V, MIPS, PowerPC itd.).
+
+Tryby pracy:
+* pełna emulacja CPU – działa wolniej, ale pozwala odpalić np. program ARM na PC x86, albo RISC-V kernel na zwykłym laptopie.
+* KVM (Linux) – jeśli host i guest mają tę samą architekturę (np. obie x86_64), QEMU może korzystać z akceleracji sprzętowej i działa wtedy szybciej (z prędkością zbliżoną do VirtualBox/VMware).
+
+* https://popovicu.com/posts/writing-an-operating-system-kernel-from-scratch/
+#### Przyklad emulacji Risk-V
+```
+qemu-system-riscv64 \
+    -machine virt \
+    -nographic \
+    -bios default \
+    -kernel kernel.elf
+```
+* machine virt → wirtualna płyta RISC-V dostarczana przez QEMU (z UART, timerem itd.).
+* nographic → wyłącza GUI, używa terminala jako konsoli (wygodne przy bare-metal).
+* bios default → ładuje OpenSBI (firmware, który obsłuży M-mode i uruchomi kernel w S-mode).
+* kernel kernel.elf → Twój własny kernel lub program bare-metal.
+
+
+linux Risk-V
+```
+qemu-system-riscv64 \
+    -machine virt \
+    -nographic \
+    -bios default \
+    -kernel bbl \
+    -append "console=ttyS0"
+```
+(gdzie bbl to bootloader+kernel RISC-V Linuxa)
+
+
