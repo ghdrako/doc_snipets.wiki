@@ -1,3 +1,7 @@
+* https://public.dalibo.com/exports/formation/manuels/formations/dba2/dba2.handout.html
+<img width="897" height="557" alt="obraz" src="https://github.com/user-attachments/assets/efdd20c1-5387-40f1-ad3a-63d183faf150" />
+
+
 
 ![obraz](https://github.com/user-attachments/assets/99351b81-b143-4141-a5b5-4577d1141f04)
 
