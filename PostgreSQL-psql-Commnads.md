@@ -19,6 +19,7 @@ Description | Meta-Command
 `\d` | Describe all objects (tables,views, sequences ...)
 `\dn+` | Describe schemas (namespaces) 
 `\dt` | Describe all tables 
+`\dt '*'."TesT"` | find the table schemat name
 `\dv` | Describe views 
 `\d+` | Describe definition when used with a view
 `\x` | Toggle expanded display 
