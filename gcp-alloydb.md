@@ -1,13 +1,18 @@
+* [AlloyDB for PostgreSQL Intelligent Scalable Storage](https://cloud.google.com/blog/products/databases/alloydb-for-postgresql-intelligent-scalable-storage)
+* [AlloyDB for PostgreSQL under the hood: Columnar engine](https://cloud.google.com/blog/products/databases/alloydb-for-postgresql-columnar-engine)
+* [Deep Dive into Google’s AlloyDB Architecture for PostgreSQL](https://www.dragonsegg.xyz/google-alloydb-architecture-deep-dive/)
+* [AlloyDB for PostgreSQL under the hood: Business continuity](https://dataintegration.info/alloydb-for-postgresql-under-the-hood-business-continuity)
+
+
+
 * [Verify Columnar Engine Usage with AlloyDB Operational Views](https://medium.com/google-cloud/verify-columnar-engine-usage-with-alloydb-operational-views-846258121045) by [Anish Nair](https://medium.com/@nairanish)
 * [Leverage Google Cloud Logging + Monitoring for Custom Cloud SQL for Postgres or AlloyDB Alerts](https://stborden.wordpress.com/2023/02/03/leverage-google-cloud-logging-monitoring-for-custom-cloud-sql-for-postgres-or-alloydb-alerts/) by [Shane Borden](https://stborden.wordpress.com/about/)
 * [Essential SQL for exploring AlloyDB Columnar Engine](https://medium.com/google-cloud/alloydb-columnar-engine-views-2d8099a11317) by [Deepak Mahto](https://medium.com/@mahtodeepak)
 * [Enhancing Google Cloud AlloyDB Interaction with Custom psql Shortcuts](https://medium.com/google-cloud/enhancing-google-cloud-alloydb-and-postgresql-interaction-with-custom-psql-shortcuts-f0fdc3ce55c3) by [Deepak Mahto](https://medium.com/@mahtodeepak)
 * [An Initial Test of Google’s AlloyDB Columnar Engine](https://blog.pythian.com/an-initial-test-of-googles-alloydb-columnar-engine/) by [Simon Pane](https://blog.pythian.com/author/pane/)
 
-
-
-
 * https://www.youtube.com/watch?v=o5pKfH0Tonw
+
 Citus and Timescale are postgres extensions that focus on partitioning data primarily. Citus focused on scaling out across multiple nodes based on whatever primary key you wanted. Timescale focused on single-node and then added multiple nodes later, focused on time (or other integer-based values) and more utilities around time-based analysis.
 The Citus team also had a columnar data storage extension that's finally more production ready and Timescale created their own implementation by using columnar data but still storing it in the default rowstore and handling the differences in the query layer.
 
