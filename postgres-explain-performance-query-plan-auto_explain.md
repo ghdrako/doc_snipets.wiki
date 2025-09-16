@@ -249,3 +249,5 @@ W planie zapytania PostgreSQL (EXPLAIN ANALYZE) zawsze widzisz dwie perspektywy 
 To jest szacunek planisty (Postgres estymuje liczbę wierszy na podstawie statystyk, histogramów, rozkładu wartości w kolumnach itp.).To nie są faktyczne dane. To prognoza, która pomaga optymalizatorowi wybrać plan.
 2. rows=333333 (sekcja actual) To jest rzeczywista liczba wierszy, które operator zwrócił w trakcie wykonywania zapytania. W tym przypadku faktyczne dane różnią się od szacunku. To oznacza, że statystyki tabeli lub selektywność warunków były niedokładne.
 3. loops=3 Ta liczba mówi, że operator był wykonany 3 razy (np. w pętli Nested Loop). Czyli faktyczna całkowita liczba zwróconych wierszy = 333333 * 3 = 999999. Warto zwrócić uwagę: liczba wierszy w rows=... w linii actual dotyczy jednego przebiegu operatora.
+
+W EXPLAIN parametr `width=4` oznacza średni rozmiar jednego wiersza zwracanego przez ten operator, w bajtach. width nie mówi o tym, ile faktycznie zajmują wiersze w pamięci/dysku podczas wykonania zapytania, tylko jak Postgres to szacuje w fazie planowania.
