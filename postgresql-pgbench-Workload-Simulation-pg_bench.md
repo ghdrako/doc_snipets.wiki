@@ -125,7 +125,10 @@ time pgbench -p 6000 -i -s 1000
 Cyclic launch of pgbench in a simple Bash script with iterations, where the number of clients (connections to the database) varies. 
 ```
 /usr/lib/postgresql/15/bin/pgbench -i --scale=4000 --foreign-keys -h $(hostname) -p 5432 -U postgres test
- 
+```
+
+
+``` 
 #!/bin/bash
 clients="1 10 20 50 100"
 t=600
