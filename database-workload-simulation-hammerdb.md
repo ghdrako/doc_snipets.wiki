@@ -7,7 +7,7 @@ supporting Microsoft SQL Server, IBM Db2, Oracle, PostgreSQL, MariaDB and MySQL 
 HammerDB has graphical and command line interfaces for the Windows and Linux operating systems.
 
 
-HammerDB supports 2 workloads derived from TPC specifications to test these different requirements, namely TPROC-C derived from TPC-C for OLTP and TPROC-H derived from TPC-H for OLAP.
+HammerDB supports 2 workloads derived from TPC specifications to test these different requirements, namely TPROC-C derived from **TPC-C** for OLTP and TPROC-H derived from **TPC-H** for OLAP.
 
 By default HammerDB implements a cached vs a scaled workload but can implement both types of benchmark
 #### Docker
