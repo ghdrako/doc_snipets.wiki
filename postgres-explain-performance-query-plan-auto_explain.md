@@ -242,9 +242,9 @@ Index Scan → mały startup, większy odstęp do total (wyniki lecą strumienie
 Sort → duży startup, mały odstęp do total (wyniki lecą dopiero po całym przygotowaniu
 
 W planie zapytania PostgreSQL (EXPLAIN ANALYZE) zawsze widzisz dwie perspektywy cost i actual, np.: 
-(cost=0.00..20918.10 rows=423910 width=4)
-(actual time=0.085..52.527 rows=333333 loops=3)
-
+```
+(cost=0.00..20918.10 rows=423910 width=4)(actual time=0.085..52.527 rows=333333 loops=3)
+```
 1. rows=423910 (sekcja cost/plan)
 To jest szacunek planisty (Postgres estymuje liczbę wierszy na podstawie statystyk, histogramów, rozkładu wartości w kolumnach itp.).To nie są faktyczne dane. To prognoza, która pomaga optymalizatorowi wybrać plan.
 2. rows=333333 (sekcja actual) To jest rzeczywista liczba wierszy, które operator zwrócił w trakcie wykonywania zapytania. W tym przypadku faktyczne dane różnią się od szacunku. To oznacza, że statystyki tabeli lub selektywność warunków były niedokładne.
