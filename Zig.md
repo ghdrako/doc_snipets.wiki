@@ -14,7 +14,7 @@
 * [Zig Standard Library Reference](https://ziglang.org/documentation/master/std/)
 * [Zig Guide](https://zig.guide/)
 * [Karl Seguin Blog](https://www.openmymind.net/)
-
+* https://dayvster.com/blog/tag/zig/
 
 #### memory allocators
 * https://www.youtube.com/watch?v=vHWiDx_l4V0&ab_channel=ZigSHOWTIME
