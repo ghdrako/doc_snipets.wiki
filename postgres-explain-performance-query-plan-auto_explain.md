@@ -219,3 +219,24 @@ index in inner table must exist
 ![obraz](https://github.com/user-attachments/assets/711ff154-b0b2-498f-9ac2-30887c273dda)
 ![obraz](https://github.com/user-attachments/assets/a58bbb0a-4c0f-4567-ba1f-f31dab999fd1)
 
+
+
+W planie zapytania PostgreSQL (EXPLAIN ANALYZE) zawsze widzisz dwa czasy w nawiasach, np.:
+```
+(actual time=129.197..139.841 rows=10 loops=1)
+```
+To oznacza:
+* 129.197 → czas rozpoczęcia zwracania pierwszego wiersza (ang. `startup time`)
+* 139.841 → czas zakończenia zwracania ostatniego wiersza (ang. `total time`)
+
+Przy Sort:
+
+PostgreSQL musi najpierw wczytać i posortować cały zestaw wejściowy → dlatego pierwszy wiersz pojawia się dopiero po skończeniu sortowania.
+
+Gdy już ma posortowane dane w pamięci (lub na dysku, jeśli nie zmieściły się w RAM), wtedy ich zwracanie to tylko szybkie odczytywanie z bufora → więc od pierwszego do ostatniego wiersza czas jest minimalny.
+
+Index Scan:
+
+Index Scan → mały startup, większy odstęp do total (wyniki lecą strumieniem).
+
+Sort → duży startup, mały odstęp do total (wyniki lecą dopiero po całym przygotowaniu
