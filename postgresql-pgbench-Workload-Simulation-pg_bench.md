@@ -120,3 +120,21 @@ SELECT * FROM test_bench WHERE id=2;
 ```
 time pgbench -p 6000 -i -s 1000
 ```
+
+
+Cyclic launch of pgbench in a simple Bash script with iterations, where the number of clients (connections to the database) varies. 
+```
+/usr/lib/postgresql/15/bin/pgbench -i --scale=4000 --foreign-keys -h `hostname` -p 5432 -U postgres test
+ 
+#!/bin/bash
+clients="1 10 20 50 100"
+t=600
+dir=/var/lib/postgresql/test_result
+mkdir -p $dir
+for c in $clients; do
+echo "pgbench_${c}_${t}.txt"
+echo "start test: "`date +"%Y.%m.%d_%H:%M:%S"` >> "${dir}/pgbench_${c}.txt"
+/usr/lib/postgresql/15/bin/pgbench -h `hostname` -p 5432 test -c $c -j $c -T $t >> "${dir}/pgbench_${c}.txt"
+echo "stop test: "`date +"%Y.%m.%d_%H:%M:%S"` >> "${dir}/pgbench_${c}.txt"
+done
+```
