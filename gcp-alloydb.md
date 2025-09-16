@@ -24,6 +24,9 @@ Aurora Postgres and AlloyDB are fundamentally the same thing and involve taking 
 * https://cloud.google.com/alloydb/docs/cluster-create#gcloud
 
 #### AlloyDB Omni
+* [install AlloyDB Omni ](https://cloud.google.com/alloydb/docs/omni/install)
+* [Install AlloyDB Omni on a VM](https://cloud.google.com/alloydb/docs/omni/quickstart)
+* https://weidongzhou.wordpress.com/2023/08/18/gcp-alloydb-blog-series-part-2-install-alloydb-omni/
 
 AlloyDB Omni - Downloadable edition of AlloyDB, designed to run anywhere—in your data center, on your laptop, at the edge, and in any cloud.
 * https://cloud.google.com/alloydb/omni?hl=pl
