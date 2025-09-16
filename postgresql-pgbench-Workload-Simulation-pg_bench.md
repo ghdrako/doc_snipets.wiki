@@ -52,7 +52,7 @@ $ pgbench -i -s 100 --partitions=10 --partition-method=hash
 Test:
 ```
 $ pgbench -j $( nproc ) -c $( nproc ) -T 30
-
+```
 
 
 #### Custom script
