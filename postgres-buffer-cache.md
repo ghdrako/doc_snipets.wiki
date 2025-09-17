@@ -1,3 +1,6 @@
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-pg_buffercache
+* https://github.com/ghdrako/doc_snipets/wiki/Postgresql-performance-parameters-tunning
+
 Buffer cache is located in the server’s shared memory and is accessible to all the processes. It takes the major part of the shared memory and is surely one of the most important and complex data structures in PostgreSQL.It consists of an array of buffers. Each buffer reserves a memory chuck that can accommodate a single data page together with its header.
 
 A header contains some information about the buf f er and the page in it, such as:
