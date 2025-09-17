@@ -56,12 +56,15 @@ max_connections = max(4 * number of CPU cores, 100)
    * shared_buffers
 
 ![obraz](https://github.com/user-attachments/assets/f0cc7d53-9443-4e27-a2ce-e1d935da6c93)
-OLTP usage may benefit from having a large shared memory that can fit the part of the dataset that’s in use, whereas the same large shared_buffers may be wasted on an OLAP workload that only visits each buffer once. The default unit used for shared_buffers is the buffer (8192 bytes), so you’re specifying how many buffers to allocate.
 
-* systemy oltp 25-40% ram-u maszyny
-* systemy olap 15-25% ram-u maszyny - dominuja full scany i lepiej pamiec dac do work_mem
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-buffer-cache
 
-Im większy shared_buffers, tym większy powinien być max_wal_size, żeby checkpointy nie były za częste - minimalizacja disk IO.
+OLTP usage may benefit from having a large shared memory that can fit the part of the dataset that’s in use, whereas the same large shared_buffers may be wasted on an OLAP workload that only visits each buffer once. The default unit used for shared_buffers is the buffer (8192 bytes), so you’re specifying how many buffers to allocate. The default size of the shared buffer is 128 MB.The parameter can only be altered or set at the server start.
+
+* systemy oltp 25-40% ram-u maszyny ( RAM >= 1GB)
+* systemy olap 15-25% ram-u maszyny - dominuja full scany i lepiej pamiec dac do `work_mem`
+
+Im większy shared_buffers, tym większy powinien być `max_wal_size`, żeby checkpointy nie były za częste - minimalizacja disk IO.
 
 
    * work_mem - usawiac na poziomie sesii które tego potrzebują a nie globalnie
