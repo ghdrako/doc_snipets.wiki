@@ -164,7 +164,36 @@ WHERE order_id = 100
 ```
 The `pizza->'size'` value is compared to the "small" JSON object with double quotes, while the `pizza->>'crust'` value is checked against a regular gluten_free text value.
 
+```
+CREATE TABLE personnes (datas jsonb );
+INSERT INTO personnes (datas) VALUES 
+(' { "firstName": "Jean", "lastName": "Valjean", "address": { "streetAddress": "43 rue du Faubourg Montmartre", "city": "Paris", "postalCode": "75002" }, "phoneNumbers": [ { "number": "06 12 34 56 78" }, {"type": "bureau", "number": "07 89 10 11 12"} ], "children": [], "spouse": null } '), 
+(' { "firstName": "Georges", "lastName": "Durand", "address": { "streetAddress": "27 rue des Moulins", "city": "Châteauneuf", "postalCode": "45990" }, "phoneNumbers": [ { "number": "06 21 34 56 78" }, {"type": "bureau", "number": "07 98 10 11 12"} ], "children": [], "spouse": null } ');
 
+ SELECT datas->>'firstName' AS prenom, -- text datas->'address' AS addr -- jsonb FROM personnes ;
+SELECT datas #>> '{address,city}' AS villes FROM personnes ; -- text SELECT datas['address']['city'] as villes from personnes ; -- jsonb, v14 SELECT datas['address']->>'city' as villes from personnes ; -- text, v14 SELECT jsonb_array_elements (datas->'phoneNumbers')->>'number' FROM personnes;
+
+SELECT datas #>> '{address,city}' AS villes FROM personnes ;
+villes 
+-------------
+Paris 
+Châteauneuf
+-- Postgresql 14+
+SELECT datas['address']['city'] AS villes FROM personnes ;
+villes 
+---------------
+"Paris" 
+"Châteauneuf"
+
+SELECT jsonb_array_elements (datas->'phoneNumbers')->>'number' AS numero FROM personnes ;
+numero 
+----------------
+06 12 34 56 78 
+07 89 10 11 12 
+06 21 34 56 87 
+07 98 10 11 13
+
+```
 
 Operator | Right Operand Type | Description
 -- | -- | --
@@ -309,6 +338,18 @@ SELECT jsonb_pretty(json_agg(x)::jsonb)
 ```
 Keep in mind, the + symbols are again injected by psql and are not present in the result set sent by the database.
 
+```
+CREATE TABLE json_table (id serial, document jsonb);
+INSERT INTO json_table (document) VALUES (' { "id": 3, "sous_document": { "label": "mon_sous_document", "mon_tableau": [ {"categorie": "categorie"}, {"categorie": "unique"} ] } } ');
+
+SELECT document->'id' 
+FROM json_table j, 
+LATERAL jsonb_array_elements(document #> '{sous_document, mon_tableau}') 
+   AS elements_tableau 
+WHERE elements_tableau->>'categorie' = 'categorie';
+
+```
+
 #### Turn json document into sql row
 * ``json_populate_record`` function helps us to map suitable JSON to the table:
 ```
@@ -336,7 +377,41 @@ test=# SELECT * FROM t_json;
 (1 row)  
 ```
 #### Accessing a JSON document
- 
+ Wyodrębnienie fragmentu JSON-a jest w rzeczywistości funkcją niezmienną, a zatem indeksowalną. Indeks funkcyjny umożliwia bezpośredni dostęp do niektórych właściwości, na przykład:
+```
+CREATE INDEX idx_prs_nom ON personnes ((datas->>'lastName')) ;
+```
+Inną możliwością jest denormalizacja interesującego pola JSON do osobnego, automatycznie zarządzanego i indeksowanego pola w tabeli:
+```
+ALTER TABLE personnes ADD COLUMN lastname text GENERATED ALWAYS AS ((datas->>'lastName')) STORED ;
+ANALYZE personnes ;
+CREATE INDEX ON personnes (lastname) ;
+```
+To pole zajmuje trochę więcej miejsca na dysku, ale może być korzystne dla czytelności kodu, łatwości obsługi niektórych narzędzi lub dla niektórych użytkowników. W przypadku dużych plików JSON pozwala to również uniknąć konieczności przesyłania danych do tabeli TOAST.
+
+#### Index GIN
+Pola jsonb mogą korzystać z zaawansowanych funkcji PostgreSQL, w tym indeksów GIN, za pośrednictwem dwóch klas operatorów.
+
+Mimo że domyślny operator GIN dla jsonb obsługuje więcej operacji, często wystarczające, a co ważniejsze, bardziej wydajne jest wybranie operatora `jsonb_path_ops`
+```
+CREATE INDEX idx_prs ON personnes USING gin (datas jsonb_path_ops) ;
+```
+jsonb_path_ops w szczególności obsługuje operator „contains” (@>):
+```
+
+```
+EXPLAIN (ANALYZE) SELECT datas->>'firstName' FROM personnes WHERE datas @> '{"lastName": "Dupont"}'::jsonb ;
+QUERY PLAN 
+--------------------------------------------------------------------
+Bitmap Heap Scan on personnes (cost=2.01..3.02 rows=1 width=32) 
+                              (actual time=0.018..0.019 rows=1 loops=1) 
+Recheck Cond: (datas @> '{"lastName": "Dupont"}'::jsonb) 
+Heap Blocks: exact=1 
+-> Bitmap Index Scan on idx_prs (cost=0.00..2.01 rows=1 width=0) 
+                                (actual time=0.010..0.010 rows=1 loops=1) 
+  Index Cond: (datas @> '{"lastName": "Dupont"}'::jsonb) 
+Planning Time: 0.052 ms 
+Execution Time: 0.104 ms
 ```
 create table js(id serial primary key, extra jsonb);
 insert into js(extra) 
