@@ -376,7 +376,9 @@ test=# SELECT * FROM t_json;
  54 | 65
 (1 row)  
 ```
-#### Accessing a JSON document
+#### Accessing a JSON document - indexing
+* https://docs.postgresql.fr/current/datatype‑json.html#JSON‑INDEXING
+
  Wyodrębnienie fragmentu JSON-a jest w rzeczywistości funkcją niezmienną, a zatem indeksowalną. Indeks funkcyjny umożliwia bezpośredni dostęp do niektórych właściwości, na przykład:
 ```
 CREATE INDEX idx_prs_nom ON personnes ((datas->>'lastName')) ;
@@ -397,7 +399,6 @@ Mimo że domyślny operator GIN dla jsonb obsługuje więcej operacji, często w
 CREATE INDEX idx_prs ON personnes USING gin (datas jsonb_path_ops) ;
 ```
 jsonb_path_ops w szczególności obsługuje operator „contains” (@>):
-```
 
 ```
 EXPLAIN (ANALYZE) SELECT datas->>'firstName' FROM personnes WHERE datas @> '{"lastName": "Dupont"}'::jsonb ;
@@ -413,6 +414,14 @@ Heap Blocks: exact=1
 Planning Time: 0.052 ms 
 Execution Time: 0.104 ms
 ```
+Ten typ indeksu jest mniej wydajny niż klasyczny indeks funkcyjny B-tree, ale sprawdza się idealnie, gdy klucz wyszukiwania nie jest znany, a dowolne pole w JSON jest kryterium. Ponadto jest on skompresowany.
+
+Indeks GIN nie pozwala jednak na _Index Only Scan_.
+
+Przede wszystkim indeks GIN nie pozwala na przeszukiwanie klasycznych operatorów B-drzewa (<, <=, >, >=) ani zawartości tabel. W tym celu jesteśmy zmuszeni powrócić do świata relacji lub skorzystać z indeksów funkcyjnych opisanych powyżej. Dlatego lepiej jest używać konkretnych operatorów, takich jak „contains” (@>).
+
+
+
 create table js(id serial primary key, extra jsonb);
 insert into js(extra) 
  values ('[1, 2, 3, 4]'), 
@@ -563,6 +572,10 @@ values (
 );
 ```
 #### JSON query path 
+* https://www.postgresql.eu/events/pgconfeu2019/sessions/session/2555/slides/221/jsonpath‑pgconfeu‑2019.pdf 
+* https://paquier.xyz/postgresql‑2/postgres‑12‑jsonpath/
+JSON Path ułatwia wyszukiwanie i nawigację po złożonych dokumentach JSON. Eliminuje potrzebę ręcznego nawigowania po węzłach JSON.
+
 You can use json_path_query to retrieve all JSON items returned by the JSON path corresponding to the provided JSON value:
 ```
 postgres=# SELECT jsonb_path_query(emp_data, '$.languages.special') FROM profiles_json;
@@ -571,6 +584,15 @@ postgres=# SELECT jsonb_path_query(emp_data, '$.languages.special') FROM profile
  ["brailey", "some_other_special_langugae"] 
 (1 row)
 ```
+
+```
+SELECT jsonb_path_query (datas, '$.phoneNumbers[*] ? (@.type == "bureau") ') FROM personnes ;
+jsonb_path_query 
+------------------------------------------------
+{"type": "bureau", "number": "07 89 10 11 12"} 
+{"type": "bureau", "number": "07 98 10 11 13"}
+```
+
 #### array_to_json
 Converts any SQL value to a JSON Binary type
 ```
