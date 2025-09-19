@@ -177,6 +177,53 @@ Indeksowanie tych pól można przeprowadzić za pomocą różnych typów indeks�
 #### XML data type
  * https://www.postgresql.org/docs/current/datatype-xml.html
  * https://www.postgresql.org/docs/current/functions-xml.html
+ * https://docs.postgresql.fr/current/xml‑limits‑conformance.html 
+ 
+Typ xml, domyślnie włączony, weryfikuje, czy wstawiony plik XML jest „poprawnym” dokumentem, czy też stanowi fragment treści („content”). Kodowanie UTF-8 jest obowiązkowe. Istnieją pewne ograniczenia w porównaniu z najnowszymi wersjami standardu, XPath i XQuery8. Przechowywanie odbywa się w postaci tekstu, dlatego korzysta z mechanizmu kompresji TOAST.
+
+
+Proste porównanie nie jest możliwe, a zatem indeksowanie nie jest możliwe bezpośrednio. Konieczne będzie użycie wyrażenia XPath.
+
+Na przykład: XMLPARSE konwertuje ciąg znaków na dokument XML, natomiast XMLSERIALIZE działa odwrotnie.
+```
+CREATE TABLE liste_cd (catalogue xml) ;
+\d liste_cd 
+Table « public.liste_cd » 
+Colonne | Type | Collationnement | NULL-able | Par défaut 
+-----------+------+-----------------+-----------+------------catalogue | xml | | | 
+
+ INSERT INTO liste_cd SELECT XMLPARSE ( DOCUMENT $$<?xml version="1.0" encoding="UTF-8"?> <CATALOG> <CD> <TITLE>The Times They Are a-Changin'</TITLE> <ARTIST>Bob Dylan</ARTIST> <COUNTRY>USA</COUNTRY> <YEAR>1964</YEAR> </CD> <CD> <TITLE>Olympia 1961</TITLE>
+<ARTIST>Jacques Brel</ARTIST> <COUNTRY>France</COUNTRY> <YEAR>1962</YEAR> </CD> </CATALOG> $$ ) ;
+
+--- Noter le $$ pour délimiter une chaîne contenant une apostrophe 
+
+SELECT XMLSERIALIZE (DOCUMENT catalogue AS text) FROM liste_cd;
+xmlserialize 
+--------------------------------------------------
+<?xml version="1.0" encoding="UTF-8"?> + 
+<CATALOG> + 
+<CD> + 
+<TITLE>The Times They Are a-Changin'</TITLE>+ 
+<ARTIST>Bob Dylan</ARTIST> + 
+<COUNTRY>USA</COUNTRY> + 
+<YEAR>1964</YEAR> + 
+</CD> + 
+<CD> + 
+<TITLE>Olympia 1961</TITLE> + 
+<ARTIST>Jacques Brel</ARTIST> + 
+<COUNTRY>France</COUNTRY> + 
+<YEAR>1962</YEAR> + 
+</CD> + 
+</CATALOG> 
+(1 ligne)
+
+```
+Dostępny jest również query_to_xml do konwersji wyniku zapytania do XML, xmlagg do agregacji pól XML oraz xpath do wyodrębniania węzłów po wyrażeniu XPath 1.0. Uwaga: rozszerzenie xml jest przestarzałe i nie powinno być używane w nowych projektach.
+
+
+
+
+
 The best option when you need to process XML documents might be the XSLT transformation language for XML. PostgreSQL extension PL/XSLT allows writing stored procedurę in this language if you have to deal with XML documents .
 ```
 create extension plxslt;
