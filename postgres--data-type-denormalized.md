@@ -218,10 +218,9 @@ xmlserialize
 (1 ligne)
 
 ```
-Dostępny jest również query_to_xml do konwersji wyniku zapytania do XML, xmlagg do agregacji pól XML oraz xpath do wyodrębniania węzłów po wyrażeniu XPath 1.0. Uwaga: rozszerzenie xml jest przestarzałe i nie powinno być używane w nowych projektach.
+Dostępny jest również query_to_xml do konwersji wyniku zapytania do XML, xmlagg do agregacji pól XML oraz xpath do wyodrębniania węzłów po wyrażeniu XPath 1.0. 
 
-
-
+Uwaga: rozszerzenie xml2 jest przestarzałe i nie powinno być używane w nowych projektach.
 
 
 The best option when you need to process XML documents might be the XSLT transformation language for XML. PostgreSQL extension PL/XSLT allows writing stored procedurę in this language if you have to deal with XML documents .
