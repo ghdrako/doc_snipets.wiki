@@ -421,7 +421,7 @@ Indeks GIN nie pozwala jednak na _Index Only Scan_.
 Przede wszystkim indeks GIN nie pozwala na przeszukiwanie klasycznych operatorów B-drzewa (<, <=, >, >=) ani zawartości tabel. W tym celu jesteśmy zmuszeni powrócić do świata relacji lub skorzystać z indeksów funkcyjnych opisanych powyżej. Dlatego lepiej jest używać konkretnych operatorów, takich jak „contains” (@>).
 
 
-
+```
 create table js(id serial primary key, extra jsonb);
 insert into js(extra) 
  values ('[1, 2, 3, 4]'), 
