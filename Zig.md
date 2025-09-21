@@ -30,3 +30,6 @@ memory layout of a C program
 
 #### Metaprograming
 * https://www.scottredig.com/blog/bonkers_comptime/
+
+#### I/O
+* https://www.openmymind.net/Is-Zigs-New-Io-Unsafe/
