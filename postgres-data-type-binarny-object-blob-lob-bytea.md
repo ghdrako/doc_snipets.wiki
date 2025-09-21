@@ -59,3 +59,25 @@ Duży obiekt wymaga zatem większych nakładów w postaci kodu. W zamian ma on n
 * wywołanie funkcji lo_unlink w kodzie klienta — ryzykując zapomnienie;
 * użycie funkcji wyzwalacza lo_manage dostarczanej przez moduł contrib lo: (zobacz dokumentację14, jeśli duże obiekty nigdy nie są odwoływane więcej niż raz;
 * regularne wywoływanie programu vacuumlo (również contrib15): wyświetla on wszystkie duże obiekty, do których odwołują się bazy danych, a następnie usuwa pozostałe. To rozwiązanie jest oczywiście nieco obciążające.
+
+#### Uzycie odnosnikow do plikow
+```
+CREATE TABLE fichiers (nom text PRIMARY KEY, data OID); --  tabela plików z tekstem i kolumną umożliwiającą referencję do dużych obiektów
+
+psql -c "\lo_import '/etc/passwd'"  --–  Import lokaln plik za pomocą psql do dużego obiektu.
+lo_import 6821285                   -- zwraca OID
+INSERT INTO fichiers VALUES ('/etc/passwd',6821285) ; -- wstawic oid do tablicy
+
+INSERT INTO fichiers SELECT 'postgresql.conf',lo_import('/var/lib/pgsql/15/data/postgresql.conf') ; -- automatyzacja obu powyzszych czynnosci
+
+-- Wyświetl zawartość tych różnych plików za pomocą psql.
+psql -c "SELECT nom,encode(l.data,'escape') \
+FROM fichiers f JOIN pg_largeobject l ON f.data = l.loid;"
+
+-- Zapisanie ich w plikach lokalnych
+psql -c "\lo_export loid_retourné '/home/dalibo/passwd_serveur';"
+
+
+```
+
+
