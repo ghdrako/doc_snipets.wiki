@@ -33,6 +33,8 @@ BEGIN
     END LOOP;
 END
 $$;
+
+CALL proc2();
 ```
 
 #### Call (nest) another stored procedure in a stored procedure.
