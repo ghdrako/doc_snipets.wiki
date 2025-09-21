@@ -82,8 +82,15 @@ DROP FUNCTION addition (integer, integer) ;
  DROP PROCEDURE public.vide_tables ();
 ```
 
-PostgreSQL pozwala na zastąpienie cudzysłowów `$$` lub dowolnym słowem otoczonym `$`. 
-
+PostgreSQL pozwala na zastąpienie cudzysłowów `$$` lub dowolnym słowem otoczonym `$' gdy definjujemy cialo funkcji/procedury. Może to być również przydatne w każdym kodzie realizującym konkatenację łańcuchów znaków zawierających cudzysłowy. Tradycyjna składnia nakazuje je mnożyć dla ochrony, a kod staje się trudny do odczytania.
+```
+requete := requete || '' AND vin LIKE ''''bordeaux%'''' AND xyz ''
+```
+Oto uproszczenie dzięki dolarom
+```
+requete := requete || $sql$ AND vin LIKE 'bordeaux%' AND xyz $sql$
+```
+Jeśli musisz ująć w cudzysłów tekst, który zawiera `$$`, możesz użyć `$Q$`, i tak dalej. Najprościej jest zdefiniować znacznik końca bardziej złożonej rutyny, na przykład zawierającej nazwę funkcji.
 
 
 
