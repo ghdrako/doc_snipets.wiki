@@ -82,6 +82,10 @@ DROP FUNCTION addition (integer, integer) ;
  DROP PROCEDURE public.vide_tables ();
 ```
 
+PostgreSQL pozwala na zastąpienie cudzysłowów `$$` lub dowolnym słowem otoczonym `$`. 
+
+
+
 
 ### Functions
 * https://www.postgresql.org/docs/current/sql‑createfunction.html
