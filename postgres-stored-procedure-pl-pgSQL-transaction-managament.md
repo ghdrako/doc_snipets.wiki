@@ -1,6 +1,49 @@
 * https://www.postgresql.fastware.com/postgresql-insider-mgr-sto-prc
 * https://www.cybertec-postgresql.com/en/subtransactions-and-performance-in-postgresql/
 
+
+Nie można zagnieżdżać transakcji, ponieważ PostgreSQL nie zna podtransakcji.
+```
+CREATE TABLE test1 (a int) ;
+CREATE OR REPLACE PROCEDURE transaction_test1()
+LANGUAGE plpgsql
+AS $$
+BEGIN
+FOR i IN 0..5 LOOP
+INSERT INTO test1 (a) VALUES (i);
+IF i % 2 = 0 THEN
+COMMIT;
+ELSE
+ROLLBACK;
+END IF;
+END LOOP;
+END
+$$;
+CALL transaction_test1();
+
+BEGIN ; CALL transaction_test1() ;
+ERROR: invalid transaction termination
+CONTEXTE : PL/pgSQL function transaction_test1() line 6 at COMMIT
+
+```
+Nie można jednocześnie używać klauzuli `EXCEPTION` i kontroli transakcyjnej.
+```
+BEGIN
+BEGIN
+INSERT INTO test1 (a) VALUES (1);
+COMMIT;
+INSERT INTO test1 (a) VALUES (1/0);
+COMMIT;
+EXCEPTION
+WHEN division_by_zero THEN
+RAISE NOTICE 'caught division_by_zero';
+END;
+END;
+$$;
+ERREUR: cannot commit while a subtransaction is active
+CONTEXTE : fonction PL/pgSQL inline_code_block, ligne 5 à COMMIT
+```
+
 Use `CALL` to execute the stored procedure.
 
 If CALL is executed in a transaction block, then the called procedure cannot execute transaction control statements. Czyli nie moze zawierac commit-a.
