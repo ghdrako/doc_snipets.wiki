@@ -354,6 +354,21 @@ select ver_tempo_filme(len_from => 40, 90); -- nie dziala
 ERROR: positional argument cannot follow named argument
 
 ```
+#### Executing functions
+```
+SELECT ma_fonction('arg1', 'arg2') ;
+SELECT * FROM ma_fonction('arg1', 'arg2') ;
+INSERT INTO matable
+SELECT ma_fonction( champ1, champ2 ) FROM ma_table2 ;
+CALL ma_procedure( mafonction() );
+CREATE INDEX ON ma_table ( ma_fonction(ma_colonne) );
+CALL ma_procedure( ma_fonction() );
+
+```
+
+
+
+
 
 
 ### Anonymous block
