@@ -6,3 +6,4 @@
 * [Let's Build a Compiler](https://generalproblem.net/lets_build_a_compiler/01-starting-out/)
 * [How to Write a (Lisp) Interpreter (in Python)](https://norvig.com/lispy.html)
 * [Let’s Build A Simple Interpreter.](https://ruslanspivak.com/lsbasi-part1/)
+* [Interesting things about the Lua interpreter](https://thesephist.com/posts/lua/)
