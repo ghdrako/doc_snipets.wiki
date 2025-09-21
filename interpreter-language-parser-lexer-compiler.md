@@ -4,3 +4,4 @@
 * https://medium.com/@marcelogdeandrade/writing-your-own-programming-language-and-compiler-with-python-a468970ae6df
 * [How to write a compiler in Go: a quick guide](https://www.freecodecamp.org/news/write-a-compiler-in-go-quick-guide-30d2f33ac6e0/)
 * [Let's Build a Compiler](https://generalproblem.net/lets_build_a_compiler/01-starting-out/)
+* [How to Write a (Lisp) Interpreter (in Python)](https://norvig.com/lispy.html)
