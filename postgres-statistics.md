@@ -7,7 +7,15 @@
 
 
 
-#### User friendly statistics views
+#### User friendly statistics views - PG_STAT* Views
+
+Rodzina widoków i funkcji zaczynających się od pg_stat_*. Na przyklad:
+* `pg_stat_activity` → bieżące sesje i zapytania,
+* `pg_stat_all_tables` / `pg_stat_user_tables` / `pg_stat_sys_tables` → statystyki tabel,
+* `pg_stat_all_indexes` / `pg_stat_user_indexes` / `pg_stat_sys_indexes` → statystyki indeksów,
+* `pg_stat_database` → statystyki na poziomie baz danych,
+* `pg_stat_database_conflicts` - konflikty replikacji na poziomie baz danych.
+* `pg_stat_io` (od PG 15) → statystyki I/O,
 
 Postgres interna statistics
 * activity statistic
@@ -108,20 +116,7 @@ W postgres 9.4 jest okolo 104 metryk.
 ![obraz](https://github.com/user-attachments/assets/b5d4eda8-4689-4813-9806-f8e57a179c19)
  
 
-
-
-
 ### Data Statistic 
-
-#### PG_STAT* Views
-Rodzina widoków i funkcji zaczynających się od pg_stat_*. Na przyklad:
-* `pg_stat_activity` → bieżące sesje i zapytania,
-* `pg_stat_all_tables` / `pg_stat_user_tables` / `pg_stat_sys_tables` → statystyki tabel,
-* `pg_stat_all_indexes` / `pg_stat_user_indexes` / `pg_stat_sys_indexes` → statystyki indeksów,
-* `pg_stat_database` → statystyki na poziomie baz danych,
-* `pg_stat_database_conflicts` - konflikty replikacji na poziomie baz danych.
-* `pg_stat_io` (od PG 15) → statystyki I/O,
-
 ```
 select schemaname,relname,seq_scan,idx_scan,last_analyze,last_autoanalyze,autoanalyze_count,n_live_tup,n_mod_since_analyze,last_analyze
 from pg_stat_user_tables
