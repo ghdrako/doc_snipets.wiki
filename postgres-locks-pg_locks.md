@@ -195,7 +195,52 @@ With the timeout in place, the statement will be canceled after waiting the maxi
 
 The statement_timeout[116] can be set from the client application to set a maximum allowed time for statements. When the time is reached, the statements are canceled.
 
+
+
+
+
 ### Locks monitoring
+
+#### pg_locks
+```
+# \d pg_locks
+ Vue « pg_catalog.pg_locks » 
+Colonne | Type | Collationnement | NULL-able | … 
+--------------------+--------------------------+-----------------+-----------+-
+locktype | text | | | 
+database | oid | | | 
+relation | oid | | | 
+page | integer | | | 
+tuple | smallint | | | 
+virtualxid | text | | | 
+transactionid | xid | | | 
+classid | oid | | | 
+objid | oid | | | 
+objsubid | smallint | | | 
+virtualtransaction | text | | | 
+pid | integer | | | 
+mode | text | | | 
+granted | boolean | | | 
+fastpath | boolean | | | 
+waitstart | timestamp with time zone | | |
+```
+* ``locktype`` to typ blokady, najczęściej jest to relationship (tabela lub indeks), transactionid (transakcja), virtualxid (transakcja wirtualna, używana dopóki transakcja nie musiała modyfikować danych, a zatem do przechowywania identyfikatorów transakcji w rekordach);
+* ``database`` to baza danych, w której ta blokada jest wykonywana;
+* ``relationship`` to OID relacji docelowej, jeśli locktype to relationship (lub page albo tuple);
+* ``page`` to numer strony w relacji docelowej (dla blokady page lub tuple);
+* ``tuple`` to numer rekordu docelowego (gdy blokada tuple);
+* ``virtualxid`` to numer docelowej transakcji wirtualnej (gdy blokada vir-tualxid);
+* ``transactionid`` to numer transakcji docelowej;
+* classid to numer OID klasy obiektu zablokowanego (innego niż relacja) w pg_class. Wskazuje katalog systemowy, a zatem typ obiektu, którego dotyczy. Używany również do  advisory locks ;
+* objid to OID obiektu w katalogu systemowym wskazywanym przez classid; 
+* objsubid odpowiada identyfikatorowi kolumny objid obiektu, którego dotyczy blokada; 
+* virtualtransaction to numer transakcji wirtualnej, która jest właścicielem blokady (lub próbuje ją uzyskać, jeśli grant ma wartość f); 
+* pid to PID (identyfikator procesu systemowego) sesji, która jest właścicielem blokady; – mode to żądany poziom blokady; 
+* grant oznacza, czy blokada została uzyskana, czy nie (a zatem oczekuje); 
+* fastpath odpowiada informacjom używanym głównie do debugowania (fastpath to mechanizm uzyskiwania najsłabszych blokad); 
+* ​​waitstart wskazuje, jak długo blokada jest w toku.
+
+Większość blokad ma typ relacyjny, transactionid lub virtualxid. Transakcja początkowa zakłada blokadę virtualxid na swoim własnym virtualxid. Zakłada ona słabe blokady (ACCESS SHARE) na wszystkie wybrane obiekty, aby zapewnić, że ich struktura nie zostanie zmodyfikowana w trakcie trwania transakcji. Gdy tylko konieczna będzie modyfikacja, transakcja zakłada blokadę wyłączną na nowo przypisanym numerze transakcji. Każdy zmodyfikowany obiekt (tabela) zostanie zablokowany blokadą ROW EXCLUSIVE, aby zapobiec niejednoczesnym operacjom CREATE INDEX, a także aby zapobiec ręcznemu zablokowaniu całej tabeli (SHARE ROW EXCLUSIVE).
 
 Number of locks that are not granted currently
 ```
