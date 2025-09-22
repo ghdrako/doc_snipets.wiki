@@ -186,6 +186,10 @@ AND attname = 'first_name';
 * https://www.citusdata.com/blog/2018/03/06/postgres-planner-and-its-usage-of-statistics/
 * https://www.cybertec-postgresql.com/en/postgresql-create-statistics-advanced-query-optimization/
 
+`pg_statistic_ext` (informacje o typie statystyki) oraz `pg_statistic_ext_data` (konkretne dane)
+
+
+
 You can define additional statistics that will be collected when you next analyze the table:
 ```
 CREATE STATISTICS cust_stat1 ON state, area_code FROM cust;
