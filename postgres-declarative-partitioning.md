@@ -612,7 +612,7 @@ amount) VALUES
 SELECT * FROM global1;
 ```
 
-#### Partycjonowanie wielokolumnowe
+#### Partycjonowanie wielokolumnowe Multicolumn partition
 ```
  CREATE TABLESPACE ts0 LOCATION '/tablespaces/ts0';
  CREATE TABLESPACE ts1 LOCATION '/tablespaces/ts1';
