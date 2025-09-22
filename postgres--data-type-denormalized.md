@@ -114,6 +114,8 @@ In advanced cases is usful build composite types
 #### hstore data type
 * https://www.postgresql.org/docs/current/hstore.html
 
+Ograniczenie typu hstore: obsługuje on tylko atrybuty tekstowe.
+
 This data type is used for storing key-value pairs in a single value. Before working with the hstore data type, we need to enable the hstore extension on our server:
 ```
 create extension hstore ;
@@ -173,6 +175,45 @@ caract
 {"pattes": "4", "poil": "t", "carnivore": "oui"}
 ```
 Indeksowanie tych pól można przeprowadzić za pomocą różnych typów indeksów. Unikalny indeks jest możliwy tylko w przypadku klasycznego indeksu B-drzewa. Indeksy GIN lub GiST są przydatne do wyszukiwania wartości atrybutu. Indeksy hash są przydatne tylko do wyszukiwania równości pola całkowitego; są jednak bardzo kompaktowe. (Należy pamiętać, że indeksy skrótów są bezużyteczne w wersjach starszych niż PostgreSQL 10).
+
+
+Jednym ze sposobów zapisu jest wygenerowanie tablicy, co pozwala na przekazanie wszystkich elementów do konstruktora hstore bez konieczności martwienia się o formatowanie ciągu znaków
+```
+CREATE EXTENSION hstore;
+CREATE TABLE stock_denorm 
+AS 
+SELECT stock.vin_id, 
+       stock.nombre, 
+       hstore(ARRAY['annee', stock.annee::text, 
+                    'recoltant', recoltant.nom, 
+                    'appellation',appellation.libelle, 
+                    'region',region.libelle, 
+                    'type_vin',type_vin.libelle, 
+                    'contenance',contenant.contenance::text, 
+                    'contenant',contenant.libelle]) AS attributs 
+  FROM stock 
+  JOIN vin ON (stock.vin_id=vin.id) 
+  JOIN recoltant ON (vin.recoltant_id=recoltant.id) 
+  JOIN appellation ON (vin.appellation_id=appellation.id)
+  JOIN region ON (appellation.region_id=region.id) 
+  JOIN type_vin ON (vin.type_vin_id=type_vin.id) 
+  JOIN contenant ON (stock.contenant_id=contenant.id);
+
+ANALYZE stock_denorm;
+CREATE INDEX idx_stock_denorm on stock_denorm USING gin (attributs );
+
+
+
+EXPLAIN (ANALYZE,BUFFERS) 
+SELECT * 
+FROM stock_denorm 
+WHERE attributs @> 'type_vin=>blanc, region=>Alsace, contenant=>bouteille';
+QUERY PLAN 
+--------------------------------------------------------------------------------
+Bitmap Heap Scan on stock_denorm (cost=64.70..374.93 rows=91 width=193) (actual time=64.370..68.526 rows=1680 loops=1) Recheck Cond: (attributs @> '"region"=>"Alsace", "type_vin"=>"blanc", "contenant"=>"bouteille"'::hstore) Heap Blocks: exact=1256 Buffers: shared hit=1353 -> Bitmap Index Scan on idx_stock_denorm (cost=0.00..64.68 rows=91 width=0) (actual time=63.912..63.912 rows=1680 loops=1) Index Cond: (attributs @> '"region"=>"Alsace", "type_vin"=>"blanc", "contenant"=>"bouteille"'::hstore) Buffers: shared hit=97 Planning time: 0.210 ms Execution time: 68.927 ms
+
+```
+
 
 #### XML data type
  * https://www.postgresql.org/docs/current/datatype-xml.html
