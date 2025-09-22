@@ -1,6 +1,14 @@
 * https://www.youtube.com/watch?v=ApAClPFJ_rU
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-statistics-table
 
+#### Surowe statystyki 
+* `pg_statistic` – przechowuje dane z ANALYZE (rozkłady wartości kolumn, selektywności). To jest statystyka do planera zapytań, nie do monitoringu.
+* `pg_statistic_ext` – rozszerzone statystyki (korelacje, wielokolumnowe).
+
+
+
+#### User friendly statistics views
+
 Postgres interna statistics
 * activity statistic
 * data statistic (rozklad danych)
@@ -105,7 +113,22 @@ W postgres 9.4 jest okolo 104 metryk.
 
 ### Data Statistic 
 
-#### PG_STAT Views
+#### PG_STAT* Views
+Rodzina widoków i funkcji zaczynających się od pg_stat_*. Na przyklad:
+* `pg_stat_activity` → bieżące sesje i zapytania,
+* `pg_stat_all_tables` / `pg_stat_user_tables` / `pg_stat_sys_tables` → statystyki tabel,
+* `pg_stat_all_indexes` / `pg_stat_user_indexes` / `pg_stat_sys_indexes` → statystyki indeksów,
+* `pg_stat_database` → statystyki na poziomie baz danych,
+* `pg_stat_database_conflicts` - konflikty replikacji na poziomie baz danych.
+* `pg_stat_io` (od PG 15) → statystyki I/O,
+
+```
+select schemaname,relname,seq_scan,idx_scan,last_analyze,last_autoanalyze,autoanalyze_count,n_live_tup,n_mod_since_analyze,last_analyze
+from pg_stat_user_tables
+where n_live_tup>0
+order by last_analyze nulls first,n_live_tup desc
+```
+
 User friendly views because PG_STAT tables are optimised to store on disk and hard to read.
 ![obraz](https://github.com/user-attachments/assets/9a6b6b38-a383-42b5-ace3-e333d3ec6ed4)
 ![obraz](https://github.com/user-attachments/assets/cafabf8d-ce7e-4601-ab5f-de59e6bb59f8)
