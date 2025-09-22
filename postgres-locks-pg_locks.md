@@ -368,3 +368,56 @@ ALTER TABLE orders ADD CONSTRAINT orders_user_id_fk
 -- Can take time but allows concurrent operations
 ALTER TABLE orders VALIDATE CONSTRAINT orders_user_id_fk;
 ```
+### Lock parameters
+#### Liczba blokkad
+Parametr ``max_locks_per_transaction`` służy do określania rozmiaru współdzielonej przestrzeni pamięci dla blokad obiektów (zwłaszcza tabel). Liczba blokad wynosi:
+```
+max_locks_per_transaction × max_connections
+```
+lub raczej, jeśli włączono przygotowane transakcje (i ``max_prepared_transactions`` zwiększono powyżej 0):
+```
+max_locks_per_transaction × (max_connections + max_prepared_transactions)
+```
+Domyślna wartość 64 w zupełności wystarcza w większości przypadków. Zdarzają się jednak sytuacje, gdy konieczne może być jej zamontowanie, na przykład gdy używasz wielu partycji, ale komunikat o błędzie jest oczywisty.
+
+Maksymalna liczba blokad w sesji nie jest ograniczona przez parametr max_locks_per_transaction. Jest to wartość uśredniona. Sesja może uzyskać dowolną liczbę blokad, pod warunkiem że całkowita wewnętrzna tablica skrótów jest wystarczająco duża. Blokady wierszy są przechowywane w wierszach, a zatem ich liczba może być potencjalnie nieskończona.
+
+W przypadku serializacji blokady predykatów mają specyficzne ustawienia. Aby zaoszczędzić pamięć, blokady można grupować według bloku lub relacji (poziom blokady opisano w pg_locks). Odpowiednie ustawienia to:
+* max_pred_locks_per_transaction (domyślnie 64); 
+* max_pred_locks_per_page (domyślnie 2, więc 2 zablokowane wiersze powodują zablokowanie całego bloku, przynajmniej na potrzeby serializacji); 
+* max_pred_locks_per_relation (szczegóły w dokumentacji).
+#### Maksymalny czas trwania blokady
+Jeśli sesja oczekuje na blokadę dłużej niż lock_timeout, żądanie jest anulowane. Często dzieje się tak przed dość inwazyjnym poleceniem, nawet krótkim, w zależności od użycia. Na przykład, należy unikać sytuacji, w której polecenie VACUUM FULL, zablokowane przez dość długą transakcję, samo nie zablokuje wszystkich kolejnych transakcji (zjawisko stosu blokad):
+```
+postgres=# SET lock_timeout TO '3s' ;
+SET 
+postgres=# VACUUM FULL t_grosse_table ;
+ERROR: canceling statement due to lock timeout
+```
+Oczywiście, później trzeba będzie ponownie spróbować VACUUM FULL, ale produkcja nie jest blokowana na dłużej niż 3 sekundy. 
+
+PostgreSQL okresowo sprawdza, czy nie występują impasy między trwającymi transakcjami. Domyślna częstotliwość to 1 s (parametr `deadlock_timeout`), co w większości przypadków jest wystarczające: impasy zdarzają się dość rzadko, a sprawdzanie jest kosztowne. Jedna z transakcji jest następnie zatrzymywana i wycofywana, aby pozostałe mogły być kontynuowane:
+```
+postgres=*# DELETE FROM t_centmille_int WHERE i < 50000;
+ERROR: deadlock detected DÉTAIL : Process 453259 waits for ShareLock on transaction 3010357;
+blocked by process 453125.
+Process 453125 waits for ShareLock on transaction 3010360;
+blocked by process 453259.
+ASTUCE : See server log for query details.
+CONTEXTE : while deleting tuple (0,1) in relation "t_centmille_int" 
+```
+* https://docs.postgresql.fr/current/runtime‑config‑locks.html#GUC‑MAX‑PRED‑LOCKS‑PER‑RELATION
+
+#### Ślad blokad
+Aby śledzić nieco dłuższe oczekiwanie na blokadę, zdecydowanie zaleca się włączenie parametru ``log_lock_waits`` (domyślnie jest on wyłączony). Próg jest również ustalany przez parametr ``deadlock_timeout`` (domyślnie 1 s). W związku z tym sesja oczekująca na blokadę po upływie tego czasu będzie widoczna w śladach:
+```
+LOG: process 457051 still waiting for ShareLock on transaction 35373775 after 1000.121 ms DETAIL: Process holding the lock: 457061. Wait queue: 457051.
+CONTEXT: while deleting tuple (221,55) in relation "t_centmille_int" STATEMENT: DELETE FROM t_centmille_int ;
+```
+Jeżeli nie jest to impas, transakcja będzie kontynuowana, a moment uzyskania blokady będzie również śledzony:
+```
+LOG: process 457051 acquired ShareLock on transaction 35373775 after 18131.402 ms CONTEXT: while deleting tuple (221,55) in relation "t_centmille_int" STATEMENT: DELETE FROM t_centmille_int ;
+LOG: duration: 18203.059 ms statement: DELETE FROM t_centmille_int ;
+
+```
+
