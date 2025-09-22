@@ -212,7 +212,8 @@ Describe a dependency between two columns:
 * Related columns in exp Counry and City
 * The values of two columns vary together (column a= column b+1)
 ```
-CREATE STATISTICS (dependencies) on country,city FROM facilities;
+CREATE STATISTICS (dependencies) on country,city FROM facilities;  -- tworzy struktury danych w widoku systemowym pg_statistic_ext,pg_statistic_ext_data ale puste
+ANALYZE facilities;  -- wylicza faktyczne statystyki dla tabeli
 ```
 ##### Multivariant N-distinct Count
 For each column you have a ndistinct.
