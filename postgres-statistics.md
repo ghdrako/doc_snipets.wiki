@@ -6,6 +6,26 @@
 * `pg_statistic_ext` – rozszerzone statystyki (korelacje, wielokolumnowe).
 
 
+### Normal statistics
+
+Dokladnosc statystyki
+
+* globalnie
+```
+SET default_statistics_target = 1000;
+```
+* dla pojedynczej kolumny
+```
+ALTER TABLE ... ALTER COLUMN ... SET STATISTICS N;
+```
+Dokładność histogramu i MCV dla tej kolumny podczas zbierania statystyk
+
+* dla rozszerzonych statystyk
+```
+ALTER STATISTICS my_stats SET STATISTICS 1000;
+```
+ 
+
 
 #### User friendly statistics views - PG_STAT* Views
 
@@ -189,6 +209,12 @@ AND attname = 'first_name';
 `pg_statistic_ext` (informacje o typie statystyki) oraz `pg_statistic_ext_data` (konkretne dane)
 
 
+```
+alter statistics my_stats set statistics 1000;
+```
+oznacza cel próbkowania (target) używany przy ANALYZE, ale dotyczy statystyki wielokolumnowej (np. dependencies, mcv, ndistinct). Dokładność estymacji zależności/MCV/ndistinct. my_stats to nazwa statystyki ktora podalismy przy CREATE STATISTICS
+
+
 
 You can define additional statistics that will be collected when you next analyze the table:
 ```
@@ -212,7 +238,7 @@ Describe a dependency between two columns:
 * Related columns in exp Counry and City
 * The values of two columns vary together (column a= column b+1)
 ```
-CREATE STATISTICS (dependencies) on country,city FROM facilities;  -- tworzy struktury danych w widoku systemowym pg_statistic_ext,pg_statistic_ext_data ale puste
+CREATE STATISTICS my_stat (dependencies) on country,city FROM facilities;  -- tworzy struktury danych w widoku systemowym pg_statistic_ext,pg_statistic_ext_data ale puste
 ANALYZE facilities;  -- wylicza faktyczne statystyki dla tabeli
 ```
 ##### Multivariant N-distinct Count
@@ -222,6 +248,8 @@ During a GROUP BY , calculating the number of distinct groups can be wrong when 
 To improve estimation number of group  you can do:
 ```
 CREATE STATISTICS (ndistinct) on category,title FROM baseline_measurements;
+-- lub definjujac nazwe statystyki
+CREATE STATISTICS my_stat (ndistinct) on category,title FROM baseline_measurements;
 ``` 
 #####  Multivariant MCV(Most Common Values) list
 This is the same idea than MCVs, but for more then one column. It will aggregate the frequency of combined columns.
@@ -230,7 +258,7 @@ statystyki najczęściej występujących kombinacji wartości.Przydatne, gdy nie
 
 The difference with functional dependencies is that MCV list support other operators like <,>,<=,>= then two others (only support =). So its prefered using this statistic. 
 ```
-CREATE STATISTICS (mcv) on organ_system, adverse_event_term FROM reported_events;
+CREATE STATISTICS my_stat (mcv) on organ_system, adverse_event_term FROM reported_events;
 ```
 ##### Extended statistics Limitation
 Because histogran isn't supported in extended statistics, they are only accurate:
