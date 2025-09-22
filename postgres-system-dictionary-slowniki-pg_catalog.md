@@ -100,7 +100,22 @@ SELECT * FROM pg_catalog.pg_namespace ORDER BY nspname;
 ```
 SELECT sum(pg_database_size(datname)) from pg_database;
 ```
-
+#### Schema size
+```
+SELECT
+    nspname AS schema_name,
+    pg_size_pretty(SUM(pg_total_relation_size(c.oid))) AS total_size
+FROM
+    pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE
+    nspname NOT IN ('pg_catalog', 'information_schema')
+    -- AND c.relkind = 'r'
+GROUP BY
+    nspname
+ORDER BY
+    SUM(pg_total_relation_size(c.oid)) DESC;
+```
 
 #### List tables
 ```
