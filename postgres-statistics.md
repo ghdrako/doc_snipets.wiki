@@ -213,7 +213,7 @@ Because histogran isn't supported in extended statistics, they are only accurate
 * If the restof your dataset is evenly distributed
 
 #### Configuration to improve statistics
-* default_statistics_target: default is 100, can go from 1 to 10000 - how many values is in MCV in whole db (every columns) 
+* `default_statistics_target`: default is 100, can go from 1 to 10000 - how many values is in MCV in whole db (every columns) 
 * ` ALTER TABLE reported_events ALTER COLUMN organ_system SET STATISTICS 1000;` - only on specified column
 *  `ALTER TABLE foo SET (n_distinct=value);`
     * Positive value = exact nb of distinct
