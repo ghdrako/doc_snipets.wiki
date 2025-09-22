@@ -151,7 +151,7 @@ SELECT *
      ;
 ```
 
-Szukanie kolumn o podanej mzawie
+Szukanie kolumn o podanej nazwie
 ```
 SELECT 
     table_schema,
