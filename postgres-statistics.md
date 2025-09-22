@@ -218,8 +218,10 @@ To improve estimation number of group  you can do:
 ```
 CREATE STATISTICS (ndistinct) on category,title FROM baseline_measurements;
 ``` 
-#####  Multivariant MVC list
+#####  Multivariant MCV(Most Common Values) list
 This is the same idea than MCVs, but for more then one column. It will aggregate the frequency of combined columns.
+
+statystyki najczęściej występujących kombinacji wartości.Przydatne, gdy niektóre pary/trójki wartości występują bardzo często.
 
 The difference with functional dependencies is that MCV list support other operators like <,>,<=,>= then two others (only support =). So its prefered using this statistic. 
 ```
