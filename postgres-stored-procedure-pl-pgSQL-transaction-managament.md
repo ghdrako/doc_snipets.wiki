@@ -105,7 +105,7 @@ $$;
 #### Restrictions on transaction control
 `COMMIT/ROLLBACK` cannot be written between `BEGIN` and `EXCEPTION`. Instead, use `EXCEPTION` to make necessary processing into a subblock from `BEGIN` to `END`, and write `COMMIT/ROLLBACK` outside the subblock.
 
-From postgres documentation:_ Under the hood, a block with exception handlers forms a subtransaction, which means that transactions cannot be ended inside such a block._
+From postgres documentation: _Under the hood, a block with exception handlers forms a subtransaction, which means that transactions cannot be ended inside such a block._
 
 ![obraz](https://github.com/user-attachments/assets/1bf1717d-8107-4dae-aed5-5f79ab895ac4)
 
