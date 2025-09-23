@@ -33,6 +33,7 @@ VACUUM FREEZE „zamraża” wiersze widoczne dla wszystkich transakcji w toku n
 #### VACUUM FULL
 Polecenie ``VACUUM FULL`` pozwala na odbudowę tabeli bez pustych miejsc. Jest to bardzo obciążająca operacja, która może blokować inne zapytania ze względu na narzuconą blokadę wyłączną (nie można już nawet odczytać tabeli!), ale jest to jedyna opcja, która pozwala z pewnością zmniejszyć rozmiar tabeli na poziomie systemu plików. Miejsce na dysku musi być zaplanowane (tabela jest odbudowywana obok starej, a następnie stara tabela jest usuwana). Indeksy są odbudowywane w tym samym czasie. Polecenie VACUUM FULL agresywnie zamraża wiersze, wykonując w tym procesie operację ekwiwalentną polecenia FREEZE. Autovacuum nigdy nie uruchomi polecenia VACUUM FULL! Istnieje również polecenie CLUSTER, które umożliwia sortowanie tabeli według jednego z indeksów.
 
+#### Opcje wydajności VACUUM
 
 
 
