@@ -602,7 +602,36 @@ PostgreSQL version 11 and later supports the SQL standard form of the ``CALL`` s
 ##### Zwracanie wyniku w stored procedure:
 A [PROCEDURE](https://www.postgresql.org/docs/current/sql-createprocedure.html) (Postgres 11 or later) returns a single row if it has any arguments with the `INOUT` mode (or `OUT` mode since in Postgres 14). zsheep provided [an example](https://dba.stackexchange.com/a/257602/3684).
 
+```
+CREATE PROCEDURE assign_demo(INOUT _val text DEFAULT null)
+  LANGUAGE plpgsql AS
+$proc$
+BEGIN
+   SELECT val FROM tbl WHERE id = 2
+   INTO _val;                              -- !!!
+END
+$proc$;
+```
+```
+create procedure increase(inout i integer )
+LANGUAGE 'plpgsql'
+AS $$
+begin
+    i = i+1;
+    return;
+end ;
+$$;
 
+call increase(1);
+```
+IN [standard SQL](https://www.postgresql.org/docs/current/sql-createprocedure.html) procedure  the last command returning values determines the return value:
+```
+CREATE OR REPLACE PROCEDURE lang_std_sql_demo(INOUT _val text DEFAULT null)
+  LANGUAGE sql
+BEGIN ATOMIC
+SELECT val FROM tbl WHERE id = 2;
+END;
+```
 
 
 
