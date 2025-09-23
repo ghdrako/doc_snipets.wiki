@@ -1,3 +1,4 @@
+* https://www.postgresql.org/docs/current/plpgsql-transactions.html
 * https://www.postgresql.fastware.com/postgresql-insider-mgr-sto-prc
 * https://www.cybertec-postgresql.com/en/subtransactions-and-performance-in-postgresql/
 
