@@ -5,6 +5,26 @@
 * https://cloud.google.com/solutions/optimizing-monitoring-troubleshooting-vacuum-operations-postgresql ( do pobrania pdf)
 * https://www.depesz.com/2022/03/13/is-my-autovacuum-configured-properly/#more-4059
 
+VACUUM powstało z potrzeby skrócenia terminów realizacji. Z czasem zostało połączone z innymi poleceniami (ANALYZE, VACUUM FREEZE) i zajęło się innymi operacjami konserwacyjnymi (na przykład tworzeniem mapy widoczności). Autovacuum to proces instancji PostgreSQL. Jest domyślnie włączony i zdecydowanie zaleca się jego pozostawienie w tym stanie. Zasadniczo jego działanie jest odpowiednie i nie będzie przeszkadzać użytkownikom. Autovacuum nie obsługuje wszystkich wariantów VACUUM (zwłaszcza wariantu FULL).
+
+#### Opis dzialania
+Polecenie VACUUM najpierw czyści nieaktywne wiersze. Przetwarzanie VACUUM odbywa się w trzech przebiegach. W pierwszym przebiegu skanuje się tabelę do wyczyszczenia w poszukiwaniu nieaktywnych rekordów. Rekord jest nieaktywny, jeśli jego wartość xmax odpowiada zatwierdzonej transakcji i nie jest on już widoczny w migawce żadnej bieżącej transakcji w bazie danych. Inne nieaktywne wiersze mają wartość xmin anulowanej transakcji. Nieaktywnego rekordu nie można natychmiast usunąć: wskazują na niego rekordy indeksów i również należy go wyczyścić. Sesja wykonująca czyszczenie przechowuje w pamięci listę adresów nieaktywnych rekordów, do ilości określonej parametrem ``maintenance_work_mem``. Jeśli ta przestrzeń jest zbyt mała, aby pomieścić wszystkie nieaktywne rekordy, VACUUM wykonuje kilka serii tych trzech przebiegów.
+
+Drugie przejście odpowiada za czyszczenie wpisów indeksu. VACUUM posiada listę identyfikatorów krotek do unieważnienia. W związku z tym skanuje wszystkie indeksy tabeli w poszukiwaniu tych identyfikatorów tid i usuwa je. W rzeczywistości indeksy są sortowane w celu dopasowania wartości klucza (na przykład indeksowanej kolumny) do identyfikatora tid. Jednak nie jest możliwe bezpośrednie znalezienie identyfikatora tid. Całkowicie puste strony są usuwane z drzewa i zapisywane na liście stron wielokrotnego użytku, tzw. Mapie Wolnego Miejsca (FSM). Aby zaoszczędzić czas, jeśli jest on najważniejszy, tę fazę można pominąć na dwa sposoby. Pierwszym z nich jest wyłączenie opcji INDEX_CLEANUP:
+```
+VACUUM (VERBOSE, INDEX_CLEANUP off) nom_table ;
+```
+
+Począwszy od wersji 14 dodano kolejny mechanizm, tym razem automatyczny. Celem jest nadal szybkie wykonanie VACUUM, ale tylko po to, aby uniknąć konieczności ponownego uruchamiania. Gdy tabela osiągnie bardzo wysoki wiek 1,6 miliarda transakcji (domyślnie parametry ``vacuum_failsafe_age`` i ``vacuum_multixact_failsafe_age``), proste VACUUM automatycznie wyłączy czyszczenie indeksów, aby przyspieszyć czyszczenie tabeli i umożliwić przejście do najstarszego identyfikatora tabeli. Począwszy od wersji 13, ta faza czyszczenia indeksów może być zrównoleglona (klauzula ``PARALLEL``), a każdy indeks może być przetwarzany przez procesor.
+
+Teraz, gdy nie ma wpisów indeksu wskazujących na zidentyfikowane nieaktywne rekordy, mogą one zniknąć. To jest rola tego przejścia. Po usunięciu rekordu z bloku, blok ten jest całkowicie reorganizowany w celu konsolidacji wolnej przestrzeni. Ta przestrzeń jest wprowadzana do Free Space Map (FSM). Po zakończeniu tego przejścia, jeśli skanowanie tabeli nie zostało ukończone w poprzednim przejściu, praca jest wznawiana od miejsca, w którym została przerwana. Jeśli ostatnie bloki tabeli są puste, są one zwracane do systemu (o ile można uzyskać niezbędną blokadę i jeśli opcja TRUNCATE nie jest wyłączona). Jest to jedyny przypadek, w którym VACUUM zmniejsza rozmiar tabeli. Puste (i wielokrotnego użytku) przestrzenie w środku tabeli stanowią rozdęcie (dosłownie „rozdęcie” lub „pęcznienie”, co można również przetłumaczyć jako fragmentację). Statystyki aktywności są również aktualizowane.
+
+
+
+
+
+
+
 ```
 VACUUM [ FULL ] [ FREEZE ] [ VERBOSE ] [ ANALYZE ] [ table_and_columns [, ...] ]
 ```
