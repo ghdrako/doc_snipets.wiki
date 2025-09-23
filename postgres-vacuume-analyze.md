@@ -21,8 +21,8 @@ Począwszy od wersji 14 dodano kolejny mechanizm, tym razem automatyczny. Celem 
 
 Teraz, gdy nie ma wpisów indeksu wskazujących na zidentyfikowane nieaktywne rekordy, mogą one zniknąć. To jest rola tego trzeciego przejścia. Po usunięciu rekordu z bloku, blok ten jest całkowicie reorganizowany w celu konsolidacji wolnej przestrzeni. Ta przestrzeń jest wprowadzana do Free Space Map (FSM). Po zakończeniu tego przejścia, jeśli skanowanie tabeli nie zostało ukończone w poprzednim przejściu, praca jest wznawiana od miejsca, w którym została przerwana. Jeśli ostatnie bloki tabeli są puste, są one zwracane do systemu (o ile można uzyskać niezbędną blokadę i jeśli opcja TRUNCATE nie jest wyłączona). Jest to jedyny przypadek, w którym VACUUM zmniejsza rozmiar tabeli. Puste (i wielokrotnego użytku) przestrzenie w środku tabeli stanowią rozdęcie (dosłownie „rozdęcie” lub „pęcznienie”, co można również przetłumaczyć jako fragmentację). Statystyki aktywności są również aktualizowane.
 
-
-
+#### VACUUM
+Domyślnie VACUUM czyści głównie martwe wiersze. Aby to działało, aktualizuje mapę widoczności i tworzy ją w razie potrzeby. W tym procesie może zablokować niektóre napotkane wiersze. Autovacuum uruchomi tę funkcję dla tabel w zależności od aktywności. Zestaw blokad SHARE UPDATE EXCLUSIVE chroni tabelę przed jednoczesnymi modyfikacjami schematu i generalnie nie zakłóca operacji, z wyjątkiem tych najbardziej inwazyjnych (na przykład zapobiega `LOCK TABLE` ). Automatyczna próżnia spontanicznie zatrzyma PRÓŻNIĘ, którą uruchomiła i która zakłóca; natomiast PRÓŻNIA uruchomiona ręcznie będzie kontynuowała działanie do końca.
 
 
 
