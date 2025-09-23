@@ -105,6 +105,48 @@ $$;
 `COMMIT/ROLLBACK` cannot be written between `BEGIN` and `EXCEPTION`. Instead, use `EXCEPTION` to make necessary processing into a subblock from `BEGIN` to `END`, and write `COMMIT/ROLLBACK` outside the subblock.
 ![obraz](https://github.com/user-attachments/assets/1bf1717d-8107-4dae-aed5-5f79ab895ac4)
 
+```
+CREATE OR REPLACE PROCEDURE update_salary_transaction(
+    emp_id_param INTEGER,
+    new_salary_param NUMERIC
+)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    current_salary NUMERIC;
+BEGIN
+
+    -- Getting the current salary and putting that value in the variable current_salary
+    SELECT emp_salary INTO current_salary
+    FROM Employees
+    WHERE emp_id = emp_id_param;
+
+    -- Check if the new salary is different from the current salary (Transaction Control)
+    IF current_salary = new_salary_param THEN
+        -- If the new salary is the same, we will raise a notice and not perform the update
+        RAISE NOTICE 'New salary is the same as the current salary. No update needed.';
+    ELSE
+        -- Updating the salary
+        UPDATE Employees
+        SET emp_salary = new_salary_param
+        WHERE emp_id = emp_id_param;
+    END IF;
+
+    COMMIT;
+    RAISE NOTICE 'Salary updated successfully for an employee with emp_id %.', emp_id_param;
+EXCEPTION
+    WHEN OTHERS THEN
+        -- If any error occurs, rollback the transaction
+        ROLLBACK;
+        RAISE EXCEPTION 'Error occurred: %', SQLERRM;
+END;
+$$;
+```
+
+
+
+
+
 
 #### Return cursor from prcedure
 There are two kinds of CURSORs: `WITH HOLD` outlive transactions and` WITHOUT HOLD` (the default) don't. You may point a refcursor variable to a `WITH HOLD` cursor in plpgsql with a bit of dynamic SQL. Here's a modified version of your procedure doing that:
