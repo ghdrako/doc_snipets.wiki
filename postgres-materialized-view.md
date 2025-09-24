@@ -58,6 +58,8 @@ ERROR: cannot refresh materialized view "public.capitaines_anon" concurrently HI
 CREATE UNIQUE INDEX ON capitaines_anon(nom);
 REFRESH MATERIALIZED VIEW CONCURRENTLY capitaines_anon;
 ```
+The performance characteristics of `concurrently` can really slow down the refresh depending on what the select traffic against the view is like. 
+
 
 Materialized views are not automatically updated when the underlying data changes.
 
