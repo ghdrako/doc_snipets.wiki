@@ -48,6 +48,13 @@ reads, and assuming you’re using PostgreSQL version 9.4 or later, you
 can use the `CONCURRENTLY` option, so long as there is **at least one
 unique index on the materialized view**:
 
+Po refresh warto wykonac analize mv szczegolnie jak zaraz bedzie uzyta a dane sie zmienily
+```
+analyze order_details_mat;
+```
+Pod spodem mv to tabela i autovacuume ja przeanalizuje ale nie stanie sie to tak od razu. 
+
+#### CONCURRENTLY
 ```
 REFRESH MATERIALIZED VIEW CONCURRENTLY view_name;
 ```
