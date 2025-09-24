@@ -307,3 +307,49 @@ LEFT JOIN LATERAL (
         1
 ) emp ON true;
 ```
+
+#### Example
+Bez lateral
+```
+explain analyze
+select
+    to_char(date_trunc('month', o.purchase_at), 'YYYY-MM') as transaction_month,
+    count(o.id) as order_count,
+    sum(o.purchase_amount) as order_total,
+    sum(paid.amount_paid) as amount_paid
+from orders o
+left outer join (
+    select order_id, sum(paid_amount) as amount_paid
+    from payments
+    group by order_id
+) paid on o.id = paid.order_id
+where
+    o.account_id = 1769 and
+    o.course_id = 88872 and
+    o.purchase_at is not null
+group by 1
+order by 1;
+```
+z lateral
+```
+explain analyze
+select
+    to_char(date_trunc('month', o.purchase_at), 'YYYY-MM') as transaction_month,
+    count(o.id) as order_count,
+    sum(o.purchase_amount) as order_total,
+    sum(paid.amount_paid) as amount_paid
+from orders o
+left outer join lateral (
+    select order_id, sum(paid_amount) as amount_paid
+    from payments
+    where o.id = payments.order_id
+    group by order_id
+) paid on true
+where
+    o.account_id = 1769 and
+    o.course_id = 88872 and
+    o.purchase_at is not null
+group by 1
+order by 1;
+```
+bez lateral zapytanie grupujace wykona sie raz dla calej tabeli payments. Z lateral zapytanie grupujace wykona sie wiele razy dla order_id ktore zwoci pierwsza czesc z tabeli orders
