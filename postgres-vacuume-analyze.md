@@ -35,6 +35,18 @@ Polecenie ``VACUUM FULL`` pozwala na odbudowę tabeli bez pustych miejsc. Jest t
 
 #### Opcje wydajności VACUUM
 
+##### PARALLEL
+Wprowadzona w PostgreSQL 13 opcja PARALLEL umożliwia równoległe przetwarzanie indeksów. Liczba po PARALLEL określa pożądany poziom paralelizacji. Na przykład:
+```
+VACUUM (VERBOSE, PARALLEL 4) matable ;
+INFO: vacuuming "public.matable" INFO: launched 3 parallel vacuum workers for index cleanup (planned: 3)
+```
+##### SKIP_DATABASE_STATS, ONLY_DATABASE_STATS
+Wreszcie, po wykonaniu VACUUM, nawet na pojedynczej tabeli, aktualizowane jest pole pg_database.datfrozenxid. Zawiera ono numer najstarszej niezamrożonej transakcji w całej bazie danych. Operacja ta wymaga przejrzenia klasy pg_class w celu pobrania najstarszego numeru transakcji z każdej tabeli (relfrozenxid). Aktualizacja ta jest jednak przydatna tylko w przypadku autovacuum i VACUUM FREEZE i rzadko jest pilna.
+
+Od wersji 16 opcja SKIP_DATABASE_STATS instruuje VACUUM, aby ignorował aktualizację identyfikatora transakcji. Zasada działania polega na włączeniu tej opcji w przypadku masowych czyszczeń. Natomiast opcja ONLY_DATABASE_STATS wymaga jedynie aktualizacji datfromzenxid, którą można wykonać tylko raz, na końcu przetwarzania.
+
+
 
 
 ```
