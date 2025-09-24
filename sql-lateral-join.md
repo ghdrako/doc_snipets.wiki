@@ -352,4 +352,4 @@ where
 group by 1
 order by 1;
 ```
-bez lateral zapytanie grupujace wykona sie raz dla calej tabeli payments. Z lateral zapytanie grupujace wykona sie wiele razy dla order_id ktore zwoci pierwsza czesc z tabeli orders
+bez lateral zapytanie grupujace wykona sie raz dla calej tabeli payments - set based query. Z lateral zapytanie grupujace wykona sie wiele razy dla order_id ktore zwoci pierwsza czesc z tabeli orders - a row-by-row calculation. Jesli malo orders bedzie efektywniejsze z lateral.
