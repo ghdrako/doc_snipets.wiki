@@ -19,8 +19,9 @@ Algorithms supported:
 *  GIN – BRIN (version 9.5) 
 *  Bloom (version 9.6)
 
-#### Index types
-* **Balanced Tree (B-Tree)** -  default index PostgreSQL uses. 
+### Index types
+#### **Balanced Tree (B-Tree)** 
+*  default index PostgreSQL uses. 
 
 
 The search through the index has an algorithmic complexity of
@@ -135,7 +136,9 @@ Restriction
 * It is mutch smoller then B-Tree index , especially for large key values
 * Very good for long values on which = is primary operation in example index on url, sha-256 values
 
-* **Block Range Index (BRIN)** is a particular type of index that is based on the range of values in data blocks on storage. The idea is that every block has a minimal and maximal value, and the index then stores a couple of values for every data block on the storage. When a particular value
+#### **Block Range Index (BRIN)** 
+* https://www.crunchydata.com/blog/avoiding-the-pitfalls-of-brin-indexes-in-postgres
+BRIN is a particular type of index that is based on the range of values in data blocks on storage. The idea is that every block has a minimal and maximal value, and the index then stores a couple of values for every data block on the storage. When a particular value
 is searched from a query, the index knows in which data block the values can be found, but all the tuples in the block must be evaluated.
 
 A table for which a BRIN index is created is considered a sequence of block ranges, where each range consists of a fixed number of adjacent blocks. For each range, a BRIN index entry contains a summary of column values contained in the block range. For example, a summary may contain the minimum and maximum values of the timestamp column in an event log table.
@@ -264,7 +267,8 @@ Last but not least, you may want to consider partitioning or sharding a table th
 
 
 
-* **Generalized Index Search Tree (GIST)**, which is a platform on top of which new index types can be built. The idea is to provide a pluggable infrastructure where you can define operators and features that can index a data structure.Its implementation in PostgreSQL allows support for 2-dimensional data types such as the geometry point or the rang data types. Those data types don’t support a total order and as a consequence can’t be indexed properly in a B-tree index.
+#### **Generalized Index Search Tree (GIST)**, 
+GIST is a platform on top of which new index types can be built. The idea is to provide a pluggable infrastructure where you can define operators and features that can index a data structure.Its implementation in PostgreSQL allows support for 2-dimensional data types such as the geometry point or the rang data types. Those data types don’t support a total order and as a consequence can’t be indexed properly in a B-tree index.
   
 GIST is a family of index structures, each of which supports a certain data type and can be configured to implement several different tree-based index structures. 
 Specifically, it implements index structure for spatial data known as an R-tree. Support for R-tree and a few other indexes is included in the PostgreSQL distribution;
@@ -272,11 +276,13 @@ Specifically, it implements index structure for spatial data known as an R-tree.
 An R-tree index supports a search on spatial data. An index key for an R-tree always represents a rectangle in a multidimensional space. A search returns all objects having a non-empty intersection with the query rectangle. The structure of an R-tree is similar to the structure of a B-tree; however, splitting overflowed nodes is much more complicated. 
 R-tree indexes are efficient for a small number of dimensions (typically, two to three).
 
-* **Spaced Partitioned gist SP-GIST**, a spatial index used in geographical applications.SP-GiSTindexes are the only PostgreSQL index access method imple-mentation that support non-balanced disk-based data structures, such as quadtrees, k-d trees, and radix trees (tries). This is useful when you want to index 2-dimensional data with very di?ferent densities. 
+#### **Spaced Partitioned gist SP-GIST**, 
+A spatial index used in geographical applications.SP-GiSTindexes are the only PostgreSQL index access method imple-mentation that support non-balanced disk-based data structures, such as quadtrees, k-d trees, and radix trees (tries). This is useful when you want to index 2-dimensional data with very di?ferent densities. 
 
 GIST index is efficient for collections of documents where the total number of different terms is small. This is uncommon with texts in natural languages, so GIN indexes are usually more efficient in this case.
 
-* **Bloom filters** is a space-efficient data structure that is used to test whether an element is a member of a set. In the case of an index access method, it allows fast exclusion of non-matching tuples via signatures whose size is determined at index creation. This type of index is most useful when a table has many attributes and queries test arbitrary combinations of them. A traditional B-tree index is faster than a Bloom index, but it can require many B-tree indexes to support all possible queries where one needs only a single Bloom index. Note however that Bloom indexes only support equality queries, whereas B-tree indexes can also perform inequality and range searches.
+#### **Bloom filters** 
+is a space-efficient data structure that is used to test whether an element is a member of a set. In the case of an index access method, it allows fast exclusion of non-matching tuples via signatures whose size is determined at index creation. This type of index is most useful when a table has many attributes and queries test arbitrary combinations of them. A traditional B-tree index is faster than a Bloom index, but it can require many B-tree indexes to support all possible queries where one needs only a single Bloom index. Note however that Bloom indexes only support equality queries, whereas B-tree indexes can also perform inequality and range searches.
   * The Bloom filter index is implemented as a PostgreSQL extension starting in PostgreSQL 9.6, and so to be able to use thisaccess methodit’s necessary to first ``create extension bloom``.
 
 Both Bloom indexes and BRIN indexes are mostly useful when covering mutliple columns. In the case of Bloom indexes, they are useful when the queries themselves are referencing most or all of those columns in equality comparisons.
