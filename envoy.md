@@ -164,3 +164,48 @@ curl -vk https://twoj-domena/ -H "x-request-id: test-123"
 istioctl proxy-config listeners <gateway-pod> -n istio-ingress
 ```
 i tam szukać `preserve_external_request_id: true`.
+
+#### http_connection_manager
+```
+request od klienta → ustawienie nagłówków → łańcuch filtrów → router → upstream
+```
+http_connection_manager to jeden z network filterów w Envoy (czyli działa na poziomie połączenia), ale jest wyjątkowy, bo:
+* Sam robi część roboty (np. generuje x-request-id, access logi, tracing).
+* Jest „kontenerem” dla innych filtrów HTTP (czyli buduje pipeline: JWT → CORS → RBAC → Router itd.).
+
+Co dokładnie robi http_connection_manager?
+1. Obsługa requestów i response’ów HTTP
+  * Parsuje request HTTP/1.1, HTTP/2, HTTP/3 (jeśli Envoy obsługuje QUIC).
+  * Obsługuje nagłówki specyficzne dla Envoy, np. x-request-id, x-envoy-attempt-count, x-envoy-peer-metadata.
+  * Może dodać/zmodyfikować nagłówki systemowe (np. x-request-id, x-envoy-decorator-operation).
+
+2. Routing
+  * Współpracuje z route_config, gdzie definiowane są reguły: „jeśli ścieżka /foo, to wyślij do cluster service-foo”.
+  * Na końcu zawsze wywołuje filtr router, który faktycznie wysyła request do upstreamu (Twojej aplikacji).
+
+3. Łańcuch filtrów HTTP
+  * Przekazuje request przez listę http_filters.
+  * Filtry mogą np. zatrzymać request (gdy JWT nieprawidłowe) albo dodać nagłówki.
+  * Kolejność ma ogromne znaczenie.
+
+4. Access logging
+  * http_connection_manager obsługuje definicje access logów → możesz logować każde żądanie, response, latency, nagłówki itp.
+  * Logi mogą być kierowane do pliku, do stdout albo do gRPC.
+
+5. Tracing
+  * Integruje się z systemami jak Jaeger, Zipkin, Datadog.
+  * Wstawia nagłówki tracingowe (x-b3-traceid, traceparent).
+  * Decyduje, czy dany request ma być próbkowany do trace.
+
+6. Statystyki i metryki
+  * Generuje metryki (np. liczba requestów, czas odpowiedzi, liczba błędów 5xx).
+  * To te dane, które Prometheus potem zbiera z Envoya.
+
+7. Idle/connection management
+  * Obsługuje time-outy: request timeout, idle timeout.
+  * Zarządza keepalive (HTTP/2 PING, idle connection close).
+
+8. Inne opcje
+  * Obsługuje redirecty (301/302) w oparciu o reguły routingu.
+  * Może robić internal redirect (przekierować request na inną ścieżkę w środku Envoy).
+  * Potrafi ustawiać defaultowe odpowiedzi, jeśli żaden route nie pasuje.
