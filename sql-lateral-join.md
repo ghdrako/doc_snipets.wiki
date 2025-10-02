@@ -27,7 +27,7 @@ With lateral joins, the execution of a subquery in a join changes from an indepe
 more dynamic and powerful query constructs.
 
 
-```
+```sql
 select  *
 from    table1 t1
 cross join lateral
