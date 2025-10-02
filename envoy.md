@@ -78,3 +78,89 @@ Restart=on-failure
 [Install]
 WantedBy=multi-user.target
 ```
+
+Przyklad
+```
+apiVersion: networking.istio.io/v1alpha3
+kind: EnvoyFilter
+metadata:
+  name: preserve-external-request-id
+  namespace: istio-ingress 
+spec:
+  workloadSelector:
+    labels:
+      istio: gateway
+  configPatches:
+    - applyTo: NETWORK_FILTER
+      match:
+        context: GATEWAY
+        listener:
+          filterChain:
+            filter:
+              name: "envoy.filters.network.http_connection_manager"
+      patch:
+        operation: MERGE
+        value:
+          typed_config:
+            "@type": "type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager"
+            preserve_external_request_id: true
+```
+* Istio ingressgateway to po prostu Envoy proxy uruchomiony jako Deployment (zwykle w namespace istio-system).
+* On odbiera wszystkie przychodzące żądania HTTPS/HTTP do Twojego clustra Kubernetes.
+* Każde żądanie trafiające do ingressgateway przechodzi przez listener w Envoy’u (konfiguracja Envoy).
+* Listener używa filtra `http_connection_manager`, który odpowiada za obsługę HTTP: nagłówki, routing, tracing itd.
+* Envoy, domyślnie, zawsze ustawia nagłówek `x-request-id` dla każdego requestu.
+* Flaga `preserve_external_request_id: true` w http_connection_manager zmienia zachowanie: Jeśli klient przysłał x-request-id → Envoy go zachowa i przekaże dalej (nie wygeneruje nowego).
+
+Ten CRD (EnvoyFilter) mówi:
+* workloadSelector – wybierz Pod’y z etykietą istio: gateway.
+* W namespace istio-ingress. (jeśli tam masz swój ingressgateway).
+* W środku, przez configPatches, szukasz filtra o nazwie `envoy.filters.network.http_connection_manager`.
+* I doklejasz/mergujesz tam preserve_external_request_id: true.
+* Efekt: konfiguracja filtra `http_connection_manager` w ingressgateway zmienia się i od tego momentu Envoy przestaje nadpisywać nagłówek x-request-id.
+
+This EnvoyFilter config is enabling preserve_external_request_id for your Istio ingress gateway. That means if a client sends an x-request-id header, Envoy won’t overwrite it with a new one, but will forward it downstream. Here’s a breakdown of what you’ve got:
+
+Explanation
+* apiVersion / kind
+* Using Istio’s EnvoyFilter CRD (networking.istio.io/v1alpha3).
+* metadata
+  * name: filter name is preserve-external-request-id
+  * namespace: applies in the istio-ingress namespace (make sure your ingress gateway pod is actually running there—by default it’s istio-system unless customized).
+* workloadSelector
+  * Matches workloads with label istio: gateway. Verify that your ingress gateway Deployment has this label (sometimes it’s istio: ingressgateway instead).
+* configPatches
+  * applyTo: NETWORK_FILTER: You’re patching a network filter in the Envoy config.
+  * match: Targets the http_connection_manager filter inside the ingress gateway’s listener.
+  * patch: Uses MERGE to override the existing config with preserve_external_request_id: true.
+
+Effect
+* Incoming x-request-id headers from external clients are preserved instead of being replaced.
+* If the header is missing, Envoy will still generate one.
+* This is useful when you want to correlate requests across multiple systems (e.g., external load balancers, API gateways, tracing systems).
+
+Things to Check
+* Namespace & labels:
+  * Ensure your ingress gateway pod has the label istio: gateway in the istio-ingress namespace. Otherwise, this EnvoyFilter won’t apply. Run:
+```
+kubectl get pods -n istio-ingress --show-labels
+```
+If your gateway runs in istio-system, update the namespace.
+* Validation:
+  * After applying, you can verify Envoy’s live config:
+```
+istioctl proxy-config listeners <gateway-pod> -n istio-ingress
+```
+Look for preserve_external_request_id: true.
+
+Test
+* Wyślij request z własnym x-request-id z zewnat do aplikcji w klastrze:
+```
+curl -vk https://twoj-domena/ -H "x-request-id: test-123"
+```
+* W aplikacji w Kubernetesie sprawdź nagłówki – jeśli widzisz x-request-id: test-123, to działa poprawnie.
+* Możesz też podejrzeć live-config w Envoy:
+```
+istioctl proxy-config listeners <gateway-pod> -n istio-ingress
+```
+i tam szukać `preserve_external_request_id: true`.
