@@ -103,9 +103,17 @@ duckdb mydb.db
 ```
 
 #### Import data from csv
+* https://duckdb.org/docs/stable/sql/statements/create_table.html
+
 ```
 create table customer_profile as select * from read_csv_auto('customer_profile_dataset.csv');
 show tables;
+describe customer_profile;
+explain select ...;
+Create table purchase_by_day AS (SELECT product_id, purchase_date, date_trunc('day', purchase_date) AS purchase_day FROM purchase_history PARTITION_BY (purchase_day));   -- tworzy oddzielne partycje na date - kazda data odzielna partycja
+describe purchase_by_day;
+select * from purchase_by_day where purchase_day = '2025-06-11';  -- nie skanuje calej tabeli tylko partycje z danymi
+
 ```
 
 #### Using duckdb to transfer data to postgresql
