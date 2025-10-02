@@ -136,8 +136,8 @@ t
   * int1 (signed 8-bit integer)
   * uint1 (unsigned 8-bit integer)
   * uint2 (unsigned 16-bit integer)
-  * uint4 (unsigned 32-bit integer)
-  * uint8 (unsigned 64-bit integer)
+  * uint4 (unsigned 32-bit integer) 4 bajty
+  * uint8 (unsigned 64-bit integer) 8 bajtow
 * https://www.postgresql.org/docs/current/datatype-numeric.html     
 * integer, 32 bits signed numbers 
 * bigint, 64 bits signed numbers 
@@ -178,3 +178,16 @@ CREATE TABLE another_table (
 );
 * using custom function tovalidste
 * using trigger
+
+#### Decimal/numeric
+numeric and decimal are synonyms for each other.Numeric can go out to a lot of decimal places (10,000+ digits!!!) and you get to define the precision. 
+
+NUMERIC(10,5) where precision is 10 and scale factor is 5.Precision is the total number of digits before and after the decimal point. So here 99,999.9999 is the maximum and -99,999.9999 the minimum.Take 10 bytes per column row compared to int 4 bytes.
+
+#### Money
+This is not recommended because it doesn’t handle fractions of a cent and currency is tied to a [database locale](https://www.postgresql.org/docs/current/locale.html) setting. While the money type isn’t best practice for storing money, I do think money is handy for casting data when you want your query output to be formatted like money.
+
+#### Storing money
+* Use int or bigint if you can work with whole numbers of cents and you don’t need fractional cents. This saves space and offers better performance. Store your money in cents and convert to a decimal on your output. This is also really the preferred method if all currency is the same type. If you’re changing currency often and dealing with fractional cents, move on to numeric.
+* Use decimal / numeric for storing money in fractional cents and even out to many many decimal points. If you need to support lots of precision in money, this is the best method but there’s a bit of storage and performance cost.
+* Store currency separately from the actual monetary values, so you can run calculations on currency conversions.
