@@ -96,9 +96,13 @@ DuckDB has a vectorized query engine, enabling small batches of data to be analy
 
 The SQL engine is extremely thoroughly tested and aims to support PostgreSQL-style SQL, along with some special analytical functions and custom syntax that’s helpful for analysts. You get [window functions](https://duckdb.org/docs/sql/window_functions), [statistical sampling](https://duckdb.org/docs/sql/samples), a good [math library](https://duckdb.org/docs/sql/functions/numeric), and even support for [working with nested data](https://duckdb.org/docs/sql/functions/nested).
 
+#### Import data from csv
+```
+create table customer_profile as select * from read_csv_auto('customer_profile_dataset.csv');
+show tables;
+```
 
-
-### Using duckdb to transfer data tp ostgresql
+#### Using duckdb to transfer data to postgresql
 To import from a Salesforce Bulk Export CSV (for example) into a postgres table is a few lines of SQL
 
 ``` INSERT INTO pgdb.accounts ( id, created_at, updated_at ) SELECT "Id", "CreatedDate"::TIMESTAMP, "UpdatedDate"::TIMESTAMP FROM read_csv('/path/to/file.csv') WHERE "Id" NOT IN (SELECT id FROM pgdb.accounts) ```
