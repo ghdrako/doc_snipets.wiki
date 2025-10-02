@@ -3,6 +3,11 @@
 * https://sqlfordevs.com/for-each-loop-lateral-join
 * https://stackoverflow.com/questions/28550679/what-is-the-difference-between-lateral-join-and-a-subquery-in-postgresql
 
+
+LATERAL is commonly used for querying against an array or JSON data, as well as a replacement for the DISTINCT ON syntax.I would also double check performance when using LATERAL - its generally not as good as other join options.
+
+
+
 When joining multiple tables, the rows of both tables are linked together based on some conditions. However, when the result should e.g. be limited to the last three bought products for every customer, the standard join clause will not work: The joined bought products table can not be limited to only include three rows for every customer. That is not how joins do work, all rows matching the join criteria are included. 
 
 In some situations, a non-constant join is required to LIMIT the rows of the joined table for every row of the source table instead of limiting the complete result. 
@@ -353,3 +358,107 @@ group by 1
 order by 1;
 ```
 bez lateral zapytanie grupujace wykona sie raz dla calej tabeli payments - set based query. Z lateral zapytanie grupujace wykona sie wiele razy dla order_id ktore zwoci pierwsza czesc z tabeli orders - a row-by-row calculation. Jesli malo orders bedzie efektywniejsze z lateral.
+
+
+#### Example
+```
+SELECT
+  accounts.id,
+  accounts.name,
+  last_purchase.*
+FROM
+  accounts
+  INNER JOIN LATERAL (
+    SELECT *
+    FROM purchases
+    WHERE account_id = accounts.id
+    ORDER BY created_at DESC
+    LIMIT 1
+  ) AS last_purchase ON true;
+```
+
+Tutaj `LATERAL` pozwala, by podzapytanie:
+```
+(SELECT * FROM purchases WHERE account_id = accounts.id ORDER BY created_at DESC LIMIT 1)
+```
+odnosiło się do accounts.id — czyli dla każdego wiersza z tabeli accounts wykonujemy to podzapytanie, 
+znajdując najnowszy zakup dla tego konta. 
+Bez `LATERAL` nie byłoby możliwe odwołanie się do accounts.id wewnątrz podzapytania w tej pozycji.
+
+W praktyce, LATERAL jest jak pętla: dla każdego wiersza z tabeli głównej (np. accounts), uruchamiasz podzapytanie, które może używać wartości tego wiersza.
+
+Jednak dla dużych zbiorów danych to podejście może być kosztowne — każde podzapytanie wykonuje się osobno dla każdego wiersza z tabeli zewnętrznej.
+
+#### Alternatywy / metody zastąpienia LATERAL
+
+##### Group by
+
+```
+WITH latest_purchase_per_account AS (
+  SELECT
+    account_id,
+    MAX(purchases.created_at) AS created_at
+  FROM purchases
+  GROUP BY account_id
+)
+SELECT
+  accounts.id,
+  purchases.*
+FROM latest_purchase_per_account
+  JOIN accounts ON latest_purchase_per_account.account_id = accounts.id
+  JOIN purchases ON latest_purchase_per_account.created_at = purchases.created_at
+    AND latest_purchase_per_account.account_id = purchases.account_id;
+```
+W wielu przypadkach bardziej wydajne, bo operacje agregacyjne są wykonywane zbiorczo. Może nie oddać, który dokładny wiersz „szczegóły zakupu” jeżeli są konflikty (np. dwa zakupy mają tę samą maksymalną datę). Wymaga, by dało się zapisać to zagregowanie.
+
+
+##### Window functions (funkcje okienkowe, np. ROW_NUMBER() lub RANK()) 
+Przypisz wierszom ranking w ramach podziału (np. wg account_id) według created_at DESC, i wybierz tylko te z rzędu 1
+```
+SELECT *
+FROM (
+  SELECT
+    accounts.id AS account_id,
+    accounts.name,
+    purchases.*,
+    ROW_NUMBER() OVER (PARTITION BY purchases.account_id ORDER BY purchases.created_at DESC) AS rn
+  FROM accounts
+  JOIN purchases ON purchases.account_id = accounts.id
+) sub
+WHERE rn = 1;
+```
+
+##### Podzapytania skorelowane (bez słowa LATERAL, tam gdzie system to pozwala)** 
+W niektórych dialektach SQL możesz użyć skorelowanego podzapytania w SELECT, np:
+```sql
+SELECT
+  a.id,
+  a.name,
+  (
+    SELECT p.id
+    FROM purchases p
+    WHERE p.account_id = a.id
+    ORDER BY p.created_at DESC
+    LIMIT 1
+  ) AS latest_purchase_id
+FROM accounts a;
+```
+
+###### `DISTINCT ON` — „PostgreSQL way”
+
+W PostgreSQL można często uniknąć LATERAL, gdy chcesz pobrać „najlepszy wiersz per grupa”, używając `DISTINCT ON`:
+
+```sql
+SELECT
+  a.id,
+  a.name,
+  p.*
+FROM accounts a
+JOIN (
+  SELECT DISTINCT ON (account_id) *
+  FROM purchases
+  ORDER BY account_id, created_at DESC
+) p ON p.account_id = a.id;
+```
+* `DISTINCT ON (account_id)` powoduje, że dla każdego account_id pozostaje tylko pierwszy wiersz według `ORDER BY account_id, created_at DESC` — czyli najnowszy zakup per konto.
+* To podejście (w PostgreSQL) często daje dobrą wydajność i prosty zapis.
