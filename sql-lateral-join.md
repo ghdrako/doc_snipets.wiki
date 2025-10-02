@@ -47,7 +47,7 @@ table to filter or process data from another table.
 
 
 A `LATERAL` join is more like a [correlated subquery](https://en.wikipedia.org/wiki/Correlated_subquery), not a plain subquery, in that expressions to the right of a LATERAL join are evaluated once for each row left of it - just like a correlated subquery - while a plain subquery (table expression) is evaluated once only. (The query planner has ways to optimize performance for either, though.)
-```
+```sql
 SELECT id,
        email,
        name
@@ -63,7 +63,7 @@ INNER JOIN LATERAL
 The rows are joined when u.id (from the outer query’s users table) matches p.user_id (from the subquery’s profiles table). Normally, a subquery can’t reference outer query columns, but this is exactly what the `lateral` keyword enables.
 
 You can rewrite a `lateral` join without using the `JOIN` keyword, which allows you to omit the ON true altogether.
-```
+```sql
 SELECT id,
        email,
        NAME
@@ -84,7 +84,7 @@ Consider a table relationship where every user can have zero or more blog posts,
 For this query, you could write a verbose window function or a syntactically brief lateral join.
 
 Here’s the window function:
-```
+```sql
 SELECT id,
        title
 FROM users u
@@ -97,7 +97,7 @@ FROM users u
 WHERE blog_number < 3;
 ```
 And here’s the `left lateral` join wbere we can use `Limit` clause:
-```
+```sql
 SELECT id,
        title
 FROM   users u
@@ -115,7 +115,7 @@ For each row in users execute subquery after `LATERAL` keyword and limit the res
 Clause is then written:``on true`` because we inject the join condition right into the subquery as a where clause.
 
 Limiting the window function results requires first ranking each blog post by user, then later limiting the result set (based on the ranking) from within the WHERE clause of the outer query. By contrast, in the lateral join, you limit the result set directly in the subquery:
-```
+```sql
 WHERE  u.id = bp.user_id LIMIT 2
 ```
 
