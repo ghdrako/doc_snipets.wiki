@@ -429,7 +429,7 @@ WHERE rn = 1;
 ```
 
 ##### Podzapytania skorelowane (bez słowa LATERAL, tam gdzie system to pozwala)** 
-W niektórych dialektach SQL możesz użyć skorelowanego podzapytania w SELECT, np:
+W niektórych dialektach SQL(oracle,postgres,mysql...) możesz użyć skorelowanego podzapytania w SELECT,WHERE np:
 ```sql
 SELECT
   a.id,
@@ -443,6 +443,9 @@ SELECT
   ) AS latest_purchase_id
 FROM accounts a;
 ```
+
+Dla zapytan skorelowanych we `FROM` zawsze wymagane jest `LATERAL` lub CROSS/OUTER APPLY (SQL Server). Wyjątkiem są funkcje tabelaryczne w Oracle i SQL Server, które mogą przyjmować parametry z zewnętrznej tabeli.
+
 
 ###### `DISTINCT ON` — „PostgreSQL way”
 
