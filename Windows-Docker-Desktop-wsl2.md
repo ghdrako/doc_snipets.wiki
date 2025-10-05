@@ -120,35 +120,52 @@ wsl -u akepka whoami
 
 
 ### Managing WSL Distros
+
+#### List distro
 ```
-# List distro
 wsl --list --verbose --all
 wsl --list --running
-# Run distro
+```
+#### Run distro
+```
 wsl                                # lunch default distro
 wsl --distribution Ubuntu-20.04    # lunch specific distro
 wsl.exe --distribution Ubuntu-20.04 --user root
 wsl.exe --distribution Ubuntu-20.04 --user akepka
-# Set default distro
+```
+
+#### Set default distro
+```
 wsl.exe --set-default Ubuntu-20.04 # set specific distro as default
 # Execute command in distro
 wsl.exe --exec <command to run>   # exec command in distribution
 wsl.exe --exec echo 'hello world'
 wsl.exe --distribution Ubuntu-20.04 --exec cat /etc/os-release
 wsl.exe --distribution Ubuntu-20.04 --user root --exec whoami
-# Shutdown
+```
+#### Shutdown
+```
 wsl.exe --shutdown
-# Terminating
+```
+
+#### Terminating distro
+```
 wsl.exe –terminate <name of distribution>
 wsl.exe --terminate Ubuntu-20.04
-# Convert distro to version
+```
+#### Convert distro to version
+```
 wsl.exe --set-version <name of distribution> <version number>
 wsl.exe --set-version Ubuntu-20.04 1
 wsl.exe --set-version Ubuntu-20.04 2
-# Export/Buckup
+```
+#### Export/Buckup
+```
 wsl.exe --export <name of distribution> <filename of exported image>
 wsl.exe --export Ubuntu-20.04 C:\WSL\ubuntu-focal-backup.tar.gz
-# Import
+```
+#### Import
+```
 wsl.exe --import <name of imported distro> <location to store unpacked file system> <filename of exported image> --version <1 or 2>
 wsl.exe --import Ubuntu-Groovy C:\WSL\Ubuntu-Groovy\ C:\Users\Hayden\Downloads\groovy-server-cloudimg-amd64-wsl.rootfs.tar.gz --version 2
 ```
