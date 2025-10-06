@@ -169,3 +169,51 @@ from   t2
 where  t1.c1 = t2.c1;
 
 ```
+
+
+### Roznice w typach tekstowych
+
+
+Typ / Funkcja | PostgreSQL (bpchar(n) = CHAR(n)) | Oracle (CHAR(n))
+-- | -- | --
+Sposób przechowywania | Znakowy, blank-padded (dodaje spacje do długości n) | Znakowy, blank-padded również
+Zachowanie przy odczycie | Przy odczycie PostgreSQL obcina spacje z prawej strony – traktuje wartość logicznie jako krótszą | Oracle zachowuje spacje przy odczycie — więc wartość ma pełną długość n
+LENGTH(kolumna) | Zwraca długość po obcięciu spacji | Zwraca rzeczywistą długość (łącznie ze spacjami)
+Przykład (CHAR(10) z 'abc') | length(a) → 3 | length(a) → 10
+
+
+
+
+Cecha | Oracle (domyślnie) | Oracle (NLS_LENGTH_SEMANTICS=CHAR) | PostgreSQL
+-- | -- | -- | --
+Jednostka VARCHAR(n)/CHAR(n) | bajty | znaki | znaki
+LENGTH() zwraca | liczbę znaków | liczbę znaków
+
+#### PostgreSQL — VARCHAR(n) ogranicza liczbę znaków
+
+W PostgreSQL VARCHAR(n) (i CHAR(n)) oznacza maksymalnie n znaków,
+niezależnie od tego, ile bajtów ma każdy znak.
+```
+CREATE TABLE t (v VARCHAR(5));
+INSERT INTO t VALUES ('ąęśćżź');
+-- ✅ działa, bo to 5 znaków (choć zajmuje więcej niż 5 bajtów w UTF-8)
+```
+#### Oracle — VARCHAR2(n) ogranicza liczbę bajtów (domyślnie)
+```
+CREATE TABLE t (v VARCHAR2(5));
+INSERT INTO t VALUES ('ąęśćżź');
+-- ❌ ORA-12899: value too large for column
+```
+Od nowszych wersji Oracle (11g, 12c i dalej) możesz jawnie ustawić, że długość jest w znakach, nie w bajtach:
+```
+CREATE TABLE t (v VARCHAR2(5 CHAR));
+```
+lub globalnie na bazie:
+```
+ALTER DATABASE CHARACTER SET AL32UTF8;
+ALTER SYSTEM SET NLS_LENGTH_SEMANTICS=CHAR;
+```
+po tym
+```
+INSERT INTO t VALUES ('ąęśćżź'); -- dziala
+```
