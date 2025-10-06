@@ -181,6 +181,88 @@ Zachowanie przy odczycie | Przy odczycie PostgreSQL obcina spacje z prawej stron
 LENGTH(kolumna) | Zwraca długość po obcięciu spacji | Zwraca rzeczywistą długość (łącznie ze spacjami)
 Przykład (CHAR(10) z 'abc') | length(a) → 3 | length(a) → 10
 
+* Dla kolumny typu bpchar(n) (czyli aliasu dla CHAR(n)) funkcja length() zwraca długość po obcięciu spacji z prawej strony, a nie długość deklarowaną (n).
+* bpchar (od blank padded char) to wewnętrzna nazwa PostgreSQL dla CHAR(n).
+* W tym typie PostgreSQL automatycznie przycina spacje z prawej strony przy odczycie wartości.
+* Oracle przechowuje i zwraca dokładnie tyle znaków, ile wynosi deklarowany rozmiar typu CHAR(n) (czyli traktuje go dosłownie jako „stałą długość”).
+* PostgreSQL natomiast traktuje CHAR(n) jako tekst logiczny, w którym spacje są tylko paddingiem, więc przy odczycie od razu je obcina, żeby uniknąć nieintuicyjnych porównań i wyników.
+  * przy porównaniach (=) ignoruje końcowe spacje,
+  * przy odczycie obcina końcowe spacje,
+  * ale w fizycznym zapisie przechowuje je w pełnej długości n.
+```
+CREATE TABLE test_bpchar (
+    kod CHAR(10)
+);
+INSERT INTO test_bpchar VALUES ('ABC');
+
+SELECT * FROM test_bpchar WHERE kod = 'ABC';
+-- ✅ ZWRÓCI WIERSZ
+
+SELECT * FROM test_bpchar WHERE kod = 'ABC       ';
+-- ✅ TEŻ ZWRÓCI WIERSZ
+SELECT length(kod) FROM test_bpchar;
+-- → 3  (bo obcięto spacje przy odczycie)
+
+SELECT octet_length(kod);
+-- → 10 (bo fizycznie przechowano 10 znaków)
+```
+* W PostgreSQL porównania dla CHAR(n) działają tak, jakby obie strony były najpierw prawo-przycięte (rtrim()), czyli:
+```
+col = 'ABC'
+⟺
+rtrim(col) = rtrim('ABC')
+```
+czyli przy porownywaniu z wartoscia nie trzeba dopisywać spacji, np. '1234567 '
+
+#### varchar(n) w Postgresie
+* nie dopisuje spacji ale istniejace zachowuje
+* Nie przycina spacji przy odczycie.
+* length(kolumna) → zwraca długość dokładną (nie obcina spacjijak w bpchar/char).
+* Porównania (=) **nie ignorują spacji**. Czyli przeciwnie niz w char/bpchar
+```
+CREATE TABLE t_v (v VARCHAR(10));
+INSERT INTO t_v VALUES ('ABC   ');
+SELECT length(v), v = 'ABC' FROM t_v;
+-- length = 6
+-- porównanie = false
+```
+#### varchar2(n) w oracle
+* przy zapisie zachowuje spacje
+* przy porównaniu ignoruje końcowe spacje (VARCHAR2 zachowuje się jak CHAR przy porównaniu!). 
+* Przy odczycie nie obcina spacji.
+
+#### char(n) oracle
+* padding do n
+* nie obcina spacji przy odczycie
+* LENGTH() zwraca n. 
+* Porównania ignorują spacje.
+
+#### char(n) postgres
+* Przechowuje dane z paddingiem do n (spacjami)
+* Przy odczycie obcina końcowe spacje.
+* Porównania ignorują końcowe spacje.
+
+#### Przyklad postgres
+```
+CREATE TABLE t (a VARCHAR(10), b CHAR(10));
+INSERT INTO t VALUES ('abc   ', 'abc');
+
+SELECT a = 'abc', b = 'abc' FROM t;
+--wynik:
+a = false   (bo 'abc   ' ≠ 'abc')
+b = true    (bo CHAR ignoruje spacje)
+```
+#### Przykld Oracle
+```
+CREATE TABLE t (a VARCHAR2(10), b CHAR(10));
+INSERT INTO t VALUES ('abc   ', 'abc');
+
+SELECT (a = 'abc') AS a_eq, (b = 'abc') AS b_eq FROM t;
+--wynik:
+a_eq = true   (bo Oracle ignoruje końcowe spacje przy porównaniu VARCHAR2!)
+b_eq = true
+```
+
 
 
 
