@@ -198,7 +198,7 @@ CREATE TABLE t (v VARCHAR(5));
 INSERT INTO t VALUES ('ąęśćżź');
 -- ✅ działa, bo to 5 znaków (choć zajmuje więcej niż 5 bajtów w UTF-8)
 ```
-#### Oracle — VARCHAR2(n) ogranicza liczbę bajtów (domyślnie)
+#### Oracle — VARCHAR2(n) ogranicza liczbę bajtów (domyślnie) - nie ma odpowiednika w Postgresie
 ```
 CREATE TABLE t (v VARCHAR2(5));
 INSERT INTO t VALUES ('ąęśćżź');
