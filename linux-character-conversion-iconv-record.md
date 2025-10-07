@@ -1,4 +1,4 @@
-#### iconv
+#### [iconv](https://github.com/ghdrako/doc_snipets/wiki/bash-iconv)
 
 ### record
  tool used for character set conversion and manipulation. Its purpose is to transform the encoding of text files from one character set to
