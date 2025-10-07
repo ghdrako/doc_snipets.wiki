@@ -22,6 +22,18 @@ LWLock:LockManager
 LOG:  process 12345 still waiting for LockManager
 ```
 
+Co powoduje presje i contension na LockManager
+* duza liczba indeksow
+* partycje
+* duze zrownoleglenie - wiele tranzakcji, zapytan
+* wymuszenie planów generycznych (aby plan nie był rekalkulowany co zapytanie) może pogorszyć sytuację w kontekście LockManagera, bo może wymagać bardziej ogólnych mechanizmów blokad
+Jak przeciwdzialac:
+* zmniejszenie liczby indeksów, 
+* przemyślane partycje (mniej, większe partie zamiast wielu codziennych),
+*  użycie planów przygotowanych/ unikanie ponownego planowania, ewentualne zmiany w kodzie PostgreSQL (patchy dotyczące LWLock)
+
+
+
 #### max_locks_per_transaction
 Parametr max_locks_per_transaction określa, ile jednostek blokad (lock entries) może posiadać jedna transakcja.
 Gdy za maly to blad:
