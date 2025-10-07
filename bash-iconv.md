@@ -1,4 +1,8 @@
 ### iconv
+```
+iconv -f UTF-8 -t ISO-8859-2 nazwa_pliku -o nazwa_pliku_iso.txt
+iconv -f UTF-8 -t ISO-8859-2 nazwa_pliku -o tmpfile && mv tmpfile nazwa_pliku
+```
 
 converts a [UTF 8](https://renenyffenegger.ch/notes/development/Unicode/UTF-8) encoded file foo.txt into a latin 1 encoded file named foo.latin1.txt.
 ```
