@@ -1,3 +1,15 @@
+Uwaga!!! weryfikacja jak nie dziala typu Anonymous caller ...
+```
+gcloud auth login
+gcloud auth application-default login  
+
+gclaud auth list  # czy zalogowany i wlasciwe konto
+gcloud config list # sprawdzic czy wlasciwy projekt i czy pass_credentials_to_gsutil = true
+gcloud config set project dev-biz-xxxx
+gcloud config set account you@example.com
+gcloud config set pass_credentials_to_gsutil true
+gsutil ls gs://dev-biz-xxxx/batch/files/
+```
 przenoszenie danych miedzy bucketami
 ```
 gsutil cp gs://bucket1/obj gs://bucket2/obj2
