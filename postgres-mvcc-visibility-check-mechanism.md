@@ -98,12 +98,35 @@ in-progress | transakcja trwa
 committed | transakcja zatwierdzona
 aborted | transakcja wycofana
 
+##### ProcArray
+To struktura w shared memory, która trzyma tylko informacje o aktywnych transakcjach w danej chwili
+Każdy proces backendu ma wpis w ProcArray, zawierający m.in.:
+* jego TransactionId,
+* subtransakcje,
+* snapshot XID-ów aktywnych,
+* minimalne XID, które jeszcze nie mogą być wyczyszczone (dla vacuum).
+ W ProcArray znajdują się tylko:
+* aktualnie trwające transakcje,
+* kilka metadanych potrzebnych do tworzenia snapshotów.
 
-##### pg_xact ProcArray
+Dzialanie
+* Gdy zaczynasz nową transakcję:
+  * Postgres odczytuje listę aktywnych transakcji z ProcArray i z tego buduje snapshot.
+  * Snapshot mówi: „te TX-y były aktywne w momencie mojego startu”.
+Gdy czytasz tuple:
+  * Jeśli xmin/xmax jest w zakresie snapshotu lub ProcArray, Postgres wie z pamięci, że ta TX jest jeszcze aktywna → bez I/O.
+  * Jeśli xmin/xmax jest starsze niż wszystko w ProcArray, to znaczy, że transakcja dawno się skończyła → Postgres sprawdza status w pg_xact.
+
+Rozstrzygsnie widocznosci:
+```
+tuple → snapshot → ProcArray → pg_xact → hint bits
+```
+
+
+##### pg_xact 
 * pg_xact – globalny rejestr stanu transakcji - plik
   * to plik binarny, 1 bajt na 4 transakcje (2 bity per TX).
   * Zwykle buforowany w pamięci (pg_xact jest często w cache).
-* ProcArray - struktura w pamieci
 * pg_xact (dawniej pg_clog) to systemowy plik na dysku, który przechowuje dla każdego TransactionId jego status:
   * In progress (jeszcze trwa),
   * Committed (zatwierdzona),
