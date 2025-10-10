@@ -39,3 +39,8 @@ SELECT oid::regclass, relkind
 FROM pg_class
 WHERE relowner = (SELECT oid FROM pg_roles WHERE rolname = 'admin-acp-prd');
 ```
+
+Czyszczenie stat
+```
+lifecycle {destroy = false}
+```
