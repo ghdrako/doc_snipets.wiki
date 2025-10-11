@@ -2,6 +2,10 @@
 * https://www.postgresql.org/docs/current/runtime-config-query.html#RUNTIME-CONFIG-QUERY
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-pg_hint_plan
 
+Statystyki jakie wykorzystuje optimizator
+* https://www.postgresql.org/docs/current/planner-stats.html
+
+
 #### Disable nested loop
 * https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-ENABLE-NESTLOOP
 
