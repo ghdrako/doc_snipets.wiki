@@ -58,6 +58,7 @@ SQLite can be configured to run with Write-Ahead-Log (WAL) mode. With this mode 
 
 The capability that where SQLite files are replicated across a horizontally scaled cluster - exists in various products, including, but not limited to:
 * [Turso](https://turso.tech/) a distributed database based on libSQL, an open-source fork of SQLite
+
 * [rqlite](https://rqlite.io/) lightweight, user-friendly, distributed relational database built on SQLite
 * [SQLiteCloud](https://docs.sqlitecloud.io/) a, distributed relational database system built on top of SQLite
 * [LiteFS](https://fly.io/docs/litefs/) a distributed file system that transparently replicates SQLite databases.
@@ -97,3 +98,19 @@ The journal mode can be enabled by a single PRAGMA instruction and will persist 
 ```
 $ sqlite3 mydb.sqlite "PRAGMA journal_mode = wal"
 ```
+
+#### Turso
+SQLite to biblioteka, którą aplikacja linkuje bezpośrednio — nie ma osobnego serwera.
+Każde połączenie z bazą to po prostu uchwyt do pliku (np. /data/myapp.db).
+* Jeśli jedna aplikacja ma jeden wątek i wykonuje zapytania po kolei — wszystko jest proste.
+* aplikacja ma wiele wątków,lub kilka procesów próbujących pisać do tego samego pliku .db w tym samym czasie, to wtedy SQLite musi koordynować dostęp — i właśnie tu pojawia się tzw. _single-writer limitation_. SQLite dopuszcza wielu czytających jednocześnie, ale tylko jednego piszącego.SQLite blokuje plik bazy danych w trybie zapisu.
+
+SQL moze dzialac z wieloma watkami - używa się `sqlite3_threadsafe=1` i odpowiednich flag (`SQLITE_OPEN_FULLMUTEX` lub `SQLITE_OPEN_NOMUTEX`) Z wieloma procesami ale tylko jeśli systemowy plik locków działa poprawnie (na np. Linux/Unix).
+
+
+Turso buduje warstwę sieciową nad SQLite — działa jak serwer SQLite, gdzie:
+* Każdy klient łączy się przez sieć (HTTP/gRPC/WebSocket),
+* Dane fizycznie są przechowywane w jednej lub wielu replikach SQLite,
+* Turso zajmuje się synchronizacją, lockami, wersjami i replikacją.
+Dzięki temu wiele aplikacji (czy “klientów”) może równocześnie pisać do tej samej bazy (lub jej replik) — bez konfliktów, które normalnie zatrzymałyby SQLite.
+
