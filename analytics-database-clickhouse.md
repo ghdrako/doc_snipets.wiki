@@ -4,4 +4,4 @@
 How to install and  use:
 * https://clickhouse.com/blog/clickhouse-over-the-years-with-benchmarks
 
-Baza kolumnowa. Zapis jest tylko przyrostowy w postaci part-sow ktore baza potem margu-je
+Baza kolumnowa. Zapis jest tylko przyrostowy w postaci part-sow ktore baza potem margu-je. Append-only (rzeczy raz zapisane zwykle się nie zmieniają), co dobrze pasuje do modelu kolumnowego i analitycznego ClickHouse.
