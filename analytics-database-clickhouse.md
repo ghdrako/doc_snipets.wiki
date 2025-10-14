@@ -3,3 +3,5 @@
 
 How to install and  use:
 * https://clickhouse.com/blog/clickhouse-over-the-years-with-benchmarks
+
+Baza kolumnowa. Zapis jest tylko przyrostowy w postaci part-sow ktore baza potem margu-je
