@@ -73,8 +73,4 @@ DO $X$ BEGIN
 alter database gitlabhq with allow_connections = on;
 ```
 
-Once that is done, you would (in my solution):
 
-    Perform the CHECKPOINT (I think this is the safest, but a pg_xlog_switch() would be appropriate for very high-load servers)
-    Take the volume snapshot
-    Reverse the previous steps. (But this is tricky!)
