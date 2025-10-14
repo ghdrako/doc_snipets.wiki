@@ -2,7 +2,7 @@
 SET default_transaction_read_only TO off;
 ALTER USER [username] SET default_transaction_only TO off;
 ALTER DATABASE [dbname] SET default_transaction_only TO off;
-ALTER SYSTEM SET default_transaction_read_only TO off;
+ALTER SYSTEM SET default_transaction_read_only TO off;  -- This will add or update the setting in data/postgresql/postgresql.auto.conf
 SELECT * from pg_settings WHERE name = 'default_transaction_read_only';
 ```
 
