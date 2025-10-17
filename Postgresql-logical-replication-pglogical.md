@@ -41,6 +41,28 @@ Parameters:
 * `apply_delay` - how much to delay replication, default is 0 seconds
 * `force_text_transfer` - force the provider to replicate all columns using a text representation (which is slower, but may be used to change the type of a replicated column on the subscriber), default is false
 
+#### Wylaczenie subskrypcji
+Prace konserwacyjne (maintenance)
+* zatrzymać replikację na chwilę (np. aktualizacja bazy, zmiana schematu, VACUUM FULL, migracja danych),
+* robisz aktualizacje, migracje lub zmiany schematu po stronie subskrybenta,
+* wykonujesz VACUUM FULL, REINDEX, ALTER TABLE, itp.,
+* restartujesz serwer docelowy lub chcesz uniknąć błędów w logach replikacji.
+* zrestartować serwer docelowy (subscriber),
+* lub zatrzymać źródło (provider) bez ryzyka błędów w logach.
+```
+SELECT pglogical.alter_subscription_disable('nazwa');  -- Ustawia flagę enabled = false w tabeli pglogical.subscription; proces replikacji (worker) przestaje działać
+```
+#### Właczenie subskrypcji
+```
+SELECT pglogical.alter_subscription_enable('nazwa');  -- Włącza subskrypcję; worker zostaje uruchomiony ponownie; replikacja startuje od LSN zapamiętanego w replication slot
+```
+#### Informacje o subskrypcji
+````
+SELECT * FROM pglogical.subscription;
+```
+#### Opoznienie replikacji
+Dla replikacji logicznej nie ma mechanizmów opoznienia replikacja jak dla fizycznej `recovery_min_apply_delay = '5min'`
+
 
 ### Tabela local_sync_status
 * `sync_kind`  `d` - data `s` - structure
