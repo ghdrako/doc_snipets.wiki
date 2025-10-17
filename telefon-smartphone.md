@@ -11,4 +11,4 @@
 * Vivo X200 FE - 12GB/512GB global 689$ 2520 ali 
 * SAMSUNG Galaxy S25 5G 12/256GB 2 849,05zł Media Expert
 * Motorola edge 50 ultra 5G 16GB/1TB 2449 x-kom
-* 
+* HONOR 400 Pro 5G 12GB 512GB 447,06 euro 1905 ali
