@@ -7,12 +7,15 @@
 * https://access.crunchydata.com/documentation/postgresql-anonymizer/1.3.1/
 * https://news.ycombinator.com/item?id=42694732
 
-Rozszerzenie oferuje różne strategie anonimizacji, między innymi:
+#### Rozszerzenie oferuje różne strategie anonimizacji, między innymi:
 * Statyczna maska (static masking) — trwale zmienić wartości danych w kopii bazy (np. zastąpić prawdziwe imiona losowymi) 
 * Dynamiczne maskowanie (dynamic masking) — pozostawić oryginalne dane, ale przy odczycie (dla określonych ról/użytkowników) wyświetlać je zmienione (maskowane) 
 * Tworzenie widoków („masking views”), eksportów anonimowych (anonimized dumps), i inne techniki, by przenosić dane bez ujawniania-osobistego identyfikatora
 
-
+#### Przyklad
+* forkujesz bazę, włączasz rozszerzenie anon, definiujesz etykiety bezpieczeństwa (security labels) dla kolumn (np. first_name, email), wskazujesz funkcje maskujące (np. anon.dummy_first_name()) i uruchamiasz proces anonimizacji. 
+* Po anonimizacji kolumny takie jak first_name, last_name, email będą wyglądały jak losowe, ale struktura danych pozostaje zgodna ze schematem. 
+* W wariancie dynamicznym, dla określonego użytkownika/modelu, zapytania będą zwracać dane już zamaskowane, bez dokonywania trwałych zmian w tabelach
 
 PostgreSQL Anonymizer works by creating a new schema and building a "mask" over the original data using views. These views are identical to the original tables but replace sensitive data with fake data. The masked user is only granted access to the new schema and not the original one, so they can only see the obscured data​.
 
