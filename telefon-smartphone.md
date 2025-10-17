@@ -7,6 +7,7 @@
 * Google Pixel 9 Pro XL 128GB 787€ 3358zł
 * Google Pixel 9 Pro 128GB 753,47€ 3222zł
 * Google Pixel 8 Pro 5G, 12 GB / 128 ali 1675,38 393,75 euro
+* Google Pixel 7 Pro12/128 GB Global Version | Wysyłka z Hiszpanii - $350,16 - możliwe, że używane 1 394,04zł ali
 * Xiaomi 15 Ultra 16GB/512GB - 4500
 * Xiaomi 15 Global 12/512 2573 global ali
 * Vivo X200 Pro - 12GB/256GB - 2600 wersja global
@@ -15,3 +16,4 @@
 * Motorola edge 50 ultra 5G 16GB/1TB 2449 x-kom
 * HONOR 400 Pro 5G 12GB 512GB 447,06 euro 1905 ali
 * Motorola Smartphone Edge 50 Neo 6,36" 12 GB RAM 512 GB Szary 1 285,52zł amazon.pl
+* Motorola Edge 50 Ultra 5G Nordic Wood Smartphone 6,7" 16 GB RAM 1 TB 3 375,06 amazon.pl
