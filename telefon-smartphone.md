@@ -1,4 +1,4 @@
-* one note plus op13 - 2800 ali
+* oneplus op13 - 2800 ali
 * ONEPLUS 13 5G 16GB RAM 512GB 3500 amazon
 * Google Pixel 9a - 256ram - bo ma UFI4 a 128 ma UFI3 -  EUR: €382.11 + dostawa €4.45 1600 amazon.it
 * Google Pixel 9 Pro XL 128GB 787€ 3358zł
