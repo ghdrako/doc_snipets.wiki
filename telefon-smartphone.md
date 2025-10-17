@@ -1,5 +1,6 @@
 * oneplus op13 - 2800 ali
 * ONEPLUS 13 5G 16GB RAM 512GB 3500 amazon
+* OnePlus Nord 4 5G 12 GB RAM 256 GB 1575 amazon.pl
 * Google Pixel 10 Pro XL 16/512GB / €987.85 4200 amazon.it slaba cena
 * Google Pixel 9a - 256ram - bo ma UFI4 a 128 ma UFI3 -  EUR: €382.11 + dostawa €4.45 1600 amazon.it
 * Google Pixel 9 - 5G Smartphone - Dual-SIM - RAM 12/256 GB amazon.pl
