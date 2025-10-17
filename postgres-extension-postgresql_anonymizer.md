@@ -46,6 +46,17 @@ ALTER DATABASE foo SET session_preload_libraries = 'anon';
 CREATE EXTENSION anon CASCADE;
 SELECT anon.init();
 ```
+```
+-- Install and configure PostgreSQL Anonymizer
+CREATE EXTENSION IF NOT EXISTS anon CASCADE;
+SELECT anon.init();
+
+INSERT INTO students (name) 
+SELECT (anon.dummy_name()) -- creates a first name and family name
+FROM generate_series(1,30); -- this creates 30 iterations of anon.dummy_name()
+```
+
+
 #### Install as docker
 ```
 docker pull registry.gitlab.com/dalibo/postgresql_anonymizer:stable
