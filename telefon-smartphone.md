@@ -2,6 +2,8 @@
 * ONEPLUS 13 5G 16GB RAM 512GB 3500 amazon
 * Google Pixel 10 Pro XL 16/512GB / €987.85 4200 amazon.it slaba cena
 * Google Pixel 9a - 256ram - bo ma UFI4 a 128 ma UFI3 -  EUR: €382.11 + dostawa €4.45 1600 amazon.it
+* Google Pixel 9 - 5G Smartphone - Dual-SIM - RAM 12/256 GB amazon.pl
+* Google Pixel 9 Pro 128GB 753,47€ 3222zł amazon.de
 * Google Pixel 9 Pro XL 128GB 787€ 3358zł
 * Google Pixel 9 Pro 128GB 753,47€ 3222zł
 * Google Pixel 8 Pro 5G, 12 GB / 128 ali 1675,38 393,75 euro
@@ -12,3 +14,4 @@
 * SAMSUNG Galaxy S25 5G 12/256GB 2 849,05zł Media Expert
 * Motorola edge 50 ultra 5G 16GB/1TB 2449 x-kom
 * HONOR 400 Pro 5G 12GB 512GB 447,06 euro 1905 ali
+* Motorola Smartphone Edge 50 Neo 6,36" 12 GB RAM 512 GB Szary 1 285,52zł amazon.pl
