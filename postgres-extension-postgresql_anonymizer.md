@@ -7,6 +7,13 @@
 * https://access.crunchydata.com/documentation/postgresql-anonymizer/1.3.1/
 * https://news.ycombinator.com/item?id=42694732
 
+Rozszerzenie oferuje różne strategie anonimizacji, między innymi:
+* Statyczna maska (static masking) — trwale zmienić wartości danych w kopii bazy (np. zastąpić prawdziwe imiona losowymi) 
+* Dynamiczne maskowanie (dynamic masking) — pozostawić oryginalne dane, ale przy odczycie (dla określonych ról/użytkowników) wyświetlać je zmienione (maskowane) 
+* Tworzenie widoków („masking views”), eksportów anonimowych (anonimized dumps), i inne techniki, by przenosić dane bez ujawniania-osobistego identyfikatora
+
+
+
 PostgreSQL Anonymizer works by creating a new schema and building a "mask" over the original data using views. These views are identical to the original tables but replace sensitive data with fake data. The masked user is only granted access to the new schema and not the original one, so they can only see the obscured data​.
 
 However, there are several limitations and issues with the dynamic masking feature:
@@ -55,7 +62,17 @@ INSERT INTO students (name)
 SELECT (anon.dummy_name()) -- creates a first name and family name
 FROM generate_series(1,30); -- this creates 30 iterations of anon.dummy_name()
 ```
+```
+anon.random_int_in_range(70, 100) -- more readable
+50 + random() * 19::INTEGER
 
+ROUND(anon.noise(avg_score, 0.10)) -- round the average and add noise
+
+anon.dummy_name()
+anon.random_int_in_range()
+anon.noise()
+concat(anon.random_in(ARRAY['North', 'South', 'East', 'West', 'Central']), city, school_level, 'School')
+```
 
 #### Install as docker
 ```
