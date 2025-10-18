@@ -63,3 +63,26 @@ doc.rust-lang.orgdoc.rust-lang.org
 
 Stacjait
 * https://github.com/ragnarlodbrok1992/rust-szkolenie-2025
+
+
+Cargo.toml
+Edytion =2025  - wersja jezyka
+
+* https://crates.io/crates/tokio - aynchroniczne operacjie i/O
+* https://crates.io/
+* https://lib.rs/ - z machine learning mathematic numeric np tch-rs dla pytorch
+
+
+Cargo.lock - nie modyfikujemy
+
+```
+cargo run  - kompiluje i uruchamia od razu -- odpalanie binarki
+cargo run hello_world -- podajemy nawe binarki zdefiniowanej w Cargo.toml
+```
+cargo run hello_world
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s   <-- profil
+     Running `target\debug\hello_world.exe hello_world`
+Hello, world!
+Result of addition is: 69
+```
+```
