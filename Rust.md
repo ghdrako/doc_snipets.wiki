@@ -31,7 +31,7 @@ Blogs
 
 
 
-#### Rust
+#### Rust 
 * DARPA converter C na Rust
 * Rust in Linux Kernel - wojna o formatowanie include w jednej linijce
 * Garbage Collector - micro freezy np java minecraft zaleznie od ramu moze byc agresywniejszy
@@ -864,3 +864,209 @@ if let Some(i) = letter {
 ```
 
 Rozbudowany flow z typami rust-owymi
+
+### Struc
+##### Drop
+* https://doc.rust-lang.org/std/ops/trait.Drop.html
+
+
+#### enum
+glownie uzywane w pattern matching
+```
+// Type aliasing
+    type Action = EveryOperationWeCanDoOnOurWebsite;   //krotsza nazwa zamiast dluzszej
+```
+
+
+Semantyka ownershipu - jesli funkcja ma zmienne to za nie odpowiada - moze jes zdropowac,moze sklonowac
+
+rust - thread safe takie zalozenie
+```
+enum EveryOperationWeCanDoOnOurWebsite {
+    PageLoad,
+    PageUnload,
+    KeyPress(char),
+    Paste(String),
+    Click {x: i64, y: i64},
+}
+```
+#### Stale const
+
+
+Mutex - mechanizm do synchronizowania watku - sekcja krytyczna - toaleta i klucz
+
+semafor - pociag i jeden tor
+
+Obejscie statycznego globalnego stanu
+```
+// Approach for static mutable state
+static GREETING: LazyLock<Mutex<String>> = LazyLock::new(|| Mutex::new("Hello, world!".to_string()));
+
+let mut greeting = GREETING.lock().unwrap();
+    println!("{:?}", greeting);
+
+    *greeting = "Goodbye, cruel world!".to_string();
+```
+LazyLock - wartosc jest incjowana przy pierszej probie dostepu do wartosci
+* https://doc.rust-lang.org/std/sync/struct.LazyLock.html
+A value which is initialized on the first access.
+
+
+
+#### LazyCell - jednowatkowy LazyLock
+
+#### Funkcje
+funkcja ktora nic nie zwraca zwraca typ unit type ()
+
+```
+// Function taking and returning ownership
+fn take_and_return_ownership_of_title(title: String) -> String {
+    println!("Today we are going to read: {}", title);
+    title
+}
+ let rust_title = create_string();
+    println!("Rust book title: {}", rust_title);
+
+    // Take - return ownership
+    let new_rust_title = take_and_return_ownership_of_title(rust_title);
+    println!("New rust title: {}", new_rust_title);
+
+    // println!("Old rust title: {}", rust_title);  // Uncomment to see error
+```
+<img width="1923" height="755" alt="obraz" src="https://github.com/user-attachments/assets/6180f267-4dc5-487f-ab29-fa4b79caf90e" />
+
+Przekwzywanie przez zmienna nie zadziala bo nie ma traita copy albo uzywac metody clone
+```
+ let rust_title = create_string();
+    println!("Rust book title: {}", rust_title);
+
+    // Take - return ownership
+    let new_rust_title = take_and_return_ownership_of_title(rust_title);
+    println!("New rust title: {}", new_rust_title);
+
+    // println!("Old rust title: {}", rust_title);  // Uncomment to see error
+```
+Wprowadzajac referencje wiemy ze zmieniamy wewnatrz w tej zmiennej
+```
+// Function taking and returning ownership
+fn take_and_return_ownership_of_title(title: &String) -> &String {
+    println!("Today we are going to read: {}", title);
+    title
+}
+ let rust_title = create_string();
+    println!("Rust book title: {}", rust_title);
+
+    // Take - return ownership
+    let new_rust_title = take_and_return_ownership_of_title(&rust_title);
+    println!("New rust title: {}", new_rust_title);
+
+    // println!("Old rust title: {}", rust_title);  // Uncomment to see error
+
+
+#### Nested function ownership
+```
+// Function takes ownership, modifies the value, and returns ownership
+fn modify_title(mut title: String, suffix: &str) -> String {
+    title.push_str(suffix);
+    title
+}
+
+// Functon that modifies the value AND returns it
+fn process_title(title: String) -> String {
+    let modified = modify_title(title, " 2: Electric Boogaloo");
+    modified
+}
+```
+
+
+Kompilacja w Rust trwa bardzo dlugo
+* https://doc.rust-lang.org/nomicon/lifetimes.html
+
+##### lifetiome
+<'a>   &'a str  - lietime a
+```
+// Function compering two string references and returns the longest one
+fn longest_title<'a>(title_1: &'a str, title_2: &'a str) -> &'a str {
+    if title_1.len() > title_2.len() {
+        title_1
+    } else {
+        title_2
+    }
+}
+// zwracamy pozyczona wartosc &'a  ale nie wiemy ktora
+```
+
+
+jak zrobiles move to nie rob po funkcji juz nie uzywaj
+jak mammy barrow
+
+<img width="973" height="595" alt="obraz" src="https://github.com/user-attachments/assets/c04e3fe3-cb30-4491-9288-c63d6291b303" />
+
+```
+fn longest_title<'a>(title_1: &'a str, title_2: &'a str) -> &'a str {
+    if title_1.len() > title_2.len() {
+        title_1
+    } else {
+        title_2
+    }
+}
+```
+funkcja i parametry maja ten sam czas zycia
+
+* https://doc.rust-lang.org/nomicon/lifetime-elision.html
+
+
+```
+ let rust_title = create_string();
+    println!("Rust book title: {}", rust_title);
+
+    // Take - return ownership
+    let new_rust_title = take_and_return_ownership_of_title(rust_title);  // new_rust_title tworzone jest ale rust_title jest usuwanie dlaczego print rust_title bedzie bledem
+    println!("New rust title: {}", new_rust_title);
+
+    // println!("Old rust title: {}", rust_title);  // Uncomment to see error
+```
+
+##### Closures
+* Zdefiniowana funkcja ktora przejmuje do swojego srodka zdefiniowane wartosci z zewnatrz
+* domkniecie definjuje sie:  `|cena: i32, tytuł: String|`
+* zamykanie zmiennych funkcji - przypomina obiekty
+```
+ // Closures
+    let marża_sprzedawcy = 5;
+    let książka_z_ceną = |cena: i32, tytuł: String| println!("Książka {:?} kosztuje {}", tytuł, cena + marża_sprzedawcy);
+
+    let marża_sprzedawcy = 10;
+
+    książka_z_ceną(42, novel_ref.to_string());
+```
+
+#### Higher Ordered Funcions
+* Funkcje zwracac lub jako argumenty . W C namiastki przez wskazniki na funkcje
+* hof.rs w przykladach
+```
+fn apply_to_all<F>(f: F, data: Vec<i32>) -> Vec<i32>
+where F: Fn(i32) -> i32, // F is type parameter - function taking i32 and returning i32
+{
+    data.into_iter().map(f).collect()
+}
+```
+* where
+* Fn z duzej f
+
+czym sie rozni copy od clone
+
+
+```
+fn make_adder(x: i32) -> impl Fn(i32) -> i32 {
+    move |y| x + y // Comment to check error - move creates a closure and returns it
+}
+```
+funkcja zwraca funkcj - slowo kluczowe `move` 
+
+* https://doc.rust-lang.org/book/ch13-01-closures.html
+* https://doc.rust-lang.org/std/keyword.move.html
+
+
+* https://github.com/mre/idiomatic-rust
+
