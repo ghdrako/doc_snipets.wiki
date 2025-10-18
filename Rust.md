@@ -59,4 +59,4 @@ cargo --version
 * doc.rust-lang.orgdoc.rust-lang.org
 * [Introduction - The Rustonomicon](https://doc.rust-lang.org/nomicon/intro.html) The Dark Arts of Advanced and Unsafe Rust Programming
 doc.rust-lang.orgdoc.rust-lang.org
-* [Introduction - Rust By Example](https://doc.rust-lang.org/rust-by-example/) Rust by Example (RBE) is a collection of runnable examples that illustrate various Rust concepts and standard libraries.
+* [Introduction - Rust By Example](https://doc.rust-lang.org/rust-by-example/) Rust by Example (RBE) is a collection of runnable examples that illustrate various Rust concepts and standard libraries.  Bardzo dobry material !!!
