@@ -52,8 +52,7 @@ rustc --version
 * rustc - kompilator → https://doc.rust-lang.org/rustc/
 * cargo - manager pakietów → https://doc.rust-lang.org/cargo/
 * rust-lang.orgrust-lang.org
-* [Rust Programming Language](https://rust-lang.org/)
-* A language empowering everyone to build reliable and efficient software. doc.rust-lang.orgdoc.rust-lang.org
+* [Rust Programming Language](https://rust-lang.org/) A language empowering everyone to build reliable and efficient software. doc.rust-lang.orgdoc.rust-lang.org
 * [std - Rust](https://doc.rust-lang.org/std/) The Rust Standard Library
 * doc.rust-lang.orgdoc.rust-lang.org
 * [Introduction - The Rustonomicon](https://doc.rust-lang.org/nomicon/intro.html) The Dark Arts of Advanced and Unsafe Rust Programming
