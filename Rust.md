@@ -79,10 +79,10 @@ Cargo.lock - nie modyfikujemy
 cargo run  - kompiluje i uruchamia od razu -- odpalanie binarki
 cargo run hello_world -- podajemy nawe binarki zdefiniowanej w Cargo.toml
 ```
+```
 cargo run hello_world
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s   <-- profil
      Running `target\debug\hello_world.exe hello_world`
 Hello, world!
 Result of addition is: 69
-```
 ```
