@@ -487,6 +487,7 @@ w c++ jest manifest memory safety w c++ - presja rust-a
 Makro vec![1, 2, 3] makro kture pushuje wartosc zamiast  Vec::new()
 
 ### Stringi
+* https://doc.rust-lang.org/std/string/struct.String.html
 * stringi maja wspaznik i alokowane na heap. Lifetime aby byl statyczny musi byc na heapie a zmiennna  to fat pointer do tego miejsca
 * rustowe stringi to nie null terminated stringi - wskaznik na poczatek i dlugosc
 ```
@@ -508,3 +509,325 @@ let s = unsafe {
 ```
 #### Trait Size
 * https://doc.rust-lang.org/std/marker/trait.Sized.html
+
+
+```
+let s = unsafe {
+        // First, we build a &[u8]...
+        let slice = slice::from_raw_parts(story.as_ptr(), story.len());
+
+        // ... and then convert that slice into a string slice
+        str::from_utf8(slice)
+    };
+    assert_eq!(s, Ok(story));
+
+    println!("story: {}", story);
+    print_type(&story);
+    println!("s: {:?}", s);
+    print_type(&s);
+    println!();
+```
+Reult - typ generyczny ktory zawiaera w sobie typ - laczy swiat safe i unsafe
+* https://doc.rust-lang.org/std/result/
+
+unwrap czesto sie przydaje. Funkcje w C typu scdf uzywamy w rust to zwroca result i tego resulta mozna zrobic unwrap czyli stwierdzamy ze jest ok. Wyciaganie wartosci z ok ale co jesli byl error
+unwrap zwraca wartosc
+```
+println!("s: {:?}", s);
+println!("s: {:?}", s.unwrap);
+s: Ok("Once upon a time...") -- bez unwrapa
+s:"Once upon a time..."    - to co zwraca z unwrap czyli wes okejke z resulta i ja zwroc
+
+#### match
+* https://doc.rust-lang.org/book/ch06-02-match.html
+
+```
+let story = "Once upon a time...";
+let s = unsafe {
+        // First, we build a &[u8]...
+        let slice = slice::from_raw_parts(story.as_ptr(), story.len());
+
+        // ... and then convert that slice into a string slice
+        str::from_utf8(slice)
+    };
+assert_eq!(s, Ok(story));
+```
+String to nie wektor charow
+```
+let pangram: &'static str = "pchnąć w tę łódź jeża lub ośm skrzyń fig";
+    println!("Polski pangram: {}", pangram);
+
+    let mut chars: Vec<char> = pangram.chars().collect();
+    // chars.sort().dedup(); // Uncomment and check error
+    chars.sort();
+    chars.dedup();
+```
+
+```
+let mut polski_string = String::new();
+for c in chars {
+        polski_string.push(c);
+    }
+    println!("Posortowane: {}", &polski_string); 
+```
+
+Sortowanie poprawnie w jezyku polskim to zdefiniowac funkcje sort. Normalnie znaki narodowe na koncu wypisuje przy sortowaniu
+* https://doc.rust-lang.org/std/cmp/trait.Ord.html
+```
+Posortowane:  abcdefghijklmnoprstuwyzóąćęłńśźż
+```
+
+```
+ // Alokacja na stercie
+    let psiarze = String::from("Kocham pieski!");
+    // Nowa alokacja ze zmienionym stringiem
+    let kociarze: String = psiarze.replace("pieski", "kotki"); czyli operacje na stringach tworza nowy obiekt a nie robi w miejscu
+
+    println!("Psiarze mówią: {}", psiarze);
+    println!("{:?}", psiarze.as_ptr());
+    println!("Kociarze mówią: {}", kociarze);
+    println!("{:?}", kociarze.as_ptr());
+```
+
+W dokumentacji jest tez eksperymentalne api
+```
+This is a nightly-only experimental API. (string_from_utf8_lossy_owned [#129436](https://github.com/rust-lang/rust/issues/129436))
+```
+
+https://doc.rust-lang.org/std/string/struct.String.html#trait-implementations  - co kompilator bedzie robil z naszym typem
+
+w rust nie mamy klas i obiektow ale podobne konstrukty typu trait
+
+#### Paterm matching 
+```
+#![allow(unreachable_code, unused_labels)]
+```
+
+Labalowane petle
+```
+'outer: loop {
+        println!("Entering outer loop");
+        'inner: loop {
+            println!("Entering the inner loop");
+            
+            break 'outer;
+        }
+        println!("Unreachable code");
+    }
+```
+
+#### if/ else bez nawiasow w warunku
+```
+ if n < 0 {
+        println!("N jest negatywne");
+    } else if n > 0 {
+        println!("N jest pozytywne");
+    } else {
+        println!("N to zero :O");
+    }
+```
+Warunek ktory blok kodu odpalic
+```
+let big_n = if n < -100 && n > 100 {
+        println!("N jest super mocno negatywne :(");
+        n * 100
+    } else {
+        println!("N jest super mocno pozytywne! :)");
+        n * 100
+    }; // semicolon at the end of expression! (not statement)
+```
+
+return w Ruscie zanika. Ostatnie wywzenie to co zwroci to bedzie zwrocone
+
+```
+let result = loop {
+        counter += 1;
+
+        if counter == 68 {
+            break counter + 1;
+        }
+    }; // Expressions need semicolon
+```
+
+
+
+```
+let names = vec!["Kasia", "Mariusz", "Janusz", "Ferris"];
+for name in names.iter() {
+        match name {
+            &"Ferris" => println!("Znaleziono dzikiego Ferrisa!"),
+            // "Ferris" => println!("Znaleziono dzikiego Ferrisa!"),
+            // Switch above statements to see what'll happen
+            _ => println!("Hello, {}", name),
+        }
+    }
+    println!("names: {:?}", names);
+
+    // Lets consume the collection
+    for name in names.into_iter() {
+        match name {
+            "Ferris" => println!("Kolejny dziki Ferris..."),
+            _ => println!("Hello {}", name),
+        }
+    }
+    println!("names: {:?}", names);
+```
+```
+ let names = vec!["Kasia", "Mariusz", "Janusz", "Ferris"];
+    |         ----- move occurs because `names` has type `Vec<&str>`, which does not implement the `Copy` trait
+...
+122 |     for name in names.into_iter() {
+    |                       ----------- `names` moved due to this method call
+...
+129 |     println!("names: {:?}", names);
+    |                             ^^^^^ value borrowed here after move
+    |
+note: `into_iter` takes ownership of the receiver `self`, which moves `names`
+```
+
+`name.iter` vs `names.into_iter` robimy to samo
+
+##### `*name` - dereferencja. Referencja nie jest adresem
+* https://doc.rust-lang.org/std/ops/trait.Deref.html
+```
+let names = vec!["Kasia", "Mariusz", "Janusz", "Ferris"];
+for *name in names.iter() {
+        match name {
+            //&"Ferris" => println!("Znaleziono dzikiego Ferrisa!"),
+            "Ferris" => println!("Znaleziono dzikiego Ferrisa!"),
+            // Switch above statements to see what'll happen
+            _ => println!("Hello, {}", name),
+        }
+    }
+```
+
+lest x = 'Hello'; `static string`
+*x - daje referencje mutowalna
+* znacza ze wyciagamy wartosc - chodzi o referencje mutowalne - typowo rustowa rzecz
+
+```
+// Lets modify the collection in place
+    let mut samochody = ["Toyota", "Ford", "Nissan", "Tesla", "Polonez"];
+
+    println!("samochody: {:?}", samochody);
+
+    for samochód in samochody.iter_mut() {
+        *samochód = match samochód {
+            &mut "Polonez" => "Duma polskiej motoryzacji!",
+            _ => "Jakieś auto ugh.",
+        }
+    }
+
+    println!("samochody: {:?}", samochody);
+```
+*samochod - mozna to wytlumaczyc jako mutowanly dostep Dereferencja pobiera wartosc stringa a samo samochod jako adres w pamieci dzie jest przechowywany. Mozna to interpretowac jakao dereferensowac adreay
+
+### 3 sposoby iterowania iter, into_iter, iter_mut
+
+Metoda | Zwracany typ | Co robi | Lazy?
+-- | -- | -- | --
+.iter() | Iter<'_, T> | Iteruje po referencjach do elementów | ✅ Tak
+.iter_mut() | IterMut<'_, T> | Iteruje po mutowalnych referencjach | ✅ Tak
+.into_iter() | IntoIter<T> | Zużywa kolekcję i zwraca wartości | ✅ Tak
+
+
+
+#### Matchowanie po wartosci
+```
+// match
+    let liczba = 13;
+    // let liczba = 123;
+
+    match liczba {
+        13 => println!("Trzynastka!"),
+        2 | 3 | 5 | 7 | 11 => println!("Liczba pierwsza"),
+        _ => println!("W sumie to nie wiem"),
+    }
+```
+
+
+```
+// match
+    let liczba = 13;
+    // let liczba = 123;
+
+    match liczba {
+        13 => println!("Trzynastka!"),
+        2 | 3 | 5 | 7 | 11 => println!("Liczba pierwsza"),
+        _ => println!("W sumie to nie wiem"),
+    }
+```
+Destrukturyzowanie wartosci
+
+
+##### vMachowanie  po kolekcjach tuple(krotka)
+```
+let triple = (0, -2, 3);
+    // TODO ^ Try different values for `triple`
+
+    println!("Tell me about {:?}", triple);
+    // Match can be used to destructure a tuple
+    match triple {
+        // Destructure the second and third elements
+        (0, y, z) => println!("First is `0`, `y` is {:?}, and `z` is {:?}", y, z),
+        (1, ..)  => println!("First is `1` and the rest doesn't matter"),
+        (.., 2)  => println!("last is `2` and the rest doesn't matter"),
+        (3, .., 4)  => println!("First is `3`, last is `4`, and the rest doesn't matter"),
+        // `..` can be used to ignore the rest of the tuple
+        _      => println!("It doesn't matter what they are"),
+        // `_` means don't bind the value to a variable
+    }
+```
+
+#### Dereferencing uses *
+* https://doc.rust-lang.org/std/keyword.ref.html 
+* ref annotates pattern bindings to make them borrow rather than move.
+```
+// Dereferencing uses *
+    // Destructuring uses &, ref and ref mut
+    let reference = &4;
+
+    match reference {
+        &val => println!("Got a value via destructuring: {:?}", val),
+    }
+
+    match *reference {
+        val => println!("Got a value via dereferenginc: {:?}", val),
+    }
+```
+
+```
+let maybe_name = Some(String::from("Alice"));
+// The variable 'maybe_name' is consumed here ...
+match maybe_name {
+    Some(n) => println!("Hello, {n}"),
+    _ => println!("Hello, world"),
+}
+// ... and is now unavailable.
+println!("Hello again, {}", maybe_name.unwrap_or("world".into()));
+```
+```
+let maybe_name = Some(String::from("Alice"));
+// The variable 'maybe_name' is consumed here ...
+match maybe_name {
+    Some( ref n) => println!("Hello, {n}"),  // !!!!! dodanie ref
+    _ => println!("Hello, world"),
+}
+// ... and is now unavailable.
+println!("Hello again, {}", maybe_name.unwrap_or("world".into()));
+```
+
+```
+    let mut mut_value = 6;
+    match mut_value {
+        ref mut m => {
+            *m += 10;
+            println!("We added 10. 'mut_value': {:?}", m);
+        }
+    }
+```
+
+
+Problem zreferencja rozwiazujemy `*` albo `ref`
+
+
