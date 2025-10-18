@@ -1070,3 +1070,125 @@ funkcja zwraca funkcj - slowo kluczowe `move`
 
 * https://github.com/mre/idiomatic-rust
 
+##### Scopes
+scopes.rs
+
+
+partial moves
+```
+//   --> partial moves
+
+    #[derive(Debug)]
+    struct Person {
+        name: String,
+        age: Box<u8>,
+    }
+
+    let person = Person {
+        name: String::from("Alice"),
+        age: Box::new(21),
+    };
+
+    let Person { name, ref age } = person; //czesciowe przeniesienie tylko name bo age przez referencja
+
+    println!("The person's age is {}", age);
+
+    println!("The person's name is {}", name);
+
+    // println!("The person struct is {:?}", person); // Uncomment
+
+    println!("The person's age from person struct is {}", person.age);
+
+    // Borrowing --> moved to borrow.rs
+    // Lifetimes --> moved to lifetimes.rs
+
+```
+#### Borrow
+przeniesienie - zmienna bieze zmiennna ale juz po nie jej nie mam
+Jesli referencja to po funkcji zmienna istnieje
+
+#### Lifetimes
+```
+fn longest(x: &str, y: &str) -> &str {
+    if x.len() > y.len() { x } else { y }
+
+}
+
+// fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
+//     if x.len() > y.len() { x } else { y }
+// 
+// }
+
+// fn longest<'a>(x: &str, y: &str) -> &'a str {
+//     let result = String::from("really long string");
+//     result.as_str()
+// }
+
+fn main() {
+    println!("Lifetimes - example.");
+
+    let i = 3;
+    {
+        let borrow1 = &i;
+
+        println!("borrow1: {}", borrow1);
+    }
+
+    {
+        let borrow2 = &i;
+
+        println!("borrow2: {}", borrow2);
+
+    }
+    // foo<'a>
+    // foo<'a, 'b> <-- lifetime of foo cannot exceed that of either 'a or 'b
+
+    let string1 = String::from("long string is long and longer even");
+    let result;
+    {
+        let string2 = String::from("xyz");
+        result = longest(string1.as_str(), string2.as_str());
+    }
+
+    // println!("The longest string is {result}"); // Uncomment
+
+}
+```
+* https://doc.rust-lang.org/std/string/struct.String.html#method.as_str
+
+ezoteryczny - magiczny zadko spotykany tajemniczy dla wiekszosci
+
+```
+// fn longest<'a>(x: &str, y: &str) -> &'a str {
+//     let result = String::from("really long string");  //niby jest tworzone na heap wiec po wyjsciu z funkcji powinno byc ale rust nie pozwala tego zwrocic bo jest niszczone 
+//     result.as_str()
+// }
+```
+resutt probujemy zwrocic jako referencje a ono jest niszczone powyjsciu z funkcji bo tam jest tworzona
+
+
+```
+    fn longest(x: &str, y: &str) -> &str {
+      if x.len() > y.len() { x } else { y }
+    }
+
+    // foo<'a>
+    // foo<'a, 'b> <-- lifetime of foo cannot exceed that of either 'a or 'b
+
+    let string1 = String::from("long string is long and longer even");
+    let result;
+    {
+        let string2 = String::from("xyz");
+        result = longest(string1.as_str(), string2.as_str());
+    }
+
+    // println!("The longest string is {result}"); // Uncomment
+
+```
+
+pozyczenie,przeniesienia,przekazywania - to sedno rust
+bezpieczenstwo wymuszone na poziomie analizy statycznej
+
+wiele rzeczy dzieje sie pod spodem w rusrt
+
+llm-y
