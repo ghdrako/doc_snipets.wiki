@@ -43,6 +43,7 @@ Blogs
 * od 2015
 ```
 rustc --version
+cargo --version
 ```
 * https://doc.rust-lang.org/book/
 * https://doc.rust-lang.org/cargo/
