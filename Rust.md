@@ -44,7 +44,7 @@ Blogs
 ```
 rustc --version
 ```
-
+* https://doc.rust-lang.org/book/
 * https://rust-lang.org/ - oficjalna strona
 * https://doc.rust-lang.org/std/ - biblioteka standardowa
 * https://doc.rust-lang.org/nomicon/intro.html - Rustonomicon - unsafe Rust
