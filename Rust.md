@@ -1192,3 +1192,21 @@ bezpieczenstwo wymuszone na poziomie analizy statycznej
 wiele rzeczy dzieje sie pod spodem w rusrt
 
 llm-y
+
+ffi - zewnetrzne funkcje z C 
+https://doc.rust-lang.org/rust-by-example/std_misc/ffi.html
+https://doc.rust-lang.org/nomicon/ffi.html
+
+Biblioteki:
+* iced.rs
+* egui
+* actx.rs - backend asynchroniczny web
+* tokyo  backend asynchroniczny web
+
+lib.rs - strona z wieloma bibliotekami rustoowymi
+
+amd - kompilator fortrana
+
+ripgrep - szybki grep
+
+pingora cloudflare w rust
