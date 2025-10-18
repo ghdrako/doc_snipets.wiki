@@ -831,3 +831,36 @@ println!("Hello again, {}", maybe_name.unwrap_or("world".into()));
 Problem zreferencja rozwiazujemy `*` albo `ref`
 
 
+```
+ match age() {
+        0 => println!("Masz zero lat"),
+        n @ 1 ..=17 => println!("Nie możesz pić piwa! masz {:?} lat", n),
+        n @ 18 ..=u32::MAX => println!("Możesz pić piwo, masz już {:?} lat", n),
+    }
+
+    match some_number() {
+        Some(n @ 42) => println!("The answer is: {}!", n),   // patern matchin sprawdzamy czy somw zwraca wartosc 42
+        Some(n) => println!("Nudne... {}", n),               // jaka kolwiek inna
+        _ => (),                                             // odpowiednik null w rust
+    }
+```
+
+System typow jest rozbudowany sa `Some`,`Result`,`Option`
+
+
+```
+if let Some(i) = number {    //jezeli some jest number to wyciagnij wartosc
+        println!("Matched {:?}!", i);
+    }
+````
+
+```
+if let Some(i) = letter {
+        println!("Matched {:?}!", i);
+    } else {
+        // Destructure failed. Change to the failure case.
+        println!("Didn't match a number. Let's go with a letter!");
+    }
+```
+
+Rozbudowany flow z typami rust-owymi
