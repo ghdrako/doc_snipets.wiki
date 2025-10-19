@@ -1198,7 +1198,7 @@ https://doc.rust-lang.org/rust-by-example/std_misc/ffi.html
 https://doc.rust-lang.org/nomicon/ffi.html
 
 Biblioteki:
-* iced.rs
+* [iced.rs](https://iced.rs/) A cross-platform GUI library for Rust focused on simplicity and type-safety.
 * egui [GitHub - emilk/egui: egui: an easy-to-use immediate mode GUI in Rust that runs on both web and native](https://github.com/emilk/egui)
 * [actx.rs](https://actix.rs/) - backend asynchroniczny web
 * [tokyo](https://lib.rs/crates/tokio)  backend asynchroniczny web
@@ -1207,7 +1207,7 @@ lib.rs - strona z wieloma bibliotekami rustoowymi
 
 amd - kompilator fortrana
 
-ripgrep - szybki grep
+[ripgrep](https://github.com/BurntSushi/ripgrep) - szybki grep
 
 pingora cloudflare w rust
 
