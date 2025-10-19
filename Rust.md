@@ -1199,9 +1199,9 @@ https://doc.rust-lang.org/nomicon/ffi.html
 
 Biblioteki:
 * iced.rs
-* egui
-* actx.rs - backend asynchroniczny web
-* tokyo  backend asynchroniczny web
+* egui [GitHub - emilk/egui: egui: an easy-to-use immediate mode GUI in Rust that runs on both web and native](https://github.com/emilk/egui)
+* [actx.rs](https://actix.rs/) - backend asynchroniczny web
+* [tokyo](https://lib.rs/crates/tokio)  backend asynchroniczny web
 
 lib.rs - strona z wieloma bibliotekami rustoowymi
 
@@ -1210,3 +1210,5 @@ amd - kompilator fortrana
 ripgrep - szybki grep
 
 pingora cloudflare w rust
+
+https://github.com/ragnarlodbrok1992/rust-szkolenie-2025/pull/1
