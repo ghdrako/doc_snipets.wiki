@@ -1,4 +1,4 @@
-#### OnePlus
+#### OnePlus sam numer - flagowce; seria OnePlus Nord (Nord, Nord CE, Nord Lite) oraz czasami wersje „R” czy „12R”, które oferują częściowo flagowe cechy, ale z pewnymi kompromisami.
 * oneplus op12 - ponizej 2tys
 * oneplus op13 - 2800 ali
 * ONEPLUS 13 5G 16GB RAM 512GB 3500 amazon
