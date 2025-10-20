@@ -18,6 +18,7 @@
 * Motorola edge 50 ultra 5G 16GB/1TB 2449 x-kom
 * MOTOROLA EDGE 60 PRO 12/512 1 717,59zł allegro zakrzywiony ekran, eko skora, mediatek
 * HONOR 400 Pro 5G 12GB 512GB 447,06 euro 1905 ali
-* Honor 400 Pro 12/512GB - 2 349zł sheris.pl  brac jak w polskiej dystrybucji ok 2000 lub na ali 1700 
+* Honor 400 Pro 12/512GB - 2 349zł sheris.pl  brac jak w polskiej dystrybucji ok 2000 lub na ali 1700
+* Honor magic 7 pro - 3 498zł cena powinna spac bo wchodz global Magic 8 Pro
 * Motorola Smartphone Edge 50 Neo 6,36" 12 GB RAM 512 GB Szary 1 285,52zł amazon.pl
 * Motorola Edge 50 Ultra 5G Nordic Wood Smartphone 6,7" 16 GB RAM 1 TB 3 375,06 amazon.pl
