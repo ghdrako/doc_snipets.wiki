@@ -32,3 +32,17 @@ Przykłady popularnych rerankerów:
 * cross-encoder/ms-marco-MiniLM-L-6-v2 (Hugging Face)
 * bge-reranker-large (BAAI)
 * Cohere Rerank (API)
+
+Schemat RAG z rerankingiem
+```
+Zapytanie użytkownika
+       ↓
+ [Retriever] – szybkie wyszukiwanie (np. 50 fragmentów)
+       ↓
+ [Reranker] – dokładne ocenienie trafności
+       ↓
+ [Top N fragmentów] – najbardziej trafne
+       ↓
+ [Generator] – model LLM tworzy odpowiedź
+
+```
