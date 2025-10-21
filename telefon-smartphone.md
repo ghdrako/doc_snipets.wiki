@@ -1,6 +1,7 @@
 #### OnePlus sam numer - flagowce; seria OnePlus Nord (Nord, Nord CE, Nord Lite) oraz czasami wersje „R” czy „12R”, które oferują częściowo flagowe cechy, ale z pewnymi kompromisami.
 * oneplus op12 - ponizej 2tys
 * oneplus op13 - 2800 ali
+* ONEPLUS 12 16/512 2699 Media Expert
 * ONEPLUS 13 5G 16GB RAM 512GB 3500 amazon
 * OnePlus Nord 4 5G 12 GB RAM 256 GB 1575 amazon.pl
 
@@ -27,10 +28,14 @@ pro - flagowce z teleobiektywem; bez niczego ; a - średniaki
 #### Samsung
 * SAMSUNG Galaxy S25 5G 12/256GB 2 849,05zł Media Expert
 
+#####
+* realme GT 7 5G 12 GB RAM + 256 GB 409.71 euro 1 738,52zł AliExpress
+
 #### Honor   magic - flagowce;400pro - wyzszy sredniak; 400,200 - sredniaki
 * Honor 400 Pro 5G 12GB 512GB 447,06 euro 1905 ali
 * Honor 400 Pro 12/512GB - 2 349zł sheris.pl  brac jak w polskiej dystrybucji ok 2000 lub na ali 1700
 * Honor magic 7 pro - 3 498zł cena powinna spac bo wchodz global Magic 8 Pro
+
 #### Motorola  seria Edge
 „Ultra”, „Pro” - flagowce; Neo - sredniaki
 * Motorola Smartphone Edge 50 Neo 6,36" 12 GB RAM 512 GB Szary 1 285,52zł amazon.pl
