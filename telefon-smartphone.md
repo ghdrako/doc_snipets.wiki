@@ -17,6 +17,7 @@ pro - flagowce z teleobiektywem; bez niczego ; a - średniaki
 #### Xiomi
 * Xiaomi 15 Ultra 16GB/512GB - 4500
 * Xiaomi 15 Global 12/512 2573 global ali
+* Smartfon Xiaomi 15 T 12/256 GB + Projektor Xiaomi Smart L1 2 500zł
 #### Vivo 
 „X” (np. X100, X200) - flagowce ; „FE”, „Ultra”, „Pro” dołączone do nazwy X-serie → warianty premium lub mocniejsze wersje.; 
 
@@ -35,4 +36,5 @@ pro - flagowce z teleobiektywem; bez niczego ; a - średniaki
 * Motorola Smartphone Edge 50 Neo 6,36" 12 GB RAM 512 GB Szary 1 285,52zł amazon.pl
 * Motorola Edge 50 Ultra 5G Nordic Wood Smartphone 6,7" 16 GB RAM 1 TB 3 375,06 amazon.pl
 * Motorola edge 50 ultra 5G 16GB/1TB 2449 x-kom
+* Motorola edge 50 ultra 5G 16GB/1TB Forest Grey 144Hz 2 449zł x-kom
 * MOTOROLA EDGE 60 PRO 12/512 1 717,59zł allegro zakrzywiony ekran, eko skora, mediatek
