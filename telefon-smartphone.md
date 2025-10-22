@@ -15,6 +15,10 @@ pro - flagowce z teleobiektywem; bez niczego ; a - średniaki
 * Google Pixel 9 Pro 128GB 753,47€ 3222zł
 * Google Pixel 8 Pro 5G, 12 GB / 128 ali 1675,38 393,75 euro
 * Google Pixel 7 Pro 12/128 GB Global Version | Wysyłka z Hiszpanii - $350,16 - możliwe, że używane 1 394,04zł ali
+<img width="1279" height="941" alt="obraz" src="https://github.com/user-attachments/assets/67c2412c-1aa2-4397-be8f-e813f4e57c5b" />
+
+
+
 #### Xiomi
 * Xiaomi 15 Ultra 16GB/512GB - 4500
 * Xiaomi 15 Global 12/512 2573 global ali
