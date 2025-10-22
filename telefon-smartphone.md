@@ -9,6 +9,7 @@ sam numer - flagowce; seria OnePlus Nord (Nord, Nord CE, Nord Lite) oraz czasami
 #### Pixel 
 pro - flagowce z teleobiektywem; bez niczego ; a - średniaki
 * Google Pixel 10 Pro XL 16/512GB / €987.85 4200 amazon.it slaba cena
+* Google Pixel 10 5G 12/128GB 2649
 * Google Pixel 9a - 256ram - bo ma UFI4 a 128 ma UFI3 -  EUR: €382.11 + dostawa €4.45 1600 amazon.it
 * Google Pixel 9 - 5G Smartphone - Dual-SIM - RAM 12/256 GB amazon.pl
 * Google Pixel 9 Pro 128GB 753,47€ 3222zł amazon.de
