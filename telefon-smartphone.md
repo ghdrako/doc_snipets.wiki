@@ -13,7 +13,7 @@ pro - flagowce z teleobiektywem; bez niczego ; a - średniaki
 * Google Pixel 9a - 256ram - bo ma UFI4 a 128 ma UFI3 -  EUR: €382.11 + dostawa €4.45 1600 amazon.it
 * Google Pixel 9 - 5G Smartphone - Dual-SIM - RAM 12/256 GB amazon.pl 2059
 * Google Pixel 9 Pro 128GB 753,47€ 3222zł amazon.de
-* Google Pixel 9 Pro XL 128GB 787€ 3358zł
+* Google Pixel 9 Pro XL 128GB 787€ 3358zł ; 3154 (allegro)
 * Google Pixel 9 Pro 128GB 753,47€ 3222zł
 * Google Pixel 8 Pro 5G, 12 GB / 128 ali 1675,38 393,75 euro
 * Google Pixel 7 Pro 12/128 GB Global Version | Wysyłka z Hiszpanii - $350,16 - możliwe, że używane 1 394,04zł ali
