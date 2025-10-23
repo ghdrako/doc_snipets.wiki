@@ -2,7 +2,7 @@ Memory maps are a modern Unix mechanism where you can take a file and make it pa
 
 `mmap()` mapuje plik (lub jego fragment) bezpośrednio do przestrzeni adresowej procesu.Dzięki temu można traktować zawartość pliku jak zwykły bufor w pamięci RAM – bez ręcznego wywoływania `read()`.
 
-```
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/mman.h>
