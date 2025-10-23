@@ -37,6 +37,7 @@ pro - flagowce z teleobiektywem; bez niczego ; a - średniaki
 
 #####
 * realme GT 7 5G 12 GB RAM + 256 GB 409.71 euro 1 738,52zł AliExpress 1779zl amazon.pl
+* GT7 Pro 12/256  ponizej 2000zl bylo by ok
 
 #### Honor   magic - flagowce;400pro - wyzszy sredniak; 400,200 - sredniaki
 * Honor 400 Pro 5G 12GB 512GB 447,06 euro 1905 ali
