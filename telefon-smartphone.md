@@ -4,6 +4,7 @@ sam numer - flagowce; seria OnePlus Nord (Nord, Nord CE, Nord Lite) oraz czasami
 * oneplus op13 - 2800 ali
 * ONEPLUS 12 16/512 2699 Media Expert
 * ONEPLUS 13 5G 16GB RAM 512GB 3500 amazon
+* OnePlus 13 - 12GB/256GB 497€ 2 113,95zł wersja chinska tradingshenzhen.com
 * OnePlus Nord 4 5G 12 GB RAM 256 GB 1575 amazon.pl
 
 #### Pixel 
