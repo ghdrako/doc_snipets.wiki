@@ -1,4 +1,5 @@
 * https://satya-dba.blogspot.com/2010/06/oracle-database-statistics-rbo-cbo.html
+
 Procedure | Collects
 -- | --
 GATHER_INDEX_STATS | Index statistics
