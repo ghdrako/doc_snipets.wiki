@@ -3,6 +3,20 @@ Memory maps are a modern Unix mechanism where you can take a file and make it pa
 `mmap()` mapuje plik (lub jego fragment) bezpośrednio do przestrzeni adresowej procesu.Dzięki temu można traktować zawartość pliku jak zwykły bufor w pamięci RAM – bez ręcznego wywoływania `read()`.
 
 ```c
+void *data = mmap(NULL, length, PROT_READ, MAP_PRIVATE, fd, 0);
+```
+Linux:
+* tworzy wirtualne odwzorowanie pliku w przestrzeni adresowej procesu;
+* nie ładuje od razu żadnych danych z dysku;
+* dopiero przy pierwszym dostępie do danej strony pamięci (np. data[i]), następuje:
+* page fault (błąd strony),
+* kernel wczytuje odpowiednią stronę (zwykle 4 KB) z pliku do pamięci RAM,
+* i udostępnia ją procesowi.
+
+To się nazywa "demand paging" (stronicowanie na żądanie).
+
+
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/mman.h>
