@@ -8,6 +8,74 @@ GATHER_SCHEMA_STATS | Statistics for all objects in a schema
 GATHER_DICTIONARY_STATS | Statistics for all dictionary objects
 GATHER_DATABASE_STATS | Statistics for all objects in a database
 
+Sprawdzenie czy zbierane
+```
+SELECT
+    table_name,
+    num_rows,
+    blocks,
+    last_analyzed
+FROM user_tables
+WHERE table_name = 'CARD_PID_20251022';
+```
+
+```
+
+BEGIN
+  DBMS_STATS.GATHER_TABLE_STATS(
+    ownname          => 'SLOG',
+    tabname          => 'CARD_PID_20251022',
+    estimate_percent => DBMS_STATS.AUTO_SAMPLE_SIZE, -- oracle sam dobiera probkowanie
+    cascade          => TRUE                         -- zbiera te dla indeksow
+  );
+END;
+/
+```
+Gdy duza taela
+```
+BEGIN
+  DBMS_STATS.GATHER_TABLE_STATS(
+    ownname          => 'SLOG',
+    tabname          => 'CARD_PID_20251022',
+    estimate_percent => 10,  --10% probkowanie
+    cascade          => TRUE,
+    degree           => 4  -- równoległość
+  );
+END;
+/
+```
+Dla calego schematu
+```
+BEGIN
+  DBMS_STATS.GATHER_SCHEMA_STATS(
+    ownname          => 'SLOG',
+    estimate_percent => DBMS_STATS.AUTO_SAMPLE_SIZE,
+    cascade          => TRUE
+  );
+END;
+/
+```
+Szczegoly statystyk
+```
+SELECT
+    table_name,
+    column_name,
+    num_distinct,
+    density,
+    histogram
+FROM user_tab_col_statistics
+WHERE table_name = 'CARD_PID_20251022';
+```
+
+
+Wyczyszczenie statystyk
+```
+BEGIN
+  DBMS_STATS.DELETE_TABLE_STATS('SLOG', 'CARD_PID_20251022');
+END;
+/
+```
+
 ```
 EXEC DBMS_STATS.GATHER_DATABASE_STATS;
 EXEC DBMS_STATS.GATHER_DATABASE_STATS(ESTIMATE_PERCENT=>20);
