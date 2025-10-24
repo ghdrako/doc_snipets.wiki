@@ -25,3 +25,30 @@ Due diligence → szczegółowa analiza i ocena ryzyk, kompetencji, procesów i 
 ex-ante due diligence to obowiązkowa wstępna ocena dostawcy lub systemu ICT, aby upewnić się, że jest bezpieczny, stabilny i zgodny z wymaganiami regulacyjnymi, zanim instytucja finansowa zacznie z niego korzystać.
 
 <img width="946" height="573" alt="obraz" src="https://github.com/user-attachments/assets/ea34035d-f3ff-4d3c-a77a-cbb570867b7a" />
+
+
+#### DORA – Podstawowe filary 
+
+* Zarządzanie Ryzykiem związanym z ICT
+  * Zarządzanie ryzykiem ICT
+  * Zbudowanie systemu zarządzania odpornością cyfrową (nadzór i kierowanie)
+  * Określenie funkcji krytycznych lub istotnych
+  * Identyfikacja zasobów ICT, które wspierają procesy biznesowe
+
+
+
+* Zarządzanie incydentami związanymi z ICT
+  * Dostosowanie procesu zarządzania incydentami ICT
+  * Klasyfikacja incydentów
+  * Szacowanie kosztów związanych z incydentami
+  * Reakcja na cyberataki
+
+* Testowanie operacyjnej odporności cyfrowej
+  * Weryfikacja przygotowania organizacji
+  * Testy TLPT (Threat-Led Penetration Testing - testy penetracyjne) imitujące rzeczywiste cyberataki
+
+
+* Zarządzanie ryzykiem ze strony zewnętrznych dostawców
+  * Dostęp do informacji nt. cyberzagrożeń
+  * Wymiana informacji między podmiotami finansowymi
+  * Raportowanie do UKNF
