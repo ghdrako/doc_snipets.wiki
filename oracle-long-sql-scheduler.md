@@ -17,7 +17,7 @@ SELECT job_name, enabled, state, last_start_date, next_run_date
 FROM dba_scheduler_jobs
 WHERE job_name = 'CREATE_TABLE_JOB';
 ```
-Sprawdzenie jak wykonal sie job - status ,komunikat bldu
+Sprawdzenie jak wykonal sie job - status ,komunikat bledu
 ```
 SELECT 
     job_name,
