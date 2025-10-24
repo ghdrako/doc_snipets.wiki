@@ -16,6 +16,6 @@
 * Bezpieczeństwo i odporność cybernetyczna
   * Zapewnienie ciągłości działania przy cyberzagrożeniach, awariach systemów czy atakach zewnętrznych.
 
-Testy TLPT
+Testy TLPT Thread lead penetration tests
 
 <img width="946" height="573" alt="obraz" src="https://github.com/user-attachments/assets/ea34035d-f3ff-4d3c-a77a-cbb570867b7a" />
