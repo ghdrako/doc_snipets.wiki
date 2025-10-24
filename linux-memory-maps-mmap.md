@@ -1,3 +1,5 @@
+* https://info.varnish-software.com/blog/how-memory-maps-mmap-deliver-25x-faster-file-access-in-go
+
 Memory maps are a modern Unix mechanism where you can take a file and make it part of the virtual memory. In Unix context, modern means that it was introduced in the 1980s or later. You have a file, containing data, you mmap it and you'll get a pointer to where this resides. Now, instead of seeking and reading, you just read from this pointer, adjusting the offset to get to the right data.
 
 `mmap()` mapuje plik (lub jego fragment) bezpośrednio do przestrzeni adresowej procesu.Dzięki temu można traktować zawartość pliku jak zwykły bufor w pamięci RAM – bez ręcznego wywoływania `read()`.
@@ -75,3 +77,34 @@ with open("plik.txt", "r") as f:
     with mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as mm:
         print(mm[:100])  # pierwsze 100 bajtów
 ```
+
+Info o wczytanych stronach
+```
+cat /proc/self/smaps
+```
+lub
+```
+grep -A20 "plik" /proc/self/smaps
+``
+Tam zobaczysz m.in.:
+* Rss: – faktyczna ilość RAM zajęta przez mapowanie,
+* Referenced: – ile stron faktycznie użyto.
+
+Jeśli chcesz rzeczywiście załadować wszystko od razu
+```c
+madvise(data, length, MADV_WILLNEED);
+```
+lub
+```c
+posix_madvise(data, length, POSIX_MADV_WILLNEED);
+``` 
+Wady:
+The downside of memory maps is that you really can't write to the memory map. The reason is due to the way virtual memory works. When you're writing to a part of virtual memory that isn't mapped into physical memory, the CPU will generate a page fault. On a modern computer, the CPU is responsible for tracking what virtual memory pages are mapped onto what physical memory. Since you're writing to a page that isn't mapped, the CPU needs help.
+
+So, when the page fault occurs, the OS will 1) allocate a new memory page, 2) read the contents of the file at the correct offset, 3) write this to the new memory page. Then control is returned to the application. The application will now overwrite the virtual memory page with new data.
+
+
+
+Wnioski:
+* jeśli plik jest głównie odczytywany, losowy dostęp, indeksy, itp., to mmap może przynieść dużą korzyść. 
+* Ale jeśli plik jest obsługiwany głównie sekwencyjnie albo zapisywany intensywnie — korzyści mogą być mniejsze lub odwrotnie.
