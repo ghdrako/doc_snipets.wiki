@@ -11,3 +11,21 @@ BEGIN
 END;
 /
 ```
+
+```
+SELECT job_name, enabled, state, last_start_date, next_run_date
+FROM dba_scheduler_jobs
+WHERE job_name = 'CREATE_TABLE_JOB';
+```
+```
+SELECT 
+    job_name,
+    status,
+    error#,
+    additional_info,
+    log_date,
+    run_duration
+FROM dba_scheduler_job_run_details
+WHERE job_name = 'CREATE_TABLE_JOB'
+ORDER BY log_date DESC;
+```
