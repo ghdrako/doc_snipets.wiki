@@ -14,6 +14,13 @@ scoop install nonportable/files-np
 scoop list
 ```
 
+#### Trzymanie porzadku
+```
+scoop cleanup *
+scoop cache rm *
+```
+
+
 ### Komendy
 #### Podstawowe informacje o Scoop
 
