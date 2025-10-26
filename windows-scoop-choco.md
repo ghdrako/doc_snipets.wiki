@@ -1,3 +1,5 @@
+* https://github.com/ScoopInstaller/Scoop
+
 #### Install scoop
 ```
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
