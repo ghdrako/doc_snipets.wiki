@@ -1,3 +1,42 @@
+AWR snapshots are by default collected on a regular basis, usually **every hour** and by default **kept for 8 days** (on 12c). You can even select to collect
+a snapshot manually.
+```
+SQL> exec dbms_workload_repository.create_snapshot();
+```
+The data is kept in the AWR repository, which is in SYSAUX . You can change both the `INTERVAL` and the `RETENTION` (the period of time that the snapshots are kept).
+
+If you want to disable them completely you can set the snapshot interval to 0. 
+```
+SQL> column snap_interval format a20
+SQL> column retention format a20
+SQL> select snap_interval, retention, topnsql from dba_hist_wr_control;
+SQL> SNAP_INTERVAL   RETENTION            TOPNSQL
+-------------------- -------------------- -------------
++00000 01:00:00.0    +00008 00:00:00.0    DEFAULT
+```
+So in this case We collect snapshots every hour, keep them for 8 days and collect detailed information on the `DEFAULT` number of `Top SQLs`, which in this case is 30.
+```
+SQL> exec dbms_workload_repository.modify_snapshot_settings(retention=>11520,interval=>60, topnsql=>60);
+```
+The `RETENTION` value and the `INTERVAL` value are both in **minutes**.
+```
+SQL> select snap_interval, retention, topnsql from dba_hist_wr_control;
+SNAP_INTERVAL        RETENTION            TOPNSQL
+-------------------- -------------------- ----------
++00000 01:00:00.0    +00008 00:00:00.0    60
+```
+Instead of collecting the default value of Top SQLs (30) we are collecting 60. We could also specify the value of TOPNSQL as a string, in this way.
+```
+SQL> exec dbms_workload_repository.modify_snapshot_settings(retention=>11520,interval=>60, topnsql=>'MAXIMUM');
+PL/SQL procedure successfully completed.
+SQL> select snap_interval, retention, topnsql from
+dba_hist_wr_control;
+SNAP_INTERVAL        RETENTION            TOPNSQL
+-------------------- -------------------- ----------
++00000 01:00:00.0    +00008 00:00:00.0    MAXIMUM
+```
+This is a little bit extreme because this means it will collect ALL SQLs.
+
 ### Clean up AWR
 #### dba_hist_wr_control
 * zawiera ustawienia przechowywania danych AWR (Automatic Workload Repository) w Oracle
