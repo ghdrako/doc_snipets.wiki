@@ -8,6 +8,7 @@ sam numer - flagowce; seria OnePlus Nord (Nord, Nord CE, Nord Lite) oraz czasami
 * OnePlus Nord 4 5G 12 GB RAM 256 GB 1575 amazon.pl
 
 #### Pixel 
+jak bedzie 9pro lub proXL w okolicach 3 tys za 256gb
 pro - flagowce z teleobiektywem; bez niczego ; a - średniaki
 * Google Pixel 10 Pro XL 16/512GB / €987.85 4200 amazon.it slaba cena
 * Google Pixel 10 5G 12/128GB 2649
