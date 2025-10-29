@@ -42,3 +42,15 @@ Pipeline:Spark/Flink → Iceberg (S3) → Trino/Snowflake/BigQuery
 * Rzadziej piszesz, ale za to chcesz szybkie zapytania analityczne.
 * Iceberg świetnie optymalizuje metadane i partycjonowanie.
 * Ma bardzo dobrą integrację z narzędziami BI (np. Snowflake, Dremio).
+
+
+
+Jeśli chcesz... | Wybierz
+-- | --
+Budować real-time pipeline (Kafka → S3) | 🟢 Hudi
+Robić CDC i upserty z baz relacyjnych | 🟢 Hudi
+Budować data lakehouse z dużymi wsadami danych | 🟣 Iceberg
+Skupić się na BI i analizie (np. z Trino/Snowflake) | 🟣 Iceberg
+Mieć minimalny narzut i prostą integrację | 🟣 Iceberg
+Mieć maksymalną elastyczność i streaming + batch w jednym | 🟢 Hudi
+
