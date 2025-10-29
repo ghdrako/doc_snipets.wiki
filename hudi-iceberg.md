@@ -157,3 +157,44 @@ Dataflow (Flink) | Streaming / CDC | ✅ Pełna
 BigQuery / BigLake | Analityka | ⚠️ Snapshot-level
 Dataplex / Data Catalog | Zarządzanie metadanymi | ✅ Możliwa integracja
 
+
+
+Hudi dodaje warstwę:
+* metadanych (co się zmieniło, które pliki należą do której wersji danych)
+* zarządzania plikami (jak scalać i kompresować dane)
+* transakcji i wersjonowania (ACID commits, rollback, time travel)
+* interfejsu odczytu (snapshot, incremental, read-optimized)
+
+Dzięki temu twój data lake zachowuje się jak baza danych – z możliwością upsertów, wersjonowania i odczytu z dowolnego momentu w czasie.
+```
+╔══════════════════════════════════════════════╗
+║            Apache Hudi Logical Layer         ║
+║  (zarządza metadanymi, transakcjami, wersjami) ║
+╚══════════════════════════════════════════════╝
+                 ↓
+╔══════════════════════════════════════════════╗
+║   Silniki obliczeniowe: Spark / Flink / Hive ║
+╚══════════════════════════════════════════════╝
+                 ↓
+╔══════════════════════════════════════════════╗
+║   Fizyczne przechowywanie: S3 / GCS / HDFS   ║
+║   (pliki Parquet + metadane .hoodie)         ║
+╚══════════════════════════════════════════════╝
+```
+
+Hudi dostarcza 3 kluczowe rzeczy
+1. Warstwa danych (Data Layer)
+  * Dane są zapisane w Parquet + Avro
+  * Hudi dba o strukturę katalogów, partycje i pliki
+  * Fizyczny storage to np. GCS, S3, HDFS
+
+2️. Warstwa metadanych (Metadata Layer)
+  * Przechowuje: Commit log (timeline) Schematy danych Indeksy rekordów (np. Bloom filters) Statystyki Zazwyczaj w katalogu .hoodie/
+
+To pozwala Hudi rozumieć, co się dzieje z plikami, bez konieczności ich pełnego skanowania (czyli duża optymalizacja).
+
+3. Warstwa dostępu (Access Layer)
+* Ujednolicony interfejs dla:
+  * Spark SQL (.format("hudi"))
+  * Flink SQL (CREATE TABLE ... WITH ('connector' = 'hudi'))
+  * Presto, Trino, Hive, Athena (czytają snapshot)
