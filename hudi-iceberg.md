@@ -21,3 +21,24 @@ Cecha | Apache Hudi | Apache Iceberg
 🧰 Zastosowanie | ETL, streaming, incremental pipelines, CDC | Analytics, BI, data warehouse replacement
 ☁️ Adopcja | Uber, Amazon, Tencent, Alibaba, Bytedance | Netflix (twórca), Apple, Adobe, Airbnb, Snowflake
 
+#### Apache Hudi:
+
+👉 Myślisz w kategoriach ciągłego dopisywania i aktualizowania danych
+(np. dane z Kafki, upserty z bazy OLTP, eventy IoT)
+
+Pipeline: Kafka → Spark/Flink → Hudi (S3) → Presto/Athena/Hive
+Kafka → Spark/Flink → Hudi (S3) → Presto/Athena/Hive
+
+* Piszesz często, czytasz często.
+* Chcesz aktualizować rekordy.
+* Hudi sam dba o to, które rekordy są aktualne.
+
+#### Apache Iceberg:
+
+👉 Myślisz w kategoriach czystych snapshotów tabel
+(np. duże wsady danych, raporty BI, batch analytics)
+
+Pipeline:Spark/Flink → Iceberg (S3) → Trino/Snowflake/BigQuery
+* Rzadziej piszesz, ale za to chcesz szybkie zapytania analityczne.
+* Iceberg świetnie optymalizuje metadane i partycjonowanie.
+* Ma bardzo dobrą integrację z narzędziami BI (np. Snowflake, Dremio).
