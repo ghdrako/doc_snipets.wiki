@@ -4,7 +4,7 @@
 * https://pgpedia.info/l/LSN-log-sequence-number.html
 * https://www.crunchydata.com/blog/postgres-wal-files-and-sequuence-numbers
 
-Opis dzialania - wpis do WAL-a
+#### Opis dzialania - wpis do WAL-a
 
 Kiedy proces backendu modyfikuje stronę w buffer cache (dirty block), natychmiast tworzy rekord WAL opisujący tę modyfikację.Ten rekord trafia do WAL buffer (czyli bufora w pamięci, nie na dysku).To dzieje się równocześnie z modyfikacją w RAM-ie — dlatego mówi się, że zapis do WAL-a jest „wzbudzany” przez modyfikację danych. WAL buffer jest współdzielony (shared memory) — wszystkie procesy backendów tam piszą swoje rekordy.
 Dane z WAL bufora trafiaja na dysk ale nie  natychmiast tylko przy COMMIT (lub gdy bufor się zapełni / minie określony czas),PostgreSQL wywołuje flush i fsync, które fizycznie zapisują WAL na dysk.To gwarantuje zasadę Write-Ahead:
@@ -13,6 +13,18 @@ Dane z WAL bufora trafiaja na dysk ale nie  natychmiast tylko przy COMMIT (lub g
 
 Dane z dirty-bloku trafia na dysk przy checkpoincie niezaleznie czy sa skomitowane czy nie
 
+#### WAL Buffer
+ This area stores transaction log entries before they 
+are written to the disk to ensure that server failures have lost no 
+data. For example, to view the current allocation, you may issue 
+the command below:
+```
+ postgres=# SHOW wal_buffers;
+ wal_buffers
+------------
+4MB
+ (1 row
+```
 
 #### Command
 * `pg_current_wal_lsn()` -  is the location of the last write
