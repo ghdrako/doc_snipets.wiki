@@ -54,3 +54,106 @@ Skupić się na BI i analizie (np. z Trino/Snowflake) | 🟣 Iceberg
 Mieć minimalny narzut i prostą integrację | 🟣 Iceberg
 Mieć maksymalną elastyczność i streaming + batch w jednym | 🟢 Hudi
 
+
+
+Apache Hudi to w dużym skrócie warstwa zarządzania nad plikami Parquet, która:
+* kontroluje jak dane są zapisywane, aktualizowane i usuwane,
+* udostępnia interfejsy do odczytu, zapisu i przeglądania metadanych,
+* a wszystko to w sposób zgodny z narzędziami typu Spark, Flink, Presto, Hive czy Athena.
+
+Zarządzanie plikami Parquet
+* Fizycznie dane nadal leżą jako pliki Parquet w S3 / HDFS / GCS.
+* Hudi tylko „nakłada” na nie logikę transakcji i wersjonowania.
+* Pliki Parquet nie są już surowe — są powiązane z metadanymi Hudi.
+
+📂 Przykładowa struktura:
+```
+s3://my-bucket/hudi/users/
+ ├── .hoodie/                     ← katalog z metadanymi i commit logami
+ │    ├── commit_20251029_123456.json
+ │    ├── timeline
+ │    ├── schema
+ │    └── auxiliary files
+ ├── partition_date=2025-10-29/
+ │    ├── 12345_20251029_123456.parquet
+ │    └── 12345_20251029_123456.log.avro   ← dla Merge-on-Read
+
+```
+
+##### Zapis danych (Write path)
+* Hudi kontroluje zapisy poprzez własne API lub integrację ze Spark/Flink:
+
+Możesz wykonać:
+* insert
+* upsert (insert lub update)
+* delete
+* bulk_insert
+
+Każda operacja tworzy nowy commit (.hoodie/commit_*.json),który zapisuje:
+* listę zmodyfikowanych plików,
+* wersję schematu,
+* timestamp,
+* status transakcji.
+
+🧩 To sprawia, że masz pełną historię wersji tabeli i możesz robić time travel (czyli np. zapytanie „pokaż dane z wczoraj”).
+
+##### Odczyt danych (Read path)
+* Hudi udostępnia dane przez standardowe silniki, ale sam decyduje które pliki Parquet i logi Avro należy scalić, by pokazać najnowszą wersję rekordów.
+
+Tryby odczytu:
+* Snapshot Query → pokazuje najnowszy stan tabeli.
+* Incremental Query → zwraca tylko dane od danego commita (np. „co się zmieniło od wczoraj”).
+* Read Optimized Query → czyta tylko Parquet (bez logów, szybciej, ale bez najnowszych zmian).
+
+📘 W Spark możesz to zrobić tak:
+```
+df = spark.read.format("hudi") \
+    .option("hoodie.datasource.query.type", "snapshot") \
+    .load("s3://my-bucket/hudi/users/")
+```
+##### Metadane (Metadata management)
+8 Hudi utrzymuje timeline — sekwencję commitów z metainformacjami:
+
+Każdy commit zawiera:
+* ID i timestamp (instantTime)
+* Typ operacji (insert, upsert, compaction, rollback)
+* Pliki, które się zmieniły
+* Schemat tabeli (jeśli się zmienił)
+* Statystyki zapisów
+
+Dzięki temu:
+* można robić time travel (as.of.instant = ...)
+* można szybko pobrać listę zmian (dla incremental ETL)
+* można zbudować metadane w Hive lub Glue Catalog automatycznie
+
+5️⃣ Integracja z katalogami metadanych (Hive / Glue / AWS Athena)
+
+Hudi potrafi automatycznie rejestrować tabele i partycje w:
+* Hive Metastore
+* AWS Glue Catalog
+* Databricks Unity Catalog (częściowo)
+
+Dzięki temu Athena czy Presto widzą tabelę Hudi tak samo, jak zwykłą tabelę Hive:
+```
+SELECT * FROM users_hudi WHERE partition_date='2025-10-29';
+```
+
+Architektura Apache Hudi w GCP
+```
+   Pub/Sub / Cloud SQL / BigQuery Export
+                 ↓
+       Dataflow (Flink) / Dataproc (Spark)
+                 ↓
+         Apache Hudi (na GCS)
+                 ↓
+     BigQuery / Dataplex / Looker / Spark SQL
+```
+
+Komponent | Rola w GCP | Kompatybilność
+-- | -- | --
+Hudi on GCS | Warstwa danych (storage + metadane) | ✅ Pełna
+Dataproc (Spark) | ETL / batch processing | ✅ Pełna
+Dataflow (Flink) | Streaming / CDC | ✅ Pełna
+BigQuery / BigLake | Analityka | ⚠️ Snapshot-level
+Dataplex / Data Catalog | Zarządzanie metadanymi | ✅ Możliwa integracja
+
