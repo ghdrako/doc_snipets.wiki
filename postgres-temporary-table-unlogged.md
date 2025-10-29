@@ -1,3 +1,18 @@
+#### Temp buffers
+ This area stores temporary tables required during 
+an operation and when more temporary result sets are needed 
+during multiple join operations. It is also used whenever Work 
+memory can no longer support the query operation. For example, 
+to view the current allocation, you may issue the command below:
+```
+ postgres=# SHOW temp_buffers;
+ temp_buffers
+-------------
+8MB
+ (1 row
+```
+
+
 In PostgreSQL, each table or index is stored in one or more files. When a table or
 index exceeds 1 GB, it is divided into gigabyte-sized segments.
 
