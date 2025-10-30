@@ -31,6 +31,15 @@ $ tree -a
 ```
 Git is automatically initialized and main git-related files like `.gitignore` and an empty `README.md` are generated. `.python-version` file contains the Python version used for the project, while `pyproject.toml` serves as the main configuration file for project metadata and dependencies.
 
+#### Using uv in existing project
+navigate to the project directory and run the following command
+```
+$ uv init
+```
+This command will create the uv project structure for you. It won’t overwrite the main.py file if you have one, but it’ll create the file if it’s missing. It neither modifies your Git repository nor your README.md file.
+
+However, this command won’t work if you already have a pyproject.toml file in place. 
+
 #### Adding initial dependencies to the project
 ```
 $ uv add scikit-learn xgboost
@@ -54,12 +63,23 @@ dependencies = [
     "xgboost>=2.0.3",
 ]
 ```
+#### upgrade a dependency 
+```
+$ uv add --upgrade requests
+```
 
 #### remove a dependency 
 ```
 $ uv remove scikit-learn
 ```
 remove a dependency from the environment and the `pyproject.toml` file
+
+####  development dependency
+If project doesn’t need library to run, you can install it as a development dependency
+```
+$ uv add --dev pytest
+```
+
 
 #### Running Python scripts with UV
 ```
