@@ -79,7 +79,14 @@ If project doesn’t need library to run, you can install it as a development de
 ```
 $ uv add --dev pytest
 ```
-
+#### list dependency
+```
+$ uv pip list
+```
+```
+$ uv lock
+$ uv sync
+```
 
 #### Running Python scripts with UV
 ```
@@ -173,4 +180,65 @@ pip install -r requirements.txt | uv pip install -r requirements.txt
 pip uninstall package | uv remove package
 pip freeze | uv pip freeze
 pip list | uv pip list
+
+### Building and Publishing Packages
+#### Configuring the Project
+```
+[project]
+name = "rpcats"
+version = "0.1.0"
+description = "Display cat information for the specified breed."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "requests>=2.32.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.5",
+]
+
+[project.scripts]
+rpcats = "main:main"
+```
+With these two additional last lines, you ensure that when someone installs your app, they can run the rpcats command from their terminal to execute the code from the main() function, which is stored in the main.py file.
+#### define a build system
+```
+...
+[project.scripts]
+rpcats = "main:main"
+
+[build-system]
+requires = ["setuptools>=78.1.0", "wheel>=0.45.1"]
+build-backend = "setuptools.build_meta"
+```
+#### Building a Distribution
+```
+$ uv build
+```
+You also have the following build options:
+* `uv build --sdist`
+* `uv build --wheel`
+
+The first command builds a [source distribution](https://packaging.python.org/en/latest/glossary/#term-Source-Distribution-or-sdist) only, while the second command builds a [binary distribution](https://packaging.python.org/en/latest/glossary/#term-Binary-Distribution). Note that using uv build without any flags will build both the source and binary distributions.
+
+#### Publishing a Distribution
+```
+...
+[build-system]
+requires = ["setuptools>=78.1.0", "wheel>=0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
+```
+ you can use uv publish with the --index option to upload your app to TestPyPI:
+```
+$ uv publish --index testpypi --token your_token_here
+```
+To run this command, you’ll need to add your personal API token for TestPyPI following the --token option. Once you’ve entered all the information, press Enter to upload the app to TestPyPI.
 
