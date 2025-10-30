@@ -171,3 +171,12 @@
 | C4_TERM_INPUT_CAP_IND | Zdolność terminala do wprowadzania danych (np. PIN pad). |
 
 ---
+#### „PIN” vs „bez PIN”
+Scenariusz | Wartość pól (typowo) | Znaczenie
+-- | -- | --
+Online PIN | POS_ENTRY = 051 lub 901, B2_CVM_RSLTS = 4203 | Karta chip, PIN zweryfikowany online
+Offline PIN | POS_ENTRY = 052, B2_CVM_RSLTS = 1E03 lub 1F03 | Chip, PIN zweryfikowany przez kartę
+Signature | B2_CVM_RSLTS = 5E03 lub 1E02 | Transakcja z podpisem
+No CVM (Contactless Low Value) | POS_ENTRY = 071 lub 072, B2_CVM_RSLTS = 1E00 | Bez PIN, bez podpisu
+E-commerce (no PIN) | C0_E_COM_FLG = 1, POS_ENTRY = 081, PIN_IND = N | Transakcja internetowa bez PIN
+
