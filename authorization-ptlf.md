@@ -6,7 +6,7 @@
 |------|------|------|
 | FILE_ID | CHAR(12) | Identyfikator pliku wsadowego lub źródła transakcji. |
 | TM_STAMP | NUMBER(19) | Znacznik czasu przetwarzania rekordu (UNIX timestamp / milisekundy). |
-| B24_DT | DATE | Data w formacie systemu BASE24. |
+| B24_DT | DATE | Data wyciagnieta z TM_STAMP |
 | REC_TYP | VARCHAR2(2) | Typ rekordu (np. '01' = autoryzacja). |
 | CRD_LN | VARCHAR2(4) | Linia karty / segment systemowy. |
 | CRD_FIID | VARCHAR2(4) | FIID instytucji karty. |
