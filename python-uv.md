@@ -24,7 +24,7 @@ $ tree -a
 ├── hello.py
 └── pyproject.toml
 ```
-Git is automatically initialized and main git-related files like .gitignore and an empty README.md are generated. .python-version file contains the Python version used for the project, while pyproject.toml serves as the main configuration file for project metadata and dependencies.
+Git is automatically initialized and main git-related files like `.gitignore` and an empty `README.md` are generated. `.python-version` file contains the Python version used for the project, while `pyproject.toml` serves as the main configuration file for project metadata and dependencies.
 
 #### Adding initial dependencies to the project
 ```
@@ -54,10 +54,43 @@ dependencies = [
 ```
 $ uv remove scikit-learn
 ```
-remove a dependency from the environment and the pyproject.toml file
+remove a dependency from the environment and the `pyproject.toml` file
 
 #### Running Python scripts with UV
 ```
 $ uv run hello.py
 ```
 The run command ensures that the script is executed inside the virtual environment UV created for the project. 
+
+### Managing Python Versions in UV
+#### Listing existing Python versions
+```
+$ uv python list --only-installed
+```
+UV can discover existing installations by default. 
+#### Changing Python versions for the current project 
+```
+$vi .python-version
+...
+requires-python = ">=3.9"
+
+
+$ uv sync
+```
+The command first checks against existing Python installations. If the requested version isn't found, UV downloads and installs it inside the /Users/username/.local/share/uv/python path. UV also creates a new virtual environment inside the project directory, replacing the old one. 
+
+This new environment doesn't have the dependencies listed in your pyproject.toml file, so you have to install them with the following command:
+```
+$ uv pip install -e .
+```
+
+### UV tools
+Some Python packages are exposed as command-line tools.  UV provides two special interfaces to manage these packages:
+1. Using uv tool run:
+```
+$ uv tool run black hello.py
+```
+2. Using the shorter and more convenient uvx command:
+```
+$ uvx black hello.py
+```
