@@ -12,6 +12,11 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
+#### Update
+```
+$ uv self update
+```
+
 #### Initializing a new project
 ```
 $ uv init explore-uv
@@ -94,3 +99,58 @@ $ uv tool run black hello.py
 ```
 $ uvx black hello.py
 ```
+When these commands are run, UV creates a temporary virtual environment in its cache. The requested tool is installed and run from there. In other words, you can use command-line tools without installing them in the project's virtual environment, resulting in faster execution and cleaner project dependencies.
+
+Perfect for occasional use of development tools.
+
+#### Lock Files in UV
+ock files (uv.lock) are an essential part of dependency management in UV.The lock file should be committed to version control to ensure all developers use the same dependency versions.
+
+You can maintain both files by using UV's lock file for development while generating a `requirements.txt` for deployment. To generate a requirements.txt from a UV lock file, use the following command:
+```
+$ uv export -o requirements.txt
+```
+### Dependency Management With UV
+1.  Installing the latest version of a package:
+```
+$ uv add requests
+```
+2. Installing a specific version:
+```
+$ uv add requests=2.1.2
+```
+3. Change the bounds of a package's constraints:
+```
+$ uv add 'requests<3.0.0'
+```
+4. Make a dependency platform-specific:
+```
+$ uv add 'requests; sys_platform="linux"' 
+```
+#### Adding optional dependencies
+Optional dependencies are packages that are not required for the core functionality of your project but may be needed for specific features. For example, Pandas has an excel extra and a plot extra to avoid the installation of Excel parsers and matplotlib unless someone explicitly requires them. Optionals are usually installed with the pip install pandas[plot, excel] syntax. 
+```
+$ uv add pandas  # install core package
+$ uv add pandas --optional plot excel
+```
+
+#### Dependency groups
+
+Dependency groups allow you to organize your dependencies into logical groups, such as development dependencies, test dependencies, or documentation dependencies. This is useful for keeping your production dependencies separate from your development dependencies.
+
+To add a dependency to a specific group, use the --group flag:
+```
+$ uv add --group group_name package_name
+```
+
+Then, users will be able to control which groups to install using the `--group`, `--only-group`, and `--no-group` tags.
+
+pip/virtualenv command | UV equivalent
+-- | --
+python -m venv .venv | uv venv
+pip install package | uv add package
+pip install -r requirements.txt | uv pip install -r requirements.txt
+pip uninstall package | uv remove package
+pip freeze | uv pip freeze
+pip list | uv pip list
+
