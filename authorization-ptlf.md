@@ -180,3 +180,13 @@ Signature | B2_CVM_RSLTS = 5E03 lub 1E02 | Transakcja z podpisem
 No CVM (Contactless Low Value) | POS_ENTRY = 071 lub 072, B2_CVM_RSLTS = 1E00 | Bez PIN, bez podpisu
 E-commerce (no PIN) | C0_E_COM_FLG = 1, POS_ENTRY = 081, PIN_IND = N | Transakcja internetowa bez PIN
 
+#### Dane EMV (Chip)
+Pole | Opis
+-- | --
+B2_ARQC | Application Request Cryptogram.
+B2_AIP | Application Interchange Profile.
+B2_ATC | Application Transaction Counter.
+B2_TVR | Terminal Verification Results.
+B2_CVR | Card Verification Results.
+B6_CVM_RSLTS | EMV CVM Results – sposób weryfikacji (PIN, signature, none).
+
