@@ -190,3 +190,44 @@ B2_TVR | Terminal Verification Results.
 B2_CVR | Card Verification Results.
 B6_CVM_RSLTS | EMV CVM Results – sposób weryfikacji (PIN, signature, none).
 
+#### Dane o karcie
+Pole | Opis
+-- | --
+CRD_PAN | Numer karty (Primary Account Number).
+CRD_PSN | PAN Sequence Number – numer kolejny (dla chipów).
+CRD_TYP | Typ karty (np. kredytowa, debetowa).
+EXP_DT | Data ważności karty (MMYY).
+TRACK2 | Dane z paska magnetycznego (DE35).
+
+#### Dane terminala
+Pole | Opis
+-- | --
+TRM_ID | Identyfikator terminala.
+TRM_CITY / TRM_STATE / TRM_CNTRY | Lokalizacja terminala.
+TRM_TYP | Typ terminala (POS, ATM, eCommerce, itp.).
+TRM_OWNER | Właściciel terminala / merchant.
+RT_MCC | Merchant Category Code (branża).
+
+Dane transakcji
+Pole | Opis
+-- | --
+TRAN_CDE | Kod transakcji (np. 00 = Purchase).
+AMNT_1 / AMNT_2 | Kwoty transakcji / dodatkowe.
+TRN_DT | Data transakcji.
+POST_DAT | Data księgowania.
+AUTH_RATE / STL_RATE | Kursy wymiany walut.
+
+
+#### Dane o weryfikacji (CVM / PIN / Signature)
+Pole | Opis
+-- | --
+POS_ENTRY | POS Entry Mode – określa metodę odczytu i CVM (np. 051 = chip + online PIN, 071 = contactless no CVM).
+PIN_IND | Czy użyto PIN-u.
+PIN_TRIES | Liczba prób PIN.
+C4_CRDHLDR_ID_METHOD | Metoda identyfikacji posiadacza karty.
+B2_CVM_RSLTS | CVM Results – wynik metody weryfikacji karty (EMV data).
+B4_TERM_ENTRY_CAP | Zdolność terminala do obsługi PIN-u.
+C0_CVD_FLD | CVV/CVC – dane weryfikacyjne dla transakcji card-not-present.
+C0_E_COM_FLG | Flaga transakcji e-commerce.
+C4_TERM_INPUT_CAP_IND | Możliwość wprowadzenia danych przez terminal (PIN pad).
+
