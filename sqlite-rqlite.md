@@ -36,6 +36,7 @@
 ### internals
 * Btree index https://www.sqlite.org/src/artifact/620ab4c7235f4357
 *  https://www.sqlite.org/wal.html
+* [SQLite-locking](https://jellyfin.org/posts/SQLite-locking/)
 ### Tools
 #### SQL Browser / Cli
 * https://github.com/ZetloStudio/ZeQLplus
