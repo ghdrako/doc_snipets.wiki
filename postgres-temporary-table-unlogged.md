@@ -39,6 +39,12 @@ Wyjaśnienie
   * 'u': Unlogged (niezalogowana tabela - nie generuje WAL, tracona w przypadku awarii).
   * 't': Temporary (tabela tymczasowa).
 
+```
+SELECT schemaname, tablename, relpersistence
+FROM pg_catalog.pg_tables
+WHERE relpersistence = 'u';
+```
+
 
 #### Find unlogged tables with GENERATED columns - przeszkadzaja w upgrade
 ```
