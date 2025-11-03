@@ -16,6 +16,30 @@ to view the current allocation, you may issue the command below:
 In PostgreSQL, each table or index is stored in one or more files. When a table or
 index exceeds 1 GB, it is divided into gigabyte-sized segments.
 
+#### Find unlogged tables in datababase
+```
+SELECT
+    n.nspname AS schema_name,
+    c.relname AS table_name
+FROM
+    pg_class c
+JOIN
+    pg_namespace n ON n.oid = c.relnamespace
+WHERE
+    c.relkind = 'r'       -- 'r' oznacza zwykłą tabelę (relację)
+    AND c.relpersistence = 'u' -- 'u' oznacza niezalogowaną ('unlogged')
+ORDER BY
+    schema_name, table_name;
+```
+Wyjaśnienie
+* pg_class: To główny katalog systemowy, który przechowuje informacje o tabelach, indeksach, widokach i innych obiektach podobnych do tabel.
+* relkind: Ta kolumna określa typ obiektu. Dla zwykłych tabel używamy wartości 'r' (relation).
+* relpersistence: Ta kolumna określa trwałość obiektu:
+  * 'p': Permanent (trwała, domyślna tabela logowana).
+  * 'u': Unlogged (niezalogowana tabela - nie generuje WAL, tracona w przypadku awarii).
+  * 't': Temporary (tabela tymczasowa).
+
+
 #### Find unlogged tables with GENERATED columns - przeszkadzaja w upgrade
 ```
 SELECT
