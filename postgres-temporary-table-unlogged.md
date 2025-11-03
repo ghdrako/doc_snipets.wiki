@@ -44,7 +44,28 @@ SELECT schemaname, tablename, relpersistence
 FROM pg_catalog.pg_tables
 WHERE relpersistence = 'u';
 ```
+```
+Widok pg_tables
 
+To systemowy widok, który PostgreSQL tworzy dla wygody użytkowników.
+W jego definicji znajdziesz mniej więcej coś takiego (uproszczona wersja):
+```
+CREATE VIEW pg_tables AS
+SELECT 
+    n.nspname AS schemaname,
+    c.relname AS tablename,
+    c.relowner AS tableowner,
+    t.spcname AS tablespace,
+    c.hasindexes,
+    c.hasrules,
+    c.hastriggers
+    c.relpersistence,    -- 'p' = permanent, 'u' = unlogged, 't' = temp
+    c.relkind,           -- 'r' = table, 'v' = view, 'i' = index, 'S' = sequence, ...
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+LEFT JOIN pg_tablespace t ON t.oid = c.reltablespace
+WHERE c.relkind = 'r' OR c.relkind = 'p';  -- r = regular table, p = partitioned table
+```
 
 #### Find unlogged tables with GENERATED columns - przeszkadzaja w upgrade
 ```
