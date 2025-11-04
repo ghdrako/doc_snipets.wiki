@@ -1,3 +1,8 @@
+* [A Friendly Tour of Process Memory on Linux](https://www.0xkato.xyz/linux-process-memory/)
+
+
+
+
 * https://info.varnish-software.com/blog/how-memory-maps-mmap-deliver-25x-faster-file-access-in-go
 * [Are You Sure You Want to Use MMAP in Your
 Database Management System?](https://db.cs.cmu.edu/papers/2022/cidr2022-p13-crotty.pdf)
