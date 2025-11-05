@@ -5,6 +5,10 @@ PostgreSQL extension repositories available ([PGXN](https://pgxn.org/), [dbdev](
 * https://www.postgresql.org/download/products/6-postgresql-extensions/
 * https://wiki.postgresql.org/wiki/PL_Matrix
 
+
+#### pg_lake - Postgres with Iceberg and data lake access 
+* https://github.com/Snowflake-Labs/pg_lake
+
 ### pg_vector
 https://jkatz05.com/post/postgres/pgvector-overview-0.5.0/
 
