@@ -9,3 +9,79 @@ Postgres competes with purpose-built solutions like:
 * Redis (CREATE UNLOGGED TABLE)
 * AI Vector Databases (pgvector, pgai)
 * Snowflake (pg_mooncake, pg_duckdb)
+* Kafka - kolejki - konstrukcja SELECT ... FOR UPDATE SKIP LOCKED
+
+PG as a Pub/Sub https://topicpartition.io/blog/postgres-pubsub-queue-benchmarks#pg-as-a-pubsub
+* Table
+```
+CREATE TABLE log_counter (
+  id           INT PRIMARY KEY, -- topicpartition table name id
+  next_offset  BIGINT NOT NULL  -- next offset to assign
+);
+ 
+for i in NUM_PARTITIONS:
+  CREATE TABLE topicpartition%d (
+    id          BIGSERIAL PRIMARY KEY,
+    -- strictly increasing offset (indexed by UNIQUE)
+    c_offset    BIGINT UNIQUE NOT NULL,
+    payload     BYTEA NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
+  INSERT INTO log_counter(id, next_offset) VALUES (%d, 1);
+ 
+CREATE TABLE consumer_offsets (
+  group_id     TEXT NOT NULL,     -- consumer group identifier
+  -- topic-partition id (matches log_counter.id / topicpartitionN)
+  topic_id     INT  NOT NULL,
+  -- next offset the consumer group should claim
+  next_offset  BIGINT NOT NULL DEFAULT 1,
+  PRIMARY KEY (group_id, topic_id)
+);
+```
+
+#### PG as a Queue
+In Postgres, a queue can be implemented with SELECT FOR UPDATE SKIP LOCKED. This command selects an unlocked row and locks it. It also skips reading already-locked rows. That’s how mutual exclusion is achieved - a worker can’t get other workers’ jobs.
+
+Postgres has a very popular [pgmq](https://github.com/pgmq/pgmq)
+library that offers a slick queue API.
+
+#### Example queue
+* Tables
+```
+CREATE TABLE queue (
+  id BIGSERIAL PRIMARY KEY,
+  payload BYTEA NOT NULL,
+	created_at TIMESTAMP NOT NULL DEFAULT NOW()
+)
+ 
+CREATE TABLE queue_archive (
+  id BIGINT,
+  payload BYTEA NOT NULL,
+  created_at TIMESTAMP NOT NULL, -- ts the event was originally created at
+  processed_at TIMESTAMP NOT NULL DEFAULT NOW() -- ts the event was processed at
+)
+```
+* Writes
+```
+INSERT INTO queue (payload) VALUES ($1)
+```
+* Readers
+```
+BEGIN;
+ 
+SELECT id, payload, created_at
+  FROM queue
+  ORDER BY id
+  FOR UPDATE SKIP LOCKED
+  LIMIT 1;
+ 
+-- Your business code "processes" the message. In the benchmark, it's a no-op.
+ 
+DELETE FROM queue WHERE id = $1;
+ 
+INSERT INTO queue_archive (id, payload, created_at, processed_at)
+  VALUES ($1,$2,$3,NOW());
+ 
+COMMIT;
+```
+Each reader  only works with one message at a time per transaction
