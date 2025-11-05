@@ -1,4 +1,6 @@
 #### Diody
+* https://lcamtuf.substack.com/p/things-you-can-do-with-diodes
+
 ![obraz](https://github.com/user-attachments/assets/f2416494-f4eb-4512-87d7-f968b731dca0)
  Connecting LEDs in a circuit takes some care, because they are polarized; this means that current can enter and leave the LED in one direction only. The current enters via the anode (positive) side and leaves via the cathode (negative) side.  Any attempt to make too much current flow through an LED in the opposite direction will break the component.
 
