@@ -10,7 +10,8 @@ Postgres competes with purpose-built solutions like:
 * AI Vector Databases (pgvector, pgai)
 * Snowflake (pg_mooncake, pg_duckdb)
 * Kafka - kolejki - konstrukcja SELECT ... FOR UPDATE SKIP LOCKED
-
+  * pub-sub - [pg-pubsub](https://github.com/imqueue/pg-pubsub)
+  * queeu - [pgmq](https://github.com/pgmq/pgmq)
 PG as a Pub/Sub https://topicpartition.io/blog/postgres-pubsub-queue-benchmarks#pg-as-a-pubsub
 * Table
 ```
