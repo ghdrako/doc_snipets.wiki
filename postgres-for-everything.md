@@ -2,6 +2,8 @@
 * https://news.ycombinator.com/item?id=45747018
 * https://github.com/Olshansk/postgres_for_everything
 * https://adriano.fyi/posts/2023-09-24-choose-postgres-queue-technology
+* https://lobste.rs/s/rk3eft/choose_postgres_queue_technology#c_iix4ph
+
 
 Postgres competes with purpose-built solutions like:
 * Elasticsearch (functionality supported by Postgres’ tsvector/tsquery)
