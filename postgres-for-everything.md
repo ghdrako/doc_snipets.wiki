@@ -6,6 +6,7 @@
 
 
 Postgres competes with purpose-built solutions like:
+* Workflow https://github.com/earendil-works/absurd/tree/main
 * Elasticsearch (functionality supported by Postgres’ tsvector/tsquery)
 * MongoDB (jsonb)
 * Redis (CREATE UNLOGGED TABLE)
