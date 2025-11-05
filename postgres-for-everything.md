@@ -88,3 +88,14 @@ INSERT INTO queue_archive (id, payload, created_at, processed_at)
 COMMIT;
 ```
 Each reader  only works with one message at a time per transaction
+
+
+
+
+Cecha | SELECT ... FOR UPDATE SKIP LOCKED | LISTEN/NOTIFY
+-- | -- | --
+Niezawodność/Gwarancja | Wysoka. Zadanie jest w tabeli, zawsze można je pobrać. | Niska. Powiadomienia mogą zostać utracone (efemeryczne).
+Pobieranie zadania | Atomowe. Wybiera i blokuje w jednym kroku. | Dwa kroki. Odbierz powiadomienie, a potem pobierz zadanie (ryzyko wyścigu).
+Wydajność w Konkurencji | Doskonała. Workers pomijają zajęte wiersze bez czekania. | Słaba. Problem "Thundering Herd" (wszystkie workery próbują naraz).
+Obciążenie Bazy Danych | Polling. Obciążenie cyklicznymi zapytaniami (ale małe, jeśli nie ma zadań). | Utrzymywanie Połączeń. Ograniczenie liczby połączeń.
+
