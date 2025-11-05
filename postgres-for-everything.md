@@ -99,3 +99,4 @@ Pobieranie zadania | Atomowe. Wybiera i blokuje w jednym kroku. | Dwa kroki. Odb
 Wydajność w Konkurencji | Doskonała. Workers pomijają zajęte wiersze bez czekania. | Słaba. Problem "Thundering Herd" (wszystkie workery próbują naraz).
 Obciążenie Bazy Danych | Polling. Obciążenie cyklicznymi zapytaniami (ale małe, jeśli nie ma zadań). | Utrzymywanie Połączeń. Ograniczenie liczby połączeń.
 
+W praktyce: NOTIFY jest świetny do powiadamiania użytkowników w czasie rzeczywistym lub odświeżania małych cache'ów. Do budowania kolejek zadań, które muszą być niezawodne, SELECT ... FOR UPDATE SKIP LOCKED jest standardowym i rekomendowanym wzorcem.
