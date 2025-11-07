@@ -9,6 +9,7 @@
 * `CURRENT_TIMESTAMP,transaction_timestamp(),now()` - functions all return values based on the start time of the current transaction
 * `statement_timestamp()` returns the start time of the current statement (more specifically, the time of receipt of the latest command message from the client)
 * `CURRENT_DATE` eqivalent of `CURRENT_TIMESTAMP::DATE`
+* `current_time`
 * `clock_timestamp()` returns the actual current time, and therefore its value changes even within a single SQL command
 
 Note: `statement_timestamp()` is STABLE just like all variants of `now()`. (They always return the same value within the same SQL command). But `clock_timestamp()` necessarily is only VOLATILE. The difference may be significant.
