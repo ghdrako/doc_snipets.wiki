@@ -34,7 +34,7 @@ select '2010-02-20'::date;
 select '2024-10-01 00:00:00'::timestamp;
 select '13:12:10'::time;
 ```
-####
+#### cast
 ```
 select cast('2010-02-20' as date);
 select cast('2024-10-01 00:00:00' as timestamp);
