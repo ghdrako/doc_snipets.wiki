@@ -3,7 +3,9 @@
 * https://tapoueh.org/blog/2018/04/postgresql-data-types-date-timestamp-and-time-zones/
 
 *  https://www.postgresql.org/docs/current/view-pg-settings.html.
-
+```
+show timezone;
+```
 
 #### Current
 * `CURRENT_TIMESTAMP,transaction_timestamp(),now()` - functions all return values based on the start time of the current transaction
