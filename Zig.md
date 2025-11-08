@@ -16,6 +16,9 @@
 * [Karl Seguin Blog](https://www.openmymind.net/)
 * https://dayvster.com/blog/tag/zig/
 
+* https://nilostolte.github.io/tech/articles/ZigCool.html
+* https://news.ycombinator.com/item?id=45852328
+
 #### memory allocators
 * https://www.youtube.com/watch?v=vHWiDx_l4V0&ab_channel=ZigSHOWTIME
 * https://www.youtube.com/watch?v=c0g3S_2QxWM&ab_channel=JorgeRodriguez
