@@ -7,3 +7,8 @@
 * [How to Write a (Lisp) Interpreter (in Python)](https://norvig.com/lispy.html)
 * [Let’s Build A Simple Interpreter.](https://ruslanspivak.com/lsbasi-part1/)
 * [Interesting things about the Lua interpreter](https://thesephist.com/posts/lua/)
+
+#### nanopass
+* https://blog.sigplan.org/2019/07/09/my-first-fifteen-compilers/
+* https://docs.racket-lang.org/nanopass/index.html
+* https://www-old.cs.utah.edu/plt/publications/icfp19-rddkmstz.pdf
