@@ -10,8 +10,6 @@ Jesli zrobimy odwrotnie wywali sie teraform bo bedzie w czssie fazy refresh zczy
 ```
 
 
-
-
 #### caveat: no singular instance support
 * https://danielrandell93.medium.com/terraform-removed-blocks-418bccb7b82e
 
@@ -34,7 +32,7 @@ So in the example, we want to remove index 0 from our module of aws_iam_users, w
 However, with the introduction of the moved block, we can take that indexed instance of the resource and place it into a “fake” path in which the removed block will pick up and remove from the state file (**in the example above, since `destroy=false`, this won’t be deleted in our cloud provider but just from our state management**).
 
 
-removed Syntax
+#### removed Syntax
 ```
 The removed block syntax is as follows:
 
