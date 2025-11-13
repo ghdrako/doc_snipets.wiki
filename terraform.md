@@ -3,6 +3,35 @@
 * https://developer.hashicorp.com/terraform/tutorials
 * https://discuss.hashicorp.com/
 
+#### Dzialanie plan i apply w krokach
+```
+PLAN:
+  Load config -> Load state -> Refresh -> Compare -> Show plan
+
+APPLY:
+  Load config -> Load state -> Refresh -> Compare -> Execute changes -> Update state -> Finish
+```
+
+* Refresh stanu - Weryfikacja, czy zasoby istnieją i jakie mają atrybuty. Czyli strzelanie do apli w chmurze aby pobrac parametry zasobow ktore sa w state
+* Compare Obliczenie planu Terraform porównuje konfigurację ze stanem (z refresh).Tworzy wewnętrzny plan działania.
+* Wykonanie zmian (apply) - Terraform wykonuje operacje w kolejności zależności (depends_on):
+  * Tworzenie zasobów, które mają być dodane. create → API tworzy zasób.
+  * Modyfikacja zasobów, które mają być zmienione.  pdate → API modyfikuje zasób.
+  * Usuwanie zasobów, które mają być zniszczone (chyba że lifecycle { prevent_destroy = true }) destroy → API usuwa zasób.
+  * Bloki lifecycle mogą zmienić kolejność (create_before_destroy, ignore_changes, destroy = false).
+* Aktualizacja stanu Po sukcesie fizycznej operacji Terraform aktualizuje terraform.tfstate:
+  * Dodaje nowe zasoby.
+  * Usuwa zasoby zniszczone.
+  * Aktualizuje zmodyfikowane atrybuty.
+
+Kluczowe punkty
+* Refresh jest zawsze pierwszym krokiem, zanim Terraform zdecyduje, co zrobić.
+* Stan (state) jest aktualizowany dopiero po fizycznym zakończeniu operacji.
+* Błędy podczas refresh (np. zasób nie istnieje) mogą zatrzymać plan/apply, zanim removed {} lub state rm zdąży zadziałać.
+* Kolejność operacji w apply zależy od zależności między zasobami (depends_on).
+
+
+
 #### Terraform Core
 **Terraform Core** - uses RPCs to communicate with Terraform plugins and offers multiple ways to discover and load plugins for use.
 
