@@ -1,8 +1,8 @@
 * https://dev.to/lykins/terraform-removed-block-4j27
 
+#### caveat: no singular instance support
 * https://danielrandell93.medium.com/terraform-removed-blocks-418bccb7b82e
-Uwaga caveat: no singular instance support 
-Nie da sie skasowac pojedynczego zasobu z tablicy typu module.foo.aws_iam_user[0]
+Nie da sie skasowac pojedynczego zasobu z tablicy typu module.foo.aws_iam_user[0] czy z mapy po kluczu
 Workerand
 ```
 moved {
