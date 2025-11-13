@@ -1,5 +1,25 @@
 * https://dev.to/lykins/terraform-removed-block-4j27
 
+* https://danielrandell93.medium.com/terraform-removed-blocks-418bccb7b82e
+Uwaga caveat: no singular instance support 
+Nie da sie skasowac pojedynczego zasobu z tablicy typu module.foo.aws_iam_user[0]
+Workerand
+```
+moved {
+  from = module.foo.aws_iam_user[0]
+  to   = module.foo.aws_iam_user_0
+}
+removed {
+  from = module.foo.aws_iam_user_0
+  lifecycle {
+    destroy = false
+  }
+}
+```
+So in the example, we want to remove index 0 from our module of aws_iam_users, with a normal removed block that is not supported (we cannot target that specific index, or if it were a map, the key).
+However, with the introduction of the moved block, we can take that indexed instance of the resource and place it into a “fake” path in which the removed block will pick up and remove from the state file (in the example above, since destroy=false, this won’t be deleted in our cloud provider but just from our state management).
+
+
 removed Syntax
 ```
 The removed block syntax is as follows:
