@@ -1,6 +1,6 @@
 * https://dev.to/lykins/terraform-removed-block-4j27
 
-Zastosowanie
+##### Zastosowanie
 Nie potrafimy skasowac zasobu za pomca terraforma np cloudsql sie wywala bo postgres jest powiazany z jakimis obiektami. Procedura jest taka
 1. Zakomentoujemy zasob i dajemy klazule removve z destroy=false - aby usunac ze stata bez fizycznego kasowania
 2. Skasowac fizycznie z poziomu chmury
