@@ -1,6 +1,12 @@
 * https://docs.oracle.com/cd/B19306_01/server.102/b14215/ldr_params.htm
 * https://docs.oracle.com/cd/B19306_01/server.102/b14215/ldr_control_file.htm
 
+#### Options
+```
+OPTIONS(bindsize=1048576,rows=1024)
+```
+
+
 #### Errors allowed
 all number parameter in sql loader are integer data type. And common limits for integer is 2147483647.
 
