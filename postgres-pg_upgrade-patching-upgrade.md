@@ -3,6 +3,16 @@
 * https://www.postgresql.org/docs/current/pgupgrade.html#PGUPGRADE-STEP-REPLICAS
 * https://support.atlassian.com/jira/kb/reindex-progresses-very-slowly-after-postgres-upgrade-or-restore/
 
+It's a good practice to run an **initial reindex** to ensure optimal performance, as some internal structures might have changed during the upgrade.
+As for the fastest way to reindex a large database, there are a few strategies you can consider:
+You can use the CONCURRENTLY option to allow other database activity during the reindex process.
+For example:
+REINDEX DATABASE CONCURRENTLY your_database_name;
+Schedule the reindexing during off-peak hours when the database is less busy to minimize the impact on performance.
+
+Would be great if you do, but ANALYSE is a must I would say. If you doing reindex perform analyse after that. You can improve indexing performance by increasing maintenance_work_mem session level
+
+
 #### Minor upgrade
 1. Backup
 ```
