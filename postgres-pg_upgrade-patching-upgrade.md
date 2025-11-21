@@ -1,5 +1,7 @@
 * https://www.postgresql.org/docs/current/pgupgrade.html
 * https://www.crunchydata.com/blog/examining-postgres-upgrades-with-pg_upgrade
+* https://www.postgresql.org/docs/current/pgupgrade.html#PGUPGRADE-STEP-REPLICAS
+* https://support.atlassian.com/jira/kb/reindex-progresses-very-slowly-after-postgres-upgrade-or-restore/
 
 #### Minor upgrade
 1. Backup
