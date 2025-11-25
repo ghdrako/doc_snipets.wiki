@@ -1,6 +1,19 @@
 * https://messwithdns.net/
 
 
+
+#### Clear DNS cache
+* windows
+```
+ipconfig /flushdns
+```
+* linux
+```
+sudo resolvectl flush-caches
+```
+
+
+
 ```
 dig +norecurse jvns.ca
 ```
