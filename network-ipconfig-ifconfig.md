@@ -1,4 +1,9 @@
-### ifconfig
+#### ipconfig
+clears the DNS cache on your computer, which can help resolve issues with website access by forcing your system to retrieve fresh DNS information
+```
+ipconfig /flushdns
+```
+#### ifconfig
 
 The status of all active network interfaces can be seen using the following command:-
 ```
