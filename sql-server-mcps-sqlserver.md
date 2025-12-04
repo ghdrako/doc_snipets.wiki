@@ -1,3 +1,17 @@
+cmd Win + R → services.msc
+```
+services.msc
+sc query state= running
+wmic service list brief
+```
+powershell
+```
+Get-Service
+Get-Service | Where-Object {$_.Status -eq "Running"}
+Get-Service | Sort-Object Status
+Get-Service | Select-Object Name, DisplayName, Status, StartType
+Get-Service *sql*
+```
 1. Start instance using single user mode
 ```
 "c:\Program Files (x86)\Microsoft SQL Server\MSSQL11.SQLEXPRESS2012\MSSQL\Binn\sqlservr.exe" -m -sSQLEXPRESS2019
