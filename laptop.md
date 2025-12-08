@@ -1,5 +1,9 @@
 CPU
 
+Srednia polka:  R7-260 lub Intel 255H ale także R7-350 daje radę
+Wyzsza polka : 255HX
+
+
 #### Intel: 
 * Ultra 7 258V architektura Lunar Lake (następca Meteor-/Meteor-Lake), produkcja 3 nm (TSMC)
 * Core Ultra 7 165H lub 155H
