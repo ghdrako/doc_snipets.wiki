@@ -5,6 +5,16 @@ CPU
 * Core Ultra 7 165H lub 155H
 * Core Ultra 5 135H
 * Ultra 7 165U / 155U lub Ultra 5 135U / 125U
+
+Wszystkie mobilne CPU Lunar Lake:
+* mają tylko 8 rdzeni fizycznych
+* bez Hyper-Threadingu → tylko 8 wątków
+* są low-power (niskonapięciowe)
+* zaprojektowane z myślą o ultrabookach, mobilności, długim czasie baterii
+
+
+
+
 #### Ryzen:
 * Ryzen 5 240 albo Ryzen AI 5 340 ub Ryzen AI 7 350
 * Ryzen 7 7840HS / Intel Core Ultra 7‑155H
