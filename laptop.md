@@ -1,6 +1,7 @@
 CPU
 
 #### Intel: 
+* Ultra 7 258V architektura Lunar Lake (następca Meteor-/Meteor-Lake), produkcja 3 nm (TSMC)
 * Core Ultra 7 165H lub 155H
 * Core Ultra 5 135H
 * Ultra 7 165U / 155U lub Ultra 5 135U / 125U
