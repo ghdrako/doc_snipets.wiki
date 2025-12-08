@@ -12,7 +12,19 @@ Wszystkie mobilne CPU Lunar Lake:
 * są low-power (niskonapięciowe)
 * zaprojektowane z myślą o ultrabookach, mobilności, długim czasie baterii
 
+Intel – Meteor Lake H
+* Ultra 7 165H – 16 rdzeni, 22 wątki
+* Ultra 7 155H
 
+AMD – Ryzen 7/9 Hawk Point / Strix Point np.:
+* Ryzen 7 7840HS
+* Ryzen AI 7 370
+* Ryzen AI 9 380
+
+zwykle:
+* 8 rdzeni / 16 wątków
+* wysoka wydajność
+*dobra bateria (lepsza niż Intel)
 
 
 #### Ryzen:
