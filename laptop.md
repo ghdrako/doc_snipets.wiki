@@ -7,7 +7,7 @@ CPU
 #### Ryzen:
 * Ryzen 5 240 albo Ryzen AI 5 340 ub Ryzen AI 7 350
 * Ryzen 7 7840HS / Intel Core Ultra 7‑155H
-* Ryzen AI 9 HX 370
+* Ryzen AI 9 HX 370 / AMD 370 / 375 HX
 
 
 
