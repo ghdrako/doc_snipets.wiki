@@ -9,7 +9,7 @@ AMD Ryzen AI 9 HX 370 better then Intel Core Ultra 7 255H
 
 
 * AMD Ryzen 7 5800X - Zen 3 z 2021
-* 7435HS nie ma zintegrowanej karty graficznej - ziala na dedykowanej skraca baterie i zywotnosc karty
+* 7435HS nie ma zintegrowanej karty graficznej - ziala na dedykowanej skraca baterie i zywotnosc karty  7735HS (czyli 6800H z początku 2022 roku)
 
 CPU
 
