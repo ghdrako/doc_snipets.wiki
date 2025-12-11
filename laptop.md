@@ -1,3 +1,9 @@
+* 12-rdzeniowa architektura Zen 5, czyli 3XX, to obecnie topowa linia AMD. 
+* 8-rdzeniowa architektura Zen 4, czyli 7(8)X4X, jest wolniejsza. 
+* 9XXXHX, czyli 16 rdzeni Zen 5, to bardziej bezpośredni konkurent, będzie szybsze. 
+* 3XX to najlepsza platforma mobilna, w przedziale 10-50W ma najlepszą wydajność. Jedyny minus, 3XX to premiera na papierze i tylko ASUS ma pełną linię z tym procesorem.
+
+
 CPU
 
 Srednia polka:  R7-260 lub Intel 255H ale także R7-350 daje radę
