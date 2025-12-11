@@ -8,6 +8,8 @@ AMD Ryzen AI 9 HX 370 better then Intel Core Ultra 7 255H
 * 3XX to najlepsza platforma mobilna, w przedziale 10-50W ma najlepszą wydajność. Jedyny minus, 3XX to premiera na papierze i tylko ASUS ma pełną linię z tym procesorem.
 
 
+AMD Ryzen 7 5800X - Zen 3 z 2021
+
 CPU
 
 Srednia polka:  R7-260 lub Intel 255H ale także R7-350 daje radę
