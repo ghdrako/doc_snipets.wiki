@@ -1,3 +1,7 @@
+AMD Ryzen AI 9 HX 370 better then Intel Core Ultra 7 255H
+
+
+
 * 12-rdzeniowa architektura Zen 5, czyli 3XX, to obecnie topowa linia AMD. 
 * 8-rdzeniowa architektura Zen 4, czyli 7(8)X4X, jest wolniejsza. 
 * 9XXXHX, czyli 16 rdzeni Zen 5, to bardziej bezpośredni konkurent, będzie szybsze. 
