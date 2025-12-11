@@ -2,10 +2,10 @@ AMD bez integry
 * Modele zakończone na „45” - Ryzen 7000 / 8000 (Phoenix 2 / Dragon Range) (Ryzen 5 7545HS Ryzen 7 7345HS Ryzen 7 7745HX Ryzen 9 7945HX Ryzen 9 7845HX 
 * Ryzen AI (wybrane modele) Wszystkie z dopiskiem HX – zwykle brak integry
 
-z integra np 7840HS
+* z integra np 7840HS(zen 4) czy Ryzen 7 7735HS (Zen 3+)
+* wydajnosciow z 4800H jest porownywalny Ryzen 7 7840U
 
-
-AMD Ryzen AI 9 HX 370 better then Intel Core Ultra 7 255H
+* AMD Ryzen AI 9 HX 370 better then Intel Core Ultra 7 255H
 
 
 
