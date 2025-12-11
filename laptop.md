@@ -3,7 +3,7 @@ AMD bez integry
 * Ryzen AI (wybrane modele) Wszystkie z dopiskiem HX – zwykle brak integry
 
 * z integra np 7840HS(zen 4) czy Ryzen 7 7735HS (Zen 3+)
-* wydajnosciow z 4800H jest porownywalny Ryzen 7 7840U
+* wydajnosciow z 4800H jest porownywalny Ryzen 7 7840U czy Ryzen 7-8840U a nawer 7835U(6 rdzeni)
 
 * AMD Ryzen AI 9 HX 370 better then Intel Core Ultra 7 255H
 
