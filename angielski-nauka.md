@@ -1,3 +1,5 @@
+https://discovery.navoica.pl/course-v1:JDU+Mooc4Tir+edition-3/about
+
 #### slownictwo
 * https://www.oxfordlearnersdictionaries.com/wordlists/
 * https://www.oxfordlearnersdictionaries.com/text-checker/ - wkejamy text i koloruje na jaki poziomie jest dane slowko
