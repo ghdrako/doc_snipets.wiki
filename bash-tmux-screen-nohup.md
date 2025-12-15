@@ -6,6 +6,8 @@ nohup python3 long_running_script.py &
 # Run a command with nohup, discarding both stdout and stderr
 nohup python3 long_running_script.py > /dev/null 2>&1 &
 ```
+#### Screen
+
 
 #### Tmux
 * https://hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/
