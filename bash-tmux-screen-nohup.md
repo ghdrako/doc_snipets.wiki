@@ -30,7 +30,7 @@ Command | Description
 `<C-b> z`| make a pane go full screen. Hit C-b z again to shrink it back to its previous size
 `<C-b> C <arrow key>` | Resize pane in direction of <arrow key>[4](https://hamvocke.com/blog/a-quick-and-easy-guide-to-tmux/#user-content-fn-4)
 `<C-b> ,` | Rename the current window
-* tmux ls - List the currently running sessions
-* tmux attach -t 0 - attach to session 0
-* tmux new -s database - create new session with name
-* tmux rename-session -t 0 database 
+* `tmux ls` - List the currently running sessions
+* `tmux attach -t 0` - attach to session 0
+* `tmux new -s database` - create new session with name
+* `tmux rename-session -t 0 database` 
