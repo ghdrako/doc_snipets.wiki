@@ -1,3 +1,4 @@
+* English for Tourism and Sports To kurs dla osób doskonalących umiejętności na poziomie B1/B2 z zakresu języka zawodowego.
 https://discovery.navoica.pl/course-v1:JDU+Mooc4Tir+edition-3/about
 
 #### slownictwo
