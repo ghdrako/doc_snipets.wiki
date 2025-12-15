@@ -9,8 +9,10 @@ nohup python3 long_running_script.py > /dev/null 2>&1 &
 
 #### Tmux
 * https://hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/
+
 All commands in tmux are triggered by a **prefix key** followed by a **command key**
-<C-b> - <ctrl> + b press - press at the same time
+
+`<C-b> - <ctrl> + b press - press at the same time`
 
 Command | Description
 ------- | ------------
