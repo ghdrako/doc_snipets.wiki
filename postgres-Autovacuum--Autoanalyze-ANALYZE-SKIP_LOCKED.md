@@ -7,13 +7,24 @@
 * https://www.cybertec-postgresql.com/en/postgresql-autovacuum-insert-only-tables/
 
 
+
+
 ```
 show autovacuum_work_mem;
 show maintenance_work_mem;
 show autovacuum_vacuum_cost_limit;
 show autovacuum_max_workers;
 ```
-
+dla dużych tabel można wprowadzić konkretne/dedykowane ustawienia autovacuum, np.:
+```
+ALTER TABLE big_table SET (
+  autovacuum_vacuum_scale_factor = 0.01,
+  autovacuum_analyze_scale_factor = 0.005);
+ ```
+Warto również sprawdzić, czy:
+* old_snapshot_threshold nie jest włączony,
+* vacuum_freeze_min_age nie jest za niski,
+* track_io_timing nie obciąża systemu - odpytuje system o czas podczas io-ków - wypelnia kolumny dla stat_statements
 
 
 #### Autovacum
