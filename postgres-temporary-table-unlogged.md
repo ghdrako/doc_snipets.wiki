@@ -44,7 +44,7 @@ SELECT schemaname, tablename, relpersistence
 FROM pg_catalog.pg_tables
 WHERE relpersistence = 'u';
 ```
-```
+
 Widok pg_tables
 
 To systemowy widok, który PostgreSQL tworzy dla wygody użytkowników.
