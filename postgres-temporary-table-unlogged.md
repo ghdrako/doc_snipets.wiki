@@ -130,9 +130,97 @@ When you have data in your unlogged table and you shutdown Postgres with a resta
 
 However, when there is a crash, Postgres will truncate it. And that's in a sense a feature. The reason that it truncates is because it's not clear what the data is. 
 
+* unlogged table is automatically truncated after a crash or unclean shutdown
+* [Unlogged tables in Postgres are not replicated](https://www.crunchydata.com/blog/postgresl-unlogged-tables#unlogged-tables-in-postgres-are-not-replicated)
+
+* Unlogged tables can be written to disk because there is pressure in shared buffers - there's not enough space - and so Postgres has to write out something to disk, to make space for something else. Another case can be if there is a clean shutdown checkpoint as seen in Greg's post. This is why you may see files on disk - but unfortunately you just don't know what state that on-disk file is in. And so you shouldn't trust a crashed unlogged table on disk at all.
 
 ##### Unlogged to Logged
 When working with unlogged tables, if you plan to make them logged later, keep in mind that **transition will create a lot of Write Ahead Log (WAL) changes suddenly, which can cause a lot of resource load**.
+```
+ALTER TABLE mytable SET UNLOGGED; -- cheap!
+
+ALTER TABLE mytable SET LOGGED; -- expensive!
+```
+
+
+Index and sequence  in unlogged tables
+* https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-UNLOGGED
+* Any indexes created on an unlogged table are automatically unlogged as well.
+* If this is specified, any sequences created together with the unlogged table (for identity or serial columns) are also created as unlogged.
+
+
+
+##### Unlogged partition table
+```
+CREATE UNLOGGED TABLE customers(cust_id bigint NOT NULL,cust_name varchar(32) NOT NULL,cust_address text,
+cust_country text)PARTITION BY LIST(cust_country);
+
+CREATE UNLOGGED TABLE customer_ind PARTITION OF customers FOR VALUES IN ('ind');
+
+CREATE UNLOGGED TABLE customer_jap PARTITION OF customers FOR VALUES IN ('jap');
+
+CREATE UNLOGGED table customers_def PARTITION OF customers DEFAULT;
+
+INSERT INTO customers VALUES (2039,'Puja','Hyderabad','ind');
+
+INSERT INTO customers VALUES (4499,'Tony','Arizona','USA');
+
+\d+ customers
+checkpoint;
+alter table customers set logged ;  -- not working - still unlogged
+\d+ customers;  
+
+-- workerand
+
+postgres=> SELECT relpersistence, relname FROM pg_class WHERE relname LIKE 'customer%';
+ relpersistence |    relname
+----------------+---------------
+ u              | customer_ind
+ u              | customer_jap
+ u              | customers
+ u              | customers_def
+(4 rows)
+
+-- enable logging on partition tables
+ALTER TABLE customer_ind SET LOGGED;
+ALTER TABLE customer_jap SET LOGGED;
+ALTER TABLE customers_def SET LOGGED;
+ALTER TABLE customers SET LOGGED;
+
+postgres=> SELECT relpersistence, relname FROM pg_class WHERE relname LIKE 'customer%';
+ relpersistence |    relname
+----------------+---------------
+ p              | customer_ind
+ p              | customer_jap
+ u              | customers
+ p              | customers_def
+(4 rows)
+
+-- Manually, detach/attach partitions
+ALTER TABLE customers DETACH PARTITION customer_ind;
+ALTER TABLE customers DETACH PARTITION customer_jap;
+ALTER TABLE customers DETACH PARTITION customers_def;
+
+DROP TABLE customers;
+CREATE TABLE customers(cust_id bigint NOT NULL,cust_name varchar(32) NOT NULL,cust_address text,
+cust_country text) PARTITION BY LIST(cust_country);
+
+ALTER TABLE customers ATTACH PARTITION customer_ind FOR VALUES IN ('ind');
+ALTER TABLE customers ATTACH PARTITION customer_jap FOR VALUES IN ('jap');
+ALTER TABLE customers ATTACH PARTITION customers_def DEFAULT;
+
+postgres=> SELECT relpersistence, relname FROM pg_class WHERE relname LIKE 'customer%';
+ relpersistence |    relname
+----------------+---------------
+ p              | customer_ind
+ p              | customer_jap
+ p              | customers
+ p              | customers_def
+(4 rows)
+
+```
+
 
 
 #### disable Autovacuum 
