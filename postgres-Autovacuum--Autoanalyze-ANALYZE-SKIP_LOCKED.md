@@ -7,6 +7,15 @@
 * https://www.cybertec-postgresql.com/en/postgresql-autovacuum-insert-only-tables/
 
 
+```
+show autovacuum_work_mem;
+show maintenance_work_mem;
+show autovacuum_vacuum_cost_limit;
+show autovacuum_max_workers;
+```
+
+
+
 #### Autovacum
 Autovacuum can be thought of as the “garbage collection” process for PostgreSQL. 
 
