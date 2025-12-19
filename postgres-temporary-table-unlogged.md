@@ -152,6 +152,9 @@ Index and sequence  in unlogged tables
 
 
 ##### Unlogged partition table
+Mozna mieszac typy. Np nadrzedna unlogged a podrzedne logged i unlogged. tez nadrzedna unlogged a podrzedne logged i unlogged. Po nizej przyklad ze nie dziala zmiana typu partycji nadrzednej:
+https://dba.stackexchange.com/questions/245247/unable-to-alter-partition-table-to-set-logged
+
 ```
 CREATE UNLOGGED TABLE customers(cust_id bigint NOT NULL,cust_name varchar(32) NOT NULL,cust_address text,
 cust_country text)PARTITION BY LIST(cust_country);
