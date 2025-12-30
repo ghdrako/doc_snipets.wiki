@@ -10,6 +10,22 @@ Projects within Jira fall into three closely related but distinct classes of pro
 * https://atlassianblog.wpengine.com/wp-content/uploads/2022/03/atlassian-jql-cheat-sheet-2.pdf
 * https://confluence.atlassian.com/jirasoftwareserver0904/advanced-searching-fields-reference-1188766214.html
 
+
+Skladnia
+```
+pole operator warosc
+
+projeky = ABC
+```
+
+* operatory: ```=, !=, >, <, IN, NOT IN,~ (zawiera tekst)```
+* nawiasy: `( )`
+
+Zamiast podawac konkretnego pola mozna woiac `tekst` wtedy jira wyszukuj po wszystkich polach tekstowych a nie tylko o okreslonej nazwie
+
+
+
+
 A query has three basic parts: fields, operators, and values.
 
 * [Field](https://confluence.atlassian.com/jira064/advanced-searching-720416661.html#AdvancedSearching-fieldfieldsFieldsReference) – Fields are different types of information in the system. Jira fields include priority, fixVersion, issue type, etc.
