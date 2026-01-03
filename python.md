@@ -14,7 +14,7 @@
 * [brandt bucher](https://github.com/brandtbucher) - [A JIT compiler for CPython](https://youtu.be/HxSHIpEQRjs),[adaptive interpreter](https://youtu.be/shQtrn1v7sQ)
 * https://tonybaloney.github.io/#blog
 
-
+* https://mkennedy.codes/posts/python-numbers-every-programmer-should-know/  - performens of operation
 
 ```
 b,a = a,b
