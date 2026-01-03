@@ -115,3 +115,7 @@ Turso buduje warstwę sieciową nad SQLite — działa jak serwer SQLite, gdzie:
 * Turso zajmuje się synchronizacją, lockami, wersjami i replikacją.
 Dzięki temu wiele aplikacji (czy “klientów”) może równocześnie pisać do tej samej bazy (lub jej replik) — bez konfliktów, które normalnie zatrzymałyby SQLite.
 
+#### Marmot
+* https://github.com/maxpert/marmot
+
+Marmot v2 is a leaderless, distributed SQLite replication system built on a gossip-based protocol with distributed transactions and eventual consistency.
