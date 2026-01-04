@@ -33,3 +33,4 @@ Reasoning models with access to tools can plan out multi-step tasks, execute on 
 * GPT-4o multimodal output—the “o” stood for “omni”
 * Qwen-Image generation model
 * Qwen-Image-Edit
+* "Nano Banana" in public (the API model was called "[Gemini 2.5 Flash Image](https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/)").
