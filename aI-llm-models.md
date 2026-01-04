@@ -26,3 +26,10 @@ Reasoning models with access to tools can plan out multi-step tasks, execute on 
 * [Z.ai (GLM-4.5/4.6/4.7)](https://huggingface.co/zai-org)
 * [MiniMax (M2)](https://huggingface.co/MiniMaxAI)
 * [MetaStone AI (XBai o4)](https://huggingface.co/MetaStoneTec)
+
+
+#### Image generation
+* OpenAI made this new image generation available in ChatGPT with the key feature that you could upload your own images and use prompts to tell it how to modify them
+* GPT-4o multimodal output—the “o” stood for “omni”
+* Qwen-Image generation model
+* Qwen-Image-Edit
