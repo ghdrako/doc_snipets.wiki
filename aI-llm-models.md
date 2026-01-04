@@ -1,5 +1,5 @@
 #### Reasoning Languave models
-* o3
+* o3,o3-mini
 * o4-mini-high
 * Gemini 2.0 flash thinking
 * Deepseek R1
