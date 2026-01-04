@@ -11,7 +11,7 @@ Reasoning models with access to tools can plan out multi-step tasks, execute on 
 * Bielik 7B
 * PLLuM
 
-#### CLI coding agents in 2025
+#### CLI coding agents - LLM systems that can write code, execute that code, inspect the results and then iterate further.
 * [Claude Code](https://code.claude.com/docs/en/overview)
 * [Codex CLI](https://github.com/openai/codex)
 * [Gemini CLI](https://github.com/google-gemini/gemini-cli)
