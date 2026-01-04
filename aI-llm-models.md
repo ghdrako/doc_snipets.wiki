@@ -1,4 +1,7 @@
 #### Reasoning Languave models -  Reinforcement Learning from Verifiable Rewards (RLVR)
+Reasoning models with access to tools can plan out multi-step tasks, execute on them and continue to reason about the results such that they can update their plans to better achieve the desired goal.
+
+
 * o3,o3-mini
 * o4-mini-high
 * Gemini 2.0 flash thinking
@@ -8,3 +11,9 @@
 * Bielik 7B
 * PLLuM
 
+#### CLI coding agents in 2025
+* [Claude Code](https://code.claude.com/docs/en/overview)
+* [Codex CLI](https://github.com/openai/codex)
+* [Gemini CLI](https://github.com/google-gemini/gemini-cli)
+* [Qwen Code](https://github.com/QwenLM/qwen-code)
+* [Mistral Vibe](https://github.com/mistralai/mistral-vibe)
