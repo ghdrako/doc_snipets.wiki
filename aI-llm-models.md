@@ -2,7 +2,7 @@
 Reasoning models with access to tools can plan out multi-step tasks, execute on them and continue to reason about the results such that they can update their plans to better achieve the desired goal.
 
 
-* o3,o3-mini
+* o3,o3-mini   “o” stood for “omni”
 * o4-mini-high
 * Gemini 2.0 flash thinking
 * Deepseek R1
@@ -17,3 +17,12 @@ Reasoning models with access to tools can plan out multi-step tasks, execute on 
 * [Gemini CLI](https://github.com/google-gemini/gemini-cli)
 * [Qwen Code](https://github.com/QwenLM/qwen-code)
 * [Mistral Vibe](https://github.com/mistralai/mistral-vibe)
+
+
+####  Chinese AI models
+* [DeepSeek](https://huggingface.co/deepseek-ai)
+* [Alibaba Qwen (Qwen3)](https://huggingface.co/Qwen)
+* [Moonshot AI (Kimi K2)](https://platform.moonshot.ai/)
+* [Z.ai (GLM-4.5/4.6/4.7)](https://huggingface.co/zai-org)
+* [MiniMax (M2)](https://huggingface.co/MiniMaxAI)
+* [MetaStone AI (XBai o4)](https://huggingface.co/MetaStoneTec)
