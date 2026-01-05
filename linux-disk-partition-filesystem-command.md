@@ -1,5 +1,11 @@
 * https://github.com/ghdrako/doc_snipets/wiki/linux-disk-administration
 
+<img width="1817" height="1001" alt="linux-file-system" src="https://github.com/user-attachments/assets/f0186c38-2f9d-42a6-b7fa-41aef4730316" />
+
+
+
+
+
 To see the block devices and currently attached file system with mounts, and disk usage:
 ```
 $ blkid
