@@ -8,7 +8,10 @@ Reasoning models with access to tools can plan out multi-step tasks, execute on 
 * Deepseek R1
 
 #### Polskie
-* Bielik 7B
+* Bielik 7B https://chat.bielik.ai/
+  * Bielik-11B-v2 – pełny model z ~11 miliardami parametrów.
+  * Bielik v3 (np. 1.5B i 4.5B) – znacznie mniejsze warianty zoptymalizowane pod zasoby sprzętowe. 
+[ar](https://arxiv.org/abs/2505.02550?utm_source=chatgpt.com)
 * PLLuM
 
 #### CLI coding agents - LLM systems that can write code, execute that code, inspect the results and then iterate further.
