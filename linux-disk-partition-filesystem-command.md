@@ -1,5 +1,18 @@
 * https://github.com/ghdrako/doc_snipets/wiki/linux-disk-administration
 
+To see the block devices and currently attached file system with mounts, and disk usage:
+```
+$ blkid
+$ mount
+$ df -h
+$ du -h /opt/data
+```
+* The `lsof` command lists all active processes using the block device.
+* The permanent mounting process rely on /etc/fstab file to determine devices to mount on the boot time.
+* Use the commands lsblk, mount, and unmount to check and mount filesystem devices, respectively.
+
+
+
 #### ``fdisk``
 command-line utility that’s used to partition disks.  It allows us
 to create and modify partition tables, enabling administrators to organize storage space as required. `` fdisk`` can create different types of partitions, including primary, logical, and extended partitions. Additionally, it can be used to change the partition size, delete partitions, and modify partition types. 
