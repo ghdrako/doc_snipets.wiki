@@ -198,9 +198,14 @@ man systemd.unit
 
 ### Types of unit files
 ```
-systemctl -t help # list all available unit types
-systemctl --all list-units | grep .[unit-type]
-systemctl --all list-units | grep .service # lists all available units in the type service
+$ systemctl -t help # list all available unit types
+$ systemctl --all list-units | grep .[unit-type]
+$ systemctl --all list-units | grep .service # lists all available units in the type service
+$ systemctl
+$ systemctl list-units --type=service
+$ systemctl list-units --type=socket --state=LOAD
+$ systemctl list-units --type=path --all
+$ systemctl list-unit-files
 ```
 Unit type | Description
 -- | --
