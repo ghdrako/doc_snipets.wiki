@@ -3,6 +3,8 @@ gpt4.1-nano
 gpt4.1-mini
 gpt41
 
+#### Chatgpt
+<img width="895" height="411" alt="obraz" src="https://github.com/user-attachments/assets/92160760-57df-4664-8f20-643b2c6590d6" />
 
 
 #### Reasoning Languave models -  Reinforcement Learning from Verifiable Rewards (RLVR)
