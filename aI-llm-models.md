@@ -1,3 +1,10 @@
+
+gpt4.1-nano
+gpt4.1-mini
+gpt41
+
+
+
 #### Reasoning Languave models -  Reinforcement Learning from Verifiable Rewards (RLVR)
 Reasoning models with access to tools can plan out multi-step tasks, execute on them and continue to reason about the results such that they can update their plans to better achieve the desired goal.
 
@@ -8,10 +15,7 @@ Reasoning models with access to tools can plan out multi-step tasks, execute on 
 * Deepseek R1
 
 #### Polskie
-* Bielik 7B https://chat.bielik.ai/
-  * Bielik-11B-v2 – pełny model z ~11 miliardami parametrów.
-  * Bielik v3 (np. 1.5B i 4.5B) – znacznie mniejsze warianty zoptymalizowane pod zasoby sprzętowe. 
-[ar](https://arxiv.org/abs/2505.02550?utm_source=chatgpt.com)
+* Bielik 7B
 * PLLuM
 
 #### CLI coding agents - LLM systems that can write code, execute that code, inspect the results and then iterate further.
@@ -22,7 +26,7 @@ Reasoning models with access to tools can plan out multi-step tasks, execute on 
 * [Mistral Vibe](https://github.com/mistralai/mistral-vibe)
 
 
-####  Chinese AI models
+####  Chinese AI models - open weight models
 * [DeepSeek](https://huggingface.co/deepseek-ai)
 * [Alibaba Qwen (Qwen3)](https://huggingface.co/Qwen)
 * [Moonshot AI (Kimi K2)](https://platform.moonshot.ai/)
@@ -30,6 +34,8 @@ Reasoning models with access to tools can plan out multi-step tasks, execute on 
 * [MiniMax (M2)](https://huggingface.co/MiniMaxAI)
 * [MetaStone AI (XBai o4)](https://huggingface.co/MetaStoneTec)
 
+
+Meta’s Llama models were by far the most popular open weight models
 
 #### Image generation
 * OpenAI made this new image generation available in ChatGPT with the key feature that you could upload your own images and use prompts to tell it how to modify them
