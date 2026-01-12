@@ -1,9 +1,9 @@
 * https://kandydaci.usz.edu.pl/kursy-maturalne/
 * https://navoica.pl/
 * https://strefawiedzypfr.pl/
-### Matmatyka
-* https://maturapodklucz.pl/static/NajtrudniejszeZadana.pdf
+
 ### Informatyka
+* https://matematykaszkolna.pl/strona/3548.html
 * https://www.korepetycjezinformatyki.pl/pewniaki-maturalne-informatyka/
 * https://www.korepetycjezinformatyki.pl/baza-wiedzy/
 * https://binarnie.pl/maturazinformatyki/
