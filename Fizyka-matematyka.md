@@ -13,6 +13,7 @@ Zasada zach energi
 
 
 Matematyka:
+* https://maturapodklucz.pl/static/NajtrudniejszeZadana.pdf
 * https://www.youtube.com/@matematykazwujkiemmarkiem
   * https://www.youtube.com/watch?v=7VFQpvdyEso
 * https://www.johndcook.com/blog/notes/
