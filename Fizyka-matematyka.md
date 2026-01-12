@@ -16,3 +16,4 @@ Matematyka:
 * https://www.youtube.com/@matematykazwujkiemmarkiem
   * https://www.youtube.com/watch?v=7VFQpvdyEso
 * https://www.johndcook.com/blog/notes/
+* https://www.youtube.com/watch?v=S46T-nkPO9k - maura jakie typy zadan
