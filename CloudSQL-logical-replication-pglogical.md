@@ -10,7 +10,10 @@ Resource
 ```
 z user postgres - tego co tworzyl instancje 
 ALTER USER ebkadm WITH REPLICATION;
+GRANT cloudsqlsuperuser TO ebkadm WITH ADMIN OPTION;
  
+
+pg_..._signal
 --ALTER user ebkadm WITH SUPERUSER;
 
  
