@@ -6,6 +6,16 @@ Resource
 * https://wiki.postgresql.org/images/7/7b/Pglogical-tallinn-2016-petr-jelinek.pdf
 
 
+
+```
+ALTER USER ebkadm WITH REPLICATION;
+ 
+ALTER user ebkadm WITH SUPERUSER;
+
+ 
+
+```
+
 * https://www.googlecloudcommunity.com/gc/Databases/Issue-with-Setting-Up-Logical-Replication-and-Decoding-on-GCP/m-p/754054
 
 ###  Setup pglogical https://github.com/2ndQuadrant/pglogical
