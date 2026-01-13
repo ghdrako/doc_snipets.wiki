@@ -8,9 +8,10 @@ Resource
 
 
 ```
+z user postgres - tego co tworzyl instancje 
 ALTER USER ebkadm WITH REPLICATION;
  
-ALTER user ebkadm WITH SUPERUSER;
+--ALTER user ebkadm WITH SUPERUSER;
 
  
 
