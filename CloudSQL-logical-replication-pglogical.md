@@ -16,6 +16,8 @@ GRANT cloudsqlsuperuser TO ebkadm WITH ADMIN OPTION;
 pg_..._signal
 --ALTER user ebkadm WITH SUPERUSER;
 
+select srsubid, class.relname, srsubstate from pg_subscription_rel join pg_class class on oid = srrelid; -- ktore tabele przeszly copy
+
  
 
 ```
