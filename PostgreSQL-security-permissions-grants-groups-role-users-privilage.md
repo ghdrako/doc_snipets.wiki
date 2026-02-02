@@ -1025,3 +1025,26 @@ db=> SELECT id, username FROM users;
  id │ username
 ────┼──────────
   1 │ haki
+
+
+
+#### Table privilage
+
+Uprawnienie | Co pozwala robić
+-- | --
+SELECT | Odczyt danych z tabeli (zapytania typu SELECT)
+INSERT | Wstawianie nowych wierszy (INSERT)
+UPDATE | Aktualizacja istniejących wierszy (UPDATE)
+DELETE | Usuwanie wierszy (DELETE)
+TRUNCATE | Skracanie tabeli (TRUNCATE)
+REFERENCES | Tworzenie kluczy obcych wskazujących na tę tabelę (FOREIGN KEY)
+TRIGGER | Tworzenie triggerów na tej tabeli
+```
+GRANT ALL PRIVILEGES ON my_table TO some_user;
+```
+* `ALL PRIVILEGES` obejmuje: `SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER`
+* Jeśli chcesz, żeby wszystkie przyszłe tabele w schemacie miały automatycznie uprawnienia dla roli:
+```
+ALTER DEFAULT PRIVILEGES IN SCHEMA schema_name
+GRANT SELECT, INSERT ON TABLES TO some_user;
+```
