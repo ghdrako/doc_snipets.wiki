@@ -45,7 +45,21 @@ ALTER TABLE product_suppliers  DROP COLUMN address;
 ```
 ALTER TABLE products  ADD CONSTRAINT unique_product_name UNIQUE (product_name);
 ```
-
+* rename column
+```
+ALTER TABLE transakcje_zaksiegowane 
+RENAME COLUMN ins_sys_ts TO ins_sys_ts_skasuj;
+```
+Efektem jest zmiana metadanych (nazwy) istniejącej kolumny a nie usuniecie i dodanie nowej.Jesli ta kolumna byla w widoku widok nie jest invalidowany tylko sa Automatycznie aktualizowane zależne definicje widoków w katalogu systemowym.
+Jesli widok logicznie wczesniej mial
+```
+tza.ins_sys_ts AS ins_sys_ts,
+```
+to po operacji rename Postgres przepisał to wewnętrznie na:
+```
+tza.ins_sys_ts_skasuj AS ins_sys_ts,
+```
+czyli widok nadal działał, tylko już na starej kolumnie pod nową nazwą.
 
 ### Alter table only
 W PostgreSQL słowo kluczowe ONLY w poleceniu ALTER TABLE służy do ograniczenia działania modyfikacji wyłącznie do wskazanej tabeli, bez wpływu na jej tabele potomne w hierarchii dziedziczenia.​
