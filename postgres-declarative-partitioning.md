@@ -1496,7 +1496,9 @@ To działa najlepiej, gdy:
 Because this is expensive and uses significantly more CPU and memory during planning, the default is off. This applies to both of them.
 
 Planujac proces postgrs nie wie czy ta optymalizacja przyniesie korzysc bo planowanie sie wydluzy dlatego jest defaultowo wylaczone. Parametry mozna właczać na poziomie sesji
-
+```
+set enable_partitionwise_aggregate to on;
+```
 
 ##### Automatyzacja zarzadzania partycjami
 * cron/pg_cron + skrypt pg psql
