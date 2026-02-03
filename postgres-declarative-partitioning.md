@@ -29,7 +29,75 @@ CLUSTER events_2025_02 USING events_created_at_idx;
 Zyskujemy zbalansowany minimalny indeks i dane skorelowane z indeksem wiec zapytania historyczne sa szybsze.
 
 Uwaga!!! `CLUSTER` blokuje tabelę wyłącznie do odczytu na czas działania, przepisuje całą tabelę (duże I/O), jest ciężką operacją. Dlatego w praktyce robi się to tylko na zamkniętych partycjach (archiwalnych), poza godzinami szczytu, albo w maintenance window.
-* **Partitioning for low cardinality** 
+* **Partitioning for low cardinality** - partycjonowania jako alternatywy dla indeksu (zwłaszcza częściowego) na kolumnie o bardzo niskiej kardynalności i bardzo „skośnym” rozkładzie danych (skrew).
+```
+orders (
+   order_id bigint,
+   state text,  -- np. 'new', 'payment_in_progress', 'delivering', 'delivered'
+   created_at timestamptz,
+   ...
+);
+
+CREATE INDEX ON orders (order_id)
+WHERE state IN ('payment_in_progress','delivering');
+```
+Po kilku latach 99% wierszy ma state = 'delivered' 1% to stany „aktywne” (payment_in_progress, delivering itd.). Z czasem coraz więcej zamówień przechodzi do delivered każdy taki update usuwa wpis z indeksu częściowego zostawia „martwą przestrzeń” (bloat) w stronach indeksu. Aby tego uniknac zamiast indeksować state, partyjonujesz tabelę po state:
+```
+CREATE TABLE orders (
+   order_id bigint,
+   state text,
+   created_at timestamptz,
+   ...
+) PARTITION BY LIST (state);
+
+CREATE TABLE orders_delivered
+PARTITION OF orders FOR VALUES IN ('delivered');
+
+CREATE TABLE orders_in_progress
+PARTITION OF orders
+FOR VALUES IN ('payment_in_progress','delivering');
+
+```
+```
+orders (tabela logiczna)
+│
+├── orders_delivered        → ~99% danych
+└── orders_in_progress     → ~1% danych
+```
+Dzieki temu nie musimy przeszukiwać indeks,skakać po wielu blokach,a potem wracać do tabeli. Tutaj skanujemy tylko małą partycję orders_in_progress, która:
+zawiera tylko aktywne zamówienia,jest bardzo mała w porównaniu do całej tabeli.
+
+Problemy - przenoszenie wierszy miedzy partycjami:
+```
+UPDATE orders
+SET state = 'delivered'
+WHERE order_id = 123;
+```
+```
+Update on orders
+  -> Result
+     -> Append
+        -> Delete on orders_in_progress
+        -> Insert on orders_delivered
+```
+
+
+co realizowane jest jako
+```
+DELETE FROM orders_in_progress WHERE order_id = 123;
+INSERT INTO orders_delivered VALUES (...);
+```
+Mimo tego dziala to dobrze gdy wiersze wedruja tylko w jedna strone z malej do duzej partycji i to na stale.
+
+Rozwiazanie hybrydowe
+```
+orders
+  ├─ orders_2025_01 (RANGE by created_at)
+  │     ├─ orders_2025_01_in_progress (LIST)
+  │     └─ orders_2025_01_delivered (LIST)
+```
+Korzysci to dobre zarządzanie retencją, plus korzyści z podziału po state.
+
 
 
 #### When partitioning
