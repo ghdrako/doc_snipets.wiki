@@ -98,8 +98,9 @@ orders
 ```
 Korzysci to dobre zarządzanie retencją, plus korzyści z podziału po state.
 
-
-
+* Partitioning to get more accurate statistics - With partitioning, we could individualy per partition colect statistics(default_statistic_target), which allows us to increase the accuracy and beter plan. We can collect statistic on hot partition more frequntly.
+* 
+* Storage tiering -  store a part of the table on a different storage For example recent data on a fast tablespace on NVMe SSD
 #### When partitioning
 The PostgreSQL document “Table Partitioning”[371] has a rule of thumb based on the server instance memory and table size, about when to partition:
 _The size of the table should exceed the physical memory of the database server._
