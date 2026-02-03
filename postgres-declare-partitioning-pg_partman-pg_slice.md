@@ -36,3 +36,52 @@ SELECT partman.create_parent('mkt.sales', 'create_dt','1 day');
 
 ```
 ![obraz](https://github.com/user-attachments/assets/699b91c3-6cf5-4b00-aff0-a5b847ef7671)
+
+
+```
+CREATE TABLE public.events (
+   id               character varying(100),
+   name             character varying(200),
+   creation_date    timestamp without time zone,
+  PRIMARY KEY(id,creation_date)
+ ) PARTITION BY RANGE (creation_date);
+
+CREATE SCHEMA partman;
+
+ CREATE EXTENSION pg_partman WITH SCHEMA partman;
+
+ SELECT partman.create_parent(
+    p_parent_table => 'public.events',
+    p_control => 'creation_date',
+    p_type => 'range',
+    p_interval => '1 month',
+    p_premake => 1);
+
+ UPDATE partman.part_config
+  SET infinite_time_partitions = true,
+      retention = '24 months',
+      retention_keep_table=true
+  WHERE parent_table = 'public.events';
+```
+The parameters are as follows:
+* p_parent_table – The parent partitioned table. This table must already exist and be fully qualified, including the schema.
+* p_control – The column on which the partitioning is to be based. The data type must be an integer or time-based.
+* p_type – The type is either 'range' or 'list'.
+* p_interval – The time interval or integer range for each partition. Example values include 1 day, 1 hour, and so on.
+* p_premake – The number of partitions to create in advance to support new inserts.
+* infinite_time_partitions = true, – Configures the table to be able to automatically create new partitions without any limit.
+* retention = '24 months', – Configures the table to have a maximum retention of 24 months.
+* retention_keep_table=true – Configures the table so that when the retention period is due, the table isn't deleted automatically. Instead, partitions that are older than the retention period are only detached from the parent table.
+
+ NOTE  Be aware of parameter retention_keep_table if you want or not to be removed old partitions.
+
+
+```
+CREATE EXTENSION pg_cron;
+
+SELECT cron.schedule_in_database(
+    'create-partitions-workshops',
+    '@monthly',
+    $$CALL partman.run_maintenance_proc()$$,
+    'workshops');
+```
