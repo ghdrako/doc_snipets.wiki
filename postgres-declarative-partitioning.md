@@ -1496,3 +1496,70 @@ To działa najlepiej, gdy:
 Because this is expensive and uses significantly more CPU and memory during planning, the default is off. This applies to both of them.
 
 Planujac proces postgrs nie wie czy ta optymalizacja przyniesie korzysc bo planowanie sie wydluzy dlatego jest defaultowo wylaczone. Parametry mozna właczać na poziomie sesji
+
+
+##### Automatyzacja zarzadzania partycjami
+* cron/pg_cron + skrypt pg psql
+```
+CREATE OR REPLACE FUNCTION create_next_month_partition()
+RETURNS void AS $$
+DECLARE
+  next_month date;
+  table_name text;
+BEGIN
+  next_month := date_trunc('month', now()) + interval '1 month';
+
+  table_name := format(
+    'events_%s',
+    to_char(next_month, 'YYYY_MM')
+  );
+
+  EXECUTE format(
+    'CREATE TABLE IF NOT EXISTS %I PARTITION OF events
+     FOR VALUES FROM (%L) TO (%L)',
+     table_name,
+     next_month,
+     next_month + interval '1 month'
+  );
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION drop_old_partitions()
+RETURNS void AS $$
+DECLARE
+  rec record;
+  cutoff date := date_trunc('month', now()) - interval '12 months';
+BEGIN
+  FOR rec IN
+    SELECT inhrelid::regclass AS partition
+    FROM pg_inherits
+    WHERE inhparent = 'events'::regclass
+  LOOP
+    IF rec.partition::text < format('events_%s', to_char(cutoff, 'YYYY_MM')) THEN
+      EXECUTE format('ALTER TABLE events DETACH PARTITION %I', rec.partition);
+      EXECUTE format('DROP TABLE %I', rec.partition);
+    END IF;
+  END LOOP;
+END;
+$$ LANGUAGE plpgsql
+```
+```
+0 3 * * 1 psql -d yourdb -c "SELECT create_next_month_partition();"
+0 4 1 * * psql -d yourdb -c "SELECT drop_old_partitions();"
+
+* pg_partman
+```
+CREATE EXTENSION pg_partman;
+
+SELECT partman.create_parent(
+  p_parent_table := 'public.events',
+  p_control := 'created_at',
+  p_type := 'range',
+  p_interval := '1 month',
+  p_premake := 3
+);
+```
+* tworzy nowe partycje z wyprzedzeniem (np. 3 miesiące do przodu p_premake),
+* może usuwać stare partycje,
+* obsługuje: RANGE LIST lub nawet bardziej złożone scenariusze.
+
