@@ -5,6 +5,7 @@ It is simple and straight-forward time partitioning.
 * https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md
 * https://www.percona.com/blog/partitioning-in-postgresql-with-pg_partman-serial-based-trigger-based/
 * https://www.percona.com/blog/postgresql-partitioning-made-easy-using-pg_partman-timebased/
+* https://medium.com/@golaneduard1/declarative-partitioning-in-postgresql-migrating-and-automating-with-pg-partman-and-pg-cron-b6d978abb507
 
 With declarative partitioning, much of the partitioning management is automated, but for example, creating new partitions still requires manual intervention—unless you're using tools like pg_partman. Pg_partman helps to automate the creation and management of partitioned tables and partitions through a SQL API. Although new partitions aren’t added and removed automatically, this can be managed by adding another extension like [pg_cron](https://github.com/citusdata/pg_cron?ref=timescale.com) to schedule jobs.
 
