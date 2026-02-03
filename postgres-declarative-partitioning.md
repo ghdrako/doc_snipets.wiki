@@ -1445,6 +1445,7 @@ CREATE TABLE stock_4 PARTITION OF stock FOR VALUES WITH (modulus 5, remainder 4)
 ```
 
 #### partition-wise
+* https://www.postgresql.fastware.com/postgresql-insider-prf-prt-mec
 ##### Partition-wise JOIN
 ```
 events (created_at, user_id, ...)
@@ -1454,6 +1455,8 @@ Obie partycjonowane RANGE po created_at w tych samych granicach.
 Partition-wise join zadziała, gdy obie tabele mają:
 * ten sam typ partycjonowania
 * te same granice partycji
+
+
 
 Przykład:
 ```
