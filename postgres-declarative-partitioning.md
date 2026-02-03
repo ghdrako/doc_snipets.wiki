@@ -1546,7 +1546,7 @@ $$ LANGUAGE plpgsql
 ```
 0 3 * * 1 psql -d yourdb -c "SELECT create_next_month_partition();"
 0 4 1 * * psql -d yourdb -c "SELECT drop_old_partitions();"
-
+```
 * pg_partman
 ```
 CREATE EXTENSION pg_partman;
