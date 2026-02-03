@@ -1417,9 +1417,9 @@ To działa najlepiej, gdy:
 
 ##### Parameters https://www.postgresql.org/docs/15/runtime-config-query.html#GUC-ENABLE-PARTITION-PRUNING
 
-* enable_partition_pruning (on) -  Postgres planner is able to determine that certain partitions do not match those expressions, and so it can either during planning time or right at the start of execution time, eliminate particular partitions that are just not matched.
-* enable_partitionwise_join (off) - Postgres planner does to do joins between individual partitions
-* enable_partitionwise_aggregate(off) - Postgres planner do aggregates on individual partitions before they're grouped together in an Append node.
+* `enable_partition_pruning` (on) -  Postgres planner is able to determine that certain partitions do not match those expressions, and so it can either during planning time or right at the start of execution time, eliminate particular partitions that are just not matched.
+* `enable_partitionwise_join` (off) - Postgres planner does to do joins between individual partitions
+* `enable_partitionwise_aggregate`(off) - Postgres planner do aggregates on individual partitions before they're grouped together in an Append node.
 
 Because this is expensive and uses significantly more CPU and memory during planning, the default is off. This applies to both of them.
 
