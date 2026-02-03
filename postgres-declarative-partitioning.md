@@ -2,10 +2,32 @@
 * https://hevodata.com/learn/postgresql-partitions/
 * https://www.postgresql.org/docs/current/ddl-partitioning.html
 * https://github.com/pgpartman/pg_partman
+* https://blog.anayrat.info/en/2021/09/01/partitioning-use-cases-with-postgresql/
 
  PostgreSQL does not support join between partition-leafs and non-partition tables before merging.
 
 * https://www.postgresql.org/docs/current/ddl-partitioning.html
+
+#### Partitioning uses cases
+* **Partitioning to manage retention** - Due to the MVCC model, massive deletion leads to bloat in the tables.Deleting complete partition will be fast and the tables will not be bloated.
+* **Partitioning to control index bloat** - na zakonczonej partycji moze wykonac reindex i jest optymalny. Ciagle zmiany w indeksie powoduja jego nieoptymalnosc chocisaz z kazda wersja indeks b-tree jest lepiej zoptymalizowany.
+
+Scenariusz: logi / zamówienia / zdarzenia (dane rosnące w czasie) - gdzie wiekszosc zmian dotyczy najnowszych danych
+
+przyklad
+```
+--Na początku miesiąca tworzymy nowa partycje:
+
+CREATE TABLE events_2025_03 PARTITION OF events
+FOR VALUES FROM ('2025-03-01') TO ('2025-04-01');
+-- Pod koniec miesiąca → porządkujemy starą partycję
+REINDEX TABLE events_2025_02;
+CLUSTER events_2025_02 USING events_created_at_idx;
+```
+Zyskujemy zbalansowany minimalny indeks i dane skorelowane z indeksem wiec zapytania historyczne sa szybsze.
+Uwaga!!! CLUSTER blokuje tabelę wyłącznie do odczytu na czas działania, przepisuje całą tabelę (duże I/O), jest ciężką operacją. Dlatego w praktyce robi się to tylko na zamkniętych partycjach (archiwalnych), poza godzinami szczytu, albo w maintenance window.
+* **Partitioning for low cardinality** 
+
 
 #### When partitioning
 The PostgreSQL document “Table Partitioning”[371] has a rule of thumb based on the server instance memory and table size, about when to partition:
@@ -1350,3 +1372,55 @@ CREATE TABLE stock_4 PARTITION OF stock FOR VALUES WITH (modulus 5, remainder 4)
 
 ```
 
+#### partition-wise
+##### Partition-wise JOIN
+```
+events (created_at, user_id, ...)
+metrics (created_at, user_id, ...)
+```
+Obie partycjonowane RANGE po created_at w tych samych granicach.
+Partition-wise join zadziała, gdy obie tabele mają:
+* ten sam typ partycjonowania
+* te same granice partycji
+
+Przykład:
+```
+SELECT e.user_id, m.value
+FROM events e
+JOIN metrics m
+  ON e.user_id = m.user_id
+ AND e.created_at = m.created_at
+WHERE e.created_at >= '2025-01-01'
+  AND e.created_at < '2025-02-01';
+```
+Postgres może:
+* zjoinować events_2025_01 tylko z metrics_2025_01
+* zamiast robić jeden wielki join.
+Jeśli jedna tabela jest partycjonowana miesięcznie, druga tygodniowo, nie będzie partition-wise join.
+
+In query plan instead of the Append nodes coming first and then the join sitting on top of them, you will see that the join essentially moves underneath the Append nodes and runs multiple times. Further, Postgres may actually choose to use different join techniques between different partitions, depending on their size and their data distribution.
+
+It's important to note that in order to be able to use partition-wise join, the join condition needs to include all the partition keys.
+
+
+##### Agregacje partition-wise
+```
+SELECT date_trunc('month', created_at), COUNT(*)
+FROM events
+WHERE created_at >= '2024-01-01'
+GROUP BY 1;
+```
+Postgres może liczyć COUNT(*) osobno na każdej partycji, a potem tylko sumować wyniki.
+To działa najlepiej, gdy:
+* partycjonujesz po czasie,
+* a agregujesz też po czasie.
+
+##### Parameters https://www.postgresql.org/docs/15/runtime-config-query.html#GUC-ENABLE-PARTITION-PRUNING
+
+* enable_partition_pruning (on) -  Postgres planner is able to determine that certain partitions do not match those expressions, and so it can either during planning time or right at the start of execution time, eliminate particular partitions that are just not matched.
+* enable_partitionwise_join (off) - Postgres planner does to do joins between individual partitions
+* enable_partitionwise_aggregate(off) - Postgres planner do aggregates on individual partitions before they're grouped together in an Append node.
+
+Because this is expensive and uses significantly more CPU and memory during planning, the default is off. This applies to both of them.
+
+Planujac proces postgrs nie wie czy ta optymalizacja przyniesie korzysc bo planowanie sie wydluzy dlatego jest defaultowo wylaczone. Parametry mozna właczać na poziomie sesji
