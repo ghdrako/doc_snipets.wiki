@@ -1456,7 +1456,7 @@ Partition-wise join zadziała, gdy obie tabele mają:
 * ten sam typ partycjonowania
 * te same granice partycji
 
-
+https://www.postgresql.fastware.com/hs-fs/hubfs/Images/PI/img-pi-dgm-prf-prt-mec-join-partition-viewport-wide.png?width=624&name=img-pi-dgm-prf-prt-mec-join-partition-viewport-wide.png
 
 Przykład:
 ```
