@@ -10,9 +10,9 @@
 
 #### Partitioning uses cases
 * **Partitioning to manage retention** - Due to the MVCC model, massive deletion leads to bloat in the tables.Deleting complete partition will be fast and the tables will not be bloated.
-* **Partitioning to control index bloat** - na zakonczonej partycji moze wykonac reindex i jest optymalny. Ciagle zmiany w indeksie powoduja jego nieoptymalnosc chocisaz z kazda wersja indeks b-tree jest lepiej zoptymalizowany.
+* **Partitioning to control index bloat** - na zakończonej partycji można wykonać reindex i jest optymalny. Ciągłe zmiany w indeksie powodują jego nieoptymalnosc chociaż z każda wersja indeks b-tree jest lepiej zoptymalizowany.
 
-Scenariusz: logi / zamówienia / zdarzenia (dane rosnące w czasie) - gdzie wiekszosc zmian dotyczy najnowszych danych
+Scenariusz: logi / zamówienia / zdarzenia (dane rosnące w czasie) - gdzie większość zmian dotyczy najnowszych danych
 
 przyklad
 ```
