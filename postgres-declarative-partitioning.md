@@ -27,7 +27,8 @@ REINDEX TABLE events_2025_02;
 CLUSTER events_2025_02 USING events_created_at_idx;
 ```
 Zyskujemy zbalansowany minimalny indeks i dane skorelowane z indeksem wiec zapytania historyczne sa szybsze.
-Uwaga!!! CLUSTER blokuje tabelę wyłącznie do odczytu na czas działania, przepisuje całą tabelę (duże I/O), jest ciężką operacją. Dlatego w praktyce robi się to tylko na zamkniętych partycjach (archiwalnych), poza godzinami szczytu, albo w maintenance window.
+
+Uwaga!!! `CLUSTER` blokuje tabelę wyłącznie do odczytu na czas działania, przepisuje całą tabelę (duże I/O), jest ciężką operacją. Dlatego w praktyce robi się to tylko na zamkniętych partycjach (archiwalnych), poza godzinami szczytu, albo w maintenance window.
 * **Partitioning for low cardinality** 
 
 
