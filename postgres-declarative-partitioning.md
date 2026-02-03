@@ -20,7 +20,9 @@ przyklad
 
 CREATE TABLE events_2025_03 PARTITION OF events
 FOR VALUES FROM ('2025-03-01') TO ('2025-04-01');
+
 -- Pod koniec miesiąca → porządkujemy starą partycję
+
 REINDEX TABLE events_2025_02;
 CLUSTER events_2025_02 USING events_created_at_idx;
 ```
