@@ -1,3 +1,9 @@
+Wyswietl tylko katalogi
+```
+ls -d */
+ls -l | grep '^d' | less
+tree -d -L 1
+```
 Sortowanie po czasie
 ```
 ls -lt  # sorteby by time
