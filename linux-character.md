@@ -1,0 +1,1 @@
+file nazwa_pliku.txt  # verify coding page
