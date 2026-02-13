@@ -1,5 +1,8 @@
 * [gRPC](https://grpc.io)
 * https://kmcd.dev/posts/grpc-the-bad-parts/
+* https://kreya.app/blog/grpc-deep-dive/
+* https://kreya.app/blog/protocolbuffers-wire-format/
+* https://kreya.app/blog/protocolbuffers-wire-format-part-2/
 
 RPC google protocol using:
 * PROTO BUFFER - serialisation format to marshal/unmarshall
