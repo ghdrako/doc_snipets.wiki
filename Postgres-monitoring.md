@@ -1,6 +1,7 @@
 #### Monitoring tools
 * https://wiki.postgresql.org/wiki/Monitoring
 * https://dev.to/bolajiwahab/progress-reporting-in-postgresql-1i0d
+* https://github.com/mickamy/sql-tap
 
 Examle of tools:
 * pgBadger
