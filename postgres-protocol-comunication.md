@@ -2,6 +2,7 @@
 * https://ivdl.co.za/2024/03/02/pretending-to-be-postgresql-part-one-1/
 * https://internals-for-interns.com/posts/postgres-connections-and-communication/
 * https://www.postgresql.org/docs/current/protocol.html
+* https://github.com/mickamy/sql-tap
 
 PostgreSQL’s messaging protocol  say how long the data is in the data  itself.
 
