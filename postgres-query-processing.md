@@ -1,5 +1,6 @@
 * https://internals-for-interns.com/series/the-sql-query-roadtrip/
 * https://www.highgo.ca/2024/01/26/a-comprehensive-overview-of-postgresql-query-processing-stages/
+
 Stages:
 * Parse
 * Analyze
