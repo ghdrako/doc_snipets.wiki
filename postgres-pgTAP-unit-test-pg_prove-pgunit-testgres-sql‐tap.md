@@ -1,5 +1,6 @@
 * https://pgtap.org/documentation.html#canyourelate
 * https://github.com/theory/pgtap
+* https://github.com/mickamy/sql-tap
 
 unit tests are coded in SQL too.
 
