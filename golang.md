@@ -11,3 +11,6 @@
 * https://www.ardanlabs.com/blog/2017/05/language-mechanics-on-stacks-and-pointers.html
 #### Blogs
 * https://bitfieldconsulting.com/posts  - tutorials
+
+
+https://internals-for-interns.com/posts/the-go-linker/
