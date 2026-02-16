@@ -1,3 +1,5 @@
+* https://psql-tips.org/psql_tips_all.html
+
 #### Flagi
 * `-A` — unaligned output - brak ramek, wyrównywania i dodatkowych spacji
 ```
@@ -50,4 +52,15 @@ Wynik:
 ```
 1,Jan
 2,Anna
+```
+* \copy in a "here document"
+```
+#!/bin/bash
+
+psql -U username -h hostname -d database -p password -f - <<EOF
+\copy (SELECT data FROM table LIMIT 100) to "Users/name/Downloads" With CSV
+EOF
+```
+* Run PSQL command from bash script
+psql <database connection> -c \du -L output_of_du.txt
 ```
