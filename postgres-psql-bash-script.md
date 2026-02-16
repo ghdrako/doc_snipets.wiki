@@ -37,6 +37,15 @@ id|name
 USER_ID=$(psql -A -t -c "SELECT id FROM users WHERE email='a@b.com';")
 echo $USER_ID
 ```
+```
+count=$(sudo -u postgres psql << EOF
+SELECT COUNT(*) FROM (
+  SELECT datname FROM pg_catalog.pg_database 
+  WHERE lower(datname)=lower($DATABASE)
+)
+EOF
+)
+```
 * Pętla po wynikach zapytania
 ```
 psql -A -t -c "SELECT id FROM users;" | while read id
