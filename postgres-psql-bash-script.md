@@ -73,3 +73,16 @@ EOF
 * Run PSQL command from bash script
 psql <database connection> -c \du -L output_of_du.txt
 ```
+
+```
+export PGDATABASE="${database}"
+export PGHOST="${host}"
+export PGPORT="${port}"
+while read -r file_name
+do
+    psql -qAtX -1 -v "SCHEMA=${PGSCHEMA}" -v ON_ERROR_STOP=1 -f "${file_name}" || exit 1
+done < <(
+    printf '%s\n' migrations/*.sql |
+    sort -V
+)
+```
