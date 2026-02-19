@@ -122,3 +122,6 @@ To import from a Salesforce Bulk Export CSV (for example) into a postgres table 
 ``` INSERT INTO pgdb.accounts ( id, created_at, updated_at ) SELECT "Id", "CreatedDate"::TIMESTAMP, "UpdatedDate"::TIMESTAMP FROM read_csv('/path/to/file.csv') WHERE "Id" NOT IN (SELECT id FROM pgdb.accounts) ```
 
 The path can be in a cloud storage provider as well, which is really nice. You can do updates which join from the postgres db or the other CSV files (or a MySQL database) as well. The data transforms (casting to timestamp, uuid, etc.) have been super handy along with all the other SQL niceties that you get
+
+#### Visualize and share your data. All in SQL. Powered by DuckDB. 
+* https://github.com/taleshape-com/shaper
