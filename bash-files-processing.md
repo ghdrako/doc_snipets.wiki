@@ -114,6 +114,9 @@ hexdump -C binary_file.bin
 ```
 
 #### mapfile
+
+mapfile - „wczytaj stdout polecenia linia po linii do array”
+
 mapfile is also known as readarray, but they are the same command. Added in bash
 v4, mapfile reads a file into an array (list) and has options to read only -n count
 lines at a time, skip -s count lines, display a progress indicator (-c/-C), and more.
@@ -126,6 +129,14 @@ for node in ${nodes[@]}; do
 ssh $node 'echo -e "$HOSTNAME:\t$(uptime)"'
 done
 ```
-
-
+Lepsze niz 
+```
+FILES=$(...)
+for FILE in $FILES; do
+```
+bo nie ma word splitting (Bash dzieli po: space, tab, newline). Czyli pliki ze spacja w nazwie rozpadna sie na czesci.
+```
+for FILE in "${FILES[@]}"; do
+```
+Bash iteruje po elementach tablicy — bez rozbijania.
 
