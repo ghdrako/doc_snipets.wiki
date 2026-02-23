@@ -2,6 +2,8 @@
 * https://stackoverflow.com/questions/3800551/select-first-row-in-each-group-by-group/7630564#7630564
 
 
+`DISTINCT ON` grupuje wiersze według wyrazania,kolumny lub kolumn w nawiasie. Z tej grupy zostawia tylko jeden wiersz który uzna za pierwszy wedlug order by. Wszystkie kolumny w DISTINCT ON muszą być pierwsze w ORDER BY, a potem możesz dopisać dodatkowe kolumny do sortowania w grupie. DESC uzywamy do kreslenia czy chcemy pierwszy czy ostatni wiersz z dodatkowej kolumny lub kolumn po ktorych sortujemy.
+
 `DISTINCT ON` is a PostgreSQL extension of the standard, where only `DISTINCT` on the whole SELECT list is defined.
 
 `DISTINCT ON` clause can be used to return a distinct subset of rows based on the speciﬁed columns. This is 
