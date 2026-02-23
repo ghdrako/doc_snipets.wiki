@@ -5,6 +5,12 @@
 * https://www.postgresql.fastware.com/blog/inside-logical-replication-in-postgresql
 
 
+#### Node
+* Node = uczestnik replikacji (publisher lub subscriber).
+* Każdy node ma unikalną nazwę i DSN, żeby system wiedział, jak się łączyć.
+* Node pozwala zidentyfikować źródło i cel zmian w sieci replikacji.Uzywane w subskrypcji gdzie „Node node_subscriber subskrybuje zmiany od node’a node_publisher dla określonych tabel.”
+* Każdy node może mieć wiele subskrypcji i publikacji.Node pozwala tworzyć elastyczne topologie, np. jeden publisher → wielu subscriberów, lub kaskady.
+
 #### Subscription
 It defines the connection to another database and set of publications (one or more) to which it wants to subscribe.A subscriber node may have multiple subscriptions.  It is possible to define multiple subscriptions between a single publisher-subscriber pair.
 
