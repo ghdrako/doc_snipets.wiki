@@ -5,6 +5,23 @@ Resource
 * https://www.2ndquadrant.com/en/resources-old/pglogical/pglogical-docs/
 * https://wiki.postgresql.org/images/7/7b/Pglogical-tallinn-2016-petr-jelinek.pdf
 
+```
+SELECT * FROM pglogical.local_sync_status;
+r — ready ✅
+s — structure sync
+d — data sync (COPY trwa)
+i — initializing
+
+SELECT current_database();
+SELECT extname
+FROM pg_extension
+WHERE extname = 'pglogical';
+
+SELECT * FROM pglogical.show_subscription_status();
+SELECT * FROM pglogical.subscription;
+```
+
+
 
 
 ```
