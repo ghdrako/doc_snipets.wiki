@@ -6,6 +6,13 @@
 * PG documentation for [Logical Replication](https://www.postgresql.org/docs/current/logical-replication.html)
 * PG documentation for [CREATE PUBLICATION](https://www.postgresql.org/docs/current/sql-createpublication.html)
 
+
+### inicjalnie
+```
+pg_dump --schema-only
+```
+
+
 ### replicate_ddl_command()
 ```
 SELECT pglogical.replicate_ddl_command(
