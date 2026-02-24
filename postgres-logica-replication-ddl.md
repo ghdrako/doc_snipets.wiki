@@ -29,7 +29,7 @@ Znane problemy:
 * DDL zależne od danych
 * race conditions
 
-##### event trigger + tabela zmian
+### event trigger + tabela zmian
 ```
 DDL → event trigger → ddl_queue → logical replication → apply worker → EXECUTE
 ```
