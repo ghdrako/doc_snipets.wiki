@@ -1,3 +1,11 @@
+• wiki https://wiki.postgresql.org/wiki/Logical_replication_of_DDLs
+• pgsql-hackers thread - [Support logical replication of DDLs](https://www.postgresql.org/message-id/flat/CAAD30U%2BpVmfKwUKy8cbZOnUXyguJ-uBNejwD75Kyo%3DOjdQGJ9g%40mail.gmail.com)
+• pgsql-hackers thread - Deparsing utility commands
+• pgsql-hackers thread - Support logical replication of global object commands
+• pgsql-hackers thread - Initial schema sync for logical replication
+• PG documentation for Logical Replication
+• PG documentation for CREATE PUBLICATION
+
 ### replicate_ddl_command()
 ```
 SELECT pglogical.replicate_ddl_command(
