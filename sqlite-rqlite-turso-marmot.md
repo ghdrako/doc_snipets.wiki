@@ -119,3 +119,9 @@ Dzięki temu wiele aplikacji (czy “klientów”) może równocześnie pisać d
 * https://github.com/maxpert/marmot
 
 Marmot v2 is a leaderless, distributed SQLite replication system built on a gossip-based protocol with distributed transactions and eventual consistency.
+
+
+#### SQLCipher
+* SQLCipher is an open source extension to SQLite that provides transparent 256-bit AES encryption of database files.
+* https://github.com/sqlcipher
+* https://www.zetetic.net/sqlcipher/
