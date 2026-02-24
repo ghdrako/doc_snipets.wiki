@@ -1,10 +1,10 @@
-• wiki https://wiki.postgresql.org/wiki/Logical_replication_of_DDLs
-• pgsql-hackers thread - [Support logical replication of DDLs](https://www.postgresql.org/message-id/flat/CAAD30U%2BpVmfKwUKy8cbZOnUXyguJ-uBNejwD75Kyo%3DOjdQGJ9g%40mail.gmail.com)
-• pgsql-hackers thread - Deparsing utility commands
-• pgsql-hackers thread - Support logical replication of global object commands
-• pgsql-hackers thread - Initial schema sync for logical replication
-• PG documentation for Logical Replication
-• PG documentation for CREATE PUBLICATION
+* wiki https://wiki.postgresql.org/wiki/Logical_replication_of_DDLs
+* pgsql-hackers thread - [Support logical replication of DDLs](https://www.postgresql.org/message-id/flat/CAAD30U%2BpVmfKwUKy8cbZOnUXyguJ-uBNejwD75Kyo%3DOjdQGJ9g%40mail.gmail.com)
+* pgsql-hackers thread - [Deparsing utility commands](https://www.postgresql.org/message-id/flat/20150215044814.GL3391%40alvh.no-ip.org)
+* pgsql-hackers thread - [Support logical replication of global object commands](https://www.postgresql.org/message-id/flat/CAAD30UKD7YPEbYcs_L9PYLcLZjnxyqO%3DJF5_mnAwx7g_PtOi3A%40mail.gmail.com)
+* pgsql-hackers thread - [Initial schema sync for logical replication](https://www.postgresql.org/message-id/flat/db02e6773adb4dbcb5b9bb3803ebe340%40amazon.com)
+* PG documentation for [Logical Replication](https://www.postgresql.org/docs/current/logical-replication.html)
+* PG documentation for [CREATE PUBLICATION](https://www.postgresql.org/docs/current/sql-createpublication.html)
 
 ### replicate_ddl_command()
 ```
