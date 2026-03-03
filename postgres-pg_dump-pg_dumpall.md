@@ -266,3 +266,42 @@ pg_dump \
   --exclude-table-data='*' \
   --section=pre-data \
   -f schema_init.sql
+
+
+--section=pre-data
+
+W PostgreSQL sekcje dumpa to:
+
+* pre-data → CREATE TABLE (bez indeksów, bez FK)
+* data → INSERT-yq
+* post-data → indeksy, constrainty, FK, trigger
+
+Czyli --section=pre-data = tylko definicje tabel
+
+Czasem nawet w pre-data pojawią się constrainty typu CHECK.
+Wtedy możesz zrobić
+pg_dump \
+  -h localhost \
+  -U postgres \
+  -d moja_baza \
+  --table=public.tabela1 \
+  --table=public.tabela2 \
+  --schema-only \
+  --section=pre-data \
+  --no-owner \
+  --no-privileges \
+  | sed '/CONSTRAINT/d' \
+  > schema_init.sql
+
+
+pg_dump \
+  -U postgres \
+  -d moja_baza \
+  --table=public.tabela1 \
+  --table=public.tabela2 \
+  --schema-only \
+  --section=pre-data \
+  --no-owner \
+  --no-privileges \
+  --no-comments \
+  -f 00_schema_init.sql
