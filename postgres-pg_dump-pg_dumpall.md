@@ -249,3 +249,20 @@ Po utworzenu tabeli i pk na instancji pub mozna latwo taka sama strukture odtwor
 ```
 pg_dump -t table1 -s pub -p 5433 --schema-only | psql  -p 5434 sub
 ```
+
+#### Pg_dump dla replikacji logicznej inicjacjalne utworzenie schematu
+
+pg_dump \
+  -h localhost \
+  -U postgres \
+  -d moja_baza \
+  --schema=public \
+  --table=public.tabela1 \
+  --table=public.tabela2 \
+  --schema-only \
+  --no-owner \
+  --no-privileges \
+  --no-tablespaces \
+  --exclude-table-data='*' \
+  --section=pre-data \
+  -f schema_init.sql
