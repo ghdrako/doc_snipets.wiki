@@ -305,3 +305,13 @@ pg_dump \
   --no-privileges \
   --no-comments \
   -f 00_schema_init.sql
+
+
+
+--section=sectionname
+
+    Only dump the named section. The section name can be pre-data, data, or post-data. This option can be specified more than once to select multiple sections. The default is to dump all sections.
+
+ * The data section contains actual table data, large-object contents, sequence values, and statistics for tables, materialized views, and foreign tables.
+* Post-data items include definitions of indexes, triggers, rules, statistics for indexes, and constraints other than validated check and not-null constraints. 
+* Pre-data items include all other data definition items.
