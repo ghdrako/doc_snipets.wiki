@@ -315,3 +315,6 @@ pg_dump \
  * The data section contains actual table data, large-object contents, sequence values, and statistics for tables, materialized views, and foreign tables.
 * Post-data items include definitions of indexes, triggers, rules, statistics for indexes, and constraints other than validated check and not-null constraints. 
 * Pre-data items include all other data definition items.
+
+
+Jest jeszcze --schema-only trochę inaczej działka niż pre-data
