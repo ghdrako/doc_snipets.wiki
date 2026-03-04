@@ -318,3 +318,14 @@ pg_dump \
 
 
 Jest jeszcze --schema-only trochę inaczej działka niż pre-data
+
+-s
+--schema-only
+
+    Dump only the object definitions (schema), not data or statistics.
+
+    This option cannot be used with --data-only or --statistics-only. It is similar to, but for historical reasons not identical to, specifying --section=pre-data --section=post-data.
+
+    (Do not confuse this with the --schema option, which uses the word “schema” in a different meaning.)
+
+    To exclude table data for only a subset of tables in the database, see --exclude-table-data.
