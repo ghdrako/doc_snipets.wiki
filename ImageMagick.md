@@ -3,6 +3,8 @@
 * https://imagemagick.org/script/command-line-processing.php
 * http://www.fmwconcepts.com/imagemagick/index.php
 * https://im.snibgo.com/
+
+
 ```
 magick input.jpg -colorspace Gray -compose DivideSrc -normalize -sharpen 0x1 output.png
 ```
