@@ -204,6 +204,9 @@ tcpdump -i eth0 -X # w formacie HEX i ASCII
 ```
 #### Zapisywanie danych
 ```
+tcpdump -v -w out.pcap 'port 8080' # To write all packets on port 8080 to out.pcap (-v prints a live summary of how many packets have been captured)
+```
+```
 tcpdump -i [interface] -w [filename]
 tcpdump -i eth0 -w /tmp/nagranie.pcap
 tcpdump -i eth0 -s 64 -w /tmp/nagranie.pcap # możliwość jej późniejszej analizy np. w aplikacji [Wireshark](https://www.wireshark.org/)
