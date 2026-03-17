@@ -17,7 +17,38 @@ gsutil cp -r gs://[bucket1]/* gs://[bucket2]
 ```
 
 #### Google storage transfer
-https://cloud.google.com/storage-transfer/docs/cloud-storage-to-cloud-storage#gcloud-cli
+* https://cloud.google.com/storage-transfer/docs/cloud-storage-to-cloud-storage#gcloud-cli
+* https://docs.cloud.google.com/storage-transfer/docs/create-transfers
+* [google_storage_transfer_job](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_transfer_job)
+```
+resource "google_storage_transfer_job" "replication" {
+  description = "replicate bucket"
+
+  transfer_spec {
+    gcs_data_source {
+      bucket_name = "source-bucket"
+    }
+
+    gcs_data_sink {
+      bucket_name = "destination-bucket"
+    }
+  }
+
+  schedule {
+    schedule_start_date {
+      year  = 2026
+      month = 1
+      day   = 1
+    }
+  }
+
+  status = "ENABLED"
+}
+```
+
+
+
+
 
 #### RSync connent
 * https://cloud.google.com/storage/docs/gsutil/commands/rsync 
