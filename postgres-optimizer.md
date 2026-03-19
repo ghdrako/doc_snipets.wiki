@@ -8,13 +8,31 @@ Statystyki jakie wykorzystuje optimizator
 
 #### Disable nested loop
 * https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-ENABLE-NESTLOOP
-
-
+```
+-- dla sesji
+SET enable_nestedloop = off;
+```
+```
+-- dla zapytania
+BEGIN;
+SET LOCAL enable_nestedloop = off;
+-- Twoje zapytanie
+SELECT * FROM tabela1 JOIN tabela2 ON ...;
+COMMIT;
+```
+Trwale:
+```
+-- dla bazy
+ALTER DATABASE moja_baza SET enable_nestedloop = off;
+-- dla usera
+ALTER ROLE moj_uzytkownik SET enable_nestedloop = off;
+```
 #### Row estimation
 * https://postgres.fm/episodes/row-estimates
 
 ### default_statistics_target 
 * https://postgresqlco.nf/doc/en/param/default_statistics_target/
+
 Parametr kontroluje ilość danych statystycznych zbieranych przez system o tabelach i indeksach podczas analizy (czyli procesu gromadzenia danych statystycznych na potrzeby optymalizacji zapytań). Określa domyślną liczbę histogramów i próbki wartości, które PostgreSQL gromadzi dla każdej kolumny podczas wykonywania komendy `ANALYZE`. Wyższa wartość parametru może prowadzić do bardziej precyzyjnych planów zapytań, ale zwiększa czas analizy. Domyslna wartosc to 100 ale można ją ustawić w zakresie od 0 do 10 000. Dla kolumn o niejednolitym rozkladzie wartosc ta nalezy zwiekszyc.
 ```
 # SHOW default_statistics_target;
