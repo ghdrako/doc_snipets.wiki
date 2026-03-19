@@ -22,7 +22,10 @@ PostgreSQL oferuje cały zestaw przełączników (tzw. Planner Method Configurat
   * `random_page_cost` - Koszt odczytu strony w sposób losowy (indeks).	4.0 Na nowoczesnych dyskach SSD różnica między odczytem sekwencyjnym a losowym jest minimalna. Często zaleca się ustawienie tego parametru na 1.1 lub nawet 1.0, co zachęca Postgresa do częstszego korzystania z indeksów.
   * `cpu_tuple_cost` - Koszt procesora na przetworzenie jednego wiersza.	0.01
   * `effective_cache_size` - Informacja dla planisty, ile pamięci RAM (systemowej) jest dostępnej na cache danych.	4GB
-
+* Inne ważne parametry sterujące
+  * `geqo` (Genetic Query Optimizer): Jeśli łączysz bardzo dużo tabel (domyślnie 12 lub więcej), Postgres przestaje sprawdzać wszystkie kombinacje i przechodzi w tryb algorytmu genetycznego. Możesz to wyłączyć lub podnieść próg geqo_threshold.
+  * `jit` (Just-In-Time compilation): W wersji 12+ Postgres potrafi kompilować zapytania "w locie". Przy bardzo skomplikowanych zapytaniach analitycznych pomaga, ale przy krótkich (OLTP) narzut na kompilację może spowolnić zapytanie. Możesz go wyłączyć przez SET jit = off.
+  * `max_parallel_workers_per_gather`: Decyduje o tym, czy zapytanie zostanie wykonane równolegle (na wielu rdzeniach CPU). Ustawienie na 0 wyłącza równoległość.
 #### Disable nested loop
 * https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-ENABLE-NESTLOOP
 ```
