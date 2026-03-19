@@ -6,6 +6,23 @@ Statystyki jakie wykorzystuje optimizator
 * https://www.postgresql.org/docs/current/planner-stats.html
 
 
+#### Planner Method Configuration
+PostgreSQL oferuje cały zestaw przełączników (tzw. Planner Method Configuration), które pozwalają „nakierować” optymalizator na konkretną ścieżkę. Można je podzielić na trzy główne kategorie: 
+* metody dostępu, 
+  * `enable_seqscan` - skanowanie sekwencyjne (cała tabela po kolei). Jeśli to wyłączysz, Postgres będzie za wszelką cenę próbował użyć indeksu.
+  * `enable_indexscan`
+  * `enable_indexonlyscan`
+  * `enable_bitmapscan` - Skanowanie bitmapowe. Łączy zalety skanowania indeksowego i sekwencyjnego (czyta indeks, buduje bitmapę stron i czyta je w optymalnej kolejności).
+* algorytmy złączeń 
+  * `enable_nestedloop`
+  * `enable_hashjoin`
+  * `enable_mergejoin` 
+* parametry kosztowe.
+  * `seq_page_cost` - Koszt odczytu strony sekwencyjnie z dysku.	1.0
+  * `random_page_cost` - Koszt odczytu strony w sposób losowy (indeks).	4.0
+  * `cpu_tuple_cost` - Koszt procesora na przetworzenie jednego wiersza.	0.01
+  * `effective_cache_size` - Informacja dla planisty, ile pamięci RAM (systemowej) jest dostępnej na cache danych.	4GB
+
 #### Disable nested loop
 * https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-ENABLE-NESTLOOP
 ```
