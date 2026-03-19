@@ -5,6 +5,10 @@
 Statystyki jakie wykorzystuje optimizator
 * https://www.postgresql.org/docs/current/planner-stats.html
 
+Sprawdź czy różnica między `estimated rows` a `actual rows` w `EXPLAIN ANALYZE` jest duża. Jeśli tak – planista ma błędne dane.
+```
+ANALYZE nazwa_tabeli;
+```
 
 #### Planner Method Configuration
 PostgreSQL oferuje cały zestaw przełączników (tzw. Planner Method Configuration), które pozwalają „nakierować” optymalizator na konkretną ścieżkę. Można je podzielić na trzy główne kategorie: 
