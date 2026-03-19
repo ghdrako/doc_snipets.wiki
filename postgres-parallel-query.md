@@ -16,8 +16,12 @@ Warunki aby optymalizator uzyl parallel query
 * `max_parallel_workers_per_gather` - parameter must be greater then 0
 * `dynamic_shared_memory` - parameter must not be set to none
 * database must not be running in single-user mode
-
-
+* query must not write or lock rows
+* does not use a function marked `PARALLEL UNSAFE`(for example user defined functions)
+* Parallel plans must exceed `parallel_setup_cost` and `parallel_tuple_cost` parameters
+* parallel index scans only supported for B-tree indexes - czyli ineksy specjalizowane typu hash index nie beda uzywane
+* inner side of nested loop and merge join is nonparallel
+* hash join are parallel but each process create a copy of the hash table - wazne do rozwazenia gdy generujemy duze hash tables
 
 
 
