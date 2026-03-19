@@ -5,6 +5,9 @@
 * https://www.postgresql.org/message-id/CAJ2%2BuGUYptunbADng2ywqq_pKuKSFS8aTpoLiLJz-9-qhWqcSw%40mail.gmail.com
 
 #### MATERIALIZED and NOT MATERIALIZED
+* Non-materialized is default in Postgres12 and later
+
+
 If we want to perform a CTE that materializes a temporary resultset, we have to add the `materialized` keyword:
 ```
 with posts_author_1 as materialized  (
