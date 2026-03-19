@@ -1,3 +1,6 @@
+* https://github.com/ghdrako/doc_snipets/wiki/Postgresql-performance-parameters-tunning
+
+
 * https://github.com/postgres/postgres/blob/master/src/backend/optimizer/README
 * https://www.postgresql.org/docs/current/runtime-config-query.html#RUNTIME-CONFIG-QUERY
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-pg_hint_plan
