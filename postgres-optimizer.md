@@ -1,4 +1,5 @@
 * https://github.com/ghdrako/doc_snipets/wiki/Postgresql-performance-parameters-tunning
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-parallel
 
 
 * https://github.com/postgres/postgres/blob/master/src/backend/optimizer/README
