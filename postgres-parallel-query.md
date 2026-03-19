@@ -8,8 +8,18 @@ While parallel query can speed up query execution, it incurs some overhead:
 * exchanging data between worker processes and the backend requires inter-process communication via dynamic shared memory segments (DSM)
 
 The PostgreSQL optimizer takes this overhead into account by planning parallel query only expensive statements that process large tables or indexes. There are some additional limits to prevent parallel query from consuming too many resources:
+* `max_worker_processes`
 * [max_parallel_workers](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-MAX-PARALLEL-WORKERS) limits the number of parallel workers for the entire database cluster at any given time
 * [max_parallel_workers_per_gather](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-MAX-PARALLEL-WORKERS-PER-GATHER) limits the number of parallel workers that a single statement can use
+
+Warunki aby optymalizator uzyl parallel query
+* `max_parallel_workers_per_gather` - parameter must be greater then 0
+* `dynamic_shared_memory` - parameter must not be set to none
+* database must not be running in single-user mode
+
+
+
+
 
 If the pool defined by max_parallel_workers is exhausted, the query executor cannot start all the parallel processes that the optimizer planned.
 
