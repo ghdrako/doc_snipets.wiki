@@ -469,3 +469,9 @@ Once you have made sure that JIT is available, the following configuration param
 SET jit TO off;
 SET jit TO on;
 ```
+
+
+```
+ALTER ROLE user1 SET jit TO off; 
+ALTER ROLE user1 RESET jit; 
+```
