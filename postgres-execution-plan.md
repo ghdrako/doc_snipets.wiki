@@ -105,3 +105,18 @@ test=# SHOW geqo_threshold ;
 If your queries are so large that you start to reach this threshold, it certainly makes sense to play with this setting to see how plans are changed by the planner if you change those variables.As a general rule, however, I would suggest avoiding GEQO for as long as possible and trying to fix things first by attempting to somehow fix the join order by using the ``join_collapse_limit`` variable. Note that every query is different, so it certainly helps to experiment and gain more experience by learning how the planner behaves under different circumstances.
 
  The ``geqo_threshold`` configuration parameter specifies the maximum number of joins in a query for which the near-exhaustive search of the best join sequence is performed. If the number of tables exceeds the maximum, the joins order is determined by heuristics. Heuristics cut out parts of the plan space that are unlikely to contain optimal plans, reducing the number of plans examined by the optimization algorithm. While this feature helps the optimizer select an execution plan more quickly, it can also affect performance negatively: there is a risk that the best execution plan will be accidentally dropped before the cost comparison.
+
+### query plan cache
+PostgreSQL does not have a query plan cache. Every execution of a query produces a 
+new plan, unless you specifically prepare a query statement and reuse that plan for future 
+queries. 
+
+Każde zapytanie przechodzi przez optymalizator od zera.Zawsze otrzymujesz plan zoptymalizowany pod konkretne wartości parametrów. Brak problemów z "parameter sniffing" w takim wydaniu jak w SQL Serverze. SQL Server tworzy plan na podstawie pierwszego zestawu parametrów, jaki otrzyma. Jeśli pierwszy użytkownik zapytał o rzadkie dane (indeks jest OK), a drugi o ogromny zbiór danych (lepszy byłby skan tabeli), ten drugi użytkownik dostanie nieefektywny, "podglądnięty" plan, co może zamrozić serwer.
+
+Mimo braku globalnego cache’u, PostgreSQL pozwala na świadome „zamrożenie” planu za pomocą tzw. Prepared Statements.
+
+Jeśli wiesz, że będziesz wykonywał to samo zapytanie tysiące razy w tej samej sesji, możesz je „przygotować”:
+*  PREPARE – baza analizuje zapytanie.
+* EXECUTE – baza wykonuje je wielokrotnie, pomijając etap planowania.
+
+Ważna uwaga: W PostgreSQL ten cache jest lokalny dla danej sesji (połączenia). Gdy użytkownik się rozłącza, cache znika. SQL Server ma cache globalny dla wszystkich użytkowników.
