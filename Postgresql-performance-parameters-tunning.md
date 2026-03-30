@@ -394,6 +394,47 @@ The ``BEGIN`` and ``COMMIT`` commands wrap the ``LOCK`` and ``DELETE`` commands 
 Another reason to use a single transaction is that we can always roll back if anything goes wrong
 
 #### JIT
+JIT pozwala silnikowi bazy danych na kompilowanie fragmentów zapytania SQL bezpośrednio do kodu maszynowego (procesora) w trakcie jego wykonywania.
+
+Zamiast standardowego "interpretowania" planu zapytania krok po kroku, PostgreSQL używa biblioteki LLVM, aby stworzyć zoptymalizowany program dedykowany dla tego jednego, konkretnego zadania.
+
+Głównym celem JIT jest przyspieszenie zapytań obciążających procesor (CPU-bound). Skupia się na trzech obszarach:
+* Ewaluacja wyrażeń: Przyspiesza obliczenia w klauzulach WHERE, SELECT (np. operacje matematyczne, logiczne), które muszą być wykonane dla każdego wiersza.
+* Deformowanie krotek (Tuple deforming): Przyspiesza proces wyciągania konkretnych kolumn z surowego rekordu zapisanego na dysku do pamięci.
+* Inlining (Rozwijanie funkcji): Bezpośrednio wstawia kod małych funkcji (np. wbudowanych operatorów) w miejsce ich wywołania, eliminując narzut związany z "przeskakiwaniem" do innej części kodu.
+
+JIT błyszczy w scenariuszach typu OLAP (Analityka) oraz w hurtowniach danych.
+* Długo trwające zapytania: Jeśli zapytanie analizuje miliony wierszy i trwa kilka sekund lub minut.
+* Złożone obliczenia: Gdy masz dużo zagnieżdżonych funkcji matematycznych lub logicznych.
+* Agregacje i sortowanie: Operacje GROUP BY, SUM, AVG na ogromnych zbiorach danych zyskują najwięcej.
+* Wysoka powtarzalność operacji na wierszach: Im więcej wierszy przetwarza zapytanie, tym bardziej koszt "skompilowania" kodu zwraca się w czasie jego błyskawicznego wykonania.
+
+Natomiast nie nadaje sie sie do systemow OLTP:
+* Krótkie zapytania (milisekundy): Kompilacja JIT zajmuje czas (często od 10 do 50 ms). Jeśli Twoje zapytanie normalnie trwa 5 ms, a z włączonym JIT system spędzi dodatkowe 30 ms na kompilacji, to spowolniłeś bazę kilkukrotnie!
+* Wysokie obciążenie CPU: Proces kompilacji (LLVM) jest bardzo intensywny dla procesora. W systemach o dużym natężeniu ruchu (tysiące zapytań na sekundę) JIT może doprowadzić do 100% użycia CPU.
+* Błędy w starszych wersjach: W początkowych wersjach (PostgreSQL 11/12) JIT potrafił powodować wycieki pamięci w specyficznych sytuacjach.
+
+Parametr | Opis
+-- | --
+jit = on/off | Główny przełącznik.
+jit_above_cost | Próg kosztu, powyżej którego PG spróbuje użyć JIT (domyślnie 100,000).
+jit_optimize_above_cost | Próg dla drogich optymalizacji LLVM (domyślnie 500,000).
+jit_inline_above_cost | Próg dla wstawiania funkcji "in-line" (domyślnie 500,000).
+
+W EXPLAIN ANALYZE jeśli JIT został użyty, zobaczysz na samym dole raportu sekcję:
+```
+JIT:
+  Functions: 3
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.259 ms, Inlining 12.310 ms, Optimization 25.110 ms, Emission 18.210 ms, Total 56.889 ms
+```
+Total" – to czas dodany do wykonania zapytania na samą kompilację
+
+Rekomendacja
+* Dla aplikacji webowych (OLTP): Zostaw jit = on, ale upewnij się, że progi jit_above_cost są ustawione wysoko, aby JIT nie aktywował się dla prostych SELECT po kluczu głównym.
+* Dla raportowania/BI: Upewnij się, że JIT jest włączony i masz zainstalowane biblioteki LLVM na serwerze.
+
+
 when JIT compilation is enabled, PostgreSQL will check your query, and if it happens to be time-consuming enough, highly optimized code for your query will be created on the fly (just-in-time).
 
 * Configuring JIT
