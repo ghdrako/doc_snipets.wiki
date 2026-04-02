@@ -34,6 +34,10 @@ CREATE EXTENSION IF NOT EXIST pg_cron;
 ```
 ### Using
 ```
+-- ANALYZE every Sunday at 2:00am (GMT) in a database other  -- than the one pg_cron is installed in 
+SELECT cron.schedule_in_database('daily-analyze', '0 2 * * 0', 'ANALYZE', 'database_a');
+```
+```
 -- Execute cleaning data custom function on Sunday at 3:00 AM GMT
 SELECT cron.schedule(‘0 3 * * 7’, $$SELECT f_clean_data()$$);
 schedule
