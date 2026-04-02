@@ -1,5 +1,7 @@
 * https://www.postgresql.org/docs/current/sql-creatematerializedview.html#:~:text=parameters
 
+To create a materialized view, a role must have USAGE and CREATE privileges on the schema.
+
 ```
 create materialized view transcripts as
     select
