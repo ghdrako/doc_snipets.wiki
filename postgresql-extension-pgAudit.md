@@ -5,6 +5,29 @@
 * https://severalnines.com/blog/how-to-audit-postgresql-database/
 * https://www.postgresql.org/docs/15/runtime-config-logging.html#RUNTIME-CONFIG-SEVERITY-LEVELS
 * https://git.postgresql.org/gitweb/?p=postgresql.git;a=commitdiff;h=e5f1a4f1e350f1e72531d032eaa9095ba5baeb51
+```sql
+CREATE EXTENSION pgaudit;
+CREATE ROLE auditor;
+ALTER SYSTEM SET pgaudit.role = 'auditor';
+-- log all ddl operations on all objects
+ALTER SYSTEM SET audit.pgaudit.log ='ddl';
+-- use object-level auditing for DML on product related tables
+GRANT INSERT, UPDATE, DELETE
+ON
+        product.product,
+        product.brand,
+        product.category,
+        product.product_variant,
+        product.product_variant_price
+TO auditor;
+-- pgAudit does not support object-level auditing for functions or procedures-- audit all function and procedure calls for this database
+ALTER DATABASE SET audit.pgaudit.log ='function';
+```
+
+pgAudit has two drawbacks:
+* Object-level logging is not available in pgAudit for functions and procedures, so we use general audit logging for all executable components instead
+* pgAudit writes audit information to the PostgreSQL log file rather than to a separate
+
 
 
 ###  Settings
