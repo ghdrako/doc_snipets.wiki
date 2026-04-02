@@ -9,7 +9,7 @@
 Simple `log_statement =all`  log every query and DDL statement, seriously impacting performance consuming enormous amounts of disk space, and providing a completely unusable amount of information.
 
 Recomedation:
-* For lightweight visibility into schema changes, log_statement = 'ddl' can be sufficient
+* For lightweight visibility into schema changes, `log_statement = 'ddl'` can be sufficient
 * When you need audit-grade, business-relevant tracking, use the PostgreSQL extension pgAudit selectively, scoping it to the actions and objects that matter
 
 
