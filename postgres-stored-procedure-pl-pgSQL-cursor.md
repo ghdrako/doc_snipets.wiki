@@ -46,3 +46,5 @@ DECLARE
 COMMIT; 
 ```
 This will pull 15 rows in a batch out of the cursor.
+
+Cursors within PostgreSQL and PL/pgSQL have some utility but are infrequently used. 
