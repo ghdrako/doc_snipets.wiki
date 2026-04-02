@@ -5,6 +5,15 @@
 * https://severalnines.com/blog/how-to-audit-postgresql-database/
 * https://www.postgresql.org/docs/15/runtime-config-logging.html#RUNTIME-CONFIG-SEVERITY-LEVELS
 * https://git.postgresql.org/gitweb/?p=postgresql.git;a=commitdiff;h=e5f1a4f1e350f1e72531d032eaa9095ba5baeb51
+
+Simple `log_statement =all`  log every query and DDL statement, seriously impacting performance consuming enormous amounts of disk space, and providing a completely unusable amount of information.
+
+Recomedation:
+* For lightweight visibility into schema changes, log_statement = 'ddl' can be sufficient
+* When you need audit-grade, business-relevant tracking, use the PostgreSQL extension pgAudit selectively, scoping it to the actions and objects that matter
+
+
+
 ```sql
 CREATE EXTENSION pgaudit;
 CREATE ROLE auditor;
