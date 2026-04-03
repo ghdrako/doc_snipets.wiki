@@ -524,6 +524,38 @@ ERROR:  permission denied for relation t_useful
 
 ### Configuring default privileges
 * https://www.cybertec-postgresql.com/en/postgresql-alter-default-privileges-permissions-explained/
+Rather than manage privileges object by object, PostgreSQL provides a mechanism, called 
+DEFAULT PRIVILEGES, to apply the desired privileges to objects as they are created. 
+Default privileges are created and managed by each role that will create objects. 
+Because we know that the role that creates an object is the initial owner, PostgreSQL will 
+look to see if that role has any default privilege rules which need to be applied to the 
+object for other roles as it is created. This means that individual GRANT statements can be 
+created ahead of time to ensure that each role receives proper access to the object. 
+
+```
+/* 
+* For every table this role creates, apply these privileges 
+* to other roles as specified 
+*/ 
+ALTER DEFAULT PRIVILEGES IN SCHEMA app_schema 
+GRANT SELECT ON TABLES TO app_users; 
+ALTER DEFAULT PRIVILEGES IN SCHEMA app_schema 
+GRANT INSERT,UPDATE,DELETE ON TABLES TO app_developers; 
+/* 
+* Create a table without manual GRANT statements and the 
+* roles specified above will still have the appropriate access 
+*/
+CREATE TABLE app_schema.states ( 
+state_id integer DEFAULT AS IDENTITY NOT NULL, 
+name text NOT NULL, 
+abbreviation text NOT NULL, 
+last_update timestamp with time zone DEFAULT now() NOT NULL 
+); 
+```
+After creation, this table will allow members of app_users to select data, and 
+members of app_developers to insert and modify data without manually executing 
+additional grants.
+
 ``ALTER DEFAULT PRIVILEGES`` clause to give users an option to make PostgreSQL automatically set the desired permissions as soon as an object comes into existence. It is now impossible to simply forget to set those rights.
 ```
 postgres=# \h ALTER DEFAULT PRIVILEGES
