@@ -162,6 +162,11 @@ ALTER ROLE tenant_3_admin SET search_path TO tenant_3, public;
 ALTER ROLE power_bi_user SET statement_timeout TO '1min';
 ALTER ROLE power_user SET work_mem = '128MB';
 ```
+Globalne ustawienie jest work_mem='4MB'. Jeśli chcesz, aby użytkownik power_user ponownie korzystał z globalnych ustawień serwera zdefiniowanych w postgresql.conf, używasz komendy RESET:
+```
+ALTER ROLE power_user RESET work_mem;
+```
+
 These settings are stored in the `pg_db_role_setting` system catalog. They persist through restarts and upgrades.
 ```
 SELECT r.rolname, s.setconfig 
