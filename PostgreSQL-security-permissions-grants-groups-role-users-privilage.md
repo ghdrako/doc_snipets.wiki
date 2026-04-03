@@ -881,6 +881,14 @@ SELECT rolname FROM pg_roles;
 
 ```
 ### Predefined roles
+
+
+
+ Be aware that predefined roles are applied at the cluster level. This means that when the predefined role provides access to database-level functionality, it is granted across all databases in the cluster. For instance, we could grant membership into the pg_read_all_data predefined role to allow read-only access to all data.  However, this access would apply to any database that the role has access to. Therefore, to limit data access, we would want to revoke the USAGE permission to databases that the role should not be able to query. 
+
+Granting membership into any role with sweeping database privileges needs to be done with great care. In the case of pg_read_all_data and g_write_all_data, all other privileges currently granted or revoked for tables, views, and sequences are ignored. That may be perfectly acceptable for the assigned role, but it still requires an understanding of how the role will be used. 
+
+
 Role | Description
 ---- | ----
 pg_read_all_stats | Allows reading statistical information.
