@@ -551,10 +551,32 @@ name text NOT NULL,
 abbreviation text NOT NULL, 
 last_update timestamp with time zone DEFAULT now() NOT NULL 
 ); 
+
+/* 
+* Modify a previously created default privilege 
+*/ 
+ALTER DEFAULT PRIVILEGES IN SCHEMA app_schema 
+REVOKE DELETE ON TABLES FROM app_developers; 
+/* 
+* Remove the EXECUTE privilege on new functions for PUBLIC 
+*/ 
+ALTER DEFAULT PRIVILEGES FOR ROLE app_sr_dev  
+REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
 ```
 After creation, this table will allow members of app_users to select data, and 
 members of app_developers to insert and modify data without manually executing 
 additional grants.
+
+Using default privileges streamlines object privilege management and helps to ensure 
+each role can use and access the required schema, data, functions, etc. However, default 
+privileges are only applied based on the role that creates the object. If multiple roles can 
+create schemas, tables, and more, each of them needs to create the correct set of default 
+privileges to ensure proper access to all other roles. Even then, only the owner of each 
+object can modify it, which might lead to more frustration down the road. So best practice is
+to create one group role that is used to create all 
+database objects, and with that role, create and maintain all default privileges for other 
+roles. This will ensure privileges are applied consistently over the life of the application.
+
 
 ``ALTER DEFAULT PRIVILEGES`` clause to give users an option to make PostgreSQL automatically set the desired permissions as soon as an object comes into existence. It is now impossible to simply forget to set those rights.
 ```
