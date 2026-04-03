@@ -140,6 +140,36 @@ VALID UNTIL '2030-12-25 23:59:59';
 ```
 
 * Chane user settings
+
+ It’s also possible to ALTER roles and set PostgreSQL configuration settings that will 
+be automatically applied for that role every time it connects. Almost any setting that isn’t 
+reserved for superusers and can be configured using the SET command directly in SQL, 
+can be applied to the role.
+
+This could be useful for increasing the work_mem settings for a nightly reporting user, for 
+instance, or to turn off a setting like Just-in-time (JIT) plan compilation. 
+```
+ALTER ROLE user1 SET jit TO off;
+``` 
+To reset the configuration setting for the role, use the RESET command while altering the 
+role. 
+```
+ALTER ROLE user1 RESET jit;
+```
+By pinning configurations to a role, you ensure that even if a developer or a script forgets to run a SET command, the database environment is already tuned for their specific workload.
+```
+ALTER ROLE tenant_3_admin SET search_path TO tenant_3, public;
+ALTER ROLE power_bi_user SET statement_timeout TO '1min';
+ALTER ROLE power_user SET work_mem = '128MB';
+```
+These settings are stored in the `pg_db_role_setting` system catalog. They persist through restarts and upgrades.
+```
+SELECT r.rolname, s.setconfig 
+FROM pg_db_role_setting s 
+JOIN pg_roles r ON s.setrole = r.oid;
+```
+
+
 ```
 ALTER ROLE { role_specification | ALL } 
      [ IN DATABASE database_name ] 
