@@ -53,6 +53,17 @@ While ``EXPLAIN`` can only estimate the costs of a node, the ``EXPLAIN ANALYZE``
 EXPLAIN ANALYZE SELECT * FROM posts;
 ```
 
+Adding more options require paranthesis:
+```
+EXPLAIN (ANALYZE, BUFFERS) 
+SELECT * FROM film 
+WHERE release_date > '2023-10-01'::date;
+```
+
+Using the ANALYZE or VERBOSE options without any others does not require parenthesis. However, adding more options to EXPLAIN ANALYZE requires that all 
+options be contained in parentheses. 
+
+
 ``EXPLAIN ANALYZE`` can also be invoked by passing ANALYZE as an option to EXPLAIN, as follows:
 ```
 EXPLAIN ( ANALYZE ) SELECT * FROM categories ORDER BY title DESC;
