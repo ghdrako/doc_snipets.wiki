@@ -1,5 +1,44 @@
 * https://www.postgresql.org/docs/current/sql-creatematerializedview.html#:~:text=parameters
 
+
+* https://github.com/sraoss/pg_ivm
+* https://github.com/CrunchyData/pg_incremental
+  * https://www.crunchydata.com/blog/pg_incremental-incremental-data-processing-in-postgres
+pg_ivm (PostgreSQL Incremental View Maintenance), an extension that transforms materialized views into self-updating, always-fresh data structures that update instantly as your base data changes.
+* Triggers automatically capture changes in base tables
+* Delta calculations compute only the impact of those changes
+* Incremental updates apply minimal modifications to the view
+* Real-time synchronization happens transparently
+```
+-- Create a real-time analytics view
+SELECT pgivm.create_immv(
+  'category_sales_summary',
+  $$
+    SELECT
+      p.category,
+      COUNT(*) AS num_orders,
+      SUM(o.quantity) AS total_quantity,
+      SUM(o.quantity * p.price) AS total_revenue
+    FROM orders o
+    JOIN products p ON o.product_id = p.product_id
+    GROUP BY p.category
+  $$
+);
+
+-- View the automatically created triggers
+SELECT tgname, tgrelid::regclass::text AS table_name
+FROM pg_trigger
+WHERE tgname ILIKE '%ivm%';
+```
+
+### Materialized view
+
+
+
+
+
+
+
 To create a materialized view, a role must have USAGE and CREATE privileges on the schema.
 
 ```
