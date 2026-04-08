@@ -21,6 +21,16 @@
 
 * https://pganalyze.com/docs/explain
 
+
+
+#### work_mem
+* EXPLAIN (ANALYZE, BUFFERS) 
+* Sort Method: external merge  Disk: 13896kB 
+* external merge disk means that work_mem is too small
+* `SET work_mem = '28MB'; `
+
+
+
 #### Fast Row Count Estimates
 ```
 EXPLAIN SELECT * FROM movies WHERE rating = 'NC-17' AND price < 4.99;
