@@ -53,9 +53,24 @@ thereby enhancing overall database performance.
 
 Another scenario involves changing a storage parameter for an index. For
 example, increasing the fill factor of an index to reduce fragmentation and
-boost performance. In such cases, the REINDEX command rebuilds the index
+boost performance. In such cases, the `REINDEX` command rebuilds the index
 with the new storage parameter, ensuring it is optimized for the current
 database configuration.
+
+#### Modify the fill factor for an index 
+```
+-- set an index fill factor on creation 
+-- use a lower value for indexes that will have lots of random 
+-- entries over time. User a value close to or at 100 for indexed 
+-- columns that will not change in the future 
+CREATE INDEX rental_inventory_id_idx ON rental (inventory_id) WITH 
+(fillfactor = 75); -- set an index fill factor at a later time 
+ALTER INDEX rental_inventory_id_idx SET (fillfactor = 95); 
+REINDEX INDEX rental_inventory_id_idx; 
+```
+
+
+
 
 * Recreate a single index:`REINDEX INDEX index_name;`
 * Recreate all indexes in a table:`REINDEX TABLE table_name;`
