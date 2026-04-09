@@ -30,8 +30,15 @@
 SELECT relname, n_live_tup, n_dead_tup
 FROM pg_stat_user_tables
 WHERE n_dead_tup > 0;
+
+SELECT n_live_tup live_tupes, n_dead_tup dead_tuples, 
+round((n_dead_tup::numeric/n_live_tup)*100,2) percent_dead_tuples 
+FROM pg_stat_user_tables WHERE relname='rental';
+
 ```
-* `pgstattuple extension`: This extension provides detailed information about table bloat.
+* `pgstattuple extension`: This extension provides detailed information about table bloat, which includes how much free space is currently available in the table. 
+
+Note that using pgstattuple requires scanning the entire table, which can cause a significant load, but also provides more accurate information.
 ```
 CREATE EXTENSION pgstattuple;
 SELECT * FROM pgstattuple('your_table_name');
