@@ -9,6 +9,14 @@
 Cloud SQL automatically creates a VPC peering, so any attempts to login from another peered VPC will not work.
 Cloud SQL is running on VM in Google Managed Enviroment (VPC itd)
 
+```
+gcloud sql instances create mytestpostgresqldb \
+ --database-version=POSTGRES_16 \
+ --region=us-central1-c \
+ --zone=zonal \
+ --tier=db-perf-optimized-N-4 
+```
+
 ### Access Pattern https://www.youtube.com/watch?v=E4dbrWl-liA
 #### public ip (connectin from inside or outside google)
 Any client making connection to CloudSQL instance hosted with a public ip must be allowed  listed throug the use authorized network. By default the allow list is empty and nothing to make connection to CloudSQL instance.
