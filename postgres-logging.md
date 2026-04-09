@@ -1,3 +1,5 @@
+* https://www.postgresql.org/docs/current/runtime-config-logging.html
+
 By default, all errors in PostgreSQL go to the stderr stream. To start to log the errors to a file, you have to reconfigure PostgreSQL. 
 * Turning on logging 
 ```
