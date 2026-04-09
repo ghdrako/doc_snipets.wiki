@@ -1,3 +1,6 @@
+
+* https://github.com/ghdrako/doc_snipets/wiki/postgres-logging
+
 #### Monitoring tools
 * https://wiki.postgresql.org/wiki/Monitoring
 * https://dev.to/bolajiwahab/progress-reporting-in-postgresql-1i0d
