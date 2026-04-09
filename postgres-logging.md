@@ -199,9 +199,18 @@ To can change the log level of PostgreSQL using the ``log_min_error_statement`` 
 * **NOTICE**: Offers useful information to users like identifier truncation
 * **WARNING**: Delivers warnings of likely problems
 * **ERROR**: Registers errors, including those that cause any command to abort
-* **LOG**: Logs data like checkpoint activity, which can be useful for the administrator
-* **FATAL**: Occurs for errors that caused the current running session to abort
-* **PANIC**: Occurs for errors that cause all database sessions to abort
+* **LOG**: Logs data like checkpoint activity, which can be useful for the administrator  like the startup & recovery data
+* **FATAL**: Occurs for errors that caused the current running session to abort. Occurs when a session, not just a command, has been aborted.
+* **PANIC**: Occurs for errors that cause all database sessions to abort. Occurs when the entire instance, including all database sessions, has been 
+aborted. Appropriately named. 
+
+You can change this in the configuration, setting it higher, or lower, to capture less, or 
+more, information.  
+In addition to errors and warnings, you can also use the log to capture long running 
+statements. This is not enabled by default. However, you can again change the 
+configuration to add this information to your log file output. 
+Finally, you can configure more directly what is logged in terms of the verbosity and 
+detail that goes into the logs.  
 
 ### Default setting
 
