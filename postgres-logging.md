@@ -1,3 +1,40 @@
+By default, all errors in PostgreSQL go to the stderr stream. To start to log the errors to a file, you have to reconfigure PostgreSQL. 
+* Turning on logging 
+```
+logging_collector = on 
+```
+You should be able to find that setting under the REPORTING AND LOGGING section 
+of the postgresql.conf. It will be set to the default, off. You can uncomment and change it 
+to on, or simply add a new line. Once done and saved, you will have to restart the 
+PostgreSQL service. 
+When that is complete, you can validate that the logging collector is running by using 
+the SQL code
+*  Validate the logging collector is running 
+```
+SHOW logging_collector; 
+```
+You can control where the log files are kept and their naming standards by making 
+changes to the configuration file
+* Finding out where the log files are kept 
+```
+SHOW log_directory;
+```
+The path shown will be relative to your data directory for PostgreSQL. The default 
+value: log
+
+You can also see the current log file name, making it easy to track down where the 
+current logs are going
+* Retreiving the current log file name 
+```
+SELECT pg_current_logfile(); 
+```
+The output here will include the path relative to the data directory
+By default, the files are named using the date and time when they were created.The logs 
+will automatically rotate based on time or file size, starting a new log file when either 
+threshold is reached. 
+
+
+
 PostgreSQL provides several configuration parameters for logging that can aid in maintaining the database. These parameters include:
 * `log_statement` : Controls the types of queries logged into log files. Options include `none , ddl , mod , and all`. DDL queries involve creating, altering, or dropping tables, while MOD queries pertain to inserting, updating, deleting, truncating, and similar operations on a table.
 * `logging_collector` : Captures all log messages sent to the standard error logger and redirects them to a log file. This ensures that all log messages are recorded, even those not appearing in the syslog.
@@ -22,7 +59,7 @@ ALTER SYSTEM SET log_rotation_age = '1d';
 SELECT pg_reload_conf(); -- if change postgresql.conf
 ```
 
-
+While the default is through stderr, you can add or change the output to: 
 
 ``log_destination``  can assume one or more of the following values:
 * ``stderr`` means the cluster logs will be sent to the standard error of the postmaster process, which commonly means they will appear on the console from which the cluster has been started.
