@@ -26,3 +26,6 @@ Typowe problemy z DDF
   * MAXDBAT (aktywne wątki)
   * CONDBAT (połączenia)
 *  efekt: nowe zapytania odrzucane → SQL1224N
+```
+DBD::DB2::st fetchrow_arrayref failed: [IBM][CLI Driver] SQL1224N  The database manager is not able to accept new requests, has terminated all requests in progress, or has terminated the specified request because of an error or a forced interrupt.  SQLSTATE=55032
+```
