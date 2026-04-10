@@ -310,7 +310,7 @@ Obszar | Oracle | PostgreSQL
 Relacja user–schema | 1:1 – użytkownik = schema (tworząc user, tworzysz schema) | Brak powiązania – user i schema są niezależne
 Tworzenie schematu | Automatyczne przy CREATE USER | Jawne: CREATE SCHEMA
 Czym jest schema | Również „namespace”, ale powiązany z userem | Czysty namespace (kontener obiektów)
-Właściciel obiektów | Zawsze user odpowiadający schematowi | Niezależny od schematu (owner ≠ schema) 
+Właściciel obiektów | Zawsze user odpowiadający schematowi No matter who created a schema object, its owner is determined by the object's schema.| Niezależny od schematu (owner ≠ schema) 
 Uprawnienia | Brak uprawnień per schema (głównie systemowe typu ANY) | USAGE + CREATE na schema 
 Dostęp bez nazwy schematu | current_schema + synonimy | search_path (lista schematów) 
 Domyślna przestrzeń nazw | Schema = user | "$user" + public
@@ -318,4 +318,3 @@ Synonimy | Tak (public/private synonyms) | Nie (zastępuje to search_path)
 System schemas | Bardzo dużo (SYS, etc.) | pg_catalog, information_schema itd.
 Model koncepcyjny | „Schema = użytkownik + obiekty” | „Schema = folder / namespace”
 namespace | tables and views share a namespace, but constraints, indexes (which the standard doesn't know) and sequences live in different namespaces. That means that a table, a sequence and an index in the same schema can have the same name.| all schema objects that have columns (“relations”) share the same namespace: tables (including foreign and partitioned tables), indexes, sequences, views, materialized views and composite data types. In principle, constraints have a different namespace, but all constraints that are backed by indexes (primary key, unique and exclusion constraints) always have the same name as their backing index. That means that these constraints effectively share the namespace of the relations.PostgreSQL doesn't follow the SQL standard in this respect
-[1]: https://www.cybertec-postgresql.com/en/schema-postgresql-oracle-difference/?utm_source=chatgpt.com "Schema in PostgreSQL and Oracle: a comparison | CYBERTEC PostgreSQL | Services & Support"
