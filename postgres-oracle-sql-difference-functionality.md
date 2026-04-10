@@ -300,3 +300,22 @@ po tym
 ```
 INSERT INTO t VALUES ('ąęśćżź'); -- dziala
 ```
+
+#### Schema
+
+<html><body>
+
+Obszar | Oracle | PostgreSQL
+-- | -- | --
+Relacja user–schema | 1:1 – użytkownik = schema (tworząc user, tworzysz schema) (CYBERTEC PostgreSQL \| Services & Support) | Brak powiązania – user i schema są niezależne (CYBERTEC PostgreSQL \| Services & Support)
+Tworzenie schematu | Automatyczne przy CREATE USER | Jawne: CREATE SCHEMA
+Czym jest schema | Również „namespace”, ale powiązany z userem | Czysty namespace (kontener obiektów)
+Właściciel obiektów | Zawsze user odpowiadający schematowi | Niezależny od schematu (owner ≠ schema) (CYBERTEC PostgreSQL \| Services & Support)
+Uprawnienia | Brak uprawnień per schema (głównie systemowe typu ANY) | USAGE + CREATE na schema (CYBERTEC PostgreSQL \| Services & Support)
+Dostęp bez nazwy schematu | current_schema + synonimy | search_path (lista schematów) (CYBERTEC PostgreSQL \| Services & Support)
+Domyślna przestrzeń nazw | Schema = user | "$user" + public
+Synonimy | Tak (public/private synonyms) | Nie (zastępuje to search_path)
+System schemas | Bardzo dużo (SYS, etc.) | pg_catalog, information_schema itd.
+Model koncepcyjny | „Schema = użytkownik + obiekty” | „Schema = folder / namespace”
+
+[1]: https://www.cybertec-postgresql.com/en/schema-postgresql-oracle-difference/?utm_source=chatgpt.com "Schema in PostgreSQL and Oracle: a comparison | CYBERTEC PostgreSQL | Services & Support"
