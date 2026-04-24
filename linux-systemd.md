@@ -468,6 +468,16 @@ sudo journalctl -u new-style-daemon --lines 5
 
 Najczesciej uzywane: `journalctl -xeu nazwa-usługi.service` (Skok na koniec + Wyjaśnienia + Konkretna jednostka).
 
+##### Journald ma mechanizm rotowania i zarządzania miejscem wbudowany w siebie nie potrzebuje logrotate
+* `journalctl --disk-usage` - Sprawdzenie, ile miejsca zajmują logi
+* Czyszczenie do rozmiaru `sudo journalctl --vacuum-size=500M` 
+* Czyszczenie do maksymalnego wieku wpisu `sudo journalctl --vacuum-time=2weeks`
+* domyslny limit - Nigdy nie zajmie więcej niż 10% całkowitej pojemności partycji, na której leżą logi (zazwyczaj /var/log/journal/). Mozna zmienic
+
+journald może działać w dwóch trybach, sterowanych opcją Storage= w pliku konfiguracyjnym:
+* Storage=volatile – logi są trzymane w całości w pamięci RAM (w katalogu /run/log/journal/). Działa to błyskawicznie, nie zużywa dysku (świetne dla kart SD w Raspberry Pi!), ale po restarcie systemu wszystkie logi znikają.
+* Storage=persistent – logi są zapisywane fizycznie na dysku w /var/log/journal/ i przetrwają restart maszyny. Zazwyczaj jest to tryb domyślny na dużych serwerach.
+
 
 #### Path
 Example service that will have the purpose of monitoring whether a given file is being modified.
