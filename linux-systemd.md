@@ -129,6 +129,10 @@ systemctl kill -s SIGKILL SERVICE.service # Kill SERVICE (all processes) with SI
 ```
 
 #### Run levels
+W starym systemie SysVinit istniały tzw. "runlevele" (zazwyczaj od 0 do 6), określające stan systemu (np. 3 - tryb tekstowy z siecią, 5 - tryb graficzny). W systemd zastąpiono je jednostkami .target.
+Są to grupy celów, które system musi osiągnąć. Na przykład graphical.target wymaga wcześniej osiągnięcia multi-user.target, który z kolei wymaga network.target. Pozwala to na bardzo płynne i równoległe uruchamianie usług podczas startu komputera.
+
+
 Action | Command
 -- | --
 Go to single user mode | systemctl rescue
