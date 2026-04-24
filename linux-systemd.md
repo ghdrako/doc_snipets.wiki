@@ -449,7 +449,7 @@ The journal is systemd's logging facility. All messages that a daemon prints to 
 ```
 sudo journalctl -u new-style-daemon
 ```
-* ``-f`` follow
+* ``-f`` follow - Działa jak `tail -f`. Zawiesza terminal i wyświetla nowe logi na żywo, w momencie ich powstawania. Idealne, gdy uruchamiasz usługę i chcesz patrzeć, co się dzieje.
 ```
 sudo journalctl -u new-style-daemon -f
 ```
@@ -463,6 +463,11 @@ sudo journalctl -u new-style-daemon \
 ```
 sudo journalctl -u new-style-daemon --lines 5
 ```
+* `-e` (End): Zamiast pokazywać logi od początku istnienia systemu (co wymaga żmudnego przewijania), od razu przeskakuje na sam dół, do najnowszych wpisów.
+* `-x` (Catalog): Systemd posiada wbudowany "katalog błędów". Jeśli dodasz tę flagę, journalctl pod niektórymi błędami wyświetli dodatkowy, tekstowy akapit z ludzkim wyjaśnieniem, co ten błąd zazwyczaj oznacza i jak go naprawić.
+
+Najczesciej uzywane: `journalctl -xeu nazwa-usługi.service` (Skok na koniec + Wyjaśnienia + Konkretna jednostka).
+
 
 #### Path
 Example service that will have the purpose of monitoring whether a given file is being modified.
