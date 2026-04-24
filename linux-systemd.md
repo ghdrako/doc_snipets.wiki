@@ -588,7 +588,14 @@ Najważniejsze dyrektywy:
 Ta sekcja określa, co ma się stać, gdy wpiszesz komendę systemctl enable (czyli "uruchamiaj automatycznie przy starcie systemu") lub systemctl disable. Jeśli plik nie ma tej sekcji, nie da się go "włączyć" na stałe (można go tylko uruchomić ręcznie przez start).
 
 Najważniejsze dyrektywy:
-* WantedBy= Definiuje, do jakiego "targetu" (stanu systemu) ma zostać podpięta ta usługa. Najczęściej używa się WantedBy=multi-user.target, co oznacza: "uruchom tę usługę, gdy system jest gotowy do obsługi wielu użytkowników i ma dostępną sieć" (odpowiednik starego Runlevel 3). Dla timerów używa się z kolei WantedBy=timers.target.
+* `WantedBy`= Definiuje, do jakiego "targetu" (stanu systemu) ma zostać podpięta ta usługa. Najczęściej używa się 
+  * `WantedBy=multi-user.target`, co oznacza: "uruchom tę usługę, gdy system jest gotowy do obsługi wielu użytkowników i ma dostępną sieć" (odpowiednik starego `Runlevel 3`).
+  * `WantedBy=timers.target`  używa się dla timerów z kolei. Włącza to odliczanie czasu. Stosuje sie w sekcji [Install] plikow .timer
+  * `WantedBy=sockets.target` – Używane w plikach .socket do nasłuchiwania portów (aktywacja przez gniazda).
+
+* Targety zdarzeniowe
+  * sleep.target lub suspend.target – Możesz podpiąć tu swój skrypt (z użyciem specjalnej składni), aby wykonał się zawsze, gdy komputer jest usypiany (np. skrypt rozłączający bezpiecznie sesje VPN przed zamknięciem klapy laptopa).
+  * hibernate.target – Zdarzenie hibernacji
 
 4. Sekcje specyficzne dla danego typu
 Oprócz powyższych, istnieją sekcje powiązane z konkretnym rozszerzeniem pliku:
