@@ -271,7 +271,7 @@ offer some additional capabilities:
 * The dependency on the timer unit can even be a service unit – the normal system service task.
 * The granularity is much better. Cron jobs only go down to every minute. Systemd timers can trigger with accuracy defined to a second.
 * Zależności: Timer może poczekać z uruchomieniem zadania, aż sieć będzie w pełni dostępna (czego cron nie potrafi).
-* Nadrabianie zaległości: Jeśli komputer był wyłączony o 3:00 w nocy, kiedy miało wykonać się zadanie, timer systemd potrafi wykonać je natychmiast po porannym włączeniu maszyny (opcja Persistent=true).
+* Nadrabianie zaległości: Jeśli komputer był wyłączony o 3:00 w nocy, kiedy miało wykonać się zadanie, timer systemd potrafi wykonać je natychmiast po porannym włączeniu maszyny (opcja `Persistent=true`).
 * Dokładność do mikrosekund: Cron operuje na minutach, systemd na ułamkach sekund.
 
 
