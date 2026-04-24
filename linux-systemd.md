@@ -431,6 +431,12 @@ Normalized form: Mon *-05~03 00:00:00
 
 
 ####  journal
+systemd-journald zbiera logi z jądra systemu, usług, błędów uruchamiania i standardowego wyjścia programów, zapisując je w ustrukturyzowanym, binarnym formacie (zamiast w zwykłych plikach tekstowych).Daje to niesamowite możliwości filtrowania danych za pomocą narzędzia journalctl.
+* `journalctl -u nginx.service` – Pokaże logi pochodzące tylko od serwera Nginx.
+* `journalctl -p err` – Wyświetli wyłącznie błędy krytyczne z całego systemu.
+* `journalctl --since "1 hour ago"` – Pokaże logi z ostatniej godziny.
+
+
 The journal is systemd's logging facility. All messages that a daemon prints to either stdout or stderr gets added to the journal. There's also the system's boot messages, among other things.
 
 * ``-u`` unit
