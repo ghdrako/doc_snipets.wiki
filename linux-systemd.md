@@ -516,3 +516,15 @@ W plikach konfiguracyjnych usług (tzw. Unit files, np. nginx.service) można u�
 * `PrivateTmp=yes`     Wykorzystuje MNT namespace. Usługa otrzymuje własny, prywatny katalog /tmp oraz /var/tmp. Żaden inny proces nie widzi tych plików, co chroni przed atakami polegającymi na zgadywaniu nazw plików tymczasowych.
 * `ProtectSystem=strict` oraz `ProtectHome=yes`     Również wykorzystują MNT namespace. Systemd montuje całą hierarchię systemu plików (jak /usr, /boot, /etc) jako Tylko do Odczytu (Read-Only) specjalnie dla tej jednej usługi, a katalogi domowe użytkowników (/home) całkowicie ukrywa.
 * `PrivateUsers=yes`     Wykorzystuje USER namespace. Usługa, nawet jeśli wymaga uruchomienia jako root, jest izolowana w taki sposób, że jakikolwiek atakujący przejmujący nad nią kontrolę nie zdobędzie uprawnień roota w rzeczywistym systemie.
+
+#### Cgroups (Control Groups)
+cgroups decydują o tym, ile zasobów sprzętowych może zużyć. Każda usługa uruchamiana przez systemd ląduje we własnej grupie kontrolnej. Pozwala to na nałożenie twardych limitów za pomocą kilku prostych linijek w konfiguracji:
+* `MemoryMax=500M` – Usługa zostanie zabita (OOM killer), jeśli przekroczy 500 MB pamięci RAM.
+* `CPUQuota=50%` – Usługa nigdy nie użyje więcej niż połowy mocy pojedynczego rdzenia procesora.
+* `IOReadBandwidthMax=/dev/sda 10M` – Ogranicza prędkość odczytu z dysku do 10 MB/s, aby usługa działająca w tle nie "zadusiła" systemu.
+
+#### Socket Activation (Aktywacja przez gniazda)
+Dawniej wszystkie usługi sieciowe (np. serwer SSH, serwer wydruku CUPS) musiały uruchamiać się wraz z systemem i działać cały czas w tle, pożerając pamięć, nawet jeśli nikt z nich nie korzystał.
+Dzięki Socket Activation, systemd sam nasłuchuje na danym porcie (np. na porcie 22 dla SSH). Właściwy demon (usługa) jest wyłączony. Dopiero w momencie, gdy z zewnątrz nadejdzie pierwsze żądanie połączenia, systemd błyskawicznie uruchamia odpowiednią usługę i przekazuje jej to połączenie.
+
+
