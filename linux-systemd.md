@@ -264,13 +264,17 @@ Most of the systemd executables are found instead in the ```/lib/systemd/``` dir
 * https://wiki.archlinux.org/title/systemd/Timers 
 * https://opensource.com/article/20/7/systemd-timers
 
-Systemd timer units are newer versions of cron daemon
-jobs. They can do everything that cron can. However, they
+Systemd timer units are newer versions of cron daemon jobs. They can do everything that cron can. However, they
 offer some additional capabilities:
 * You can specify the job to run at some time after a system boots.
 * You can specify that the job has to run at some interval after some other job has run.
 * The dependency on the timer unit can even be a service unit – the normal system service task.
 * The granularity is much better. Cron jobs only go down to every minute. Systemd timers can trigger with accuracy defined to a second.
+* Zależności: Timer może poczekać z uruchomieniem zadania, aż sieć będzie w pełni dostępna (czego cron nie potrafi).
+* Nadrabianie zaległości: Jeśli komputer był wyłączony o 3:00 w nocy, kiedy miało wykonać się zadanie, timer systemd potrafi wykonać je natychmiast po porannym włączeniu maszyny (opcja Persistent=true).
+* Dokładność do mikrosekund: Cron operuje na minutach, systemd na ułamkach sekund.
+
+
 
 Timers are [systemd](https://wiki.archlinux.org/title/Systemd) unit files whose name ends in .timer that control .service files or events.
 
