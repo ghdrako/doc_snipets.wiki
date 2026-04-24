@@ -506,3 +506,13 @@ systemd-analyze blame --user
 systemctl kill nazwa-uslugi
 systemctl kill -9 nazwa-uslugi
 ```
+
+#### Zastosowanie Namespaces w systemd (Sandboxing usług)
+
+Dawniej usługa uruchomiona jako root miała dostęp do wszystkiego. Dziś, dzięki systemd i namespaces, administrator może nałożyć na usługę ścisłe ograniczenia bez konieczności modyfikowania jej kodu.
+
+W plikach konfiguracyjnych usług (tzw. Unit files, np. nginx.service) można użyć dyrektyw, które pod maską tworzą odpowiednie namespaces:
+* `PrivateNetwork=yes`     Wykorzystuje NET namespace. Usługa zostaje odcięta od sieci fizycznej i widzi tylko interfejs loopback (lo). Idealne rozwiązanie dla usług, które działają wyłącznie lokalnie i nie powinny mieć wyjścia na świat.
+* `PrivateTmp=yes`     Wykorzystuje MNT namespace. Usługa otrzymuje własny, prywatny katalog /tmp oraz /var/tmp. Żaden inny proces nie widzi tych plików, co chroni przed atakami polegającymi na zgadywaniu nazw plików tymczasowych.
+* `ProtectSystem=strict` oraz `ProtectHome=yes`     Również wykorzystują MNT namespace. Systemd montuje całą hierarchię systemu plików (jak /usr, /boot, /etc) jako Tylko do Odczytu (Read-Only) specjalnie dla tej jednej usługi, a katalogi domowe użytkowników (/home) całkowicie ukrywa.
+* `PrivateUsers=yes`     Wykorzystuje USER namespace. Usługa, nawet jeśli wymaga uruchomienia jako root, jest izolowana w taki sposób, że jakikolwiek atakujący przejmujący nad nią kontrolę nie zdobędzie uprawnień roota w rzeczywistym systemie.
