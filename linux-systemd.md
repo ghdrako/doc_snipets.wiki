@@ -270,15 +270,21 @@ offer some additional capabilities:
 * You can specify that the job has to run at some interval after some other job has run.
 * The dependency on the timer unit can even be a service unit – the normal system service task.
 * The granularity is much better. Cron jobs only go down to every minute. Systemd timers can trigger with accuracy defined to a second.
-* Zależności: Timer może poczekać z uruchomieniem zadania, aż sieć będzie w pełni dostępna (czego cron nie potrafi).
+* Zależności: Timer może poczekać z uruchomieniem zadania, aż sieć będzie w pełni dostępna (czego cron nie potrafi).`Requires=network-online.target`
 * Nadrabianie zaległości: Jeśli komputer był wyłączony o 3:00 w nocy, kiedy miało wykonać się zadanie, timer systemd potrafi wykonać je natychmiast po porannym włączeniu maszyny (opcja `Persistent=true`).
 * Dokładność do mikrosekund: Cron operuje na minutach, systemd na ułamkach sekund.
+* Logowanie z pudełka: W cronie trzeba ręcznie przekierowywać wyjście (np. `>> /var/log/moj_skrypt.log 2>&1`). W systemd robisz po prostu `journalctl -u moj-skrypt.service` i masz wszystkie logi z każdego uruchomienia, wraz ze znacznikami czasu.
+* Losowe opóźnienia (`RandomizedDelaySec`): Jeśli masz 100 serwerów i wszystkie mają pobrać aktualizacje o 2:00 w nocy, mogą zabić Twój serwer główny (tzw. problem thundering herd). W timerze dodajesz `RandomizedDelaySec=10m`, a systemd sam wylosuje moment startu dla każdej maszyny między 2:00 a 2:10.
 
 
 
-Timers are [systemd](https://wiki.archlinux.org/title/Systemd) unit files whose name ends in .timer that control .service files or events.
+Timers are [systemd](https://wiki.archlinux.org/title/Systemd) unit files whose name ends in `.timer` that control `.service` files or events.
 
 Timers have built-in support for calendar time events, monotonic time events, and can be run asynchronously. 
+
+Dwa rodzaje czasu:
+* Realtime (OnCalendar): Działa jak cron – odpala się o konkretnej dacie/godzinie (np. "w każdy piątek o 17:00").
+* Monotonic (OnBootSec / OnUnitActiveSec): Odpala się względem zdarzeń w systemie. Możesz powiedzieć: "Uruchom ten skrypt 15 minut po starcie systemu" albo "uruchamiaj go co 2 godziny od momentu poprzedniego wykonania".
 
 *  list timers 
 ```
@@ -542,3 +548,50 @@ Dawniej wszystkie usługi sieciowe (np. serwer SSH, serwer wydruku CUPS) musiał
 Dzięki Socket Activation, systemd sam nasłuchuje na danym porcie (np. na porcie 22 dla SSH). Właściwy demon (usługa) jest wyłączony. Dopiero w momencie, gdy z zewnątrz nadejdzie pierwsze żądanie połączenia, systemd błyskawicznie uruchamia odpowiednią usługę i przekazuje jej to połączenie.
 
 
+#### Sekcje w plikach konfiguracyjnych - Unit files
+1. Sekcja [Unit] – Metadane i Zależności
+
+Ta sekcja znajduje się na samej górze niemal każdego pliku systemd (niezależnie od tego, czy to usługa, timer, czy gniazdo). Opisuje ona, czym jest dana jednostka i jakich innych jednostek potrzebuje do życia.
+
+Najważniejsze dyrektywy:
+* Description= Krótki, czytelny dla człowieka opis (np. Description=Serwer WWW Nginx). To ten tekst widzisz, wpisując systemctl status.
+* Documentation= Link do manuala (np. man:nginx(8)) lub strony internetowej z dokumentacją.
+* Zależności (Czy mogę wystartować?):
+  * `Requires=` Twarda zależność. Jeśli usługa "A" wymaga ("Requires") usługi "B", a "B" ulegnie awarii lub zostanie wyłączona, systemd natychmiast zabije również usługę "A".
+  * `Wants=` Miękka zależność (zalecana). Systemd spróbuje uruchomić usługę "B" razem z "A", ale jeśli "B" się nie uruchomi, "A" i tak wystartuje.
+* Kolejność (Kiedy mam wystartować?):
+  * After= i Before= Same Requires/Wants nie gwarantują kolejności! Systemd uruchamia wszystko równolegle. Jeśli chcesz, aby Twoja aplikacja bazodanowa ruszyła dopiero po zamontowaniu dysku sieciowego, musisz użyć After=mnt-dane.mount.
+
+2. Sekcja [Service] – Serce usługi
+
+Ta sekcja występuje tylko w plikach z rozszerzeniem .service. Konfiguruje ona wszystko, co dotyczy samego procesu aplikacji: jak go włączyć, wyłączyć i na jakich prawach ma działać.
+
+Najważniejsze dyrektywy:
+
+* Type= Jak systemd ma traktować Twój proces?
+  * simple (domyślny) – proces startuje i działa na pierwszym planie (nie odłącza się).
+  * forking – używane dla starszych demonów, które po starcie tworzą proces potomny (fork), a główny proces się zamyka.
+  * oneshot – proces wykonuje szybkie zadanie i kończy działanie (często używane z Timerami).
+  * notify – nowoczesne usługi wysyłają do systemd sygnał "jestem gotowy" po zakończeniu inicjalizacji.
+* Wywoływanie komend:
+  * ExecStart= Główna komenda uruchamiająca usługę. Ważne: Musi to być absolutna ścieżka (np. /usr/bin/python3 /opt/app/main.py), systemd nie domyśla się zmiennej $PATH!
+  * ExecStop= Komenda używana do kulturalnego wyłączenia usługi (opcjonalna, systemd i tak potrafi wysłać SIGTERM).
+  * ExecReload= Komenda przeładowująca konfigurację (np. kill -HUP $MAINPID).
+* Zarządzanie awariami:
+  * Restart= Kiedy systemd ma podnieść usługę po jej śmierci? (np. always, on-failure, on-abnormal).
+  * RestartSec= Ile sekund poczekać przed próbą ponownego podniesienia usługi.
+* Środowisko i bezpieczeństwo:
+  * User= / Group= Uruchamia proces z uprawnieniami konkretnego użytkownika (nigdy nie uruchamiaj usług sieciowych jako root, jeśli nie musisz!).
+  * Environment= Definiuje zmienne środowiskowe, np. Environment="APP_ENV=production".
+  * opcje namespaces i cgroups
+3. Sekcja [Install] – Rejestracja w systemie
+Ta sekcja określa, co ma się stać, gdy wpiszesz komendę systemctl enable (czyli "uruchamiaj automatycznie przy starcie systemu") lub systemctl disable. Jeśli plik nie ma tej sekcji, nie da się go "włączyć" na stałe (można go tylko uruchomić ręcznie przez start).
+
+Najważniejsze dyrektywy:
+* WantedBy= Definiuje, do jakiego "targetu" (stanu systemu) ma zostać podpięta ta usługa. Najczęściej używa się WantedBy=multi-user.target, co oznacza: "uruchom tę usługę, gdy system jest gotowy do obsługi wielu użytkowników i ma dostępną sieć" (odpowiednik starego Runlevel 3). Dla timerów używa się z kolei WantedBy=timers.target.
+
+4. Sekcje specyficzne dla danego typu
+Oprócz powyższych, istnieją sekcje powiązane z konkretnym rozszerzeniem pliku:
+* [Timer] – Tylko w plikach `.timer`. Ustawia harmonogram (np. `OnCalendar=``).
+* [Socket] – Tylko w plikach `.socket`. Definiuje gniazda nasłuchujące (np. `ListenStream=80`).
+* [Mount] – Tylko w plikach `.mount`. Definiuje punkt montowania dysku (np. What=/dev/sdb1, Where=/mnt/dane`). Zastępuje klasyczny plik /etc/fstab.
