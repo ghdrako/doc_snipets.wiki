@@ -304,7 +304,7 @@ ASC | DESC ] [ NULLS { FIRST | LAST } ] [, ...] )
 ```
 CREATE EXTENSION IF NOT EXIST bloom;
 
-CREATE INDEX CONCURRENTLY index_name ON customer_features using bloom (c1,c2,c3,c4,c5,c6,c7,c8) with leangth(160);
+CREATE INDEX index_name ON customer_features using bloom (c1,c2,c3,c4,c5,c6,c7,c8) with leangth(160);
 ```
 
 Dziala dla dowolnej kombinacji indeksowanych kolumn i jest efektywny jesli chodzi o miejsce. normalnie dla kazdej kolumny trzeba byzalozyc oddzielny btree index. Pryzdatny dla zapytan zdowolna kombinacja pol lub duza ich iloscia w zapytaniu.Rozmiar kontrolujemy przez podanie ilosci bitow przeznaczonych na jeden wpis.W przykladzie 160 bitow na reprezentowanie 8 kolumn.
