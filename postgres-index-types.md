@@ -287,7 +287,7 @@ GIST index is efficient for collections of documents where the total number of d
 is a space-efficient data structure that is used to test whether an element is a member of a set. In the case of an index access method, it allows fast exclusion of non-matching tuples via signatures whose size is determined at index creation. This type of index is most useful when a table has many attributes and queries test arbitrary combinations of them. A traditional B-tree index is faster than a Bloom index, but it can require many B-tree indexes to support all possible queries where one needs only a single Bloom index. Note however that Bloom indexes only support equality queries, whereas B-tree indexes can also perform inequality and range searches.
   * The Bloom filter index is implemented as a PostgreSQL extension starting in PostgreSQL 9.6, and so to be able to use thisaccess methodit’s necessary to first ``create extension bloom``.
 
-Both Bloom indexes and BRIN indexes are mostly useful when covering mutliple columns. In the case of Bloom indexes, they are useful when the queries themselves are referencing most or all of those columns in equality comparisons.
+Both Bloom indexes and BRIN indexes are mostly useful when **covering mutliple columns**. In the case of Bloom indexes, they are useful when the queries themselves are referencing most or all of those columns in equality comparisons.
 
 ```
 CREATE [ UNIQUE ] INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] name ] ON [
@@ -299,6 +299,13 @@ ASC | DESC ] [ NULLS { FIRST | LAST } ] [, ...] )
 [ TABLESPACE tablespace_name ]
 [ WHERE predicate ]
 ```
+
+
+```
+CREATE INDEX CONCURRENTLY index_name ON customer_features using bloom (c1,c2,c3,c4,c5,c6,c7,c8) with leangth(160);
+```
+
+Dziala dla dowolnej kombinacji indeksowanych kolumn i jest efektywny jesli chodzi o miejsce. normalnie dla kazdej kolumny trzeba byzalozyc oddzielny btree index. Pryzdatny dla zapytan zdowolna kombinacja pol lub duza ich iloscia w zapytaniu
 
 It is possible to store an index in another tablespace than that of the underlying table, and this can be useful to store important indexes in faster storage.
 
@@ -317,6 +324,7 @@ required to “adjust” what has changed in the meantime.
 
 
 ```
+CREATE INDEX CONCURRENTLY index_name ON table_name using btree (column);
 CREATE INDEX CONCURRENTLY index_name ON table_name using btree (column);
 ```
 
