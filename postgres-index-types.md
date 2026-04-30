@@ -305,7 +305,7 @@ ASC | DESC ] [ NULLS { FIRST | LAST } ] [, ...] )
 CREATE INDEX CONCURRENTLY index_name ON customer_features using bloom (c1,c2,c3,c4,c5,c6,c7,c8) with leangth(160);
 ```
 
-Dziala dla dowolnej kombinacji indeksowanych kolumn i jest efektywny jesli chodzi o miejsce. normalnie dla kazdej kolumny trzeba byzalozyc oddzielny btree index. Pryzdatny dla zapytan zdowolna kombinacja pol lub duza ich iloscia w zapytaniu
+Dziala dla dowolnej kombinacji indeksowanych kolumn i jest efektywny jesli chodzi o miejsce. normalnie dla kazdej kolumny trzeba byzalozyc oddzielny btree index. Pryzdatny dla zapytan zdowolna kombinacja pol lub duza ich iloscia w zapytaniu.Rozmiar kontrolujemy przez podanie ilosci bitow przeznaczonych na jeden wpis.
 
 It is possible to store an index in another tablespace than that of the underlying table, and this can be useful to store important indexes in faster storage.
 
