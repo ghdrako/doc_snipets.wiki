@@ -270,7 +270,7 @@ Last but not least, you may want to consider partitioning or sharding a table th
 
 
 #### **Generalized Index Search Tree (GIST)**, 
-GIST is a platform on top of which new index types can be built. The idea is to provide a pluggable infrastructure where you can define operators and features that can index a data structure.Its implementation in PostgreSQL allows support for 2-dimensional data types such as the geometry point or the rang data types. Those data types don’t support a total order and as a consequence can’t be indexed properly in a B-tree index.
+GIST is a platform/framework on top of which new index types can be built in example SP-GIST. The idea is to provide a pluggable infrastructure where you can define operators and features that can index a data structure.Its implementation in PostgreSQL allows support for 2-dimensional data types such as the geometry point or the rang data types. Those data types don’t support a total order and as a consequence can’t be indexed properly in a B-tree index.
   
 GIST is a family of index structures, each of which supports a certain data type and can be configured to implement several different tree-based index structures. 
 Specifically, it implements index structure for spatial data known as an R-tree. Support for R-tree and a few other indexes is included in the PostgreSQL distribution;
