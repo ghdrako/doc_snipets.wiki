@@ -135,7 +135,7 @@ Restriction
 * Can’t enforce unique constraints[215]
 * May be much slower to insert new entries
 * It is mutch smoller then B-Tree index , especially for large key values
-* Very good for long values on which = is primary operation in example index on url, sha-256 values
+* Very good for long values on which = is primary operation in example index on url, sha-256 values,email and range scan is unlikely and values are unque
 
 #### **Block Range Index (BRIN)** 
 * https://www.crunchydata.com/blog/avoiding-the-pitfalls-of-brin-indexes-in-postgres
