@@ -18,7 +18,7 @@ Algorithms supported:
 *  GiST / SP‑GiST 
 *  GIN – BRIN (version 9.5) 
 *  Bloom (version 9.6)
-
+*  BRIN index
 ### Index types
 #### **Balanced Tree (B-Tree)** 
 *  default index PostgreSQL uses. 
@@ -267,8 +267,10 @@ maintenance_work_mem during gin_clean_pending_list() call
 autovacuum_work_mem during autovacuum
 Last but not least, you may want to consider partitioning or sharding a table that encounters problems like this. It may not be the easiest thing to do, but scaling GIN indexes to heavy write workloads is quite a tricky business.
 
-
-
+* used for text indexing
+* Lookup are faster then gist
+* builds are slower then gist
+* indexes Are two or three time larger then gist
 #### **Generalized Index Search Tree (GIST)**, 
 GIST is a platform/framework on top of which new index types can be built in example SP-GIST. The idea is to provide a pluggable infrastructure where you can define operators and features that can index a data structure.Its implementation in PostgreSQL allows support for 2-dimensional data types such as the geometry point or the rang data types. Those data types don’t support a total order and as a consequence can’t be indexed properly in a B-tree index.
   
@@ -282,6 +284,10 @@ R-tree indexes are efficient for a small number of dimensions (typically, two to
 A spatial index used in geographical applications.SP-GiSTindexes are the only PostgreSQL index access method imple-mentation that support non-balanced disk-based data structures, such as quadtrees, k-d trees, and radix trees (tries). This is useful when you want to index 2-dimensional data with very di?ferent densities. 
 
 GIST index is efficient for collections of documents where the total number of different terms is small. This is uncommon with texts in natural languages, so GIN indexes are usually more efficient in this case.
+
+* Support partitioned search tree
+* Used for not balanced data structures
+* Partition do not have be the same size
 
 #### **Bloom filters** 
 is a space-efficient data structure that is used to test whether an element is a member of a set. In the case of an index access method, it allows fast exclusion of non-matching tuples via signatures whose size is determined at index creation. This type of index is most useful when a table has many attributes and queries test arbitrary combinations of them. A traditional B-tree index is faster than a Bloom index, but it can require many B-tree indexes to support all possible queries where one needs only a single Bloom index. Note however that Bloom indexes only support equality queries, whereas B-tree indexes can also perform inequality and range searches.
@@ -310,6 +316,16 @@ CREATE INDEX index_name ON customer_features using bloom (c1,c2,c3,c4,c5,c6,c7,c
 Dziala dla dowolnej kombinacji indeksowanych kolumn i jest efektywny jesli chodzi o miejsce. normalnie dla kazdej kolumny trzeba byzalozyc oddzielny btree index. Pryzdatny dla zapytan zdowolna kombinacja pol lub duza ich iloscia w zapytaniu.Rozmiar kontrolujemy przez podanie ilosci bitow przeznaczonych na jeden wpis.W przykladzie 160 bitow na reprezentowanie 8 kolumn.
 
 * Dziala z int4 i typami tekstowymi
+
+
+#### BRIN index
+* block range index
+* used for large data set
+* divide data into ordered blocks
+* Keep min and max each block
+
+
+
 
 It is possible to store an index in another tablespace than that of the underlying table, and this can be useful to store important indexes in faster storage.
 
