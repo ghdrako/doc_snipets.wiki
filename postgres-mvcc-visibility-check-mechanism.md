@@ -1,6 +1,7 @@
 * https://www.postgresql.org/docs/current/ddl-system-columns.html
 * https://www.postgresql.org/docs/current/transaction-iso.html
 * https://www.highgo.ca/2024/04/19/a-deeper-look-inside-postgresql-visibility-check-mechanism/
+* https://www.cs.cmu.edu/~pavlo/blog/2023/04/the-part-of-postgresql-we-hate-the-most.html
 
 With MVCC, reading from the database never has to wait. Writing to the DB doesn’t block reading, and reading doesn’t block writing.
 
