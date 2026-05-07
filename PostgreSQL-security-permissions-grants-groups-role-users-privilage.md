@@ -495,7 +495,7 @@ GRANT { { SELECT | INSERT | UPDATE | DELETE | TRUNCATE
 * ``TRUNCATE``: This allows you to use the TRUNCATE clause. Note that the ``DELETE`` and ``TRUNCATE`` clauses are two separate permissions because the 8 * ``TRUNCATE`` clause will lock the table, which is not done by the ``DELETE`` clause (not even if there is no ``WHERE`` condition).
 * ``REFERENCES```: This allows the creation of foreign keys. It is necessary to have this privilege on both the referencing and referenced columns, otherwise, the creation of the key won't work.
 * ``TRIGGER``: This allows for the creation of triggers.
-
+* `ALL [PRIVILEGES]` — przyznaje wszystkie przywileje, które mogą być przyznane dla określonego typu obiektu. Słowo kluczowe `PRIVILEGES` jest opcjonalne w PostgreSQL, chociaż w standardzie SQL jest wymagane
 The nice thing about the GRANT clause is that we can set permissions on all tables in a schema at the same time.
 This greatly simplifies the process of adjusting permissions.
 
