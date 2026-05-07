@@ -430,6 +430,8 @@ TO role_specification [, ...]  [ WITH  GRANT  OPTION ]
 * ``CREATE`` means that somebody can put objects into a schema. 
 * ``USAGE`` means that somebody is allowed to enter the schema. Note that entering the schema does not mean that something inside the schema can actually be used; those permissions have not been defined yet. This just means that the user can see the system catalog for this schema.
 
+`USAGE` — dla języków proceduralnych pozwala używać języka do tworzenia funkcji w tym języku. Jest to jedyny typ uprawnień, który ma zastosowanie do języków proceduralnych. Dla schematów pozwala na dostęp do obiektów zawartych w schemacie. Dla sekwencji pozwala na użycie funkcji currval i nextval. Dla typów i domen pozwala na użycie typu lub domeny przy tworzeniu tabel, funkcji i innych obiektów schematu.
+
 
 Bez usage mozna byc wlascicielem tabel w cudzym schemacie lub miec uprawnienia do tabel i sie select-a nie wykona.
 
@@ -499,8 +501,24 @@ This greatly simplifies the process of adjusting permissions.
 
 Use the ``WITH GRANT OPTION`` clause to ensure that normal users can pass on permissions to others, which has the advantage of being able to reduce the workload of the administrators quite significantly.
 
+```
+GRANT SELECT, UPDATE, INSERT ON ALL TABLES IN SCHEMA HR_POC TO userl;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA HR_POC TO userl;
+GRANT ALL PRIVILEGES ON TABLE customers IN SCHEMA HR_POC TO userl;
+GRANT create, usage ON SCHEMA HR_POC TO userl;
+```
+```
+REVOKE INSERT ON ALL TABLES IN SCHEMA HR_POC FROM userl;
+REVOKE DELETE, TRUNCATE ON TABLE customers FROM userl;
+```
+
 
 #### List table/view level permission
+```
+SELECT table_catalog,table_schema,table_name, privilege_type,is_grantable
+FROM information_schema.role_table_grants
+WHERE grantee='userl' and table_schema='hr_poc' AND table_name ='customers';
+```
 ```
 SELECT   table_name,  grantee,  privilege_type  
 FROM  information_schema.table_privileges 
