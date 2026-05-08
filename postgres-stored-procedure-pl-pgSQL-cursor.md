@@ -20,7 +20,7 @@ Cur_Orders_Date CURSOR FOR
 SELECT *
 FROM Orders
 WHERE order_date ='2019-11-02';
-``
+```
 Kursor może być zadeklarowany z parametrami. Pozwala to kursorowi generować różne zestawy danych dla różnych wartości parametrów. Przy definiowaniu parametru należy podać jego nazwę i typ
 ```
 DECLARE
