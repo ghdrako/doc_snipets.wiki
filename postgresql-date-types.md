@@ -156,6 +156,16 @@ Select name
        + :months * interval '1 month';
 ```
 
+#### Funkcje
+Funkcja | Opis
+------- | -----------
+`AGE(X,Y)` | Zwraca różnicę między datami (X-Y) w postaci przedziału w latach, miesiącach, dniach, godzinach itp. `AGE('2023-03-08', '2011-06-14')` — 11 lat 8 miesięcy 24 dni
+`AGE([timestamp ]X)` | Zwraca różnicę między bieżącą datą a datą X w postaci odstępu w latach, miesiącach, dniach, godzinach itd. `AGE( timestamp '2023-03-08')` —1 mon 17 days
+`CURRENT_DATE` | Zwraca bieżącą datę
+`CURRENT_TIME` | Zwraca aktualną porę dnia wraz z informacją o strefie czasowej `CURRENT_TIME` - 13:43:14 +0300
+`CURRENT_TIMESTAMP` | Zwraca bieżącą datę i godzinę wraz z informacją o strefie czasowej `CURRENT_TIMESTAMP` - 25-04-2023 13:49:30.057 +0300
+`NOW ()` | Zwraca bieżącą datę i godzinę wraz z informacją o strefie czasowej `NOW()` - 26-04-2023 14:03:04.695 +0300
+`DATE_TRUNC(M,X)` | Przycina wartość X do określonej precyzji M  (second; minute; hour; day; dow; month; year) SELECT CURRENT_DATE, DATE_TRUNC('MONTH', CURRENT_DATE) - 25-04-2023101-04-2023 00:00:00.000 +0300
 #### Wyciagnieniec dnia
 * EXTRACT(DAY FROM ...) → zwraca INTEGER (np. 11)
 * DATE_PART('day', ...) → zwraca FLOAT (11.0)
