@@ -166,10 +166,31 @@ Funkcja | Opis
 `CURRENT_TIMESTAMP` | Zwraca bieżącą datę i godzinę wraz z informacją o strefie czasowej `CURRENT_TIMESTAMP` - 25-04-2023 13:49:30.057 +0300
 `NOW ()` | Zwraca bieżącą datę i godzinę wraz z informacją o strefie czasowej `NOW()` - 26-04-2023 14:03:04.695 +0300
 `DATE_TRUNC(M,X)` | Przycina wartość X do określonej precyzji M  (second; minute; hour; day; dow; month; year) SELECT CURRENT_DATE, DATE_TRUNC('MONTH', CURRENT_DATE) - 25-04-2023101-04-2023 00:00:00.000 +0300
+`EXTRACT(M FROM X)` | Wyodrębnia określoną część M  (second; minute; hour; day; dow; month; year) z wartości X  SELECT CURRENT_DATE, EXTRACT('MONTH' FROM CURRENT_DATE) - 25-04-20231 4
+`JUSTIFY_INTERVAL(INTERVAL)` | Konwertuje wartość interval na prawidłowy format daty i czasu TIMESTAMP SELECT JUSTIFY_INTERVAL(INTERVAL'5000 hour 15 minute') — 6 mens 28 days 08:15:00
+
+Standard ISO 8601 zaleca używanie formatu 'yyyy-mm-dd' (rok-miesiąc-dzień) do wyświetlania danych typu date, ale PostgreSQL pozwala również używać innych formatów.
+
+Wartości mające typy daty i czasu mogą uczestniczyć w operacjach arytmetycznych, ale z pewnymi ograniczeniami. Na przykład różnica między dwoma datami równa się liczbie dni, które upłynęły między tymi datami, ale nie można bezpośrednio dodawać wartości mających typ Date.
+
+Dodanie całkowitej wartości n do wartości typu Date jest równoważne dodaniu n dni do daty. 
+```
+SELECT '05-4-2023'::DATE + 45 as nev_date;
+nev_date 
+I----------- + 
+20-05-20231
+```
+
+
+
 #### Wyciagnieniec dnia
 * EXTRACT(DAY FROM ...) → zwraca INTEGER (np. 11)
 * DATE_PART('day', ...) → zwraca FLOAT (11.0)
 * TO_CHAR(..., 'DD') → zwraca TEXT ('11' lub '01' dla pojedynczych cyfr)
+
+
+
+
 #### Java jdbc exeute analyze
 ```
 final Statement st2 = connection.createStatement();
@@ -446,11 +467,52 @@ FROM orders
 WHERE order_date >= NOW() - '90 days'::interval;
 ```
 
+```
+SELECT 10*INTERVAL'5 hour 15 minute' as new_time;
+new_time I 
+---------+ 
+52:30:001
 
+SELECT JUSTIFY_INTERVAL(1O*INTERVAL'O day 5 hour 15 minute') as new time;
+new time       I 
+---------------+
+2 days 04:30:001
 
+SELECT JUSTIFY_INTERVAL(INTERVAL'5000 hour 15 minute') as new_date
+new                    I 
+-----------------------+
+6 mens 28 days 08:15:001
 
+Używając funkcji `EXTRACT()`, można wyodrębnić określone pole z wartości mającej typ INTERVAL.
+```
+SELECT EXTRACT(day FROM JUSTIFY_INTERVAL(INTERVAL'5000 hour 15 minute')) as days;
+days I
+-----+
+28 
+```
 
+```
+SELECT employee_id,hire_date, CURRENT_DATE, (CURRENT_DATE - hire_date) AS days, AGE(hire_date) 
+FROM Employees
+WHERE employee_id=145
+employee_id    | hire_date  |current_date   | days | age
+  ------------ |------------|-------------- |----- | --------------------------------------+
+            145|  01-10-1996|     26-04-2023| 97031| 26 years 6 mens 25 days I
 
+```
+Wynik, który zwraca funkcja AGE(), ma typ INTERVAL. Używając funkcji EXTRACT, można wybrać i wykorzystać określoną część tego wyniku
+```
+SELECT employee_id, first_name, last_name, hire_date, AGE(hire_date) 
+FROM Employees
+WHERE EXTRACT(year FROM AGE(hire_date))>30;
+```
+
+```
+SELECT employee_id, salary*(EXTRACT(YEAR FROM AGE(hire_date))*12 + 
+EXTRACT(MONTH FROM AGE(hire_date)))as sum_salary
+FROM Employees
+WHERE department_id = 30
+ORDER BY sum_salary DESC
 ```
 set intervalstyle to postgres;
 
