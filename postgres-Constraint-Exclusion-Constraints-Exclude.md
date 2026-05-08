@@ -109,6 +109,19 @@ On the other hand, if you don't use partitioning, and you have no check constrai
 * https://gist.github.com/fphilipe/
 * https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-CONSTRAINT-EXCLUSION
 
+Ograniczenie `EXCLUDE` pozwala określić zasady, które definiują, jakie wartości nie mogą istnieć razem w określonej kolumnie lub zestawie kolumn.
+
+Standardowym przykładem użycia ograniczenia EXCLUDE może być ograniczenie dotyczące nakładania się przedziałów czasowych
+```
+CREATE TABLE Events1(
+id_event int4 PRIMARY KEY,
+name_event varchar(lOO) NOT NULL,
+event_time TSTZRANGE,
+CONSTRAINT no_event_time overlap EXCLUDE 
+USING GIST (event_time WITH &&)
+);
+```
+
 Whereas a CHECK constraint evaluates an expression based on a single row of the table, an EXCLUDE constraint evaluates a comparison of two rows in the table. Think of it like a generalised UNIQUE constraint: instead of "no two rows can be equal", you can say things like "no two rows overlap", or even "no two rows can be different".
 
 In order to achieve this without checking every possible combination of values, it needs an appropriate index structure which allows it to find possible violations when you insert or update a row. This is what the gist part of the declaration refers to: [a particular type of index](https://www.postgresql.org/docs/current/static/indexes-types.html) which can be used to speed up operations other than equality.
