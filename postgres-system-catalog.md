@@ -11,6 +11,9 @@ Metadata of all cluster objects (such as tables, indexes, data types, or functio
 Names of all system catalog tables begin with ``pg_*` `, like in ``pg_database``. Column names start with a **three-letter prefix** that usually corresponds to the table name, like in ``datname``.
 In all system catalog tables, the column declared as the primary key is called oid (object identifier); its type, which is also called oid, is a 32-bit integer.
 
+
+Schematy stanowią przestrzenie nazw dla wszystkich obiektów przechowywanych w bazie danych. Oprócz schematów użytkownika, istnieje kilka specjalnych schematów systemowych:
+* `public` jest używany domyślnie dla obiektów użytkownika, jeśli nie wykonano innych ustawień
 * `pg_catalog` is used for system catalog tables.
 * `information_schema` provides an alternative view for the system catalog as defined by the sql standard.
 * `pg_toast` is used for objects related to TOAST
