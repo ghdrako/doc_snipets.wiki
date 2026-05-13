@@ -15,6 +15,7 @@ Solvers:
 * https://ep2023.europython.eu/session/solving-multi-objective-constrained-optimisation-problems-using-pymoo
 #### OR-Tool
 * https://developers.google.com/optimization/introduction/python?hl=pl
+* https://atalaykutlay.com/or-tools-cp-sat-for-scheduling-problems.html
 #### Gurobi
 * https://www.gurobi.com/
 #### Pyomo
