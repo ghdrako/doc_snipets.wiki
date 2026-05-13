@@ -27,7 +27,7 @@ SELECT * FROM pglogical.subscription;
 ```
 z user postgres - tego co tworzyl instancje 
 ALTER USER ebkadm WITH REPLICATION;
-GRANT cloudsqlsuperuser TO ebkadm WITH ADMIN OPTION;
+GRANT cloudsqlsuperuser TO ebkadm WITH ADMIN OPTION;  -- polecenie wyzej bez tego sie nie uda ERROR: must be superuser to alter superuser roles or change superuser attribute
  
 
 pg_..._signal
