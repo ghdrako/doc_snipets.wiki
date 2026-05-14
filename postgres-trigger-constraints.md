@@ -11,4 +11,4 @@ PostgreSQL also checks rows that would normally not be visible
 
 Unikalnosc z uzyciem tabeli unikalnosci i trigera dla tabel partycjonowanych jest bezpiieczny : trigger + registry table + UNIQUE bo unikalnosci plinuje PRIMARY KEY na registry table wiec uzywane sa specjalne mechanizmy postgresa zapobiegajace race condition co opisano wyzej.
 
-Czyli niebezpieczne sa trigery w ktorych wykonujemy sql-a i na tej podstawie cos robimy bo podlegaja MVCC.
+Czyli niebezpieczne sa triggery w ktorych wykonujemy sql-a i na tej podstawie cos robimy bo podlegaja MVCC.
