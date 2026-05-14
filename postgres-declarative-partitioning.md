@@ -215,6 +215,33 @@ orders.registry_id bigint REFERENCES order_registry(registry_id)
 ```
 FK po bigint: mniejsze indexy; lepszy cache locality; szybsze joiny
 
+
+Dodanie triggersa dla insertu:
+```
+CREATE OR REPLACE FUNCTION ensure_unique_order()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    INSERT INTO order_registry(external_order_id)
+    VALUES (NEW.external_order_id);
+
+    RETURN NEW;
+
+EXCEPTION
+    WHEN unique_violation THEN
+        RAISE EXCEPTION
+            'external_order_id already exists: %',
+            NEW.external_order_id;
+END;
+$$;
+
+CREATE TRIGGER trg_orders_unique
+BEFORE INSERT ON orders
+FOR EACH ROW
+EXECUTE FUNCTION ensure_unique_order();
+```
+
 4. Trigger sprawdzający wszystkie partycje
 ```
 CREATE TRIGGER check_unique
