@@ -175,6 +175,16 @@ CREATE TABLE orders (
     external_id text,
     created_at date
 ) PARTITION BY RANGE(created_at);
+
+-- a nawet lepiej tabela z kluczem obcym wymuszajacym zgodnosc external_id
+CREATE TABLE orders (
+    id bigint GENERATED ALWAYS AS IDENTITY,
+    external_id text NOT NULL,
+    created_at timestamptz NOT NULL,
+    FOREIGN KEY (external_order_id)
+        REFERENCES order_registry(external_id)
+)
+PARTITION BY RANGE(created_at);
 ```
 
 ```
