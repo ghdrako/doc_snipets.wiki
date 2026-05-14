@@ -163,7 +163,7 @@ ALTER TABLE payments
 ADD CONSTRAINT uq_payment
 UNIQUE (customer_id, ext_payment_id);
 ```
-Daje prawdziwa globalna unikalność ale zmieniasz strategię partycjonowania - często tracisz sens biznesowy partycji
+Daje prawdziwa globalna unikalność ale zmieniasz strategię partycjonowania - często tracisz sens biznesowy partycji. To jest najbliższy odpowiednik Oracle Global Unique Index w PostgreSQL. Daje prawdziwa globalna unikalnosc biznesowa i do tego celu jest polecane.
 3. Oddzielna tabela „unikalności”
 ```
 CREATE TABLE order_keys (
