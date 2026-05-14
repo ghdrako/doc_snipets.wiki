@@ -146,6 +146,7 @@ CREATE TABLE orders (
     customer_id bigint,
     PRIMARY KEY (order_id, created_at)
 ) PARTITION BY RANGE (created_at);
+```
   * Wada: klucz logiczny zmienia się z `order_id` na `(order_id, created_at)`. Czyli nie gwarantuje unikalnosci `order_id`
 
 2. Partycjonowanie po kolumnach UNIQUE
