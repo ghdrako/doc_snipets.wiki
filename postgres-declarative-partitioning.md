@@ -301,9 +301,31 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER enforce_unique_id
 BEFORE INSERT ON partitioned_example
 FOR EACH ROW EXECUTE FUNCTION check_unique_id();
-
+```
 
 ```
+CREATE OR REPLACE FUNCTION ensure_unique_order()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    INSERT INTO order_registry(external_order_id)
+    VALUES (NEW.external_order_id)
+    ON CONFLICT DO NOTHING;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION
+            'external_order_id already exists: %',
+            NEW.external_order_id;
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+```
+
+
+
 
 5. UUID / sequence jako globalnie unikalny identyfikator
 ```
