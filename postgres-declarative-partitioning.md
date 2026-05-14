@@ -126,6 +126,153 @@ Unique index support global uniquess but must include partition key.
 
 ![obraz](https://github.com/user-attachments/assets/e3126d04-4a02-4965-952a-b4a679db9918)
 
+
+
+##### Uniques across partition
+One limitation of PostgreSQL declarative partitioning, when compared to some other databases like Oracle, is the impossibility to create global indexes. This includes the unique index that is necessary to enforce a primary key.
+
+
+
+On partitioned tables, all primary keys, unique constraints and unique indexes must contain the partition expression. That is because indexes on partitioned tables are implemented by individual indexes on each partition, and there is no way to enforce uniqueness across different indexes.
+
+
+we can create [unique id index for every partition](https://www.percona.com/blog/postgresql-partitioning-made-easy-using-pg_partman-timebased/), but it does not guarantee unique across whole partitioned table
+
+1. Dodać klucz partycjonowania do UNIQUE
+```
+CREATE TABLE orders (
+    order_id bigint,
+    created_at date,
+    customer_id bigint,
+    PRIMARY KEY (order_id, created_at)
+) PARTITION BY RANGE (created_at);
+  * Wada: klucz logiczny zmienia się z `order_id` na `(order_id, created_at)`. Czyli nie gwarantuje unikalnosci `order_id`
+
+2. Partycjonowanie po kolumnach UNIQUE
+  * kolumny wymagające globalnej unikalności stają się partition key 
+```
+CREATE TABLE payments (
+    customer_id bigint,
+    ext_payment_id text,
+    amount numeric
+)
+PARTITION BY HASH (customer_id, ext_payment_id);
+
+ALTER TABLE payments
+ADD CONSTRAINT uq_payment
+UNIQUE (customer_id, ext_payment_id);
+```
+Daje prawdziwa globalna unikalność ale zmieniasz strategię partycjonowania - często tracisz sens biznesowy partycji
+3. Oddzielna tabela „unikalności”
+```
+CREATE TABLE order_keys (
+    external_id text PRIMARY KEY
+);
+
+CREATE TABLE orders (
+    id bigint,
+    external_id text,
+    created_at date
+) PARTITION BY RANGE(created_at);
+```
+
+```
+Transaction:
+
+BEGIN;
+
+INSERT INTO order_keys(external_id)
+VALUES ('ABC-123');
+
+INSERT INTO orders(...)
+VALUES (...);
+
+COMMIT;
+```
+prawdziwa globalna unikalność z zachowaniem partycjonowania np po czasie
+
+4. Trigger sprawdzający wszystkie partycje
+```
+CREATE TRIGGER check_unique
+BEFORE INSERT
+```
+Trigger robi:
+```
+SELECT 1
+FROM parent_table
+WHERE external_id = NEW.external_id
+LIMIT 1;
+```
+
+
+
+
+Uwaga rozwiazanie z trigerem ma problem przy jednoczesnych tranzakcjach: https://www.cybertec-postgresql.com/en/triggers-to-enforce-constraints/#what-is-wrong-with-our-trigger-constraint
+
+To enforce uniqueness across the entire partitioned table, we can use a PostgreSQL function and trigger.
+
+```
+CREATE TABLE partitioned_example (
+    id UUID,
+    col1 VARCHAR(64),
+    date TIMESTAMP(3),
+    PRIMARY KEY (id, date)
+) PARTITION BY RANGE (date);
+ERROR:  unique constraint on partitioned table must include all partitioning columns
+DETAIL:  PRIMARY KEY constraint on table "partitioned_example" lacks column "date" which is part of the partition key.
+
+    id UUID,
+    col1 VARCHAR(64),
+    date TIMESTAMP(3),
+    PRIMARY KEY (id, date)
+) PARTITION BY RANGE (date);
+
+CREATE TABLE partitioned_example_20240901_to_20240930
+    PARTITION OF partitioned_example
+    FOR VALUES FROM ('2024-09-01') TO ('2024-10-01');
+
+
+
+CREATE OR REPLACE FUNCTION check_unique_id()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM partitioned_example
+        WHERE id = NEW.id
+    ) THEN
+        RAISE EXCEPTION 'check_unique_id: Duplicate id value: %', NEW.id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER enforce_unique_id
+BEFORE INSERT ON partitioned_example
+FOR EACH ROW EXECUTE FUNCTION check_unique_id();
+
+
+```
+
+5. UUID / sequence jako globalnie unikalny identyfikator
+```
+id uuid DEFAULT gen_random_uuid()
+--or
+id bigint GENERATED ALWAYS AS IDENTITY
+```
+Sekwencje PostgreSQL są globalne dla wszystkich partycji. Rozwiazuje techniczną unikalność ID ale nie biznesowa
+
+6. Reorganizacja modelu danych
+  * split tabeli:
+    * tabela partycjonowana po PK
+    * osobna tabela dla unique columns
+  * Czyli coś podobnego do #3, ale bardziej formalne i relacyjne.
+
+
+
+
+
+
 #### Vacuum
 * https://www.percona.com/blog/postgresql-vacuuming-to-optimize-database-performance-and-reclaim-space
 
