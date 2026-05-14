@@ -202,6 +202,19 @@ COMMIT;
 ```
 prawdziwa globalna unikalność z zachowaniem partycjonowania np po czasie
 
+Jeszcze lepsza wersja: surrogate key
+```
+CREATE TABLE order_registry (
+    registry_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    external_order_id text UNIQUE NOT NULL
+);
+```
+a potem:
+``
+orders.registry_id bigint REFERENCES order_registry(registry_id)
+```
+FK po bigint: mniejsze indexy; lepszy cache locality; szybsze joiny
+
 4. Trigger sprawdzający wszystkie partycje
 ```
 CREATE TRIGGER check_unique
