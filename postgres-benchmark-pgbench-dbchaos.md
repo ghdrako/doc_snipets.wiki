@@ -18,6 +18,42 @@ Parameters:
 * `hostname`: Default localhost.
 * `-d`: Shows debug information.
 
+
+#### generate standard table data with options
+• --foreign-keys
+• --index-tablespace=index_tablespace
+• --partition-method=NAME
+• --partitions=NUM
+• --tablespace=tablespace
+• --unlogged-tables
+• --fillfactor=fillfactor
+
+#### control pgbench run
+• --latency-limit=limit
+• --protocol=querymode
+• --max-tries=number_of_tries
+• --rate=rate
+• --client=clients
+
+#### detailed progress output and stats
+• --log
+• --progress=sec
+• --report-per-command
+• --aggregate-interval=seconds
+• --sampling-rate=rate
+
+#### important pgbench options
+• Load options
+  • --scale
+• Run options
+  • --protocol
+  • --client
+  • --builtin
+  • --file
+  • --time/--transactions
+
+
+
 #### 0. Install
 ```
 yum whatprovides pgbench
