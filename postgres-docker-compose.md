@@ -46,3 +46,26 @@ verify
 $ docker container ls -f name=postgres
 $ docker logs postgres
 ```
+
+```
+version: "3"
+services:
+  db:
+    image: "postgres:latest"  "postgres:17-alpine"
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: username # The PostgreSQL user (useful to connect to the database)
+      POSTGRES_PASSWORD: password # The PostgreSQL password (useful to connect to the database)
+      POSTGRES_DB: default_database # The PostgreSQL default database (automatically created at first launch)
+    healthcheck:
+      test: ["CMD-SHELL", pg_ready -U username -d default_database"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+  
