@@ -54,10 +54,12 @@ services:
     image: "postgres:latest"  "postgres:17-alpine"
     ports:
       - 5432:5432
+    env_file:
+      - .env
     environment:
-      POSTGRES_USER: username # The PostgreSQL user (useful to connect to the database)
-      POSTGRES_PASSWORD: password # The PostgreSQL password (useful to connect to the database)
-      POSTGRES_DB: default_database # The PostgreSQL default database (automatically created at first launch)
+      POSTGRES_USER: ${POSTGRES_USER:-postgres} # The PostgreSQL user (useful to connect to the database)
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme} # The PostgreSQL password (useful to connect to the database)
+      POSTGRES_DB: ${POSTGRES_DB:-} # The PostgreSQL default database (automatically created at first launch)
     healthcheck:
       test: ["CMD-SHELL", pg_ready -U username -d default_database"
       interval: 10s
@@ -69,3 +71,9 @@ services:
 volumes:
   postgres_data:
 ```  
+```
+.env:
+POSTGRES_DB=mydb
+POSTGRES_USER=myuser
+POSTGRES_PASSWORD=p@$$w0rd
+```
