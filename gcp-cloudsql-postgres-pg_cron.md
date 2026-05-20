@@ -31,7 +31,7 @@ SELECT cron.schedule_in_database('weekly-vacuum', '0 4 * * 0', 'VACUUM', 'some_o
 ```
 database-flags = {             
                     ...
-                    "cloudsql.enable_pg_cron"="off"
+                    "cloudsql.enable_pg_cron"="on"
                     "cron.database_name"="ebkdb"
                  }
 
