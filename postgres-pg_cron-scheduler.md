@@ -19,7 +19,7 @@ The pg_cron extension requires to be pre-loaded at server startup.
 shared_preload_libraries = ‘pg_cron’
 ```
 
-By default, the extension expects to be added to the postgres database and to schedule the jobs based on the GMT timezone.
+By default, the ****extension expects to be added to the postgres database and to schedule the jobs based on the GMT timezone.****
 You can modify these defaults to use a different database and another timezone, for example, database prod1 and the timezone
 CST.
 
