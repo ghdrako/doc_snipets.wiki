@@ -9,6 +9,7 @@ psql -U<username> -h<host ip> -p<port> postgres
 ```
 Then simply run the create extension command and the cron.job table appears.  I'm using the cloudsql proxy to access the remote db:
 ```
+127.0.0.1:2345 admin@postgres=> SELECT current_user, current_database();  --sprawdzic w jakiej bazie sie jest !!!
 127.0.0.1:2345 admin@postgres=> create extension pg_cron;
 CREATE EXTENSION
 Time: 268.376 ms
