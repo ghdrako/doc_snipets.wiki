@@ -37,3 +37,11 @@ database-flags = {
 
 
 ```
+
+* [cron.database_name](https://github.com/citusdata/pg_cron/blob/main/src/pg_cron.c) 	String. Supported in PostgreSQL 10 and later. 	Yes
+* cron.database_name | String.      Supported in PostgreSQL 10 and later. | Yes
+* cron.log_statement | boolean  on \| off  The default is on.      Supported in PostgreSQL 10 and later. | Yes
+* cron.log_run | boolean  on \| off The default is on.           Supported in PostgreSQL 10 and later. | Yes
+* cron.max_running_jobs | Integer  0 ... varies The default is 5. Supported in PostgreSQL 10 and later. | Yes
+* cron.log_min_messages | String       debug5\|debug4\|debug3\|debug2\|debug1\|debug\| info\|notice\|warning\|error\|log\|fatal\|panic      The default is warning.      Supported in PostgreSQL 10 and later. |  
+
