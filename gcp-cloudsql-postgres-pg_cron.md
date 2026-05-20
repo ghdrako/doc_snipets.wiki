@@ -63,3 +63,14 @@ SELECT cron.schedule_in_database(
   username:='ebkadm'
 );
 ```
+
+
+Jeśli tabela cron.job_run_details jest pusta, zwykle trzeba włączyć:
+``
+SET cron.log_run = on;
+```
+albo parametr instancji:
+```
+cron.log_run = on
+```
+(w Cloud SQL czasem przez flags instancji).
