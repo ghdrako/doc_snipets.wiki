@@ -38,7 +38,7 @@ database-flags = {
 
 ```
 
-"cron.database_name"="postgres" - ustawienie bazy danych na ktorej beda harmonogramy. Create etension trzeba zrobic z tej bazy jako jej wlasciciel czyli jesli bazas postgres to wlasciciel postgres. jest to default bo harmonogramy moga sie tyczyc wielu roznych baz w ramach instancjie
+"cron.database_name"="postgres" - ustawienie bazy danych na ktorej beda harmonogramy. Create etension trzeba zrobic z tej bazy jako jej wlasciciel czyli jesli bazas postgres to wlasciciel postgres. jest to default bo harmonogramy moga sie tyczyc wielu roznych baz w ramach instancji
 
 
  name | type | min support vesrsion | Restart required
