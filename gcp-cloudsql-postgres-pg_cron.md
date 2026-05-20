@@ -50,3 +50,8 @@ database-flags = {
  cron.max_running_jobs | Integer  0 ... varies The default is 5. | Pg10 | Yes
  cron.log_min_messages | String       debug5\|debug4\|debug3\|debug2\|debug1\|debug\| info\|notice\|warning\|error\|log\|fatal\|panic  The default is warning. | Pg10 | No
 
+
+
+```
+SELECT cron.schedule_in_database('daily-analyze', '43 11 * * 0', 'call ohio.gen_dinw_day(current_date-1);', 'ebkdb');
+```
