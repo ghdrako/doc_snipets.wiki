@@ -53,5 +53,13 @@ database-flags = {
 
 
 ```
-SELECT cron.schedule_in_database('daily-analyze', '43 11 * * 0', 'call ohio.gen_dinw_day(current_date-1);', 'ebkdb');
+-- Uwaga czas UTF czyli -1h lub -2h zeby miec cz\as srodkowoeuropejski
+SELECT cron.unschedule('daily-analyze' );
+SELECT cron.schedule_in_database(
+  job_name:='inwentura ohio',
+  schedule:='50 11 * * *',    
+  command:='call ohio.gen_dinw_day(current_date-1)',
+  database:='ebkdb',
+  username:='ebkadm'
+);
 ```
