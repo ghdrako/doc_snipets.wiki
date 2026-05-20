@@ -32,11 +32,15 @@ SELECT cron.schedule_in_database('weekly-vacuum', '0 4 * * 0', 'VACUUM', 'some_o
 database-flags = {             
                     ...
                     "cloudsql.enable_pg_cron"="on"
-                    "cron.database_name"="ebkdb"
+                    "cron.database_name"="postgres"
                  }
 
 
 ```
+
+"cron.database_name"="postgres" - ustawienie bazy danych na ktorej beda harmonogramy. Create etension trzeba zrobic z tej bazy jako jej wlasciciel czyli jesli bazas postgres to wlasciciel postgres
+
+
  name | type | min support vesrsion | Restart required
 -- | ---- | --- | ----
  [cron.database_name](https://github.com/citusdata/pg_cron/blob/main/src/pg_cron.c) |	String| Pg10 | Yes
