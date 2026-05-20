@@ -37,11 +37,12 @@ database-flags = {
 
 
 ```
-* name | type | min support vesrsion | Restart required
-* [cron.database_name](https://github.com/citusdata/pg_cron/blob/main/src/pg_cron.c) 	String| Pg10 | Yes
-* cron.database_name | String | Pg10 | Yes
-* cron.log_statement | boolean  on \| off  The default is on. | Pg10 | Yes
-* cron.log_run | boolean  on \| off The default is on. | Pg10 | Yes
-* cron.max_running_jobs | Integer  0 ... varies The default is 5. | Pg10 | Yes
-* cron.log_min_messages | String       debug5\|debug4\|debug3\|debug2\|debug1\|debug\| info\|notice\|warning\|error\|log\|fatal\|panic  The default is warning. | Pg10 | No
+ name | type | min support vesrsion | Restart required
+-- | ---- | --- | ----
+ [cron.database_name](https://github.com/citusdata/pg_cron/blob/main/src/pg_cron.c) 	String| Pg10 | Yes
+ cron.database_name | String | Pg10 | Yes
+ cron.log_statement | boolean  on \| off  The default is on. | Pg10 | Yes
+ cron.log_run | boolean  on \| off The default is on. | Pg10 | Yes
+ cron.max_running_jobs | Integer  0 ... varies The default is 5. | Pg10 | Yes
+ cron.log_min_messages | String       debug5\|debug4\|debug3\|debug2\|debug1\|debug\| info\|notice\|warning\|error\|log\|fatal\|panic  The default is warning. | Pg10 | No
 
