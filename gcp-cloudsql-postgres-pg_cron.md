@@ -25,3 +25,15 @@ Be careful to specify the correct target database when setting the schedule othe
 -- Vacuum every Sunday at 4:00am (GMT) in a database other than the one pg_cron is installed in
 SELECT cron.schedule_in_database('weekly-vacuum', '0 4 * * 0', 'VACUUM', 'some_other_database');
 ```
+
+
+#### Terafform
+```
+database-flags = {             
+                    ...
+                    "cloudsql.enable_pg_cron"="off"
+                    "cron.database_name"="ebkdb"
+                 }
+
+
+```
