@@ -141,3 +141,25 @@ echo "start test: "`date +"%Y.%m.%d_%H:%M:%S"` >> "${dir}/pgbench_${c}.txt"
 echo "stop test: "`date +"%Y.%m.%d_%H:%M:%S"` >> "${dir}/pgbench_${c}.txt"
 done
 ```
+
+
+#### Select-only -S
+```
+pgbench -S -c 20 -j 4 -T 60 pgbench_test
+```
+
+#### Czyszczenie bazy przed kolejnym testem -v
+```
+pgbench -v -c 20 -j 4 -T 60 pgbench_test
+```
+
+#### Stworzenie czystego templata
+```
+pgbench -i -s 50 pgbench_czysta
+
+SQL> CREATE DATABASE pgbench_run1 TEMPLATE pgbench_czysta;
+
+--- testy ----
+SQL>DROP DATABASE pgbench_run1;
+SQL>CREATE DATABASE pgbench_run2 TEMPLATE pgbench_czysta;
+```
