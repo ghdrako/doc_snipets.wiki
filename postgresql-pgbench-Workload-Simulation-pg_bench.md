@@ -163,3 +163,7 @@ SQL> CREATE DATABASE pgbench_run1 TEMPLATE pgbench_czysta;
 SQL>DROP DATABASE pgbench_run1;
 SQL>CREATE DATABASE pgbench_run2 TEMPLATE pgbench_czysta;
 ```
+
+
+####  Automatyzacja zmiana parametrow i robienie testow + wykresy
+* https://github.com/gregs1104/pgbent
