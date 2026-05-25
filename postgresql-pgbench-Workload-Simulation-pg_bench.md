@@ -143,12 +143,12 @@ done
 ```
 
 
-#### Select-only -S
+#### Select-only -S --select-only
 ```
 pgbench -S -c 20 -j 4 -T 60 pgbench_test
 ```
 
-#### Czyszczenie bazy przed kolejnym testem -v
+#### Czyszczenie bazy przed kolejnym testem -v --vacuum-all
 ```
 pgbench -v -c 20 -j 4 -T 60 pgbench_test
 ```
