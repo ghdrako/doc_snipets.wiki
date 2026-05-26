@@ -23,3 +23,5 @@
       *  Kompetencje literackie i kulturowe (0–26 pkt)
       *  Kompozycja pracy (0–6 pkt)
       *  Spójność, styl i język (0–7 pkt) 
+
+ Aby zdać, musisz uzyskać minimum 30% z 70, co oznacza zdobycie co najmniej 21 punktów
