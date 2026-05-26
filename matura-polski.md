@@ -5,3 +5,6 @@
 * https://polski.testy.dlamaturzysty.info/
 * https://wielkapowtorkamaturalna.pl/darmowe-materialy/
 * https://akademiapolskiego.edu.pl/darmowe-materialy/
+
+#### Notatka syntetyzujaca
+* https://blog.odrabiamy.pl/notatka-syntetyzujaca-na-maturze-jak-napisac/
