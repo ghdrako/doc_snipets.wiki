@@ -8,3 +8,18 @@
 
 #### Notatka syntetyzujaca
 * https://blog.odrabiamy.pl/notatka-syntetyzujaca-na-maturze-jak-napisac/
+
+
+
+#### Arkusz egzaminacyjny składa się z trzech głównych części:
+
+* Część 1: Język polski w użyciu (test) – maks. 15 punktów
+   * Zawiera zadania sprawdzające czytanie ze zrozumieniem, argumentowanie oraz notatkę syntetyzującą.
+* Część 2: Test historycznoliteracki – maks. 15 punktów
+   * Zadania otwarte i zamknięte weryfikujące znajomość lektur obowiązkowych i epok.
+* Część 3: Wypracowanie – maks. 40 punktów
+   * W wypracowaniu (na wybrany temat) sprawdzane są cztery obszary:
+      *  Spełnienie formalnych warunków polecenia (0–1 pkt)
+      *  Kompetencje literackie i kulturowe (0–26 pkt)
+      *  Kompozycja pracy (0–6 pkt)
+      *  Spójność, styl i język (0–7 pkt) 
