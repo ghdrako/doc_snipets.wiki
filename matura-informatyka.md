@@ -43,6 +43,7 @@
 * https://www.korepetycjezinformatyki.pl/arkusz-kalkulacyjny/
 * https://www.korepetycjezinformatyki.pl/wykresy-w-excelu-tego-spodziewaj-sie-tez-na-maturze-z-informatyki/
 * https://www.korepetycjezinformatyki.pl/tabele-przestawne-w-excelu/
+* https://www.korepetycjezinformatyki.pl/zadania-z-excela-na-maturze-jak-sie-za-nie-zabrac/
 
 #### Python
 * https://www.korepetycjezinformatyki.pl/matura-z-informatyki-dlaczego-python-jest-najlepszym-wyborem/
