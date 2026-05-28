@@ -9,6 +9,13 @@
 #### Notatka syntetyzujaca
 * https://blog.odrabiamy.pl/notatka-syntetyzujaca-na-maturze-jak-napisac/
 
+#### Kontekst
+* https://wielkapowtorkamaturalna.pl/darmowe-materialy/konteksty-na-maturze-z-polskiego/
+
+#### Pytania jawne
+* https://wielkapowtorkamaturalna.pl/darmowe-materialy/
+
+
 
 
 #### Arkusz egzaminacyjny składa się z trzech głównych części:
