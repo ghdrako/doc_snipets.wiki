@@ -11,6 +11,7 @@
 
 #### Kontekst
 * https://wielkapowtorkamaturalna.pl/darmowe-materialy/konteksty-na-maturze-z-polskiego/
+* https://perspektywy.pl/?option=com_content&view=article&id=9352:teksty-i-konteksty-na-maturze-z-jezyka-polskiego&catid=205&Itemid=369
 
 #### Pytania jawne
 * https://wielkapowtorkamaturalna.pl/darmowe-materialy/
