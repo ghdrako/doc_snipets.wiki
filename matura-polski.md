@@ -16,7 +16,8 @@
 #### Pytania jawne
 * https://wielkapowtorkamaturalna.pl/darmowe-materialy/
 
-
+#### Omowienie
+* https://perspektywy.pl/matura-aktualnosci/matura-2026-z-jezyka-polskiego-egzamin-ktory-zmusil-do-myslenia
 
 
 #### Arkusz egzaminacyjny składa się z trzech głównych części:
