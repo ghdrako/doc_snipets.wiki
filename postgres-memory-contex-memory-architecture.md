@@ -69,6 +69,8 @@ journalctl -u postgresql --since "1 hour ago" | grep -i memory
 
 #### Memory context
 * https://www.cybertec-postgresql.com/en/memory-context-for-postgresql-memory-management/
+* https://www.pgcon.org/2019/schedule/attachments/514_introduction-memory-contexts.pdf
+
 To reduce the danger of memory leaks, PostgreSQL has implemented its own memory management system: memory contexts. Memory contexts are chunks of memory that can grow on demand. You never directly malloc() memory in PostgreSQL, but you request memory from a memory context. If necessary, PostgreSQL will extend the memory context.
 
 The big advantage of memory contexts is that you can delete them, which frees all the memory at once. That means that you don't have to keep track of all your memory allocations. Simply make sure that you allocate memory in a memory context with the appropriate lifespan, and there is no danger of memory leaking past the end of that lifespan. For example, the PostgreSQL query executor will create an ExecutorState context before it starts processing a statement. If you need memory, you simply allocate it in that memory context. The executor will delete the ExecutorState when it is done, and there is no danger that any memory can leak past the end of the query execution.
