@@ -1,12 +1,12 @@
 * https://www.postgresql.org/docs/current/pgstatstatements.html
 * https://www.timescale.com/blog/identify-postgresql-performance-bottlenecks-with-pg_stat_statements/
 * https://docs.yugabyte.com/preview/explore/query-1-performance/pg-stat-statements/
-
+* https://boringsql.com/posts/pg-stat-statements/
 * It's part of **contrib** module but **not enable** by default.
   * Must be loaded by `shared_preload_libraries` in `postgres.conf`
 * Tracks aggregated statistics of all queries in the cluster
 
-pg_stat_statements is useed for monitoring your queries, and extract information for the historically best to worst performing queries, allowing you to know what queries should be optimized first. This extension can also be used in conjunction with load tests, allowing you to pinpoint queries that contribute to potential bottlenecks in your application.
+pg_stat_statements is used for monitoring your queries, and extract information for the historically best to worst performing queries, allowing you to know what queries should be optimized first. This extension can also be used in conjunction with load tests, allowing you to pinpoint queries that contribute to potential bottlenecks in your application.
 
 pg_stat_statements is included in the contrib module, so it ships with standard Postgres, but might not be automatically enabled:
 
@@ -22,6 +22,13 @@ CREATE EXTENSION pg_stat_statements;
 
 When `pg_stat_statements` is active, it tracks statistics across all databases of the server. To access and manipulate these statistics, the module provides views `pg_stat_statements` and `pg_stat_statements_info`, and the utility functions `pg_stat_statements_reset` and `pg_stat_statements`. **These are not available globally but can be enabled for a specific database with CREATE EXTENSION pg_stat_statements.**
 
+`pg_stat_statements` is a fixed-size hash table of running counters, kept in shared memory, keyed by a hash of your parse tree. It counts; it does not record.
+
+The counters sit in shared memory allocated at startup, and as we said, it's a fixed hash map. The number of tracked statements is capped (pg_stat_statements.max, default 5000). The **normalized** query text lives in a file on disk, $PGDATA/pg_stat_tmp/pgss_query_texts.stat, which the view joins against the in-memory counters when you read it. (WHERE id = 42 is stored as WHERE id = $1)
+
+The `queryid` is computed by Postgres core, not by the extension. When Postgres parses and analyzes a statement, it walks the resulting tree and hashes the parts that define the query's structure into single 64-bit number, leaving the constant values out. The Postgres source calls this step the *query jumble*; `pg_stat_statements` just reads the result and uses it as the key for each row. queryid: it's negative. It's a signed 64-bit integer.  It's a hash, not a sequence number. The queryid isn't stable across versions, cpu architecture and so on. The queryid tracks the OID, not the name.
+
+Drop and recreate a table, which happens all the time during migrations, dump-and-restore, or a blue-green cutover, and every query against it gets a fresh queryid, because the table now has a fresh OID. Your old stats for that table are stranded under the old id, looking like queries that simply stopped running.The dead query on your dashboard isn't dead; its OID moved.
 
 
 #### Setting up pg_stat_statements
