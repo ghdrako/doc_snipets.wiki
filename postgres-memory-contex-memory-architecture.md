@@ -1,4 +1,5 @@
 #### Memory architecture
+* https://oneuptime.com/blog/post/2026-01-25-fix-out-of-memory-postgresql/view
 <img width="1081" height="248" alt="obraz" src="https://github.com/user-attachments/assets/e3cd0bca-b6b9-432e-9fd8-573dec6b4ec9" />
 
 ```
