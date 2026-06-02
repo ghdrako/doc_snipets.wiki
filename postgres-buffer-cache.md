@@ -68,3 +68,21 @@ Local buffers are faster than shared buffers because they have simpler locking. 
 Many developers tend to default to complex [CTE logic](https://boringsql.com/posts/good-cte-bad-cte/) for intermediate data, but using temporary tables offers a distinct advantage in the form of lower I/O as the changes to temporary tables are not WAL logged and by their nature reduce pollution of shared buffer pools.
 
 If your workload involves large temporary tables, increasing temp_buffers can help keep those operations purely in RAM. However, remember that this memory is per-connection, so it multiplies across all backends.
+
+##### OS Page Cache
+
+he OS also provides read-ahead - detecting sequential access patterns and pre-loading pages before PostgreSQL requests them.
+
+This relationship explains the classic advice: set shared_buffers to 25% of RAM. You're deliberately leaving space for the OS to act as a safety net.
+```
+-- on dedicated servers with large RAM, 40% can work well
+-- but always leave room for OS cache and other processes
+ALTER SYSTEM SET shared_buffers = '8GB';
+```
+
+PostgreSQL needs to know about this combined cache for query planning. That's where `effective_cache_size` comes in - it tells the planner how much total cache (shared buffers + OS) to assume when estimating costs. This parameter allocates no memory - it's purely a hint for cost estimation.
+```
+-- estimate of total cache available (shared + OS)
+SHOW effective_cache_size;
+```
+A higher value encourages the planner to favor index scans, assuming data is likely cached somewhere even if not in shared buffers.
