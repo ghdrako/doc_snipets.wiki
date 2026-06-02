@@ -4,5 +4,5 @@
 #### Asynchroniczne (Node js) - tylko dla plikow
 <img width="1339" height="633" alt="obraz" src="https://github.com/user-attachments/assets/bc4911db-1f0a-4728-8fea-d8a0b740de09" />
 
-#### Asynchronicznie - pula
+#### Asynchronicznie - io_uring 
 <img width="1629" height="1017" alt="obraz" src="https://github.com/user-attachments/assets/6aef0e3f-08e9-43ca-bb12-692dca2169d3" />
