@@ -39,6 +39,23 @@ $> pg_repack -h <hostname> -d testdb -U csuper1 -k -t t1
 REVOKE testuser FROM csuper1;
 ```
 
+
+Warte uwagi parametry pg_repacka to:
+* `-t nazwa_tabeli` przepakowanie wybranej tabeli i jej indeksów,
+* `-i nazwa_indeksu` przepakowanie wybranego indeksu,
+* `-x nazwa_tabeli` przepakowanie wszystkich indeksów dla wybranej tabeli,
+* `-s nazwa_przestrzeni` przepakowanie tabeli lub indeksu do innej przestrzeni tabel,
+* `-S` przenieś również indeksy dla przepakowywanej tabeli,
+* `-o nazwa_kolumny"`przepakowanie tabeli i sortowanie według kolumny,
+* `-j X` użyj X procesów podczas przepakowywania, warto zaznaczyć, że jedna tabela zawsze będzie korzystała tylko z jednego procesu, ale kiedy zakończy się przepakowywanie tabeli, pg_repack zacznie zakładać X indeksów jednocześnie,
+* `-T X` - czas który pg_repack będzie oczekiwał na możliwość założenia blokady ekskluzywnej oraz po którym zabije blokujący go proces, domyślnie 60 sekund,
+* `-D` - przełącznik wyłączający powyższą opcję, przerwie proces pg_repacka zamiast zabić blokujący proces,
+* `-k` - pominięcie sprawdzenia uprawnień superużytkownika, przydatne w przypadku środowisk DBaaS, np. RDS, gdzie nie mamy dostępu do superusera, ale posiadamy wymagane uprawnienia.
+
+
+
+
+
 #### pg_squeeze
 * https://www.cybertec-postgresql.com/en/products/pg_squeeze
 pg_squeeze is built differently then pg_repack, relying on logical decoding instead of triggers. Its main benefit is a lower impact on the host system during table rebuilding, improving availability and stability.
