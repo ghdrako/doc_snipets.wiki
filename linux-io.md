@@ -7,3 +7,6 @@
 
 #### Asynchronicznie - io_uring - pamiesc wspoldzielona
 <img width="1629" height="1017" alt="obraz" src="https://github.com/user-attachments/assets/6aef0e3f-08e9-43ca-bb12-692dca2169d3" />
+
+#### Direct io
+<img width="1291" height="628" alt="obraz" src="https://github.com/user-attachments/assets/97249d33-49ff-4723-af81-c97456d4b9cb" />
