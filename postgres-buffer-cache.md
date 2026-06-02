@@ -42,7 +42,19 @@ But if this buffer is dirty, that is, it contains some modified data, the old pa
 
 Explain plan shows Hits(read from cache) and Reads(reads from disk). Jesli wspolczynnik jest niski za pierwszym razem a gdy powtarzamy zapytanie wysoki to nalezy rozwazyc zwiekszenie buffer cache. Wymaga to restartu instancji.
 
+##### shared_buffers
+The shared_buffers parameter controls the size of the shared memory, accessible to all backend processes. If any backend needs to retrieve a page, it first checks the shared buffers. If the page is present - it's a hit. No disk I/O is needed. Miss? Read it from disk (or OS cache) and store it in shared buffers for next time.
 
+However, there's more to the buffer pool than just the pages themselves. PostgreSQL needs to track metadata and provide fast lookups, so the shared memory area is organized into three components:
+* buffer blocks - the actual 8KB pages where the data lives
+* buffer descriptors - a parallel array of ~64-byte structures, one per slot.
+* hash table used for mapping page identifiers to individual buffer slots.
+
+Each descriptor then tracks which page is cached in the slot (tag), flags about the state (dirty, valid and I/O in-progress), and pin/usage counters.
+O(1) = constant time, regardless of buffer pool size.
+The hash table enables fast lookups. When a backend needs a specific page, it hashes the page identifier and jumps directly to the right bucket—no need to scan all 16,384 slots. This keeps buffer lookups at O(1) regardless of pool size.
+
+When a backend needs page N of table orders, it hashes the identifier, looks up the hash table - which drives the hit/miss logic.
 
 ##### ring buffers
 mall, private buffer pools for bulk operations. Instead of using the shared buffer pool, certain operations get their own limited ring.
