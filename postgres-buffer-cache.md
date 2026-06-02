@@ -41,3 +41,23 @@ Once the buffer to evict is found, the reference to the page that is still in th
 But if this buffer is dirty, that is, it contains some modified data, the old page cannot be simply thrown away—the buffer manager has to write it to disk first.
 
 Explain plan shows Hits(read from cache) and Reads(reads from disk). Jesli wspolczynnik jest niski za pierwszym razem a gdy powtarzamy zapytanie wysoki to nalezy rozwazyc zwiekszenie buffer cache. Wymaga to restartu instancji.
+
+
+
+##### ring buffers
+mall, private buffer pools for bulk operations. Instead of using the shared buffer pool, certain operations get their own limited ring.
+
+The individual cases are:
+
+Sequential scans on large tables over 1/4 of shared_buffers use a dedicated 256 KB ring buffer. Pages cycle through this tiny ring and never touch the main cache.
+```
+-- perform a sequential scan over a large table
+EXPLAIN (ANALYZE, BUFFERS) SELECT count(1) FROM ring_buffer_test;
+```
+Which would show you Buffers: shared read=127285 instead of hit.
+
+Bulk writes (COPY, CREATE TABLE AS) use a 16MB capped ring buffer, large enough for efficient batching, yet small enough not to pollute the shared buffer pool.
+
+As VACUUM touches every page and shouldn't evict the hot data, it uses its own dedicated ring buffer. Historically it was set to 256KB, but since PostgreSQL 17 it can be configured using vacuum_buffer_usage_limit (while previous two are given).
+
+##### Local buffers
