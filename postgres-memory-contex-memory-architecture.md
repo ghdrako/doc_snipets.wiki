@@ -1,6 +1,70 @@
 #### Memory architecture
 <img width="1081" height="248" alt="obraz" src="https://github.com/user-attachments/assets/e3cd0bca-b6b9-432e-9fd8-573dec6b4ec9" />
 
+```
+-- View all memory-related settings
+SELECT name, setting, unit, context
+FROM pg_settings
+WHERE name IN (
+    'shared_buffers',
+    'work_mem',
+    'maintenance_work_mem',
+    'effective_cache_size',
+    'temp_buffers',
+    'wal_buffers',
+    'max_connections'
+)
+ORDER BY name;
+
+-- Calculate maximum possible memory usage
+SELECT
+    (SELECT setting::int FROM pg_settings WHERE name = 'shared_buffers') *
+    (SELECT setting::int FROM pg_settings WHERE name = 'block_size') / (1024*1024) AS shared_buffers_mb,
+
+    (SELECT setting::int FROM pg_settings WHERE name = 'max_connections') *
+    (SELECT setting::int FROM pg_settings WHERE name = 'work_mem') / 1024 AS max_work_mem_mb,
+
+    (SELECT setting::int FROM pg_settings WHERE name = 'maintenance_work_mem') / 1024 AS maintenance_work_mem_mb;
+
+-- Check memory usage by backend
+SELECT
+    pid,
+    usename,
+    application_name,
+    state,
+    backend_type,
+    query
+FROM pg_stat_activity
+WHERE state = 'active';
+
+-- Check for memory-intensive operations
+SELECT
+    pid,
+    now() - query_start AS duration,
+    query,
+    state
+FROM pg_stat_activity
+WHERE state != 'idle'
+AND query NOT LIKE '%pg_stat_activity%'
+ORDER BY query_start;
+```
+##### System-Level Memory Check
+```
+# Check system memory
+
+free -h
+
+# Check PostgreSQL process memory
+ps aux --sort=-%mem | grep postgres | head -20
+
+# Check for OOM killer activity
+dmesg | grep -i "out of memory"
+dmesg | grep -i "killed process"
+
+# Check system logs
+journalctl -u postgresql --since "1 hour ago" | grep -i memory
+```
+
 
 #### Memory context
 
