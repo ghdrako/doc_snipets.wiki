@@ -11,10 +11,10 @@ The big advantage of memory contexts is that you can delete them, which frees al
 
 ##### Global Memory Contexts as a tree
 TopMemoryContext*
-• PostmasterContext
-• CacheMemoryContext*
-• MessageContext
-• TopTransactionContext
-  • CurTransactionContext*
-    • PortalContext*
-    • ErrorContext*
+* PostmasterContext
+* CacheMemoryContext*
+* MessageContext
+* TopTransactionContext
+  * CurTransactionContext*
+    * PortalContext*
+    * ErrorContext*
