@@ -34,3 +34,35 @@ WHERE backend_type = 'io worker';
 ```
 
 <img width="756" height="726" alt="obraz" src="https://github.com/user-attachments/assets/599ba22c-47dc-4995-9d6c-51ecdfa02860" />
+
+
+#### io_uring in docker
+```
+docker run -d --name=pg18io_uring  --security-opt seccomp=unconfined  -e POSTGRES_PASSWORD=secret  postgres:18 -c io_method=io_uring
+
+docker exec -it  pg18io_uring psql -U postgres -c  "show  io_method;"
+
+ io_method 
+-----------
+ io_uring
+(1 row)
+```
+```
+$ docker pull postgres:18.0-alpine3.22
+18.0-alpine3.22: Pulling from library/postgres
+Digest: sha256:fadc2b63607986d054ccb7302ca6fedc7bb9b6586d03f2110ae3fbc1ce806693
+Status: Downloaded newer image for postgres:18.0-alpine3.22
+docker.io/library/postgres:18.0-alpine3.22
+
+$ docker run -d --name=pg18alpine-io_uring \
+>    --security-opt seccomp=unconfined \
+>   -e POSTGRES_PASSWORD=secret \
+>   postgres:18.0-alpine3.22 -c io_method=io_uring
+4e4b7bf49f02bc95067bb959ccd2bb7b8ea5c97ef2e4cce7037c74fc201f7f38
+
+$ docker exec -it pg18alpine-io_uring psql -U postgres -c  "show  io_method; select version();"
+ io_method 
+-----------
+ io_uring
+(1 row)
+```
