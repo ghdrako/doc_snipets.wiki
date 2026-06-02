@@ -1,5 +1,6 @@
 #### Synchroniczne - przenoszenie miedzy cache jadra a cache user space
 <img width="1321" height="648" alt="obraz" src="https://github.com/user-attachments/assets/597cdc40-19d7-4bc8-a155-eeaceacf10f0" />
+<img width="1212" height="757" alt="obraz" src="https://github.com/user-attachments/assets/eb5696f9-7094-4bf8-834c-a9b057f3eb6f" />
 
 #### Asynchroniczne (Node js) - tylko dla plikow
 <img width="1339" height="633" alt="obraz" src="https://github.com/user-attachments/assets/bc4911db-1f0a-4728-8fea-d8a0b740de09" />
