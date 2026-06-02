@@ -52,8 +52,30 @@ Warte uwagi parametry pg_repacka to:
 * `-D` - przełącznik wyłączający powyższą opcję, przerwie proces pg_repacka zamiast zabić blokujący proces,
 * `-k` - pominięcie sprawdzenia uprawnień superużytkownika, przydatne w przypadku środowisk DBaaS, np. RDS, gdzie nie mamy dostępu do superusera, ale posiadamy wymagane uprawnienia.
 
+Dzięki temu, że pg_repack tworzy nowe obiekty, możemy za jego pomocą przenieść je do innych przestrzeni tabel również online.
+```
+sudo mkdir /ssd
+sudo chown postgres: /ssd
+sudo chmod 700 /ssd
 
+postgres=# create tablespace nowa location '/ssd';
+CREATE TABLESPACE
 
+postgres=# select schemaname,tablename,tablespace from pg_tables where tablename = 'mvcc';
+ schemaname | tablename - | tablespace
+------------+------------+------------
+ public -  -  | do_repacka |
+(1 row)
+
+postgres@ubuntu:~$ pg_repack -t do_repacka -h 127.0.0.1 -p 5432 -d postgres -U postgres -s nowa
+INFO: repacking table "public.do_repacka"
+
+postgres=# select schemaname,tablename,tablespace from pg_tables where tablename = 'do_repacka';
+ schemaname | tablename - | tablespace
+------------+------------+------------
+ public -  -  | do_repacka | nowa
+(1 row)
+```
 
 
 #### pg_squeeze
