@@ -9,3 +9,7 @@ COPY your_table FROM '/path/to/yourfile.csv' WITH (FORMAT csv, PARALLEL workers)
 COPY your_table FROM '/path/to/yourfile.csv' WITH (FORMAT csv, PARALLEL 4);
 ```
 ##### Logical replication gets full DDL support
+
+##### pg_overexplain
+
+##### asynchronous io
