@@ -172,6 +172,8 @@ SQL>CREATE DATABASE pgbench_run2 TEMPLATE pgbench_czysta;
 
 #### 
 Skrypt symuluje uproszczony system bankowy (operacje na kontach, oddziałach i historię transakcji)
+
+Skrypt /opt/test.sql
 ```
 -- przygotowanie losowych danych
 \set aid random(1, 100000 * :scale)
@@ -186,7 +188,7 @@ INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :a
 END;
 ```
 ```
-pgbench -i -s 1 -d postgres
+pgbench -t 1000 -c 15 -f /opt/test.sql -n pgbench
 ```
 Nazwa tabeli | Co przechowuje? | Odpowiednik zmiennej w skrypcie | Liczba wierszy (przy skali -s 1)
 ---------- | ---------- | --------------- | ----------------
