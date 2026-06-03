@@ -2,8 +2,14 @@
 * https://wiki.postgresql.org/wiki/Lock_Monitoring
 * https://postgres-locks.husseinnasser.com/
 * https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-TABLES
+* https://medium.com/@hnasr/postgres-locks-a-deep-dive-9fc158a5641c
 
 PostgreSQL generally uses** pessimistic locking** (although it’s also possible to use optimistic locking), which means lockable resources like tables or rows are locked upfront before they’re modified. When queries try to access lockable resources, depending on the query type, it will require either a `shared lock` or `exclusive lock`.
+
+
+Postgres table locks are in memory, **row locks are stored in the tuple (xmax system field), which saves memory at a cost of potential disk writes.** This isn’t so bad for deletes or updates because we are technically touching the row but select for updates for instance, those read operations can now cause pages to get dirty which will trigger the background writer to flush them to disk.
+
+
 
 #### Types of Locks in PostgreSQL
 * Row-Level Locks
@@ -435,4 +441,42 @@ LOG: process 457051 acquired ShareLock on transaction 35373775 after 18131.402 m
 LOG: duration: 18203.059 ms statement: DELETE FROM t_centmille_int ;
 
 ```
+##### Advisory Locks
+Advisory locks are obtained on integer values not rows or tables. Those numbers can come from columns of rows they don’t have to be.
 
+There are two types of advisory locks, session and transcation. Session locks obtained with pg_advisory_lock () are kept for the length of the session (connection), while transaction advisory locks obtained with pg_advisory_xact_lock () are kept for the length of the current running transaction.
+```
+-- Start Applicaiton Operation
+-- Acquires a session lock
+SELECT pg_advisory_lock(100);
+--TxA1
+BEGIN;
+--DO WORK
+COMMIT;
+
+                                    -- Start Applicaiton Operation
+                                    -- Attemps Acquires a session lock
+                                    -- BLOCKS (X)
+                                    SELECT pg_advisory_lock(100);
+
+
+--TxA2
+BEGIN;
+--DO MORE WORK
+COMMIT;
+--Release session lock 100
+SELECT pg_advisory_unlock(100);
+-- End Applicaiton Operation
+                                    -- TxB1, lock unblocks
+                                    BEGIN;
+                                    --DO MORE WORK
+                                    COMMIT;
+                                    -- TxB2
+                                    
+                                     BEGIN;
+                                    --DO MORE WORK
+                                    COMMIT;
+
+                                    --Release session lock 100
+                                    SELECT pg_advisory_unlock(100);
+```
