@@ -15,7 +15,7 @@ Postgres uses two main categories of locks:
   * SELECT ... FOR UPDATE - Explicitly requests an `exclusive row lock`, even without modifying data.Useful when you want to read now, modify later safely.
   * SELECT ... FOR SHARE - `shared row lock`. Multiple sessions can hold it together, but writers (who need exclusive locks) must wait.
   * Plain SELECT - Takes no row locks. PostgreSQL uses MVCC (Multi-Version Concurrency Control) to give you a snapshot of the data at query start.
-* table-level locks
+* table-level locks - Every SQL command also acquires a table lock to protect the table’s existence and schema.
 
 Postgres table locks are in memory, **row locks are stored in the tuple (xmax system field), which saves memory at a cost of potential disk writes.** This isn’t so bad for deletes or updates because we are technically touching the row but select for updates for instance, those read operations can now cause pages to get dirty which will trigger the background writer to flush them to disk.
 
