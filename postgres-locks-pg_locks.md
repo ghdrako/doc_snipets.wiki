@@ -4,7 +4,7 @@
 * https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-TABLES
 * https://medium.com/@hnasr/postgres-locks-a-deep-dive-9fc158a5641c
 
-* [[Lock Blocking Graph](https://postgreslocksexplained.com/locks/lock_tool)](https://postgreslocksexplained.com/locks/lock_tool)
+* [Lock Blocking Graph](https://postgreslocksexplained.com/locks/lock_tool)](https://postgreslocksexplained.com/locks/lock_tool)
 
 
 
