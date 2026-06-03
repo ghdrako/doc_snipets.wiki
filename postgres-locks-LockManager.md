@@ -1,5 +1,41 @@
 * https://momjian.us/main/writings/pgsql/locking.pdf
 
+### Postgres Lock Types
+* ACCESS SHARE
+* ROW SHARE
+* ROW EXCLUSIVE
+* SHARE UPDATE EXCLUSIVE
+* SHARE
+* SHARE ROW EXCLUSIVE
+* EXCLUSIVE
+* ACCESS EXCLUSIVE
+
+Share/Exclusive Types
+* ACCESS SHARE
+* ROW SHARE
+* ROW EXCLUSIVE
+* SHARE UPDATE EXCLUSIVE
+* SHARE
+* SHARE ROW EXCLUSIVE
+* EXCLUSIVE
+* ACCESS EXCLUSIV
+
+Row/Access Types
+* ACCESS SHARE
+* ROW SHARE
+* ROW EXCLUSIVE
+* SHARE UPDATE EXCLUSIVE
+* SHARE
+* SHARE ROW EXCLUSIVE
+* EXCLUSIVE
+* ACCESS EXCLUSIVE
+
+
+
+
+
+
+
 
 #### Lock Maager PG18+
 * Struktura zarządzania blokadami jest teraz bardziej rozproszona (sharded / partitioned).
@@ -43,34 +79,4 @@ HINT: You might need to increase max_locks_per_transaction.
 ```
 Podnoszenie max_locks_per_transaction pogarsza performance.
 
-
-Postgres Lock Types
-* ACCESS SHARE
-* ROW SHARE
-* ROW EXCLUSIVE
-* SHARE UPDATE EXCLUSIVE
-* SHARE
-* SHARE ROW EXCLUSIVE
-* EXCLUSIVE
-* ACCESS EXCLUSIVE
-
-Share/Exclusive Types
-* ACCESS SHARE
-* ROW SHARE
-* ROW EXCLUSIVE
-* SHARE UPDATE EXCLUSIVE
-* SHARE
-* SHARE ROW EXCLUSIVE
-* EXCLUSIVE
-* ACCESS EXCLUSIV
-
-Row/Access Types
-* ACCESS SHARE
-* ROW SHARE
-* ROW EXCLUSIVE
-* SHARE UPDATE EXCLUSIVE
-* SHARE
-* SHARE ROW EXCLUSIVE
-* EXCLUSIVE
-* ACCESS EXCLUSIVE
 
