@@ -185,6 +185,9 @@ UPDATE pgbench_branches SET bbalance = bbalance + :delta WHERE bid = :bid;
 INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :aid, :delta, CURRENT_TIMESTAMP);
 END;
 ```
+```
+pgbench -i -s 1 -d postgres
+```
 Nazwa tabeli | Co przechowuje? | Odpowiednik zmiennej w skrypcie | Liczba wierszy (przy skali -s 1)
 ---------- | ---------- | --------------- | ----------------
 pgbench_accounts | Konta klientów | :aid (Account ID) | 100 000
