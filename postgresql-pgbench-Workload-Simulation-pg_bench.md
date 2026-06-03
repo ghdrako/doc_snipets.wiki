@@ -167,3 +167,27 @@ SQL>CREATE DATABASE pgbench_run2 TEMPLATE pgbench_czysta;
 
 ####  Automatyzacja zmiana parametrow i robienie testow + wykresy
 * https://github.com/gregs1104/pgbent
+
+
+
+#### 
+Skrypt symuluje uproszczony system bankowy (operacje na kontach, oddziałach i historię transakcji)
+```
+-- przygotowanie losowych danych
+\set aid random(1, 100000 * :scale)
+\set bid random(1, 1 * :scale)
+\set tid random(1, 10 * :scale)
+\set delta random(-5000, 5000)
+-- blok tranzakcyjny
+BEGIN;
+UPDATE pgbench_accounts SET abalance = abalance + :delta WHERE aid = :aid; 
+UPDATE pgbench_branches SET bbalance = bbalance + :delta WHERE bid = :bid; 
+INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :aid, :delta, CURRENT_TIMESTAMP);
+END;
+```
+Nazwa tabeli | Co przechowuje? | Odpowiednik zmiennej w skrypcie | Liczba wierszy (przy skali -s 1)
+---------- | ---------- | --------------- | ----------------
+pgbench_accounts | Konta klientów | :aid (Account ID) | 100 000
+pgbench_branches | Oddziały banku | :bid (Branch ID) | 1
+pgbench_tellers	Kasjerzy/Stanowiska | :tid (Teller ID) | 10
+pgbench_history	Historia operacji | Brak (jest tu tylko INSERT)	| Zaczyna od 0 (rośnie z każdym testem)
