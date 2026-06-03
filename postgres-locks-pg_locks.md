@@ -480,3 +480,8 @@ SELECT pg_advisory_unlock(100);
                                     --Release session lock 100
                                     SELECT pg_advisory_unlock(100);
 ```
+
+#### Weak Locks
+Postgres has weak locks, those are table locks that rarely conflicts , acquired by DMLs, they are mainly AccessShareLock, RowShareLock, RowExclusiveLock.
+
+Because they are common, and weak, Postgres manages them through a fast path a data structure in the process as oppose through the normal lock manager. But it can’t just use that data structure with no limit, it has a limit and that limit is 16 weak locks per backend process according to the constant [FP_LOCK_SLOTS_PER_BACKEND](https://github.com/postgres/postgres/blob/master/src/include/storage/proc.h#L85) which can’t be changed unless you recompile postgres alas. If you don’t know backend process == connection in postgres. So if your data model is heavily normalized OR you are using partitioning and your queries are scanning multiple partitioning in a long transaction watch out not to exceed that. otherwise you hit the lock manager and contention is created.
