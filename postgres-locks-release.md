@@ -112,4 +112,37 @@ FROM pg_stat_activity a
      LEFT OUTER JOIN pg_locks l on (a.pid = l.pid and not l.granted)
 ORDER BY lock_depth;
 ```
+```
+-- inspect active locks
+SELECT
+  l.locktype,
+  l.relation::regclass AS table_name,
+  l.mode,
+  l.granted,
+  l.pid,
+  a.query,
+  a.state,
+  age(now(), a.query_start) AS duration
+FROM pg_locks l
+JOIN pg_stat_activity a ON l.pid = a.pid
+WHERE l.relation IS NOT NULL
+  AND a.pid <> pg_backend_pid()
+ORDER BY a.query_start;
+```
+```
+--blocked queries
 
+SELECT
+  blocked.pid AS blocked_pid,
+  blocked.query AS blocked_query,
+  blocking.pid AS blocking_pid,
+  blocking.query AS blocking_query,
+  age(now(), blocked.query_start) AS waiting_duration
+FROM pg_stat_activity blocked
+JOIN pg_locks bl ON blocked.pid = bl.pid AND NOT bl.granted
+JOIN pg_locks l ON bl.relation = l.relation
+  AND bl.locktype = l.locktype AND l.granted
+JOIN pg_stat_activity blocking ON l.pid = blocking.pid
+WHERE blocked.pid <> blocking.pid;
+
+```
