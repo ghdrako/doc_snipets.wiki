@@ -189,5 +189,5 @@ Nazwa tabeli | Co przechowuje? | Odpowiednik zmiennej w skrypcie | Liczba wiersz
 ---------- | ---------- | --------------- | ----------------
 pgbench_accounts | Konta klientów | :aid (Account ID) | 100 000
 pgbench_branches | Oddziały banku | :bid (Branch ID) | 1
-pgbench_tellers	Kasjerzy/Stanowiska | :tid (Teller ID) | 10
+pgbench_tellers	| Kasjerzy/Stanowiska | :tid (Teller ID) | 10
 pgbench_history	Historia operacji | Brak (jest tu tylko INSERT)	| Zaczyna od 0 (rośnie z każdym testem)
