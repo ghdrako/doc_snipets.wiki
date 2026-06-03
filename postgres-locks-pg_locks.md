@@ -55,6 +55,21 @@ SELECT | ALTER TABLE | 🚫 No, must wait[3](https://challahscript.com/what_i_wi
 ALTER TABLE | SELECT | 🚫 No, must wait[3](https://challahscript.com/what_i_wish_someone_told_me_about_postgres#fn:alter_table_special_cases)
 
 
+#### General advice
+1. Always set lock_timeout 
+2. Use CONCURRENTLY whenever possible - CREATE INDEX, DROP INDEX, REINDEX, and REFRESH MATERIALIZED VIEW all have CONCURRENTLY variants. 
+3. Avoid ACCESS EXCLUSIVE unless necessary
+
+Most ACCESS EXCLUSIVE operations have safer alternatives. Adding NOT NULL can use the CHECK pattern. Adding a UNIQUE constraint can use CREATE UNIQUE INDEX CONCURRENTLY + ADD CONSTRAINT USING INDEX. Column type changes can use expand-contract with a new column.
+4. Keep transactions short 
+
+
+
+
+#### Problem with Lock Queue
+
+**PostgreSQL lock acquisition is a FIFO queue. If your DDL statement is waiting for an ACCESS EXCLUSIVE lock, every subsequent query that needs a conflicting lock queues up behind it.**
+
 Statements requesting access for a lock type are put into a queue where they wait in order.
 If transaction B is waiting to acquire the lock type that transaction A holds, B must wait for A.
 The pids for the backend processes are logged, including the statement holding a lock type and the statements waiting to acquire it.
