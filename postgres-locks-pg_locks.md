@@ -4,8 +4,7 @@
 * https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-TABLES
 * https://medium.com/@hnasr/postgres-locks-a-deep-dive-9fc158a5641c
 
-* [Lock Blocking Graph](https://postgreslocksexplained.com/locks/lock_tool)](https://postgreslocksexplained.com/locks/lock_tool)
-
+* [Lock Blocking Graph](https://postgreslocksexplained.com/locks/lock_tool)
 
 
 PostgreSQL generally uses** pessimistic locking** (although it’s also possible to use optimistic locking), which means lockable resources like tables or rows are locked upfront before they’re modified. When queries try to access lockable resources, depending on the query type, it will require either a `shared lock` or `exclusive lock`.
