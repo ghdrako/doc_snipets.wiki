@@ -1,5 +1,20 @@
 * https://momjian.us/main/writings/pgsql/locking.pdf
 
+
+Lock Level | Blocks Reads? | Blocks Writes? | Acquired By
+-- | -- | -- | --
+ACCESS SHARE | No | No | SELECT
+ROW SHARE | No | No | SELECT FOR UPDATE/SHARE
+ROW EXCLUSIVE | No | No | INSERT, UPDATE, DELETE
+SHARE UPDATE EXCLUSIVE | No | No | VACUUM, CREATE INDEX CONCURRENTLY, ALTER TABLE (some)
+SHARE | No | Yes | CREATE INDEX (without CONCURRENTLY)
+SHARE ROW EXCLUSIVE | No | Yes | CREATE TRIGGER, some ALTER TABLE
+EXCLUSIVE | No | Yes | REFRESH MATERIALIZED VIEW CONCURRENTLY
+ACCESS EXCLUSIVE | Yes | Yes | DROP, TRUNCATE, most ALTER TABLE, VACUUM FULL, CLUSTER
+
+The key insight: ACCESS EXCLUSIVE is the only lock that blocks reads. Everything else allows SELECT queries to continue. But anything from SHARE upward blocks writes (INSERT, UPDATE, DELETE)
+
+
 ### Postgres Lock Types
 * ACCESS SHARE
 * ROW SHARE
