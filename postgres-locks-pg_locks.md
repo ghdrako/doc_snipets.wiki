@@ -11,9 +11,9 @@ PostgreSQL generally uses** pessimistic locking** (although it’s also possible
 
 Postgres uses two main categories of locks: 
 * row-level locks - prevent two transactions from modifying the same row at the same time.
-  * UPDATE / DELETE - exclusive row lock 
-  * SELECT ... FOR UPDATE - Explicitly requests an exclusive row lock, even without modifying data.Useful when you want to read now, modify later safely.
-  * SELECT ... FOR SHARE - shared row lock. Multiple sessions can hold it together, but writers (who need exclusive locks) must wait.
+  * UPDATE / DELETE - `exclusive row lock` 
+  * SELECT ... FOR UPDATE - Explicitly requests an `exclusive row lock`, even without modifying data.Useful when you want to read now, modify later safely.
+  * SELECT ... FOR SHARE - `shared row lock`. Multiple sessions can hold it together, but writers (who need exclusive locks) must wait.
   * Plain SELECT - Takes no row locks. PostgreSQL uses MVCC (Multi-Version Concurrency Control) to give you a snapshot of the data at query start.
 * table-level locks
 
@@ -27,8 +27,8 @@ Postgres table locks are in memory, **row locks are stored in the tuple (xmax sy
   * `SELECT FOR SHARE` : Allows other transactions to read the rows but prevents them from acquiring exclusive locks (for example, updates or deletions).
 * Table Locks
   * `ACCESS EXCLUSIVE` : Blocks all other operations, including SELECTs . Used for operations such as DROP TABLE .
-  * ACCESS SHARE : Allows other transactions to read the table but blocks schema modifications.
-  * SHARE ROW EXCLUSIVE : Used for operations such as CREATE INDEX , blocking other modifications but allowing SELECT queries.
+  * `ACCESS SHARE` : Allows other transactions to read the table but blocks schema modifications.
+  * `SHARE ROW EXCLUSIVE` : Used for operations such as CREATE INDEX , blocking other modifications but allowing SELECT queries.
 
 Locks can be created:
 * Explicit: https://www.postgresql.org/docs/current/explicit-locking.html
