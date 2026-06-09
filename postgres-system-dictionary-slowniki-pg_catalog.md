@@ -151,6 +151,27 @@ SELECT *
      ;
 ```
 
+Lista kolumn z komentarzami - odpowiednik \dt+
+```
+SELECT
+    c.column_name,
+    c.data_type,
+    c.udt_name AS pg_type,
+    pgd.description AS comment
+FROM information_schema.columns c
+LEFT JOIN pg_catalog.pg_statio_all_tables st
+       ON st.relname = c.table_name
+LEFT JOIN pg_catalog.pg_description pgd
+       ON pgd.objoid = st.relid
+      AND pgd.objsubid = c.ordinal_position
+WHERE c.table_schema = 'public'
+  AND c.table_name = 'users'
+ORDER BY c.ordinal_position;
+```
+
+
+
+
 Szukanie kolumn o podanej nazwie
 ```
 SELECT 
