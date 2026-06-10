@@ -2,5 +2,8 @@
 
 
 * https://planetscale.com/neki
-* https://pgdog.dev/blog/our-funding-announcement - is the idea to bring an AWS Aurora-style storage mechanism natively to Postgres
+* https://pgdog.dev/blog/our-funding-announcement - 
+  * https://pgdog.dev/blog/pgdog-vs-citus
+  * mozna zastapic pgboucer
+  * to jest proxy w rust
 * https://multigres.com/
