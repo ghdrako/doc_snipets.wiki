@@ -5,6 +5,7 @@
 
 * https://pedropark99.github.io/zig-book/
 * https://ziglearn.org/chapter-0/
+* https://github.com/boringcollege/zig-by-example
 
 
 * [Zig Master Video Series](https://www.youtube.com/playlist?list=PLtB7CL7EG7pDKdSBA_AlNYrEsISOHBOQL)
