@@ -182,6 +182,9 @@ select * from pg_stat_progress_copy;
 ```
 
 
+
+
+#### Example
 ```
 -- COPY: bulk load and unload (server-side)
 -- Export to stdout (redirect to file from shell: psql ... > out.csv)
