@@ -180,3 +180,25 @@ Example if you want to represent two values Fred "wiggle" Smith and one, two, yo
 ```
 select * from pg_stat_progress_copy;
 ```
+
+
+```
+-- COPY: bulk load and unload (server-side)
+-- Export to stdout (redirect to file from shell: psql ... > out.csv)
+COPY (SELECT id, name FROM fruits ORDER BY id) TO STDOUT WITH (FORMAT csv, HEADER true);
+
+-- Import from file (server must read the path; or use \copy in psql for client-side)
+-- \copy fruits FROM '/path/to/file.csv' WITH (FORMAT csv, HEADER true);
+```
+Running with `-f` sends the COPY output to your terminal. To save to a file from the shell: psql -f source/copy.sql postgres > out.csv.
+
+To run:
+```
+$ psql -f source/copy.sql postgres
+id,name
+1,apricot
+2,banana
+3,cherry
+4,date
+5,elderberry
+```
