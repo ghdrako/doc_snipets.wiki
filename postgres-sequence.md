@@ -11,6 +11,9 @@ user to retrieve the current value of the sequence.
 grant usage, select on sequence claim01_claim_id_seq to readonly;
 \z claim01_claim_id_seq
 ```
+
+### Working with sequences directly
+
 #### create sequence manualy
 
 ```
@@ -84,6 +87,18 @@ db=# SELECT * FROM sale_id_seq;
 ────────────┼─────────┼───────────
         155 │      10 │ t
 ```
+
+
+Typical use case: after a bulk import or manual insert of high IDs, you may need to bump the sequence:
+```
+-- Set the sequence to at least the current max(id)
+SELECT setval('users_id_seq',
+(SELECT COALESCE(MAX(id), 1) FROM users),
+true);
+```
+The third parameter `true` means “the sequence has been used, so nextval will return last_value + 1”
+
+
 
 ####   Serial Data Type Sequence
 starszy sposób definiowania automatycznych wartości w PostgreSQL. Sekwencja jest zarządzana jako osobny obiekt w bazie danych. Eksportowanie i importowanie danych (np. w przypadku dumpu) może wymagać ręcznej pracy przy ponownym łączeniu kolumn z sekwencjami. 
