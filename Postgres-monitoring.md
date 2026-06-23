@@ -60,6 +60,30 @@ Other database-related information that can be monitored on a daily or weekly ba
 * Number of wal files generated
 
 
+
+#### Database-level overview:
+``` 
+SELECT
+datname,
+numbackends,
+xact_commit,
+xact_rollback,
+blks_read,
+blks_hit,
+tup_returned,
+tup_fetched,
+tup_inserted,
+tup_updated,
+tup_deleted
+FROM pg_stat_database
+WHERE datname NOT IN ('template0', 'template1')
+ORDER BY blks_read DESC;
+```
+Interpretation:
+* `numbackends` – number of connections to that database.
+* `blks_read` vs `blks_hit` – physical reads vs cache hits.
+* `tup_*` – how many rows were returned/fetched/modified.
+
 #### Long running query
 ```
 SELECT
