@@ -35,9 +35,9 @@ autovacuum_vacuum_cost_limit = 2000      -- Allow more aggressive work per autov
 ```
 
 Warto również sprawdzić, czy:
-* old_snapshot_threshold nie jest włączony,
-* vacuum_freeze_min_age nie jest za niski,
-* track_io_timing nie obciąża systemu - odpytuje system o czas podczas io-ków - wypelnia kolumny dla stat_statements
+* `old_snapshot_threshold` nie jest włączony,
+* `vacuum_freeze_min_age` nie jest za niski,
+* `track_io_timing` nie obciąża systemu - odpytuje system o czas podczas io-ków - wypelnia kolumny dla stat_statements
 
 
 #### Autovacum
