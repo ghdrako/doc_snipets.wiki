@@ -90,7 +90,14 @@ db=# SELECT * FROM sale_id_seq;
 ────────────┼─────────┼───────────
         155 │      10 │ t
 ```
-
+```
+SELECT
+sequence_name,
+last_value,
+is_called
+FROM information_schema.sequences
+WHERE sequence_schema = 'public';
+```
 
 Typical use case: after a bulk import or manual insert of high IDs, you may need to bump the sequence:
 ```
