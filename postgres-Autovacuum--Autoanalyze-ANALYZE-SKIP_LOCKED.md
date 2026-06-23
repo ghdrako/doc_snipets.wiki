@@ -10,6 +10,10 @@
 
 
 ```
+SHOW autovacuum;
+SHOW autovacuum_vacuum_scale_factor;
+SHOW autovacuum_analyze_scale_factor;
+SHOW autovacuum_vacuum_cost_limit;
 show autovacuum_work_mem;
 show maintenance_work_mem;
 show autovacuum_vacuum_cost_limit;
@@ -21,6 +25,15 @@ ALTER TABLE big_table SET (
   autovacuum_vacuum_scale_factor = 0.01,
   autovacuum_analyze_scale_factor = 0.005);
  ```
+```
+ALTER TABLE events
+SET (
+autovacuum_vacuum_scale_factor = 0.02,  -- Start vacuuming when roughly 2% of rows have been changed.
+autovacuum_analyze_scale_factor = 0.05,  -- Start analyzing when roughly 5% of rows have been changed.
+autovacuum_vacuum_cost_limit = 2000      -- Allow more aggressive work per autovacuum run for this table.
+);
+```
+
 Warto również sprawdzić, czy:
 * old_snapshot_threshold nie jest włączony,
 * vacuum_freeze_min_age nie jest za niski,
