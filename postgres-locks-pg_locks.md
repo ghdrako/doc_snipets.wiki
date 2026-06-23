@@ -452,6 +452,17 @@ LOG: duration: 18203.059 ms statement: DELETE FROM t_centmille_int ;
 
 ```
 ##### Advisory Locks
+They’re independent from row/table locks and only affect code that chooses to use them. You can treat them as global mutexes across sessions, keyed by integers (or two 32-bit ints for namespacing).
+Examples:
+```
+-- Acquire a session-level lock (blocks until acquired)
+SELECT pg_advisory_lock(123456);
+- Try to acquire without waiting
+SELECT pg_try_advisory_lock(123456); -- returns true/false
+-- Release
+SELECT pg_advisory_unlock(123456);
+````
+
 Advisory locks are obtained on integer values not rows or tables. Those numbers can come from columns of rows they don’t have to be.
 
 There are two types of advisory locks, session and transcation. Session locks obtained with pg_advisory_lock () are kept for the length of the session (connection), while transaction advisory locks obtained with pg_advisory_xact_lock () are kept for the length of the current running transaction.
@@ -490,6 +501,17 @@ SELECT pg_advisory_unlock(100);
                                     --Release session lock 100
                                     SELECT pg_advisory_unlock(100);
 ```
+
+Locks can also be tied to a transaction (auto-released on commit/rollback):
+```
+BEGIN;
+SELECT pg_advisory_xact_lock(42);
+-- do some work that must be serialized
+COMMIT;
+```
+This is useful for:
+* Coordinating rare but critical operations (e.g. “run this maintenance block one at a time cluster-wide”).
+* Implementing app-level serialization without hammering relational locks.
 
 #### Weak Locks
 Postgres has weak locks, those are table locks that rarely conflicts , acquired by DMLs, they are mainly AccessShareLock, RowShareLock, RowExclusiveLock.
