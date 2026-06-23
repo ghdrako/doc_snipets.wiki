@@ -18,6 +18,24 @@ show autovacuum_work_mem;
 show maintenance_work_mem;
 show autovacuum_vacuum_cost_limit;
 show autovacuum_max_workers;
+
+
+SELECT
+relname,
+n_tup_ins,
+n_tup_upd,
+n_tup_del,
+n_tup_hot_upd,
+n_dead_tup,
+last_vacuum,
+last_autovacuum,
+last_analyze,
+last_autoanalyze,
+vacuum_count,
+autovacuum_count
+FROM pg_stat_user_tables
+ORDER BY n_tup_upd + n_tup_del DESC
+LIMIT 20;
 ```
 dla dużych tabel można wprowadzić konkretne/dedykowane ustawienia autovacuum, np.:
 ```
