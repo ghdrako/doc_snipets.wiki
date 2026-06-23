@@ -1,5 +1,8 @@
 ### sequence postgres
 
+* Sequences are not transactional in the sense of “roll back increments” – if you call `nextval` and then roll back, that value is lost forever. 
+
+
 #### Permitions
  By default, only the owner of the sequence has permission to access it.
 To allow other roles or users to use the sequence, you need 
