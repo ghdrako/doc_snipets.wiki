@@ -63,9 +63,9 @@ czyli widok nadal działał, tylko już na starej kolumnie pod nową nazwą.
 
 ### Alter table only
 W PostgreSQL słowo kluczowe ONLY w poleceniu ALTER TABLE służy do ograniczenia działania modyfikacji wyłącznie do wskazanej tabeli, bez wpływu na jej tabele potomne w hierarchii dziedziczenia.​
-#### Znaczenie ALTER TABLE ONLY
+#### Znaczenie `ALTER TABLE ONLY`
 
-Domyślnie, jeśli tabela posiada tabele potomne (np. w przypadku dziedziczenia), polecenie ALTER TABLE zastosuje zmiany zarówno do tabeli nadrzędnej, jak i wszystkich jej potomków. Dodanie słowa ONLY przed nazwą tabeli powoduje, że zmiana dotyczy tylko tej konkretnej tabeli, bez propagowania do tabel potomnych.​
+Domyślnie, jeśli tabela posiada tabele potomne (np. w przypadku dziedziczenia), polecenie ALTER TABLE zastosuje zmiany zarówno do tabeli nadrzędnej, jak i wszystkich jej potomków. Dodanie słowa `ONLY` przed nazwą tabeli powoduje, że zmiana dotyczy tylko tej konkretnej tabeli, bez propagowania do tabel potomnych.​
 
 Przykład:
 ```
