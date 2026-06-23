@@ -27,6 +27,13 @@ don’t block writers and vice versa where user action is not required and is
 managed by PostgreSQL Server.
 
 The default isolation level is **READ COMMITTED**.
+
+```
+-- check current defaults
+SHOW default_transaction_isolation;
+SHOW transaction_isolation; -- for current session
+```
+
 #### Example
 tabela
 ```
