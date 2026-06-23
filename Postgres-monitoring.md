@@ -18,6 +18,23 @@ Examle of tools:
 * Percona Monitoring and Management (PMM)
 * pganalyze / pgDash (komercyjny SaaS)
 
+####  Core monitoring views: your new dashboard
+* `pg_stat_activity` for concurrency. 
+* `pg_stat_database` – per-database counters.
+* `pg_stat_user_tables` / `pg_stat_all_tables` – table-level stats.
+* `pg_stat_user_indexes` – index usage.
+* `pg_locks` – lock info.
+* `pg_stat_bgwriter` – background writes, checkpoints.
+* `pg_stat_wal` – WAL statistics (newer versions).
+* `pg_stat_replication` – replication status (we’ll use this in HA)
+
+
+
+
+
+
+
+
 #### Frequent Monitoring
 The following database information needs frequent monitoring every minute or 5 minutes:
 * Active session
