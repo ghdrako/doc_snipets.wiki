@@ -313,6 +313,7 @@ postgres=# ALTER SYSTEM SET default_transaction_isolation TO 'SERIALIZABLE';
 To set isolation level for the session or for individual transactions, you 
 must use the command inside a translation block of begin and end. Here is 
 an example:
+#### Set isolation for a single transaction:
 ```
 BEGIN;
 SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
@@ -324,7 +325,14 @@ If you do not set inside the block, you will receive this error:
 postgres=# SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 WARNING: SET TRANSACTION can only be used in transaction blocks
 ```
-The default transaction level is displayed with the show command:
+
+Set isolation at session level:
+```
+SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+```
+
+
+#### Show default transaction level:
 ```
 postgres=# SHOW default_transaction_isolation;
 default_transaction_isolation
