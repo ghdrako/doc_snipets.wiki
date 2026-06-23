@@ -5,6 +5,12 @@
 * `pg_statistic` – przechowuje dane z ANALYZE (rozkłady wartości kolumn, selektywności). To jest statystyka do planera zapytań, nie do monitoringu.
 * `pg_statistic_ext` – rozszerzone statystyki (korelacje, wielokolumnowe).
 
+#### Reset stats when needed (not casually in prod):
+```
+SELECT pg_stat_reset();
+SELECT pg_stat_reset_shared('bgwriter');
+SELECT pg_stat_reset_single_table_counters('public', 'mytable');
+```
 
 ### Normal statistics
 
