@@ -14,6 +14,9 @@ Examle of tools:
 * Nagios
 * Zabbix
 * datadog
+* Stack: Prometheus + postgres_exporter + Grafana
+* Percona Monitoring and Management (PMM)
+* pganalyze / pgDash (komercyjny SaaS)
 
 #### Frequent Monitoring
 The following database information needs frequent monitoring every minute or 5 minutes:
