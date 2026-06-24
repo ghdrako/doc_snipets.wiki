@@ -49,4 +49,22 @@ In boosting, correcting errors for each new tree is a distinct approach from bag
 a bagging model, new trees pay no attention to previous trees. Also, new trees are built 
 from scratch using bootstrapping, and the final model aggregates all individual trees. In 
 boosting, however, each new tree is built from the previous tree. The trees do not operate 
-in isolation; instead, they are built on top of one another
+in isolation; instead, they are built on top of one another.
+
+##### AdaBoost
+AdaBoost is one of the earliest and most popular boosting models. In AdaBoost, each 
+new tree adjusts its weights based on the errors of the previous trees. More attention is 
+paid to predictions that went wrong by adjusting weights that affect those samples at a 
+higher percentage. By learning from its mistakes, AdaBoost can transform weak learners 
+into strong learners. A weak learner is a machine learning algorithm that barely performs 
+better than chance. By contrast, a stronger learner has learned a considerable amount 
+from data and performs quite well.
+
+The general idea behind boosting algorithms is to transform weak learners into strong 
+learners. A weak learner is hardly better than random guessing. But there is a purpose 
+behind the weak start. Building on this general idea, boosting works by focusing on 
+iterative error correction, not by establishing a strong baseline model. If the base model is 
+too strong, the learning process is necessarily limited, thereby undermining the general 
+strategy behind boosting models.
+Weak learners are transformed into strong learners through hundreds of iterations.  
+In this sense, a small edge goes a long way. I
