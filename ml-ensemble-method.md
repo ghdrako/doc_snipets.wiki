@@ -40,3 +40,13 @@ are unable to address.
 An ensemble method capable of improving upon initial shortcomings, an ensemble 
 method that will learn from the mistakes of trees in future rounds, could be advantageous. 
 Boosting was designed to learn from the mistakes of trees in early rounds.
+
+#### Boosting aggregation
+Boosting, by contrast, learns from the mistakes of individual trees. The general idea is to 
+adjust new trees based on the errors of previous trees.
+
+In boosting, correcting errors for each new tree is a distinct approach from bagging. In 
+a bagging model, new trees pay no attention to previous trees. Also, new trees are built 
+from scratch using bootstrapping, and the final model aggregates all individual trees. In 
+boosting, however, each new tree is built from the previous tree. The trees do not operate 
+in isolation; instead, they are built on top of one another
