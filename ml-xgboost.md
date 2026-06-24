@@ -16,3 +16,8 @@ Like XGBoost, random forests are ensembles of decision trees. The difference is 
 trees via boosting. Random forests are a viable alternative to XGBoost
 
 
+```
+from xgboost import XGBClassifier
+cross_val(XGBClassifier(n_estimators=5)
+```
+
