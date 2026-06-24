@@ -79,3 +79,8 @@ that are already correct.
 Building a machine learning algorithm that solely focuses on the errors requires a 
 comprehensive method that sums errors to make accurate final predictions. This method 
 leverages residuals, the difference between the model's predictions and actual values.
+
+###### Residuals
+The residuals are the difference between the errors and the predictions of a given model. 
+In statistics, residuals are commonly analyzed to determine how good a given linear 
+regression model fits the data. The goal of linear regression is to minimize the square of the residuals.
