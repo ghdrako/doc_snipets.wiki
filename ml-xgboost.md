@@ -1,3 +1,4 @@
+### XGBoost(Extreme Gradient Boosting)
 XGBoost is an ensemble method, meaning that it is composed of different machine 
 learning models that combine to work together. The individual models that make up the 
 ensemble in XGBoost are called base learners.
@@ -13,3 +14,5 @@ XGBoost employ.
 
 Like XGBoost, random forests are ensembles of decision trees. The difference is that random forests combine trees via bagging, while XGBoost combines 
 trees via boosting. Random forests are a viable alternative to XGBoost
+
+
