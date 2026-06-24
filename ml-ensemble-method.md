@@ -84,3 +84,13 @@ leverages residuals, the difference between the model's predictions and actual v
 The residuals are the difference between the errors and the predictions of a given model. 
 In statistics, residuals are commonly analyzed to determine how good a given linear 
 regression model fits the data. The goal of linear regression is to minimize the square of the residuals.
+
+###### Base learner
+The initial decision tree in the gradient boosting regressor is called the base learner 
+because it's at the base of the ensemble. It's the first learner in the process. The term 
+learner here is indicative of a weak learner transforming into a strong learner.
+
+###### XGBoost
+XGBoost is an advanced version of gradient boosting with the same general structure, 
+meaning that it transforms weak learners into strong learners by summing the residuals  
+of trees.
