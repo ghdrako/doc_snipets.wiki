@@ -67,4 +67,15 @@ iterative error correction, not by establishing a strong baseline model. If the 
 too strong, the learning process is necessarily limited, thereby undermining the general 
 strategy behind boosting models.
 Weak learners are transformed into strong learners through hundreds of iterations.  
-In this sense, a small edge goes a long way. I
+In this sense, a small edge goes a long way. 
+
+##### Distinguishing gradient boosting
+Gradient boosting uses a different approach than AdaBoost. While gradient boosting 
+also adjusts based on incorrect predictions, it takes this idea one step further: gradient 
+boosting fits each new tree entirely based on the errors of the previous tree's predictions. 
+That is, for each new tree, gradient boosting looks at the mistakes and then builds a new 
+tree completely around these mistakes. The new tree doesn't care about the predictions 
+that are already correct.
+Building a machine learning algorithm that solely focuses on the errors requires a 
+comprehensive method that sums errors to make accurate final predictions. This method 
+leverages residuals, the difference between the model's predictions and actual values.
