@@ -16,6 +16,7 @@
 * https://www.pgmustard.com
 * https://flame-explain.com/visualize/input
 * [explain.dalibo.com](https://explain.dalibo.com/)
+* https://deepwiki.com/dalibo/explain.dalibo.com/1-overview
 * https://github.com/chriserin/pg_explain/ - cli visualizer
 
 
