@@ -51,7 +51,7 @@ SELECT 'A' || NULL || 'B' FROM dual; -> AB |  SELECT 'A' || COALESCE(NULL, '') |
 `::` or function `CAST`  `select '123':INTEGER;`| `select cast('123' as number) from dual;`| rzutowanie typów
 `LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wyników zapytań
 `ALTER TABLE table_name RENAME TO new_table_name;` | `ALTER TABLE table_name RENAME TO new_table_name;' `alter table ebk.jeden rename to temp_jeden;`| rename table
-SELECT ROWNUM, * FROM employees; | SELECT ROW_NUMBER() OVER () AS rownum, * FROM employees; |
+SELECT ROWNUM, * FROM employees; | SELECT ROW_NUMBER() OVER () AS rownum, * FROM employees; | Klauzula `WITH ORDINALITY` w PostgreSQL 9.4 pozwala na numerowanie wierszy wyników wywołania funkcji
 brak | synonymes,hints | 
 status_zadluzenia varchar(4) NOT NULL DEFAULT 'OK'::character varying  | status_zadluzenia varchar2(4) DEFAULT 'OK' NOT NULL | w oracle najpierw musi być default a potem not null - jak odwrotnie to błąd
 Minus, except | except | minus i except działają tak samo usuwają z wyniku jednego selecta wynik drugiego. Except jest szerzej wspierany więc lepiej go uzywac
