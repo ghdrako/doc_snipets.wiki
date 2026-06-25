@@ -26,9 +26,14 @@ Jeśli tak nie jest, wygeneruj ją:
 ```
 $ sudo locale-gen pl_PL.utf8
 ```
+W `/etc/postgresql-common/createcluster.conf` ustaw przynajmniej sumy kontrolne i komunikaty po angielsku:
+```
+initdb_options = '--data-checksums--lc-messages=C'
+```
+
 Teraz można przystąpić do instalacji
 ```
-$ sudo apt-get install postgresql-17
+$ sudo apt-get install postgresql-17 postgresql-client-17
 $ sudo-u postgres psql-c 'select version()'
 ```
 Podczas instalacji PostgreSQL tworzy specjalne konto postgres, na którego rzecz działają procesy obsługujące serwer i do którego należą wszystkie pliki związane z systemem zarządzania bazą danych. PostgreSQL będzie uruchamiany automatycznie przy ponownym uruchomieniu systemu operacyjnego. Przy ustawieniach domyślnych nie jest to problem, ponieważ w przypadku braku zapytań do serwera zużycie zasobów systemowych jest minimalne. Jeśli jednak zechcesz wyłączyć automatyczne uruchamianie, wykonaj
