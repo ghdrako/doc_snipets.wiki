@@ -24,8 +24,9 @@ Nazwa (Name) | Rozmiar (Storage Size) | Opis (Description) | Wartość minimalna
 | **time** `[ (p) ] with time zone` | 12 bytes | time of day (no date), with time zone | 00:00:00+1559 | 24:00:00-1559 | 1 microsecond |
 | **interval** `[ fields ] [ (p) ]` | 16 bytes | time interval | -178000000 years | 178000000 years | 1 microsecond |
 
-`timestamptz` is accepted as an abbreviation for timestamp with time zone; this is a PostgreSQL extension
-
+* `timestamptz` is accepted as an abbreviation for timestamp with time zone; this is a PostgreSQL extension
+* `time`, `timestamp`, and `interval` accept an optional precision value p which specifies the number of fractional digits retained in the seconds field. By default, there is no explicit bound on precision. The allowed range of p is from 0 to 6.
+* For timestamp with time zone, the internally stored value is always in UTC (Universal Coordinated Time, traditionally known as Greenwich Mean Time, GMT). An input value that has an explicit time zone specified is converted to UTC using the appropriate offset for that time zone. If no time zone is stated in the input string, then it is assumed to be in the time zone indicated by the system's TimeZone parameter, and is converted to UTC using the offset for the timezone zone. When a timestamp with time zone value is output, it is always converted from UTC to the current timezone zone, and displayed as local time in that zone. 
 
 #### Current
 * `CURRENT_TIMESTAMP,transaction_timestamp(),now()` - functions all return values based on the start time of the current transaction
