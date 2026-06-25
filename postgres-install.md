@@ -57,6 +57,18 @@ yum localinstall postgresql15-libs-15.0-1PGDG.rhel8.x86_64.rpm postgresql15-15.0
 ```
 # /usr/pgsql-15/bin/postgresql-15-setup initdb
 ```
+Zaleca się zadeklarowanie `PG_SETUP_INITDB_OPTIONS`, szczególnie aby ustawić sumy kontrolne i jezyk komunikatow
+```
+# export PGSETUP_INITDB_OPTIONS='--data-checksums--lc-messages=C'
+# /usr/pgsql-16/bin/postgresql-16-setup initdb
+# cat /var/lib/pgsql/16/initdb.log
+```
+Ten ostatni plik pozwala sprawdzić, że wszystko poszło dobrze i powinien kończyć się słowem: 
+```
+Success. You can now start the database server using:
+/usr/pgsql-16/bin/pg_ctl-D /var/lib/pgsql/16/data/-l logfile start
+```
+
 6. Sturtup
 ```
 systemctl start postgresql-15.service
