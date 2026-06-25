@@ -14,15 +14,17 @@ SELECT pg_stat_reset_single_table_counters('public', 'mytable');
 
 ### Normal statistics
 
-Dokladnosc statystyki
+Dokladnosc statystyki - ANALYZE co jakiś czas pobiera losową próbkę wierszy i na jej podstawie tworzy m.in. histogramy (częstotliwość występowania danych).
+Parametr `default_statistics_target` kontroluje, jak duża jest ta próba. Domyślna wartość to zazwyczaj 100. Oznacza to, że PostgreSQL zbierze informacje o 100 najczęstszych wartościach i utworzy histogram o 100 przedziałach.
 
-* globalnie
+* globalnie - powieksza sie dla duzych baz aby optymalizator dokładniej rozumiała rozkład ogromnej ilości danych
 ```
 SET default_statistics_target = 1000;
 ```
-* dla pojedynczej kolumny
+* dla pojedynczej kolumny ktora sprawia problemy bo np ma nierownomierny rozkad danych
 ```
 ALTER TABLE ... ALTER COLUMN ... SET STATISTICS N;
+ALTER TABLE nazwa_tabeli ALTER COLUMN nazwa_kolumny SET (n_distinct = 10000);
 ```
 Dokładność histogramu i MCV dla tej kolumny podczas zbierania statystyk
 
