@@ -38,7 +38,7 @@ SELECT 'A' || NULL || 'B' FROM dual; -> AB |  SELECT 'A' || COALESCE(NULL, '') |
 ` is not equal to NULL` | `is equal to NULL` | empty string
 `upper(description) like '%DISCUSS%'`  |  `description ilike '%DISCUSS%'` | case-insensitive like query 
  `substr(tag,20)` |`substring(tag from 0 for 20)` | first 20 characters of the tag string
-`automonous transaction` | unsupported | [unsupported](https://github.com/ghdrako/doc_snipets/wiki/postgres-autonomous-transaction)
+`automonous transaction` `PRAGMA AUTONOMOUS_TRANSACTION` | unsupported | [unsupported](https://github.com/ghdrako/doc_snipets/wiki/postgres-autonomous-transaction) ; https://blog.dalibo.com/2016/08/19/Support_des_transactions_autonomes_dans_PostgreSQL.html
 `alter table test add c4 varchar2(10) default 'd1' not null;` | `alter table test add c4 varchar(10) not null default 'd1';` | add defalut column not null
 `sysdate` | `current_date` | current date
 `ROWID` | `ctid` | physical address of a table row. ROWID w Oracle reprezentuje logiczny adres wiersza, kodowany w formie OOOOOO.FFF.BBBBBB.RRR, gdzie O oznacza numer obiektu, F plik, B numer bloku, a R wiersz w bloku. Daje to unikalnosc w ramach calej instancji. ctid w PostgreSQL, reprezentuje tylko parę (numer bloku, numer rekordu) i dlatego jest unikalna tylko w ramach tabeli. Z tego powodu zapytanie zwracające ctid wierszy w tabeli partycjonowanej może zwracać zduplikowane ctid. W takim przypadku można użyć ukrytej kolumny `tableoid` (unikalny identyfikator tabeli w katalogu) dla każdej tabeli, aby odróżnić duplikaty według partycji.
@@ -50,6 +50,7 @@ SELECT 'A' || NULL || 'B' FROM dual; -> AB |  SELECT 'A' || COALESCE(NULL, '') |
 `STRING_AGG` | `LISTAGG` | f. analityczna
 `::` or function `CAST`  `select '123':INTEGER;`| `select cast('123' as number) from dual;`| rzutowanie typów
 `LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wyników zapytań
+`SELECT * FROM employees LIMIT 10` | `SELECT * FROM employees WHERE ROWNUM < 11;` | 
 `ALTER TABLE table_name RENAME TO new_table_name;` | `ALTER TABLE table_name RENAME TO new_table_name;' `alter table ebk.jeden rename to temp_jeden;`| rename table
 SELECT ROWNUM, * FROM employees; | SELECT ROW_NUMBER() OVER () AS rownum, * FROM employees; | Klauzula `WITH ORDINALITY` w PostgreSQL 9.4 pozwala na numerowanie wierszy wyników wywołania funkcji
 brak | synonymes,hints | 
@@ -58,6 +59,7 @@ Minus, except | except | minus i except działają tak samo usuwają z wyniku je
 INSTR(title,'Bright') | POSITION('Bright' IN title) | position substring in strin
 `DECODE("user_status",'active',"username",NULL)` | `CASE WHEN user_status='active' THEN username ELSE NULL END` |  komentarze między WHEN a THEN PostgreSQL nie obsługuje 
 `SELECT emp_name,decode(trunc (( yrs_of_service + 3) / 4), 0, 0.04,1, 0.04,0.06) as perc_valueFROM employees;` | `SELECT emp_name,CASE WHEN runc(yrs_of_service + 3) / 4 = 0 THEN 0.04 WHEN trunc(yrs_of_service + 3) / 4 = 1 THEN 0.04 ELSE 0.06 END FROM employees;` |
+`ALTER SESSION SET ISOLATION LEVEL ...;` | `SET SESSION TRANSACTION ISOLATION LEVEL ...;` | ustawienie poziomu izolacji na poziomie sesji
 
 #### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
