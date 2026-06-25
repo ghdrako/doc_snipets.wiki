@@ -84,8 +84,7 @@ text | long
 * Oracle ROWID format OOOOOO.FFF.BBBBBB.RRR <object nr>.<file nr>.<block nr>.<row nr> - unikalny w skali bazy, określa fizyczna lokalizacje wiersza
 * ctid <block nr>.<register nr> unikalny tylko w tabeli - nie określa lokalizacji wiersza
 * Synonimy w Oracle nie mają odpowiednika w PostgreSQL. 
-
-PCTFREE  - fillfactor
+* parametr w tabeli oracle `PCTFREE` ma odpowiednik w postgresie `fillfactor`
 
 ```
 CREATE TABLE distributors (
