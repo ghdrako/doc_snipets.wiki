@@ -3,6 +3,32 @@
 * https://momjian.us/main/writings/pgsql/optimizer.pdf
 * https://momjian.us/main/writings/pgsql/beyond.pdf
 
+Strategia optymalizacji zapytan
+1. Wlaczyc logowanie wolnych zapytan
+```
+ALTER SYSTEM SET log_min_duration_statement = 1000; — 1 sekunda
+SELECT pg_reload_conf ();
+```
+Przeglądanie wolnych zapytań z logu: bash `grep 'duration' /var/log/postgresql/postgresql.log`
+2. Uzyskać plan wykonania
+```
+EXPLAIN (ANALYZE, BUFFERS, TIMING) SELECT …;
+```
+Pokazuje rzeczywisty czas, pracę z pamięcią podręczną i czasy działania
+3. Znajdź wąskie gardło 
+  * Który węzeł jest najdroższy? 
+  * Czy na dużej tabeli jest Seq Scan? 
+  * Jaki typ połączenia jest używany? 
+  * Czy statystyki są aktualne? Czy jest rozjazd miedzy przewidywaniem optymalizatora a rzeczywista iloscia rekordow w nodzie ?
+4. Optymalizacja
+  * Dodanie indeksu - pomaga uniknac seq scan przy WHERE, ORDER BY ...
+  * Przepisanie zapytania np zamias warunku z or lepiej dwa zapytania polaczone `UNION ALL`
+  * `SET work_mem ='64MB';`
+  * `ANALYZE flowers;`
+
+
+
+
 
 #### Description
 * https://www.pgmustard.com/docs/explain
