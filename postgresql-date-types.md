@@ -7,6 +7,16 @@
 show timezone;
 ```
 
+
+##### Caution
+
+While the input strings `now`, `today`, `tomorrow`, and `yesterday` are fine to use in interactive SQL commands, they **can have surprising behavior when the command is saved to be executed later, for example in prepared statements, views, and function definitions**. The string can be converted to a specific time value that continues to be used long after it becomes stale.
+
+Use one of the SQL functions instead in such contexts. For example, `CURRENT_DATE + 1` is safer than `'tomorrow'::date`.
+
+
+
+
 #### Current
 * `CURRENT_TIMESTAMP,transaction_timestamp(),now()` - functions all return values based on the start time of the current transaction
 * `statement_timestamp()` returns the start time of the current statement (more specifically, the time of receipt of the latest command message from the client)
