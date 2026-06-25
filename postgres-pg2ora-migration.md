@@ -1,0 +1,1 @@
+* https://ora2pg.darold.net/
