@@ -24,6 +24,9 @@ SET default_statistics_target = 1000;
 * dla pojedynczej kolumny ktora sprawia problemy bo np ma nierownomierny rozkad danych
 ```
 ALTER TABLE ... ALTER COLUMN ... SET STATISTICS N;
+```
+* można sztucznie wymusić liczbę unikalnych wartości w kolumnie
+```
 ALTER TABLE nazwa_tabeli ALTER COLUMN nazwa_kolumny SET (n_distinct = 10000);
 ```
 Dokładność histogramu i MCV dla tej kolumny podczas zbierania statystyk
