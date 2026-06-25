@@ -124,10 +124,15 @@ salary2 double precision generated always as
 
 Tabele w Oraclu z defaulta przechowywane sa z duzej litery a w postgres z malej.
 
-Oracle pozwala na
+Oracle pozwala na odwrocenie kolejnosci klauzul GROUP BY i HAVING:
 ```
 SELECT * FROM test HAVING count(*) > 3 GROUP BY i;
 ```
+postgres jest bardziej restrykcyjny i wymusza poprawna kolejnosc klauzul.
+```
+SELECT * FROM test GROUP BY i HAVING count(*) > 3;
+```
+
 #### Indexes
 In Oracle indexes on column not contain null values but in Postgres contain.
 To simulate use for postgres partia index that exclude null values and for oracle function
