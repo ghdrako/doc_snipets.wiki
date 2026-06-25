@@ -48,7 +48,7 @@ SELECT 'A' || NULL || 'B' FROM dual; -> AB |  SELECT 'A' || COALESCE(NULL, '') |
 `create table t(id serial primary key);`| `create sequence seq start with 1; create table t(id number primary key); insert into t(id) values(seq.NEXVAL);`| autoincrementacja
 `ALTER TABLE aci_imp_info ALTER COLUMN catalog_name DROP NOT NULL;` |  `ALTER TABLE imp_aci_info MODIFY catalog_name NULL;` | usuniecie warunku not null
 `STRING_AGG` | `LISTAGG` | f. analityczna
-`::` or function `CAST`  `selet '123':INTEGER;`| `selet cast('123' as number) from dual;`| rzutowanie typów
+`::` or function `CAST`  `select '123':INTEGER;`| `select cast('123' as number) from dual;`| rzutowanie typów
 `LIMIT/OFFSET select * from t limit 10 ofset 5;`|`ROWNUM` lub `FETCH FIRST N ROWS ONLY' | limitowanie wyników zapytań
 `ALTER TABLE table_name RENAME TO new_table_name;` | `ALTER TABLE table_name RENAME TO new_table_name;' `alter table ebk.jeden rename to temp_jeden;`| rename table
 SELECT ROWNUM, * FROM employees; | SELECT ROW_NUMBER() OVER () AS rownum, * FROM employees; |
@@ -132,6 +132,24 @@ postgres jest bardziej restrykcyjny i wymusza poprawna kolejnosc klauzul.
 ```
 SELECT * FROM test GROUP BY i HAVING count(*) > 3;
 ```
+
+Wiele zapytań SQL w Oracle używa pseudo-tabeli DUAL do manipulowania wartościami pochodzącymi z funkcji lub zmiennych, bez potrzeby pobierania ich z konkretnej tabeli. Istnienie tej pseudotabeli wynika z tego ze w Oracle klauzule SELECT i FROM są nierozłączne.
+W PostgreSQL, następujące składnie są poprawne:
+```
+SELECT fonction();
+SELECT current_timestamp;
+```
+
+Konwersje niejawne do i z pola typu tekstowego zostały usunięte w PostgreSQL od wersji 8.3.
+```
+CREATE TABLE depts ( numero CHAR(2), nom VARCHAR(25) );
+SELECT * FROM depts WHERE numero BETWEEN 0 AND 42;
+-- ERROR: operator does not exist: character >= integer
+-- LINE 1 : SELECT * FROM depts WHERE numero BETWEEN 0 AND 42;
+SELECT * FROM depts WHERE numero::int BETWEEN 0 AND 42;
+```
+W Oracle taki rodzaj konwersji jest domyślny.
+
 
 #### Indexes
 In Oracle indexes on column not contain null values but in Postgres contain.
