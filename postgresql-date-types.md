@@ -8,6 +8,17 @@ show timezone;
 ```
 
 
+| Ciąg wejściowy (Input String) | Poprawne typy (Valid Types) | Opis (Description) |
+| :--- | :--- | :--- |
+| **epoch** | date, timestamp | 1970-01-01 00:00:00+00 (Unix system time zero) |
+| **infinity** | date, timestamp | później niż wszystkie pozostałe znaczniki czasu (later than all other timestamps) |
+| **-infinity** | date, timestamp | wcześniej niż wszystkie pozostałe znaczniki czasu (earlier than all other timestamps) |
+| **now** | date, time, timestamp | aktualny czas rozpoczęcia transakcji (current transaction's start time) |
+| **today** | date, timestamp | północ (00:00) dzisiaj (midnight today) |
+| **tomorrow** | date, timestamp | północ (00:00) jutro (midnight tomorrow) |
+| **yesterday** | date, timestamp | północ (00:00) wczoraj (midnight yesterday) |
+| **allballs** | time | 00:00:00.00 UTC |
+
 ##### Caution
 
 While the input strings `now`, `today`, `tomorrow`, and `yesterday` are fine to use in interactive SQL commands, they **can have surprising behavior when the command is saved to be executed later, for example in prepared statements, views, and function definitions**. The string can be converted to a specific time value that continues to be used long after it becomes stale.
