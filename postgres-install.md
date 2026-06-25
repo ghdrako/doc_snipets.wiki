@@ -63,6 +63,13 @@ systemctl start postgresql-15.service
 systemctl status postgresql-15.service
 systemctl enable postgresql-15.service
 ``` 
+7. Otwarcie firewalla dla portu 5432
+```
+# systemctl status firewalld
+# firewall-cmd--zone=public--add-port=5432/tcp--permanent
+# firewall-cmd--reload
+# firewall-cmd--list-all
+```
 
 #### Installation from source
 download the latest version of PostgreSQL from their official website at https://ftp.postgresql.org/pub/source/v15.0/ after select your host operating system and version and follow the installation instructions.
