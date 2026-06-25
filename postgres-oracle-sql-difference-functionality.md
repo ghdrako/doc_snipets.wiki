@@ -65,7 +65,7 @@ INSTR(title,'Bright') | POSITION('Bright' IN title) | position substring in stri
 Postgres | Oracle
 -------- | --------
 boolean | NUMBER(1) 0/1 CHAR(1) T/F
-bigint / int8 | int , number(18,0)
+bigint / int8 | number(18,0) /  int ,number(9,0) 
 character varying(s) , | varchar2(s) ,character varying 
 bpchar(s),char(s) | char(s) 
 character(s) | char(s) character(s)
@@ -78,12 +78,12 @@ xml | xmltype
 text | clob
 text | long
 
-
+* Oracle używa zazwyczaj typu number dla liczb całkowitych. Ścisłym odpowiednikiem w PostgreSQL jest numeric, ale lepiej przejść na inne typy danych, takie jak int (czterobajtowa liczba całkowita) lub bigint (ośmiobajtowa liczba całkowita), które są zdecydowanie wydajniejsze.
 * w PostgreSQL typ danych char(n) jest w praktyce taki sam jak bpchar(n), ponieważ oba oznaczają ciąg znaków o stałej długości, który jest dopełniany spacjami z prawej strony. Różnica polega jedynie na wewnętrznej implementacji — bpchar to wewnętrzna nazwa typu używana w metadanych PostgreSQL.
 
 * Oracle ROWID format OOOOOO.FFF.BBBBBB.RRR <object nr>.<file nr>.<block nr>.<row nr> - unikalny w skali bazy, określa fizyczna lokalizacje wiersza
 * ctid <block nr>.<register nr> unikalny tylko w tabeli - nie określa lokalizacji wiersza
-
+* Synonimy w Oracle nie mają odpowiednika w PostgreSQL. 
 
 PCTFREE  - fillfactor
 
