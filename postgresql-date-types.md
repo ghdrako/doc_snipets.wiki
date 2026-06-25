@@ -24,6 +24,9 @@ Nazwa (Name) | Rozmiar (Storage Size) | Opis (Description) | Wartość minimalna
 | **time** `[ (p) ] with time zone` | 12 bytes | time of day (no date), with time zone | 00:00:00+1559 | 24:00:00-1559 | 1 microsecond |
 | **interval** `[ fields ] [ (p) ]` | 16 bytes | time interval | -178000000 years | 178000000 years | 1 microsecond |
 
+`timestamptz` is accepted as an abbreviation for timestamp with time zone; this is a PostgreSQL extension
+
+
 #### Current
 * `CURRENT_TIMESTAMP,transaction_timestamp(),now()` - functions all return values based on the start time of the current transaction
 * `statement_timestamp()` returns the start time of the current statement (more specifically, the time of receipt of the latest command message from the client)
