@@ -7,7 +7,7 @@
 show timezone;
 ```
 
-
+#### Wartosci specjalne:
 | Ciąg wejściowy (Input String) | Poprawne typy (Valid Types) | Opis (Description) |
 | :--- | :--- | :--- |
 | **epoch** | date, timestamp | 1970-01-01 00:00:00+00 (Unix system time zero) |
@@ -25,7 +25,7 @@ While the input strings `now`, `today`, `tomorrow`, and `yesterday` are fine to 
 
 Use one of the SQL functions instead in such contexts. For example, `CURRENT_DATE + 1` is safer than `'tomorrow'::date`.
 
-
+#### Typy
 Nazwa (Name) | Rozmiar (Storage Size) | Opis (Description) | Wartość minimalna (Low Value) | Wartość maksymalna (High Value) | Dokładność (Resolution) |
 | :--- | :---: | :--- | :---: | :---: | :---: |
 | **timestamp** `[ (p) ] [ without time zone ]` | 8 bytes | both date and time (no time zone) | 4713 BC | 294276 AD | 1 microsecond |
