@@ -56,7 +56,8 @@ brak | synonymes,hints |
 status_zadluzenia varchar(4) NOT NULL DEFAULT 'OK'::character varying  | status_zadluzenia varchar2(4) DEFAULT 'OK' NOT NULL | w oracle najpierw musi być default a potem not null - jak odwrotnie to błąd
 Minus, except | except | minus i except działają tak samo usuwają z wyniku jednego selecta wynik drugiego. Except jest szerzej wspierany więc lepiej go uzywac
 INSTR(title,'Bright') | POSITION('Bright' IN title) | position substring in strin
-
+`SELECT emp_name,decode(trunc (( yrs_of_service + 3) / 4), 0, 0.04,1, 0.04,0.06) as perc_valueFROM employees;' | `SELECT emp_name,
+CASE WHEN trunc(yrs_of_service + 3) / 4 = 0 THEN 0.04'
 #### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html
@@ -322,6 +323,16 @@ po tym
 ```
 INSERT INTO t VALUES ('ąęśćżź'); -- dziala
 ```
+
+Duża różnica między Oracle a PostgreSQL w przypadku łańcuchów znaków polega na tym, jak obsługiwane są puste łańcuchy: **Oracle nie rozróżnia pustego łańcucha od wartości NULL. PostgreSQL robi to rozróżnienie.** W związku z tym wszystkie testy pustych łańcuchów wykonywane za pomocą IS NULL i wszystkie testy wartości NULL wykonywane przez porównanie z pustym łańcuchem nie dadzą tego samego wyniku w PostgreSQL.
+```
+# SELECT cast('' AS varchar) IS NULL;
+?column?
+---------
+f       -- false pusty tekst nie jest NULL-em w postgres
+(1 row)
+```
+PostgreSQL akceptuje tylko jedno kodowanie na bazę danych. W oracle moze byc inne za pomoca nchar i nvarchar2.
 
 #### Schema
 
