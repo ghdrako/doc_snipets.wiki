@@ -41,7 +41,7 @@ SELECT 'A' || NULL || 'B' FROM dual; -> AB |  SELECT 'A' || COALESCE(NULL, '') |
 `automonous transaction` | unsupported | [unsupported](https://github.com/ghdrako/doc_snipets/wiki/postgres-autonomous-transaction)
 `alter table test add c4 varchar2(10) default 'd1' not null;` | `alter table test add c4 varchar(10) not null default 'd1';` | add defalut column not null
 `sysdate` | `current_date` | current date
-`ROWID` | `ctid` | physical address of a table row
+`ROWID` | `ctid` | physical address of a table row. W oracle unikalnosc dla calej instancji.. ctid w PostgreSQL, reprezentuje on tylko parę (numer bloku, numer rekordu) i dlatego jest unikalna tylko w ramach tabeli. Z tego powodu zapytanie zwracające ctid wierszy w tabeli partycjonowanej może zwracać zduplikowane ctid. W takim przypadku można użyć ukrytej kolumny `tableoid` (unikalny identyfikator tabeli w katalogu) dla każdej tabeli, aby odróżnić duplikaty według partycji.
 `alter table t add column c  char(1);` | `alter table t add c char(1);` | add column to table
 `ALTER TABLE tbl_name ALTER COLUMN col_name TYPE integer USING (NULLIF(col_name, '')::integer);` |`ALTER TABLE <table_name> MODIFY (<column_name> <new_Type>)` | modify column typ from text to integer
 `ALTER TABLE tbl_name ALTER COLUMN col_name TYPE varchar (11), ALTER COLUMN col_name2 TYPE varchar (11),ALTER COLUMN col_name3 TYPE varchar (11);` | `ALTER TABLE place MODIFY (street_name VARCHAR2(20), county VARCHAR2(20), city VARCHAR2(20))` | modify multiple column typ/size
