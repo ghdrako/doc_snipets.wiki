@@ -56,7 +56,7 @@ brak | synonymes,hints |
 status_zadluzenia varchar(4) NOT NULL DEFAULT 'OK'::character varying  | status_zadluzenia varchar2(4) DEFAULT 'OK' NOT NULL | w oracle najpierw musi być default a potem not null - jak odwrotnie to błąd
 Minus, except | except | minus i except działają tak samo usuwają z wyniku jednego selecta wynik drugiego. Except jest szerzej wspierany więc lepiej go uzywac
 INSTR(title,'Bright') | POSITION('Bright' IN title) | position substring in strin
-`SELECT emp_name,decode(trunc (( yrs_of_service + 3) / 4), 0, 0.04,1, 0.04,0.06) as perc_valueFROM employees;' | `SELECT emp_name,CASE WHEN runc(yrs_of_service + 3) / 4 = 0 THEN 0.04 WHEN trunc(yrs_of_service + 3) / 4 = 1 THEN 0.04 ELSE 0.06 END FROM employees;`
+`SELECT emp_name,decode(trunc (( yrs_of_service + 3) / 4), 0, 0.04,1, 0.04,0.06) as perc_valueFROM employees;` | `SELECT emp_name,CASE WHEN runc(yrs_of_service + 3) / 4 = 0 THEN 0.04 WHEN trunc(yrs_of_service + 3) / 4 = 1 THEN 0.04 ELSE 0.06 END FROM employees;`
 
 #### Types conversion
 * https://www.postgresql.org/docs/current/datatype.html
