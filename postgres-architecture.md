@@ -75,3 +75,20 @@ created, which is used during creation of the tablespace.
 
 #### Spawn new proces - conection client - by postmaster - not need separate listener as in oracle
 ![obraz](https://github.com/user-attachments/assets/cc1715f3-82b8-4db6-85b4-6a7526835859)
+
+
+### Postgres directory architecture
+1. base/ — katalog z bazami danych 
+  * Każda baza danych przechowywana jest w osobnym podfolderze 
+  * Nazwa podfolderu to OID (ObjectIdentifier) bazy danych 
+  * W środku — pliki tabel i indeksów 
+  * Każdy plik ma nazwę równą OID tabeli
+2. pg_wal/ — logi WAL (dziennik zapisu wstępnego) 
+  * Write-Ahead Log — dziennik, do którego zapisywane są wszystkie zmiany zanim zostaną zastosowane do danych 
+  * Pliki mają nazwy w formacie 000000010000000000000001 
+  * W przypadku awarii systemu PostgreSQL używa WAL do odzyskiwania danych 
+  * Rozmiar WAL kontrolowany jest przez parametr `max_wal_size`
+3. pg_log/ — logi błędów i zdarzeń 
+  * Zawiera pliki logów: postgresql-YYYY-MM-DD_HHMMSS.log 
+  * Można ustawić rotację logów przez parametry `log_rotation_age`, `log_rotation_size` 
+  * Przydatne do diagnozowania problemów
