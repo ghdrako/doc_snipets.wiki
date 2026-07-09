@@ -310,6 +310,8 @@ function uploadtoCloudSQL() {
 ```
 
 ### Shrink
+* https://docs.cloud.google.com/sql/docs/postgres/about-storage-shrink?utm_source=chatgpt.com
+* https://docs.cloud.google.com/sql/docs/postgres/shrink-instance-storage-capacity
 ```
 gcloud alpha sql instances perform-storage-shrink <INSTANCE_NAME>
 ```
