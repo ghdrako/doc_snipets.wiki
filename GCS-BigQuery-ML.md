@@ -354,6 +354,14 @@ ORDER BY
 
 ----------------------------------------
 
+#### ML.GENERATE_TEXT
+ML.GENERATE_TEXT sends a prompt to an LLM hosted via Vertex AI and gets the result as part of a query result
+```
+SELECT id,
+ML.GENERATE_TEXT('Summarize the following:', content) AS summary
+FROM mydataset.documents;
+```
+
 #### Example
 ```
 CREATE OR REPLACE MODEL mydataset.customer_churn_model
