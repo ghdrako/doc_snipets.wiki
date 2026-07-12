@@ -1,3 +1,44 @@
+#### Orchestration and scheduling
+One of the most important aspects of orchestration is its ability to resolve
+dependencies between tasks. SQL models rarely operate in isolation. A model that
+calculates revenue might depend on clean transaction data, product details, and
+user information. Running these models out of order can lead to incomplete
+outputs, out-of-date dashboards, or data issues that go undetected.
+To solve this, most modern orchestration tools, including dbt, Airflow, Dagster, or
+Prefect, represent pipelines as DAGs. In a DAG, each node is a task or SQL model,
+and each edge defines a dependency. The orchestrator walks this graph to
+determine the correct execution order, ensuring that no model runs until all its
+prerequisites are complete
+
+<img width="676" height="225" alt="obraz" src="https://github.com/user-attachments/assets/2617b521-24f3-4c3c-b87b-4bf4573f4b68" />
+
+This dependency resolution is not just a technical requirement; it’s a safeguard
+against silent failure. A model can execute without error yet still rely on outdated
+or incomplete upstream data. These inconsistencies are among the hardest to detect
+and the most damaging to data trust. A well-defined DAG ensures that models run
+only when their inputs are fresh, reducing the risk of broken logic reaching end
+users.
+
+In production systems, correctness depends not just on what is computed but also
+when. Orchestration ensures both, not by running SQL but by managing the
+lifecycle of SQL. And in doing so, it elevates your data models from isolated logic to
+coordinated, reliable workflows.
+
+In practice, operationalizing SQL pipelines means embedding engineering rigor into
+data workflows. Robust testing strategies ensure correctness long before data
+reaches stakeholders. CI/CD pipelines bring automation and speed, making
+deployments repeatable and safe. Infrastructure as Code gives teams reproducibility
+and control as platforms expand across projects, environments, or even clouds.
+Supporting layers, such as observability, lineage and discovery, and security,
+provide visibility, accountability, and governance, ensuring trust and scalability as
+usage grows.
+Together, these practices turn SQL pipelines into production-grade systems. They
+allow teams to move quickly without sacrificing stability, to evolve architectures
+without losing control, and to scale solutions that remain transparent and
+trustworthy as business demands increase.
+
+#### Observability
+
 #### Orchestration
 
 
