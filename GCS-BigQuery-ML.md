@@ -353,3 +353,23 @@ ORDER BY
   predicted_will_buy_on_return_visit DESC;
 
 ----------------------------------------
+
+#### Example
+```
+CREATE OR REPLACE MODEL mydataset.customer_churn_model
+OPTIONS (model_type='logistic_reg') AS
+SELECT
+customer_age, tenure, product_category, churned
+FROM mydataset.customer_data;
+```
+This SQL statement instructs BigQuery to train and save a model called
+customer_churn_model using the data from customer_data table (with churned as
+the label). Once the model is trained, you can perform predictions directly via SQL:
+```
+SELECT
+customer_id,
+predicted_churn
+FROM ML.PREDICT(MODEL mydataset.customer_churn_model,
+```
+ML.PREDICT applies the model to new customer data and returns predicted
+churn probabilities or classes.
