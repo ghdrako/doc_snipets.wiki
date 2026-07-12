@@ -82,6 +82,16 @@ overnight. Tooling is emerging around data contracts (for example, contracts
 defined in code or YAML that can be checked into Git and validated in CI/CD
 pipelines).
 
+Implementing data contracts is a key step toward treating data as a product. They
+formalize the interface between data producers and consumers, embedding quality,
+governance, and security expectations directly into the pipeline. For SQL
+practitioners, this means models and queries can be built on predictable, contract-
+backed tables, reducing defensive coding and ensuring transformations remain
+stable even as sources evolve. As a result, consumers know what to expect,
+producers know exactly what they are accountable for, and organizations gain both
+operational reliability and compliance confidence. Many modern data architectures,
+especially in decentralized or data mesh approaches, consider data contracts a
+foundation of reliable, scalable data sharing.
 
 ```
 data_contract:
