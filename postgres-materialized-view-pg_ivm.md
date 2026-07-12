@@ -9,6 +9,12 @@ pg_ivm (PostgreSQL Incremental View Maintenance), an extension that transforms m
 * Delta calculations compute only the impact of those changes
 * Incremental updates apply minimal modifications to the view
 * Real-time synchronization happens transparently
+
+
+In PostgreSQL, since there’s **no automatic query rewrite to MVs**, you might build that logic into your application or use an intermediate view that points to either the MV or base table.
+
+
+
 ```
 -- Create a real-time analytics view
 SELECT pgivm.create_immv(
