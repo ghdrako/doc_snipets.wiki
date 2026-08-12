@@ -1,5 +1,28 @@
 * https://www.postgresql.org/docs/current/runtime-config-logging.html
 
+### Information about log configuration
+```
+SELECT name, setting, unit
+FROM pg_settings
+WHERE name IN (
+'logging_collector', 'log_directory', 'log_filename',
+'log_connections', 'log_line_prefix', 'log_lock_failures',
+'log_rotation_age', 'log_rotation_size'
+)
+ORDER BY name;
+```
+### Rotate logs
+```
+SELECT pg_rotate_logfile();
+```
+This on-demand rotation is valuable during
+incident response, where we want to isolate the log entries for a specific
+time window without interrupting active client connections or
+disturbing ongoing transactions.
+
+
+
+
 By default, all errors in PostgreSQL go to the stderr stream. To start to log the errors to a file, you have to reconfigure PostgreSQL. 
 * Turning on logging 
 ```
