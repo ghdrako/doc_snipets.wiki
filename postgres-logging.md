@@ -1,6 +1,13 @@
 * https://www.postgresql.org/docs/current/runtime-config-logging.html
 
 ### Information about log configuration
+
+* in psql
+```
+SHOW log_directory;
+SHOW log_filename;
+```
+
 ```
 SELECT name, setting, unit
 FROM pg_settings
