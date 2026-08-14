@@ -171,4 +171,7 @@ AND attnum > 0
 AND NOT attisdropped
 ORDER BY attnum;
 ```
+* The EXTENDED strategy on the description column confirms that PostgreSQL will both compress and externalize that value whenever it
+exceeds the storage threshold. 
+* The PLAIN strategy on columns such asproduct_id and list_price means those values are stored inline and never compressed or moved to the TOAST table.
 
