@@ -9,9 +9,12 @@ W metodzie k-krotny sprawdzian krzyżowy dane sa rozdzielone na k zbiorów o mni
  
 <img width="420" height="191" alt="obraz" src="https://github.com/user-attachments/assets/3ac2af8f-ebe0-407d-9979-c4c804069356" />
  
+Metoda samowsportna jest metodą przepróbkowujaca (ang oversampling). Przeprowadza iteracyjnie losowanie danych ze zwracaniem zupelnie przypadkowo. Nalezy podac rozmiar próby i ilosc iteracji.
+
+<img width="377" height="206" alt="obraz" src="https://github.com/user-attachments/assets/182c8556-1144-4658-8610-da4885963c83" />
 
 
-
+### Ocena modelu
 
 W przypadku wykrywania spamu mamy do czynienia z klasyfikatorem binarnym czyli algorytmu przewidującego przynależność obiektu do jednej z dwóch klas.
 
