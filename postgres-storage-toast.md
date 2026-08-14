@@ -8,6 +8,9 @@ Mechanizm TOAST ma również inne zalety:
 * pola te można kompresować w sposób przezroczysty, często ze znacznymi oszczędnościami miejsca; 
 * jeśli UPDATE nie modyfikuje żadnego z tych „skompresowanych” pól, tabela TOAST nie jest aktualizowana: wskaźnik do rekordu tej tabeli jest po prostu „klonowany” do nowej wersji rekordu.
 
+
+This automatic management of oversized attributes means we do not need to build custom chunking logic at the application level, and we can store arbitrarily large TEXT, BYTEA, or JSONB values without modifying our schema design.
+
 Każde pole ma właściwość przechowywania:
 ```
 CREATE TABLE unetable (i int, t text, b bytea, j jsonb);
@@ -144,3 +147,12 @@ select relname, relfilenode, reltoastrelid from pg_class where relname = 'author
 \d+ pg_toast.pg_toast_24581;
 select chunk_id, chunk_seq, length(chunk_data) from pg_toast.pg_toast_24581;
 ```
+
+### Wyswietlenie tabeli TOAS do tabeli products
+```
+SELECT c.relname AS main_table, t.relname AS toast_table
+FROM pg_class c
+JOIN pg_class t ON t.oid = c.reltoastrelid
+WHERE c.relname = 'products';
+```
+
