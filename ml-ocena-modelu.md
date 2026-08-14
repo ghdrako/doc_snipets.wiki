@@ -10,13 +10,29 @@ Zdecydowanie lepszym sposobem oceny wydajności modelu jest analiza macierzy pom
 <img width="338" height="237" alt="obraz" src="https://github.com/user-attachments/assets/4e7e08b7-c474-4f4e-9249-0ced35a04632" />
 
 
+Błąd możemy interpretować jako iloraz sumy wszystkich fałszywych przewidywań przez sumę wszystkich prognoz:
+ 
+<img width="261" height="60" alt="obraz" src="https://github.com/user-attachments/assets/af787f95-7493-4821-95ef-fd7bd99b8922" />
 
-Precyzja ocenia dokładność pozytywnych prognoz.
+Dokładnośc predykcji mozna wyliczyć bezpośrednio z błedu
+<img width="257" height="52" alt="obraz" src="https://github.com/user-attachments/assets/61feab10-1045-4cf5-a845-b18d7c2d8b65" />
+
+
+
+Odsetek prawdziwie pozytywnych (OPP ang. true positive rate) i odsetek fałszywie pozytywnych (OFP ang. false positive rate) to metryki skuteczności użyteczne zwłaszcza w przypadku niezrównoważonych klas:
+<img width="207" height="96" alt="obraz" src="https://github.com/user-attachments/assets/872c92f5-3552-4b9f-8bc8-f49c25fbf6d3" />
+
+
+
+Precyzja (PRE; ang. precision)  ocenia dokładność pozytywnych prognoz.
 ```
 Precyzja=PP/PP+FP
 Czułość=PP/PP+FN
 ```
-Często wygodnie jest połączyć precyzje i czułość w jeden wskaźnik zwany wynikiem F1, zwłaszcza jeśli potrzebujemy jednego wskaźnika do porównania dwóch klasyfikatorów. Wynik F1 stanowi średnia harmoniczna precyzji i czułości. Wynik F1 faworyzuje klasyfikatory mające zbliżone wartości i czułości. Niestety nie możemy mieć wszystkiego na raz wraz ze wzrostem precyzji maleje czułość. To od charakteru problemu zależny która wartość jest dla nas ważniejsza.
+W praktyce często wygodnie jest połączyć precyzje i czułość w jeden wskaźnik zwany wynikiem F1, zwłaszcza jeśli potrzebujemy jednego wskaźnika do porównania dwóch klasyfikatorów. Wynik F1 stanowi średnia harmoniczna precyzji i czułości. Wynik F1 faworyzuje klasyfikatory mające zbliżone wartości i czułości. Niestety nie możemy mieć wszystkiego na raz wraz ze wzrostem precyzji maleje czułość. To od charakteru problemu zależny która wartość jest dla nas ważniejsza.
+
+<img width="194" height="57" alt="obraz" src="https://github.com/user-attachments/assets/d415c10c-32c7-4ab1-b242-0beba35ce1d1" />
+
 
 Wykres krzywej charakterystyki roboczej odbiornika (ang. receiver operating characteristic - ROC) stanowi kolejne popularne narzędzie wraz z klasyfikatorami binarnymi.
 
