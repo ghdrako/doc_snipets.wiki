@@ -1,3 +1,18 @@
+#### Podział danych
+Strategie podziału  na dane uczace/testowe:
+* wydzielenie (ang. holdout) 
+* k-krotny sprawdzian krzyżowy (ang. k-fold cross-validation)
+* metoda samowsportna (ang. bootstrap method)
+
+W metodzie wydzielania zestaw danych losowych jest dzielony na dwie czesci: zbiór uczacy i zbiór testowy wedlug zadanej proporcji np 80/20.
+W metodzie k-krotny sprawdzian krzyżowy dane sa rozdzielone na k zbiorów o mniej wiecej równym rozmiarze. Uczonych jest k modeli, a każdy z nich oceniany jest za pomocą poszczególnych zbiorów. W każdej iteracji jeden zbiór bedzie przechowywany do testowania a, a pozostalych k-1 zbiorów jest używanych zbiorczo do uczenia modelu.
+ 
+<img width="420" height="191" alt="obraz" src="https://github.com/user-attachments/assets/3ac2af8f-ebe0-407d-9979-c4c804069356" />
+ 
+
+
+
+
 W przypadku wykrywania spamu mamy do czynienia z klasyfikatorem binarnym czyli algorytmu przewidującego przynależność obiektu do jednej z dwóch klas.
 
 
