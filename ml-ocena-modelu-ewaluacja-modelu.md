@@ -77,6 +77,14 @@ Czułość=PP/PP+FN  - inaczej pełność (PEŁ; ang. recall)
 ```
 <img width="202" height="87" alt="obraz" src="https://github.com/user-attachments/assets/d2423295-bd46-48f7-95c4-b6aef658ee2c" />
 
+<img width="236" height="53" alt="obraz" src="https://github.com/user-attachments/assets/67bbf02d-0a63-4a29-b1df-49bd332588e6" />
+<img width="223" height="68" alt="obraz" src="https://github.com/user-attachments/assets/a5bc42f7-2af2-431b-9cb6-209351efcf72" />
+
+
+Waga tych miar zależny od problemu. Jeśli niewykrycie pewnych przypadków ma poważne konsekwencje (np. niewykrycie klientów którzy zamierzają zrezygnować) to powinniśmy dążyć do maksymalizacji wartości recall.
+
+Jesli natomiast nie wybranie wszystkich interesujacych nas przypadków przez model nie stanowi problemu, natomiast chcemy uniknać przypadków false positive to powinnismy dazyc do optymalizacji wartosci precision.
+
 
 
 
