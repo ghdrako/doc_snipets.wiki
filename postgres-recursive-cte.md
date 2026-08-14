@@ -169,3 +169,60 @@ WITH RECURSIVE x AS (
  jane     | carlos  | eliza --> carlos --> jane
  (8 rows)
 ```
+
+### Example
+```
+WITH RECURSIVE dept_tree AS (
+ SELECT department_id, department_name,
+parent_department_id, 1 AS depth
+FROM hr.departments
+WHERE parent_department_id IS NULL
+UNION ALL
+SELECT d.department_id, d.department_name,
+d.parent_department_id, dt.depth + 1
+FROM hr.departments d
+JOIN dept_tree dt ON dt.department_id =
+d.parent_department_id
+)
+SELECT department_name, depth
+FROM dept_tree
+ORDER BY depth, department_name;
+```
+The base case selects all top-level departments where parent_department_id is NULL. The recursive term then joins back to the hr.departments table using the previously found department_id values as parent references, incrementing the depth counter at each level. The recursion continues until no more child departments are found. The following diagram visualizes how the recursive query traverses this tree structure.
+
+
+
+### Prevent Cycles in Recursive Queries
+Without cycle detection, a malformed hierarchy containing a circular reference such as a department that is its own ancestor would cause the recursive
+query to loop indefinitely.
+
+We rewrite the department traversal with
+explicit cycle protection by adding the CYCLE clause to the WITH
+RECURSIVE block:
+```
+WITH RECURSIVE dept_tree AS (
+SELECT department_id, department_name,
+parent_department_id, 1 AS depth
+FROM hr.departments
+WHERE parent_department_id IS NULL
+UNION ALL
+SELECT d.department_id, d.department_name,
+d.parent_department_id, dt.depth + 1
+FROM hr.departments d
+JOIN dept_tree dt ON dt.department_id =
+d.parent_department_id
+)
+CYCLE department_id SET is_cycle USING path
+SELECT department_name, depth, is_cycle
+FROM dept_tree
+ORDER BY depth, department_name;
+```
+The `CYCLE` clause monitors the department_id column across recursive
+iterations and sets the is_cycle boolean to true whenever the same value
+reappears in the traversal path. The USING path clause maintains an
+array of visited node identifiers so that each iteration can detect
+repetition without a full table scan. Any row where is_cycle evaluates to
+true indicates a circular reference in our data, which we can then
+investigate and correct before it reaches a production deployment. This
+cycle-detection pattern applies wherever we traverse tree-structured
+data in our application.
