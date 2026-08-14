@@ -9,6 +9,8 @@ W algorytmie ID3 (ang. Iterative Dichotomizer 3) do wyboru atrybutów służy pr
 
 <img width="246" height="56" alt="obraz" src="https://github.com/user-attachments/assets/259ba831-7f8f-47cc-868b-9c58a1a6428e" />
 
+Proces budowy klkasyfikatora drzewa decyzyjnego:
+
 <img width="536" height="246" alt="obraz" src="https://github.com/user-attachments/assets/05a86b35-98ee-4e18-97ba-bb2d698f0407" />
 
 
