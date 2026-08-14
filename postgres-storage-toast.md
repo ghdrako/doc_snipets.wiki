@@ -175,3 +175,28 @@ ORDER BY attnum;
 exceeds the storage threshold. 
 * The PLAIN strategy on columns such asproduct_id and list_price means those values are stored inline and never compressed or moved to the TOAST table.
 
+```
+ALTER TABLE products ALTER COLUMN description SET STORAGE EXTENDED;
+ALTER TABLE products ALTER COLUMN attributes SET STORAGE EXTENDED;
+```
+EXTENDED oznacza w praktyce:
+* PostgreSQL próbuje kompresować wartość,
+* jeśli nadal jest za duża, przenosi ją do tabeli TOAST,
+* w głównej tabeli zostaje mały wskaźnik do danych TOAST.
+```
+ALTER TABLE products ALTER COLUMN image_data SET STORAGE EXTERNAL;
+```
+EXTERNAL — gdy kompresja nie ma sensu np. dla danych, które są już skompresowane:JPEG,PNG,ZIP,PDF,skompresowane JSON-y,inne dane binarne.
+
+MAIN — próba trzymania danych w głównym heapie
+```
+ALTER TABLE products ALTER COLUMN description SET STORAGE MAIN;
+```
+* To jest bardziej nietypowe zastosowanie, Może być przydatne w specyficznych przypadkach
+* MAIN mówi PostgreSQL, żeby preferował pozostawienie wartości w głównej tabeli, a dopiero później korzystał z TOAST.
+```
+ALTER TABLE products ALTER COLUMN code SET STORAGE PLAIN;
+```
+* PLAIN oznacza brak TOASTowania i brak kompresji.
+* Jest przeznaczone przede wszystkim dla typów, które nie mogą być TOASTowane, albo sytuacji, w których świadomie chcesz tego uniknąć.
+* Nie używałbym tego dla dużych text/jsonb/bytea bez konkretnego powodu
