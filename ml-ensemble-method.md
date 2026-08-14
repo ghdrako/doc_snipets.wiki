@@ -1,3 +1,8 @@
+Celem metod zespołowych (ang. ensemble method) jest łaczenie różnych klasyfikatorów w jeden metaklasyfikator wykazujacy wiekszą skuteczność uogólniania niż każdy ze składowych algorytmów.Istnieje kilka róznych sposobów tworzenia zespołu klasyfikatorów.  
+
+
+
+
 ### Ensemble methods
 In machine learning, an ensemble method is a machine learning model that aggregates the 
 predictions of individual models. Since ensemble methods combine the results of multiple 
