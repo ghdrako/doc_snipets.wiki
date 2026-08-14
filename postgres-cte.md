@@ -25,6 +25,12 @@ with posts_author_1 as not materialized  (
 
 If we don’t specify any option, the default is `NOT MATERIALIZED`, and this could be a problem if we are migrating a database from a minor version to PostgreSQL 12. This is because the behavior of the query planner could change, and the performance could change too.
 
+
+The `MATERIALIZED` keyword prevents the planner from inlining the CTE even when it is referenced only once. This approach is especially valuable when the CTE contains non-deterministic functions, when it is referenced multiple times in the outer query, or when we want to isolate the aggregation step from the optimizer's join reordering decisions. 
+
+
+
+
 #### Move records
 The query  deletes all the records from the t_posts table that have their category as 'Database' and, in the same transaction, inserts all the records deleted in the delete_posts table, as we can see here:
 
