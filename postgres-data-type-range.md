@@ -288,3 +288,29 @@ conflicts with existing key (employee_id,
 assignment_period)=
 (1, [2025-01-01,2025-06-30)).
 ```
+### Temporal Foreign Keys with PERIOD
+PostgreSQL 18 also introduces temporal foreign keys using
+the `PERIOD` clause, which ensures referential integrity across
+time ranges by checking for range containment rather than
+simple equality.
+Here, we will create a `project_milestones` table that
+references `project_assignments` as shown below:
+```
+CREATE TABLE hr.project_milestones (
+milestone_id SERIAL PRIMARY KEY,
+employee_id INT NOT NULL,
+milestone_date daterange NOT NULL,
+milestone_name VARCHAR(100) NOT NULL,
+FOREIGN KEY (employee_id, PERIOD milestone_date)
+REFERENCES hr.project_assignments (employee_id, PERIOD
+assignment_period)
+);
+```
+The `PERIOD` keyword instructs PostgreSQL to verify that the
+`milestone_date` range is fully contained within a valid
+`assignment_period` for the same `employee_id`. If we attempt
+to insert a milestone that falls outside any assignment period,
+the database will reject it, guaranteeing temporal referential
+integrity without any application-level validation. The
+following diagram illustrates how `WITHOUT OVERLAPS` and
+PERIOD work together across two related tables.
