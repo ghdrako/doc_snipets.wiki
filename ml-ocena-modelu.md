@@ -23,9 +23,30 @@ W przypadku wykrywania spamu mamy do czynienia z klasyfikatorem binarnym czyli a
 Pomiar dokładności za pomocą sprawdzianu krzyżowego
 Dokładność nie stanowi dobrej miary wydajności modelu, zwłaszcza w przypadku wypaczonych zbiorów danych (ang. skewed datasets; sa to takie zbiory danych, w których niektóre klasy występują znacznie częściej od pozostałych.
 
+#### macierzy pomyłek
 Zdecydowanie lepszym sposobem oceny wydajności modelu jest analiza macierzy pomyłek (ang. confusion matrix). Ogólna koncepcja polega tu na zliczaniu przypadków zaklasyfikowania próbek z klasy A jako przykładów należących do klasy B dla wszystkich par A/B. Każdy rzad w macierzy pomyłek reprezentuje rzeczywista klasę, natomiast kolumna symbolizuje przewidywana klasę. Doskonały klasyfikator uzyskiwał by wyłącznie przykłady prawdziwie pozytywne i prawdziwie negatywne, zatem niezerowe wartości w macierzy pomyłek mieściłyby się w głównej przekątnej(od lewego górnego do prawego dolnego rogu).
 
 <img width="338" height="237" alt="obraz" src="https://github.com/user-attachments/assets/4e7e08b7-c474-4f4e-9249-0ced35a04632" />
+
+
+* prawdziwie pozytywne (PP)
+* prawdziwie negatywne (PN)
+* fałszywie pozytywne (FP)
+* fałszywie negatywne (FN)
+
+Na podstawie macierzy pomyłek możemy określić rożne parametry modelu predykcyjnego
+* Dokładność
+<img width="154" height="54" alt="obraz" src="https://github.com/user-attachments/assets/a1f9c60a-6861-4576-aca0-c8c5e14c41c5" />
+* Precyzja - odpowiada na pytanie: do jakiego stopnia model ma racje gdy twierdzi ze ma racje
+<img width="319" height="49" alt="obraz" src="https://github.com/user-attachments/assets/29573df7-a810-4c09-932a-7dd3f568d1d0" />
+* Czułość (pełność) - odsetek przypadków pozytywnych w całkowitej liczbie rzeczywistych przypadków w zestawie danych
+<img width="304" height="54" alt="obraz" src="https://github.com/user-attachments/assets/627c5ec2-5aba-469a-a033-bbce15de99cd" />
+* Wskaźnik F1 - średnia harmoniczna precyzji i czułości 
+<img width="229" height="54" alt="obraz" src="https://github.com/user-attachments/assets/161a4231-535f-4e81-9410-3c28d38d9857" />
+Wada wskaznika F1 jest w pewnych sytuacjach wspomniana równowaga precyzji i czulości, ponieważ niekiedy jeden miernikpowinien byc wiekszy niz drugi
+
+
+
 
 
 Błąd możemy interpretować jako iloraz sumy wszystkich fałszywych przewidywań przez sumę wszystkich prognoz:
