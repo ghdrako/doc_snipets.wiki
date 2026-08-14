@@ -50,7 +50,7 @@ Na podstawie macierzy pomyłek możemy określić rożne parametry modelu predyk
 
 * Wskaźnik F1 - średnia harmoniczna precyzji i czułości 
 <img width="229" height="54" alt="obraz" src="https://github.com/user-attachments/assets/161a4231-535f-4e81-9410-3c28d38d9857" />
-Wada wskaznika F1 jest w pewnych sytuacjach wspomniana równowaga precyzji i czulości, ponieważ niekiedy jeden miernikpowinien byc wiekszy niz drugi
+Wada wskaźnika F1 jest w pewnych sytuacjach wspomniana równowaga precyzji i czułości, ponieważ niekiedy jeden miernik powinien być większy niż drugi
 
 
 
@@ -60,7 +60,7 @@ Błąd możemy interpretować jako iloraz sumy wszystkich fałszywych przewidywa
  
 <img width="261" height="60" alt="obraz" src="https://github.com/user-attachments/assets/af787f95-7493-4821-95ef-fd7bd99b8922" />
 
-Dokładnośc predykcji mozna wyliczyć bezpośrednio z błedu
+Dokładność predykcji można wyliczyć bezpośrednio z błędu
 <img width="257" height="52" alt="obraz" src="https://github.com/user-attachments/assets/61feab10-1045-4cf5-a845-b18d7c2d8b65" />
 
 
@@ -84,14 +84,21 @@ W praktyce często wygodnie jest połączyć precyzje i czułość w jeden wska�
 
 <img width="194" height="57" alt="obraz" src="https://github.com/user-attachments/assets/d415c10c-32c7-4ab1-b242-0beba35ce1d1" />
 
-
+#### Krzywa ROC
 Wykresy krzywej charakterystyki roboczej odbiornika (ang. receiver operating characteristic - ROC) sa bardzo dobrymi narzędziami doboru modelu klasyfikacyjnego, bazujacymi na jego skuteczności obliczonej na podstawie odsetka fauszywie pozytywnych i prawdziwie pozytywnych które wyliczamy przez przesuniecie progu decyzjnego klasyfikatora. 
 
 Na osi pionowej (Y) przedstawia czułość (TPR), a na osi poziomej (X) odsetek fałszywie pozytywnych wyników (FPR, czyli 1 minus swoistość) dla każdego możliwego progu decyzji.
 
-Linia przerywana na wykresie symbolizuje krzywą ROC całkowicie losowego klasyfikatora; dobry klasyfikatorstara dąży do lewej górnej częsci wykresu.
+Linia przerywana na wykresie symbolizuje krzywą ROC całkowicie losowego klasyfikatora; dobry klasyfikator stara sie dąży do lewej górnej części wykresu.
 
 Jednym ze sposobów porównania klasyfikatorów jest pomiar ich obszaru pod krzywą (ang. area under the curve - AUC). Obszar AUC w przypadku doskonałego klasyfikatora byłby równy 1, natomiast w całkowicie losowym klasyfikatorze ma on wartość 0,5.,
 
 Krzywa ROC to krzywa wykreślona w kwadracie jednostkowym łącząca punkty o współrzędnych wyznaczonych przez [czułość i swoistość](https://pl.wikipedia.org/wiki/Czu%C5%82o%C5%9B%C4%87_i_swoisto%C5%9B%C4%87) dla różnych poziomów odcięcia. Wykreślając krzywą ROC, na osi x przedstawia się „1 minus swoistość”, czyli frakcję wyników fałszywie pozytywnych wśród wszystkich obiektów w rzeczywistości negatywnych (ang. false positive rate), zaś na osi y – czułość, czyli frakcję wyników wskazanych jako pozytywne wśród wszystkich obiektów rzeczywiście należących do klasy pozytywnej (ang. true positive rate).
 
+Krzywa ROC jest narzędziem służącym do mierzenia i oceniania jakości modelów klasyfikujących. Stanowi wizualizacje skuteczności modelu. Tworzy ja dwuwymiarowy wykres prawdopodobieństwa odsetka FP (czyli swoistość) i odsetka PP (czyli czułość). Możemy także opisać obszar zajmowany przez model za pomocą wartości  AUC (ang. area under the curve) - obszar pod krzywą.
+
+<img width="352" height="219" alt="obraz" src="https://github.com/user-attachments/assets/31f5e5bb-c404-4ecb-a479-5ba06b7381c3" />
+
+W ramach krzywej ROC obszar AUC stanowi miare podzielności. Mowi nam on o zdolnosci modelu do rozdzielania klas. Im wyzsza wartosc AUC tym model jest lepszy w odróznieniu "oszustw" od "nieoszustw". W idealnym klasyfikatorze obszar AUC wynosi 1.
+
+<img width="286" height="98" alt="obraz" src="https://github.com/user-attachments/assets/0266322b-0b0b-447c-912d-0cc2fd68f2b1" />
