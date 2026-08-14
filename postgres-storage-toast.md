@@ -155,4 +155,20 @@ FROM pg_class c
 JOIN pg_class t ON t.oid = c.reltoastrelid
 WHERE c.relname = 'products';
 ```
+### inspect the storage strategy assigned to each column
+```
+SELECT attname AS column_name,
+CASE attstorage
+WHEN 'p' THEN 'PLAIN'
+WHEN 'e' THEN 'EXTERNAL'
+WHEN 'm' THEN 'MAIN'
+WHEN 'x' THEN 'EXTENDED'
+END AS toast_strategy
+FROM pg_attribute
+JOIN pg_class ON pg_class.oid = pg_attribute.attrelid
+WHERE pg_class.relname = 'products'
+AND attnum > 0
+AND NOT attisdropped
+ORDER BY attnum;
+```
 
