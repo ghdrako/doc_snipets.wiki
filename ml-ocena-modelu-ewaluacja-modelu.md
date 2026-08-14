@@ -36,9 +36,11 @@ Zdecydowanie lepszym sposobem oceny wydajności modelu jest analiza macierzy pom
 
 Na podstawie macierzy pomyłek możemy określić rożne parametry modelu predykcyjnego:
 
-* Dokładność
+* Dokładność (accuracy) - jest stosunkiem prawidłowo sklasyfikowanych obiektów do wszystkicjh mozliwych przypadków.
 
 <img width="154" height="54" alt="obraz" src="https://github.com/user-attachments/assets/a1f9c60a-6861-4576-aca0-c8c5e14c41c5" />
+<img width="284" height="56" alt="obraz" src="https://github.com/user-attachments/assets/f03e4fb7-4c83-4375-842f-1ce0e9c55ff7" />
+
 
 * Precyzja - odpowiada na pytanie: do jakiego stopnia model ma racje gdy twierdzi ze ma racje
 
