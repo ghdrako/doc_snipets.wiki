@@ -233,3 +233,58 @@ price        | 1.5
 lower        | 2022-01-01
 upper        | 2022-03-04
 ```
+
+### Temporar constraint
+PostgreSQL 18 introduces temporal constraints, a powerful
+new capability that allows us to enforce data integrity rules
+over time periods directly in our schema definition. Before
+this release, preventing overlapping time ranges for the same
+entity required application-level logic or hand-crafted
+exclusion constraints. The new WITHOUT OVERLAPS clause
+for PRIMARY KEY and UNIQUE constraints, along with the
+PERIOD clause for FOREIGN KEY constraints, brings this
+functionality into the database engine itself using native
+range types.
+
+```
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE TABLE hr.project_assignments (
+  employee_id INT NOT NULL REFERENCES hr.employees(employee_id),
+  project_name VARCHAR(100) NOT NULL,
+  assignment_period daterange NOT NULL,
+  PRIMARY KEY (employee_id, assignment_period WITHOUT OVERLAPS)
+);
+```
+The WITHOUT OVERLAPS keyword tells PostgreSQL that for
+any given employee_id, the assignment_period ranges must
+never overlap. Behind the scenes, this behaves like an
+exclusion constraint using a GiST index, but the syntax is far
+cleaner and more declarative. We will now insert valid non-
+overlapping assignments:
+```
+INSERT INTO hr.project_assignments (employee_id, project_name,
+assignment_period)
+VALUES
+(1, 'Database Migration', daterange('2025-01-01', '2025-06-30')),
+(1, 'Cloud Infrastructure', daterange('2025-07-01', '2025-12-31')),
+(2, 'API Gateway', daterange('2025-03-01', '2025-09-30'));
+```
+If we now attempt to insert an assignment for employee 1 that overlaps
+with an existing period, PostgreSQL will reject it immediately. At this
+stage, we will then run the following SQL to test the constraint:
+```
+INSERT INTO hr.project_assignments (employee_id, project_name,
+assignment_period)
+VALUES (1, 'Security Audit', daterange('2025-05-01',
+'2025-08-31'));
+```
+The terminal shall throw the following error:
+```
+ERROR: conflicting key value violates exclusion constraint
+"project_assignments_pkey"
+DETAIL: Key (employee_id, assignment_period)=(1,
+[2025-05-01,2025-08-31))
+conflicts with existing key (employee_id,
+assignment_period)=
+(1, [2025-01-01,2025-06-30)).
+```
