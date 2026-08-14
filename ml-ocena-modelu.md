@@ -27,14 +27,18 @@ Odsetek prawdziwie pozytywnych (OPP ang. true positive rate) i odsetek fałszywi
 Precyzja (PRE; ang. precision)  ocenia dokładność pozytywnych prognoz.
 ```
 Precyzja=PP/PP+FP
-Czułość=PP/PP+FN
+Czułość=PP/PP+FN  - inaczej pełność (PEŁ; ang. recall)
 ```
+<img width="202" height="87" alt="obraz" src="https://github.com/user-attachments/assets/d2423295-bd46-48f7-95c4-b6aef658ee2c" />
+
+
+
 W praktyce często wygodnie jest połączyć precyzje i czułość w jeden wskaźnik zwany wynikiem F1, zwłaszcza jeśli potrzebujemy jednego wskaźnika do porównania dwóch klasyfikatorów. Wynik F1 stanowi średnia harmoniczna precyzji i czułości. Wynik F1 faworyzuje klasyfikatory mające zbliżone wartości i czułości. Niestety nie możemy mieć wszystkiego na raz wraz ze wzrostem precyzji maleje czułość. To od charakteru problemu zależny która wartość jest dla nas ważniejsza.
 
 <img width="194" height="57" alt="obraz" src="https://github.com/user-attachments/assets/d415c10c-32c7-4ab1-b242-0beba35ce1d1" />
 
 
-Wykres krzywej charakterystyki roboczej odbiornika (ang. receiver operating characteristic - ROC) stanowi kolejne popularne narzędzie wraz z klasyfikatorami binarnymi.
+Wykresy krzywej charakterystyki roboczej odbiornika (ang. receiver operating characteristic - ROC) sa bardzo dobrymi narzędziami doboru modelu klasyfikacyjnego, bazujacymi na jego skuteczności obliczonej na podstawie odsetka fauszywie pozytywnych i prawdziwie pozytywnych które wyliczamy przez przesuniecie progu decyzjnego klasyfikatora. 
 
 Na osi pionowej (Y) przedstawia czułość (TPR), a na osi poziomej (X) odsetek fałszywie pozytywnych wyników (FPR, czyli 1 minus swoistość) dla każdego możliwego progu decyzji.
 
