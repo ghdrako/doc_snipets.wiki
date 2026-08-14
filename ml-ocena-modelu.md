@@ -31,7 +31,7 @@ Czułość=PP/PP+FN  - inaczej pełność (PEŁ; ang. recall)
 ```
 <img width="202" height="87" alt="obraz" src="https://github.com/user-attachments/assets/d2423295-bd46-48f7-95c4-b6aef658ee2c" />
 
-<img width="252" height="93" alt="obraz" src="https://github.com/user-attachments/assets/cb3a3965-1219-4577-95a3-bf9ce2ca54f3" />
+
 
 
 W praktyce często wygodnie jest połączyć precyzje i czułość w jeden wskaźnik zwany wynikiem F1, zwłaszcza jeśli potrzebujemy jednego wskaźnika do porównania dwóch klasyfikatorów. Wynik F1 stanowi średnia harmoniczna precyzji i czułości. Wynik F1 faworyzuje klasyfikatory mające zbliżone wartości i czułości. Niestety nie możemy mieć wszystkiego na raz wraz ze wzrostem precyzji maleje czułość. To od charakteru problemu zależny która wartość jest dla nas ważniejsza.
