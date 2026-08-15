@@ -8,6 +8,28 @@ W tym wzorcu projektowym wejściowych danych treningowych używa się do zbudowa
 Zespól modeli wymaga zróznicowanych klasyfikatorów tzn takich które maja nieskorelowane klasyfikacje i muszą być powyżej progu losowego zgadywania. Różnorodność mozna osiagnac w zespole poprzez dodanie klasyfikatorów uzwajacych róznycj technik uczenia maszynowego. Źródłem różnorodności może być też sama funkcja allokacji która moze działac jako manipulator danych i sztucznie roznicowac dane wejsciowe w celu roznego obciazenia wynikowych modeli nawet jesli one uzywaja tego samego algorytmu uczenia maszynowego. 
 
 
+### Bagging
+Agregacja bootstrapowa (ang. bootstrap aggregation) w skrocie bagging to jedna z pierwszych metod zespołowych. Bagging zaczyna sie od wygenerowania kliku nowych zbiorów treningowych poprzez próbkowanie bootstrapowe pierwotnych danych treningowych. Zbiorów tych nastepnie uzywa sie do wygenerowania zbioru modeli z wykorzysaniem jednego algorytmu czenia maszynowego. Prognozy modeli łaczy sie poprzez glosowanie w przypadku klasyfikacji i uśrednianie w przypadku predykcji liczbowej.
+
+Choc bagging jest wzglednie prosat metoda zespołowa, to dziala całkiem dobrze, kiedy jest uzywany z wzglenie niestabilnymi algorytmamiuczyenia maszynowego tzn generujacymi modele które znacznie sie zmieniaja po niewielkiej zmianie danych wejsciowych. Niestabilne modele maja zasadnicze znaczenie dla zagwarantowania róznorodności pomimo niewielkiej róznicy miedzy bootstrapowymi treningowymi zbiorami danych.
+
+Z tej przyczyny baggingu używa sie najczściej w połaczeniu z dzewami decyzyjnymi które często radykalnie sie zmieniaja po niewielkiej zmianie danych wejsciowych.
+
+### Wzmacnianie
+Inna popularna metoda zespołowa jest wzmacnianie (ang. boosting) która poprawia lug "wzmacnia" słabsze modele, tak aby osiagneły trafnośc mocniejszych modeli. 
+
+Podobnie jak bagging, tak i wznocnienie uzywa zespołów modeli wytrenowanych na ponownie próbkowanych danych oraz głosowania do ustalania końcowego werdyktu. Sa jednak dwie kluczowe róznice. Po pierwsze próbki specjalnie konstruuje sie tak aby wygenerowa komplementarne modele. Oznacza to ze prace nie mozna prowadzic równolegle, ponieważ modele wchodzace w sklad zespołu nie sa juz od siebie niezalezne. Po drugier zamiast przyznawać każdemu modelowi równy głos, wzmacnianie przyznaje im głos ważony na podstawie przeszłych wyników. Modele, które radza sobie lepiej maja wiekszy wpływ na koncowa prognozę zespołu.
+
+Wzmacnianie zapewnia trafnośc, któa często jest nieco lepsza a z pewnością nie gorsza od trafności najlepszego modelu w zespole. Ponieważ modele specjalnie buduje sie tak aby wzajemnie sie uzupelniały, trafnośc zespołu mozna zwiekszac do dowolnie wysokiego poziomu poprzez proste dodanie kolejnego klasyfikatora, przy załozeniu ze kazdy kolejny klasyfikator dziala lepiej niz ślepy los. 
+
+W 1997 powstał algorytm wzmacniania o nazwie AdaBoost bedacy skrótem od wzmocnienia adaptacyjnego (ang. adaptive boosting). Algorytm ten opiera sie na pomyśle generowania słabych modeli, które iteracyjnie ucza sie coraz wiekszej liczby tródnych do sklasyfikowania przykładów w danych treningowych poprez przykładanie wiekszej uwagi do do przykładów, które często sa żle klasyfikowane.
+
+Zaczynając od nieważonego zbioru danych, pierwszy klasyfikator próbuje wymodelować wynik. Przykłady, które klasyfikator przewidział poprawnie, będa rzadziej pojawiac sie w trningowym zbiorzedanych dla nastepnego klasyfikatora, i odwrotnie trudne do sklasyfikowania przykłady beda pojawiać sie częściej. W kolejnych rundach modele sa trenowane na coraz trudniejszych przykładach. Proces ten jest kontynuowany az do osiagniecia zadanego ogólnego wskaźnika błędów albo do momentu, w którym trafnośc prtzestanie rosnąć.
+
+Choć zasady wzmocnienia można zastosować do niemal dowolnegotypu modelu, techniki tej używa snie najczściej w połaczeniu z dzewami decyzyjnymi. 
+
+
+
 
 ### Ensemble methods
 In machine learning, an ensemble method is a machine learning model that aggregates the 
