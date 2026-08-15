@@ -1,7 +1,23 @@
+Model drzew decyzyjnych to efektywny kwalifikator, który wykorzystuje strukturę drzewa do modelowania relacji pomiędzy cechami a potencjalnymi wynikami. 
+
+Drzewa decyzyjne buduje sie z wykorzystaniem heurystycznej techniki zwanej partycjonowaniem rekurencyjnym. Podejście to często okresla sie mianem "dziel i zwyciezaj", poniewaz dane sa dzielone na podzbiory, któłre nastepnie wielokrotnie dzieli sie na jeszcze mniejsze i tak dalej, az proces zatrzymije sie kierdy algorytm ustali, ze dane w podzbiorach sa wystarczajaco homogeniczne albo zostanie spełniony jakis inny warunek konca.
+
+Jednym z ograniczeń reprezentacji w drzewie decyzyjnych jest to ze uzywa podziałow rownoległycg do osi. Kazdy podzial uwzglednia tylko jedna ceche co uniemozliwa tworzenie bardziej złzonych granic decyzyjnych.  
+
+
+Drzewa decyzyjne (ang. decision trees) stanowią wszechstronny algorytm uczenia maszynowego, służący zarówno do zadań klasyfikacji, jak i regresji. Sa też elementem składowym losowych lasów.
+
+W ogólnym ujęciu głównym problem drzew decyzyjnych polega na ich całkiem dużej wariancji: małe zmiany w hiperparametrach lub danych mogą generować bardzo różne modele. Przeciwdziałaniem temu problemowi jest uśrednianie prognoz uzyskanych z wielu drzew co umożliwia znaczna redukcje wariancji. Taki zespół drzew nazywany jest lasem losowym (ang. random forest) i stanowi on jeden z najpotężniejszych współczesnych rodzajów modeli.
+
+
+
+
+
+
 Drzewo decyzyjne stanowi jedna z najlepiej poznanych technik klasyfikacji. Można go używać w obydwu typach uczenia nadzorowanego (zadania klasyfikacji oraz regresji). Jego struktura decyzyj przypomina drzewo i odwzorowuje sposób myślenia człowieka, dzięki czemu łatwiej zrozumieć i interpretować wyniki. Możemy sprawdzić tez logikę kryjąca się za przewidywaniami.
 
 Drzewa decyzyjne składają się z 3 głównych elementów, węzła wewnętrznego,rozgałęzienia i liścia. Tutaj każdy  końcowy element symbolizuje cechę, połączenia miedzy węzłami oznacza regułę decyzyjna lub regułę podziału, natomiast w liściach przechowywane są wyniki predykcji. Pierwszym(głównym) węzłem jest korzeń (ang. root node). Dzieli on dane na podstawie cech lub wartości atrybutów. Dzielimy dane rekurencyjnie aż do chwili gdy wszystkie elementy będą się odnosić do tej samej klasy, lub do wyczerpania wszystkich kolumn,Istnieje wiele różnych algorytmów drzew decyzyjnych, np. CART, ID3, C4.5 czy CHAID. W bibliotece scikit-learn dostępne sa CART i ID3.
-W algorytmie CART (ang. Classification and Regresion Tree) do wyboru najlepszej kolumny służy tu wskaźnik Giniego. Wskaźnik ten stanowi różnice pomiędzy sumą kwadratów prawdopodobieństw każdej klasy a wartością 1. Cecha lub kolumna o najmniejszej wartości wskaźnika Giniego jest wybierana jako cecha stanowiąca podstawę podziału. Wartość wskaźnika Gimiego mieści się w zakresie pomiędzy 0 a 1. Jeśli wynosi ona 0, oznacza ze wszystkie elementy przynależą do jednej klasy, natomiast wartość 1 świadczy o rozkładzie losowym wszystkich elementów. Wartość 0,5 świadczy o równomiernym podziale pomiędzy poszczególne klasy: 
+W algorytmie CART (ang. Classification and Regresion Tree) do wyboru najlepszej kolumny służy tu wskaźnik Giniego. Wskaźnik ten stanowi różnice pomiędzy sumą kwadratów prawdopodobieństw każdej klasy a wartością 1. Cecha lub kolumna o najmniejszej wartości wskaźnika Giniego jest wybierana jako cecha stanowiąca podstawę podziału. Wartość wskaźnika Giniego mieści się w zakresie pomiędzy 0 a 1. Jeśli wynosi ona 0, oznacza ze wszystkie elementy przynależą do jednej klasy, natomiast wartość 1 świadczy o rozkładzie losowym wszystkich elementów. Wartość 0,5 świadczy o równomiernym podziale pomiędzy poszczególne klasy: 
 
 <img width="207" height="51" alt="obraz" src="https://github.com/user-attachments/assets/4122a724-8e0e-4dfe-a5fe-8e4a9d661fb7" />
 
