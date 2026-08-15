@@ -24,11 +24,23 @@ Wzmacnianie zapewnia trafność, która często jest nieco lepsza a z pewności�
 
 W 1997 powstał algorytm wzmacniania o nazwie AdaBoost będący skrótem od wzmocnienia adaptacyjnego (ang. adaptive boosting). Algorytm ten opiera sie na pomyśle generowania słabych modeli, które iteracyjnie uczą się coraz większej liczby trudnych do sklasyfikowania przykładów w danych treningowych poprzez przykładanie większej uwagi do do przykładów, które często są źle klasyfikowane.
 
-Zaczynając od nieważonego zbioru danych, pierwszy klasyfikator próbuje wymodelować wynik. Przykłady, które klasyfikator przewidział poprawnie, będą rzadziej pojawiać się w treningowym zbiorze danych dla następnego klasyfikatora, i odwrotnie trudne do sklasyfikowania przykłady będą pojawiać się częściej. W kolejnych rundach modele są trenowane na coraz trudniejszych przykładach. Proces ten jest kontynuowany aż do osiągnięcia zadanego ogólnego wskaźnika błędów albo do momentu, w którym trafność przestanie rosnąć.
+Zaczynając od ni, zostaneważonego zbioru danych, pierwszy klasyfikator próbuje wymodelować wynik. Przykłady, które klasyfikator przewidział poprawnie, będą rzadziej pojawiać się w treningowym zbiorze danych dla następnego klasyfikatora, i odwrotnie trudne do sklasyfikowania przykłady będą pojawiać się częściej. W kolejnych rundach modele są trenowane na coraz trudniejszych przykładach. Proces ten jest kontynuowany aż do osiągnięcia zadanego ogólnego wskaźnika błędów albo do momentu, w którym trafność przestanie rosnąć.
 
 Choć zasady wzmocnienia można zastosować do niemal dowolnego typu modelu, techniki tej używa się najczyściej w połączeniu z drzewami decyzyjnymi. 
 
+Lasy losowe
+Jeszcze inna metoda zespołowa oparta na drzewach decyzyjnych, nazywana lasami losowymi (ang. random forest), wykorzystuje zasady baggingu, ale wprowadza dodatkowa różnorodnośc do drzew decyzyjnych, pozwalając algorytmowi na na wybieranie losowego podzbioru cech przy każdej próbie podzialu. Zaczynając od węzła głównego, algorytm lasu losowego wybiera tylko spośród niewielkiej liczby cech wybranej losowo z pełnego zbioru predyktorów; w kazdym nastepnym podziale rozważany jest inny losowy podzbiór. Jak w przypadku bagging, po wygenerowaniu zespołu drzew (lasu) algorytm przeprowadza proste głosowanie, aby wydać ostateczny werdykt.
 
+To że kazde drzewo jest zbudowane na różnych , losowo wybranych zbiorach cech, pomaga zagwarantować, ze kazde drzewo w zespole bedzie unikatowe. Moze sie nawet zdarzyć, że dwa drzewa w lesie zostaną zbudowane na zupełnie róznych zbiorach cech. Losowy wybur cech sprawia, ze pomimo zachłannej heurystyki nie zawsze siega po te same "nisko wiszace owoce" za kazdym razem, kiedy buduje drzewo, dzieki czemu możee odkryć subtelne wzorce, które mogły umknąć standardowej metodzie konstruowania drzew. Z drugiej strony to ze kazde drzewo w lesie ma tylko jeden głos, ogranicza ryzyko nadmiernego dospasowania.
+
+Nic wiec dziwnego ze lasy losowe szybko staly sie jednym z najpopularnieszych algorytmów uczenia maszynowego. Drzewa losowe łaczy wszechstronnośc i moc w jednej metodzie uczenia maszynowego i nie sa szczególnie podatne ani na nadmierne, ani niedostateczne dopasowanie. Ponieważ algorytm budowania drzewa wykorzystuje tylko niewielka losowa częsć pełnego zbioru cech, lasy losowe mogą operować na ogromnych zbiorach danych , z którymi nie radza sobie inne modele. 
+
+Zalety | Wady
+------ | ------
+Uniwersalny model, który dobrze dziala w wiekszości zadan, łacznie z klasyfikacja i prdykcja liczbowa | W przeciwieństwie do drzew decyzyjnych model nie jest łatwo interpretowalny
+Radzi sobie z zaszumionymi i brakujacymi danymi\, a takze z cechami kategorycznymi i ciagłymi | Moze miec problem z cechami kategorycznymi o bardzo duzej liczbie poziomów
+Wybiera tylko najwazniejsze cechy | Nie mozna go precyzyjne dostroic jesli potrzebna jest wiesza trafność
+Mozna uzywać go na danych o bardzo duzej licazbie cech badz przykładow  |  
 
 
 ### Ensemble methods
