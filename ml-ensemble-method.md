@@ -1,5 +1,11 @@
-Celem metod zespołowych (ang. ensemble method) jest łaczenie różnych klasyfikatorów w jeden metaklasyfikator wykazujacy wiekszą skuteczność uogólniania niż każdy ze składowych algorytmów.Istnieje kilka róznych sposobów tworzenia zespołu klasyfikatorów.  
+Celem metod zespołowych (ang. ensemble method) jest łączenie różnych klasyfikatorów w jeden meta-klasyfikator wykazujący większa skuteczność uogólniania niż każdy ze składowych algorytmów.Istnieje kilka rożnych sposobów tworzenia zespołu klasyfikatorów.  
 
+
+<img width="550" height="196" alt="obraz" src="https://github.com/user-attachments/assets/2b1ef67e-e26e-4004-9c88-07e36c6c8d00" />
+
+W tym wzorcu projektowym wejściowych danych treningowych używa się do zbudowania kilku modeli. Funkcja alokacji okresla, jakie podzbiory danych treningowych otrsymaja poszczególne modele. Czy kazdy otrzyma pełny zbior danych treningowych czy tylko próbkę. Czy karzdy otrzyma wszystkie cechy, czy tylko podzbiór cech. Podjete tu decyzje ukształtuja trening słabszych modeli składajacych sie na mocniejszy zespół.
+
+Zespól modeli wymaga zróznicowanych klasyfikatorów tzn takich które maja nieskorelowane klasyfikacje i muszą być powyżej progu losowego zgadywania. Różnorodność mozna osiagnac w zespole poprzez dodanie klasyfikatorów uzwajacych róznycj technik uczenia maszynowego. Źródłem różnorodności może być też sama funkcja allokacji która moze działac jako manipulator danych i sztucznie roznicowac dane wejsciowe w celu roznego obciazenia wynikowych modeli nawet jesli one uzywaja tego samego algorytmu uczenia maszynowego. 
 
 
 
