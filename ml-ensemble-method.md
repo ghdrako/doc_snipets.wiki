@@ -3,44 +3,56 @@ Celem metod zespołowych (ang. ensemble method) jest łączenie różnych klasyf
 
 <img width="550" height="196" alt="obraz" src="https://github.com/user-attachments/assets/2b1ef67e-e26e-4004-9c88-07e36c6c8d00" />
 
-W tym wzorcu projektowym wejściowych danych treningowych używa się do zbudowania kilku modeli. Funkcja alokacji okresla, jakie podzbiory danych treningowych otrsymaja poszczególne modele. Czy kazdy otrzyma pełny zbior danych treningowych czy tylko próbkę. Czy karzdy otrzyma wszystkie cechy, czy tylko podzbiór cech. Podjete tu decyzje ukształtuja trening słabszych modeli składajacych sie na mocniejszy zespół.
+W tym wzorcu projektowym wejściowych danych treningowych używa się do zbudowania kilku modeli. Funkcja alokacji określa, jakie podzbiory danych treningowych otrzymaja poszczególne modele. Czy każdy otrzyma pełny zbiór danych treningowych czy tylko próbkę. Czy każdy otrzyma wszystkie cechy, czy tylko podzbiór cech. Podjęte tu decyzje ukształtują trening słabszych modeli składających się na mocniejszy zespół.
 
-Zespól modeli wymaga zróznicowanych klasyfikatorów tzn takich które maja nieskorelowane klasyfikacje i muszą być powyżej progu losowego zgadywania. Różnorodność mozna osiagnac w zespole poprzez dodanie klasyfikatorów uzwajacych róznycj technik uczenia maszynowego. Źródłem różnorodności może być też sama funkcja allokacji która moze działac jako manipulator danych i sztucznie roznicowac dane wejsciowe w celu roznego obciazenia wynikowych modeli nawet jesli one uzywaja tego samego algorytmu uczenia maszynowego. 
+Zespól modeli wymaga zróżnicowanych klasyfikatorów tzn takich które maja nieskorelowane klasyfikacje i muszą być powyżej progu losowego zgadywania. Różnorodność można osiągnąć w zespole poprzez dodanie klasyfikatorów uzwajanych różnych technik uczenia maszynowego. Źródłem różnorodności może być też sama funkcja allokacii która może działać jako manipulator danych i sztucznie różnicować dane wejściowe w celu rożnego obciążenia wynikowych modeli nawet jeśli one używają tego samego algorytmu uczenia maszynowego. 
 
 
 ### Bagging
-Agregacja bootstrapowa (ang. bootstrap aggregation) w skrocie bagging to jedna z pierwszych metod zespołowych. Bagging zaczyna sie od wygenerowania kliku nowych zbiorów treningowych poprzez próbkowanie bootstrapowe pierwotnych danych treningowych. Zbiorów tych nastepnie uzywa sie do wygenerowania zbioru modeli z wykorzysaniem jednego algorytmu czenia maszynowego. Prognozy modeli łaczy sie poprzez glosowanie w przypadku klasyfikacji i uśrednianie w przypadku predykcji liczbowej.
+Agregacja bootstrapowa (ang. bootstrap aggregation) w skrócie bagging to jedna z pierwszych metod zespołowych. Bagging zaczyna się od wygenerowania kliku nowych zbiorów treningowych poprzez próbkowanie bootstrapowe pierwotnych danych treningowych. Zbiorów tych następnie używa się do wygenerowania zbioru modeli z wykorzystaniem jednego algorytmu uczenia maszynowego. Prognozy modeli łączy się poprzez głosowanie w przypadku klasyfikacji i uśrednianie w przypadku predykcji liczbowej.
 
-Choc bagging jest wzglednie prosat metoda zespołowa, to dziala całkiem dobrze, kiedy jest uzywany z wzglenie niestabilnymi algorytmamiuczyenia maszynowego tzn generujacymi modele które znacznie sie zmieniaja po niewielkiej zmianie danych wejsciowych. Niestabilne modele maja zasadnicze znaczenie dla zagwarantowania róznorodności pomimo niewielkiej róznicy miedzy bootstrapowymi treningowymi zbiorami danych.
+Choć bagging jest względnie prosta metoda zespołowa, to działa całkiem dobrze, kiedy jest używany z węglenie niestabilnymi algorytmami uczyenia maszynowego tzn generującymi modele które znacznie się zmieniają po niewielkiej zmianie danych wejściowych. Niestabilne modele maja zasadnicze znaczenie dla zagwarantowania różnorodności pomimo niewielkiej różnicy miedzy bootstrapowymi treningowymi zbiorami danych.
 
-Z tej przyczyny baggingu używa sie najczściej w połaczeniu z dzewami decyzyjnymi które często radykalnie sie zmieniaja po niewielkiej zmianie danych wejsciowych.
+Z tej przyczyny baggingu używa się najczyściej w połączeniu z drzewami decyzyjnymi które często radykalnie się zmieniają po niewielkiej zmianie danych wejściowych.
 
 ### Wzmacnianie
-Inna popularna metoda zespołowa jest wzmacnianie (ang. boosting) która poprawia lug "wzmacnia" słabsze modele, tak aby osiagneły trafnośc mocniejszych modeli. 
+Inna popularna metoda zespołowa jest wzmacnianie (ang. boosting) która poprawia lug "wzmacnia" słabsze modele, tak aby osiągnęły trafność mocniejszych modeli. 
 
-Podobnie jak bagging, tak i wzmocnienie używa zespołów modeli wytrenowanych na ponownie próbkowanych danych oraz głosowania do ustalania końcowego werdyktu. Sa jednak dwie kluczowe różnice. Po pierwsze próbki specjalnie konstruuje się tak aby wygenerować komplementarne modele. Oznacza to że prace nie można prowadzić równolegle, ponieważ modele wchodzące w skład zespołu nie są już od siebie niezależne. Po drugie zamiast przyznawać każdemu modelowi równy głos, wzmacnianie przyznaje im głos ważony na podstawie przeszłych wyników. Modele, które radzą sobie lepiej maja większy wpływ na końcowa prognozę zespołu.
+Podobnie jak bagging, tak i wzmocnienie używa zespołów modeli wytrenowanych na ponownie próbkowanych danych oraz głosowania do ustalania końcowego werdyktu. Są jednak dwie kluczowe różnice. Po pierwsze próbki specjalnie konstruuje się tak aby wygenerować komplementarne modele. Oznacza to że prace nie można prowadzić równolegle, ponieważ modele wchodzące w skład zespołu nie są już od siebie niezależne. Po drugie zamiast przyznawać każdemu modelowi równy głos, wzmacnianie przyznaje im głos ważony na podstawie przeszłych wyników. Modele, które radzą sobie lepiej maja większy wpływ na końcowa prognozę zespołu.
 
 Wzmacnianie zapewnia trafność, która często jest nieco lepsza a z pewnością nie gorsza od trafności najlepszego modelu w zespole. Ponieważ modele specjalnie buduje się tak aby wzajemnie się uzupełniały, trafność zespołu można zwiększać do dowolnie wysokiego poziomu poprzez proste dodanie kolejnego klasyfikatora, przy założeniu ze każdy kolejny klasyfikator działa lepiej niż ślepy los. 
 
 W 1997 powstał algorytm wzmacniania o nazwie AdaBoost będący skrótem od wzmocnienia adaptacyjnego (ang. adaptive boosting). Algorytm ten opiera sie na pomyśle generowania słabych modeli, które iteracyjnie uczą się coraz większej liczby trudnych do sklasyfikowania przykładów w danych treningowych poprzez przykładanie większej uwagi do do przykładów, które często są źle klasyfikowane.
 
-Zaczynając od ni, zostaneważonego zbioru danych, pierwszy klasyfikator próbuje wymodelować wynik. Przykłady, które klasyfikator przewidział poprawnie, będą rzadziej pojawiać się w treningowym zbiorze danych dla następnego klasyfikatora, i odwrotnie trudne do sklasyfikowania przykłady będą pojawiać się częściej. W kolejnych rundach modele są trenowane na coraz trudniejszych przykładach. Proces ten jest kontynuowany aż do osiągnięcia zadanego ogólnego wskaźnika błędów albo do momentu, w którym trafność przestanie rosnąć.
+Zaczynając od nieważonego zbioru danych, pierwszy klasyfikator próbuje wymodelować wynik. Przykłady, które klasyfikator przewidział poprawnie, będą rzadziej pojawiać się w treningowym zbiorze danych dla następnego klasyfikatora, i odwrotnie trudne do sklasyfikowania przykłady będą pojawiać się częściej. W kolejnych rundach modele są trenowane na coraz trudniejszych przykładach. Proces ten jest kontynuowany aż do osiągnięcia zadanego ogólnego wskaźnika błędów albo do momentu, w którym trafność przestanie rosnąć.
 
 Choć zasady wzmocnienia można zastosować do niemal dowolnego typu modelu, techniki tej używa się najczyściej w połączeniu z drzewami decyzyjnymi. 
 
 Lasy losowe
-Jeszcze inna metoda zespołowa oparta na drzewach decyzyjnych, nazywana lasami losowymi (ang. random forest), wykorzystuje zasady baggingu, ale wprowadza dodatkowa różnorodnośc do drzew decyzyjnych, pozwalając algorytmowi na na wybieranie losowego podzbioru cech przy każdej próbie podzialu. Zaczynając od węzła głównego, algorytm lasu losowego wybiera tylko spośród niewielkiej liczby cech wybranej losowo z pełnego zbioru predyktorów; w kazdym nastepnym podziale rozważany jest inny losowy podzbiór. Jak w przypadku bagging, po wygenerowaniu zespołu drzew (lasu) algorytm przeprowadza proste głosowanie, aby wydać ostateczny werdykt.
+Jeszcze inna metoda zespołowa oparta na drzewach decyzyjnych, nazywana lasami losowymi (ang. random forest), wykorzystuje zasady baggingu, ale wprowadza dodatkowa różnorodność do drzew decyzyjnych, pozwalając algorytmowi na na wybieranie losowego podzbioru cech przy każdej próbie podziału. Zaczynając od węzła głównego, algorytm lasu losowego wybiera tylko spośród niewielkiej liczby cech wybranej losowo z pełnego zbioru predyktorów; w każdym następnym podziale rozważany jest inny losowy podzbiór. Jak w przypadku bagging, po wygenerowaniu zespołu drzew (lasu) algorytm przeprowadza proste głosowanie, aby wydać ostateczny werdykt.
 
-To że kazde drzewo jest zbudowane na różnych , losowo wybranych zbiorach cech, pomaga zagwarantować, ze kazde drzewo w zespole bedzie unikatowe. Moze sie nawet zdarzyć, że dwa drzewa w lesie zostaną zbudowane na zupełnie róznych zbiorach cech. Losowy wybur cech sprawia, ze pomimo zachłannej heurystyki nie zawsze siega po te same "nisko wiszace owoce" za kazdym razem, kiedy buduje drzewo, dzieki czemu możee odkryć subtelne wzorce, które mogły umknąć standardowej metodzie konstruowania drzew. Z drugiej strony to ze kazde drzewo w lesie ma tylko jeden głos, ogranicza ryzyko nadmiernego dospasowania.
+To że każde drzewo jest zbudowane na różnych , losowo wybranych zbiorach cech, pomaga zagwarantować, ze kazde drzewo w zespole będzie unikatowe. Może się nawet zdarzyć, że dwa drzewa w lesie zostaną zbudowane na zupełnie rożnych zbiorach cech. Losowy wybór cech sprawia, ze pomimo zachłannej heurystyki nie zawsze sięga po te same "nisko wiszące owoce" za każdym razem, kiedy buduje drzewo, dzięki czemu może odkryć subtelne wzorce, które mogły umknąć standardowej metodzie konstruowania drzew. Z drugiej strony to ze kazde drzewo w lesie ma tylko jeden głos, ogranicza ryzyko nadmiernego dopasowania.
 
-Nic wiec dziwnego ze lasy losowe szybko staly sie jednym z najpopularnieszych algorytmów uczenia maszynowego. Drzewa losowe łaczy wszechstronnośc i moc w jednej metodzie uczenia maszynowego i nie sa szczególnie podatne ani na nadmierne, ani niedostateczne dopasowanie. Ponieważ algorytm budowania drzewa wykorzystuje tylko niewielka losowa częsć pełnego zbioru cech, lasy losowe mogą operować na ogromnych zbiorach danych , z którymi nie radza sobie inne modele. 
+Nic wiec dziwnego ze lasy losowe szybko stały się jednym z najpopularniejszych algorytmów uczenia maszynowego. Drzewa losowe łączy wszechstronność i moc w jednej metodzie uczenia maszynowego i nie są szczególnie podatne ani na nadmierne, ani niedostateczne dopasowanie. Ponieważ algorytm budowania drzewa wykorzystuje tylko niewielka losowa cześć pełnego zbioru cech, lasy losowe mogą operować na ogromnych zbiorach danych , z którymi nie radzą sobie inne modele. 
 
 Zalety | Wady
 ------ | ------
-Uniwersalny model, który dobrze dziala w wiekszości zadan, łacznie z klasyfikacja i prdykcja liczbowa | W przeciwieństwie do drzew decyzyjnych model nie jest łatwo interpretowalny
-Radzi sobie z zaszumionymi i brakujacymi danymi\, a takze z cechami kategorycznymi i ciagłymi | Moze miec problem z cechami kategorycznymi o bardzo duzej liczbie poziomów
-Wybiera tylko najwazniejsze cechy | Nie mozna go precyzyjne dostroic jesli potrzebna jest wiesza trafność
-Mozna uzywać go na danych o bardzo duzej licazbie cech badz przykładow  |  
+Uniwersalny model, który dobrze działa w większości zadań, łącznie z klasyfikacja i predykcja liczbowa | W przeciwieństwie do drzew decyzyjnych model nie jest łatwo interpretowany
+Radzi sobie z zaszumionymi i brakującymi danymi, a także z cechami kategorycznymi i ciągłymi | Może mieć problem z cechami kategorycznymi o bardzo dużej liczbie poziomów
+Wybiera tylko najważniejsze cechy | Nie można go precyzyjne dostroić jeśli potrzebna jest wiesza trafność
+Można używać go na danych o bardzo dużej liczbie cech bądź przykładów  |  
+
+Duza skuteczność w połaczeniu z łatwościa użycia sprawia że lasy losowe sa doskonałym punktem wyjścia w rzeczywistych projektach uczenia maszynowego. 
+
+#### Wzmocnienie gradientowe
+Wzmocnienie gradientowe (ang. gradient boosting) to rozwiniecie algorytmu wzmocnienia oparte na spostrzezeniu, ze proces wzmacniania mozna traktować jako problem optymalizacji która da sie rozwiazać technikami gradientu prostego. Słabe modele w zespole sa traktowane jako parametry do zoptymalizowania. Modele uzywajace tej techniki sa nazywane maszynami wzmocnienia gradientowego (ang gradient boosting machines) lub uogulnionymi modelami wzmocnienia (ang generalized boosting models); obie angielskie nazwy skaracja sie do GBM.
+Zalety | Wady
+------ | ------
+Uniwersalny model, który dobrze działa w wiekszości zadań łacznie z klasyfikacja i predykcja liczbowa | Moze wymagać dostrajania, aby dorównać trafności lasu losowemu i jeszcze intensywniejszego dostrajania zeby ja przewyzszyc  
+Moze osiagnac jeszcze wyzsza trafnośc niz lasy losowe | Ponieważ istnieje kilka hiperparametrówdo odstrojenia, znalezienie najlepszej kombinacji wymaga wielu iteracjii duzej mocy obliczeniowej
+Dzoala dobrze na duzych zbiorach danych |
+
+
 
 
 ### Ensemble methods
