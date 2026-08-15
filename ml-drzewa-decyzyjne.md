@@ -21,9 +21,34 @@ W algorytmie CART (ang. Classification and Regresion Tree) do wyboru najlepszej 
 
 <img width="207" height="51" alt="obraz" src="https://github.com/user-attachments/assets/4122a724-8e0e-4dfe-a5fe-8e4a9d661fb7" />
 
-W algorytmie ID3 (ang. Iterative Dichotomizer 3) do wyboru atrybutów służy przyrost informacji lub entropia. Pojęcie entropii zostało wprowadzone przez Shanonna w celu mierzenia stopnia lub losowości zestawu danych. Cecha lub atrybut o największym przyroście informacji posłuży do podziału danych. Wartość 0 entropii oznacza istnienie tylko jednej klasy, natomiast wartość 1 świadczy o równomiernym rozkładzie elementów.
+W algorytmie ID3 (ang. Iterative Dichotomizer 3) do wyboru atrybutów służy przyrost informacji lub entropia. Pojęcie entropii zostało zapożyczone z teorii informacji, które pozwala ocenić losowość, albo nieporządek w zbiorze wartości klas.Zbiory o wysokiej entropii sa bardzo zróżnicowane i dostarczają bardzo niewielu informacji o innych elementach które mogą również należeć, ponieważ elementy nie maja oczywistych cech wspólnych. Drzewo decyzyjne próbuje znaleźć podział, który zmniejsza entropie, w rezultacie zwiększa homogeniczność grupy. 
+
+Entropie zwykle mierzy się w bitach. Jeśli istnieją tylko 2 możliwe klasy, wartości entropii mieszczą się w zakresie od 0 do 1. W przypadku n klas entropia ma zakres od 0 do log2(n).   
+
+ Cecha lub atrybut o największym przyroście informacji posłuży do podziału danych. Wartość 0 entropii oznacza istnienie tylko jednej klasy, natomiast wartość 1 świadczy o równomiernym rozkładzie elementów.
 
 <img width="246" height="56" alt="obraz" src="https://github.com/user-attachments/assets/259ba831-7f8f-47cc-868b-9c58a1a6428e" />
+<img width="229" height="64" alt="obraz" src="https://github.com/user-attachments/assets/d0f89f28-8d7c-4a5b-aef5-15c808cbdd8e" />
+
+
+<img width="433" height="255" alt="obraz" src="https://github.com/user-attachments/assets/dfcfc825-ec29-4912-aaae-fdd549b47c26" />
+
+Jak wskazuje maximum przy wartości x=0,5 , podział 50:50 daje największą entropie. W miarę jak jedna klasa zaczyna coraz bardziej dominować nad druga, entropia stopniowo spada do zera.
+
+Aby użyć entropii do określenia optymalnej cechy, według której należny dokonać podziału, algorytm oblicza zmianę homogeniczności, która wynika z podziału według każdej możliwej cechy; miarę te nazywamy zyskiem informacyjnym. Zysk informacyjny dla cechy F oblicza się jako różnice entropii w segmencie przed podziałem (S1) i w partycjach wynikających z podziału (S2):
+
+<img width="308" height="32" alt="obraz" src="https://github.com/user-attachments/assets/13bba476-ddb0-4005-812c-5f1d0354b8c2" />
+
+Sprawę komplikuje to ze po podziale dane sa zgrupowane w więcej niż jednej partycji. Dlatego funkcja obliczająca entropie musi uwzględniać łączna entropie we wszystkich partycjach wynikających z podziału. W tym celu mnożny entropie każdej partycji przez proporcje przykładów przypadająca na te partycje. Można to wyrazić następującym wzorem:
+
+<img width="275" height="62" alt="obraz" src="https://github.com/user-attachments/assets/508b94de-cca9-4b7f-8031-c3ee41b3da25" />
+
+Łączna entropia wynikająca z podziału jest suma entropii każdej z n partycji warzonej proporcja przykładów przypadającą na partycje (wi).
+
+Im wyższy zysk informacyjny, tym lepiej cecha tworzy homogeniczne grupy po dokonaniu podzialu według tej cechy. Jeśli zysk wynosi zero, to podział według tej cechy nie powoduje zmniejszenia entropii. Z drugiej strony maksymalny zysk informacyjny jest równy entropii przed podziałem. W takim wypadku entropia po podziale musi być równa zero,co oznacza, ze wynikiem podzialu są całkowicie homofoniczne grupy. 
+
+Powyższe wzory dotyczą cech nominalnych, ale drzewa decyzyjne wykorzystują zysk informacyjny również do dokonywania podziałów według cech liczbowych. W tym celu często testuje się różne podziały, które dzielą wartości na grupy większe lub mniejsze od pewnego progu. Sprowadza to cechę liczbowa do dwupoziomowej cechy kategorycznej, co pozwala obliczyć zysk informacyjny w zwykły sposób. Do podziału wybiera sie liczbowy punkt ciecia, który przynosi największy zysk informacyjny.      
+
 
 Proces budowy klasyfikatora drzewa decyzyjnego:
 
