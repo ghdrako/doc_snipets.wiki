@@ -42,16 +42,18 @@ Radzi sobie z zaszumionymi i brakującymi danymi, a także z cechami kategoryczn
 Wybiera tylko najważniejsze cechy | Nie można go precyzyjne dostroić jeśli potrzebna jest wiesza trafność
 Można używać go na danych o bardzo dużej liczbie cech bądź przykładów  |  
 
-Duza skuteczność w połaczeniu z łatwościa użycia sprawia że lasy losowe sa doskonałym punktem wyjścia w rzeczywistych projektach uczenia maszynowego. 
+Duża skuteczność w połączeniu z łatwością użycia sprawia że lasy losowe są doskonałym punktem wyjścia w rzeczywistych projektach uczenia maszynowego. 
 
 #### Wzmocnienie gradientowe
-Wzmocnienie gradientowe (ang. gradient boosting) to rozwiniecie algorytmu wzmocnienia oparte na spostrzezeniu, ze proces wzmacniania mozna traktować jako problem optymalizacji która da sie rozwiazać technikami gradientu prostego. Słabe modele w zespole sa traktowane jako parametry do zoptymalizowania. Modele uzywajace tej techniki sa nazywane maszynami wzmocnienia gradientowego (ang gradient boosting machines) lub uogulnionymi modelami wzmocnienia (ang generalized boosting models); obie angielskie nazwy skaracja sie do GBM.
+Wzmocnienie gradientowe (ang. gradient boosting) to rozwiniecie algorytmu wzmocnienia oparte na spostrzeżeniu, ze proces wzmacniania można traktować jako problem optymalizacji która da się rozwiązać technikami gradientu prostego. Słabe modele w zespole sa traktowane jako parametry do zoptymalizowania. Modele używające tej techniki sa nazywane maszynami wzmocnienia gradientowego (ang gradient boosting machines) lub uogólnionymi modelami wzmocnienia (ang generalized boosting models); obie angielskie nazwy skracają się do GBM.
 Zalety | Wady
 ------ | ------
-Uniwersalny model, który dobrze działa w wiekszości zadań łacznie z klasyfikacja i predykcja liczbowa | Moze wymagać dostrajania, aby dorównać trafności lasu losowemu i jeszcze intensywniejszego dostrajania zeby ja przewyzszyc  
-Moze osiagnac jeszcze wyzsza trafnośc niz lasy losowe | Ponieważ istnieje kilka hiperparametrówdo odstrojenia, znalezienie najlepszej kombinacji wymaga wielu iteracjii duzej mocy obliczeniowej
-Dzoala dobrze na duzych zbiorach danych |
+Uniwersalny model, który dobrze działa w większości zadań łącznie z klasyfikacja i predykcja liczbowa | Może wymagać dostrajania, aby dorównać trafności lasu losowemu i jeszcze intensywniejszego dostrajania żeby ja przewyższyć  
+Może osiągnąć jeszcze wyższa trafność niż lasy losowe | Ponieważ istnieje kilka hiperparametrów do dostrojenia, znalezienie najlepszej kombinacji wymaga wielu iteracji dużej mocy obliczeniowej
+Działa dobrze na dużych zbiorach danych |
 
+XGBoost
+Najnowoczśniejsza impelentacje techniki gradientowej można znależć w algorytmie XGBoost, który oferuje "ekstremalna" wersje wzmocnienia o poprawionej efektywnosci i trafności. 
 
 
 
