@@ -1,0 +1,1 @@
+Regresja oznacza określenie relacji miedzy jedna liczbowa zmienna niezalezna (wartoscia kt óra ma byc przewidywana) a jedna lub wieloma  liczbowymi zmiennymi niezaleznymi, Najprostrza postac regresji zakłada za zwiazek miedzy zmiena zalezna a niezalezna ma postac lini prostej 
