@@ -45,9 +45,19 @@ Sprawę komplikuje to ze po podziale dane sa zgrupowane w więcej niż jednej pa
 
 Łączna entropia wynikająca z podziału jest suma entropii każdej z n partycji warzonej proporcja przykładów przypadającą na partycje (wi).
 
-Im wyższy zysk informacyjny, tym lepiej cecha tworzy homogeniczne grupy po dokonaniu podzialu według tej cechy. Jeśli zysk wynosi zero, to podział według tej cechy nie powoduje zmniejszenia entropii. Z drugiej strony maksymalny zysk informacyjny jest równy entropii przed podziałem. W takim wypadku entropia po podziale musi być równa zero,co oznacza, ze wynikiem podzialu są całkowicie homofoniczne grupy. 
+Im wyższy zysk informacyjny, tym lepiej cecha tworzy homogeniczne grupy po dokonaniu podzialu według tej cechy. Jeśli zysk wynosi zero, to podział według tej cechy nie powoduje zmniejszenia entropii. Z drugiej strony maksymalny zysk informacyjny jest równy entropii przed podziałem. W takim wypadku entropia po podziale musi być równa zero,co oznacza, ze wynikiem podziało są całkowicie homofoniczne grupy. 
 
 Powyższe wzory dotyczą cech nominalnych, ale drzewa decyzyjne wykorzystują zysk informacyjny również do dokonywania podziałów według cech liczbowych. W tym celu często testuje się różne podziały, które dzielą wartości na grupy większe lub mniejsze od pewnego progu. Sprowadza to cechę liczbowa do dwupoziomowej cechy kategorycznej, co pozwala obliczyć zysk informacyjny w zwykły sposób. Do podziału wybiera sie liczbowy punkt ciecia, który przynosi największy zysk informacyjny.      
+
+
+Drzewa decyzyjne mogą rosnąć bez ograniczeń, wybierając cech do podziału i grupując przykłady w coraz mniejszych partycjach, aż każdy przykład zostanie idealnie sklasyfikowany, albo algorytmowi zabraknie cech do dalszych podziałów. Jeśli jednak drzewo stanie się za duże, wiele decyzji będzie zbyt specyficznych, a model nadmiernie dopasuje się do danych treningowych. Proces przycinania (ang. pruning) drzewa decyzyjnego polega na ograniczaniu jego rozmiaru tak, aby lepiej generalizowało się na wcześniej niewidziane dane.
+
+Jednym z rozwiązań tego problemu jest zatrzymanie wzrostu drzewa po osiągnięciu pewnej liczby decyzji albo wykryciu ze węzły decyzyjne zawierają tylko nieliczne przykłady. Jest to tak zwane wczesne zatrzymanie się albo wstępne przycinanie drzewa decyzyjnego. Ponieważ drzewo unika w ten sposób niepotrzebnej pracy jest to atrakcyjna strategia. Ma jednak tę wadę ze nie da się przewidzieć, czy drzewo nie przegapi subtelnych, ale ważnych wzorców, których nauczyło by się gdyby urosło do większego rozmiaru.
+
+Alternatywa, zwana przycinaniem końcowym, polega na celowym zbudowaniu zbyt dużego drzewa, a następnie przycinaniu liści w celu ograniczenia rozmiaru drzewa do bardziej odpowiedniego rozmiaru. Często jest to podejście bardziej efektywne bo trudno jest określić optymalna glebokosc drzewa decyzyjnego zanim się go nie zbuduje. Późniejsze przycinanie daje pewność że algorytm odkrył wszystkie ważne wzorce danych.
+
+Jedna z zalet algorytmu C5.0 jest to ze wyręcza on użytkownika w przycinaniu - automatycznie podejmuje wiele decyzji z wykorzystaniem rozsądnych ustawień domyślnych. Jego ogólna strategia jest koncowe przycinanie drzewa. Algorytm najpierw buduje duze drzewo, które jest nadmiernie dopasowane do danych traningowych. Nastepnie usuwa galezie i wezły, które maja niewielki wpływ na błędy klasyfikacji.    
+ 
 
 
 Proces budowy klasyfikatora drzewa decyzyjnego:
