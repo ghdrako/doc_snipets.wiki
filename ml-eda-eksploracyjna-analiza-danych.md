@@ -1,26 +1,45 @@
-eda
+### EDA
 
-Eksploracyjna analiza danych jest wykorzystywana na każdym etapie cyklu życia danych, od sprawdzenia jakości danych, przez przygotowanie do formalnego modelowania, az do potwierdzenia ze model jest sensowny. W eksploracyjnej analizie danych wchodzimy w proces odkrywania, nieustanie zadając pytania. Używamy wykresów aby odkryć cechy danych, zbadać rozkłady wartości i ujawnić relacje, których nie można ujawnić podczas prostych podsumowań numerycznych. Ta eksploracja obejmuje przekształcanie, wizualizacje i podsumowanie danych w celu budowania i potwierdzenia naszej interpretacji, identyfikowania i rozwiązywania potencjalnych problemów z danymi oraz informowania o późniejszych analizach.
+Eksploracyjna analiza danych jest wykorzystywana na każdym etapie cyklu życia danych, od sprawdzenia jakości danych, przez przygotowanie do formalnego modelowania, aż do potwierdzenia ze model jest sensowny. W eksploracyjnej analizie danych wchodzimy w proces odkrywania, nieustanie zadając pytania. Używamy wykresów aby odkryć cechy danych, zbadać rozkłady wartości i ujawnić relacje, których nie można ujawnić podczas prostych podsumowań numerycznych. Ta eksploracja obejmuje przekształcanie, wizualizacje i podsumowanie danych w celu budowania i potwierdzenia naszej interpretacji, identyfikowania i rozwiązywania potencjalnych problemów z danymi oraz informowania o późniejszych analizach.
 
 Eksploatacyjna analiza danych możne dostarczać cennych spostrzeżeń, ale trzeba zachować ostrożność w odniesieniu do wyciąganych wniosków. Ważna jest świadomość, że eksploatacyjna analiza danych możne wpłynąć obciążenie systematyczne analizy.Eksploatacyjna analiza danych to proces przesiewania i podejmowania decyzji, który możne mieć wpływ powtarzalność późniejszych wyników opartych na modelu.
 
 Dobra praktyką jest raportowanie i dostarczanie kodu z eksploracyjnej analizy danych, aby inni byli świadomi dokonanych wyborów i obranych ścieżek podczas uczenia się o tych danych.
 
-Na poczatek nalezy określić typ cech jakie maja dane. Rozrózniamy nominalne,porzadkowe,ilościowe. Typ cech nie jest tym samym, co typ przechowywania danych. 
+Na początek należny określić typ cech jakie maja dane. Rozróżniamy nominalne,porządkowe,ilościowe. Typ cech nie jest tym samym, co typ przechowywania danych. 
 
 Transformacja cech jakościowych:
-* zmiana etykiety kategorii np w celu oszczedzenia miejsca
-* zwijanie kategorii  np aby zmniejszyc ich liczbę
-* konwersja cech ilośćiowej na porzadkową 
+* zmiana etykiety kategorii np w celu oszczędzenia miejsca
+* zwijanie kategorii  np aby zmniejszyć ich liczbę
+* konwersja cech ilościowej na porządkowa 
 
-Typy cech prowadza nas podczas analizy. Pomagaja one określić operacje, wizualizacje i modele, które możemy w znaczacy sposób zastosować do danych. 
+Typy cech prowadza nas podczas analizy. Pomagają one określić operacje, wizualizacje i modele, które możemy w znaczący sposób zastosować do danych.
+ 
 typ cechy | Wymiar | Wykres,
 ---------- | ------ | ---------
-Ilosciowa | Jedna cecha | Rug plot, histogram, krzywa gęstości, wykres pudełkowy, wykres skrzypcowy
+Ilościowa | Jedna cecha | Rug plot, histogram, krzywa gęstości, wykres pudełkowy, wykres skrzypcowy
 Jakościowa | Jedna cecha | Wykres słupkowy,dot plot(wykres punktowy jednej cechy), wykres liniowy,wykres kołowy
-Ilośiowa | Dwie cechy | WYkres punktowy, krzywa gładka, wykres konturowy, mapa cieplna, wykres kwantylowo-kwantylowy
-Jakościowa | Dwie cechy | WYkresy kolumnowe grupowane, wykresy mozajkowe, nakładajace sie linie
-Mieszana | Dwie cechy | Nakładajaca sie krzywa gestości  , grupowane wykresy pudełkowe, nakładajace sie krzywe gładkie ,wykres kwantylowo-kwantylowy
+Ilościowa | Dwie cechy | Wykres punktowy, krzywa gładka, wykres konturowy, mapa cieplna, wykres kwantylowo-kwantylowy
+Jakościowa | Dwie cechy | Wykresy kolumnowe grupowane, wykresy mozaikowe, nakładające się linie
+Mieszana | Dwie cechy | Nakładająca sie krzywa gęstości  , grupowane wykresy pudełkowe, nakładające się krzywe gładkie ,wykres kwantylowo-kwantylowy
+
+
+
+Histogram grupuje wartości w przedziały (bins) i pokazuje, ile obserwacji znajduje się w każdym przedziale. To taki wykres słupkowy gdzie wysokość słupka zależny od ilość obserwacji w przedziale który reprezentuje. Czyli możesz zobaczyć np.:
+* gdzie znajduje się większość wartości,
+* czy rozkład jest skośny,
+* czy występują wartości odstające,
+* czy rozkład przypomina normalny,
+* jak często występują wartości z określonych przedziałów.
+
+
+
+Typ cech pomaga również zdecydować o rodzaju statystyk podsumowujących do obliczenia. W przypadku danych jakościowych nie obliczamy średnich ani odchyleń standardowych, a zamiast tego określamy liczniki, ułamki lub procenty rekordów w każdej z kategorii. W przypadku cech ilościowych obliczamy średnia lub medianę jako miarę centralna, a odchylenie standardowe  lub wewnętrzny zakres kwantyla jako miarę rozrzutu odpowiednio. Opróczkwantyli można uznać również inne procentyle za niosące informacje.
+
+Eksplorując dane trzeba wiedzieć, jak interpretować kształty widoczne na wykresach.
+
+Wizualizacje cech mogą pomóc dostrzec wzorce w obserwacjach, Często są one lepsze, niż bezpośrednie badanie samych liczb lub ciągów znaków. 
+
 
 
  
