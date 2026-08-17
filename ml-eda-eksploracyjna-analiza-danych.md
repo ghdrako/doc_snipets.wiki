@@ -34,7 +34,13 @@ Eksploatacyjna analiza danych możne dostarczać cennych spostrzeżeń, ale trze
 
 Dobra praktyką jest raportowanie i dostarczanie kodu z eksploracyjnej analizy danych, aby inni byli świadomi dokonanych wyborów i obranych ścieżek podczas uczenia się o tych danych.
 
-Na początek należny określić typ cech jakie maja dane. Rozróżniamy nominalne,porządkowe,ilościowe. Typ cech nie jest tym samym, co typ przechowywania danych. 
+Na początek należny określić typ cech jakie maja dane. 
+Rozróżniamy:
+* nominalne, - wartosci sa kategorialne,jakosciowe i w swej istocie nieuporzadkowane np nzwa produktu, kod pocztowy, stan cywilny,płeć 
+* porządkowe - dotyczy nazw lub etykiet wyznaczajacych jakas kloejność lub ranking, ale wieklosc wartosci nie jest znana np. ocenna zadowolenia klienta zadowolony, neutranly,niezadowolony Albo rozmiar napoju: maly,sredni,duzy. Moga byc miezone tylko za pomoca mediany i dominanty
+* ilościowe. np rok urodzenia temeratura w C
+
+Typ cech nie jest tym samym, co typ przechowywania danych. 
 
 Transformacja cech jakościowych:
 * zmiana etykiety kategorii np w celu oszczędzenia miejsca
