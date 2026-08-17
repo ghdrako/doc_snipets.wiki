@@ -32,14 +32,15 @@ Histogram grupuje wartości w przedziały (bins) i pokazuje, ile obserwacji znaj
 * czy rozkład przypomina normalny,
 * jak często występują wartości z określonych przedziałów.
 
+Rug plot nie grupuje wartości. Każdą obserwację zaznacza pojedynczą kreską na osi.
 
-
-Typ cech pomaga również zdecydować o rodzaju statystyk podsumowujących do obliczenia. W przypadku danych jakościowych nie obliczamy średnich ani odchyleń standardowych, a zamiast tego określamy liczniki, ułamki lub procenty rekordów w każdej z kategorii. W przypadku cech ilościowych obliczamy średnia lub medianę jako miarę centralna, a odchylenie standardowe  lub wewnętrzny zakres kwantyla jako miarę rozrzutu odpowiednio. Opróczkwantyli można uznać również inne procentyle za niosące informacje.
+Typ cech pomaga również zdecydować o rodzaju statystyk podsumowujących do obliczenia. W przypadku danych jakościowych nie obliczamy średnich ani odchyleń standardowych, a zamiast tego określamy liczniki, ułamki lub procenty rekordów w każdej z kategorii. W przypadku cech ilościowych obliczamy średnia lub medianę jako miarę centralna, a odchylenie standardowe  lub wewnętrzny zakres kwantyla jako miarę rozrzutu odpowiednio. Oprócz kwantyli można uznać również inne procentyle za niosące informacje.
 
 Eksplorując dane trzeba wiedzieć, jak interpretować kształty widoczne na wykresach.
 
 Wizualizacje cech mogą pomóc dostrzec wzorce w obserwacjach, Często są one lepsze, niż bezpośrednie badanie samych liczb lub ciągów znaków. 
 
+Interpretując histogram jak i krzywa gęstości, badamy symetrie i skośność rozkładu; liczbę, lokalizację i rozmiar obszaru o wysokiej częstotliwości (wartości modalnej); długości ogonów; odstępy w których nie obserwuje się wartości; oraz niezwykle duże oraz anomalne wartosci 
 
 
  
