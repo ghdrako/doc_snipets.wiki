@@ -1,3 +1,14 @@
+Proces analizy danych polega na badaniu danych, uzyskiwaniu za ich pomocą spostrzeżeń i wyciąganiu wniosków. Głównym celem tego procesu jest zbieranie, filtrowanie, oczyszczanie, przekształcanie, przeglądanie, opisywanie i wizualizowanie danych i przekazywanie tych spostrzeżeń w celu odkrywania informacji i pomagających w podejmowaniu decyzji. Zasadniczo proces analizowania danych składa się z następujących etapów:
+1. Zbieranie danych - pozyskiwanie i gromadzenie danych z rożnych źródeł
+2. Wstępne przetwarzanie danych - przekształcanie, filtrowanie i oczyszczanie danych w wymagany format
+3. Analizowanie danych i wyszukiwanie spostrzeżeń - 
+4. Interpretowanie spostrzeżeń - zrozumienie znaczenia spostrzeżeń i określenie wpływu każdej zmiennej na dany system
+5. Omawianie wyników (ang. storytelling) - przekształcanie wyników w formę zrozumiałych dla laika historyjek
+
+<img width="418" height="248" alt="obraz" src="https://github.com/user-attachments/assets/98dff18a-2787-4a6d-ba84-ea757ce35899" />
+
+
+
 ### EDA
 
 Eksploracyjna analiza danych jest wykorzystywana na każdym etapie cyklu życia danych, od sprawdzenia jakości danych, przez przygotowanie do formalnego modelowania, aż do potwierdzenia ze model jest sensowny. W eksploracyjnej analizie danych wchodzimy w proces odkrywania, nieustanie zadając pytania. Używamy wykresów aby odkryć cechy danych, zbadać rozkłady wartości i ujawnić relacje, których nie można ujawnić podczas prostych podsumowań numerycznych. Ta eksploracja obejmuje przekształcanie, wizualizacje i podsumowanie danych w celu budowania i potwierdzenia naszej interpretacji, identyfikowania i rozwiązywania potencjalnych problemów z danymi oraz informowania o późniejszych analizach.
