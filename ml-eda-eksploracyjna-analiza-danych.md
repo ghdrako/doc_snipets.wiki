@@ -36,9 +36,11 @@ Dobra praktyką jest raportowanie i dostarczanie kodu z eksploracyjnej analizy d
 
 Na początek należny określić typ cech jakie maja dane. 
 Rozróżniamy:
-* nominalne, - wartosci sa kategorialne,jakosciowe i w swej istocie nieuporzadkowane np nzwa produktu, kod pocztowy, stan cywilny,płeć 
-* porządkowe - dotyczy nazw lub etykiet wyznaczajacych jakas kloejność lub ranking, ale wieklosc wartosci nie jest znana np. ocenna zadowolenia klienta zadowolony, neutranly,niezadowolony Albo rozmiar napoju: maly,sredni,duzy. Moga byc miezone tylko za pomoca mediany i dominanty
-* ilościowe. np rok urodzenia temeratura w C
+* nominalne - wartości są kategorialne,jakościowe i w swej istocie nieuporządkowane np nazwa produktu, kod pocztowy, stan cywilny,płeć 
+* porządkowe - dotyczy nazw lub etykiet wyznaczających jakaś kolejność lub ranking, ale wielkość wartości nie jest znana np. ocenna zadowolenia klienta zadowolony, neutralny,niezadowolony Albo rozmiar napoju: mały,średni,duży. Mogą być mierzone tylko za pomocą mediany i dominanty
+* ilościowe - np rok urodzenia, temperatura w C
+
+Inny podział to dyskretne i ciągłe.
 
 Typ cech nie jest tym samym, co typ przechowywania danych. 
 
@@ -55,7 +57,7 @@ Ilościowa | Jedna cecha | Rug plot, histogram, krzywa gęstości, wykres pudeł
 Jakościowa | Jedna cecha | Wykres słupkowy,dot plot(wykres punktowy jednej cechy), wykres liniowy,wykres kołowy
 Ilościowa | Dwie cechy | Wykres punktowy, krzywa gładka, wykres konturowy, mapa cieplna, wykres kwantylowo-kwantylowy
 Jakościowa | Dwie cechy | Wykresy kolumnowe grupowane, wykresy mozaikowe, nakładające się linie
-Mieszana | Dwie cechy | Nakładająca sie krzywa gęstości  , grupowane wykresy pudełkowe, nakładające się krzywe gładkie ,wykres kwantylowo-kwantylowy
+Mieszana | Dwie cechy | Nakładająca się krzywa gęstości  , grupowane wykresy pudełkowe, nakładające się krzywe gładkie ,wykres kwantylowo-kwantylowy
 
 
 
@@ -74,7 +76,13 @@ Eksplorując dane trzeba wiedzieć, jak interpretować kształty widoczne na wyk
 
 Wizualizacje cech mogą pomóc dostrzec wzorce w obserwacjach, Często są one lepsze, niż bezpośrednie badanie samych liczb lub ciągów znaków. 
 
-Interpretując histogram jak i krzywa gęstości, badamy symetrie i skośność rozkładu; liczbę, lokalizację i rozmiar obszaru o wysokiej częstotliwości (wartości modalnej); długości ogonów; odstępy w których nie obserwuje się wartości; oraz niezwykle duże oraz anomalne wartosci 
+Interpretując histogram jak i krzywa gęstości, badamy symetrie i skośność rozkładu; liczbę, lokalizację i rozmiar obszaru o wysokiej częstotliwości (wartości modalnej); długości ogonów; odstępy w których nie obserwuje się wartości; oraz niezwykle duże oraz anomalne wartości.
+
+
+#### Korelacja wartosci
+<img width="360" height="189" alt="obraz" src="https://github.com/user-attachments/assets/5cba057a-9666-491e-ae4b-13f539b80bac" />
+<img width="366" height="246" alt="obraz" src="https://github.com/user-attachments/assets/d41eff94-c43d-4672-936d-c5ecf16ccd5d" />
+ 
 
 
  
