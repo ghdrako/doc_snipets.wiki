@@ -1,3 +1,4 @@
+### Standardowy proces analizy danych
 Proces analizy danych polega na badaniu danych, uzyskiwaniu za ich pomocą spostrzeżeń i wyciąganiu wniosków. Głównym celem tego procesu jest zbieranie, filtrowanie, oczyszczanie, przekształcanie, przeglądanie, opisywanie i wizualizowanie danych i przekazywanie tych spostrzeżeń w celu odkrywania informacji i pomagających w podejmowaniu decyzji. Zasadniczo proces analizowania danych składa się z następujących etapów:
 1. Zbieranie danych - pozyskiwanie i gromadzenie danych z rożnych źródeł
 2. Wstępne przetwarzanie danych - przekształcanie, filtrowanie i oczyszczanie danych w wymagany format
@@ -7,9 +8,25 @@ Proces analizy danych polega na badaniu danych, uzyskiwaniu za ich pomocą spost
 
 <img width="418" height="248" alt="obraz" src="https://github.com/user-attachments/assets/98dff18a-2787-4a6d-ba84-ea757ce35899" />
 
+### Proces KDD
+Skrót KDD rozwijamy jako Knowledge Discovery form Data lub Knowledge Discovery in Database. Składa sie z 7 etapów:
+1. Oczyszczanie danych
+2. Integracja danych
+3. Dobór danych
+4. Przekształcanie danych
+5. WYdobywanie danych
+6. Ocena wzorców
+7. Prezentacja wiedzy
+<img width="561" height="74" alt="obraz" src="https://github.com/user-attachments/assets/93cdfbf3-8dea-4f29-bfe4-ae4b3f8bd27e" />
 
+### Proces SEMMA
+Skrót SEMMA rozwijamy jako Sample,Explore,Modify,Model,Assess czyli próbkój,eksploruj,modyfikuj,modelój i oceniaj. Został opracowany przez SAS Institute. Sklad sie z 5 etapow o tych samych nazwach co rozwiniecie skrótu
 
-### EDA
+### Proces CRISP-DM
+Skrót CRISP-DM rozwija sie jako CRoss-InduStry Process for Data Mining. Jest to precyzyjnie zdefiniowany i ustrukturyzowanay i skuteczny proces stosowany w projektach uczenia maszynowego, wydobywania danych i analizy biznesowej.     
+<img width="442" height="414" alt="obraz" src="https://github.com/user-attachments/assets/eb2bcf5f-754e-497c-8dc5-9249ce0e7c68" />
+
+### EDA Exploratory Data Analysis
 
 Eksploracyjna analiza danych jest wykorzystywana na każdym etapie cyklu życia danych, od sprawdzenia jakości danych, przez przygotowanie do formalnego modelowania, aż do potwierdzenia ze model jest sensowny. W eksploracyjnej analizie danych wchodzimy w proces odkrywania, nieustanie zadając pytania. Używamy wykresów aby odkryć cechy danych, zbadać rozkłady wartości i ujawnić relacje, których nie można ujawnić podczas prostych podsumowań numerycznych. Ta eksploracja obejmuje przekształcanie, wizualizacje i podsumowanie danych w celu budowania i potwierdzenia naszej interpretacji, identyfikowania i rozwiązywania potencjalnych problemów z danymi oraz informowania o późniejszych analizach.
 
