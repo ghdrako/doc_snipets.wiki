@@ -4,4 +4,7 @@ Regresja oznacza określenie relacji miedzy jedna liczbowa zmienna niezalewna (w
 
 <img width="348" height="198" alt="obraz" src="https://github.com/user-attachments/assets/eb8fdf3c-7a80-4a41-9bc3-c4eca9723366" />
 
+<img width="577" height="283" alt="obraz" src="https://github.com/user-attachments/assets/455311eb-b7d5-4cba-bf3b-7e359a7caae7" />
+
+
 
