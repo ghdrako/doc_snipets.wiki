@@ -78,6 +78,8 @@ Wizualizacje cech mogą pomóc dostrzec wzorce w obserwacjach, Często są one l
 
 Interpretując histogram jak i krzywa gęstości, badamy symetrie i skośność rozkładu; liczbę, lokalizację i rozmiar obszaru o wysokiej częstotliwości (wartości modalnej); długości ogonów; odstępy w których nie obserwuje się wartości; oraz niezwykle duże oraz anomalne wartości.
 
+<img width="346" height="173" alt="obraz" src="https://github.com/user-attachments/assets/11be70b6-bc58-4105-b299-8a53e47b3872" />
+
 
 #### Macierz Korelacji
 <img width="360" height="189" alt="obraz" src="https://github.com/user-attachments/assets/5cba057a-9666-491e-ae4b-13f539b80bac" />
