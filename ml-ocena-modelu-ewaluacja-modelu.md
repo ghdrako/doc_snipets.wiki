@@ -6,6 +6,9 @@ Strategie podziału  na dane uczace/testowe:
 
 W metodzie wydzielania zestaw danych losowych jest dzielony na dwie części: zbiór uczący i zbiór testowy według zadanej proporcji np 80/20. Trenujemy model za pomocą zbioru uczącego a następnie weryfikacja za pomocą zbioru testowego. Takie podejście ma jednak dwie słabe strony. Po pierwsze, wydajność działania modelu możne być w dużej mierze zależna, od tego które obserwacje zostały wybrane do umieszczenia w zbiorze uczącym. Po drugie model nie został wytrenowany z użyciem wszystkich danych ani nie będzie oceniany z ich wykorzystaniem. Znacznie lepsza strategia, przezwyciężająca te słabości, nosi nazwę k-krotnego sprawdzianu krzyżowego.  
 
+<img width="388" height="152" alt="obraz" src="https://github.com/user-attachments/assets/85deb6b2-e20e-42e8-8e1b-ba91ad97a937" />
+
+
 W metodzie k-krotny sprawdzian krzyżowy dane są rozdzielone na k zbiorów o mniej więcej równym rozmiarze zwane podzbiorami.Model jest trenowany za pomoca k-1 podzbiorów połaczonych w jeden zbiór uczacy, zas ostatni jest uzywany w charakterze zbioru testowego. Ta operacja zostaje powtórzona k razy, przy czym za kazdym razem jako zbiór testowy wykorzystywany jest inny podzbiór. Kolejnym prokiem jest uśrednienie wydajności działania modelu dla wszystkich k iteracji, aby w ten sposób otrzymać ostateczny wynik.
 Podczas stosowania tej metody trzeba wziaśc pod uwage trzy wazne kwestie. Po pierwsze przyjeto zalozenie ze kazda obserwacja zostala utworzona niezaleznie od innych tzn dane sa niezaleznie identycznie rozłozone (ang independent identical distribution IDD). Jesli dane nie sa IDD dobrze jest je wymieszac podczas przepisywania podzbiorom.
 
@@ -15,6 +18,9 @@ Po trzecie ...
 
 
  Uczonych jest k modeli, a każdy z nich oceniany jest za pomocą poszczególnych zbiorów. W każdej iteracji jeden zbiór będzie przechowywany do testowania a, a pozostałych k-1 zbiorów jest używanych zbiorczo do uczenia modelu.
+
+<img width="404" height="185" alt="obraz" src="https://github.com/user-attachments/assets/4502c803-0791-45a4-a8be-27bb96675c05" />
+
  
 <img width="420" height="191" alt="obraz" src="https://github.com/user-attachments/assets/3ac2af8f-ebe0-407d-9979-c4c804069356" />
  
