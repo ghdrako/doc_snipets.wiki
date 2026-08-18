@@ -18,6 +18,7 @@ Regresja oznacza określenie relacji miedzy jedna liczbowa zmienna niezalewna (w
 <img width="559" height="528" alt="obraz" src="https://github.com/user-attachments/assets/5193ae5e-01bc-4938-8a6c-50c1f8ee7a15" />
 
 <img width="457" height="69" alt="obraz" src="https://github.com/user-attachments/assets/0ff8335a-98c9-40d3-808c-c441eb39abaf" />
+dzieki parametrowi random_state otrzymamy za kazdym razem taki sam podzial danych. Wartosc None bedzie oznaczac ze za kazdym razem rekordy beda rozdzielane losowo, co jest równoznaczne z odmiennymi wynikami skutecznosci modelu
 <img width="439" height="69" alt="obraz" src="https://github.com/user-attachments/assets/cec78d20-e232-47a6-b51a-46e22fbe6cbe" />
 <img width="494" height="249" alt="obraz" src="https://github.com/user-attachments/assets/248e491c-60b1-4d9b-9831-2232b44be665" />
 
