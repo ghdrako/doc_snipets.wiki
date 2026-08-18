@@ -15,5 +15,11 @@ Regresja oznacza określenie relacji miedzy jedna liczbowa zmienna niezalewna (w
 <img width="604" height="508" alt="obraz" src="https://github.com/user-attachments/assets/1cb22529-4095-4345-8457-c55e812bc460" />
 <img width="613" height="239" alt="obraz" src="https://github.com/user-attachments/assets/d9e07722-b422-4693-987c-01857c20d1b7" />
 
+<img width="559" height="528" alt="obraz" src="https://github.com/user-attachments/assets/5193ae5e-01bc-4938-8a6c-50c1f8ee7a15" />
+
+<img width="457" height="69" alt="obraz" src="https://github.com/user-attachments/assets/0ff8335a-98c9-40d3-808c-c441eb39abaf" />
+<img width="439" height="69" alt="obraz" src="https://github.com/user-attachments/assets/cec78d20-e232-47a6-b51a-46e22fbe6cbe" />
+<img width="494" height="249" alt="obraz" src="https://github.com/user-attachments/assets/248e491c-60b1-4d9b-9831-2232b44be665" />
+
 
 
