@@ -48,6 +48,7 @@ Zdecydowanie lepszym sposobem oceny wydajności modelu jest analiza macierzy pom
 
 <img width="338" height="237" alt="obraz" src="https://github.com/user-attachments/assets/4e7e08b7-c474-4f4e-9249-0ced35a04632" />
 <img width="368" height="240" alt="obraz" src="https://github.com/user-attachments/assets/55aaab4e-d010-47fb-a636-7e6add0ed446" />
+<img width="359" height="139" alt="obraz" src="https://github.com/user-attachments/assets/99c6b827-755a-4335-9540-8a58a52b7cab" />
 
 
 * prawdziwie pozytywne (PP)
