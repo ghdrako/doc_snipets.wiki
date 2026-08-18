@@ -47,6 +47,7 @@ Dokładność nie stanowi dobrej miary wydajności modelu, zwłaszcza w przypadk
 Zdecydowanie lepszym sposobem oceny wydajności modelu jest analiza macierzy pomyłek (ang. confusion matrix). Ogólna koncepcja polega tu na zliczaniu przypadków zaklasyfikowania próbek z klasy A jako przykładów należących do klasy B dla wszystkich par A/B. Każdy rzad w macierzy pomyłek reprezentuje rzeczywista klasę, natomiast kolumna symbolizuje przewidywana klasę. Doskonały klasyfikator uzyskiwał by wyłącznie przykłady prawdziwie pozytywne i prawdziwie negatywne, zatem niezerowe wartości w macierzy pomyłek mieściłyby się w głównej przekątnej(od lewego górnego do prawego dolnego rogu).
 
 <img width="338" height="237" alt="obraz" src="https://github.com/user-attachments/assets/4e7e08b7-c474-4f4e-9249-0ced35a04632" />
+<img width="368" height="240" alt="obraz" src="https://github.com/user-attachments/assets/55aaab4e-d010-47fb-a636-7e6add0ed446" />
 
 
 * prawdziwie pozytywne (PP)
