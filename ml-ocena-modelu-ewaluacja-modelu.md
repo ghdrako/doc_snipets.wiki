@@ -109,6 +109,8 @@ Waga tych miar zależny od problemu. Jeśli niewykrycie pewnych przypadków ma p
 
 Jesli natomiast nie wybranie wszystkich interesujacych nas przypadków przez model nie stanowi problemu, natomiast chcemy uniknać przypadków false positive to powinnismy dazyc do optymalizacji wartosci precision.
 
+<img width="482" height="807" alt="obraz" src="https://github.com/user-attachments/assets/7292bcde-47e8-49ae-9aef-18d0983afaed" />
+<img width="535" height="873" alt="obraz" src="https://github.com/user-attachments/assets/4eb1ea08-6937-46e2-abd9-3ef3adc983ff" />
 
 
 
