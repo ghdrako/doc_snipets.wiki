@@ -1,4 +1,5 @@
 * https://learngitbranching.js.org/?locale=pl
+* https://www.youtube.com/watch?v=iuIdBfjL62s - git bare
 
 
 * **upstream** repository - (ie the ‘primary’/reference one ) - repository (or repositories) from which source code is taken - ex github/gitlab repo
