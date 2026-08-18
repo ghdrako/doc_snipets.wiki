@@ -23,7 +23,12 @@ Metoda samowsportna jest metodą przepróbkowujaca (ang oversampling). Przeprowa
 <img width="377" height="206" alt="obraz" src="https://github.com/user-attachments/assets/182c8556-1144-4658-8610-da4885963c83" />
 
 
-### Ocena modelu
+### Ocena modelu klasyfikacji
+
+#### Klasyfikacja
+<img width="395" height="244" alt="obraz" src="https://github.com/user-attachments/assets/6c68d4eb-b704-4bbd-944f-177a2affe029" />
+<img width="537" height="165" alt="obraz" src="https://github.com/user-attachments/assets/d2ba455a-b4de-46a3-a205-7963e3712b88" />
+
 
 W przypadku wykrywania spamu mamy do czynienia z klasyfikatorem binarnym czyli algorytmu przewidującego przynależność obiektu do jednej z dwóch klas.
 
