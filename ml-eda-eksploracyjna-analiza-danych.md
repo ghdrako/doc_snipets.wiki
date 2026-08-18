@@ -81,6 +81,23 @@ Interpretując histogram jak i krzywa gęstości, badamy symetrie i skośność 
 <img width="346" height="173" alt="obraz" src="https://github.com/user-attachments/assets/11be70b6-bc58-4105-b299-8a53e47b3872" />
 
 
+W przypadku danych jakosciowych wykres słupkowy pelni role podobna do histogramu. Daje wizualna prezentacje czestotliwosci róznych grup. Nie mozemy jednak interpretować kształtu wykresu słupkowego w taki sam sposób jak histogramu. Ogony i symetria nie maja sensu w tych warunkach. Ponadto czestotliwosc  kategorii jest reprezentowana  przez wysokośc słupka, a szerokośc nie niesie zadnej informacji.
+
+<img width="581" height="267" alt="obraz" src="https://github.com/user-attachments/assets/ca085a07-53ad-4add-a338-d9356e7d848e" />
+
+#### Zależności 
+Podczas badania wielu zmiennych sprawdzamy zależności miedzy nimi, w dodatku do ich rozkładów.
+* Dwie cechy ilościowe - często badamy ich zależność na wykresie punktowym, gdzie szukamy zależności liniowych i prostych nielinowych i badamy sile zależności. Sprawdzamy również czy transformacja jednej lub drugiej cechy lub obu cech prowadzi do zależności liniowej 
+<img width="486" height="322" alt="obraz" src="https://github.com/user-attachments/assets/06f4c451-31ee-4f6f-a4b1-a28a79bf573f" />
+
+* Jedna zmienna jakościowa i jedna ilościowa - często aby zbadać zaleznosci  używamy cech jakościowej do podziału na grupy i porównanie rozkładu cech ilościowych w tych grupach
+<img width="509" height="239" alt="obraz" src="https://github.com/user-attachments/assets/fc39f904-2f02-42c2-abac-06ca7b655dc4" />
+  * wykresy pudelkowe grupwane oferuja podobne porównanie rozkladów miedzy grupami jak tez wykres skrzypcowy
+<img width="569" height="255" alt="obraz" src="https://github.com/user-attachments/assets/dbfcc394-333c-40bb-a64b-9a719b0a6a4c" />
+<img width="497" height="231" alt="obraz" src="https://github.com/user-attachments/assets/2c8c9aa8-691a-41bf-ad65-51592e52ae9a" />
+
+
+
 #### Macierz Korelacji
 <img width="360" height="189" alt="obraz" src="https://github.com/user-attachments/assets/5cba057a-9666-491e-ae4b-13f539b80bac" />
 <img width="366" height="246" alt="obraz" src="https://github.com/user-attachments/assets/d41eff94-c43d-4672-936d-c5ecf16ccd5d" />
