@@ -9,10 +9,10 @@ W metodzie wydzielania zestaw danych losowych jest dzielony na dwie części: zb
 <img width="388" height="152" alt="obraz" src="https://github.com/user-attachments/assets/85deb6b2-e20e-42e8-8e1b-ba91ad97a937" />
 
 
-W metodzie k-krotny sprawdzian krzyżowy dane są rozdzielone na k zbiorów o mniej więcej równym rozmiarze zwane podzbiorami.Model jest trenowany za pomoca k-1 podzbiorów połaczonych w jeden zbiór uczacy, zas ostatni jest uzywany w charakterze zbioru testowego. Ta operacja zostaje powtórzona k razy, przy czym za kazdym razem jako zbiór testowy wykorzystywany jest inny podzbiór. Kolejnym prokiem jest uśrednienie wydajności działania modelu dla wszystkich k iteracji, aby w ten sposób otrzymać ostateczny wynik.
-Podczas stosowania tej metody trzeba wziaśc pod uwage trzy wazne kwestie. Po pierwsze przyjeto zalozenie ze kazda obserwacja zostala utworzona niezaleznie od innych tzn dane sa niezaleznie identycznie rozłozone (ang independent identical distribution IDD). Jesli dane nie sa IDD dobrze jest je wymieszac podczas przepisywania podzbiorom.
+W metodzie k-krotny sprawdzian krzyżowy dane są rozdzielone na k zbiorów o mniej więcej równym rozmiarze zwane podzbiorami.Model jest trenowany za pomocą k-1 podzbiorów połączonych w jeden zbiór uczący, zaś ostatni jest używany w charakterze zbioru testowego. Ta operacja zostaje powtórzona k razy, przy czym za każdym razem jako zbiór testowy wykorzystywany jest inny podzbiór. Kolejnym krokiem jest uśrednienie wydajności działania modelu dla wszystkich k iteracji, aby w ten sposób otrzymać ostateczny wynik.
+Podczas stosowania tej metody trzeba wziaść pod uwagę trzy ważne kwestie. Po pierwsze przyjęto założenie ze każda obserwacja została utworzona niezależnie od innych tzn dane sa niezależnie identycznie rozłożone (ang independent identical distribution IDD). Jeśli dane nie są IDD dobrze jest je wymieszać podczas przepisywania podzbiorom.
 
-Po drugie podczas oceny klasyfikatora bardzo czesto stosuje sie podzbiory zawierajace z grubsza te sama wartosc procentowa z roznych klas docelowych.
+Po drugie podczas oceny klasyfikatora bardzo często stosuje sie podzbiory zawierające z grubsza te sama wartość procentowa z rożnych klas docelowych.
 
 Po trzecie ...
 
@@ -24,7 +24,7 @@ Po trzecie ...
  
 <img width="420" height="191" alt="obraz" src="https://github.com/user-attachments/assets/3ac2af8f-ebe0-407d-9979-c4c804069356" />
  
-Metoda samowsportna jest metodą przepróbkowujaca (ang oversampling). Przeprowadza iteracyjnie losowanie danych ze zwracaniem zupelnie przypadkowo. Nalezy podac rozmiar próby i ilosc iteracji.
+Metoda samowsportna jest metodą przepróbkowujaca (ang oversampling). Przeprowadza iteracyjnie losowanie danych ze zwracaniem zupełnie przypadkowo. Należy podać rozmiar próby i ilość iteracji.
 
 <img width="377" height="206" alt="obraz" src="https://github.com/user-attachments/assets/182c8556-1144-4658-8610-da4885963c83" />
 
@@ -56,7 +56,7 @@ Zdecydowanie lepszym sposobem oceny wydajności modelu jest analiza macierzy pom
 
 Na podstawie macierzy pomyłek możemy określić rożne parametry modelu predykcyjnego:
 
-* Dokładność (accuracy) - jest stosunkiem prawidłowo sklasyfikowanych obiektów do wszystkicjh mozliwych przypadków.
+* Dokładność (accuracy) - jest stosunkiem prawidłowo sklasyfikowanych obiektów do wszystkich możliwych przypadków.
 
 <img width="154" height="54" alt="obraz" src="https://github.com/user-attachments/assets/a1f9c60a-6861-4576-aca0-c8c5e14c41c5" />
 <img width="284" height="56" alt="obraz" src="https://github.com/user-attachments/assets/f03e4fb7-4c83-4375-842f-1ce0e9c55ff7" />
