@@ -92,10 +92,13 @@ Podczas badania wielu zmiennych sprawdzamy zależności miedzy nimi, w dodatku d
 
 * Jedna zmienna jakościowa i jedna ilościowa - często aby zbadać zaleznosci  używamy cech jakościowej do podziału na grupy i porównanie rozkładu cech ilościowych w tych grupach
 <img width="509" height="239" alt="obraz" src="https://github.com/user-attachments/assets/fc39f904-2f02-42c2-abac-06ca7b655dc4" />
-  * wykresy pudelkowe grupwane oferuja podobne porównanie rozkladów miedzy grupami jak tez wykres skrzypcowy
+  
+   * wykresy pudelkowe grupwane oferuja podobne porównanie rozkladów miedzy grupami jak tez wykres skrzypcowy
 <img width="569" height="255" alt="obraz" src="https://github.com/user-attachments/assets/dbfcc394-333c-40bb-a64b-9a719b0a6a4c" />
 <img width="497" height="231" alt="obraz" src="https://github.com/user-attachments/assets/2c8c9aa8-691a-41bf-ad65-51592e52ae9a" />
 
+* dwie cechy jakosciowe - czesto porównujemy rozklad jednej cechy posród podgrup zdefiniowanych przez druga ceche. W efekcie mamy jedna ceche stala i wykres rozkladu drugiej
+<img width="539" height="252" alt="obraz" src="https://github.com/user-attachments/assets/f71113a0-f837-4021-aa5e-4b22c3d8b67e" />
 
 
 #### Macierz Korelacji
