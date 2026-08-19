@@ -103,7 +103,7 @@ Jedna z zalet algorytmu C5.0 jest to ze wyręcza on użytkownika w przycinaniu -
  
 
 
-Proces budowy klasyfikatora drzewa decyzyjnego:
+#### Proces budowy klasyfikatora drzewa decyzyjnego:
 
 <img width="536" height="246" alt="obraz" src="https://github.com/user-attachments/assets/05a86b35-98ee-4e18-97ba-bb2d698f0407" />
 
