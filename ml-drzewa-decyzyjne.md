@@ -21,6 +21,22 @@ W algorytmie CART (ang. Classification and Regresion Tree) do wyboru najlepszej 
 
 <img width="207" height="51" alt="obraz" src="https://github.com/user-attachments/assets/4122a724-8e0e-4dfe-a5fe-8e4a9d661fb7" />
 
+<img width="600" height="122" alt="obraz" src="https://github.com/user-attachments/assets/40034886-d58f-4eb2-880d-27cd271b1b5a" />
+
+Przyklad
+
+Mamy 100 wiadomosci w danym wezle 80 SPAM i 20 HAM. Liczymy nieczystość Giniego:
+<img width="395" height="109" alt="obraz" src="https://github.com/user-attachments/assets/fc7edc52-4a5f-4297-a9d1-7e9f723fd2b8" />
+
+Algorytm sprawdza różne możliwe punkty podziału. Dla każdego potencjalnego podziału liczy średnią ważoną nieczystość dzieci. 
+
+<img width="413" height="83" alt="obraz" src="https://github.com/user-attachments/assets/db173a29-9ed8-4ac1-af71-38dc0fa9c6de" />
+
+Wybiera podział, który daje największą redukcję nieczystości czyli minimalizujacy ta wartość.
+
+
+
+
 W algorytmie ID3 (ang. Iterative Dichotomizer 3) do wyboru atrybutów służy przyrost informacji lub entropia. Pojęcie entropii zostało zapożyczone z teorii informacji, które pozwala ocenić losowość, albo nieporządek w zbiorze wartości klas.Zbiory o wysokiej entropii sa bardzo zróżnicowane i dostarczają bardzo niewielu informacji o innych elementach które mogą również należeć, ponieważ elementy nie maja oczywistych cech wspólnych. Drzewo decyzyjne próbuje znaleźć podział, który zmniejsza entropie, w rezultacie zwiększa homogeniczność grupy. 
 
 Entropie zwykle mierzy się w bitach. Jeśli istnieją tylko 2 możliwe klasy, wartości entropii mieszczą się w zakresie od 0 do 1. W przypadku n klas entropia ma zakres od 0 do log2(n).   
