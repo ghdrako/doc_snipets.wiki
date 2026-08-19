@@ -91,7 +91,7 @@ mathematical approaches and highlights the importance of selecting the metric th
 aligns with the speciﬁ c goals or constraints of a given classiﬁ cation problem.
 
 
-
+### Problem przeuczenia - nadmiernego dopasowania
 
 Drzewa decyzyjne mogą rosnąć bez ograniczeń, wybierając cech do podziału i grupując przykłady w coraz mniejszych partycjach, aż każdy przykład zostanie idealnie sklasyfikowany, albo algorytmowi zabraknie cech do dalszych podziałów. Jeśli jednak drzewo stanie się za duże, wiele decyzji będzie zbyt specyficznych, a model nadmiernie dopasuje się do danych treningowych. Proces przycinania (ang. pruning) drzewa decyzyjnego polega na ograniczaniu jego rozmiaru tak, aby lepiej generalizowało się na wcześniej niewidziane dane.
 
