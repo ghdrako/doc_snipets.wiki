@@ -45,10 +45,15 @@ Entropie zwykle mierzy się w bitach. Jeśli istnieją tylko 2 możliwe klasy, w
 
 <img width="246" height="56" alt="obraz" src="https://github.com/user-attachments/assets/259ba831-7f8f-47cc-868b-9c58a1a6428e" />
 <img width="229" height="64" alt="obraz" src="https://github.com/user-attachments/assets/d0f89f28-8d7c-4a5b-aef5-15c808cbdd8e" />
+<img width="397" height="99" alt="obraz" src="https://github.com/user-attachments/assets/fcdccbf1-cc56-4353-988d-b3fc2989aa9b" />
+<img width="481" height="78" alt="obraz" src="https://github.com/user-attachments/assets/bc787889-1b06-4d7b-8fab-ba509879fd74" />
 
 
 <img width="433" height="255" alt="obraz" src="https://github.com/user-attachments/assets/dfcfc825-ec29-4912-aaae-fdd549b47c26" />
 
+Dla entropii analogicznie minimalizuje się entropię dzieci, czyli maksymalizuje tzw. information gain:
+
+<img width="533" height="62" alt="obraz" src="https://github.com/user-attachments/assets/ec63c69c-239c-481f-b7e9-ab3c3e616028" />
 
 
 Jak wskazuje maximum przy wartości x=0,5 , podział 50:50 daje największą entropie. W miarę jak jedna klasa zaczyna coraz bardziej dominować nad druga, entropia stopniowo spada do zera.
