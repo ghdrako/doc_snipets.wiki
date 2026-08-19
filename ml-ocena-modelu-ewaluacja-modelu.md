@@ -118,6 +118,10 @@ W praktyce często wygodnie jest połączyć precyzje i czułość w jeden wska�
 
 <img width="194" height="57" alt="obraz" src="https://github.com/user-attachments/assets/d415c10c-32c7-4ab1-b242-0beba35ce1d1" />
 
+
+Niestety nie mozemy miec wszystkiego naraz: wraz ze wzrostem precyzji maleje pełniość i odwrotnie.Zaleznać ta nazywamy kompromisem pomiedzy precyzją a pełnościa.
+
+
 #### Krzywa ROC
 Wykresy krzywej charakterystyki roboczej odbiornika (ang. receiver operating characteristic - ROC) sa bardzo dobrymi narzędziami doboru modelu klasyfikacyjnego, bazujacymi na jego skuteczności obliczonej na podstawie odsetka fauszywie pozytywnych i prawdziwie pozytywnych które wyliczamy przez przesuniecie progu decyzjnego klasyfikatora. 
 
