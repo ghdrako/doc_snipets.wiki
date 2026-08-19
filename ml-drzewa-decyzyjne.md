@@ -31,6 +31,8 @@ Mamy 100 wiadomosci w danym wezle 80 SPAM i 20 HAM. Liczymy nieczystość Ginieg
 Algorytm sprawdza różne możliwe punkty podziału. Dla każdego potencjalnego podziału liczy średnią ważoną nieczystość dzieci. 
 
 <img width="413" height="83" alt="obraz" src="https://github.com/user-attachments/assets/db173a29-9ed8-4ac1-af71-38dc0fa9c6de" />
+<img width="394" height="85" alt="obraz" src="https://github.com/user-attachments/assets/d9fddf28-db0f-4966-becd-6a1fb2227a7b" />
+
 
 Wybiera podział, który daje największą redukcję nieczystości czyli minimalizujacy ta wartość.
 
