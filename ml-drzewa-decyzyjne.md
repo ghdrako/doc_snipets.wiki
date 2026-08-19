@@ -76,6 +76,22 @@ Im wyższy zysk informacyjny, tym lepiej cecha tworzy homogeniczne grupy po doko
 
 Powyższe wzory dotyczą cech nominalnych, ale drzewa decyzyjne wykorzystują zysk informacyjny również do dokonywania podziałów według cech liczbowych. W tym celu często testuje się różne podziały, które dzielą wartości na grupy większe lub mniejsze od pewnego progu. Sprowadza to cechę liczbowa do dwupoziomowej cechy kategorycznej, co pozwala obliczyć zysk informacyjny w zwykły sposób. Do podziału wybiera się liczbowy punkt ciecia, który przynosi największy zysk informacyjny.      
 
+#### Roznice miedzy nieczystoscia Giniego a zyskiem informacyjnym
+While Gini impurity and information gain are both used to evaluate splits in
+decision trees, they can lead to different split decisions due to their distinct optimi-
+zation objectives. Gini impurity focuses on minimizing the “mix” of classes within
+each split, while information gain aims to reduce overall uncertainty (entropy) in the
+system. These differences become apparent in datasets with imbalanced class dis-
+tributions or when the splits lead to groups of very different sizes. For example, Gini
+impurity may prefer a split that creates a highly pure, but smaller group, as it directly
+rewards reductions in impurity. In contrast, information gain may favor a split that 
+distributes the reduction in entropy more evenly across groups, even if individual
+group purity is lower. This divergence in decision-making reﬂ ects their underlying
+mathematical approaches and highlights the importance of selecting the metric that
+aligns with the speciﬁ c goals or constraints of a given classiﬁ cation problem.
+
+
+
 
 Drzewa decyzyjne mogą rosnąć bez ograniczeń, wybierając cech do podziału i grupując przykłady w coraz mniejszych partycjach, aż każdy przykład zostanie idealnie sklasyfikowany, albo algorytmowi zabraknie cech do dalszych podziałów. Jeśli jednak drzewo stanie się za duże, wiele decyzji będzie zbyt specyficznych, a model nadmiernie dopasuje się do danych treningowych. Proces przycinania (ang. pruning) drzewa decyzyjnego polega na ograniczaniu jego rozmiaru tak, aby lepiej generalizowało się na wcześniej niewidziane dane.
 
