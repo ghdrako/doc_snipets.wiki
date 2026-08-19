@@ -33,7 +33,11 @@ Entropie zwykle mierzy się w bitach. Jeśli istnieją tylko 2 możliwe klasy, w
 
 <img width="433" height="255" alt="obraz" src="https://github.com/user-attachments/assets/dfcfc825-ec29-4912-aaae-fdd549b47c26" />
 
+
+
 Jak wskazuje maximum przy wartości x=0,5 , podział 50:50 daje największą entropie. W miarę jak jedna klasa zaczyna coraz bardziej dominować nad druga, entropia stopniowo spada do zera.
+
+
 
 Aby użyć entropii do określenia optymalnej cechy, według której należny dokonać podziału, algorytm oblicza zmianę homogeniczności, która wynika z podziału według każdej możliwej cechy; miarę te nazywamy zyskiem informacyjnym. Zysk informacyjny dla cechy F oblicza się jako różnice entropii w segmencie przed podziałem (S1) i w partycjach wynikających z podziału (S2):
 
