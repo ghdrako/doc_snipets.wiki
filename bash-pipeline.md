@@ -36,6 +36,25 @@ $ cat initBRDSTN.ora 1>myfile.txt 2>/dev/stdout The previous command is equivale
 $ cat initBRDSTN.ora 1>myfile.txt 2>&1 The
 ```
 
+#### pipefail
+The default behavior of the shell is to set the exit status of a pipeline to be the same as the exit status of the last command in the pipeline.
+```
+size=$(df -Ph /non-exists | awk 'NR == 2{print $3}') \
+&& echo Size is ${size}
+```
+Despite the df command in the subshell failing and so returning 1, awk returns a 0: this makes the whole subshell return 0, causing the parent shell to go on and print an empty size.
+
+This behavior can be altered by setting the pipefail option: when it is set, when dealing with pipelines, the exit status of the pipeline is the exit status of the last command to exit with a non-zero status, or zero if all commands in the pipeline exit successfully
+```
+set -o pipefail; df -Ph /non-exists | awk 'NR == 2{print $3}'
+echo $?
+```
+This outcome of the echo command is 1 indeed. So, a safer and more robust 
+statement is
+```
+size=$(set -o pipefail; df -Ph /non-exists | awk 'NR == 2{print $3}') 
+&& echo Size is ${size}
+```
 
 ```
 $ set -o pipefail
