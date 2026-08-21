@@ -96,3 +96,30 @@ The Euclidean distance formula is undefined for nominal data. Therefore, to calc
 between nominal features, we need to convert them into a numeric format. A typical solution 
 utilizes dummy coding, where a value of 1 indicates one category, and 0 indicates the other. For 
 instance, dummy coding for a male or non-male sex variable could be constructed as:
+
+<img width="432" height="121" alt="obraz" src="https://github.com/user-attachments/assets/87393ba1-5488-47be-bbd0-f338b55b07a3" />
+
+Notice how dummy coding of the two-category (binary) sex variable results in a single new fea-
+ture named male. There is no need to construct a separate feature for non-male. Since both are 
+mutually exclusive, knowing one or the other is enough.
+This is true more generally as well. An n-category nominal feature can be dummy coded by cre-
+ating binary indicator variables for n - 1 levels of the feature. For example, dummy coding for a 
+three-category temperature variable (for example, hot, medium, or cold) could be set up as (3 - 1) 
+= 2 features, as shown here:
+
+<img width="526" height="225" alt="obraz" src="https://github.com/user-attachments/assets/812cfa99-c48d-4448-a317-f3017c477f51" />
+
+Knowing that hot and medium are both 0 provides enough information to know that the tem-
+perature is cold, and thus, a third binary feature for the cold category is unnecessary. However, a 
+widely used close sibling of dummy coding known as one-hot encoding creates binary features 
+for all n levels of the feature, rather than n - 1 as with dummy coding. It is known as “one-hot” 
+because only one attribute is coded as 1 and the others are set to 0.
+
+In practice, there is virtually no difference between these two methods, and the results of ma-
+chine learning will be unaffected by the choice of coding. This being said, one-hot encoding can 
+cause problems with linear models and thus one-hot encoding is often avoided among statisticians or 
+in fields like economics that rely heavily on such models. On the other hand, one-hot encoding 
+has become prevalent in the field of machine learning and is often treated synonymously with 
+dummy coding for the simple reason that the choice makes virtually no difference in the model 
+fit; yet, in one-hot encoding, the model itself may be easier to understand since all levels of the 
+categorical features are specified explicitly.
