@@ -1,3 +1,6 @@
+* https://www.lighthousenewsletter.com/p/rag-is-simpler-than-you-think
+
+
 RAG = Retrieval-Augmented Generation
 
 To architektura łącząca dwa podejścia:
