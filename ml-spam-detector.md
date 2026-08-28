@@ -33,7 +33,7 @@ plt.show()
 ```
 import re
 def clean_text(text):
-    text = text.lower()
+    text = text.lower()  # Converting Text to Lowercase
     text = re.sub(
         r"http\S+",
         "",
@@ -44,12 +44,14 @@ def clean_text(text):
         "",
         text
     )
+    # Removing Extra Spaces
     text = re.sub(
         r"\s+",
         " ",
         text
     ).strip()
     return text
+
 emails["clean_message"] = (
     emails["message"]
     .apply(clean_text)
@@ -60,6 +62,13 @@ print(
     ].head()
 )
 ```
+Zbyt agresywne usuwanie cech spamu w preprocessingu:
+* Wyrażenie re.sub(r"http\S+", "", text) całkowicie usuwa linki. W wykrywaniu spamu sama obecność linku jest jedną z najsilniejszych cech. Zamiast go kasować, lepiej zamienić go na token, np. re.sub(r"http\S+", " httplink ", text).
+* Podobnie wyrażenie re.sub(r"[^a-z\s]", "", text) usuwa znaki walut ($, €, £) oraz wykrzykniki (!), które są typowymi wyznacznikami wiadomości phishingowych/spamowych.
+
+
+
+
 ### Split
 ```
 from sklearn.model_selection import train_test_split
@@ -202,6 +211,7 @@ pipeline = Pipeline([
     (
         "tfidf",
         TfidfVectorizer(
+            preprocessor=clean_text,
             stop_words="english",
             max_features=5000
         )
