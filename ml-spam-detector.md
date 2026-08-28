@@ -249,3 +249,90 @@ pipeline_prediction = pipeline.predict(
 print(pipeline_prediction)
 
 ```
+
+### Aplication
+```
+import joblib
+import pandas as pd
+model = joblib.load(
+    "spam_model.pkl"
+)
+vectorizer = joblib.load(
+    "tfidf_vectorizer.pkl"
+)
+st.title(
+    "Spam Analyzer"
+)
+st.write(
+    "Classifing email using machine learning."
+)
+review = st.text_area(
+    "Enter a email text"
+)
+import re
+def clean_input(text):
+    text = text.lower()
+    text = re.sub(
+        r"http\S+",
+        "",
+        text
+    )
+    text = re.sub(
+        r"[^a-z\s]",
+        "",
+        text
+    )
+    text = re.sub(
+        r"\s+",
+        " ",
+        text
+    ).strip()
+    return text
+if st.button("Analyze"):
+    cleaned_review = clean_input(
+        review
+    )
+    review_vector = vectorizer.transform(
+        [cleaned_review]
+    )
+    prediction = model.predict(
+        review_vector
+    )
+    probability = model.predict_proba(
+        review_vector
+    )
+    st.write(
+        "Predicted Spam:",
+        prediction[0]
+    )
+    st.write(
+        f"Confidence: {probability.max():.2%}"
+    )
+st.subheader(
+    "Dataset Overview"
+)
+st.write(
+    reviews["Sentiment"]
+    .value_counts()
+)
+st.subheader(
+    "Sentiment Distribution"
+)
+st.bar_chart(
+    reviews["Sentiment"]
+    .value_counts()
+)
+st.subheader(
+    "Sample Reviews"
+)
+st.dataframe(
+    reviews[
+        ["Review", "Sentiment"]
+    ].head(10)
+)
+```
+
+### lunch app
+```
+streamlit run app.py
+```
