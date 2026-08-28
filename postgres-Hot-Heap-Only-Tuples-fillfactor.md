@@ -27,7 +27,8 @@ a few columns in `pg_stat_user_tables` to monitor if HOT updates are occurring
 ```
 SELECT schemaname, relname, n_tup_upd, n_tup_hot_upd  
 FROM pg_stat_user_tables; 
-```When the number of HOT updates (n_tup_hot_upd) is growing at a similar rate with 
+```
+When the number of HOT updates (n_tup_hot_upd) is growing at a similar rate with 
 the number of updated tuples (n_tup_upd), then there is adequate free space for 
 PostgreSQL to keep these modifications within the same data page. If HOT updates are 
 not occurring at a similar rate and you believe that they should be, lowering the fill factor 
