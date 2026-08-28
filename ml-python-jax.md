@@ -19,5 +19,9 @@ JAX lets you write numerical functions and then transform those functions for di
 
 JAX can be used for many types of numerical and scientific computing. It is not limited to machine learning.
 
-
+Konersja z numpy:
+```
+# NumPy -> JAX
+jarr = jnp.array(arr)
+```
 
