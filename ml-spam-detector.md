@@ -531,3 +531,18 @@ pipeline.fit(emails["message"], emails["label"])
 # Zapis do pojedynczego pliku
 joblib.dump(pipeline, "spam_custom_pipeline.pkl")
 ```
+
+### Wektoryzacja (Word vs. Char n-grams)
+* TfidfVectorizer over word or character n-grams is a strong baseline. (analyzer='char' lub 'char_wb').
+* W zastosowaniach takich jak wykrywanie spamu czy analiza recenzji e-commerce n-gramy znakowe bez problemu radzą sobie z literówkami, celowym omijaniem filtrów (np. v1agra, f.r.e.e) oraz językami fleksyjnymi bez potrzeby budowania złożonych słowników.
+* Kontrola rozmiaru: min_df (np. odrzucenie słów występujących rzadziej niż 2–5 razy) i max_df (odrzucenie słów obecnych w ponad 80–90% dokumentów, co działa jak dynamiczna lista stop-words) to znacznie lepsze praktyki niż sztywne obcinanie słownika samym max_features.
+
+### Redukcja wymiarowości (TruncatedSVD / LSA):
+* Zwykłe PCA wymaga gęstej macierzy (dense), co przy dużym słowniku natychmiast doprowadzi do błędu braku pamięci (MemoryError / OOM).
+* TruncatedSVD operuje bezpośrednio na macierzach rzadkich (scipy.sparse.csr_matrix), redukując przestrzeń np. z 50 000 wymiarów do 100–300 składowych semantycznych (Latent Semantic Analysis), co pozwala na użycie modeli wymagających gęstych danych (np. CatBoost, LightGBM, sieci neuronowe czy regresje logistyczne).
+
+### Czyszczenie danych (Umiar w preprocessingu)
+* Agresywne podejścia (agresywny stemmer Portera, usuwanie wszystkich znaków interpunkcyjnych, twarde usuwanie stop-words) często niszczą istotny sygnał (np. negacje not good, znaki !, $, wielkie litery).
+* Lematyzacja (NLTK/spaCy) drastycznie spowalnia proces przetwarzania (nawet 50–100x dłuższy czas przygotowania danych), a zysk na metrykach klasyfikacji w porównaniu z dobrze skonfigurowanym n-gramem TF-IDF bywa marginalny lub żaden.
+### Guardrails (Izolacja w Pipeline):
+* Unika wycieku danych (data leakage). Uczenie słownika na całym zbiorze (łącznie z danymi walidacyjnymi/testowymi) zafałszowuje metryki walidacji i prowadzi do błędów podczas wdrożenia na produkcji.
