@@ -204,6 +204,24 @@ print(
     probability.max()
 )
 ```
+
+### Storing model and vectorizer to later use
+```
+import joblib
+joblib.dump(
+    model,
+    "spam_model.pkl"
+)
+joblib.dump(
+    vectorizer,
+    "tfidf_vectorizer.pkl"
+)
+```
+
+
+
+
+
 ### Building a Complete Pipeline
 ```
 from sklearn.pipeline import Pipeline
