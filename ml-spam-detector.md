@@ -545,4 +545,91 @@ joblib.dump(pipeline, "spam_custom_pipeline.pkl")
 * Agresywne podejścia (agresywny stemmer Portera, usuwanie wszystkich znaków interpunkcyjnych, twarde usuwanie stop-words) często niszczą istotny sygnał (np. negacje not good, znaki !, $, wielkie litery).
 * Lematyzacja (NLTK/spaCy) drastycznie spowalnia proces przetwarzania (nawet 50–100x dłuższy czas przygotowania danych), a zysk na metrykach klasyfikacji w porównaniu z dobrze skonfigurowanym n-gramem TF-IDF bywa marginalny lub żaden.
 ### Guardrails (Izolacja w Pipeline):
+*  Keep the vectorizer and SVD in a text sub-pipeline. This way the vocabulary is learned on training folds only, and transforms are identical at validation and inference.
 * Unika wycieku danych (data leakage). Uczenie słownika na całym zbiorze (łącznie z danymi walidacyjnymi/testowymi) zafałszowuje metryki walidacji i prowadzi do błędów podczas wdrożenia na produkcji.
+
+```
+from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.decomposition import TruncatedSVD
+from sklearn.linear_model import LogisticRegression
+
+# Realizacja wszystkich 4 punktów w jednym sub-pipeline
+text_pipeline = Pipeline([
+    ("tfidf", TfidfVectorizer(
+        ngram_range=(1, 2),        # n-gramy słowne
+        min_df=3,                  # odrzucenie rzadkich szumów
+        max_df=0.9,                # odrzucenie powszechnych słów (zamiast sztywnej listy stop-words)
+        sublinear_tf=True          # skalowanie logarytmiczne częstości terminów
+    )),
+    ("lsa", TruncatedSVD(
+        n_components=100,          # redukcja wymiarowości do 100 gęstych cech semantycznych
+        random_state=42
+    )),
+    ("classifier", LogisticRegression(class_weight="balanced"))
+])
+```
+
+Aby połączyć n-gramy słowne (przenoszące semantykę) z n-gramami znakowymi (odpornymi na literówki i podszywanie się pod słowa), używa się FeatureUnion. Łączy on równolegle wyniki obu wektoryzatorów w jedną szeroką macierz rzadką (sparse matrix).
+
+```
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline, FeatureUnion
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report
+
+# 1. Wczytanie i podział danych
+emails = pd.read_csv("spam.csv")
+
+X_train, X_test, y_train, y_test = train_test_split(
+    emails["message"],
+    emails["label"],
+    test_size=0.20,
+    random_state=42,
+    stratify=emails["label"]
+)
+
+# 2. Równoległa ekstrakcja cech słownych i znakowych
+text_features = FeatureUnion([
+    # Gałąź 1: N-gramy słowne (unigramy + bigramy)
+    ("word_tfidf", TfidfVectorizer(
+        analyzer="word",
+        ngram_range=(1, 2),
+        min_df=3,
+        max_df=0.9,
+        sublinear_tf=True
+    )),
+    
+    # Gałąź 2: N-gramy znakowe w granicach słów (char_wb)
+    # Wyłapuje podszycia typu: "v1agra", "f.r.e.e", "w!n"
+    ("char_tfidf", TfidfVectorizer(
+        analyzer="char_wb",
+        ngram_range=(3, 5),        # fragmenty od 3 do 5 znaków
+        min_df=5,
+        max_df=0.95,
+        sublinear_tf=True
+    ))
+],
+# transformer_weights pozwala nadać różną wagę gałęziom (opcjonalnie)
+transformer_weights={
+    "word_tfidf": 1.0,
+    "char_tfidf": 0.8
+})
+
+# 3. Pełny Pipeline (Ekstrakcja -> Klasyfikator)
+pipeline = Pipeline([
+    ("features", text_features),
+    ("classifier", LogisticRegression(class_weight="balanced", max_iter=1000, random_state=42))
+])
+
+# 4. Trening i ewaluacja
+pipeline.fit(X_train, y_train)
+y_pred = pipeline.predict(X_test)
+
+print(classification_report(y_test, y_pred))
+```
+Dlaczego analyzer="char_wb" zamiast zwykłego "char"?
+* char tworzy n-gramy przechodzące przez spacje pomiędzy słowami (np. dla "free cash" n-gramem 4-znakowym będzie "ee c").
+* char_wb (character within word boundaries) generuje n-gramy wyłącznie w obrębie pojedynczych słów, dodając spację na początku i końcu słowa (np. [ #fr, fre, ree, ee# ]). Jest to skuteczniejszy wariant, ponieważ ogranicza liczbę kombinacji i lepiej izoluje rdzenie słów z literówkami.
