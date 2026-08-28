@@ -1,3 +1,23 @@
+### TF-IDF(Term Frequency Inverse Document Frequency).
+TF-IDF measures how important a word is within an individual email while reducing the influence of words that appear frequently across many messages.
+```python
+from sklearn.feature_extraction.text import TfidfVectorizer
+vectorizer = TfidfVectorizer(
+    stop_words="english",
+    max_features=5000
+)
+X_train_tfidf = vectorizer.fit_transform(
+    X_train
+)
+X_test_tfidf = vectorizer.transform(
+    X_test)
+```
+The vectorizer learns the vocabulary from the training data and transforms
+every email into a numerical feature vector
+
+
+
+
 ekstrakcję cech tekstowych za pomocą TF-IDF, czyli sposób przekształcenia tekstu wiadomości na wartości liczbowe, które następnie mogą być wykorzystane przez algorytm uczenia maszynowego.
 
 1. TF – częstość występowania terminu
