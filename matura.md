@@ -7,3 +7,7 @@ Matematyka:
 * https://arkusze.pl/
 * matma z pasją https://www.youtube.com/@MatmaZPasja
 * matemaks.pl
+
+
+# Terminarz - maj 2027
+<img width="1536" height="1024" alt="obraz" src="https://github.com/user-attachments/assets/2369778a-3458-40af-bb81-e2c7984e1712" />
