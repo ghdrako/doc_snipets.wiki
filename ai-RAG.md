@@ -1,6 +1,13 @@
 * https://www.lighthousenewsletter.com/p/rag-is-simpler-than-you-think
 
 
+* FTS (np. Elasticsearch, SQLite FTS5) jest bardzo łatwy we wdrożeniu, wysoce skalowalny, przenośny. LLM, RAG nakładają ogromny ciężar operacyjny i koszty utrzymania.
+* Wyszukiwanie semantyczne zawodzi tam, gdzie potrzebna jest precyzja - Podobieństwo semantyczne (wyszukiwanie wektorowe) działa świetnie ogólnikowo, ale w wielu zastosowaniach (np. szukanie konkretnego adresu, numeru telefonu, cen w firmach regulowanych prawnie, dokładnych nazw części) użytkownicy potrzebują dokładnego dopasowania słów kluczowych. Wektory zwracają często nieistotne "podobne" wyniki, co bywa bardzo irytujące dla końcowego użytkownika.
+* Alternatywne (i często lepsze) podejście do RAG: Text-to-SQL zamiast wektorów - zamiast ładować dane wektorem, dużo lepsze rezultaty uzyskuje się, dając LLM-owi strukturę tabel (np. bazy SQLite z indeksem FTS5) i pozwalając, aby model językowy samodzielnie napisał i wykonał zapytanie SQL. Agent doskonale radzi sobie z tworzeniem precyzyjnych zapytań FTS w oparciu o to, o co pyta użytkownik, eliminując potrzebę rozbudowanej wektoryzacji i poprawiając trafność wyników.
+* wysokiej jakości RAG polega na "trasowaniu i podejmowaniu decyzji" (routing). Czasem agent szuka w FTS, czasem z użyciem wektorów, czasem generuje zapytanie bazodanowe. Łączenie wyników deterministycznych (np. cenników, które muszą być w 100% dokładne) z informacjami prawdopodobnościowymi (generowanymi przez LLM) poprzez modułowe podejście daje najlepsze efekty biznesowe.
+* wektory (embeddings) zdecydowanie wygrywają: Wielojęzyczność - gdzie dokumentacja jest wielojęzyczna (np. po francusku, niemiecku i włosku), a użytkownicy przeszukują ją lub zadają pytania w innym języku (np. japońskim, wplatając angielski żargon). FTS dla wielu języków wymaga ogromu pracy (skonfigurowanie tokenizerów, słowników synonimów dla każdego języka osobno, tłumaczenia w locie). Wektory (embeddings) rozwiązują to z automatu, funkcjonując jako jedno matematyczne, w pełni niezależne od języka "tłumaczenie".
+
+
 RAG = Retrieval-Augmented Generation
 
 To architektura łącząca dwa podejścia:
