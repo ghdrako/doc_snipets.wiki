@@ -10,3 +10,122 @@ Metoda TD-IDF stanowi iloczyn skalarny obydwu członów TD i IDF. Normalizuje om
 
 <img width="502" height="211" alt="obraz" src="https://github.com/user-attachments/assets/1a0f0a12-6630-439f-9aa6-6189d34dc170" />
 
+#### Text Cleaning and Feature Extraction
+```
+# Converting Text to Lowercase
+text = "This Product Is Amazing"
+print(text.lower())
+
+# Removing Punctuation
+import re
+text = "Amazing product!!! Highly recommended."
+clean_text = re.sub(
+    r"[^\w\s]",
+    "",
+    text
+)
+print(clean_text)
+
+# Removing Numbers
+text = "The battery lasted 12 hours."
+clean_text = re.sub(
+r"\d+",
+    "",
+    text
+)
+print(clean_text)
+
+# Removing Extra Spaces
+text = "This     product      works"
+clean_text = re.sub(
+    r"\s+",
+    " ",
+    text
+).strip()
+print(clean_text)
+
+
+# Removing Stop Words
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+words = [
+"this",
+    "product",
+    "is",
+    "excellent"
+]
+filtered = [
+    word
+    for word in words
+    if word not in ENGLISH_STOP_WORDS
+]
+print(filtered)
+```
+#### Tokenizing Text
+```
+text = "Machine learning improves customer analytics."
+tokens = text.split()
+print(tokens)
+```
+#### Bag-of-Words Representation
+```
+from sklearn.feature_extraction.text import CountVectorizer
+documents = [
+    "good product",
+    "excellent product",
+    "bad quality"
+]
+vectorizer = CountVectorizer()
+features = vectorizer.fit_transform(
+    documents
+)
+print(
+    vectorizer.get_feature_names_out()
+)
+print(features.toarray())
+```
+#### TF-IDF Representation
+```
+from sklearn.feature_extraction.text import TfidfVectorizer
+documents = [
+    "good product",
+    "excellent product",
+    "bad quality"
+]
+vectorizer = TfidfVectorizer()
+features = vectorizer.fit_transform(
+    documents
+)
+print(
+    vectorizer.get_feature_names_out()
+)
+print(features.toarray())
+```
+#### Pipline
+```
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LogisticRegression
+from sklearn.feature_extraction.text import TfidfVectorizer
+pipeline = Pipeline([
+    (
+        "tfidf",
+        TfidfVectorizer(
+            stop_words="english",
+            max_features=5000
+        )
+    ),
+    (
+        "classifier",
+        LogisticRegression(
+            max_iter=1000
+        )
+    )
+])
+pipeline.fit(
+    X_train,
+    y_train
+)
+predictions = pipeline.predict(
+    X_test
+)
+print(predictions[:10])
+```
