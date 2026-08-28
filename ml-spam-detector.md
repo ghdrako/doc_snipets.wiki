@@ -321,3 +321,209 @@ except FileNotFoundError:
 ```
 streamlit run app.py
 ```
+
+
+## Rozbudowa
+### Jeden plik model i transformer razem:
+```
+import joblib
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import Pipeline
+
+emails = pd.read_csv("spam.csv")
+
+# Definiujemy czyszczenie bezpośrednio w TfidfVectorizer
+pipeline = Pipeline([
+    ("tfidf", TfidfVectorizer(
+        preprocessor=clean_input, 
+        stop_words="english", 
+        max_features=5000
+    )),
+    ("classifier", MultinomialNB())
+])
+
+# Uczymy cały proces od surowego tekstu do etykiety
+pipeline.fit(emails["message"], emails["label"])
+
+# Zapisujemy tylko JEDEN artefakt
+joblib.dump(pipeline, "spam_pipeline.pkl")
+```
+i uzycie
+```
+import streamlit as st
+import joblib
+
+# Ładujemy jeden plik
+@st.cache_resource
+def load_model():
+    return joblib.load("spam_pipeline.pkl")
+
+pipeline = load_model()
+
+email_input = st.text_area("Enter email text:")
+
+if st.button("Analyze") and email_input.strip():
+    # Pipeline sam czyści tekst, tworzy TF-IDF i klasyfikuje:
+    prediction = pipeline.predict([email_input])[0]
+    confidence = pipeline.predict_proba([email_input]).max()
+
+    st.write(f"Wynik: {prediction} ({confidence:.2%})")
+```
+
+### Walidacja krzyzowa:
+```
+import re
+import joblib
+import pandas as pd
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import Pipeline
+from sklearn.metrics import classification_report
+
+# 1. Funkcja czyszcząca tekst
+def clean_text(text):
+    text = text.lower()
+    text = re.sub(r"http\S+", " httplink ", text)
+    text = re.sub(r"[^a-z\s]", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+# 2. Wczytanie i podział danych
+emails = pd.read_csv("spam.csv")
+X_train, X_test, y_train, y_test = train_test_split(
+    emails["message"],
+    emails["label"],
+    test_size=0.20,
+    random_state=42,
+    stratify=emails["label"]
+)
+
+# 3. Definicja bazowego Pipeline
+pipeline = Pipeline([
+    ("tfidf", TfidfVectorizer(preprocessor=clean_text)),
+    ("classifier", MultinomialNB())
+])
+
+# 4. Siatka hiperparametrów (składnia: krok__parametr)
+param_grid = {
+    # Parametry TF-IDF
+    "tfidf__max_features": [3000, 5000, 10000],
+    "tfidf__ngram_range": [(1, 1), (1, 2)],        # pojedyncze słowa lub unigramy + bigramy
+    "tfidf__stop_words": [None, "english"],
+    
+    # Parametry klasyfikatora Naive Bayes
+    "classifier__alpha": [0.1, 0.5, 1.0]          # wygładzanie Laplace'a
+}
+
+# 5. Konfiguracja i uruchomienie GridSearchCV
+grid_search = GridSearchCV(
+    estimator=pipeline,
+    param_grid=param_grid,
+    cv=5,                          # 5-krotna stratyfikowana walidacja krzyżowa
+    scoring="f1_macro",            # metryka dopasowana do niezbalansowanych klas
+    n_jobs=-1,                     # równoległe obliczenia na wszystkich rdzeniach
+    verbose=1
+)
+
+grid_search.fit(X_train, y_train)
+
+# 6. Wyniki optymalizacji
+print("Najlepsze parametry:", grid_search.best_params_)
+print(f"Najlepszy wynik F1 (CV): {grid_search.best_score_:.4f}")
+
+# 7. Ewaluacja na zbiorze testowym przy użyciu najlepszego modelu
+best_pipeline = grid_search.best_estimator_
+y_pred = best_pipeline.predict(X_test)
+print("\nRaport klasyfikacji na zbiorze testowym:")
+print(classification_report(y_test, y_pred))
+
+# 8. Zapis zoptymalizowanego pipeline'u
+joblib.dump(best_pipeline, "best_spam_pipeline.pkl")
+```
+
+### Niestandardowy transformer:
+Niestandardowy transformator (ang. custom transformer) w scikit-learn to własna klasa, która zachowuje się dokładnie tak jak wbudowane narzędzia biblioteki (np. TfidfVectorizer czy StandardScaler).
+
+Tworzy się go, dziedzicząc po dwóch klasach bazowych:
+* BaseEstimator – dodaje obsługę parametrów, klonowanie oraz współpracę z GridSearchCV (get_params(), set_params()).
+* TransformerMixin – automatycznie dodaje metodę fit_transform(), więc wystarczy zaimplementować jedynie fit() i transform().
+
+Dlaczego warto zamknąć czyszczenie w klasie zamiast zwykłej funkcji?
+* Możliwość strojenia w GridSearchCV: Możesz sprawdzić, czy model radzi sobie lepiej z usuwaniem liczb vs. zamianą ich na tokeny.
+* Hermetyzacja: Cała logika preprocessingu żyje wewnątrz pipeline'u, bez zewnętrznych luźnych funkcji.
+* Serializacja: Zapisując pipeline przez joblib, zapisujesz całą klasę ze stanem i parametrami.
+
+```
+import re
+import joblib
+import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import Pipeline
+
+
+class TextCleaner(BaseEstimator, TransformerMixin):
+    def __init__(self, replace_links=True, remove_numbers=True, lowercase=True):
+        # Parametry muszą być przypisane do self o dokładnie takich samych nazwach
+        self.replace_links = replace_links
+        self.remove_numbers = remove_numbers
+        self.lowercase = lowercase
+
+    def fit(self, X, y=None):
+        # Transformator bezstanowy – niczego się nie uczy z danych, więc tylko zwraca self
+        return self
+
+    def _clean_single_text(self, text):
+        if not isinstance(text, str):
+            text = str(text)
+
+        if self.lowercase:
+            text = text.lower()
+
+        if self.replace_links:
+            # Zamiast usuwać, zamieniamy na słowo kluczowe
+            text = re.sub(r"http\S+|www\.\S+", " httplink ", text)
+
+        if self.remove_numbers:
+            text = re.sub(r"\d+", " ", text)
+
+        # Usunięcie znaków specjalnych poza spacjami i literami
+        text = re.sub(r"[^a-z\s]", " ", text)
+        
+        # Redukcja wielokrotnych spacji
+        text = re.sub(r"\s+", " ", text).strip()
+        return text
+
+    def transform(self, X):
+        # X może być listą, serią pandas lub tablicą numpy
+        if isinstance(X, pd.Series):
+            return X.apply(self._clean_single_text)
+        return [self._clean_single_text(text) for text in X]
+```
+Użycie w pełnym Pipeline i GridSearch
+```
+pipeline = Pipeline([
+    ("cleaner", TextCleaner()),
+    ("tfidf", TfidfVectorizer(stop_words="english")),
+    ("classifier", MultinomialNB())
+])
+
+# W GridSearchCV możesz testować wpływ poszczególnych kroków czyszczenia:
+param_grid = {
+    "cleaner__replace_links": [True, False],
+    "cleaner__remove_numbers": [True, False],
+    "tfidf__max_features": [3000, 5000],
+    "classifier__alpha": [0.1, 1.0]
+}
+
+# Całość przyjmuje surowy tekst bez wcześniejszego przygotowania
+emails = pd.read_csv("spam.csv")
+pipeline.fit(emails["message"], emails["label"])
+
+# Zapis do pojedynczego pliku
+joblib.dump(pipeline, "spam_custom_pipeline.pkl")
+```
