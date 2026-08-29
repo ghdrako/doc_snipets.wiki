@@ -161,3 +161,45 @@ async def search(request: Request, q: str = ""):
         {"request": request, "q": q, "znalezione": znalezione}
     )
 ```
+test_main.py
+```python
+from fastapi.testclient import TestClient
+from bs4 import BeautifulSoup
+from main import app  # Importujesz aplikację z pliku main.py
+
+client = TestClient(app)
+
+def test_strona_glowna_zawiera_formularz():
+    response = client.get("/")
+    assert response.status_code == 200
+    # Sprawdzamy, czy poprawnie wpięliśmy atrybuty htmx
+    assert 'hx-get="/search"' in response.text
+
+def test_wyszukiwanie_znajduje_film():
+    # Symulujemy zapytanie wysłane przez htmx
+    response = client.get("/search?q=mat")
+    
+    assert response.status_code == 200
+    # Zamiast asercji na strukturze JSON, sprawdzamy zwrócony HTML (partial)
+    assert "<li>Matrix</li>" in response.text
+    assert "<li>Mroczny Rycerz</li>" not in response.text
+
+def test_wyszukiwanie_brak_wynikow():
+    response = client.get("/search?q=avengers")
+    assert response.status_code == 200
+    assert "Brak wyników dla hasła" in response.text
+
+def test_wyszukiwanie_puste_zapytanie():
+    response = client.get("/search?q=")
+    assert response.status_code == 200
+    # Puste zapytanie zgodnie z logiką zwraca pusty string
+    assert response.text.strip() == ""
+
+def test_wyszukiwanie_zwraca_odpowiednia_liczbe_elementow():
+    response = client.get("/search?q=w")
+    soup = BeautifulSoup(response.text, "html.parser")
+    
+    # Weryfikujemy, czy wygenerowały się dokładnie 2 elementy <li> (Władca Pierścieni, Gwiezdne Wojny)
+    elementy_li = soup.find_all("li")
+    assert len(elementy_li) == 2
+```
