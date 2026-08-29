@@ -13,7 +13,7 @@ Python:
 * https://github.com/paveldedik/ludic framwork with htmlx
 
 Popularne polaczenie z pythonem dla niewielkich projektow, zeby nie trzeba bylo projektowac interfejsow w json miedzy frontend a backend jak w React. Wszystko jest w kodzie Pythona.
-```
+```python
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
