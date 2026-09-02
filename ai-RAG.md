@@ -1,3 +1,27 @@
+RAG architecture:
+* feature pipeline
+  * Cleaning
+  * Chunking
+  * Embedding 
+* vector database - In addition to storing embeddings, the vector database often maintains metadata associated with each document chunk. This metadata can include information such as document source, timestamps, content category, or access permissions. Metadata allows the retrieval system to apply filters during search, improving both precision and relevance.
+* query processing module - In many cases, the original user query may be ambiguous, incomplete, or phrased differently from the language used in the underlying documents.
+  * query expansion, where the system generates multiple related query variations, allow the retrieval system to search the knowledge base using different phrasings or semantic interpretations of the original question. 
+  *  self-querying, where the system analyzes the query to infer metadata constraints. For example, a query asking about a specific product or document category may implicitly contain filtering conditions. Self-querying mechanisms can extract these conditions and apply them as structured filters during retrieval. 
+* retrieval and ranking system
+  * reranking stage - evaluates the candidate chunks and selects the most relevant ones based on the relationship between the query and the retrieved text.
+  * top-K ranked document chunks - The final output of this stage  that will be used as context for the language model. 
+* Prompt Construction typically involves combining several elements: 
+  * the user query
+  * the retrieved document chunks
+  * system instructions guiding the model’s behavior
+* language model inference service.
+
+
+
+
+
+
+
 * https://www.lighthousenewsletter.com/p/rag-is-simpler-than-you-think
 
 
