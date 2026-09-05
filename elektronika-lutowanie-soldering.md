@@ -6,3 +6,5 @@
 
 Tips:
 * Lead solder is easier to work with, but with lead free make sure you are using the right flux and temperature.
+
+Lut zawsze lubi wchodzić na żelazo, ponieważ jest to prawdopodobnie najgorętsza rzecz.  Pierwszym celem jest po prostu podgrzanie miejsc, które chcesz przylutować wystarczająco mocno, aby mogły stopić lut, jeśli dotkniesz ich drutem lutowniczym. Zwykle oznacza to podgrzewanie dwóch rzeczy naraz: czy to dwa przewody, które lutujesz razem, czy podkładkę i nogę rezystora
