@@ -244,3 +244,51 @@ git submodule sync --recursive
 Czego ta komenda NIE robi?
 * Nie przestawia commita – commit SHA w żaden sposób nie zależy od sync.
 * Nie pobiera danych z sieci – po wykonaniu `git submodule sync` zazwyczaj trzeba uruchomić `git submodule update`, aby pobrać commity z nowego adresu.
+
+
+#### Podbicie submodułu na nowy commit SHA 
+Można to zrobić na dwa sposoby: standardowy (z pobraniem kodu) oraz niskopoziomowy (bez pobierania kodu).
+
+Sposob 1:
+1. Przejdź do katalogu submodułu i pobierz commity:Bashcd sciezka/do/submodulu
+```
+cd sciezka/do/submodulu
+git fetch
+```
+2. 2.Przestaw submoduł na wybrany commit SHA lub gałąź:
+Możesz wskazać konkretny hash albo wierzchołek gałęzi:
+```
+git checkout <nowy_SHA>
+# lub: git checkout origin/main
+```
+3. Wróć do głównego repozytorium i zatwierdź zmianę:
+Z punktu widzenia projektu głównego submoduł to pojedynczy wpis w indeksie (nowy commit SHA):
+```
+git add sciezka/do/submodulu
+git commit -m "Bump submodule to <nowy_SHA>"
+git push
+```
+Sposób 2: Automatyczny (do najnowszego commita na gałęzi)
+
+Jeśli w pliku .gitmodules masz zdefiniowaną gałąź dla danego submodułu (lub ma to być domyślny branch na serwerze):
+1. Pobierz najnowszy commit zdalny bez ręcznego wchodzenia do folderu: `git submodule update --remote sciezka/do/submodulu`
+2. Zatwierdź zmianę w głównym repozytorium:
+```
+git add sciezka/do/submodulu
+git commit -m "Update submodule to latest remote HEAD"
+git push
+```
+
+Sposób 3: Bez pobierania kodu (tylko przestawienie SHA w indeksie)
+
+Jeśli znasz pełny 40-znakowy hash commita i nie chcesz ściągać kodu submodułu na dysk (np. w skryptach automatyzacji czy CI):
+1. Wymuś wpis w indeksie Gita poleceniem update-index (tryb 160000 oznacza gitlink):
+```
+git update-index --cacheinfo 160000,<pelny_40_znakowy_SHA>,sciezka/do/submodulu
+```
+2. Zatwierdź zmianę:
+```
+git commit -m "Bump submodule reference to <SHA>"
+git push
+```
+ Ważne przy sposobie 3: Upewnij się, że podany hash na pewno istnieje na serwerze zdalnym podmodułu. Git nie weryfikuje poprawności hasha przy update-index, więc pomyłka sprawi, że nikt inny nie będzie w stanie sklonować projektu bez błędów.
