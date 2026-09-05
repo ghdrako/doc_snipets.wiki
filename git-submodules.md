@@ -225,5 +225,22 @@ Kiedy po raz pierwszy dodajesz lub inicjalizujesz submoduł (`git submodule init
 
 $$\text{plik } \mathbf{.gitmodules} \xrightarrow{\text{kopiuje URL}} \text{lokalny plik konfiguracyjny } \mathbf{.git/config}$$
 
-Od tego momentu wszystkie operacje sieciowe (fetch, update, remote) pobierają dane z adresu zapisanego w Twoim prywatnym `.git/confi`g (oraz w pliku `.git/modules/<nazwa>/config`), całkowicie ignorując zmiany w pliku `.gitmodules`.Jeśli ktoś w zespole zmieni adres URL repozytorium w repozytorium nadrzędnym (np. przeniesiono projekt na nowy serwer, zmieniono nazwę organizacji na GitHubie lub zaktualizowano ścieżkę w `.gitmodules`):Ściągasz zmiany: `git pull`.Masz nowy plik `.gitmodules` z nowym URL-em.Git wciąż próbuje łączyć się ze starym URL-em, bo w lokalnym `.git/config` wciąż wisi stary adres.Wpisujesz:`git submodule sync`
+Od tego momentu wszystkie operacje sieciowe (fetch, update, remote) pobierają dane z adresu zapisanego w Twoim prywatnym `.git/confi`g (oraz w pliku `.git/modules/<nazwa>/config`), całkowicie ignorując zmiany w pliku `.gitmodules`.Jeśli ktoś w zespole zmieni adres URL repozytorium w repozytorium nadrzędnym (np. przeniesiono projekt na nowy serwer, zmieniono nazwę organizacji na GitHubie lub zaktualizowano ścieżkę w `.gitmodules`):
+1. Ściągasz zmiany: `git pull`.
+2. Masz nowy plik `.gitmodules` z nowym URL-em.
+3. Git wciąż próbuje łączyć się ze starym URL-em, bo w lokalnym `.git/config` wciąż wisi stary adres.
+4. Wpisujesz:`git submodule sync`
 Dopiero ta komenda przepisuje nowy adres z `gitmodules` do lokalnego `.git/config` oraz aktualizuje konfigurację zdalną w samym podkatalogu submodułu.
+
+Co dokładnie robi git submodule sync pod maską?
+* Przepisuje wartość submodule.<name>.url w pliku .git/config na wartość z .gitmodules.
+* Wchodzi do katalogu submodułu (lub .git/modules/<name>/config) i aktualizuje adres dla remote.origin.url.
+* Jeśli użyjesz flagi --recursive:
+```Bash
+git submodule sync --recursive
+```
+ przejdzie w głąb przez wszystkie zagnieżdżone podmoduły i zaktualizuje ich adresy.
+
+Czego ta komenda NIE robi?
+* Nie przestawia commita – commit SHA w żaden sposób nie zależy od sync.
+* Nie pobiera danych z sieci – po wykonaniu `git submodule sync` zazwyczaj trzeba uruchomić `git submodule update`, aby pobrać commity z nowego adresu.
