@@ -6,7 +6,7 @@ add submodule to repo | `git submodule add https://github.com/<remote_path> ./<l
 download submodule | `git submodule update --init` | cloning repository **doesn't** download its submodules
 update submodule | `git submodule update` | `git pull` and `git checkout` **don't** update submodules. Use command **every single time** you switch branch or pull and it puts the submodule in **detached HEAD state**
 automatic update submodule after pull/checkout | `submodule.recurse true` | config option
-shwow which commits were added/removed in git diff/git status| `status.submoduleSummary true` <br/> `diff .submodule log` | config option
+shwow which commits were added/removed in git diff/git status| `status.submoduleSummary true` <br/> `diff.submodule log` | config option
 
 
 ### Problems with submodules
@@ -50,7 +50,7 @@ git update-index --cacheinfo 160000,2764a900748fbed7453f5839cb983503cee346d1,sub
 ```
 And finally follow it up with git commit as usual.
 
-#### Second option:
+#### Second option  - :
 1. Edit the .gitmodules File:
 
 Open the .gitmodules file in your main repository, and specify the commit or reference of the submodule directly. For example:
