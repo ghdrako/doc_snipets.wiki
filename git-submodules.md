@@ -51,33 +51,7 @@ git update-index --cacheinfo 160000,2764a900748fbed7453f5839cb983503cee346d1,sub
 ```
 And finally follow it up with git commit as usual.
 
-#### Second option  - :
-1. Edit the .gitmodules File:
 
-Open the .gitmodules file in your main repository, and specify the commit or reference of the submodule directly. For example:
-```
-[submodule "path/to/submodule"]
-    path = path/to/submodule
-    url = https://github.com/example/repo.git
-    commit = <desired_commit_or_reference>
-```
-Replace <desired_commit_or_reference> with the actual commit hash or reference of the submodule that you want to use.
-2. Update the Submodule Reference:
-After editing the .gitmodules file, you can update the submodule reference in your main repository using the git submodule sync command:
-```
-git submodule sync
-```
-This command updates the submodule configuration in your main repository based on the changes made in the .gitmodules file. It will modify the reference without actually fetching the submodule's content to your local machine.
-
-3. Commit the Change in the Main Repository:
-
-Commit the change in your main repository to record the updated submodule reference:
-```
-    git add .gitmodules path/to/submodule  # Stages the changes to the submodule reference
-    git commit -m "Update submodule reference to the desired commit"
-    git push
-```
-This way, you update the reference of the submodule in your main repository without pulling or fetching the submodule's content to your local machine. Users who clone or update your main repository will receive the submodule reference associated with the specified commit, but they won't fetch the actual submodule content until they run git submodule update.
 
 
 ### Submodules using
@@ -245,3 +219,11 @@ git submodule foreach --recursive 'git checkout -B funkcjaA' # automatyczne utwo
 
 git submodule foreach 'git diff'
 ```
+
+#### git submodule sync
+Kiedy po raz pierwszy dodajesz lub inicjalizujesz submoduł (`git submodule init` lub `git submodule update --init`), Git wykonuje kopię adresu URL:
+
+$$\text{plik } \mathbf{.gitmodules} \xrightarrow{\text{kopiuje URL}} \text{lokalny plik konfiguracyjny } \mathbf{.git/config}$$
+
+Od tego momentu wszystkie operacje sieciowe (fetch, update, remote) pobierają dane z adresu zapisanego w Twoim prywatnym .git/config (oraz w pliku .git/modules/<nazwa>/config), całkowicie ignorując zmiany w pliku .gitmodules.Jeśli ktoś w zespole zmieni adres URL repozytorium w repozytorium nadrzędnym (np. przeniesiono projekt na nowy serwer, zmieniono nazwę organizacji na GitHubie lub zaktualizowano ścieżkę w .gitmodules):Ściągasz zmiany: git pull.Masz nowy plik .gitmodules z nowym URL-em.Git wciąż próbuje łączyć się ze starym URL-em, bo w lokalnym .git/config wciąż wisi stary adres.Wpisujesz:Bashgit submodule sync
+Dopiero ta komenda przepisuje nowy adres z .gitmodules do lokalnego .git/config oraz aktualizuje konfigurację zdalną w samym podkatalogu submodułu.
