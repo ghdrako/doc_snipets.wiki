@@ -168,7 +168,7 @@ git fetch
 git submodule update --remote DbConnector  # domysnie aktualizujemy na podstawie gałęzi master
 ```
 ```
-git config -f .gitsubmodules submodule.DbConnector.branch stable 
+git config -f .gitmodules submodule.DbConnector.branch stable 
 git submodule update --remote
 ```
 
