@@ -6,6 +6,7 @@
 * https://scalegrid.io/blog/mysql-point-in-time-recovery/
 
 * https://mysqlexplain.com/
+Page size 16KB (in postgres 8kb)
 
 Trade-off
 * Dropping a table takes a global lock that prevents the execution of ANY QUERY until the underlying files for the table are removed from the filesystem. Under many circumstances
