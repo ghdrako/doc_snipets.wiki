@@ -21,7 +21,29 @@ capabilities. The protocol covers three main areas:
 
 ### Architecture
 MCP organizes every interaction into three distinct layers: the host, the client, and the server. Application (the host) does not talk directly to the external service. Instead, it uses a client layer that knows how to open connections, send requests, and translate responses back into something your code understands. MCP follows the same separation of concerns, and each layer has a clear, well-defined job.
+
 <img width="687" height="477" alt="obraz" src="https://github.com/user-attachments/assets/30e79086-b1af-4a60-90b4-193871fa0b81" />
+
+###  JSON-RPC 2.0 message
+Every message that flows between an MCP client and server is a JSON-RPC 2.0 message.  Unlike REST, which is built around resources and HTTP verbs, 
+JSON-RPC is built around method calls. You send a JSON object that says, “Please call this method with these parameters,” and you get back a JSON object with the result. There are no URLs to design, no status codes to memorize, and no content negotiation to worry about.JSON-RPC defines three kinds of messages: requests, responses, and notifications.
+#### Request
+A request is a message that expects a response. It contains four fields: the JSON-RPC 
+version string (always “2.0”, at least for now), an id that the sender chooses, the method 
+name, and an optional params object. The id can be a string or a number, and the 
+receiver must echo it back in the response so the sender can match them up. This is how 
+MCP supports multiple in-flight requests without getting confused about which answer 
+belongs to which question.
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/list",
+    "params": {}
+}
+```
+
+  
 
 
 #### DBT MCP
