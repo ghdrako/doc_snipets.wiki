@@ -74,6 +74,19 @@ responses in code: check for an error first, and if there is none, process the r
     }  
 }
 ```
+####  Notifications
+Notifications are fire-and-forget messages. They look like requests but they have no id 
+field, which signals that the sender does not expect a response. MCP uses notifications 
+for events like progress updates and cancellation signals. Because notifications do 
+not require a round trip, they keep the protocol efficient for situations where an 
+acknowledgment is not needed.
+```json
+{
+    "jsonrpc": "2.0",
+    "method":
+    "notifications/initialized"
+}
+```
 #### DBT MCP
 * https://github.com/dbt-labs/dbt-mcp/tree/main
 
