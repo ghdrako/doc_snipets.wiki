@@ -34,6 +34,8 @@ name, and an optional params object. The id can be a string or a number, and the
 receiver must echo it back in the response so the sender can match them up. This is how 
 MCP supports multiple in-flight requests without getting confused about which answer 
 belongs to which question.
+
+A JSON-RPC request message calling the tools/list method:
 ```json
 {
     "jsonrpc": "2.0",
@@ -42,10 +44,36 @@ belongs to which question.
     "params": {}
 }
 ```
-
-  
-
-
+####  Responses
+A response is the answer to a request. It always includes the same id that was sent in the 
+request, plus either a result field on success or an error field on failure. You will never see 
+both result and error in the same response. This either-or rule makes it easy to handle 
+responses in code: check for an error first, and if there is none, process the result.
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "tools": [
+            {
+                "name": "get_weather",
+                "description":
+                "Returns the current weather"
+                + " for a city",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "city": {
+                            "type": "string"
+                        }
+                    },
+                    "required": ["city"]
+                }
+            }
+        ]
+    }  
+}
+```
 #### DBT MCP
 * https://github.com/dbt-labs/dbt-mcp/tree/main
 
