@@ -3,7 +3,9 @@
 * https://github.com/dgellow/mcp-front
 
 #### MCP
-the standard for providing context to LLMs and AI agents, allowing them to function at a high level in real world, operational scenarios
+* “USB-C for AI.” 
+* is an open protocol that standardizes how AI applications connect to external data sources and tools. It was introduced by Anthropic in November 2024.
+* the standard for providing context to LLMs and AI agents, allowing them to function at a high level in real world, operational scenarios
 
 
 #### DBT MCP
