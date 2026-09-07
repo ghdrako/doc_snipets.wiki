@@ -1,4 +1,5 @@
 * https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
+* https://modelcontextprotocol.io/docs/2026-07-28/sdk
 * https://github.com/modelcontextprotocol
 * https://github.com/modelcontextprotocol/python-sdk
 * https://github.com/dgellow/mcp-front
