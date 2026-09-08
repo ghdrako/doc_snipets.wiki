@@ -48,3 +48,32 @@ i sprawdza:
 ```
 decode(encode(x)) == x
 ```
+W kontekście baz danych
+
+Można to zastosować np. do sprawdzania, czy dwie wersje zapytania są równoważne.
+
+Masz:
+```
+-- wersja A
+WHERE status IN ('A', 'V')
+```
+i:
+```
+-- wersja B
+WHERE status = ANY(ARRAY['A','V'])
+```
+Property mogłoby być:
+
+dla dowolnego zestawu danych wynik A = wynik B.
+
+Następnie generujesz różne dane:
+```
+A
+V
+X
+NULL
+''
+...
+```
+i porównujesz wyniki obu zapytań.
+To właśnie jest myślenie property-based: nie pytamy „czy działa dla tych 5 przykładów?”, tylko „jaka zasada musi być prawdziwa dla każdego poprawnego wejścia?”.
