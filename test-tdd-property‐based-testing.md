@@ -13,6 +13,7 @@ Rust | quickcheck | Port koncepcji QuickCheck
 Go | rapid | Property-based testing dla Go
 .NET / C# | FsCheck | Mocny framework PBT
 
+agent może nie tylko generować test cases, ale też proponować same properties, które potem framework automatycznie sprawdza.
 
 
 
