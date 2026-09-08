@@ -1,3 +1,22 @@
+
+
+Język | Framework / narzędzie | Uwagi
+-- | -- | --
+Python | Hypothesis | ⭐ bardzo popularny, świetny shrinking
+Java | jqwik | Integruje się z JUnit 5
+Java | QuickTheories | Generatory danych, property testing
+JavaScript/TypeScript | fast-check | Bardzo popularny
+Haskell | QuickCheck | Klasyka property-based testing
+Scala | ScalaCheck | Bardzo dojrzały
+Rust | proptest | Popularny w Rust
+Rust | quickcheck | Port koncepcji QuickCheck
+Go | rapid | Property-based testing dla Go
+.NET / C# | FsCheck | Mocny framework PBT
+
+
+
+
+
 Kasyczne testy
 ```
 assert sortuj([3, 1, 2]) == [1, 2, 3]
