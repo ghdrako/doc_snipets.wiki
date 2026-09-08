@@ -1,0 +1,50 @@
+Kasyczne testy
+```
+assert sortuj([3, 1, 2]) == [1, 2, 3]
+assert sortuj([]) == []
+assert sortuj([5]) == [5]
+```
+Zamiast tego definiujesz zasadę:
+
+wynik sortowania zawsze powinien być uporządkowany i zawierać dokładnie te same elementy co wejście.
+
+Framework generuje setki/tysiące różnych przypadków:
+```
+[3,1,2]
+[]
+[999,-1,5,5,2]
+[...]
+losowe 100 elementów
+losowe 1000 elementów
+...
+```
+i dla każdego sprawdza:
+```
+sortuj(x) jest uporządkowane
+        AND
+sortuj(x) zawiera te same elementy co x
+```
+Dla funkcji:
+
+encode(x) → zakodowane dane
+decode(x) → dane oryginalne
+
+możesz zdefiniować property:
+
+decode(encode(x)) == x
+
+I teraz framework generuje:
+```
+x = ""
+x = "abc"
+x = "ąęłó"
+x = "123456789"
+x = losowy string
+x = bardzo długi string
+x = znaki specjalne
+...
+```
+i sprawdza:
+```
+decode(encode(x)) == x
+```
