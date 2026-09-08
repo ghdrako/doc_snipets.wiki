@@ -97,3 +97,55 @@ NULL
 ```
 i porównujesz wyniki obu zapytań.
 To właśnie jest myślenie property-based: nie pytamy „czy działa dla tych 5 przykładów?”, tylko „jaka zasada musi być prawdziwa dla każdego poprawnego wejścia?”.
+
+#### Przykład — Python + Hypothesis
+
+Załóżmy funkcję:
+```
+def sort_and_unique(values):
+    return sorted(set(values))
+```
+Zamiast pisać:
+```
+assert sort_and_unique([3, 1, 2]) == [1, 2, 3]
+assert sort_and_unique([5, 5, 2]) == [2, 5]
+assert sort_and_unique([]) == []
+```
+możemy powiedzieć:
+
+dla dowolnej listy liczb wynik ma być posortowany i nie może zawierać duplikatów.
+```
+from hypothesis import given
+from hypothesis.strategies import lists, integers
+
+@given(lists(integers()))
+def test_result_is_sorted_and_unique(values):
+    result = sort_and_unique(values)
+
+    assert result == sorted(result)
+    assert len(result) == len(set(result))
+```
+Hypothesis sam wygeneruje np.:
+```
+[]
+[1]
+[5, 5, 2]
+[-100, 0, 100]
+[3, 3, 3, 1, 2, 1]
+...
+```
+i będzie próbował znaleźć przypadek łamiący property.
+
+Najciekawsza rzecz: shrinking
+
+To jest jedna z największych zalet PBT.
+
+Jeżeli framework znajdzie błąd dla:
+```
+[918273, -123, 5, 888, 5, 17, ...]
+```
+to nie kończy na pokazaniu ogromnego przypadku. Próbuje go zminimalizować do czegoś w rodzaju:
+```
+[1, 1]
+```
+czyli do najprostszego przypadku, który nadal powoduje błąd.
