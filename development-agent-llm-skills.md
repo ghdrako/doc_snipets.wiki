@@ -1,7 +1,7 @@
 https://github.com/gregwebs/skills-sdlc/
 
 ```
-         ┌──────────────┐
+                    ┌──────────────┐
                     │  wymaganie   │
                     └──────┬───────┘
                            ↓
