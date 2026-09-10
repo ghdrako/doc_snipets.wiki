@@ -65,3 +65,10 @@ Aktor to przede wszystkim model współbieżności i komunikacji, a nie konkretn
 Actor Model = zamiast wielu wątków grzebiących we wspólnym stanie, masz wiele niezależnych „skrzynek”, które mają własny stan i komunikują się poprzez wiadomoś.
 
 A jego największa zaleta to równoległość pomiędzy aktorami + brak race condition wewnątrz pojedynczego aktora dzięki sekwencyjnemu przetwarzaniu wiadomości.
+
+
+Actor Model to przede wszystkim sposób organizacji programu.
+
+Akka jest jednym z najbardziej znanych przykładów. Programujesz aktorów, a framework zajmuje się m.in. komunikacją, współbieżnością i lokalizacją aktorów.
+
+Erlang i jego ekosystem BEAM gdzie  naturalnie piszesz programy składające się z procesów komunikujących się wiadomościami.
