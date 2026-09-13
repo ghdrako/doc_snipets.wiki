@@ -200,6 +200,15 @@ Dynamic names will be used for the service containers, but we can use the `conta
 
 
 ### Network
+By default, Docker Compose creates a user-defined bridge network for the application. Services attached to that network can resolve one another by service name while remaining isolated from the host unless a port is explicitly published.
+
+<img width="681" height="259" alt="obraz" src="https://github.com/user-attachments/assets/1d5dcac1-62f5-4df0-a65e-8faf05e46a51" />
+The web and database containers remain isolated inside the Docker host but can discover one another through Docker's embedded DNS. Only the published 8080:80 mapping makes the web service reachable from  outside that network.
+```
+docker network ls 
+docker network inspect bridge
+```
+
 Docker Compose creates a single network by default `<project_name>_default`, and each container connects to this network. In addition, containers can connect to other containers using hostnames. 
 
 Dzięki mechanizmowi DNS, który Docker Compose automatycznie konfiguruje dla usług w domyślnej sieci, można bezpośrednio używać nazw usług zdefiniowanych w pliku docker-compose.yml do komunikacji między kontenerami. 
