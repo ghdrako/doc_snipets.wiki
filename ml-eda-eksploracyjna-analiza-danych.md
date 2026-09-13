@@ -1,3 +1,9 @@
+
+<img width="566" height="126" alt="obraz" src="https://github.com/user-attachments/assets/f45bca27-2e67-4ded-bb13-85c7e1ca37cc" />
+<img width="614" height="255" alt="obraz" src="https://github.com/user-attachments/assets/67c4b0e5-830d-4e30-82ff-07f3d7e72e7c" />
+
+
+
 ### Standardowy proces analizy danych
 Proces analizy danych polega na badaniu danych, uzyskiwaniu za ich pomocą spostrzeżeń i wyciąganiu wniosków. Głównym celem tego procesu jest zbieranie, filtrowanie, oczyszczanie, przekształcanie, przeglądanie, opisywanie i wizualizowanie danych i przekazywanie tych spostrzeżeń w celu odkrywania informacji i pomagających w podejmowaniu decyzji. Zasadniczo proces analizowania danych składa się z następujących etapów:
 1. Zbieranie danych - pozyskiwanie i gromadzenie danych z rożnych źródeł
