@@ -356,6 +356,12 @@ WHERE DataUrodzenia >= #2005-01-01#
 ```
 * Aliasy i kropki: Access czasami dodaje nawiasy kwadratowe wokół nazw kolumn i tabel (np. `[Klienci].[Nazwisko]`) — nie musisz ich usuwać, w niczym nie przeszkadzają.
 
+### edytorze graficznym
+* Złączenia tabel (JOIN): Przeciągasz myszką powiązania między kluczami (PK $\rightarrow$ FK). Access sam wygeneruje całą klauzulę FROM TabelaA INNER JOIN TabelaB ON ....
+* Wybór kolumn (SELECT): Dwuklik na polach, które mają trafić do wyniku.
+* Proste sortowanie (ORDER BY): Wybranie kierunku rosnąco/malejąco w wierszu „Sortuj”.
+* Podstawowe grupowanie (GROUP BY): Kliknięcie ikony $\Sigma$ (Sumy) i wybranie Grupuj według oraz funkcji agregujących (Policz, Suma, Średnia).
+
 ### Widok sql
 #### Podzapytania (Subqueries):
 * W kreatorze zagnieżdżenie kwerendy w kwerendzie wymaga tworzenia osobnego obiektu kwerendy pomocniczej.
