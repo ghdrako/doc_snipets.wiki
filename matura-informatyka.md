@@ -404,3 +404,18 @@ Cała trudność polega na rozbiciu długiego tekstu na cztery elementy:Warunki 
 1. Wartości wpisane „z palca” w pierwszym wierszu tabeli (np. początkowa prędkość, kapitał początkowy, stan populacji).
 2. Krok czasowy / Krok symulacji: Zwykle kolejna jednostka czasu (sekunda, dzień, miesiąc, runda). Wiersz w Excelu odpowiada jednemu stanowi w chwili $t$.Reguły przejścia ($t > 0$ lub wiersz 2 i kolejne): Formuły odwołujące się do wiersza wyżej (A2 odwołuje się do A1) oraz do komórek z globalnymi parametrami (zablokowanych za pomocą $).
 3. Warunki brzegowe i ograniczenia: Zmiana zachowania układu, gdy wartość przekroczy próg (np. „jeśli temperatura przekroczy 100°C, zawór się otwiera” $\rightarrow$ funkcja JEŻELI).
+
+```text
+Wiersz 1-4:  [PARAMETRY GLOBALNE / STAŁE] - . Nigdy nie wpisuj liczb „na twardo” w formuły – zawsze odwołuj się do tych komórek z dolarem ($B$1).
+Wiersz 6:    [NAGŁÓWKI KOLUMN - STANY I PRZYROSTY]
+Wiersz 7:    [STAN POCZĄTKOWY - KROK t = 0]
+Wiersz 8:    [PIERWSZY KROK SYMULACJI - KROK t = 1 (formuły właściwe)]
+Wiersz 9+:   [AUTOUZUPEŁNIENIE DLA CAŁEGO HORYZONTU CZASOWEGO]
+```
+
+Przykład podziału kolumn:
+* Kolumna A (Krok / Czas): Identyfikator kroku ($t = 0, 1, 2, \dots$)
+* Kolumna B (Stan bazowy): Wartość główna na początku kroku
+* Kolumna C (Przyrost / Zmiana): Wielkość generowana w danym kroku (np. narodziny, odsetki, dopływ)
+* Kolumna D (Ubytek / Strata): Wielkość tracona w danym kroku (np. zgony, raty, odpływ)Kolumna 
+* E (Stan końcowy / Ograniczony): Wartość po uwzględnieniu limitów fizycznych/biznesowych
