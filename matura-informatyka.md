@@ -81,7 +81,7 @@ def solve():
 if __name__ == "__main__":
     solve()
 ```
-1.2. Gotowce Algorytmiczne (Koniecznie do wykucia)
+1.2. Gotowce Algorytmiczne 
 
 
 
