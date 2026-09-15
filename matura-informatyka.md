@@ -396,3 +396,11 @@ ZAOKR.DO.TEKST / Format | Kontrola precyzji zapisu (miejsca po przecinku) | Usta
 * Blokowanie komórek (F4): Jeden klik klawisza F4 wstawia dolary $A$1 (blokada wiersza i kolumny). Dwa kliknięcia – $A1, trzy – A$1. Przy przeciąganiu formuł po tysiącach wierszy brak blokady zakresu to błąd numer jeden.
 * Podwójne kliknięcie w uchwyt autouzupełniania: Zamiast przeciągać kursor myszy przez 50 000 wierszy, kliknij dwukrotnie w mały czarny kwadracik w prawym dolnym rogu aktywnej komórki. Arkusz natychmiast uzupełni kolumnę do końca sąsiednich danych.
 * Tabela przestawna jako weryfikator: Każdą kwerendę SQL lub zadanie agregujące w arkuszu zweryfikujesz w 15 sekund Tabelą Przestawną (Pivot Table). Wrzucasz pole grupujące do Wierszy, a pole sumowane do Wartości.
+
+### Anatomia symulacji
+Każda symulacja w Excelu sprowadza się do tego samego schematu matematycznego:$$Stan_{t} = f(Stan_{t-1}, Parametry, Zdarzenia_{t})$$
+
+Cała trudność polega na rozbiciu długiego tekstu na cztery elementy:Warunki początkowe ($t=0$ lub wiersz 
+1. Wartości wpisane „z palca” w pierwszym wierszu tabeli (np. początkowa prędkość, kapitał początkowy, stan populacji).
+2. Krok czasowy / Krok symulacji: Zwykle kolejna jednostka czasu (sekunda, dzień, miesiąc, runda). Wiersz w Excelu odpowiada jednemu stanowi w chwili $t$.Reguły przejścia ($t > 0$ lub wiersz 2 i kolejne): Formuły odwołujące się do wiersza wyżej (A2 odwołuje się do A1) oraz do komórek z globalnymi parametrami (zablokowanych za pomocą $).
+3. Warunki brzegowe i ograniczenia: Zmiana zachowania układu, gdy wartość przekroczy próg (np. „jeśli temperatura przekroczy 100°C, zawór się otwiera” $\rightarrow$ funkcja JEŻELI).
