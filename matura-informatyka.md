@@ -57,8 +57,8 @@
 
 
 
-## 1. Programowanie: Żelazne Szablony i Narzędzia
-Python jest na maturze najszybszym narzędziem implementacyjnym pod warunkiem, że korzystasz z jego wbudowanych bibliotek standardowych (`math`, `collections`, `itertools`) oraz konstrukcji list comprehension.
+## 1. Programowanie python
+
 ```
 def solve():
     input_path = "dane.txt"          # Zmień na dane_przyklad.txt podczas weryfikacji
@@ -341,8 +341,49 @@ W czystym SQL (podzapytanie uniwersalne):
     ORDER BY Punkty DESC;
 ```
 ## 3. Arkusz Kalkulacyjny (MS Excel / Calc)
-### 3.1. Formuły, które trzeba znać na pamięć
+###  Bezpieczna Ścieżka Importu (Krok po Kroku)
 
+Zamiast klikać dwukrotnie w plik `.csv` / `.txt`:
+
+1. Otwórz nowy, pusty skoroszyt Excela.
+2. Przejdź do zakładki: **Dane** $\rightarrow$ **Pobierz dane** $\rightarrow$ **Z pliku** $\rightarrow$ **Z pliku tekstowego/CSV** (lub **Dane** $\rightarrow$ **Z tekstu/CSV**).
+3. W oknie podglądu danych:
+   * **Pochodzenie pliku (Kodowanie):** Wybierz `65001: Unicode (UTF-8)` lub `1250: Środkowoeuropejski (Windows)`, jeśli polskie znaki są uszkodzone.
+   * **Ogranicznik (Separator):** Sprawdź, czy dane dzielą się poprawnie (Tabulacja, Średnik, Przecinek, Spacja).
+4. Kliknij przycisk **Przekształć dane** (Power Query) zamiast bezpośredniego „Załaduj”:
+   * Kliknij nagłówek kolumny z identyfikatorami / kodami.
+   * W sekcji *Typ danych* zmień z `Liczba całkowita` na **Tekst** (potwierdź: *Zastąp bieżącą*).
+   * Jeśli liczby mają kropki: zaznacz kolumnę $\rightarrow$ *Zmień typ* $\rightarrow$ *Użyj ustawień regionalnych...* $\rightarrow$ Typ: `Liczba dziesiętna`, Ustawienia regionalne: `Angielski (Stany Zjednoczone)`.
+5. Kliknij **Zamknij i załaduj**.
+
+---
+
+## 3. Szybkie Naprawianie Błędów na Zaimportowanym Arkuszu
+
+Jeśli dane zostały już załadowane i pojawiły się problemy:
+
+### A. Naprawa kropki na przecinek w 5 sekund
+1. Zaznacz kolumny z liczbami.
+2. Wciśnij skrót **`Ctrl + H`** (Znajdź i zamień).
+3. W polu *Znajdź* wpisz: `.` (kropka).
+4. W polu *Zamień na* wpisz: `,` (przecinek).
+5. Kliknij **Zamień wszystko**. Wartości natychmiast wyrównają się do prawej strony jako właściwe liczby.
+
+### B. Wymuszenie konwersji tekstu na liczbę
+Gdy liczby są sformatowane jako tekst (często z zielonym trójkącikiem w rogu):
+* Wpisz liczbę `1` do dowolnej pustej komórki i skopiuj ją (`Ctrl + C`).
+* Zaznacz komórki z „fałszywymi” liczbami.
+* Kliknij prawym przyciskiem myszy $\rightarrow$ **Wklej specjalnie...** $\rightarrow$ zaznacz operację **Przemnóż** $\rightarrow$ OK.
+
+### C. Narzędzie „Tekst jako kolumny”
+Jeśli plik załadował się do jednej kolumny (np. wszystko w kolumnie A rozdzielone średnikami):
+1. Zaznacz kolumnę A.
+2. Przejdź do: **Dane** $\rightarrow$ **Tekst jako kolumny**.
+3. Wybierz: **Rozdzielany** $\rightarrow$ Dalej.
+4. Zaznacz odpowiedni ogranicznik (np. `Średnik` lub `Tabulacja`).
+5. W kroku 3/3 możesz od razu zaznaczyć kolumnę z identyfikatorami i ustawić jej format jako **Tekst**, a w przycisku **Zaawansowane...** wskazać kropkę jako separator dziesiętny.
+
+### 3.1. Formuły, które trzeba znać na pamięć
 Formuła | Zastosowanie | Składnia / Przykład
 -- | -- | --
 X.WYSZUKAJ | Nowoczesne złączenie tabel (zastępuje WYSZUKAJ.PIONOWO) | =X.WYSZUKAJ(szukana_wartosc; tablica_szukana; tablica_zwracana; "brak")
