@@ -463,3 +463,17 @@ Przykład podziału kolumn:
 * Kolumna C (Przyrost / Zmiana): Wielkość generowana w danym kroku (np. narodziny, odsetki, dopływ)
 * Kolumna D (Ubytek / Strata): Wielkość tracona w danym kroku (np. zgony, raty, odpływ)
 * Kolumna E (Stan końcowy / Ograniczony): Wartość po uwzględnieniu limitów fizycznych/biznesowych
+
+# 4 Czesc teoretyczna
+* Ślad wykonania algorytmu (Tabelka kroków):
+* Drzewo wywołań rekurencyjnych:
+  * Schemat: Rysujesz na brudnopisie proste drzewo binarne/gałęziowe wywołań w dół, aż do warunku stopu, a potem zwijasz wartości do góry.
+* Szacowanie złożoności obliczeniowej
+  * Jedna pętla $\rightarrow O(N)$.
+  * Zagnieżdżone pętle $\rightarrow O(N^2)$ (często suma ciągu arytmetycznego: $\frac{N(N-1)}{2}$).
+  * Dzielenie problemu na pół w każdym kroku (np. $n = n \text{ div } 2$) $\rightarrow O(\log_2 N)$.
+* Reprezentacja liczb i systemy pozycyjne:
+  * Konwersje między systemami (dwójkowy, ósemkowy, szesnastkowy).
+  * Zapis liczb ujemnych w U2 (kod uzupełnień do dwóch).
+  * Zapis zmiennoprzecinkowy (cecha, mantysa, znak) lub zjawisko nadmiaru/niedomiaru (overflow).
+  * Schemat: Czysta arytmetyka szkolna według sztywnego wzoru z dzieleniem z resztą lub wagami potęg dwójki.
