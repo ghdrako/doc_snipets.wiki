@@ -58,6 +58,7 @@
 
 
 ## 1. Programowanie: Żelazne Szablony i Narzędzia
+Python jest na maturze najszybszym narzędziem implementacyjnym pod warunkiem, że korzystasz z jego wbudowanych bibliotek standardowych (`math`, `collections`, `itertools`) oraz konstrukcji list comprehension.
 ```
 def solve():
     input_path = "dane.txt"          # Zmień na dane_przyklad.txt podczas weryfikacji
@@ -81,26 +82,218 @@ def solve():
 if __name__ == "__main__":
     solve()
 ```
-1.2. Gotowce Algorytmiczne 
 
+### Kompendium Gotowych Algorytmów w Pythonie (Format Maturalny)
 
+Python jest na maturze najszybszym narzędziem implementacyjnym pod warunkiem, że korzystasz z jego wbudowanych bibliotek standardowych (`math`, `collections`, `itertools`) oraz konstrukcji list comprehension.
+
+---
+
+ Narzędzia Wbudowane (Zamiast pisać własne pętle)
+
+Zanim napiszesz pętlę, sprawdź, czy Python nie ma tego wbudowanego w bibliotece standardowej:
+
+```python
+import math
+from collections import Counter
+
+# 1. NWD i NWW (od Pythona 3.9 wspiera dowolną liczbę argumentów)
+a, b = 120, 45
+nwd = math.gcd(a, b)
+nww = math.lcm(a, b)
+
+## 2. Liczba jedynek w zapisie binarnym (częsty motyw CKE)
+liczba = 255
+ile_jedynek = bin(liczba).count("1")
+
+# 3. Zliczanie częstości elementów / znajdowanie mody
+ciag = ["arbuz", "banan", "arbuz", "jablko", "banan", "arbuz"]
+liczniki = Counter(ciag)
+najczestszy, ile_razy = liczniki.most_common(1)[0]  # ('arbuz', 3)
+```
+
+#### Liczby pierwsze: Test pojedynczy vs Sito Eratostenesa
+```Python
+
+import math
+
+# Szybki test pojedynczej liczby: O(sqrt(N))
+def is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    if n in (2, 3):
+        return True
+    if n % 2 == 0 or n % 3 == 0:
+        return False
+    # Sprawdzanie dzielników w postaci 6k ± 1
+    for d in range(5, math.isqrt(n) + 1, 6):
+        if n % d == 0 or n % (d + 2) == 0:
+            return False
+    return True
+```
+
+#### Sito Eratostenesa dla zakresu do N: O(N log log N)
+```python
+def sieve(limit: int) -> list[bool]:
+    primes = [True] * (limit + 1)
+    primes[0] = primes[1] = False
+    for p in range(2, math.isqrt(limit) + 1):
+        if primes[p]:
+            for multiple in range(p * p, limit + 1, p):
+                primes[multiple] = False
+    return primes
+    # Użycie: is_p = sieve(1000000); if is_p[x]: ...
+```
+#### Rozkład liczby na czynniki pierwsze
+
+Często pojawia się w zadaniach typu: „znajdź liczby mające dokładnie 3 różne czynniki pierwsze”.
+```Python
+
+import math
+
+def prime_factors(n: int) -> list[int]:
+    factors = []
+    # Wyciąganie dwójek
+    while n % 2 == 0:
+        factors.append(2)
+        n //= 2
+    # Wyciąganie nieparzystych
+    d = 3
+    while d * d <= n:
+        while n % d == 0:
+            factors.append(d)
+            n //= d
+        d += 2
+    if n > 1:
+        factors.append(n)
+    return factors
+
+# Liczba unikalnych czynników pierwszych:
+# len(set(prime_factors(liczba)))
+```
+#### Systemy liczbowe i operacje na cyfrach
+```Python
+
+# Suma cyfr liczby
+def digit_sum(n: int) -> int:
+    return sum(int(c) for c in str(abs(n)))
+
+# Zamiana z systemu dziesiętnego na dowolny (podstawa 2..16)
+def dec_to_base(n: int, base: int) -> str:
+    if n == 0:
+        return "0"
+    digits = "0123456789ABCDEF"
+    result = []
+    while n > 0:
+        result.append(digits[n % base])
+        n //= base
+    return "".join(reversed(result))
+
+# Zamiana z DOWOLNEGO systemu na dziesiętny (wbudowane w Pythonie)
+dziesietna = int("1A3F", 16)   # z szesnastkowego
+dziesietna_bin = int("110101", 2) # z binarnego
+dziesietna_8 = int("755", 8)      # z ósemkowego
+```
+#### Algorytmy na napisach (Stringi)
+```Python
+
+# Palindrom (odczyt wprost i wspak taki sam)
+def is_palindrome(s: str) -> bool:
+    return s == s[::-1]
+
+# Anagram (dwa słowa złożone z tych samych liter)
+def is_anagram(s1: str, s2: str) -> bool:
+    return sorted(s1) == sorted(s2)
+    # Alternatywnie dla długich stringów: Counter(s1) == Counter(s2)
+
+# Najdłuższy spójny fragment złożony z tych samych znaków (częsty motyw CKE)
+def max_identical_run(s: str) -> tuple[str, int]:
+    if not s:
+        return ("", 0)
+    best_char, best_len = s[0], 1
+    curr_char, curr_len = s[0], 1
+
+    for c in s[1:]:
+        if c == curr_char:
+            curr_len += 1
+        else:
+            if curr_len > best_len:
+                best_len = curr_len
+                best_char = curr_char
+            curr_char = c
+            curr_len = 1
+
+    if curr_len > best_len:
+        best_len = curr_len
+        best_char = curr_char
+
+    return best_char, best_len
+```
+#### Wyszukiwanie binarne (Wartości i po wyniku)
+
+Zamiast pisać własne, korzystaj z modułu bisect:
+```Python
+
+import bisect
+
+arr = [10, 20, 30, 40, 50]
+
+# Znajdź indeks pierwszego elementu >= 30:
+idx = bisect.bisect_left(arr, 30)  # wynik: 2
+
+# Sprawdzenie czy element istnieje w czasie O(log N):
+def binary_search_exists(sorted_arr: list[int], val: int) -> bool:
+    pos = bisect.bisect_left(sorted_arr, val)
+    return pos < len(sorted_arr) and sorted_arr[pos] == val
+```
+### Maturalny Idiom: Kompletny wzorzec rozwiązania zadania
+
+Typowy format zadania CKE (trzy podpunkty, dane z pliku, wynik do pliku):
+```Python
+
+def solve():
+    with open("dane.txt", "r", encoding="utf-8") as f:
+        # Zakładamy wiersze z pojedynczymi liczbami
+        data = [int(line.strip()) for line in f if line.strip()]
+
+    # --- Zadanie 1 ---
+    ans1 = sum(1 for x in data if is_prime(x))
+
+    # --- Zadanie 2 ---
+    ans2_list = [x for x in data if is_palindrome(str(x))]
+    ans2_max = max(ans2_list) if ans2_list else "BRAK"
+
+    # --- Zadanie 3 ---
+    # np. znalezienie pary o największej różnicy
+    ans3_min = min(data)
+    ans3_max = max(data)
+    ans3_diff = ans3_max - ans3_min
+
+    # --- Zapis wyników pod klucz CKE ---
+    with open("wyniki4.txt", "w", encoding="utf-8") as out:
+        out.write("4.1.\n")
+        out.write(f"Liczba liczb pierwszych: {ans1}\n\n")
+
+        out.write("4.2.\n")
+        out.write(f"Najwiekszy palindrom: {ans2_max}\n\n")
+
+        out.write("4.3.\n")
+        out.write(f"Roznica: {ans3_diff} (min: {ans3_min}, max: {ans3_max})\n")
+
+if __name__ == "__main__":
+    solve()
+```
 
 ## 2. Bazy Danych (SQL / MS Access / Base)
 ### 2.1. Złota procedura importu (Zero błędów)
+Ogląd surowego pliku: Zanim klikniesz „Importuj”, otwórz plik w Notatniku. Sprawdź:
+* Separator kolumn: tabulacja, średnik czy przecinek?
+* Separator dziesiętny: kropka czy przecinek?
+* Pierwszy wiersz: czy zawiera nazwy pól?
 
-    Ogląd surowego pliku: Zanim klikniesz „Importuj”, otwórz plik w Notatniku. Sprawdź:
-
-        Separator kolumn: tabulacja, średnik czy przecinek?
-
-        Separator dziesiętny: kropka czy przecinek?
-
-        Pierwszy wiersz: czy zawiera nazwy pól?
-
-    Kluczowa zasada typów danych:
-
-        Wszelkie identyfikatory, kody pocztowe, telefony i numery PESEL ustawiaj jako Krótki tekst (Text/Varchar). Zaimportowanie ich jako Liczba utnie wiodące zera (np. PESEL 03... zamieni się w 3...).
-
-        Daty: zweryfikuj format (RRRR-MM-DD vs DD.MM.RRRR).
+Kluczowa zasada typów danych:
+* Wszelkie identyfikatory, kody pocztowe, telefony i numery PESEL ustawiaj jako Krótki tekst (Text/Varchar). Zaimportowanie ich jako Liczba utnie wiodące zera (np. PESEL 03... zamieni się w 3...).
+* Daty: zweryfikuj format (RRRR-MM-DD vs DD.MM.RRRR).
 
     Relacje: Zawsze twórz relacje w widoku relacji przed tworzeniem kwerend. Włącz opcję Wymuszaj więzy spójności (Referential Integrity). Jeśli Access zgłasza błąd spójności – w danych występuje rekord potomny bez rodzica (sprawdź typy kluczy).
 
