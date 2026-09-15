@@ -340,6 +340,44 @@ W czystym SQL (podzapytanie uniwersalne):
     )
     ORDER BY Punkty DESC;
 ```
+
+### Na co uważać w dialekcie SQL Accessa? (Dziwactwa silnika ACE/Jet)
+* Nawiasy przy wielu złączeniach: Jeśli łączysz więcej niż dwie tabele, Access wymaga zagnieżdżania złączeń w nawiasach:
+```SQL
+FROM (Klienci 
+      INNER JOIN Zamowienia ON Klienci.IdKlienta = Zamowienia.IdKlienta)
+      INNER JOIN Pozycje ON Zamowienia.IdZamowienia = Pozycje.IdZamowienia
+```
+(Dlatego złączenia wielotabelowe ZAWSZE lepiej wyklikać na siatce — Access sam postawi te nawiasy poprawnie).
+
+* Maski dat: Daty w warunkach SQL Accessa muszą być otoczone znakami hash #:
+```SQL
+WHERE DataUrodzenia >= #2005-01-01#
+```
+* Aliasy i kropki: Access czasami dodaje nawiasy kwadratowe wokół nazw kolumn i tabel (np. `[Klienci].[Nazwisko]`) — nie musisz ich usuwać, w niczym nie przeszkadzają.
+
+### Widok sql
+#### Podzapytania (Subqueries):
+* W kreatorze zagnieżdżenie kwerendy w kwerendzie wymaga tworzenia osobnego obiektu kwerendy pomocniczej.
+* W SQL dopisujesz :
+```SQL
+WHERE Punkty > (SELECT AVG(Punkty) FROM Uczniowie)
+```
+#### Kwerendy na braki (LEFT JOIN ... IS NULL)
+W SQL po prostu zmieniasz INNER JOIN na LEFT JOIN i dopisujesz na końcu WHERE Zamowienia.IdZamowienia IS NULL.
+#### Precyzyjne warunki na agregaty (HAVING)
+W SQL dopisujesz czytelną linijkę:
+```SQL
+HAVING COUNT(*) >= 5 AND AVG(Cena) > 100
+```
+
+#### Wyciąganie czołówki z remisami (TOP N WITH TIES)
+```
+SELECT TOP 3 WITH TIES Imie, Nazwisko, Wynik
+FROM Uczniowie
+ORDER BY Wynik DESC;
+```
+
 ## 3. Arkusz Kalkulacyjny (MS Excel / Calc)
 ###  Bezpieczna Ścieżka Importu (Krok po Kroku)
 
