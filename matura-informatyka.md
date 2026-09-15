@@ -417,5 +417,5 @@ Przykład podziału kolumn:
 * Kolumna A (Krok / Czas): Identyfikator kroku ($t = 0, 1, 2, \dots$)
 * Kolumna B (Stan bazowy): Wartość główna na początku kroku
 * Kolumna C (Przyrost / Zmiana): Wielkość generowana w danym kroku (np. narodziny, odsetki, dopływ)
-* Kolumna D (Ubytek / Strata): Wielkość tracona w danym kroku (np. zgony, raty, odpływ)Kolumna 
-* E (Stan końcowy / Ograniczony): Wartość po uwzględnieniu limitów fizycznych/biznesowych
+* Kolumna D (Ubytek / Strata): Wielkość tracona w danym kroku (np. zgony, raty, odpływ)
+* Kolumna E (Stan końcowy / Ograniczony): Wartość po uwzględnieniu limitów fizycznych/biznesowych
