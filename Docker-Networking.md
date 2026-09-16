@@ -1,4 +1,6 @@
 
+# Docker Networking
+
 Every container has its own network stack and resources isolated in a sandbox. Sandbox
 means isolating the container from the Internet, networks, and other containers by
 default. The sandbox includes Ethernet interfaces, ports, routing tables, and DNS config.

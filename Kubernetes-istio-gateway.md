@@ -1,3 +1,5 @@
+# Kubernetes istio gateway
+
 In real-world scenarios, we need to interact with components outside the Kubernetes cluster. There are many applicable use cases. For example, applications running inside the cluster may interact with a database deployed outside the cluster. Similarly, there can be user applications deployed in the cluster. These applications will need to be accessed from the Internet. 
 
 #### Ingress

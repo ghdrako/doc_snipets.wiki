@@ -1,3 +1,5 @@
+# Postgres Materialized Path hierarchical tree
+
 * https://www.postgresql.org/docs/current/ltree.html
 * https://leonardqmarcq.com/posts/modeling-hierarchical-tree-data
 * https://leonardqmarcq.com/posts/dos-and-donts-of-modeling-hierarchical-trees-in-postgres

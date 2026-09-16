@@ -1,3 +1,5 @@
+# Gpu cuda
+
 * https://damek.github.io/random/basic-facts-about-gpus/
 * https://www.pyspur.dev/blog/introduction_cuda_programming
 * https://m.youtube.com/@GPUMODE

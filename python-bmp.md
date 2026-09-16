@@ -1,3 +1,5 @@
+# Python bmp
+
 ```
 image_file = open(path, "rb")
 # Blindly skip the BMP header.

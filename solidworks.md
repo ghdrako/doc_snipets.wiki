@@ -1,3 +1,5 @@
+# Solidworks
+
 * https://solidmania.com/samodzielna-nauka-solidworks-gdzie-i-jak-sie-uczyc-online/
 * https://solidmania.com/
 * https://www.youtube.com/channel/UCAWeSgV8kNJKn-Kh1o5vrUg

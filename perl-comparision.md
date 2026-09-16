@@ -1,3 +1,5 @@
+# Perl comparision
+
 Numeric  |  String   |      Meaning
 ---      |  ---      |   --- 
 ==       |    eq     |      equal

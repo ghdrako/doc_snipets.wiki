@@ -1,3 +1,5 @@
+# Spec‐driven development SDD
+
 * https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
 Spec-Driven Development to podejście, w którym przed rozpoczęciem pisania kodu tworzy się szczegółową specyfikację (spec), która staje się głównym źródłem prawdy zarówno dla programisty, jak i dla narzędzi AI wspomagających rozwój oprogramowania. Specyfikacja ta jest traktowana jako dokumentacja wyższej jakości, która kieruje procesem tworzenia i utrzymania funkcji w oprogramowaniu.
 

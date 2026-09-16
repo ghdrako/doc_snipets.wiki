@@ -1,3 +1,5 @@
+# Postgres stored procedure pl pgSQL tablice
+
 Zmienne PL/pgSQL i kolumny tabel mogą być tablicami. Tablica — uporządkowany zbiór danych jednego typu.
 
 Podczas deklarowania tablicy należy określić jej nazwę, typ danych elementów, [rozmiar(wymiar)]. Charakterystyczną i bardzo przydatną cechą tablicy jest możliwość bezpośredniego dostępu do jej elementów. Aby odwołać się do elementu tablicy, należy podać nazwę elementu i jego indeks. Elementy tablicy mogą mieć dowolny z wbudowanych typów, a także typy definiowane przez użytkowników, w tym typy tablic.

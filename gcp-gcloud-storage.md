@@ -1,3 +1,5 @@
+# GCP gcloud storage
+
 Listuje pliki i katalogi w głównym katalogu
 ```
 gcloud storage ls gs://my-bucket/

@@ -1,3 +1,5 @@
+# Go interface
+
 Go provides a type called an interface that stores any value that declares a set of methods.
 The implementing value must have declared this set of methods to implement the interface.
 The value may also have other methods besides the set declared in the interface type.

@@ -1,3 +1,5 @@
+# Git odwracanie zmian
+
 * git checkout
 * git restore
 * git reset

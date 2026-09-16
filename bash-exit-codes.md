@@ -1,3 +1,5 @@
+# Bash exit codes
+
 * https://www.linuxjournal.com/content/return-values-bash-functions
 
 #### Strategies for Discovering Exit Codes

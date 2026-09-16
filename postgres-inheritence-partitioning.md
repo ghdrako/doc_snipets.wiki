@@ -1,3 +1,5 @@
+# Postgres inheritence partitioning
+
 The table inheritance for partitioning tables is the old way of table 
 partition, before version 10, where you had to programmatically partition 
 data with functions and triggers. However, this approach requires more 

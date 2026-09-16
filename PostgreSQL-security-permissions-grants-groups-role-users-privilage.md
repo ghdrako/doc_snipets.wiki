@@ -1,3 +1,5 @@
+# PostgreSQL security permissions grants groups role users privilage
+
 * https://www.postgresql.org/docs/current/predefined-roles.html
 *
 * https://wiki.postgresql.org/images/d/d1/Managing_rights_in_postgresql.pdf

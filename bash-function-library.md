@@ -1,3 +1,5 @@
+# Bash function library
+
 Function libraries are external files containing reusable functions, enhancing code organization.
 
 Example library.sh

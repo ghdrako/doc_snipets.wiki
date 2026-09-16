@@ -1,3 +1,5 @@
+# Postgres WAL checkpoint
+
 * [Add custom record to wal](https://www.highgo.ca/2023/11/18/experiencing-wal-redo-in-postgresql/)
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-vacume
 * https://www.depesz.com/2011/07/14/write-ahead-log-understanding-postgresql-conf-checkpoint_segments-checkpoint_timeout-checkpoint_warning/

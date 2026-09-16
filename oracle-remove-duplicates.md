@@ -1,3 +1,5 @@
+# Oracle remove duplicates
+
 ```
 delete
  from   dup_drivers

@@ -1,3 +1,5 @@
+# Ansible slurp
+
 http://www.freekb.net/Article?id=2389
 
 both slurp and fetch and both mention they are intended to get the remote file.

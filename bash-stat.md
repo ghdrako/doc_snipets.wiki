@@ -1,3 +1,5 @@
+# Bash stat
+
 * https://man7.org/linux/man-pages/man1/stat.1.html
 stat takes a lot of format switches, which restrict its output to exactly the information you are looking for.
 ```

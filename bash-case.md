@@ -1,3 +1,5 @@
+# Bash case
+
 ### CASE Statement
 *  https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html
 

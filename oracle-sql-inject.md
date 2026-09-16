@@ -1,3 +1,5 @@
+# Oracle sql inject
+
 ### Bind arguments
 Dynamic SQL using concatenated inputs can substitute the concatenated parameter
 with a placeholder in the dynamic SQL or dynamic PL/SQL. At runtime, the

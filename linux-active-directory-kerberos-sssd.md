@@ -1,3 +1,5 @@
+# Linux active directory kerberos sssd
+
 Uslugi
 * realmd
 * sssd - klent

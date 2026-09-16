@@ -1,3 +1,5 @@
+# Bash script best practice
+
 Shell frameworks:
 * bashing https://github.com/xsc/bashing
 * rerun https://github.com/rerun/rerun

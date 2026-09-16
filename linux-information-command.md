@@ -1,3 +1,5 @@
+# Linux information command
+
 ```
 uname -a
 ```

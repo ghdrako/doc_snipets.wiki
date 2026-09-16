@@ -1,3 +1,5 @@
+# Terraform debuging
+
 **TF_LOG** supports any of the following log levels: **TRACE, DEBUG, INFO, WARN, or ERROR**. By default, the TRACE log level is enabled, which is the recommended one by Terraform because it provides the most detailed logs.
 
 **TF_LOG_PATH** in the environment variable of Terraform and point it to the respective location where you want to save your log file

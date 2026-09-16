@@ -1,3 +1,5 @@
+# Jenkins plugin configuration as code
+
 JCasC is a Jenkins plugin that allows you to store and maintain your Jenkins configuration in a YAML file. 
 
 By default, the YAML file for the CasC configuration is located in $JENKINS_HOME/jenkins.yaml. The location and name of the file being used is displayed on the Configuration as Code UI page. You can specify a different file to view by typing the full pathname into the Path or URL field.

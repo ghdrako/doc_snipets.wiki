@@ -1,3 +1,5 @@
+# Oracle sql trace
+
 SQL Trace to narzędzie diagnostyczne w Oracle Database, które umożliwia śledzenie wykonania zapytań SQL na poziomie sesji. Działa poprzez rejestrowanie szczegółowych informacji o wykonaniu zapytań, takich jak:
 * Czas wykonania zapytań.
 * Ilość operacji wejścia/wyjścia (I/O).

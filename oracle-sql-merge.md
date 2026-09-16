@@ -1,3 +1,5 @@
+# Oracle sql merge
+
 * https://www.oratable.com/oracle-merge-command-for-upsert/
 * https://livesql.oracle.com/apex/livesql/file/tutorial_GVBHHMXHYM0G0BL32U7BSIY5U.html
 

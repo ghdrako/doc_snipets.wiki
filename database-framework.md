@@ -1,3 +1,5 @@
+# Database framework
+
 ## 1. Warstwa parsera i planera zapytań (SQL Frontend)
 
 * **sqlparser-rs (Rust):** Uniwersalny parser SQL generujący ścisłe drzewo składniowe (AST). Wspiera dialekty m.in. PostgreSQL, MySQL, DuckDB, Snowflake oraz ANSI SQL.

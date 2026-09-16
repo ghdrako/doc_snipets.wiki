@@ -1,3 +1,5 @@
+# Telefon smartphone
+
 #### OnePlus 
 sam numer - flagowce; seria OnePlus Nord (Nord, Nord CE, Nord Lite) oraz czasami wersje „R” czy „12R”, które oferują częściowo flagowe cechy, ale z pewnymi kompromisami.
 * oneplus op12 - ponizej 2tys

@@ -1,3 +1,5 @@
+# Postgres sequence
+
 ### sequence postgres
 
 * Sequences are not transactional in the sense of “roll back increments” – if you call `nextval` and then roll back, that value is lost forever. 

@@ -1,3 +1,5 @@
+# Postgres statistics table
+
 Postgres gathers statistics on tables when you run ANALYZE or when autovacuum runs automatically.
 
 Postgres provides the `pg_stats` view, which shows a user-friendly version of the `pg_statistics` table. The `pg_statistics` table is optimized for disk space and isn’t easy for users to look at directly.

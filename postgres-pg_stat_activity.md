@@ -1,3 +1,5 @@
+# Postgres pg stat activity
+
 * https://www.depesz.com/2022/07/05/understanding-pg_stat_activity/
 
 [pg_stat_activity](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW) is system view that shows what is currently happening in the DB. pg_stat_activity contains information about all databases. Not only the one that you're connected to.

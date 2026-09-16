@@ -1,3 +1,5 @@
+# Oracle plsql EXECUTE IMMEDIATE
+
 ```
 DECLARE
   sql_stmt VARCHAR2(100);

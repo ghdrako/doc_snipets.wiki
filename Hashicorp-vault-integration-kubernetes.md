@@ -1,3 +1,5 @@
+# Hashicorp vault integration kubernetes
+
 * https://craftech.io/blog/manage-your-kubernetes-secrets-with-hashicorp-vault/
 * https://external-secrets.io/v0.5.7/provider-hashicorp-vault/
 * https://www.kubecost.com/kubernetes-devops-tools/kubernetes-external-secrets/

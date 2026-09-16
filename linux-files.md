@@ -1,3 +1,5 @@
+# Linux files
+
 File types
 * Regular file: This is the most common file type, containing text or binary data. `-rw-r--r-- 1 dave dave 210 Jan 04 09:30 main.c`
 * Directory: Directories are special files that are used to organize other files and directories. `drwxr-xr-x 5 root root 4096 Jan 04 09:21 /etc`

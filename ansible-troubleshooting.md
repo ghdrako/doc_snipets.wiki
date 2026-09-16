@@ -1,3 +1,5 @@
+# Ansible troubleshooting
+
 * Use the debug module: 
 When writing your playbooks, use Ansible’s debug module to display variables, messages, or task output, helping you identify issues in your code.
 ```

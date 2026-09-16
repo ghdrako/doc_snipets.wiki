@@ -1,3 +1,5 @@
+# Python json
+
 JSON data is structured as JSON objects in the form of key-value pairs scoped by a pair of curly braces, such as ``{"title": "Laundry", "desc": "Wash clothes", "urgency": 3}``. JSON objects require their keys to be only strings, and this require-ment allows the standard communication between different systems. The values include strings and integers, but JSON supports other data types, including Boolean, arrays (like list in Python), and objects.
 
 **JSON strings must be enclosed only in double quotes.**

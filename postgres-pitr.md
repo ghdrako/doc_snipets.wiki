@@ -1,3 +1,5 @@
+# Postgres PITR
+
 1. Przygotowanie: konfiguracja ciągłej archiwizacji WAL
 
 W pliku postgresql.conf ustaw:

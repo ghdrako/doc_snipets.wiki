@@ -1,3 +1,5 @@
+# GCP Data Lost Prevention DLP
+
 Removing **Personal Identifiable Information (PII)** is also a concern within the industry.
 Cloud DLP provides us with a powerful data and de-identification platform. DLP uses
 information types, also known as infoTypes, to define what is scanned for. These infoTypes

@@ -1,3 +1,5 @@
+# Bash tr
+
 ```
 tr flags [SET1] [SET2] # characters in SET1 are translated to characters in SET2.
 ```

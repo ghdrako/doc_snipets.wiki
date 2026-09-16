@@ -1,3 +1,5 @@
+# GCP gcs gsutil
+
 Uwaga!!! weryfikacja jak nie dziala typu Anonymous caller ...
 ```
 gcloud auth login

@@ -1,3 +1,5 @@
+# Sql lateral join
+
 * https://jonmce.medium.com/what-the-heck-is-a-lateral-join-anyway-4c3345b94a63
 * https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
 * https://sqlfordevs.com/for-each-loop-lateral-join

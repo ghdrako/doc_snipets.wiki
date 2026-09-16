@@ -1,4 +1,6 @@
 
+# Postgres pg admin
+
 Show dashboard
 * Try File - Preferences - Dashboard within PGAdmin. See if toggling those options will bring it back.
 * If not, then providing you do not have any customised layout, try File - Reset Layout.

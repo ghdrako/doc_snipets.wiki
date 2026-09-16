@@ -1,3 +1,5 @@
+# Terraform variables and locals
+
 * https://build5nines.com/use-terraform-input-variables-to-parameterize-infrastructure-deployments/
 
 ### Using variables

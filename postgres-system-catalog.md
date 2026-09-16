@@ -1,3 +1,5 @@
+# Postgres system catalog
+
 ```
 select * from information_schema.tables where table_schema ('information_schema', 'pg_catalog')
 ```

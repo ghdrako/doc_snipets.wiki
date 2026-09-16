@@ -1,3 +1,5 @@
+# Postgres fast count
+
 * https://www.citusdata.com/blog/2016/10/12/count-performance/
 ```
 ANALYZE  users;    -- Ensure stats are fresh

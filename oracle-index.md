@@ -1,3 +1,5 @@
+# Oracle index
+
 ```
 select * from user_indexes where table_name='PTLF_EPS'
 select * from user_indexes where  status='INVALID'

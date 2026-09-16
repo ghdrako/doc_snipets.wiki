@@ -1,3 +1,5 @@
+# Sql server mcps sqlserver
+
 cmd Win + R → services.msc
 ```
 services.msc

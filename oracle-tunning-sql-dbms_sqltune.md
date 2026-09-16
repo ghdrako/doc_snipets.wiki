@@ -1,3 +1,5 @@
+# Oracle tunning sql dbms sqltune
+
 ```
 $cat tuning_task_awr.sql
 SET SERVEROUTPUT ON

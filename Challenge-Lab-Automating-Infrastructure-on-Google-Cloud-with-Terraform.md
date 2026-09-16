@@ -1,3 +1,5 @@
+# Challenge Lab Automating Infrastructure on Google Cloud with Terraform
+
 ### Task 1. Create the configuration files
 1. In Cloud Shell, create your Terraform configuration files and a directory structure that resembles the following:
 ```

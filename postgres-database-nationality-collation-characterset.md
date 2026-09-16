@@ -1,3 +1,5 @@
+# Postgres database nationality collation characterset
+
 * https://learnsql.com/blog/collations-in-postgresql/
 * http://peter.eisentraut.org/blog/2022/09/26/icu-features-in-postgresql-15
 * https://www.postgresql.org/docs/current/collation.html

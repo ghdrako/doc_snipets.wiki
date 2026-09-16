@@ -1,3 +1,5 @@
+# Postgres logica replication ddl
+
 * wiki https://wiki.postgresql.org/wiki/Logical_replication_of_DDLs
 * pgsql-hackers thread - [Support logical replication of DDLs](https://www.postgresql.org/message-id/flat/CAAD30U%2BpVmfKwUKy8cbZOnUXyguJ-uBNejwD75Kyo%3DOjdQGJ9g%40mail.gmail.com)
 * pgsql-hackers thread - [Deparsing utility commands](https://www.postgresql.org/message-id/flat/20150215044814.GL3391%40alvh.no-ip.org)

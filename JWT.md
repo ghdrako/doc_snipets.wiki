@@ -1,3 +1,5 @@
+# JWT
+
 debuger  https://jwt.io/  
 
 JSON Web Token (JWT) defines a container to transport data between interested parties.There are multiple applications of JWT. The OpenID Connect is one of them. In OpenID Connect the id_token is represented as a JWT. Both in securing APIs and Microservices, the JWT is used as a way to propagate and verify end-user identity.

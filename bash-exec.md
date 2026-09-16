@@ -1,3 +1,5 @@
+# Bash exec
+
 The exec command in Bash is used to replace the current shell process
 with a new process. Instead of starting a new process and keeping the
 old one running, exec replaces the shell entirely. This can be useful for

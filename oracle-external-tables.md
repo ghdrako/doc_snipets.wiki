@@ -1,3 +1,5 @@
+# Oracle external tables
+
 ```
  create or replace directory f1db_csv
  as '/media/sf_Ergast_F1/f1db_csv'

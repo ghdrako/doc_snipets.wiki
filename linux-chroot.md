@@ -1,3 +1,5 @@
+# Linux chroot
+
 * https://akashrajpurohit.com/blog/how-to-create-a-restricted-environment-with-the-linux-chroot-command/
 
 The chroot command in Linux allows you to create a restricted environment within the existing file system. This restricted environment is commonly referred to as a chroot jail and can be useful in a variety of situations where you need to isolate a process or group of processes from the rest of the system.

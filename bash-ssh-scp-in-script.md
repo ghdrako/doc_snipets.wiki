@@ -1,3 +1,5 @@
+# Bash ssh scp in script
+
 ```
  #!/bin/bash
  echo "Starting deployment process..."

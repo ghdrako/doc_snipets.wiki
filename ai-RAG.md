@@ -1,3 +1,5 @@
+# Ai RAG
+
 RAG architecture:
 * feature pipeline
   * Cleaning

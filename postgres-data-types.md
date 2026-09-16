@@ -1,3 +1,5 @@
+# Postgres data types
+
 * https://www.postgresql.org/docs/current/datatype.html
 * https://tableplus.com/blog/2018/06/postgresql-data-types.html
 * http://www.cheat-sheets.org/saved-copy/postgresql-cheat-sheet.pdf

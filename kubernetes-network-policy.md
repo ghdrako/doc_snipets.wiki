@@ -1,3 +1,5 @@
+# Kubernetes network policy
+
 * https://github.com/ahmetb/kubernetes-network-policy-recipes
 * https://docs.tigera.io/calico/latest/network-policy/get-started/kubernetes-policy/kubernetes-network-policy
 * https://snyk.io/blog/kubernetes-network-policy-best-practices/

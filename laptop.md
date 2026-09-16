@@ -1,3 +1,5 @@
+# Laptop
+
 * https://www.cpubenchmark.net/laptop.html
 * https://www.cpubenchmark.net/cpu.php?cpu=AMD+Ryzen+5+7430U&id=5991
 

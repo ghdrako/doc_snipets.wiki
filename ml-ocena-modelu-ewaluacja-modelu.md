@@ -1,3 +1,5 @@
+# Ml ocena modelu ewaluacja modelu
+
 #### Podział danych
 Strategie podziału  na dane uczace/testowe:
 * wydzielenie (ang. holdout) 

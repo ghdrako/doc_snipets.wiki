@@ -1,3 +1,5 @@
+# GCP MIG templates
+
 * https://cloud.google.com/compute/docs/instance-templates/create-instance-templates#gcloud
 
 ```

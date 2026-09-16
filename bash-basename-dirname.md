@@ -1,3 +1,5 @@
+# Bash basename dirname
+
 ```
 $ x=/tmp/a.b.c
 $ basename $x

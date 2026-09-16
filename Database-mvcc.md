@@ -1,3 +1,5 @@
+# Database MVCC
+
 MVCC to akronim od MultiVersion Concurrency Control (kontrola współbieżności wielu wersji). Zasada polega na ułatwieniu współbieżnego dostępu do bazy danych wielu użytkownikom (sesjom) poprzez stałe posiadanie kilku różnych wersji tego samego rekordu. Każda sesja może pracować jednocześnie na wersji, która ma zastosowanie w jej kontekście (nazywa się to „migawką”). Na przykład, transakcja modyfikująca rekord utworzy nową wersję tego rekordu. Rekord ten nie może być jednak widoczny dla innych transakcji, dopóki modyfikacja nie zostanie zatwierdzona w bazie danych. Inne transakcje zobaczą zatem starą wersję tego rekordu. Termin techniczny to „spójny odczyt”. Należy pamiętać, że szczegółowość modyfikacji odpowiada rekordowi (lub wierszowi) tabeli. Modyfikacja pola (kolumny) jest równoważna modyfikacji wiersza. Dwie transakcje nie mogą modyfikować dwóch różnych pól tego samego rekordu bez powodowania konfliktu, a blokady zawsze dotyczą całych wierszy.
 
 #### Inne rozwiazania

@@ -1,3 +1,5 @@
+# Bash array list
+
 Array: An array is a numbered list of strings: It maps integers to strings. 
 ```
 $ files=(~/*.jpg); cp "${files[@]}" /backups/

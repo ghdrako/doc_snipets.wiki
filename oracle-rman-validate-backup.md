@@ -1,3 +1,5 @@
+# Oracle RMAN validate backup
+
 RMAN is completely capable of validating that your backups as well as your existing Oracle database are free of any possible logical or physical block corruption.
 
 To validate your database’s control files, all datafiles, and SPFILE (if one exists), use the following command in RMAN:

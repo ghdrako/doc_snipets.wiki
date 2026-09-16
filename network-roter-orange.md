@@ -1,3 +1,5 @@
+# Network roter orange
+
 Adres zewnętrzny(publiczny) IPv4, który się zmienia co 24h znajdziesz:
 
 1. logujesz się do Funboxa adres domyślny:192.168.1.1

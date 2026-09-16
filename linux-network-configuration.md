@@ -1,3 +1,5 @@
+# Linux network configuration
+
 ### Configuration example
 CentOS server with 3 network interfaces: server1's ens33 network interface is going to be an external network 
 interface, while network interfaces ens37, ens38, and ens39 are going to be internal network interfaces.

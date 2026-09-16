@@ -1,3 +1,5 @@
+# Linux acl
+
 ACL (Access Control Lists) nie są dostępne we wszystkich dystrybucjach Linuksa w sposób domyślny. Wspierane przez ext3, ext4 
 XFS, Btrfs,ZFS. Niektóre starsze lub bardziej ograniczone systemy plików, np. FAT32 czy exFAT, nie obsługują ACL.
 

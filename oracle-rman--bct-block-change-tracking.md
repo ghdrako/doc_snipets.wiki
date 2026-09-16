@@ -1,3 +1,5 @@
+# Oracle RMAN bct block change tracking
+
 Oracle offers faster incremental backups through its BCT feature. When BCT is enabled, each modified data block is recorded in a binary file outside the database. RMAN refers to the file to identify the data blocks that are candidates for incremental backups, which improves the overall time required for incremental
 backup.
 ### Enable BTC

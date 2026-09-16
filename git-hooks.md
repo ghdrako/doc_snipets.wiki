@@ -1,3 +1,5 @@
+# Git hooks
+
 ### Hooks
 * Client side - triggered by operations such as committing and merging
 * Server side - run on network operations such as receiving pushed commits

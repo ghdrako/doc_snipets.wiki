@@ -1,3 +1,5 @@
+# Network bash lsof
+
 * https://man7.org/linux/man-pages/man8/lsof.8.html
 
 lsof - lists open files (kernel-level functionality), but it's also capable of determining which processes are using those opened files. Keep 

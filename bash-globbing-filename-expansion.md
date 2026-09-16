@@ -1,3 +1,5 @@
+# Bash globbing filename expansion
+
 * https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html
 * http://tldp.org/LDP/abs/html/patterns.html
 * https://www.gnu.org/software/bash/manual/html_node/Brace-Expansion.html

@@ -1,3 +1,5 @@
+# Postgres backup recovery Point‐In‐Time‐Recovery PITR
+
 To do a PITR , you need a full backup and WALs generated to the point of recovery you want. 
 You just have to copy all your archives to some location and create a `recovery.conf` file 
 in a restored data directory location.

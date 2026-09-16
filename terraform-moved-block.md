@@ -1,3 +1,5 @@
+# Terraform moved block
+
 * https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
 * https://developer.hashicorp.com/terraform/tutorials/configuration-language/move-config
 * https://tanmay-bhat.github.io/posts/how-to-move-a-terraform-resource-into-a-module-using-moved-block/

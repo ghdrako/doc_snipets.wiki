@@ -1,3 +1,5 @@
+# Bash script input file stream
+
 ### Reading Input from Files:
 Bash scripts can read data from files using commands like `cat, read, or <`.
 *  Example using ``cat``:

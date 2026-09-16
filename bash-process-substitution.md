@@ -1,3 +1,5 @@
+# Bash process substitution
+
 * https://mywiki.wooledge.org/BashGuide/InputAndOutput
 
 Treat process output as a file so we dont't need use temp files

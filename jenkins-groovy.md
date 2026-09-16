@@ -1,3 +1,5 @@
+# Jenkins groovy
+
 * https://www.eficode.com/blog/jenkins-groovy-tutorial
 * https://jenkinsci.github.io/job-dsl-plugin/#plugin/groovy
 * https://gist.github.com/mubbashir/484903fda934aeea9f30

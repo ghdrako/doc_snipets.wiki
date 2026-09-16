@@ -1,3 +1,5 @@
+# Card payment systems
+
 * https://www.hps-worldwide.com/blog/2023-spark-matrix-card-management-systems-quadrant-knowledge-solutions
 * https://tautology.town/2026/06/01/card-networks.html
 Visa/Mastercard są przede wszystkim siecią i zestawem reguł, które pozwalają połączyć:

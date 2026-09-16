@@ -1,3 +1,5 @@
+# Db2 binding package
+
 ```
 su - db2inst
 db2 "connect to duc7vt user xyz"

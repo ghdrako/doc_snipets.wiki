@@ -1,3 +1,5 @@
+# Kubernetes node affinity inter‐Pod affinity
+
 * https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 * https://www.densify.com/kubernetes-autoscaling/kubernetes-affinity/
 * https://kubernetes.io/docs/reference/labels-annotations-taints/

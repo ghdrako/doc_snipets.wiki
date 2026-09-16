@@ -1,3 +1,5 @@
+# Sql grouping set
+
 CUBE, ROLLUP, and GROUPING SETS
 #### ROLLUP
 The ROLLUP keyword will inject an additional line, which will contain the overall average.

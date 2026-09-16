@@ -1,3 +1,5 @@
+# Postgres tables
+
 ```
 create table tab(id int);
 create unlogged table unlog(id int);

@@ -1,3 +1,5 @@
+# Python modules
+
 ```
 import sys
 ss.path   - wyswietla liste sciezek gdzie python szuka pakitow. Ma pierwszym miejscu jest biezacy katalog.

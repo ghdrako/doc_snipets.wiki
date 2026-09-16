@@ -1,3 +1,5 @@
+# Bash error handling
+
 #### Exit Codes
 Exit codes are numeric values returned by commands or scripts upon completion.
 * Convention: A zero exit code indicates success, while non-zero values denote errors

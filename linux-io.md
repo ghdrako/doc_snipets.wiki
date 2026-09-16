@@ -1,3 +1,5 @@
+# Linux io
+
 #### Synchroniczne - przenoszenie miedzy cache jadra a cache user space
 <img width="1321" height="648" alt="obraz" src="https://github.com/user-attachments/assets/597cdc40-19d7-4bc8-a155-eeaceacf10f0" />
 <img width="1212" height="757" alt="obraz" src="https://github.com/user-attachments/assets/eb5696f9-7094-4bf8-834c-a9b057f3eb6f" />

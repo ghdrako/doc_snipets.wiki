@@ -1,3 +1,5 @@
+# Postgres extension pg checksums
+
 #### pg_checksum (Postgres 12+)
 * https://www.crunchydata.com/blog/fun-with-pg_checksums
 * https://www.postgresql.org/docs/current/app-pgchecksums.html

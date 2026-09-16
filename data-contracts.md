@@ -1,3 +1,5 @@
+# Data contracts
+
 Data contracts shift the data quality paradigm from reactive to proactive. By
 specifying up front what the data will look like (schema, types, and so on), how
 often it will be updated, and what quality standards it must meet, you prevent

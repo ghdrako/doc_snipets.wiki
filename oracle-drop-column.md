@@ -1,3 +1,5 @@
+# Oracle drop column
+
 ```
 ALTER TABLE JOBS_TEMP SET UNUSED (DUMMY1, DUMMY2)
 

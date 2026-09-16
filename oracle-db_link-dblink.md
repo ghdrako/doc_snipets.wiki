@@ -1,4 +1,6 @@
 
+# Oracle db link dblink
+
 #### Link types
 * Private database link - belongs to a specific schema of a database. Only the owner of a private database link can use it.
 * Public database link - all users in the database can use it.

@@ -1,3 +1,5 @@
+# Kubernetes endpoint
+
 n endpoint is a resource that gets the **IP addresses** of one or more pods dynamically assigned to it, along with a **port**. An endpoint can be viewed using kubectl get endpoints.
 ```
 $ kubectl get endpoints

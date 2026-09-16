@@ -1,3 +1,5 @@
+# Python map flatmap
+
 there's no built-in flat_map function
 
 ```

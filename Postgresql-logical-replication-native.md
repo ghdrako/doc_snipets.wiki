@@ -1,3 +1,5 @@
+# Postgresql logical replication native
+
 * https://www.postgresql.fastware.com/blog/inside-logical-replication-in-postgresql
 * https://www.postgresql.fastware.com/blog/logical-replication-tablesync-workers
 ----------------

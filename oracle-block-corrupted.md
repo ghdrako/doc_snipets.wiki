@@ -1,3 +1,5 @@
+# Oracle block corrupted
+
 V$DATABASE_BLOCK_CORRUPTION
 
 Oracle automatycznie wykrywa uszkodzone bloki i zapisuje je w widoku V$DATABASE_BLOCK_CORRUPTION.

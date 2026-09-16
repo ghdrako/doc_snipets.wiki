@@ -1,3 +1,5 @@
+# Database SELECT FOR UPDATE SKIP LOCKED
+
 Klauzula ta jest używana w bazach danych (np. PostgreSQL, MySQL, Oracle) podczas operacji współbieżnych. Standardowe zapytanie SELECT ... FOR UPDATE blokuje wiersze do momentu zakończenia transakcji, co oznacza, że inne procesy muszą czekać w kolejce. Dodanie modyfikatora SKIP LOCKED sprawia, że baza danych pomija wiersze, które są obecnie zablokowane przez inne transakcje, i zwraca tylko te, które są natychmiast dostępne.
 
 W systemie kolejkowym działa to w następujący sposób:

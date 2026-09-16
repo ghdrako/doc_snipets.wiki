@@ -1,3 +1,5 @@
+# Bash executable shc bashc
+
 #### Shell Script Compiler (shc)
 shc is a utility that compiles shell scripts into C executables.
 *  Usage: Run `shc -f script.sh` to compile script.sh into an executable binary named script.

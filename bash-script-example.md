@@ -1,3 +1,5 @@
+# Bash script example
+
 ### Disk usage monitoring
 ```
 #!/bin/bash

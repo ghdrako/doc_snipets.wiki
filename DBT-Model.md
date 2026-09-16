@@ -1,3 +1,5 @@
+# DBT Model
+
 In dbt, models are a fundamental concept. A model, in this context, is a file composed of a
 SQL statement that processes data, applies transformations, and yields a resulting dataset.
 

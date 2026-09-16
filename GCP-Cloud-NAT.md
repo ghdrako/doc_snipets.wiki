@@ -1,4 +1,6 @@
 
+# GCP Cloud NAT
+
 NAT allows us to hide the original IP address of our VM when communicating with external networks. In the case of GCP, it allows
 VMs with internal addresses to access the internet.
 

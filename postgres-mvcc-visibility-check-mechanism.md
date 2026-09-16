@@ -1,3 +1,5 @@
+# Postgres MVCC visibility check mechanism
+
 * https://www.postgresql.org/docs/current/ddl-system-columns.html
 * https://www.postgresql.org/docs/current/transaction-iso.html
 * https://www.highgo.ca/2024/04/19/a-deeper-look-inside-postgresql-visibility-check-mechanism/

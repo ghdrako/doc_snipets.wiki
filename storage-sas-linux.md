@@ -1,3 +1,5 @@
+# Storage sas linux
+
 #### LUN – Logical Unit Number
 LUN to logiczna jednostka przestrzeni dyskowej, którą system widzi jako jeden dysk. W praktyce:  
 * fizyczny dysk (albo macierz) może być podzielony na wiele LUN-ów,

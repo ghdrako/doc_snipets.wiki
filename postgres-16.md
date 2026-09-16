@@ -1,3 +1,5 @@
+# Postgres 16
+
 * https://www.postgresql.org/docs/16/release-16.html
 * https://www.postgresql.fastware.com/blog/discussing-postgresql-what-changes-in-version-16
 * https://www.highgo.ca/2023/12/18/new-in-postgresql-16-bi-directional-logical-replication/

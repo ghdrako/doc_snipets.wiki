@@ -1,3 +1,5 @@
+# Bash diff
+
 ```
 diff -y file1 file2  # show difference side by side
 

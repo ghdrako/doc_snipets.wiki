@@ -1,3 +1,5 @@
+# Bash time
+
 * https://www.cyberciti.biz/faq/unix-linux-time-command-examples-usage-syntax/
 * https://github.com/ghdrako/doc_snipets/wiki/bash-date
 * https://www.baeldung.com/linux/bash-calculate-time-elapsed

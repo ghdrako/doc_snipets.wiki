@@ -1,3 +1,5 @@
+# Bash functions
+
 * https://www.gnu.org/software/bash/manual/bash.html#Shell-Functions
 * https://www.linuxjournal.com/content/return-values-bash-functions
 * https://www.tldp.org/LDP/abs/html/functions.html

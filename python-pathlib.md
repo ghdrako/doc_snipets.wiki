@@ -1,3 +1,5 @@
+# Python pathlib
+
 The pathlib module allows for an enhanced representation of filesystem
 paths using appropriate classes, primarily Path, which simplifies
 operations through a clear, object-oriented mechanism. pathlib handles

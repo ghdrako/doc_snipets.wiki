@@ -1,3 +1,5 @@
+# Oracle parameters pfile spfile
+
 Default location
 ```
 $ORACLE_HOME/dbs

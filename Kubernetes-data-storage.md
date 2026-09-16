@@ -1,3 +1,5 @@
+# Kubernetes data storage
+
 ### Pods and Volumes
 While a pod can contain multiple containers, the best practice is for a pod to contain a single application container, along with optional additional helper containers, as shown in the figure. These helper containers might include init containers that run prior to the main application container in order to perform configuration tasks, or sidecar containers that run alongside the main application container to provide helper services such as observability or management.
 

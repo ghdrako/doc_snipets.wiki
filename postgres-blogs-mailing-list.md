@@ -1,3 +1,5 @@
+# Postgres blogs mailing list
+
 * https://planet.postgresql.org/
 * https://www.youtube.com/PostgresTV
 * https://momjian.us/main/presentations/performance.html

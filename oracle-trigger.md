@@ -1,3 +1,5 @@
+# Oracle trigger
+
 ```
 ALTER TRIGGER trigger_name DISABLE;
 ALTER TRIGGER trigger_name ENABLE;

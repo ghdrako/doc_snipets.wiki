@@ -1,3 +1,5 @@
+# Active Directory ADFS AD
+
 * [uid](https://technet.microsoft.com/en-us/library/security/ms680508.aspx) is a multi-value attribute. It's also not enforced as unique, so it's not appropriate as a unique identifier, unless you check for uniqueness before you set it. But that's your responsibility to maintain.
 
 It is also not indexed, so it will be a little slower to search for an account by uid.

@@ -1,3 +1,5 @@
+# Python f string
+
 ```
 task_f = f"Name: {name}; Urgency Level: {urgency}"
 assert task == task_f == "Name: Homework; Urgency Level: 5"

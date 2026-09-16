@@ -1,3 +1,5 @@
+# Ml decision tree
+
 #### Compared to other models, decision trees have many advantages:
 * Features may be numeric or categorical: Samples can be split using either numerical features (by splitting a range) or categorical ones without us having to encode either.
 * Reduced need for data preparation: Decision splits are not sensitive to data ranges or size. Many other models (for example, neural networks) require data to be normalized to unit ranges.

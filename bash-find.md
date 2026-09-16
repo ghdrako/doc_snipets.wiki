@@ -1,3 +1,5 @@
+# Bash find
+
 #### find w sluzbie  oracle
 ```
 find . -name "log_*xml" ! -newer log_1873.xml                   # pasuje do wzorca log_*xml, i które są starsze lub równe wiekiem (czyli nie nowsze) niż plik log_1873.xml

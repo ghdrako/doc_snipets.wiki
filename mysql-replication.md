@@ -1,3 +1,5 @@
+# Mysql replication
+
 MySQL supports several types of replications
 * `Asynchronous replication` - where the primary
 logs events (changes) to its binary log, and the replicas read this log

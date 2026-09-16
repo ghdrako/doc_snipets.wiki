@@ -1,3 +1,5 @@
+# Oracle create user
+
 ##### Utworzenie user-a
 ```
 CREATE USER nowy_user IDENTIFIED BY MocneHaslo123

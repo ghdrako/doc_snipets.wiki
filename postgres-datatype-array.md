@@ -1,3 +1,5 @@
+# Postgres datatype array
+
 ### Array type
 * https://www.postgresql.org/docs/devel/arrays.html
 * https://www.w3resource.com/PostgreSQL/postgresql-array-operators-and-functions.php

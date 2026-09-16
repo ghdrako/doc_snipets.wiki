@@ -1,3 +1,5 @@
+# Oracle RMAN recovery
+
 Most common recovery scenarios
 * Incomplete recovery of an entire database
 * Complete database recovery with zero data loss

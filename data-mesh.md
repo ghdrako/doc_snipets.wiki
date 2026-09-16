@@ -1,3 +1,5 @@
+# Data mesh
+
 * https://www.datamesh-architecture.com/
 
 Data mesh is an approach, to organizing data architecture (and data

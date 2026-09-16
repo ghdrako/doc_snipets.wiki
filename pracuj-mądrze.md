@@ -1,4 +1,6 @@
 
+# Pracuj mądrze
+
 Koncentracja
 * https://www.bing.com/search?q=Focusmate&cvid=618e4becfd56487cbaa15c0ee54eb72b&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQABhAMgYIAhAAGEAyBggDEAAYQDIGCAQQABhAMgYIBRAAGEAyBggGEAAYQDIGCAcQABhAMgYICBAAGEAyCAgJEOkHGPxV0gEIMjg2N2owajGoAgiwAgE&FORM=ANAB01&PC=U531
 

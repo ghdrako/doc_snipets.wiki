@@ -1,3 +1,5 @@
+# Postgres ddl table
+
 * Rename table 
 ```
 ALTER TABLE suppliers RENAME TO product_suppliers;

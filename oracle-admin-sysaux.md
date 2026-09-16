@@ -1,3 +1,5 @@
+# Oracle admin sysaux
+
 Oracle Database 10g Oracle introduced the SYSAUX tablespace.
 
 #### Size prediction for the SYSAUX tablespace - `utlsyxsz.sql`

@@ -1,3 +1,5 @@
+# Postgres extension pg buffercache
+
 ```
 create extension pg_buffercache ;
 \d pg_buffercache

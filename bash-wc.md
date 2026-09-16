@@ -1,3 +1,5 @@
+# Bash wc
+
 ```
 $ wc file1 file2 file3
 ```

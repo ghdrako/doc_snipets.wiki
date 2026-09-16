@@ -1,3 +1,5 @@
+# Postgres extension citus
+
 * https://github.com/citusdata/citus
 * https://www.postgresql.org/about/news/announcing-citus-111-open-source-release-2511/
 * https://www.citusdata.com/blog/2023/08/04/understanding-partitioning-and-sharding-in-postgres-and-citus

@@ -1,3 +1,5 @@
+# Linux ubuntu
+
 [amd64v3 now available in Ubuntu 25.10](https://discourse.ubuntu.com/t/introducing-architecture-variants-amd64v3-now-available-in-ubuntu-25-10/71312)
 
 jak włączyć: jeśli twój procesor obsługuje x86-64-v3 możesz dodać linię APT::Architecture-Variants "amd64v3"; w pliku /etc/apt/apt.conf.d/99enable-amd64v3, potem apt update i apt upgrade.

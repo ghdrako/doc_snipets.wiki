@@ -1,3 +1,5 @@
+# Linux profiler perf
+
 * https://www.brendangregg.com/perf.html
 * https://www.ibm.com/docs/en/linux-on-systems?topic=performance-getting-started-perf-command
 * https://phoenixnap.com/kb/linux-perf

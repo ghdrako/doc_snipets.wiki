@@ -1,4 +1,6 @@
 
+# Oracle sqldeveloper hints
+
 w sqldeveloper uruchomic zapytanie jako **Run Script (F5)**
 * use Run Script (F5)
 * work in SQLcli

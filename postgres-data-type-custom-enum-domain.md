@@ -1,3 +1,5 @@
+# Postgres data type custom enum domain
+
 #### SQL structure types
 ```
 CREATE TYPE serveur AS ( 

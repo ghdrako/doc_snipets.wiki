@@ -1,3 +1,5 @@
+# DORA
+
 #### DORA (Digital Operational Resilience Act)
 
 Rozporządzenie DORA (Digital Operational Resilience Act) to nowe unijne przepisy mające na celu zwiększenie odporności cyfrowej sektora finansowego. Weszło w życie w 2022 roku, a organizacje finansowe muszą wdrożyć pełną zgodność do końca 2024 roku. Obejmuje banki, ubezpieczycieli, fundusze inwestycyjne oraz inne instytucje finansowe.

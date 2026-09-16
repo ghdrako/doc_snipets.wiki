@@ -1,3 +1,5 @@
+# Ml drzewa decyzyjne
+
 Model drzew decyzyjnych to efektywny kwalifikator, który wykorzystuje strukturę drzewa do modelowania relacji pomiędzy cechami a potencjalnymi wynikami. 
 
 Drzewa decyzyjne buduje sie z wykorzystaniem heurystycznej techniki zwanej partycjonowaniem rekurencyjnym. Podejście to często okresla sie mianem "dziel i zwyciezaj", poniewaz dane sa dzielone na podzbiory, któłre nastepnie wielokrotnie dzieli sie na jeszcze mniejsze i tak dalej, az proces zatrzymije sie kierdy algorytm ustali, ze dane w podzbiorach sa wystarczajaco homogeniczne albo zostanie spełniony jakis inny warunek konca.

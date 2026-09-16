@@ -1,3 +1,5 @@
+# Sql window function QUALIFY
+
 #### window functions
 * https://www.postgresql.org/docs/current/functions-window.html
 ```

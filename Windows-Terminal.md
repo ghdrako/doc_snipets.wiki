@@ -1,3 +1,5 @@
+# Windows Terminal
+
 Windows + number   - keyboard shortcut to open pined program (in example windows+6 in my actual configuration)
 
 sHORTCUT KEYS | ACTION 	 

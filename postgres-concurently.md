@@ -1,3 +1,5 @@
+# Postgres concurently
+
 CONCURENTLY keyword make operation safe for running system
 * Adding index
 * Dropping index

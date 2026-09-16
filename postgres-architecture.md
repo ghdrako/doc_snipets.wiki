@@ -1,3 +1,5 @@
+# Postgres architecture
+
 * https://public.dalibo.com/exports/formation/manuels/formations/dba2/dba2.handout.html
 <img width="897" height="557" alt="obraz" src="https://github.com/user-attachments/assets/efdd20c1-5387-40f1-ad3a-63d183faf150" />
 

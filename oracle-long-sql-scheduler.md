@@ -1,4 +1,6 @@
 
+# Oracle long sql scheduler
+
 Tworzymy zapytanie w schedulerze i nie musiemy czekacz na wykonanie - klient sie wylaczy zerwie polacenie
 ```
 BEGIN

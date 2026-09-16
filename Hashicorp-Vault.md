@@ -1,3 +1,5 @@
+# Hashicorp Vault
+
 * Open source fork: https://openbao.org/
 * Open source alternative: https://github.com/Infisical/infisical
 

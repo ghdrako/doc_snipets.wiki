@@ -1,3 +1,5 @@
+# Oracle listener lsnrctl
+
 ```
 lsnrctl start
 lsnrctl status

@@ -1,3 +1,5 @@
+# Oracle hints load data
+
 ```
 ALTER SESSION ENABLE PARALLEL DML;
 

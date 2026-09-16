@@ -1,3 +1,5 @@
+# Postgresql prepared transaction
+
 Transactions are attached to a session. 
 
 A prepared transaction is a session independent, crash resistant, state maintained transaction. The state of the transaction is stored on disk which allows the database server to reinstate the transaction even after restarting from a crash. A prepared transaction is maintained until a rollback or a commit action is performed on it.

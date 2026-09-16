@@ -1,3 +1,5 @@
+# Oracle patch patchset opatch
+
 * CPU (Critical Patch Updates) → poprawki bezpieczeństwa, instalowane kwartalnie.
 * PSU (Patch Set Updates) → poprawki błędów + CPU.
 * RU (Release Updates) → pełne aktualizacje z nowymi funkcjonalnościami.

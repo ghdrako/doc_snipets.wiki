@@ -1,3 +1,5 @@
+# Oracle multitenant cdb pdb
+
 Czy baza jest cdb
 ```
 SELECT CDB FROM V$DATABASE;

@@ -1,3 +1,5 @@
+# Bash read
+
 * https://www.baeldung.com/linux/read-command
 Standardowo read wymaga po wpisaniu tekstu naciśnięcia enter żeby
 żeby zmienna była ustawiona wpisany tekstem. 

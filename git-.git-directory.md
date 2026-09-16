@@ -1,3 +1,5 @@
+# Git .git directory
+
 name| description | example 
 --- | ----------- | -------
 HEAD | file that contain current branch | ./git/HEAD: <br/> ref: refs/heads/main

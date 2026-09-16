@@ -1,3 +1,5 @@
+# Oracle plsql compound trigger
+
 Oracle Database can fire triggers at four different points during the execution of the statement.
 * Before the firing statement
 * Before each row that the firing statement affects

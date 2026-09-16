@@ -1,3 +1,5 @@
+# CloudSQL logical replication pglogical
+
 Resource
 * https://cloud.google.com/sql/docs/postgres/replication/configure-logical-replication
 * https://cloud.google.com/sql/docs/postgres/replication/configure-replication-from-external

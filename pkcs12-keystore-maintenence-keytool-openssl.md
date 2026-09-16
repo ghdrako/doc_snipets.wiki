@@ -1,3 +1,5 @@
+# Pkcs12 keystore maintenence keytool openssl
+
 https://www.misterpki.com/pkcs12/
 
 A pkcs12 keystore is commonly used for both S/MIME User Certificates and SSL/TLS Server Certificates. The keystore may contain both private keys and their corresponding certificates with or without a complete chain. The keystore’s purpose is to store the credential of an identity, being a person, client, or server. Common file extensions include .p12 or .pfx for clarity.

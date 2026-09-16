@@ -1,4 +1,6 @@
 
+# Python generator
+
 ```
 def perfect_squares(limit):
   n = 1  while n <= limit:

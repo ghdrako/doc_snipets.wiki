@@ -1,3 +1,5 @@
+# Terraform logging
+
 Log level
 * TRACE
 * DEBUG

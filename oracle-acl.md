@@ -1,3 +1,5 @@
+# Oracle acl
+
  ACL-e w Oracle są mechanizmem bezpieczeństwa, który pozwala szczegółowo kontrolować, kto (czyli jaki użytkownik, rola lub schemat) ma dostęp do określonych zasobów lub operacji, np.:
 *  wywołań sieciowych (np. UTL_HTTP, UTL_SMTP, UTL_TCP),
 * zasobów w chmurze (np. Oracle Cloud),

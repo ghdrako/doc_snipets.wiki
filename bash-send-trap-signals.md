@@ -1,3 +1,5 @@
+# Bash send trap signals
+
 * https://www.putorius.net/using-trap-to-exit-bash-scripts-cleanly.html
 * http://redsymbol.net/articles/bash-exit-traps/
 

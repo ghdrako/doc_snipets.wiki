@@ -1,4 +1,6 @@
 
+# GCP Istio and the service mesh
+
 A service mesh is an infrastructure layer in a microservices architecture that controls the
 communication between services. It is possible to create a mesh of services within a
 microservices architecture that not only runs in a Kubernetes cluster, but it is also possible to

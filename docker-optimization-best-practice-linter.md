@@ -1,3 +1,5 @@
+# Docker optimization best practice linter
+
 * [hadolint](https://github.com/hadolint/hadolint) - smarter Dockerfile linter that helps you build [best practice](https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices) Docker images
 * https://github.com/ByJacob/stacjait-szkolenie-docker-image
 * [clair](https://quay.github.io/clair/whatis.html) - application for parsing image contents and reporting vulnerabilities affecting the contents

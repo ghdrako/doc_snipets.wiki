@@ -1,3 +1,5 @@
+# Git detached head state
+
 If HEAD isn't a branch and is acommit instead - ist name detached HEAD state
 
 Some way HEAD can become comit ID

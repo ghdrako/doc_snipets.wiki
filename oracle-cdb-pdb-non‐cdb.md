@@ -1,3 +1,5 @@
+# Oracle cdb pdb non‐cdb
+
 ```
 SELECT CDB FROM V$DATABASE;
 ```

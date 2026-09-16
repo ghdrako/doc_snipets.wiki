@@ -1,3 +1,5 @@
+# Postgres generated columns virtual columns default indentity
+
 * https://www.postgresql.org/docs/current/ddl-generated-columns.html
 
 Generowanie wartości kolumn

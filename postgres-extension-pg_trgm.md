@@ -1,3 +1,5 @@
+# Postgres extension pg trgm
+
 * https://www.postgresql.org/docs/current/pgtrgm.html
 
 pg_trgm extension is an official extension and is included in the official PostgreSQL contribs package.

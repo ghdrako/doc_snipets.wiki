@@ -1,3 +1,5 @@
+# Postgres logical replication decoding plugins wal2json pgoutput dblog
+
 * https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins
 * https://www.postgresql.org/docs/current/logicaldecoding-output-plugin.html - make your own plugin
 * https://www.enterprisedb.com/postgres-tutorials/postgres-13-logicaldecodingworkmem-and-how-it-saves-your-server-going-out-memory

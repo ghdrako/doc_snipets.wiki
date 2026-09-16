@@ -1,3 +1,5 @@
+# Oracle add tablespace
+
 ### Dodanie pliku do przestrzeni tabel
 
 1. Problem miejsca w przestrzeń tabel objawia sie u użytkownika błedem:

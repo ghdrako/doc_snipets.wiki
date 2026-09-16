@@ -1,3 +1,5 @@
+# Linux ubuntu clean old kernels
+
 * https://superuser.com/questions/1601194/update-initramfs-error-24-write-error-cannot-write-compressed-block
 * https://askubuntu.com/questions/345588/what-is-the-safest-way-to-clean-up-boot-partition
 

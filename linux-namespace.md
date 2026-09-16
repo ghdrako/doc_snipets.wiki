@@ -1,3 +1,5 @@
+# Linux namespace
+
 Główne rodzaje przestrzeni nazw (Namespaces) w Linuksie
 Jądro Linux dzieli izolację na kilka niezależnych kategorii:
 * MNT (Mount): Izoluje punkty montowania systemów plików. Zmiany dokonane w tej przestrzeni (zamontowanie lub odmontowanie dysku) nie są widoczne dla reszty systemu. To potężniejsza i bezpieczniejsza wersja klasycznego chroot.

@@ -1,3 +1,5 @@
+# Db2 db2look extract ddl
+
  db2look-d DBname [-u Creator] [-s] [-g] [-a] [-t Tname1 Tname2 ... TnameN]
 [-P] [-o Fname] [-i userID] [-w password]
 the db2look [-h]

@@ -1,3 +1,5 @@
+# PostgreSQL psql
+
 * https://phili.pe/posts/postgresql-on-the-command-line/
 ### psql commands
 * https://www.postgresql.org/docs/current/app-psql.html

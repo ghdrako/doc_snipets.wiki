@@ -1,4 +1,6 @@
 
+# Postgres configuration postgresql.conf
+
 ![obraz](https://github.com/user-attachments/assets/87bc6ec8-4af4-49b0-a8fa-6cde75e6ead5)
 
 #### Locating config files

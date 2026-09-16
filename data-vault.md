@@ -1,3 +1,5 @@
+# Data vault
+
 Dan Linstedt’s Data Vault modeling is a methodology for long-term historical storage of data coming 
 in from multiple operational systems to a unique database. It’s also a way of looking at historical data 
 that addresses issues such as auditing, data tracing, and loading speed. Its main components are hubs, 

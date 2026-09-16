@@ -1,3 +1,5 @@
+# Postgres calculate changes in db sizing
+
 Analiza przyrostow nie uwzglednia operacji update i delety kompesnsuja sie z insertami
 
 ```

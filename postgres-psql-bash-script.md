@@ -1,3 +1,5 @@
+# Postgres psql bash script
+
 * https://psql-tips.org/psql_tips_all.html
 
 #### Flagi

@@ -1,3 +1,5 @@
+# Oracle Trace tkprof
+
 ```
 SQL> alter session set timed_statistics=true;
 SQL> alter session set events

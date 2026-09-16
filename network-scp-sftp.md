@@ -1,3 +1,5 @@
+# Network scp sftp
+
 ```
 ftp hostname.lub.ip 2121
 lftp -u użytkownik,hasło -p 2121 hostname.lub.ip

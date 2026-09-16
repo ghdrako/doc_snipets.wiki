@@ -1,3 +1,5 @@
+# Postgres sql with bucket
+
 #### Creating Histograms with Postgres
 
 Given the number of buckets and max/min value, width_bucket returns the index for the bucket that a value will fall. 

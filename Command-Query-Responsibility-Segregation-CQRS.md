@@ -1,3 +1,5 @@
+# Command Query Responsibility Segregation CQRS
+
 CQRS to segregacja poleceń i odpowiedzialności zapytań, wzorzec oddzielający operacje odczytu i aktualizacji magazynu danych. 
 Aby uzyskać większą izolację, możesz fizycznie oddzielić odczyt danych od zapisu danych. W takim przypadku baza danych odczytu może używać własnego schematu danych zoptymalizowanego dla zapytań. Na przykład może ona przechowywać [zmaterializowany widok](https://docs.microsoft.com/pl-PL/azure/architecture/patterns/materialized-view) danych, aby uniknąć złożonych połączeń lub złożonych mapowań obiektowo-relacyjnych. Może ona nawet używać innego typu magazynu danych. Na przykład baza danych zapisu może być relacyjna, natomiast baza danych odczytu może być bazą danych dokumentów.
 

@@ -1,3 +1,5 @@
+# Postgres remove duplicates sql
+
 * https://sqlfordevs.com/delete-duplicate-rows
 
 The standard approach is to GROUP BY on the duplicate columns and keep one remaining row using the MIN(id) or MAX(id) value. 

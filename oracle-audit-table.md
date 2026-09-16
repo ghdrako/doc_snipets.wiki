@@ -1,4 +1,6 @@
 
+# Oracle audit table
+
 ```
 CREATE TABLE scott.emp 
    (empno     NUMBER        CONSTRAINT pk_emp PRIMARY KEY, 

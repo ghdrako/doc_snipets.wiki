@@ -1,3 +1,5 @@
+# Spring Cloud Config
+
 * https://cloud.spring.io/spring-cloud-config/reference/html/
 * https://learn.microsoft.com/pl-pl/azure/spring-apps/how-to-config-server
 

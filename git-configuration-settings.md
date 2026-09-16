@@ -1,3 +1,5 @@
+# Git configuration settings
+
 * https://blog.gitbutler.com/how-git-core-devs-configure-git/
 * https://news.ycombinator.com/item?id=43169435
 * https://news.ycombinator.com/item?id=43138368

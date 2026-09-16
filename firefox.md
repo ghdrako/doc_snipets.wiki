@@ -1,3 +1,5 @@
+# Firefox
+
 Key | Description
 --- | ---
 "Crtl+Shift+B" |  open the Bookmarks Manager (Library)

@@ -1,3 +1,5 @@
+# Postgres declare partitioning pg partman pg slice
+
 ### Partition Manager(pg_partman) 
 It is simple and straight-forward time partitioning.
 * https://github.com/pgpartman/pg_partman/blob/master-old/doc/pg_partman.md

@@ -1,3 +1,5 @@
+# Postgres rename drop clone database
+
 ```
 /* DISABLE NEW CONNECTIONS */
 ALTER DATABASE <SOURCE_DB> WITH ALLOW_CONNECTIONS false;

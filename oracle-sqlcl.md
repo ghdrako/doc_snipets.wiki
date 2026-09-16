@@ -1,3 +1,5 @@
+# Oracle sqlcl
+
 SQLc‌l jest dystrybuowany wraz z programem SQL Developer lub można go pobrać oddzielnie z następującej witryny:
 
 https://www.oracle.com/database/technologies/appdev/sqlcl.html

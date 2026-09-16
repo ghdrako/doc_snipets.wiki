@@ -1,3 +1,5 @@
+# GCP VM
+
 Architektura
 * https://cloud.google.com/compute/docs/machine-resource
 * https://cloud.google.com/compute/docs/cpu-platforms

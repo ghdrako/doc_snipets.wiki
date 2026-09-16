@@ -1,3 +1,5 @@
+# Postgres sql distinct on
+
 ### Distinct on
 * https://stackoverflow.com/questions/3800551/select-first-row-in-each-group-by-group/7630564#7630564
 

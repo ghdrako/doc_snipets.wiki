@@ -1,3 +1,5 @@
+# Java HikariPool
+
 * https://github.com/brettwooldridge/HikariCP
 * https://github.com/brettwooldridge/HikariCP/wiki/MySQL-Configuration
 * https://examples.javacodegeeks.com/java-development/enterprise-java/hikaricp/hikaricp-connection-pooling-example/

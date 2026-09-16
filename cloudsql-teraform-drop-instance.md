@@ -1,3 +1,5 @@
+# Cloudsql teraform drop instance
+
 jak uniknac;
 ```
 Error: Error, failed to deleteuser admin-acp-prd in instance clone-acp-prd: googleapi: Error 400: Invalid request: failed to delete user admin-acp-prd: . role "admin-acp-prd" cannot be dropped because some objects depend on it Details: 4 objects in database postgres., invalid

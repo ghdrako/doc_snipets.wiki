@@ -1,3 +1,5 @@
+# Bash enviroment bashrc profile
+
 * /etc/profile 
 * ~/.bash_profile 
 * ~/.bash_login 

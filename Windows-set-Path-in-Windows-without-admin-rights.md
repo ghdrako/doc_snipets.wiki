@@ -1,3 +1,5 @@
+# Windows set Path in Windows without admin rights
+
 https://kscodes.com/misc/how-to-set-path-in-windows-without-admin-rights/
 1. From Start menu open Control Panel. Panel Sterowania
 2. In Control panel Go to User Accounts. Konta uzytkownikow

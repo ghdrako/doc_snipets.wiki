@@ -1,3 +1,5 @@
+# Linux monitoring nmon
+
 ```
 0 0 * * * /home/test/bin/nmon -f -s 60 -c 1440 -m /ora/admin/nmon/logs
 ```

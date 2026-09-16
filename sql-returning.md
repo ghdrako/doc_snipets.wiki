@@ -1,3 +1,5 @@
+# Sql returning
+
 ```
 insert into j_posts_tags (tag_pk,post_pk) values(1,3) returning *;
 tag_pk | post_pk

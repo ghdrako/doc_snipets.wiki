@@ -1,3 +1,5 @@
+# Redhat system log jurnal
+
 Redhat it introduced its own logging system called systemd-journald.Systemd-journald saves the events and messages in a binary format that cannot be read with a text editor.
 
 * The systemd journal is configured by default to store logs only in a small ring-buffer in /run/log/journal, which is not persistent.

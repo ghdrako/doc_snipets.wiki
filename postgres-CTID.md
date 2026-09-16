@@ -1,3 +1,5 @@
+# Postgres CTID
+
 * https://nidhig631.medium.com/ctid-field-in-postgresql-d26977de7b58
 
 `CTID`` field in PostgreSQL which is equivalent to `ROWID` in Oracle.

@@ -1,3 +1,5 @@
+# Oracle admin alert.log
+
 ```
 # Znajdź lokalizację alert.log:
 find $ORACLE_BASE -name "alert*.log"

@@ -1,3 +1,5 @@
+# Bash join
+
 ### Join using grep
 ```
 $ cat joinlines.sh

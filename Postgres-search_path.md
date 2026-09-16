@@ -1,3 +1,5 @@
+# Postgres search path
+
 The search path effectively sets a search order, and PostgreSQL uses the first matching object it finds. This mechanism allows you to control which schema’s objects take precedence when multiple schemas contain objects with the same name.
 
 

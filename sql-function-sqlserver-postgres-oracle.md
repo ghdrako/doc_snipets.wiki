@@ -1,3 +1,5 @@
+# Sql function sqlserver postgres oracle
+
 Funkcja | SQL Server | Oracle | Postgres
 -- | -- | -- | --
 SUBSTRING | SUBSTRING('ABCD', 2, 2) → 'BC' | SUBSTR('ABCD', 2, 2) → 'BC' | SUBSTRING('ABCD', 2, 2) → 'BC'

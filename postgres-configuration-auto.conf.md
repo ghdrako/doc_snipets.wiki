@@ -1,3 +1,5 @@
+# Postgres configuration auto.conf
+
 * https://www.postgresql.org/docs/current/config-setting.html
 
 Every configuration parameter is associated with a **context**, and depending on the context, you

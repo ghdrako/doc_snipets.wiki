@@ -1,3 +1,5 @@
+# Excel funkcje
+
 ``` 
 =ZŁĄCZ.TEKST(
 ```

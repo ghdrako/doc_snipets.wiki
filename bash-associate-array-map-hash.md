@@ -1,3 +1,5 @@
+# Bash associate array map hash
+
 ### Associative Arrays - since  Bash 4 was released
 
 #### Declare

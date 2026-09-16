@@ -1,3 +1,5 @@
+# Ansible debugging
+
 #### Verbose Logging
 Functionality
 * `-v`: Basic verbosity, provides a high-level overview.

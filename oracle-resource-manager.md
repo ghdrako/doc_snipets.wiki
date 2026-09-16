@@ -1,4 +1,6 @@
 
+# Oracle resource manager
+
 ![obraz](https://github.com/user-attachments/assets/036c19a2-e796-4c59-9d2b-5b85daa42008)
 
 Oracle Resource Manager składa się z następujących komponentów: 

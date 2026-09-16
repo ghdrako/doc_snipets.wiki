@@ -1,4 +1,6 @@
 
+# Postgres foreign tables data dblink postgres fdw file fdw
+
 * https://www.postgresql.org/docs/current/postgres-fdw.html
 * https://www.postgresql.org/docs/current/ddl-foreign-data.html
 * https://www.postgresql.org/docs/current/sql-createforeigntable.html

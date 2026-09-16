@@ -1,3 +1,5 @@
+# Python partial function
+
 partial function
 ```
 from functools import partial 

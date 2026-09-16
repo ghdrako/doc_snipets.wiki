@@ -1,3 +1,5 @@
+# Postgres data type denormalized
+
 * Boolean type
 * Numeric types
 * Character types

@@ -1,3 +1,5 @@
+# Python namespaces
+
 ### Built-ins level
 When Python starts running an application, it creates a builtins namespace where
 builtins is the outermost namespace in Python and contains all of the functions you

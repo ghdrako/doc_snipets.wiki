@@ -1,3 +1,5 @@
+# Ansible stat file
+
 Check for the presence of a file in the group_vars called ``secrets.yml``. We then register the results of this task as a variable called ``secrets_file``.
 ```
 - name: Check if the file secrets.yml exists

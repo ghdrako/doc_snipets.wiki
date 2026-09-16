@@ -1,3 +1,5 @@
+# Confluence
+
 ### Dodanie nowej stron z możliwością dodawania załączników
 1. Utwórz w niebieskim pasku na środku
 2. Pojawi się strona Wprowadź tytuł

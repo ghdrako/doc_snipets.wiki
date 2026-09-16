@@ -1,3 +1,5 @@
+# Oracle database nationality collation NLS
+
 * https://learnsql.com/blog/collations-in-oracle/
 * https://github.com/ghdrako/doc_snipets/wiki/oracle-nls-params-date-timestamp-format
 

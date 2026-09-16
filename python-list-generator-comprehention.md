@@ -2,6 +2,8 @@
 
 
 
+# Python list generator comprehention
+
 iteration | comprehension | instance
 --------- | ------------- | ---------
 [expression for item in iterable ] | [] | list

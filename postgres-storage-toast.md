@@ -1,3 +1,5 @@
+# Postgres storage toast
+
 #### TOAST (The Oversized-Attribute Storage Technique)
 Wiersz nie może przekroczyć rozmiaru bloku, a blok ma domyślnie 8 KB. To nie wystarcza w przypadku niektórych znacznie dłuższych pól, takich jak niektóre teksty, ale także typów złożonych (json, jsonb, hstore), binarnych (bytea), a nawet liczbowych.
 

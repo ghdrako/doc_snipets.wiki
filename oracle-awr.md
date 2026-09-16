@@ -1,3 +1,5 @@
+# Oracle awr
+
 AWR snapshots are by default collected on a regular basis, usually **every hour** and by default **kept for 8 days** (on 12c). You can even select to collect
 a snapshot manually.
 ```

@@ -1,3 +1,5 @@
+# Postgres compare databases
+
 * [pgdiff](https://pgdiff.sourceforge.net/)
 * https://www.postgrescompare.com/
 

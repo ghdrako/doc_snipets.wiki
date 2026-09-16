@@ -1,3 +1,5 @@
+# Bash parallel
+
 ### 
 * '&&' - and
 * '||' - or

@@ -1,3 +1,5 @@
+# Oracle runstat
+
 * https://datacadamia.com/db/oracle/runstats
 * https://github.com/Apress/mastering-oracle-pl-sql/blob/master/2174_MasteringPLSQL_CODE/Ch04/Ch04_runstats.txt
 

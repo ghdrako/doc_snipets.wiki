@@ -1,3 +1,5 @@
+# Git relative commits
+
 * ``HEAD``: Indicates the current commit (most recent commit)
 * Parent commit: The following indicate the parent commit of the current commit —
 * ``HEAD ~1 or HEAD ~ or HEAD ^`` : The parent to the current commit 

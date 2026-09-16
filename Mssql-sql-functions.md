@@ -1,3 +1,5 @@
+# Mssql sql functions
+
 ### Date
 select getdate() -- now
 select dateadd(dd, 100,getdate())

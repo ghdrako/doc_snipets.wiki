@@ -1,3 +1,5 @@
+# Terraform output
+
 **Output values** are the return values of a Terraform resource/module/data, and they have many use cases:
 * The output from one resource/module/data can be called into other resources/modules/data if there is a dependency on the first resource. 
 * You can print certain output of the resources/modules/data on the CLI by running terraform apply.

@@ -1,3 +1,5 @@
+# Postgres backup pg RMAN
+
 * https://www.postgresql.org/docs/current/backup.html
 * [pg_rman](https://github.com/ossc-db/pg_rman) -phiscal backup + pitr
 * pg_basebackup

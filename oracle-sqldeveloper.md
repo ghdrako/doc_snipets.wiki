@@ -1,3 +1,5 @@
+# Oracle sqldeveloper
+
 #### Wlaczenie numerowania lini w edytorze
 * Otwórz ustawienia: Narzędzia (Tools) → Preferencje (Preferences)
 * Przejdź do edytora kodu: Code Editor → Line Gutter

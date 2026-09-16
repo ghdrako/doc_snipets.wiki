@@ -1,3 +1,5 @@
+# Db2 client configuration
+
 ```
 groupadd -g 999 db2iadm1  
 groupadd -g 998 db2fadm1  

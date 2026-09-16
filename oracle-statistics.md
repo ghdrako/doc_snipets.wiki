@@ -1,3 +1,5 @@
+# Oracle statistics
+
 #### histogram
 ```
 exec dbms_stats.gather_table_stats(user,'T',options=>'GATHER AUTO',no_invalidate=>false);

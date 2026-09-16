@@ -1,3 +1,5 @@
+# Sql pivot unpivot
+
 A PIVOT operator, simply put, transforms a table output column into rows. It rotates a table-valued expression (a table-valued expression returns output as a result set/table) by turning unique values from a selected column into multiple columns and aggregates the remaining column values in the fi nal table output.
 
 h e PIVOT operator is very similar to a CASE statement, but much simpler and more easily readable for the user.

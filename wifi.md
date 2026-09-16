@@ -1,3 +1,5 @@
+# Wifi
+
 * https://systemweakness.com/check-if-your-wireless-adapter-supports-monitor-mode-packet-injection-e3c6b2938beb
 #### Monitor mode
 Monitor mode enables a wireless network card to passively capture packets without associating with an access point. Think of it like listening to people’s conversations while you walk down the street.

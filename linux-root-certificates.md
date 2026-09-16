@@ -1,3 +1,5 @@
+# Linux root certificates
+
 To install a certificate in the trust store it must be in PEM form. A PEM-formatted certificate is human-readable in base64 format, and starts with the lines ``----BEGIN CERTIFICATE---``-.
 
 Note: It is important to have the .crt extension on the file, otherwise it will not be processed.

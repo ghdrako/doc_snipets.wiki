@@ -1,3 +1,5 @@
+# Ml python jax
+
 JAX – NumPy na sterydach
 * Automatyczne różniczkowanie
 * GPU i TPU

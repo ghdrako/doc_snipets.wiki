@@ -1,3 +1,5 @@
+# Postgres declarative partitioning
+
 * https://postgresql.itversity.com/05_partitioning_tables_and_indexes/03_list_partitioning.html
 * https://hevodata.com/learn/postgresql-partitions/
 * https://www.postgresql.org/docs/current/ddl-partitioning.html

@@ -1,3 +1,5 @@
+# Linux man
+
 Sometimes a man page with the same name will exist in different sections. To specify a section,
 add a number before the command name. For example, to receive the same manual as above one
 might run `man 1 ls`.

@@ -1,3 +1,5 @@
+# DBT
+
 ### DBT
 * https://www.getdbt.com/blog/dbt-launch-showcase-2025-recap
  dbt is just a transformation tool and does not handle data movement outside the data store it connects to. So when you consider

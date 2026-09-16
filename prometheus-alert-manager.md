@@ -1,3 +1,5 @@
+# Prometheus alert manager
+
  Prometheus evaluates alerting rules in a constant loop and sends them to one or more Alertmanager instances once they meet a
 specified for duration in the alert. From there, Alertmanager determines where the alert information should be sent. 
 

@@ -1,3 +1,5 @@
+# Postgres read‐only
+
 ```
 SET default_transaction_read_only TO off;   -- current session
 ALTER USER [username] SET default_transaction_only TO off;  -- user level

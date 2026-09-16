@@ -1,3 +1,5 @@
+# Linux user
+
 ```
 usermod -s /bin/sh jsmith # Changing a User’s Login Shell
 chsh -s /bin/zsh  # change your own shell

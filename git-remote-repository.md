@@ -1,3 +1,5 @@
+# Git remote repository
+
 Zdalne gałęzie są referencjami (wskaźnikami) na stan gałęzi znajdujący się w zdalnym repozytorium - zakładki przypominające w jakim stanie była gałąź przed ostatnim kontakcie z serwerem. Pomagają zrozumieć różnicę między pracą lokalną a dostępną publicznie.
 
 Zdalne gałęzie mają specjalną właściwość. Kiedy je checkoutujesz, Git wprowadza cię w tryb odłączonego HEADa. Robi to celowo, ponieważ nie możesz pracować bezpośrednio na tych gałęziach; Zdalna gałąź zaktualizuje się tylko przy aktualizacji zdalnego repozytorium.

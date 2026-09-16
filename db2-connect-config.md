@@ -1,3 +1,5 @@
+# Db2 connect config
+
 #### Configuracja kont
 ```
 groupadd -g 999 db2iadm1  

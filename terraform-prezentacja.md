@@ -1,3 +1,5 @@
+# Terraform prezentacja
+
 ##  IaC - kod tworzy infrastrukturę i odzwierciedla ja
       Zalety w porównaniu z manualna konfiguracja:
          standaryzacja

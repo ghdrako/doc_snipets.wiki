@@ -1,3 +1,5 @@
+# Oauth open id
+
 * https://www.ducktyped.org/p/an-illustrated-guide-to-oauth
 * https://speakerdeck.com/caseysoftware/the-many-layers-of-oauth-2024
 * https://datatracker.ietf.org/doc/html/rfc9700

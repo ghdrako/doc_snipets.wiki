@@ -1,3 +1,5 @@
+# Python typ hint
+
 ```
 def generate_stats(measures: list) -> tuple:
 

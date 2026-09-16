@@ -1,3 +1,5 @@
+# Network sockstat
+
 Informacje o portach komunikacji
 * `sockstat-l` – wyświetla listę portów nasłuchujących
 * `sockstat-4` – wyświetla listę portów dla protokołu IPv4

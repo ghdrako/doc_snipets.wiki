@@ -1,3 +1,5 @@
+# Postgres install
+
 #### Binary install - Ubuntu/Debian
 Do instalacji konieczne jest podłączenie repozytorium pakietów PGDG (PostgreSQL Global Development Group). Obecnie dla systemu Debian wspierane są wersje 10 „Buster”, 11 „Bullseye” i 12 „Bookworm”, a dla Ubuntu — 20.04 „Focal”, 22.04 „Jammy”, 23.10 „Mantic” i 24.04 „Noble”.
 ```

@@ -1,3 +1,5 @@
+# Postgres extension postgres fdw file fdw
+
 * https://wiki.postgresql.org/wiki/Foreign_data_wrappers
 * https://postgrespro.ru/docs/postgrespro/16/fdwhandler?lang=en -  Writing a Foreign Data Wrapper
   * https://postgrespro.ru/docs/postgrespro/16/fdw-functions?lang=en - Foreign Data Wrapper Functions 

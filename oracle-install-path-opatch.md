@@ -1,3 +1,5 @@
+# Oracle install path opatch
+
 ```
 cp LINUX.X64_193000_db_home.zip /ora/install
 unzip LINUX.X64_193000_db_home.zip

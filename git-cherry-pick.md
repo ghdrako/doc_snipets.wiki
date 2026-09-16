@@ -1,3 +1,5 @@
+# Git cherry pick
+
 ### git cherry-pick
 skopiować commita (bądź kilka commitów) z jednego brancha na drugi.
 ```

@@ -1,3 +1,5 @@
+# Postgres batch processing
+
 * https://stackoverflow.com/questions/7019831/bulk-batch-update-upsert-in-postgresql
 * https://www.postgresql.org/docs/current/sql-values.html
 * https://www.postgresql.org/docs/current/sql-update.html

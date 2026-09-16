@@ -1,3 +1,5 @@
+# Kubernetes taint toleration
+
 * https://www.densify.com/kubernetes-autoscaling/kubernetes-taints/
 
 special constraints on the Kubernetes cluster; for example, some pods may require special hardware, colocation with other specific pods, or isolation from others. There are many options for placing those application containers into different, separate node groups, one of which is through the use of taints and tolerations.

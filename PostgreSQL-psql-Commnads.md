@@ -1,3 +1,5 @@
+# PostgreSQL psql Commnads
+
 Alternativ to pgsql: https://github.com/dbcli/pgcli
 
 Using psql variables

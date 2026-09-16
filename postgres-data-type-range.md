@@ -1,3 +1,5 @@
+# Postgres data type range
+
 * https://www.postgresonline.com/journal/index.php?/archives/401-Multirange-types-in-PostgreSQL-14.html#extended
 * https://www.postgresql.org/docs/current/rangetypes.html
 * https://www.postgresql.org/docs/current/functions-range.html

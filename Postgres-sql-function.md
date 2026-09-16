@@ -1,3 +1,5 @@
+# Postgres sql function
+
 * ``now()`` function will return the transaction time
 ```
 SELECT now(), now();

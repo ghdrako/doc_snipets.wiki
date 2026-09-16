@@ -1,3 +1,5 @@
+# Linux dns ubuntu
+
 ```
 sudo systemctl restart systemd-resolved.service
 ```

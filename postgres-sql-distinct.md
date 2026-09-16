@@ -1,3 +1,5 @@
+# Postgres sql distinct
+
 * https://boringsql.com/posts/distinct-in-your-count/
 
 Parallel aggregation in Postgres works in two halves. Each worker runs a Partial Aggregate that builds transition state, a small running summary of the rows it has seen. For count that state is just a number. The leader then runs a Finalize Aggregate that merges those partial states with the aggregate's combine function, the thing that knows how to fold two partial states into one. count's combine function adds the partial counts. sum, avg, min, max all have one. Scan in parallel, combine at the end. That's the whole logic behind parallel aggregation.

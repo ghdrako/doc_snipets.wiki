@@ -1,3 +1,5 @@
+# Postgres logical replication parameters tables
+
 * https://www.postgresql.org/docs/current/logical-replication.html
 * https://www.pgedge.com/blog/logical-replication-evolution-in-chronological-order-clustering-solution-built-around-logical-replication
 

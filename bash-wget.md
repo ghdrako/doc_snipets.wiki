@@ -1,3 +1,5 @@
+# Bash wget
+
 ```
 wget -O ./testssl.sh.zip https://github.com/drwetter/testssl.sh/archive/3.0.zip
 

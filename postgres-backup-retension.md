@@ -1,3 +1,5 @@
+# Postgres backup retension
+
 A sample script to remove your backups based on retention:
 ```
 #!/bin/bash

@@ -1,3 +1,5 @@
+# Java maven
+
 ### maven
 Maven uses Convention over Configuration, which means developers are not required to create build process themselves.
 Developers do not have to mention each and every configuration detail. Maven provides sensible default behavior for projects.

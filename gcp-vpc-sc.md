@@ -1,3 +1,5 @@
+# GCP vpc sc
+
 VPC Service Control
 pozwala ograniczyc jakie uslugi z jakimi beda gadaly - perimeter - w ramach jednego regionu
 

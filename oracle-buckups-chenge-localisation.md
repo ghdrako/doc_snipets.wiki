@@ -1,3 +1,5 @@
+# Oracle buckups chenge localisation
+
 To zostało zrobione:
 * W katalogu /ora/oradata znajdował się wcześniej link:  `backup -> /storage/backup`
 * Zmieniono go na:  `backup -> /buckup`

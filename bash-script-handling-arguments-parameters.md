@@ -1,3 +1,5 @@
+# Bash script handling arguments parameters
+
 * https://github.com/ghdrako/doc_snipets/wiki/bash-script-options-arguments-param-getopts
 
 ### $@

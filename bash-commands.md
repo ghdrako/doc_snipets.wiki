@@ -1,3 +1,5 @@
+# Bash commands
+
 #### fold
 fold command enables you to display a set of lines with a fixed column width
 cat longfile2.txt |fold -45  # “fold” the contents of longfile2.txt into lines whose length is 45 

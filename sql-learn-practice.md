@@ -1,3 +1,5 @@
+# Sql learn practice
+
 * [Practice SQL - SQL Zoo](https://sqlzoo.net/wiki/SQL_Tutorial)
 * [SQL Challenges - HackerRank](https://www.hackerrank.com/domains/sql)
 *  https://datalemur.com/

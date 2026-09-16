@@ -1,3 +1,5 @@
+# Git internals
+
 ### Repository
 Within a repository, Git maintains two primary data structures, the object store and the index. All of this repository data is stored at the root of your working directory in the hidden subdirectory named .git
 

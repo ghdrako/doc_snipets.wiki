@@ -1,3 +1,5 @@
+# Bash httpie http‐prompt curl
+
 * https://http-prompt.com/
 * https://curlie.io/ - brings HTTPie-like interface to curl for performance and compatibility reasons
 

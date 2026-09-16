@@ -1,3 +1,5 @@
+# CI
+
 CI checks for the application, like 
 * code stability, 
 * code quality, 

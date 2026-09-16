@@ -1,4 +1,6 @@
 
+# Bash compression commands gzip bzip zip
+
 #### Verify compresed archive
 * https://unix.stackexchange.com/questions/687386/can-gzip-t-detect-100-of-truncated-download-errors
 

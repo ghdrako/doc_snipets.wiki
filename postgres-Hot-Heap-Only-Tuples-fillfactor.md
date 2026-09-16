@@ -1,3 +1,5 @@
+# Postgres Hot Heap Only Tuples fillfactor
+
 * https://github.com/postgres/postgres/blob/master/src/backend/access/heap/README.HOT
 
 Without HOT, every version of a row in an update chain has its own index

@@ -1,3 +1,5 @@
+# Git worktree
+
 git worktree służy do pracy na wielu gałęziach (branchach) jednocześnie w osobnych katalogach, bez konieczności klonowania repozytorium od nowa i bez żonglowania zmianami przez git stash.
 
 W klasycznym modelu Gita masz jeden katalog roboczy (working tree) i jeden katalog .git. Jeśli pracujesz nad dużą funkcją na gałęzi feature, a nagle musisz pilnie naprawić błąd na main lub hotfix, standardowa procedura wymaga:

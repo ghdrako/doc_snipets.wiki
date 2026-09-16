@@ -1,3 +1,5 @@
+# Bash tee
+
 ```
 command | tee [options] [file ...]
 ```

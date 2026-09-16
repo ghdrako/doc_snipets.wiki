@@ -1,3 +1,5 @@
+# Ml Naive Bayes
+
 Bayes
 
 Analiza danych to w przewazajacej mierze stawianie hipotez i ich weryfikacja. W ten sposób nasze pierwotne przekonania zostana potwierdzone lub nie. Weryfikacja postawionych hipotez wymaga od nas danych które zazwyczja jsa niekompletne. Dzieki wnioskowaniu bayesowskiemu mozemy na biezaco weryfikować nasze hipotezy wraz z otrymywaniem kolejnych danych.

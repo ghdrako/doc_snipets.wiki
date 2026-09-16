@@ -1,3 +1,5 @@
+# Postgres best practice
+
 #### Set a statement timeout
 ```
 ALTER DATABASE mydatabase SET statement_timeout = '60s';

@@ -1,3 +1,5 @@
+# Bash logging
+
 * rsyslog Configuration guide: https://www.rsyslog.com/doc/v8-stable/
 * Structured Logging: https://stackify.com/what-is-structured-logging-and-why-developers-need-it/
 

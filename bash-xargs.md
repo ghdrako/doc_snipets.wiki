@@ -1,3 +1,5 @@
+# Bash xargs
+
 * [xargs man page](http://man7.org/linux/man-pages/man1/xargs.1.html)
 * [xargs vs. exec {}](https://danielmiessler.com/blog/linux-xargs-vs-exec/)
 * [find exec vs find xargs](https://www.everythingcli.org/find-exec-vs-find-xargs/)

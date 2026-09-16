@@ -1,3 +1,5 @@
+# Bash scrip sequrity
+
 ### Securing input
  the script checks if the input is non-empty and
 contains only valid characters (alphanumeric characters,

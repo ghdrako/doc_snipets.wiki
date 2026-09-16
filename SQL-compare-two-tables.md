@@ -1,3 +1,5 @@
+# SQL compare two tables
+
 * https://neon.com/postgresql/postgresql-tutorial/compare-two-tables-in-postgresql
 * https://github.com/remysucre/blog/blob/main/posts/sql-eq.md
 * https://github.com/dbt-labs/dbt-audit-helper#compare_relations-source

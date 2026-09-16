@@ -1,3 +1,5 @@
+# Oracle sql analytics functions window
+
 ```
 avg (<..>) over ()
 avg (<..>) over (partition by <..>)

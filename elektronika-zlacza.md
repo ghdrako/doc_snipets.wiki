@@ -1,3 +1,5 @@
+# Elektronika zlacza
+
 Raster (ang. pitch). To po prostu odległość między środkami dwóch sąsiadujących pinów w złączu. To właśnie te milimetry (1.2, 1.5, 2.0) oznaczają raster.
 
 1. **Złącza Dupont (Standard prototypowy)**

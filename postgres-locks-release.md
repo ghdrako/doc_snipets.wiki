@@ -1,3 +1,5 @@
+# Postgres locks release
+
 * https://stackoverflow.com/questions/10317114/postgresql-drop-table-doesnt-work
 * https://eric.nz/posts/postgres-table-lock/
 * https://www.citusdata.com/blog/2018/02/15/when-postgresql-blocks/

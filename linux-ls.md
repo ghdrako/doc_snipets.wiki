@@ -1,3 +1,5 @@
+# Linux ls
+
 Wyswietl tylko katalogi
 ```
 ls -d */

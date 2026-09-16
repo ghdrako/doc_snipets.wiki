@@ -1,3 +1,5 @@
+# Postgres index usage
+
 ```
 SELECT 
     schemaname,

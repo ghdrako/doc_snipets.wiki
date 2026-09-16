@@ -1,3 +1,5 @@
+# Postgres SQL
+
 Shot version select * from table
 ```
 Table <table_name>;  -- select * from <table_name>

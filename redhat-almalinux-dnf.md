@@ -1,3 +1,5 @@
+# Redhat almalinux dnf
+
 * https://technixleo.com/epel-remi-centos-almalinux-rhel/
 
 dnf - Dandified YUM and is basically an improved version of the YUM package manager. 

@@ -1,3 +1,5 @@
+# Python lamba funcion
+
 Synax:
 Gorzej 
 lambda args: expression

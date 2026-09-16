@@ -1,3 +1,5 @@
+# Postgres system dictionary slowniki pg catalog
+
 * https://www.postgresql.org/docs/current/catalogs.html
 * https://www.postgresql.org/docs/current/catalogs-overview.html
 * https://pgpedia.info/version-charts/system-catalogue-tables.html

@@ -1,3 +1,5 @@
+# Postgres session timeout
+
 * https://stackoverflow.com/questions/12391174/how-to-close-idle-connections-in-postgresql-automatically
 * https://postgresqlco.nf/doc/en/param/idle_session_timeout/
 * https://www.depesz.com/2021/01/12/waiting-for-postgresql-14-add-idle_session_timeout/

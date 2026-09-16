@@ -1,3 +1,5 @@
+# Postgres statistics
+
 * https://www.youtube.com/watch?v=ApAClPFJ_rU
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-statistics-table
 

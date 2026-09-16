@@ -1,4 +1,6 @@
 
+# Terraform providers
+
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/b6a5e1c2-9edf-48a3-82d8-927fefa0ac37)
 Terraform today supports multiple providers and more than
 800 provider binaries. To manage these multiple provider binaries,

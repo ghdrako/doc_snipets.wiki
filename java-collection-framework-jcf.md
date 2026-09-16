@@ -1,3 +1,5 @@
+# Java collection framework jcf
+
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/1d79538b-b6a2-47a6-85c6-09f593b3e516)
  The root classes are _java.util.Collection_ and _java.util.Map_. While maps do contain collection-view operations, which enable them to be manipulated as collections, from a technical point of view, maps are not collections in Java.
 

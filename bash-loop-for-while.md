@@ -1,3 +1,5 @@
+# Bash loop for while
+
 ## WHILE loop
 *  http://tldp.org/LDP/Bash-Beginners-Guide/html/sect_09_02.html
 

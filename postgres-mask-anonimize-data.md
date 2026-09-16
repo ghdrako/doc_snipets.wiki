@@ -1,3 +1,5 @@
+# Postgres mask anonimize data
+
 * https://pgxn.org/dist/postgresql_anonymizer/
 * https://postgresql-anonymizer.readthedocs.io/en/stable/
 * https://postgres.ai/docs/database-lab/masking

@@ -1,3 +1,5 @@
+# Bash numeric arithmetic substitution
+
 The shell allows arithmetic expressions to be evaluated, as one of the 
 * shell expansions or 
 * by using the (( compound command, 

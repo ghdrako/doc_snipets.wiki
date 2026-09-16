@@ -1,3 +1,5 @@
+# Postgres backup pgbackrest
+
 * https://pgbackrest.org/
 
 - ma własny protokół transferu plików - wymaga instancji agenta na serwerach

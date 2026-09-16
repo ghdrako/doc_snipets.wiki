@@ -1,3 +1,5 @@
+# Oracle data guard installation
+
 * https://martincarstenbach.com/2017/12/13/little-things-worth-knowing-redo-transport-in-data-guard-12-2-part-1/
 * https://oracle-base.com/articles/19c/data-guard-setup-using-broker-19c
 * https://github.com/Huachao/azure-content/blob/master/articles/virtual-machines/virtual-machines-configuring-oracle-data-guard.md

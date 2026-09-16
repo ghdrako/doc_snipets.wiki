@@ -1,3 +1,5 @@
+# Oracle rlwrap
+
 rlwrap to małe narzędzie, które „owija” interaktywne programy, dodając wsparcie dla historii i edycji linii (readline). 
 Dzięki niemu w SQL*Plus możesz:
 * używać strzałek do przywoływania poprzednich poleceń,

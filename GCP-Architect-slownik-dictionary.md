@@ -1,3 +1,5 @@
+# GCP Architect slownik dictionary
+
 * disruption - przerwanie, zakłócenie
 * sustainability - zrównoważony rozwój
 * crap - bzdury

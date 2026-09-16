@@ -1,3 +1,5 @@
+# Bash cut
+
 ```
 cut -d "|" -f 2- file1.csv  # wyciecie z pliku pierwszego pola
 ```

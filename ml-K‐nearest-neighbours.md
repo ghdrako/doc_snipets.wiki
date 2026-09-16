@@ -1,3 +1,5 @@
+# Ml K‐nearest neighbours
+
 ### K-nearest neighbours
 Algorytm k-najblizszych sąsiadów klasyfikuje cechy na podstawie ich odległosci od okreslonej liczby  k próbek treningowych. Nalezy do algorytmów odległosciowych ponieważ nie uczy sie tylko na podstawie tego parametru. Przyjmuje sie w nim załozenie, ze miara odległości jest wystarczajaca do wnioskowania. Nie sa przyjmowane zadne inne załozenia dotyczace wartosci i rozkladu danych. Najtrudniesza kwestia jest dobór włascwej wartosci k
 

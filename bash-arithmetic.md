@@ -1,3 +1,5 @@
+# Bash arithmetic
+
 Notacja (( pozwala rozwijać wyrażenia arytmetyczne
 
 ```

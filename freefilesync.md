@@ -1,3 +1,5 @@
+# Freefilesync
+
 1. Choose left and right directories.
 2. Compare them.
 3. Select synchronization settings.

@@ -1,3 +1,5 @@
+# Postgres pgspot security
+
 * https://github.com/timescale/pgspot/blob/main/REFERENCE.md
 * https://github.com/timescale/pgspot?tab=readme-ov-file
 * https://www.postgresql.org/docs/current/extend-extensions.html#EXTEND-EXTENSIONS-SECURITY

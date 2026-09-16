@@ -1,3 +1,5 @@
+# Tls ssl cert
+
 * W HTTP/1.1 i HTTP/2 szyfrowanie TLS działa na poziomie warstwy aplikacji, czyli jest dodawane do TCP.
   * TLS (SSL) dodaje warstwę szyfrowania na TCP, zabezpieczając komunikację.
   * Handshake TLS wprowadza dodatkowe opóźnienia, ponieważ wymaga kilku wymian pakietów przed nawiązaniem bezpiecznego połączeni

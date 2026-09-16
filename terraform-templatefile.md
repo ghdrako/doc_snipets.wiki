@@ -1,3 +1,5 @@
+# Terraform templatefile
+
 templatefile reads the file at the given path and renders its content as a template using a supplied set of template variables.
 ```
 templatefile(path, vars)

@@ -1,3 +1,5 @@
+# Postgres uuidv7 postgres 18
+
 * https://aiven.io/blog/exploring-postgresql-18-new-uuidv7-support
 UUIDv7 is a relatively new type of Universally Unique Identifier (UUID). It was introduced to Postgres in version 18 to mitigate performance issues associated with using traditional UUIDs, UUIDv4, as database primary keys.
 

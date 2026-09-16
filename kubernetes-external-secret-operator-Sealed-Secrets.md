@@ -1,3 +1,5 @@
+# Kubernetes external secret operator Sealed Secrets
+
 https://www.macchaffee.com/blog/2022/k8s-secrets/
 
 

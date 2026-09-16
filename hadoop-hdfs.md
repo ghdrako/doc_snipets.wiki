@@ -1,3 +1,5 @@
+# Hadoop hdfs
+
 ```
 -- list files in HDFS
 hadoop fs -ls <PATH_OF_DIRECTORY>

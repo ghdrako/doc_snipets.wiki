@@ -1,3 +1,5 @@
+# Psychologia
+
 https://kobieta.wp.pl/psychiatrka-opisuje-niebezpieczne-zjawisko-stajemy-sie-wydajnymi-maszynami-ktore-zapominaja-jak-czuc-7225649263266368a
 
 Każde powiadomienie, polubienie zdjęcia, komentarz, czy nowa treść wywołuje niewielki wyrzut dopaminy. To sprawia, że pragniemy dalej przewijać feed w aplikacji, obejrzeć jeszcze jeden film. Media społecznościowe są zaprojektowane tak, aby przyciągać uwagę odbiorców, wykorzystując system nagrody w mózgu. Podobnie działa cukier, nikotyna czy hazard - wszystkie te rzeczy dostarczają natychmiastowej gratyfikacji, która przejmuje kontrolę nad obwodami dopaminowymi. Pierwszym krokiem do wolności jest zrozumienie tego mechanizmu.

@@ -1,3 +1,5 @@
+# Python data model
+
 ```
 s.count(x) # zliczenie wystapienie x w sekwencji s
 len(s)

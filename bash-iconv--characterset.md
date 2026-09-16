@@ -1,3 +1,5 @@
+# Bash iconv characterset
+
 ### iconv
 ```
 iconv -f UTF-8 -t ISO-8859-2 nazwa_pliku -o nazwa_pliku_iso.txt

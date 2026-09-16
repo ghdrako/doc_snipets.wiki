@@ -1,3 +1,5 @@
+# Postgres physical replication
+
 * https://mindhub365.com/sql/postgresql-streaming-replication-wal-what-it-is-and-how-to-configure-one/
 * https://www.postgresql.org/docs/current/runtime-config-replication.html
 * https://stackoverflow.com/a/21686285

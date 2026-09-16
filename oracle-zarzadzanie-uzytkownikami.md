@@ -1,3 +1,5 @@
+# Oracle zarzadzanie uzytkownikami
+
 ### Zarządzanie użytkownikami
 
 W bazach istnieje nazwy kont personalnych w formacie 'IMIE.NAZWISKO' (np. JAN.KOWALSKI). 

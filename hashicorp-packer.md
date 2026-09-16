@@ -1,3 +1,5 @@
+# Hashicorp packer
+
 Hashicorp provides Packer to help you create immutable
 infrastructure by baking configurations directly in your Virtual Machine image, rather
 than the slow process of creating a Virtual Machine with a generic OS image and then

@@ -1,3 +1,5 @@
+# Postgres notification
+
 The PostgreSQL protocol includes a streaming protocol with Copy and also implements asynchronous messages and notifications. This means that as soon as a connection is established with PostgreSQL, the server can send messages to the client even when the client is idle.
 
 PostgreSQL contains a publish/subscribe (pub/sub) messaging system in the form of the `LISTEN` and `NOTIFY` commands. Messages are organized into channels and can contain an optional payload. The NOTIFY command is used to send a message, and LISTEN is used to listen for messages.

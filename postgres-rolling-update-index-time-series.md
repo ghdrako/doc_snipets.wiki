@@ -1,3 +1,5 @@
+# Postgres rolling update index time series
+
 * https://stackoverflow.com/questions/42487658/partial-index-on-timestamp-against-current-time
 Ciekawy sposob bez potrzeby indeksu jesli na id tranzakcji jest sekwencja i da sie przewidziec ile wartosci wstecz potrzebujemy - go trx_id jest zaindekspowana jako pk
 ```

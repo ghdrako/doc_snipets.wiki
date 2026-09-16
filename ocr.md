@@ -1,3 +1,5 @@
+# Ocr
+
 * https://news.ycombinator.com/item?id=42952605
 
 Traditional OCR providers (azure, tesseract, aws textract, etc.) is that they're ~85% accurate

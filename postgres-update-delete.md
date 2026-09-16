@@ -1,3 +1,5 @@
+# Postgres update delete
+
 Są dwa sposoby modyfikacji danych w tabeli za pomocą wartości pobranych z innej tabeli. Pierwszy z
 nich to podzapytanie w klauzuli ``SET``
 ```

@@ -1,4 +1,6 @@
 
+# Python dos attack
+
 * https://www.techgeekbuzz.com/blog/how-to-make-a-syn-flooding-attack-in-python/
 * https://www.binarytides.com/python-syn-flood-program-raw-sockets-linux/
 * https://github.com/EmreOvunc/Python-SYN-Flood-Attack-Tool/blob/master/py3_synflood_cmd.py

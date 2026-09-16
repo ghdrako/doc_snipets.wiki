@@ -1,3 +1,5 @@
+# Postgres generate ddl
+
 Method
 1. pgdump
 “-s” (schema only) and “-t” (tables) options you get the DDL for the complete table.

@@ -1,3 +1,5 @@
+# Linux vi vim neovim nvim
+
 ### nvim
 * https://medium.com/@dinithwalpitagama/a-vim-haters-guide-to-neovim-6f235551689e
 * https://blog.codeminer42.com/a-noobs-neovim-journey-pt-1-but-why/

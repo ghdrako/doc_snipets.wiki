@@ -1,3 +1,5 @@
+# Linux nix nixos
+
 * https://nixos.org/
 * https://nixos.wiki/wiki/
 * https://nix.dev/

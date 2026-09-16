@@ -1,3 +1,5 @@
+# Przetarf rfi rfp rfq
+
 ```
 Analiza potrzeb → RFI → (PQQ/EOI) → RFP → RFQ → Ocena ofert → Negocjacje → Wybór i umowa → Realizacja → Zamknięcie
 ```

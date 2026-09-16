@@ -1,3 +1,5 @@
+# Linux od
+
 Conver from binary to hexdump (without new line):
 ```
 od -t x1 -An file |tr -d '\n '

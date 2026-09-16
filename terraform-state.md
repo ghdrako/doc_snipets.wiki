@@ -1,3 +1,5 @@
+# Terraform state
+
 ### Mapping to the real world
 Terraform requires some sort of database to map Terraform config to the real world. When your configuration contains a resource resource "google_compute_instance" "foo", Terraform uses this map to know that instance i-abcd1234 is represented by that resource.
 

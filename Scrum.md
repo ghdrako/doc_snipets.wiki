@@ -1,3 +1,5 @@
+# Scrum
+
 * backlog - rejestr produktu (historyjki, test case, bledy, use case)
 * refainment - uszegóławianie backlogu
 * star points - 

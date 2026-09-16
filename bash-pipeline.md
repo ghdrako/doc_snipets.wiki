@@ -1,4 +1,6 @@
 
+# Bash pipeline
+
 In Linux/Solaris, you can instruct a command to receive its input from a file with the < character. This technique is known as _redirection_. In this example, the mailx command is used to send a trace file named to an e-mail address:
 ```
 $ mailx -s "trace file" dba@gmail.com <O1212_ora_21018.trc 

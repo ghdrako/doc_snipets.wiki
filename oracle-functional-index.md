@@ -1,3 +1,5 @@
+# Oracle functional index
+
 ```
 select .... where name = lower(:search_string)
 

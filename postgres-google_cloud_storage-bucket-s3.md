@@ -1,3 +1,5 @@
+# Postgres google cloud storage bucket s3
+
 #### google_cloud_storage
 1. Uprawnienia iam do buckety dla sa sql-a
 2. `CREATE EXTENSION IF NOT EXISTS google_cloud_storage;`

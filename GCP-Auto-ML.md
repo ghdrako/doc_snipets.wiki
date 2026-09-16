@@ -1,3 +1,5 @@
+# GCP Auto ML
+
 AutoML comes into play when pretrained models are not fit for purpose. As an example,
 the Vision API can recognize a sofa, but what if we want to recognize a particular sofa that
 our company produces? The Vision API cannot do that for us.In such a case, we need to use AutoML or train our own model. 

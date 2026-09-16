@@ -1,3 +1,5 @@
+# Postgres logs
+
 * https://sematext.com/blog/postgresql-logs/
 
 PostgreSQL logs are text files showing you information related to what is currently happening in your database system. This includes who has access to what component, what errors have occurred, what settings have changed, what queries are in process, and what transactions are being executed.

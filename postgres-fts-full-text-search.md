@@ -1,3 +1,5 @@
+# Postgres fts full text search
+
 Pełnotekstowe przeszukiwanie (Full Text Search) jest wbudowaną funkcjonalnością PostgreSQL.
 Od wersji PostgreSQL 8.3, dostępne są natywnie:
 * tsvector – typ danych do reprezentacji przeszukiwanego tekstu

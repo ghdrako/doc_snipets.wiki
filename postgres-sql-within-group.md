@@ -1,3 +1,5 @@
+# Postgres sql within group
+
 Od postgres 9.4
 
 Klauzula `WITHIN` group to nowa klauzula dla agregatów przy użyciu funkcji, których dane muszą być sortowane. Niektóre funkcje zostały dodane, aby w pełni wykorzystać tę nową klauzulę.

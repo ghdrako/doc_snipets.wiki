@@ -1,3 +1,5 @@
+# Kubectl nodeSelector node selector
+
 show the existing labels on each node in our cluster 
 ```
 k get no --show-labels

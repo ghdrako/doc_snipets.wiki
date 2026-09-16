@@ -1,3 +1,5 @@
+# Oracle sqlldr
+
 * https://docs.oracle.com/cd/B19306_01/server.102/b14215/ldr_params.htm
 * https://docs.oracle.com/cd/B19306_01/server.102/b14215/ldr_control_file.htm
 * https://stackoverflow.com/questions/6521595/oracle-sql-loader-skip-option-for-multiple-infiles

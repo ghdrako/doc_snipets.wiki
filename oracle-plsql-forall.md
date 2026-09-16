@@ -1,3 +1,5 @@
+# Oracle plsql forall
+
  Write data back to the database in bulk
 
 There are three ways you can use the forall statement. The easiest way to use it is

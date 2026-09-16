@@ -1,3 +1,5 @@
+# Postgres blog
+
 ```
 # Create a table to store image data  
 CREATE TABLE images (  

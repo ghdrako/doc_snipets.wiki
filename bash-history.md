@@ -1,3 +1,5 @@
+# Bash history
+
 * https://www.cherryservers.com/blog/a-complete-guide-to-linux-bash-history
 
 * https://macromates.com/blog/2008/working-with-history-in-bash/

@@ -1,3 +1,5 @@
+# GCP cloud sql query insight
+
 * https://www.dbi-services.com/blog/google_insights/
 * https://cloud.google.com/sql/docs/postgres/using-query-insights
 * https://cloud.google.com/blog/topics/developers-practitioners/boost-your-query-performance-troubleshooting-skills-cloud-sql-insights

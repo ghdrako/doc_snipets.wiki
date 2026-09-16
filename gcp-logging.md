@@ -1,3 +1,5 @@
+# GCP logging
+
 ```
 gcloud logging logs list # View the available logs on the system
 gcloud logging logs list --filter="compute"  # View the logs that relate to compute resources

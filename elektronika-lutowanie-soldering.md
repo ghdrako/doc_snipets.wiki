@@ -1,3 +1,5 @@
+# Elektronika lutowanie soldering
+
 * https://github.com/Ralim/IronOS
 * https://www.youtube.com/watch?v=P81IG0DZ1kg&t=494s
 * https://www.youtube.com/playlist?list=PL926EC0F1F93C1837

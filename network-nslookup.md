@@ -1,3 +1,5 @@
+# Network nslookup
+
  It is used to display DNS details, such as the IP address, the MX records for a domain or the NS servers of a domain.
 
 nslookup can operate in two modes: interactive and non-interactive.

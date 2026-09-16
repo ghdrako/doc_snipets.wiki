@@ -1,3 +1,5 @@
+# Git alias
+
 List defined aliases
 ```
 git config --get-regexp ^alias

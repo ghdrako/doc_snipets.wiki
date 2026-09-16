@@ -1,3 +1,5 @@
+# Postgres inheritence etl table schema migration
+
 * https://www.percona.com/blog/performing-etl-using-inheritance-in-postgresql/
 
 Inheritance, in this context, allows a database object to inherit both the structure and behaviour from other database objects. Specifically, table inheritance enables the creation of child tables that inherit the column attributes of a parent table, offering a clear and efficient way to model data hierarchies. In simpler terms, the child table incorporates all the columns of the parent table while also accommodating additional columns unique to itself.

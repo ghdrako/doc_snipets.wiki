@@ -1,3 +1,5 @@
+# Postgres tool
+
 Tools | Description
 --- | ---
 psql | PostgreSQL Interactive Terminal

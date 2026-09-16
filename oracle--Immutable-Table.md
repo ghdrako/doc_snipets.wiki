@@ -1,3 +1,5 @@
+# Oracle Immutable Table
+
 Oracle Database 21c introduced the concept of immutable tables. Immutable tables 
 are insert-only tables in which existing data cannot be changed. Deleting rows from 
 the immutable table is prohibited unless the insert occurred more than the specified 

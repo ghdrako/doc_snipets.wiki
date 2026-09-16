@@ -1,3 +1,5 @@
+# Postgres cluster table
+
 * https://www.postgresql.org/docs/15/sql-cluster.html
 ```
 CLUSTER [ ( option [, ...] ) ] [ table_name [ USING index_name ] ]

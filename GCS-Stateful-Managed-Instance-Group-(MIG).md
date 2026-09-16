@@ -1,3 +1,5 @@
+# GCS Stateful Managed Instance Group (MIG)
+
 A managed instance group is a feature of GCE that allows you to group VM instances
 together as a cluster, and associate autoscaling policies to that group so that new instances
 can be added (scaled out) or removed (scaled in) as needed. This capability is also

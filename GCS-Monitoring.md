@@ -1,3 +1,5 @@
+# GCS Monitoring
+
 ### Monitoring cloud services and analyzing logs
 The primary components of a monitoring solution on GCP are **Workspaces** and the **Cloud Monitoring** and **Cloud Logging** services.
 

@@ -1,3 +1,5 @@
+# Kubernetes kubectl configuration
+
 https://kubernetes.io/docs/reference/kubectl/overview/
 
 kubectl looks for a file named config in the $HOME/.kube.
