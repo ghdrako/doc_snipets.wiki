@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres MVCC visibility check mechanism
 
 * https://www.postgresql.org/docs/current/ddl-system-columns.html

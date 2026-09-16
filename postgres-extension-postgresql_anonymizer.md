@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgres extension postgresql anonymizer
 
 * https://github.com/nucleuscloud/neosync

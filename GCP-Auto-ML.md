@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Auto ML
 
 AutoML comes into play when pretrained models are not fit for purpose. As an example,

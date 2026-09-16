@@ -1,3 +1,8 @@
+---
+tags:
+  - open
+---
+
 # Open telemetry otel
 
 * https://opentelemetry.io/docs/

@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP logging
 
 ```

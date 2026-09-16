@@ -1,3 +1,8 @@
+---
+tags:
+  - ogolne
+---
+
 # Ml post‐training
 
 ### post-training

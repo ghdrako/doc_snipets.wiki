@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres two‐phase commit 2‐phase
 
 * https://www.postgresql.org/docs/current/sql-prepare-transaction.html

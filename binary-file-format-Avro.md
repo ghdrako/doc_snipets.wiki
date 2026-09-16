@@ -1,3 +1,10 @@
+---
+tags:
+  - data-engineering
+  - file-formats
+  - storage
+---
+
 # Binary file format Avro
 
 * https://avro.apache.org/docs/1.11.1/specification/#object-container-files

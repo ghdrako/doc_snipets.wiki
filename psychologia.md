@@ -1,3 +1,8 @@
+---
+tags:
+  - psychologia
+---
+
 # Psychologia
 
 https://kobieta.wp.pl/psychiatrka-opisuje-niebezpieczne-zjawisko-stajemy-sie-wydajnymi-maszynami-ktore-zapominaja-jak-czuc-7225649263266368a

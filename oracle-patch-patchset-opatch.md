@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle patch patchset opatch
 
 * CPU (Critical Patch Updates) → poprawki bezpieczeństwa, instalowane kwartalnie.

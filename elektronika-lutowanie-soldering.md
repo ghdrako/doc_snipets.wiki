@@ -1,3 +1,10 @@
+---
+tags:
+  - elektronika
+  - hardware
+  - iot
+---
+
 # Elektronika lutowanie soldering
 
 * https://github.com/Ralim/IronOS

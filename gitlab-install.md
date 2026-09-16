@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Gitlab install
 
 https://github.com/gitlabhq/gitlabhq/blob/master/doc/install/installation.md

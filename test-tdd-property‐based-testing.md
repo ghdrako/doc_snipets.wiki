@@ -1,3 +1,8 @@
+---
+tags:
+  - test
+---
+
 # Test tdd property‐based testing
 
 * https://danluu.com/testing/

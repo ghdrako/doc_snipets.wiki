@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux hexdump
 
 ```

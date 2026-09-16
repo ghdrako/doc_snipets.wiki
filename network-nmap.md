@@ -1,3 +1,9 @@
+---
+tags:
+  - networking
+  - sysadmin
+---
+
 # Network nmap
 
 * https://nmap.org/docs.html

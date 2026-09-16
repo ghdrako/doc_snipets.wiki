@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres predefined role
 
 * https://www.postgresql.org/docs/current/predefined-roles.html

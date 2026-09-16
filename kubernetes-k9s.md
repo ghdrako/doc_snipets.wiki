@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes k9s
 
 * https://k9scli.io/

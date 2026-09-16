@@ -1,3 +1,8 @@
+---
+tags:
+  - gpg
+---
+
 # Gpg
 
 gpg

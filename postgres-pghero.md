@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pghero
 
 PgHero is an open source PostgreSQL performance dashboard. PgHero ships as an open source Rails Engine and has been added to Rideshare as a Ruby gem. It’s also available as a Docker container.[167]

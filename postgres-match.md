@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres match
 
 * https://www.postgresql.org/docs/current/sql-merge.html

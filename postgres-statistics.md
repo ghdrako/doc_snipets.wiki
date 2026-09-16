@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres statistics
 
 * https://www.youtube.com/watch?v=ApAClPFJ_rU

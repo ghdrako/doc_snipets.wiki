@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres logica replication ddl
 
 * wiki https://wiki.postgresql.org/wiki/Logical_replication_of_DDLs

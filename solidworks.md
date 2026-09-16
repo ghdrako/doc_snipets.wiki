@@ -1,3 +1,8 @@
+---
+tags:
+  - solidworks
+---
+
 # Solidworks
 
 * https://solidmania.com/samodzielna-nauka-solidworks-gdzie-i-jak-sie-uczyc-online/

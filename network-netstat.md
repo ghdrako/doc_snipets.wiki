@@ -1,3 +1,11 @@
+---
+tags:
+  - networking
+  - security
+  - sysadmin
+  - traffic-analysis
+---
+
 # Network netstat
 
 * https://www.howtogeek.com/513003/how-to-use-netstat-on-linux/

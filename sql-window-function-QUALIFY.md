@@ -1,3 +1,8 @@
+---
+tags:
+  - sql
+---
+
 # Sql window function QUALIFY
 
 #### window functions

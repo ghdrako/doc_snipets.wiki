@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres administration
 
 * [System Administration Functions](https://www.postgresql.org/docs/current/functions-admin.html)

@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - microsoft
+  - mssql
+---
+
 # Mssql sql functions
 
 ### Date

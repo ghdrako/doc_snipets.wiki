@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux od
 
 Conver from binary to hexdump (without new line):

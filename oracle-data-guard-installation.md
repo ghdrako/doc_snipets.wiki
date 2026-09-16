@@ -1,3 +1,11 @@
+---
+tags:
+  - data-guard
+  - database
+  - high-availability
+  - oracle
+---
+
 # Oracle data guard installation
 
 * https://martincarstenbach.com/2017/12/13/little-things-worth-knowing-redo-transport-in-data-guard-12-2-part-1/

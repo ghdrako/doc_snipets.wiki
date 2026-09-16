@@ -1,3 +1,10 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+---
+
 # Ansible file managament
 
 #### Creating Directories

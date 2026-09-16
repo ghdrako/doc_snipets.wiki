@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres languages
 
 * https://docs.postgresql.fr/current/plperl.html 

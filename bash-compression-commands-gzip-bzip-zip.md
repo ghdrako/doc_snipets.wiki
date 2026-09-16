@@ -1,3 +1,9 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
 
 # Bash compression commands gzip bzip zip
 

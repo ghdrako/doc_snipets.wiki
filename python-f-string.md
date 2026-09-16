@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python f string
 
 ```

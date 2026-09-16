@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes port forwarding
 
 * https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/

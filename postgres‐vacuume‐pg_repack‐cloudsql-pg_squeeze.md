@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - maintenance
+  - postgres
+  - storage
+  - tuning
+---
+
 # Postgres‐vacuume‐pg repack‐cloudsql pg squeeze
 
 * https://cloud.google.com/sql/docs/postgres/extensions#pg_repack

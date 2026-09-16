@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgres extension orafce
 
 * https://pgxn.org/dist/orafce/

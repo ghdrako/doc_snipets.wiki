@@ -1,3 +1,8 @@
+---
+tags:
+  - cryptography
+---
+
 # Cryptography mac hmac
 
 Hashes are great, so long as you take care to distribute the hash and

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle users
 
 * https://support.dbagenesis.com/oracle-database/users-roles-profiles-in-oracle

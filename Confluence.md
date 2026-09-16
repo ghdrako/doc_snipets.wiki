@@ -1,3 +1,8 @@
+---
+tags:
+  - confluence
+---
+
 # Confluence
 
 ### Dodanie nowej stron z możliwością dodawania załączników

@@ -1,3 +1,8 @@
+---
+tags:
+  - windows
+---
+
 # Windows
 
 #### Manager urzadzen

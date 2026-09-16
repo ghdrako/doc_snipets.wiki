@@ -1,3 +1,8 @@
+---
+tags:
+  - hashicorp
+---
+
 # Hashicorp Valut Kubernetes integration
 
 https://learn.hashicorp.com/tutorials/vault/kubernetes-external-vault?in=vault/kubernetes

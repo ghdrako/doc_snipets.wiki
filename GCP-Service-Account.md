@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - gcp
+  - iam
+  - security
+---
+
 # GCP Service Account
 
 ### Service Account

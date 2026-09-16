@@ -1,3 +1,8 @@
+---
+tags:
+  - ansi
+---
+
 # Ansi sql standard
 
 * https://www.w3resource.com/sql/sql-syntax.php

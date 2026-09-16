@@ -1,3 +1,12 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform ansible
 
 * https://www.ansible.com/blog/ansible-vs.-terraform-demystified

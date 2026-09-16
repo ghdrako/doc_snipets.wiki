@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - oracle
+  - plsql
+  - programmability
+  - sql
+---
+
 # Oracle plsql bulk collect
 
  Get the data from the database in bulk.

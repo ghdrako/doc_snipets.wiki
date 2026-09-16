@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres manage clusters pg lsclusters pg dropcluster pg ctlcluster pg createcluster ubuntu debian
 
 * https://manpages.ubuntu.com/manpages/questing/en/man1/pg_lsclusters.1.html

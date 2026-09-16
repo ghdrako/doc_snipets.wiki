@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle nls params date timestamp format
 
 NLS_TIMESTAMP_FORMAT defines the default timestamp format to use with the TO_CHAR and TO_TIMESTAMP functions.

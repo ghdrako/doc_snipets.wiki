@@ -1,3 +1,8 @@
+---
+tags:
+  - ogolne
+---
+
 # Ml zapiski
 
 * Basic machine learning models available in Scikit-learn (https://scikit-learn.org/) and in GPU-specialized libraries [such as NVIDIA Rapids (https:// 

@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgres extension pg checksums
 
 #### pg_checksum (Postgres 12+)

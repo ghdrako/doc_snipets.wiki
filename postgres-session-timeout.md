@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres session timeout
 
 * https://stackoverflow.com/questions/12391174/how-to-close-idle-connections-in-postgresql-automatically

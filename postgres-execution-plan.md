@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - performance
+  - postgres
+  - sql
+  - tuning
+---
+
 # Postgres execution plan
 
 Gdy serwer pobiera żądanie, wykonywany jest zestaw procesów. Najpierw parser wykonuje analizę składniową żądania. Następnie, jeśli to konieczne, rewriter przepisuje żądanie. Aby to zrobić, bierze pod uwagę reguły, widoki niematerializowane i funkcje SQL. Jeśli reguła wymaga zmiany zapytania, wysłane zapytanie jest zastępowane nowym. Jeśli używany jest widok niematerializowany, zapytanie, które zawiera, jest integrowane z wysłanym zapytaniem. To samo dotyczy osadzalnej funkcji SQL. Następnie planista wygeneruje wszystkie plany wykonania. Oblicza koszt każdego planu, a następnie wybiera najtańszy plan, a więc najbardziej interesujący. Na koniec wykonawca wykonuje zapytanie. Aby to zrobić, musi zacząć od odzyskania niezbędnych blokad na obiektach docelowych. Po odzyskaniu blokad wykonywane jest zapytanie.Po wykonaniu żądania wysyła wyniki użytkownikowi.

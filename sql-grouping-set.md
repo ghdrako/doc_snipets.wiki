@@ -1,3 +1,8 @@
+---
+tags:
+  - sql
+---
+
 # Sql grouping set
 
 CUBE, ROLLUP, and GROUPING SETS

@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - cloudsql
+  - database
+  - gcp
+---
+
 # GCP alloydb
 
 * https://docs.cloud.google.com/alloydb/docs

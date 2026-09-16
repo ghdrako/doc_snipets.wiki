@@ -1,3 +1,11 @@
+---
+tags:
+  - internals
+  - linux
+  - storage
+  - sysadmin
+---
+
 # Linux disk internals
 
 * [Why does writing 14 bytes to a file write 73 kilobytes to disk?](https://www.cyberdemon.org/2023/08/17/io-inflation.html)

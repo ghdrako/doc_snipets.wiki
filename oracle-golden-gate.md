@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle golden gate
 
 * https://docs.oracle.com/goldengate/gg121211/gg-adapter/GADAD/intro_adapter.htm#GADAD615

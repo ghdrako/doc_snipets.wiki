@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - database-admin
+  - oracle
+  - sysadmin
+---
+
 # Oracle admin datafiles tablespace
 
 * https://support.dbagenesis.com/oracle-database/tablespace-administration

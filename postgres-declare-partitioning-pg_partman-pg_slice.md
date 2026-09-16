@@ -1,3 +1,11 @@
+---
+tags:
+  - data-modeling
+  - database
+  - partitioning
+  - postgres
+---
+
 # Postgres declare partitioning pg partman pg slice
 
 ### Partition Manager(pg_partman) 

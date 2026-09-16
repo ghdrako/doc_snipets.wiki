@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python pyenv
 
 * https://realpython.com/intro-to-pyenv/

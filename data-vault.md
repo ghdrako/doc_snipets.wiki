@@ -1,3 +1,10 @@
+---
+tags:
+  - secrets
+  - security
+  - vault
+---
+
 # Data vault
 
 Dan Linstedt’s Data Vault modeling is a methodology for long-term historical storage of data coming 

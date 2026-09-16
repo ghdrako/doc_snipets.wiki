@@ -1,3 +1,10 @@
+---
+tags:
+  - ai
+  - llm
+  - rag
+---
+
 # Ai llm mcp
 
 * https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro

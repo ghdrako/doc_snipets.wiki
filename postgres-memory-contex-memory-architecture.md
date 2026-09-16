@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres memory contex memory architecture
 
 #### Memory architecture

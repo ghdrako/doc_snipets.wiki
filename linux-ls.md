@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux ls
 
 Wyswietl tylko katalogi

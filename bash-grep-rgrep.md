@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - cli-tools
+  - scripting
+  - shell
+  - text-processing
+---
 
 # Bash grep rgrep
 

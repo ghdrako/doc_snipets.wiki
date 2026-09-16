@@ -1,3 +1,8 @@
+---
+tags:
+  - graph
+---
+
 # Graph database
 
 * neo4j

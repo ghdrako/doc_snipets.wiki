@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - oracle
+  - performance
+  - sql
+  - tuning
+---
 
 # Oracle explain plan autotrace
 

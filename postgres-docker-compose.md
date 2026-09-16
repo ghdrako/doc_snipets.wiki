@@ -1,3 +1,12 @@
+---
+tags:
+  - containers
+  - database
+  - docker
+  - docker-compose
+  - postgres
+---
+
 # Postgres docker compose
 
 ```

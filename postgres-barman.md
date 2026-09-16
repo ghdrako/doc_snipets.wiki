@@ -1,3 +1,11 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - postgres
+---
+
 # Postgres barman
 
 Barman (Backup and Recovery Manager) is a Postgres backup tool and an [open-source project](https://pgbarman.org/) with contributors from around the globe.  [Barman](https://www.enterprisedb.com/blog/BARMAN-Backup-Azure-Blob) provides robust backup and recovery solutions for Postgres. Key features of Barman include 

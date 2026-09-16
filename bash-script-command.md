@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - best-practices
+  - scripting
+  - shell
+---
+
 # Bash script command
 
 ``script`` is used to take a copy of everything which is output to the terminal and place it in a log file. It should be followed by the name of the file to place the log in, and the exit command should be used to stop logging and close the file.

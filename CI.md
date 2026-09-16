@@ -1,3 +1,8 @@
+---
+tags:
+  - ogolne
+---
+
 # CI
 
 CI checks for the application, like 

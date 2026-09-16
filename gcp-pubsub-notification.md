@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP pubsub notification
 
 * https://cloud.google.com/storage/docs/gsutil/commands/notification

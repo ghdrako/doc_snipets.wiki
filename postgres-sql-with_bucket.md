@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres sql with bucket
 
 #### Creating Histograms with Postgres

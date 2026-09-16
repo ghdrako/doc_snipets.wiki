@@ -1,3 +1,13 @@
+---
+tags:
+  - architecture
+  - database
+  - orm
+  - programming
+  - python
+  - sql
+---
+
 # Python database postgres psycopy2 pg8000
 
 ```

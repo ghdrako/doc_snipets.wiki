@@ -1,3 +1,11 @@
+---
+tags:
+  - data-modeling
+  - database
+  - partitioning
+  - postgres
+---
+
 # Postgres inheritence partitioning
 
 The table inheritance for partitioning tables is the old way of table 

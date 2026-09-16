@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - gcp
+  - iam
+  - security
+---
+
 # GCP Secret Manager
 
 Resoure:

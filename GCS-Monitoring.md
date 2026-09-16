@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS Monitoring
 
 ### Monitoring cloud services and analyzing logs

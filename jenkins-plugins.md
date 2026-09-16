@@ -1,3 +1,8 @@
+---
+tags:
+  - jenkins
+---
+
 # Jenkins plugins
 
 * [Pipeline Stage View](https://plugins.jenkins.io/pipeline-rest-api)  It allows you to have a visualization of your pipeline

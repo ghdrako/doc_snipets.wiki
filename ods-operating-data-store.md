@@ -1,3 +1,8 @@
+---
+tags:
+  - ods
+---
+
 # Ods operating data store
 
 ODS usually is positioned in between relational database(s) and DWH or EDWH components, and it is used to prepare data to be served to DWH through ETL, or other data architecture components used to process large amounts of raw data and create meaningful reports with aggregation and analytics on top large data sets. But it can be used also for:

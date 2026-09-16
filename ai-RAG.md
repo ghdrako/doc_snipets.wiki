@@ -1,3 +1,10 @@
+---
+tags:
+  - ai
+  - llm
+  - rag
+---
+
 # Ai RAG
 
 RAG architecture:

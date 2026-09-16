@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres rolling update index time series
 
 * https://stackoverflow.com/questions/42487658/partial-index-on-timestamp-against-current-time

@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - plpgsql
+  - postgres
+  - programmability
+  - sql
+---
+
 # Postgres trigger constraints
 
 * https://www.cybertec-postgresql.com/en/triggers-to-enforce-constraints/#what-is-wrong-with-our-trigger-constraint

@@ -1,3 +1,8 @@
+---
+tags:
+  - imagemagick
+---
+
 # ImageMagick
 
 * https://imagemagick.org

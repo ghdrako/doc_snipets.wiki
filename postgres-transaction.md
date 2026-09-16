@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres transaction
 
 * ``READ COMMITTED`` Default transaction isolation level

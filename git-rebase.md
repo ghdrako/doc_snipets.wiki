@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git rebase
 
 Rebase the feature branch onto the master branch using the following commands.

@@ -1,3 +1,8 @@
+---
+tags:
+  - spiffe
+---
+
 # SPIFFE SPIRE
 
 * https://devops.com/introduction-to-spiffe-spire/

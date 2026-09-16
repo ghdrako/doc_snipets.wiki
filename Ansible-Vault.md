@@ -1,3 +1,13 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+  - secrets
+  - security
+  - vault
+---
+
 # Ansible Vault
 
 [ansible-vault-win](https://pypi.org/project/ansible-vault-win/)

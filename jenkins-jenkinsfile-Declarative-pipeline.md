@@ -1,3 +1,8 @@
+---
+tags:
+  - jenkins
+---
+
 # Jenkins jenkinsfile Declarative pipeline
 
 * https://www.jenkins.io/doc/book/pipeline/jenkinsfile/#using-a-jenkinsfile

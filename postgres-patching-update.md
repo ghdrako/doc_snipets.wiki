@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres patching update
 
 PostgreSQL patching typically involves updating to a new minor version to address security vulnerabilities or bug fixes. The process generally includes backing up the database, stopping the PostgreSQL service, installing the new binaries, and then restarting the service. Specific steps and tools may vary depending on the operating system and whether you're using a single-instance or a high-availability (HA) cluster.

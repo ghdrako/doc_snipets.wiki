@@ -1,3 +1,8 @@
+---
+tags:
+  - ogolne
+---
+
 # Ml ocena modelu ewaluacja modelu
 
 #### Podział danych

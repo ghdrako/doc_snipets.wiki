@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pgTAP unit test pg prove pgunit testgres sql‐tap
 
 * https://pgtap.org/documentation.html#canyourelate

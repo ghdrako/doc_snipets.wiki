@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux qemu
 
 * https://www.baeldung.com/linux/qemu-from-terminal

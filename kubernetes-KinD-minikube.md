@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes KinD minikube
 
 * https://kind.sigs.k8s.io/

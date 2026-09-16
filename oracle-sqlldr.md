@@ -1,3 +1,11 @@
+---
+tags:
+  - data-migration
+  - database
+  - etl
+  - oracle
+---
+
 # Oracle sqlldr
 
 * https://docs.oracle.com/cd/B19306_01/server.102/b14215/ldr_params.htm

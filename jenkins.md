@@ -1,3 +1,8 @@
+---
+tags:
+  - jenkins
+---
+
 # Jenkins
 
 * https://www.jenkins.io/doc/

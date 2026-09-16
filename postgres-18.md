@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres 18
 
 * https://postgrespro.com/blog/pgsql/5971431

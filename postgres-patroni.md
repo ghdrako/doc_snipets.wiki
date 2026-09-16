@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres patroni
 
 * https://patroni.readthedocs.io/en/latest/

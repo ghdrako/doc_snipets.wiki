@@ -1,3 +1,8 @@
+---
+tags:
+  - telefon
+---
+
 # Telefon smartphone
 
 #### OnePlus 

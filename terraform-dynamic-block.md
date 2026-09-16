@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform dynamic block
 
 Terraform dynamic blocks are used to create repeatable nested blocks inside an argument. These dynamic blocks represent separate objects that are related or embedded with the containing object. Dynamic blocks are a lot like the for expression except dynamic blocks iterate over complex values.

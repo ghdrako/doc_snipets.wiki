@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux lxc containers
 
 * https://www.docker.com/blog/lxc-vs—docker/

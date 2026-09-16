@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle tryby pracy
 
 To start or shutdown the Oracle instance, you must connect to the instance with a special connection privilege. There are two of these privileges: SYSDBA for fully empowered database administrators and SYSOPER for users who start and shut down the database, but have no privileges to access user objects.

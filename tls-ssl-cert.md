@@ -1,3 +1,8 @@
+---
+tags:
+  - tls
+---
+
 # Tls ssl cert
 
 * W HTTP/1.1 i HTTP/2 szyfrowanie TLS działa na poziomie warstwy aplikacji, czyli jest dodawane do TCP.

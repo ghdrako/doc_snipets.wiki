@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes resource managment
 
 * https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/

@@ -1,3 +1,8 @@
+---
+tags:
+  - cloud
+  - gcp
+---
 
 # GCP Istio and the service mesh
 

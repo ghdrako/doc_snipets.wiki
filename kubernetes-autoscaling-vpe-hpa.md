@@ -1,3 +1,12 @@
+---
+tags:
+  - autoscaling
+  - containers
+  - devops
+  - kubernetes
+  - performance
+---
+
 # Kubernetes autoscaling vpe HPA
 
 #### [Vertical Pod Autoscaler (VPA)](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler)

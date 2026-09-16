@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash regexp
 
 * http://molk.ch/tips/gnu/bash/rematch.html

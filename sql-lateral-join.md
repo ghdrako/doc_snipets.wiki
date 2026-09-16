@@ -1,3 +1,8 @@
+---
+tags:
+  - sql
+---
+
 # Sql lateral join
 
 * https://jonmce.medium.com/what-the-heck-is-a-lateral-join-anyway-4c3345b94a63

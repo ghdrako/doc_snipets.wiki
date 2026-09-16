@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres rls row‐level sequrity
 
 * https://www.postgresql.org/docs/current/sql-createpolicy.html

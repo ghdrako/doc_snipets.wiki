@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres 16
 
 * https://www.postgresql.org/docs/16/release-16.html

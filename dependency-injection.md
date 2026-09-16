@@ -1,3 +1,8 @@
+---
+tags:
+  - dependency
+---
+
 # Dependency injection
 
 ### Framework

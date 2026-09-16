@@ -1,3 +1,8 @@
+---
+tags:
+  - scrum
+---
+
 # Scrum
 
 * backlog - rejestr produktu (historyjki, test case, bledy, use case)

@@ -1,3 +1,10 @@
+---
+tags:
+  - algorithms
+  - data-science
+  - machine-learning
+---
+
 # Ml Naive Bayes
 
 Bayes

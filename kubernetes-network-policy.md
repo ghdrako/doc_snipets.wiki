@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes network policy
 
 * https://github.com/ahmetb/kubernetes-network-policy-recipes

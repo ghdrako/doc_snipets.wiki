@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - cloudsql
+  - database
+  - gcp
+---
+
 # GCP cloudsql sqlproxy
 
 * https://github.com/GoogleCloudPlatform/cloud-sql-proxy

@@ -1,3 +1,8 @@
+---
+tags:
+  - wiki
+---
+
 # Wiki markdown standalone
 
 * silverbullet

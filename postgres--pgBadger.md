@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pgBadger
 
 * https://github.com/darold/pgbadger

@@ -1,3 +1,8 @@
+---
+tags:
+  - rekurencja
+---
+
 # Rekurencja ogonowa tail call optimization
 
 * https://blog.reverberate.org/2021/04/21/musttail-efficient-interpreters.html

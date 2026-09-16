@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle monitoring sql
 
 #### `V$SESSSION_LONGOPS`

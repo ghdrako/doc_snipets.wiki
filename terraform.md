@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform
 
 * https://opentofu.org/ - opensource fork

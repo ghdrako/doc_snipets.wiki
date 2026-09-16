@@ -1,3 +1,10 @@
+---
+tags:
+  - data-engineering
+  - file-formats
+  - storage
+---
+
 # Binary file format Parquet
 
 * https://parquet.apache.org/

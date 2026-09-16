@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Gitops
 
 * https://opengitops.dev/

@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - high-availability
+  - postgres
+  - replication
+---
+
 # Postgresql logical replication pglogical monitoring
 
 Funkcja show_subscription_status zawiera connection string z haslem dlatego zostala stworzona safe_show_subscription_status

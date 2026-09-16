@@ -1,3 +1,8 @@
+---
+tags:
+  - cloudsql
+---
+
 # Cloudsql postgres IAM
 
 ```

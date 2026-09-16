@@ -1,3 +1,8 @@
+---
+tags:
+  - lsp
+---
+
 # LSP Language Server Protocol
 
  Language Server Protocol

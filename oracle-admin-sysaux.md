@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - database-admin
+  - oracle
+  - sysadmin
+---
+
 # Oracle admin sysaux
 
 Oracle Database 10g Oracle introduced the SYSAUX tablespace.

@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+  - syntax
+---
+
 # Bash Heredocs And Herestrings
 
 ### Heredocs

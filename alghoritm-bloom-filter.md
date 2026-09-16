@@ -1,3 +1,8 @@
+---
+tags:
+  - alghoritm
+---
+
 # Alghoritm bloom filter
 
 * https://llimllib.github.io/bloomfilter-tutorial/

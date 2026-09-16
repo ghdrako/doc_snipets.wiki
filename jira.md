@@ -1,3 +1,8 @@
+---
+tags:
+  - jira
+---
+
 # Jira
 
 * Jira Work Management (JWM) 

@@ -1,3 +1,8 @@
+---
+tags:
+  - prometheus
+---
+
 # Prometheus service discovery relabeling
 
 * Prometheus Service Discovery code base: https://github.com/prometheus/prometheus/tree/v2.46.0/discovery

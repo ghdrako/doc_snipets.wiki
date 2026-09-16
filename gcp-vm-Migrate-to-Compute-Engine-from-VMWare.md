@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - compute-engine
+  - gcp
+  - infrastructure
+---
+
 # GCP vm Migrate to Compute Engine from VMWare
 
 ### Resource

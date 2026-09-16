@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform prezentacja
 
 ##  IaC - kod tworzy infrastrukturę i odzwierciedla ja

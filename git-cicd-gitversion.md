@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git cicd gitversion
 
 * https://medium.com/@pkjackson466/unlock-efficiency-automated-version-management-using-gitversion-f1c8e4343108

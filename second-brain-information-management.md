@@ -1,3 +1,8 @@
+---
+tags:
+  - second
+---
+
 # Second brain information management
 
 * https://www.ssp.sh/brain/

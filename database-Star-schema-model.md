@@ -1,3 +1,9 @@
+---
+tags:
+  - architecture
+  - database
+---
+
 # Database Star schema model
 
 ![obraz](https://github.com/user-attachments/assets/5785608c-1fef-41c0-9293-cd895a866d1e)

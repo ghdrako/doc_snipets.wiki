@@ -1,3 +1,11 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - postgres
+---
+
 # Postgres backup pgbackrest
 
 * https://pgbackrest.org/

@@ -1,3 +1,12 @@
+---
+tags:
+  - bash
+  - cli-tools
+  - scripting
+  - shell
+  - text-processing
+---
+
 # Bash httpie http‐prompt curl
 
 * https://http-prompt.com/

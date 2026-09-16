@@ -1,3 +1,9 @@
+---
+tags:
+  - containers
+  - docker
+---
+
 # Windows Docker Desktop kubernetes
 
  Verify your Kubernetes cluster

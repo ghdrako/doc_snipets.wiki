@@ -1,3 +1,8 @@
+---
+tags:
+  - groovy
+---
+
 # Groovy
 
 * https://groovy-lang.org/documentation.html

@@ -1,3 +1,10 @@
+---
+tags:
+  - backend
+  - java
+  - jvm
+---
+
 # Java HikariPool
 
 * https://github.com/brettwooldridge/HikariCP

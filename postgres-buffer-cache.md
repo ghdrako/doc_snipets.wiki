@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - internals
+  - postgres
+  - storage
+---
+
 # Postgres buffer cache
 
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-extension-pg_buffercache

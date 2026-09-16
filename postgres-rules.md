@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres rules
 
 Rule system that allows you to rewrite and modify the execution of queries. This is a Postgres extension of the SQL Standard for defining actions such as "when we UPDATE table a, also INSERT into table b" or "when we SELECT from table x, instead SELECT from table y".

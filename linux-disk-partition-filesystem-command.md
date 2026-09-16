@@ -1,3 +1,11 @@
+---
+tags:
+  - internals
+  - linux
+  - storage
+  - sysadmin
+---
+
 # Linux disk partition filesystem command
 
 * https://github.com/ghdrako/doc_snipets/wiki/linux-disk-administration

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres configuration pg hba.conf
 
 The Host-Based Authentication ( hba ) file determines which users can connect to which databases. It governs from which hosts or networks a user can connect and determines which authentication methods, such as md5, password, peer, and so on, can be used. All connections to the PostgreSQL server are checked against the pg_hba file to determine if the connection should be allowed or rejected.

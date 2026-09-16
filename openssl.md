@@ -1,3 +1,8 @@
+---
+tags:
+  - openssl
+---
+
 # Openssl
 
 #### Migration to Openssl 3.0

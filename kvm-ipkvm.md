@@ -1,3 +1,8 @@
+---
+tags:
+  - kvm
+---
+
 # Kvm ipkvm
 
 * https://github.com/espkvm/espkvm

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle audit trial
 
 #### Oracle Database Auditing Types

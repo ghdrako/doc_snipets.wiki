@@ -1,3 +1,8 @@
+---
+tags:
+  - asembler
+---
+
 # Asembler intel x86 arm
 
 #### ARM

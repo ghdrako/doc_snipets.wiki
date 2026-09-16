@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - nosql
+---
+
 # Sqlite rqlite turso marmot
 
 * https://joyofrails.com/articles/what-you-need-to-know-about-sqlite

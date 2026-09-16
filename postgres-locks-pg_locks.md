@@ -1,3 +1,12 @@
+---
+tags:
+  - concurrency
+  - database
+  - internals
+  - locking
+  - postgres
+---
+
 # Postgres locks pg locks
 
 * https://www.postgresql.org/docs/current/view-pg-locks.html

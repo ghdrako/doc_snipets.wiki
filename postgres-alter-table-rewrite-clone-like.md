@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres alter table rewrite clone like
 
 * https://dev.to/mongodb/alter-table-add-column-2nlp

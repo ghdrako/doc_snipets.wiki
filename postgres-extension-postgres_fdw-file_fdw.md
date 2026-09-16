@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgres extension postgres fdw file fdw
 
 * https://wiki.postgresql.org/wiki/Foreign_data_wrappers

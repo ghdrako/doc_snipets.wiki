@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux io
 
 #### Synchroniczne - przenoszenie miedzy cache jadra a cache user space

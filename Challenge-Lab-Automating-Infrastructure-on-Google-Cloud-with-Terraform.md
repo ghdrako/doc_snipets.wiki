@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Challenge Lab Automating Infrastructure on Google Cloud with Terraform
 
 ### Task 1. Create the configuration files

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres replication
 
 * https://www.postgresql.org/docs/current/different-replication-solutions.html

@@ -1,3 +1,11 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - postgres
+---
+
 # Postgres PITR
 
 1. Przygotowanie: konfiguracja ciągłej archiwizacji WAL

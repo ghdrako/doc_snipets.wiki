@@ -1,3 +1,12 @@
+---
+tags:
+  - bash
+  - cli-tools
+  - scripting
+  - shell
+  - text-processing
+---
+
 # Bash wget
 
 ```

@@ -1,3 +1,14 @@
+---
+tags:
+  - cloud
+  - cloudsql
+  - database
+  - devops
+  - gcp
+  - iac
+  - terraform
+---
+
 # GCP cloudsql terraform
 
 * https://cloud.google.com/docs/terraform/blueprints/terraform-blueprints

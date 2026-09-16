@@ -1,3 +1,10 @@
+---
+tags:
+  - data-engineering
+  - file-formats
+  - storage
+---
+
 # Ml reinforcment tearning rl
 
 rl

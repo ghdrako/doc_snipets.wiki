@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - database
+  - postgres
+---
+
 # Postgres database nationality collation characterset
 
 * https://learnsql.com/blog/collations-in-postgresql/

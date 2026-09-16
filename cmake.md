@@ -1,3 +1,8 @@
+---
+tags:
+  - cmake
+---
+
 # Cmake
 
 * [How to Use CMake Without the Agonizing Pain - Part 1](https://alexreinking.com/blog/how-to-use-cmake-without-the-agonizing-pain-part-1.html)

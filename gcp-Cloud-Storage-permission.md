@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Cloud Storage permission
 
 **Uniform bucket-level access** allows you to use Identity and Access Management (IAM) alone to manage permissions. 

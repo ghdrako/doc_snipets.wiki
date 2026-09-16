@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+  - syntax
+---
+
 # Bash array list
 
 Array: An array is a numbered list of strings: It maps integers to strings. 

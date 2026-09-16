@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP App Engine
 
 Some of the key features of GAE that make it a great compute option include being

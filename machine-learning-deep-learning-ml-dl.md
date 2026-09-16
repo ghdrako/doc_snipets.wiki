@@ -1,3 +1,8 @@
+---
+tags:
+  - machine
+---
+
 # Machine learning deep learning ml dl
 
 * https://github.com/jacobhilton/deep_learning_curriculum

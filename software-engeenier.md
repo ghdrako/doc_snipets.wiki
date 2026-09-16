@@ -1,3 +1,8 @@
+---
+tags:
+  - software
+---
+
 # Software engeenier
 
 [What are the characteristics of a bad software engineer?](https://www.quora.com/What-are-the-characteristics-of-a-bad-software-engineer)

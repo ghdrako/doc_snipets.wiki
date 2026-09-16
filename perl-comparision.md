@@ -1,3 +1,9 @@
+---
+tags:
+  - perl
+  - scripting
+---
+
 # Perl comparision
 
 Numeric  |  String   |      Meaning

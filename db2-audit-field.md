@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - db2
+  - ibm
+---
+
 # Db2 audit field
 
  special column that tracks changes to each row automatically

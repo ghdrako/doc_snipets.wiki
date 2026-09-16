@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres mask anonimize data
 
 * https://pgxn.org/dist/postgresql_anonymizer/

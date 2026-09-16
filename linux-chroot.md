@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux chroot
 
 * https://akashrajpurohit.com/blog/how-to-create-a-restricted-environment-with-the-linux-chroot-command/

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pg restore
 
 * https://www.postgresql.org/docs/current/app-pgrestore.html

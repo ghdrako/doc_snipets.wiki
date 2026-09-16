@@ -1,3 +1,12 @@
+---
+tags:
+  - ansible
+  - automation
+  - containers
+  - devops
+  - docker
+---
+
 # Ansible docker
 
 #### Ansible Docker Modules

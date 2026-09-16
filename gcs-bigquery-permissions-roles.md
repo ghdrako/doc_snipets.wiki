@@ -1,3 +1,8 @@
+---
+tags:
+  - cloud
+  - gcp
+---
 
 # Gcs bigquery permissions roles
 

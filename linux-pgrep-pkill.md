@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux pgrep pkill
 
 It searches for all the named processes that can be specified as extended regular expression patterns,

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle sqlplus
 
 * https://blog.mclaughlinsoftware.com/2021/05/25/sqlplus-tutorial/

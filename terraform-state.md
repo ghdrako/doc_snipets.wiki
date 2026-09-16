@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform state
 
 ### Mapping to the real world

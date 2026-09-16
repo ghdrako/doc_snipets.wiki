@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash iconv characterset
 
 ### iconv

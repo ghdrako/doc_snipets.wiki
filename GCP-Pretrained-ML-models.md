@@ -1,3 +1,12 @@
+---
+tags:
+  - ai
+  - cloud
+  - gcp
+  - llm
+  - rag
+---
+
 # GCP Pretrained ML models
 
 * The Cloud Speech-to-Text API

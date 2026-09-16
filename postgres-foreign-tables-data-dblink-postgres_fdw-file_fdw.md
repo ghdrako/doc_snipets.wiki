@@ -1,3 +1,8 @@
+---
+tags:
+  - database
+  - postgres
+---
 
 # Postgres foreign tables data dblink postgres fdw file fdw
 

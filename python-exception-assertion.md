@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python exception assertion
 
 * https://realpython.com/python-exceptions/

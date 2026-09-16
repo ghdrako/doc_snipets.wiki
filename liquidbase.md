@@ -1,3 +1,8 @@
+---
+tags:
+  - liquidbase
+---
+
 # Liquidbase
 
 liquidbase

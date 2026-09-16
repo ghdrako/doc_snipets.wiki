@@ -1,3 +1,12 @@
+---
+tags:
+  - concurrency
+  - database
+  - internals
+  - locking
+  - postgres
+---
+
 # Postgres concurently
 
 CONCURENTLY keyword make operation safe for running system

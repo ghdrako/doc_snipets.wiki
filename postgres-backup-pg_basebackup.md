@@ -1,3 +1,11 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - postgres
+---
+
 # Postgres backup pg basebackup
 
 It is designed to perform consistent online backups of the file system. These consistent backups are essential for setting up a secondary/slave server during streaming replication and for point-in-time recovery. `pg_basebackup` is employed to back up the entire cluster. It does not support backing up individual databases or database objects. The backups created by `pg_basebackup` can be in tar or plain text formats. Using tar and compressed formats is beneficial for minimizing the disk space required to back up and store the data directory, tablespaces, and WAL segments.

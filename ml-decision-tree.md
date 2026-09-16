@@ -1,3 +1,10 @@
+---
+tags:
+  - algorithms
+  - data-science
+  - machine-learning
+---
+
 # Ml decision tree
 
 #### Compared to other models, decision trees have many advantages:

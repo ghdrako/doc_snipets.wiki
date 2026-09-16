@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle INSERT INTO SET
 
 The Oracle Database 23.9 RU introduces the INSERT INTO SET syntax - works just like an UPDATE, and is similar to MySQL INSERT INTO SET.

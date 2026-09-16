@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres logs
 
 * https://sematext.com/blog/postgresql-logs/

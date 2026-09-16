@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Redhat yum
 
 DNF is fully compatible with YUM and provides YUM-compatible command lines and APIs for extensions and plug-ins.

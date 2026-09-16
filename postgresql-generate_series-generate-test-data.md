@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgresql generate series generate test data
 
 * https://www.postgresql.org/docs/current/functions-srf.html

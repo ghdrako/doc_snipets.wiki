@@ -1,3 +1,10 @@
+---
+tags:
+  - secrets
+  - security
+  - vault
+---
+
 # Jenkins plugin vault
 
 This plugin adds a build wrapper to set environment variables from a HashiCorp [Vault](https://www.vaultproject.io/) secret. Secrets are generally masked in the build log, so you can't accidentally print them.

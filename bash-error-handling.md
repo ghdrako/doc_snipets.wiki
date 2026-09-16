@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - best-practices
+  - scripting
+  - shell
+---
+
 # Bash error handling
 
 #### Exit Codes

@@ -1,3 +1,12 @@
+---
+tags:
+  - linux
+  - networking
+  - performance
+  - sysadmin
+  - troubleshooting
+---
+
 # Diagnostyka odbioru ruchu sieciowego w Linux
 
 ## 1. Przepływ pakietu

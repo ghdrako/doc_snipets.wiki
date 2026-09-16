@@ -1,3 +1,8 @@
+---
+tags:
+  - webassembly
+---
+
 # WebAssembly
 
 * https://www.dannyguo.com/blog/the-introductory-guide-to-assemblyscript/

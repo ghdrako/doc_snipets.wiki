@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python venv pipenv pipx
 
 The module venv has a drawback: by default, it uses the systemwide Python. If you want to use a specific version of Python for your project, you should use other virtual environment management tools, such as conda . 

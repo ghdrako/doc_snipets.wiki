@@ -1,3 +1,8 @@
+---
+tags:
+  - mpp
+---
+
 # Mpp Massively parallel processing
 
  Massively parallel processing (MPP) refers to the use of many processors (or computers) to perform 

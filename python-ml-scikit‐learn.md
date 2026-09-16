@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python ml scikit‐learn
 
 The package revolves around a few central concepts that allow users to efficiently build ML workflows.

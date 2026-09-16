@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgresql date types
 
 * https://www.postgresql.org/docs/current/datatype-datetime.html

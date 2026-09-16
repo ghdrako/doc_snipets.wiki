@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - database-admin
+  - oracle
+  - sysadmin
+---
+
 # Oracle admin alert.log
 
 ```

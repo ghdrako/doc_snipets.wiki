@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pagination
 
 * https://leopard.in.ua/2014/10/11/postgresql-paginattion

@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash stat
 
 * https://man7.org/linux/man-pages/man1/stat.1.html

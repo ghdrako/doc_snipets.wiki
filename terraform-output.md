@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform output
 
 **Output values** are the return values of a Terraform resource/module/data, and they have many use cases:

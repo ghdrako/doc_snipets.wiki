@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - design-patterns
+  - distributed-systems
+---
+
 # Command Query Responsibility Segregation CQRS
 
 CQRS to segregacja poleceń i odpowiedzialności zapytań, wzorzec oddzielający operacje odczytu i aktualizacji magazynu danych. 

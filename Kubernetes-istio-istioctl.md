@@ -1,3 +1,13 @@
+---
+tags:
+  - containers
+  - devops
+  - istio
+  - kubernetes
+  - networking
+  - service-mesh
+---
+
 # Kubernetes istio istioctl
 
 * https://istio.io/latest/docs/concepts/traffic-management/

@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python binary bitwise operation
 
 * https://realpython.com/python-bitwise-operators/

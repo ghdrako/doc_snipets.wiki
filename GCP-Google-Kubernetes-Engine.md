@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - containers
+  - gcp
+  - kubernetes
+---
+
 # GCP Google Kubernetes Engine
 
 * https://www.youtube.com/watch?v=sDsWmdMniNs

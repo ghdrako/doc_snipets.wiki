@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python pip
 
 * https://pip.pypa.io/en/stable/user_guide/#configuration

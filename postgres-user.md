@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres user
 
 * https://pgpedia.info/p/predefined-role.html

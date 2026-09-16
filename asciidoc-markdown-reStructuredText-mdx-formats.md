@@ -1,3 +1,8 @@
+---
+tags:
+  - asciidoc
+---
+
 # Asciidoc markdown reStructuredText mdx formats
 
 #### Markdown

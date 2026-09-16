@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - nosql
+---
+
 # Mongodb
 
 ## Instalacja

@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP gcloud storage
 
 Listuje pliki i katalogi w głównym katalogu

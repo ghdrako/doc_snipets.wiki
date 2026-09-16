@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres configuration pg settings
 
 * https://www. postgresql.org/docs/current/static/view-pg-settings.html 

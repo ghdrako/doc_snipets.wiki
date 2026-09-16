@@ -1,3 +1,8 @@
+---
+tags:
+  - local
+---
+
 # Local VM provisioning
 
 1) Instalacja google-sdk

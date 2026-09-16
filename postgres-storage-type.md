@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - internals
+  - postgres
+  - storage
+---
+
 # Postgres storage type
 
 * https://rachbelaid.com/introduction-to-postgres-physical-storage/

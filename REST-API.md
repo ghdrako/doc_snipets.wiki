@@ -1,3 +1,8 @@
+---
+tags:
+  - rest
+---
+
 # REST API
 
 #### selecting and supporting structured media types

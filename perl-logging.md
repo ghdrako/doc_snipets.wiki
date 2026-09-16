@@ -1,3 +1,9 @@
+---
+tags:
+  - perl
+  - scripting
+---
+
 # Perl logging
 
 ### log4perl

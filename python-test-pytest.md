@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python test pytest
 
 * https://realpython.com/python-testing/

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres Materialized Path hierarchical tree
 
 * https://www.postgresql.org/docs/current/ltree.html

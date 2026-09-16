@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - performance
+  - postgres
+  - sql
+  - tuning
+---
+
 # Postgres explain performance query plan auto explain optimalization
 
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-execution-plan

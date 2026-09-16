@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Cloud Run
 
 * https://github.com/GoogleCloudPlatform/cloud-run-samples

@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform workflow
 
 Terraform life cycle works with terraform init, terraform plan, terraform apply, and terraform destroy.

@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash process substitution
 
 * https://mywiki.wooledge.org/BashGuide/InputAndOutput

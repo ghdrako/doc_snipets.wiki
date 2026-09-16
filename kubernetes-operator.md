@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes operator
 
 * https://kubernetes.io/docs/concepts/extend-kubernetes/operator/

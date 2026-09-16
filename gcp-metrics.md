@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP metrics
 
 * https://cloud.google.com/logging/docs/view/logging-query-language

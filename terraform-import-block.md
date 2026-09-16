@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform import block
 
 The Terraform import block introduced in Terraform v1.5.0 provides a declarative approach for importing existing infrastructure resources into a [Terraform state file](https://spacelift.io/blog/terraform-state).

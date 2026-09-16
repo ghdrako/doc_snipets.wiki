@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgres extension pg stat statement
 
 * https://www.postgresql.org/docs/current/pgstatstatements.html

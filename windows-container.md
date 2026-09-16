@@ -1,3 +1,8 @@
+---
+tags:
+  - windows
+---
+
 # Windows container
 
 * [exploring-windows-containers](https://thomasvanlaere.com/posts/2021/06/exploring-windows-containers/)

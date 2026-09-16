@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres message queue pgmq
 
 * https://github.com/tembo-io/pgmq

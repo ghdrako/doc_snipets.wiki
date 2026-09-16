@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres statistics table
 
 Postgres gathers statistics on tables when you run ANALYZE or when autovacuum runs automatically.

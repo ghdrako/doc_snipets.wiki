@@ -1,3 +1,10 @@
+---
+tags:
+  - cpp
+  - memory-management
+  - systems-programming
+---
+
 # C cpp
 
 * [Google C++ style guide](https://google.github.io/styleguide/cppguide.html)

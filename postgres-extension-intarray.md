@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgres extension intarray
 
 * https://www.postgresql.org/docs/current/intarray.html

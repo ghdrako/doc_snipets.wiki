@@ -1,3 +1,8 @@
+---
+tags:
+  - interpreter
+---
+
 # Interpreter language parser lexer compiler
 
 * [Crafting Interpreters Book](https://craftinginterpreters.com/contents.html)

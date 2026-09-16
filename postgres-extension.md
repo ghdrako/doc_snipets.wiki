@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgres extension
 
 * https://www.youtube.com/watch?v=U7v0fubktoY

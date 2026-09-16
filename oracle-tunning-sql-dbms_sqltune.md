@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - oracle
+  - performance
+  - sql
+  - tuning
+---
+
 # Oracle tunning sql dbms sqltune
 
 ```

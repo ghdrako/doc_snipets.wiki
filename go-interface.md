@@ -1,3 +1,9 @@
+---
+tags:
+  - golang
+  - programming
+---
+
 # Go interface
 
 Go provides a type called an interface that stores any value that declares a set of methods.

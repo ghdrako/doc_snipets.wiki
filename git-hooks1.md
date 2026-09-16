@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git hooks1
 
 * [The official documentation on Git hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks)

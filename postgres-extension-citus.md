@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - distributed-database
+  - extensions
+  - postgres
+  - sharding
+---
+
 # Postgres extension citus
 
 * https://github.com/citusdata/citus

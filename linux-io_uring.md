@@ -1,3 +1,11 @@
+---
+tags:
+  - internals
+  - linux
+  - storage
+  - sysadmin
+---
+
 # Linux io uring
 
 io_uring to nowoczesny interfejs asynchronicznego I/O w Linuxie,który pozwala na wykonywanie operacji wejścia/wyjścia (czytanie, pisanie, sockety, itd.)

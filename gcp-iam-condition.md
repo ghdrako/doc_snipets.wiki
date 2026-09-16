@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - gcp
+  - iam
+  - security
+---
+
 # GCP IAM condition
 
 A **Policy** is a collection of bindings.

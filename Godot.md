@@ -1,3 +1,8 @@
+---
+tags:
+  - godot
+---
+
 # Godot
 
 * https://docs.godotengine.org/en/stable/getting_started/step_by_step/

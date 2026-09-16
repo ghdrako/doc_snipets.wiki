@@ -1,3 +1,9 @@
+---
+tags:
+  - networking
+  - sysadmin
+---
+
 # Network ipv6
 
 * Addresses are 128 bits long and written as 8 four-letter hex blocks separated by colons (i.e. fd69:beef:cafe:feed:face:6969:0420:0001)

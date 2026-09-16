@@ -1,3 +1,8 @@
+---
+tags:
+  - prometheus
+---
+
 # Prometheus metrics exporters
 
 * download https://prometheus.io/download/#prometheus

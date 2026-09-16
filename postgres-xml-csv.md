@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Python for Big Data ETL
 
 ## Example 1 - transfer XML data file to CSV data file

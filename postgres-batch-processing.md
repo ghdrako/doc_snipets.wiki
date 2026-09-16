@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres batch processing
 
 * https://stackoverflow.com/questions/7019831/bulk-batch-update-upsert-in-postgresql

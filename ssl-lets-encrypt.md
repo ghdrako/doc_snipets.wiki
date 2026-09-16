@@ -1,3 +1,8 @@
+---
+tags:
+  - ssl
+---
+
 # Ssl lets encrypt
 
 * https://letsencrypt.org/

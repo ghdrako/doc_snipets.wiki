@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - oracle
+  - plsql
+  - programmability
+  - sql
+---
+
 # Oracle plsql testing
 
   [utPLSQL](https://www.utplsql.org/utPLSQL/latest/) - standard PL/SQL test frameworks

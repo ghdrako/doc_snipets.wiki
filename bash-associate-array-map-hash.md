@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+  - syntax
+---
+
 # Bash associate array map hash
 
 ### Associative Arrays - since  Bash 4 was released

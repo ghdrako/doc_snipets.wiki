@@ -1,3 +1,8 @@
+---
+tags:
+  - vector
+---
+
 # Vector database
 
 * https://docs.trychroma.com/

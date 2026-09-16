@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgresql extension pgAudit
 
 * https://www.pgaudit.org/

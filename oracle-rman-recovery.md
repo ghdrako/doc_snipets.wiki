@@ -1,3 +1,12 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - oracle
+  - rman
+---
+
 # Oracle RMAN recovery
 
 Most common recovery scenarios

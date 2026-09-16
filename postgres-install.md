@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres install
 
 #### Binary install - Ubuntu/Debian

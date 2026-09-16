@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - plpgsql
+  - postgres
+  - programmability
+  - sql
+---
+
 # Postgres stored procedure
 
 * https://wiki.postgresql.org/wiki/PL_Matrix

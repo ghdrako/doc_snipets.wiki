@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform terraform data
 
 * https://developer.hashicorp.com/terraform/language/resources/terraform-data

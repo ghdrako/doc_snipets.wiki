@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - gcp
+  - iam
+  - security
+---
+
 # GCP KMS Key Management System
 
 * https://github.com/sethvargo/secrets-in-serverless

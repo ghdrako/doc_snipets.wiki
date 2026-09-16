@@ -1,3 +1,9 @@
+---
+tags:
+  - ai
+  - llm
+  - rag
+---
 
 # AI llm models
 

@@ -1,3 +1,11 @@
+---
+tags:
+  - cdc
+  - data-engineering
+  - replication
+  - streaming
+---
+
 # IBM InfoSphere Data Replication CDC
 
 #### Connectors 

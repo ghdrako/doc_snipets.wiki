@@ -1,3 +1,8 @@
+---
+tags:
+  - data
+---
+
 # Data lineage
 
 * https://openlineage.io/

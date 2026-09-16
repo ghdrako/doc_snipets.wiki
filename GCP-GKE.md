@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - containers
+  - gcp
+  - kubernetes
+---
+
 # GCP GKE
 
 #### Info o podatnosciach

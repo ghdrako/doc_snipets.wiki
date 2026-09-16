@@ -1,3 +1,9 @@
+---
+tags:
+  - containers
+  - docker
+---
+
 # Windows docker desctop extension pgadmin4
 
 * https://itnext.io/pgadmin4-docker-desktop-extension-f12f55245377

@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform removed block
 
 * https://dev.to/lykins/terraform-removed-block-4j27

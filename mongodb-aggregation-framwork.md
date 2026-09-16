@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - nosql
+---
+
 # Mongodb aggregation framwork
 
 an aggregation pipeline is an

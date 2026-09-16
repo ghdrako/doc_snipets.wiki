@@ -1,3 +1,8 @@
+---
+tags:
+  - cloudsql
+---
+
 # Cloudsql teraform drop instance
 
 jak uniknac;

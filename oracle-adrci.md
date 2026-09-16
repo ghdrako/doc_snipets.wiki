@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle adrci
 
 ADRCI (Automatic Diagnostic Repository Command Interpreter) to konsolowe narzędzie Oracle służące do zarządzania ADR – Automatic Diagnostic Repository. ADR to ujednolicony zestaw katalogów, w których Oracle przechowuje pliki diagnostyczne, takie jak:

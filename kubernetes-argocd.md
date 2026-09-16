@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes argocd
 
 * https://argo-cd.readthedocs.io/en/stable/

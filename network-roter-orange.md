@@ -1,3 +1,9 @@
+---
+tags:
+  - networking
+  - sysadmin
+---
+
 # Network roter orange
 
 Adres zewnętrzny(publiczny) IPv4, który się zmienia co 24h znajdziesz:

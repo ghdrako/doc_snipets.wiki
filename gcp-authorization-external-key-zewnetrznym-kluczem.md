@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP authorization external key zewnetrznym kluczem
 
 ### Custom Key JWT Authentication for Google Service Accounts

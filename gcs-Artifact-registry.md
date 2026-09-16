@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # Gcs Artifact registry
 
 * https://cloud.google.com/artifact-registry/docs

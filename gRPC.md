@@ -1,3 +1,8 @@
+---
+tags:
+  - grpc
+---
+
 # GRPC
 
 * [gRPC](https://grpc.io)

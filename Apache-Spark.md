@@ -1,3 +1,10 @@
+---
+tags:
+  - analytics
+  - data-engineering
+  - pipeline
+---
+
 # Apache Spark
 
  Spark provides APIs in multiple programming languages, such as Scala, Python, Java, and R, allowing 

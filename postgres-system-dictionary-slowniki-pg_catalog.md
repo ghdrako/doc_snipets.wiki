@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres system dictionary slowniki pg catalog
 
 * https://www.postgresql.org/docs/current/catalogs.html

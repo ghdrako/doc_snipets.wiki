@@ -1,3 +1,10 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+---
+
 # Ansible role
 
 * https://pl.euro-linux.com/blog/ansible-w-eurolinuxie-czesc-piata-role/

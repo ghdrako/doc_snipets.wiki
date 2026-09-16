@@ -1,3 +1,8 @@
+---
+tags:
+  - powershell
+---
+
 # Powershell
 
 ####  update modified date to current date in all files of a directory and its subdirectories

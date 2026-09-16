@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - maintenance
+  - postgres
+  - storage
+  - tuning
+---
+
 # Postgres tempfile work mem sort
 
 There are 3 types of sort algorithms in PostgreSQL:

@@ -1,3 +1,11 @@
+---
+tags:
+  - fintech
+  - payments
+  - security
+  - standards
+---
+
 # BASE24 PTLF – Struktura rekordu autoryzacji
 
 

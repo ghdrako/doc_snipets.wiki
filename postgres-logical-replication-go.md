@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - high-availability
+  - postgres
+  - replication
+---
+
 # Postgres logical replication go
 
 * https://www.dolthub.com/blog/2024-03-08-postgres-logical-replication/

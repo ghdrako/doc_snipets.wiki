@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - orm
+  - programming
+  - python
+  - sql
+---
+
 # Python database
 
 * pymysql: A library that provides a Python interface for connecting to a MySQL database.

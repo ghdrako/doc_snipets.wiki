@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - maintenance
+  - postgres
+  - storage
+  - tuning
+---
+
 # Postgres table and index bloat
 
 * https://github.com/ioguix/pgsql-bloat-estimation/blob/master/table/table_bloat.sql

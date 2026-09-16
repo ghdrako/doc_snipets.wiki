@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres tablespace
 
 By default, PostgreSQL stores its data in a directory that is defined in 

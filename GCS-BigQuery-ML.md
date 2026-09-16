@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS BigQuery ML
 
 ML model in BigQuery

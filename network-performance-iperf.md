@@ -1,3 +1,9 @@
+---
+tags:
+  - networking
+  - sysadmin
+---
+
 # Network performance iperf
 
 * https://iperf.fr/iperf-doc.php

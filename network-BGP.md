@@ -1,3 +1,9 @@
+---
+tags:
+  - networking
+  - sysadmin
+---
+
 # Network BGP
 
 **Border Gateway Protocol (BGP)** is a routing protocol that’s

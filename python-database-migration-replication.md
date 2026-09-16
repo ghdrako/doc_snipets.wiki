@@ -1,3 +1,13 @@
+---
+tags:
+  - architecture
+  - database
+  - orm
+  - programming
+  - python
+  - sql
+---
+
 # Python database migration replication
 
 * https://github.com/bruin-data/ingestr/tree/main

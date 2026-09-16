@@ -1,3 +1,12 @@
+---
+tags:
+  - ansible
+  - automation
+  - database
+  - devops
+  - postgres
+---
+
 # Postgres ansible
 
 * https://pgdba.org/post/2018/06/modern_times/

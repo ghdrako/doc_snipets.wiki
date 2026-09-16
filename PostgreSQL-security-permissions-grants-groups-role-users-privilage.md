@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # PostgreSQL security permissions grants groups role users privilage
 
 * https://www.postgresql.org/docs/current/predefined-roles.html

@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash exec
 
 The exec command in Bash is used to replace the current shell process

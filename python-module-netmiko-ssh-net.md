@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python module netmiko ssh net
 
 Netmiko is another third-party connection module like paramiko. The official

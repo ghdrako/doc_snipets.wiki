@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash sort
 
 * https://www.baeldung.com/linux/sort-command

@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Redhat firewalld
 
 * firewall-cmd: https://firewalld.org/documentation/man-pages/firewall-cmd.html

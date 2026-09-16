@@ -1,3 +1,8 @@
+---
+tags:
+  - diagrams
+---
+
 # Diagrams
 
 * https://excalidraw.com/  - odreczne diagramy - VS Code Excalidraw plugin

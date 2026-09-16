@@ -1,3 +1,8 @@
+---
+tags:
+  - gcloud
+---
+
 # Gcloud configuration
 
 ### Procedura gcloud na vm

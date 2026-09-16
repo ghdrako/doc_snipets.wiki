@@ -1,3 +1,8 @@
+---
+tags:
+  - chrome
+---
+
 # Chrome
 
 Chrome hidden commands

@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python simplest web server http https
 
 Static HTTP web server

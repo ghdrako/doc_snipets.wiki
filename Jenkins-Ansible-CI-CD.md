@@ -1,3 +1,10 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+---
+
 # Jenkins Ansible CI/CD
 
 #### Integrate Ansible Playbooks with Jenkins

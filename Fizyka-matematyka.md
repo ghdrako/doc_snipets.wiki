@@ -1,3 +1,8 @@
+---
+tags:
+  - fizyka
+---
+
 # Fizyka matematyka
 
 * https://www.facebook.com/share/p/GbxATb12pZJzyGhn/

@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes Gatway API
 
 * https://gateway-api.sigs.k8s.io/

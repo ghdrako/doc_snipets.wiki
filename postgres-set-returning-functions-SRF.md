@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - plpgsql
+  - postgres
+  - programmability
+  - sql
+---
+
 # Postgres set returning functions SRF
 
 * Set Returning Functions (SRFs) in PostgreSQL are powerful tools that allow functions to return a set of rows, much like a table. These functions are useful when you want to encapsulate complex queries or calculations and reuse them as if they were a table.

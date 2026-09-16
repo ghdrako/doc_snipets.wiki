@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS Stateful Managed Instance Group (MIG)
 
 A managed instance group is a feature of GCE that allows you to group VM instances

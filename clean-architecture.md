@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - design-patterns
+  - distributed-systems
+---
+
 # Clean architecture
 
 * [Clean Architectures in Python](https://www.thedigitalcatbooks.com/pycabook-introduction/)

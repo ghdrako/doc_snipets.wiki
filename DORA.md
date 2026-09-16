@@ -1,3 +1,8 @@
+---
+tags:
+  - dora
+---
+
 # DORA
 
 #### DORA (Digital Operational Resilience Act)

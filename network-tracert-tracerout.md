@@ -1,3 +1,9 @@
+---
+tags:
+  - networking
+  - sysadmin
+---
+
 # Network tracert tracerout
 
 * https://www.howtogeek.com/657780/how-to-use-the-traceroute-command-on-linux/

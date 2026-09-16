@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python fastapi
 
 * https://christophergs.com/python/2021/12/04/fastapi-ultimate-tutorial/

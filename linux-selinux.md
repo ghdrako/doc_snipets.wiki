@@ -1,3 +1,10 @@
+---
+tags:
+  - linux
+  - security
+  - sysadmin
+---
+
 # Linux selinux
 
 * https://selinux.pl/

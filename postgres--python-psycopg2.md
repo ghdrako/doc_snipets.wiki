@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - orm
+  - postgres
+  - python
+  - sql
+---
+
 # Postgres python psycopg2
 
 [psycopg2](https://www.psycopg.org/docs/)

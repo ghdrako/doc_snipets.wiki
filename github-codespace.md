@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Github codespace
 
 * https://mcr.microsoft.com i wyszukaj devcontainers/python

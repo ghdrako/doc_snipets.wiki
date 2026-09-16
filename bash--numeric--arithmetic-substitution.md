@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+  - syntax
+---
+
 # Bash numeric arithmetic substitution
 
 The shell allows arithmetic expressions to be evaluated, as one of the 

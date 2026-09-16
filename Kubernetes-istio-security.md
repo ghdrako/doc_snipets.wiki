@@ -1,3 +1,15 @@
+---
+tags:
+  - containers
+  - devops
+  - istio
+  - kubernetes
+  - networking
+  - rbac
+  - security
+  - service-mesh
+---
+
 # Kubernetes istio security
 
 When deployed in Kubernetes, Istio relies on Kubernetes service accounts to identify the roles of workloads in a Service Mesh. The Istio CA watches the Kubernetes API server for the addition/deletion/modification of any service accounts in the namespace with Istio injection enabled. It creates a key and certificates for each service account and, during Pod creation,

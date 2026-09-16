@@ -1,3 +1,10 @@
+---
+tags:
+  - backend
+  - java
+  - jvm
+---
+
 # Java
 
 Java 22

@@ -1,3 +1,9 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
 
 # Kubernetes ingress
 

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres architecture
 
 * https://public.dalibo.com/exports/formation/manuels/formations/dba2/dba2.handout.html

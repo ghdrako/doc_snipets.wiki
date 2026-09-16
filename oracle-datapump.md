@@ -1,3 +1,11 @@
+---
+tags:
+  - data-migration
+  - database
+  - etl
+  - oracle
+---
+
 # Oracle datapump
 
 * https://support.dbagenesis.com/oracle-database/oracle-data-pump-expdp-impdp

@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS DataFlow
 
 MillWheel started in 2008 led by Paul Nordstrom

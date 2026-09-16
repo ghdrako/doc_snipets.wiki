@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Data Lost Prevention DLP
 
 Removing **Personal Identifiable Information (PII)** is also a concern within the industry.

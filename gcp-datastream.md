@@ -1,3 +1,11 @@
+---
+tags:
+  - bigquery
+  - cloud
+  - data-engineering
+  - gcp
+---
+
 # GCP datastream
 
 #### Destinations

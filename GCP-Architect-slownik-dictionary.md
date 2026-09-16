@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Architect slownik dictionary
 
 * disruption - przerwanie, zakłócenie

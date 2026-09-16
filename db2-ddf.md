@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - db2
+  - ibm
+---
+
 # Db2 ddf
 
 DDF (Distributed Data Facility) w IBM Db2 for z/OS to komponent, który umożliwia zdalny dostęp do bazy Db2 na mainframe (z/OS).

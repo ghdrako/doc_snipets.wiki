@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres for everything
 
 * https://topicpartition.io/blog/postgres-pubsub-queue-benchmarks

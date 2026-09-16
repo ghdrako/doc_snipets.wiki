@@ -1,3 +1,10 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+---
+
 # Ansible postgres
 
 Playbook

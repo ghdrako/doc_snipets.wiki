@@ -1,3 +1,11 @@
+---
+tags:
+  - data-guard
+  - database
+  - high-availability
+  - oracle
+---
+
 # Oracle data guard broker
 
 * https://support.dbagenesis.com/oracle-database/configuring-oracle-data-guard-broker-for-high-availability

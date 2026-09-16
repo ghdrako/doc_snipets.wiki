@@ -1,3 +1,8 @@
+---
+tags:
+  - stas
+---
+
 # mama w domu
 ```
 print(x)

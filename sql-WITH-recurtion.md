@@ -1,3 +1,8 @@
+---
+tags:
+  - sql
+---
+
 # Sql WITH recurtion
 
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-with-recurtion-graph

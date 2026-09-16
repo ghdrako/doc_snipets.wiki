@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash inotifywait
 
 Init tool everytime a file in a directory is modified

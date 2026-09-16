@@ -1,3 +1,9 @@
+---
+tags:
+  - edukacja
+  - nauka
+---
+
 # Matura informatyka
 
 * https://kandydaci.usz.edu.pl/kursy-maturalne/

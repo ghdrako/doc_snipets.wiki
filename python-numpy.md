@@ -1,3 +1,11 @@
+---
+tags:
+  - analytics
+  - data-science
+  - programming
+  - python
+---
+
 # Python numpy
 
 ### ndarray

@@ -1,3 +1,9 @@
+---
+tags:
+  - architecture
+  - database
+---
+
 # Database workload simulation hammerdb tpc
 
 * [HammerDB](https://www.hammerdb.com/)

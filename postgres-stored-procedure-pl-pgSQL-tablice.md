@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - plpgsql
+  - postgres
+  - programmability
+  - sql
+---
+
 # Postgres stored procedure pl pgSQL tablice
 
 Zmienne PL/pgSQL i kolumny tabel mogą być tablicami. Tablica — uporządkowany zbiór danych jednego typu.

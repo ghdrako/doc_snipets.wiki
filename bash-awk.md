@@ -1,3 +1,12 @@
+---
+tags:
+  - bash
+  - cli-tools
+  - scripting
+  - shell
+  - text-processing
+---
+
 # Bash awk
 
 * https://en.wikipedia.org/wiki/AWK

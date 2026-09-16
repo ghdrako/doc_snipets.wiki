@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+  - syntax
+---
+
 # Bash arithmetic
 
 Notacja (( pozwala rozwijać wyrażenia arytmetyczne

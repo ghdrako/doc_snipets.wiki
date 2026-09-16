@@ -1,3 +1,10 @@
+---
+tags:
+  - cpp
+  - memory-management
+  - systems-programming
+---
+
 # Cpp raii
 
 * https://stackoverflow.com/questions/2321511/what-is-meant-by-resource-acquisition-is-initialization-raii

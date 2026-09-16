@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgres extension pg trgm
 
 * https://www.postgresql.org/docs/current/pgtrgm.html

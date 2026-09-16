@@ -1,3 +1,8 @@
+---
+tags:
+  - alghoritm
+---
+
 # Alghoritm raft
 
 * https://raft.github.io/raft.pdf

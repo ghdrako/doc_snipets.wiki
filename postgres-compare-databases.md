@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres compare databases
 
 * [pgdiff](https://pgdiff.sourceforge.net/)

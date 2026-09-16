@@ -1,3 +1,9 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+---
 
 # Ansible GCP
 

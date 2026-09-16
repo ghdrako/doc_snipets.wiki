@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # Gcs Cloud Function
 
 Cloud function - regional

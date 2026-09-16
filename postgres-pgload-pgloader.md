@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pgload pgloader
 
 * https://pgloader.io/

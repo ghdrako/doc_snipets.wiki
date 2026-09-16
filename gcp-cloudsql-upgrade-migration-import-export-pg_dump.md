@@ -1,3 +1,13 @@
+---
+tags:
+  - cloud
+  - cloudsql
+  - compute-engine
+  - database
+  - gcp
+  - infrastructure
+---
+
 # GCP cloudsql upgrade migration import export pg dump
 
 * https://www.postgresql.org/docs/current/upgrading.html

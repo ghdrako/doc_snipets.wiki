@@ -1,3 +1,8 @@
+---
+tags:
+  - freefilesync
+---
+
 # Freefilesync
 
 1. Choose left and right directories.

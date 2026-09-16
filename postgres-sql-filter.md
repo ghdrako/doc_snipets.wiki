@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres sql filter
 
 `FILTER` clause is to be able to run partial aggregates.The `FILTER` clause allows you to selectively pass data to those aggregates.

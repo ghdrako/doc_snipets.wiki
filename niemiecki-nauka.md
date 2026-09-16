@@ -1,3 +1,9 @@
+---
+tags:
+  - edukacja
+  - nauka
+---
+
 # Niemiecki nauka
 
 * [nauka przez gry](https://www.learngermanwithgames.com/)

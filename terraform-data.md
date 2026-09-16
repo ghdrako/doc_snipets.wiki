@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform data
 
 https://www.terraform.io/docs/configuration/data-sources.html

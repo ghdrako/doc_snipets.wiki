@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle multitenant cdb pdb
 
 Czy baza jest cdb

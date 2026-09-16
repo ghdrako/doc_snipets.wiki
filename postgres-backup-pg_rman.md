@@ -1,3 +1,11 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - postgres
+---
+
 # Postgres backup pg RMAN
 
 * https://www.postgresql.org/docs/current/backup.html

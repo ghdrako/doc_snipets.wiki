@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform debuging
 
 **TF_LOG** supports any of the following log levels: **TRACE, DEBUG, INFO, WARN, or ERROR**. By default, the TRACE log level is enabled, which is the recommended one by Terraform because it provides the most detailed logs.

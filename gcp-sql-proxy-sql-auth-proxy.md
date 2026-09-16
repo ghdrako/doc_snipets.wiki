@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP sql proxy sql auth proxy
 
 https://github.com/GoogleCloudPlatform/cloud-sql-proxy

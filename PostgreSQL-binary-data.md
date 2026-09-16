@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # PostgreSQL binary data
 
 The bytea data type allows storage of binary strings

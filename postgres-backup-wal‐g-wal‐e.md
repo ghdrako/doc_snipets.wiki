@@ -1,3 +1,11 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - postgres
+---
+
 # Postgres backup WAL‐g WAL‐e
 
 * WAL-E: https://github.com/wal-e/wal-e/ 

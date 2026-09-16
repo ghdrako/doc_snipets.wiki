@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python socket
 
 * https://realpython.com/python-sockets/

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pgcopydb
 
 * https://pgcopydb.readthedocs.io/en/latest/

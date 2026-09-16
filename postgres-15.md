@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres 15
 
 * https://www.postgresql.org/docs/15/release-15.html

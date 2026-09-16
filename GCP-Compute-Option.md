@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Compute Option
 
 It's usually a safer choice to start at a higher abstraction level (with services

@@ -1,3 +1,8 @@
+---
+tags:
+  - storage
+---
+
 # Storage sas linux
 
 #### LUN – Logical Unit Number

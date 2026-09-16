@@ -1,3 +1,8 @@
+---
+tags:
+  - containers
+  - docker
+---
 
 # Windows Docker Desktop wsl2
 

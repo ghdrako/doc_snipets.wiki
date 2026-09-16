@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle table statistics
 
 * https://satya-dba.blogspot.com/2010/06/oracle-database-statistics-rbo-cbo.html

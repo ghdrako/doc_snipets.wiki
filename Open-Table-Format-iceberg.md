@@ -1,3 +1,10 @@
+---
+tags:
+  - data-engineering
+  - lakehouse
+  - open-table-formats
+---
+
 # Open Table Format iceberg
 
 * https://iceberg.apache.org/

@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - best-practices
+  - scripting
+  - shell
+---
+
 # Bash script input file stream
 
 ### Reading Input from Files:

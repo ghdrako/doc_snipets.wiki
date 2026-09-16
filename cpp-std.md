@@ -1,3 +1,10 @@
+---
+tags:
+  - cpp
+  - memory-management
+  - systems-programming
+---
+
 # Cpp std
 
 #### Using std::vector

@@ -1,3 +1,12 @@
+---
+tags:
+  - bash
+  - cli-tools
+  - scripting
+  - shell
+  - text-processing
+---
+
 # Bash gawk mawk
 
 * https://www.gnu.org/software/gawk/

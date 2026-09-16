@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - internals
+  - postgres
+  - storage
+---
+
 # Postgres google cloud storage bucket s3
 
 #### google_cloud_storage

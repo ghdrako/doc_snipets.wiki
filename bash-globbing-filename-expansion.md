@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+  - syntax
+---
+
 # Bash globbing filename expansion
 
 * https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html

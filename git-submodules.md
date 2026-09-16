@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git submodules
 
 * https://www.cyberdemon.org/2024/03/20/submodules.html

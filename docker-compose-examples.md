@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - docker
+  - docker-compose
+---
+
 # Docker compose examples
 
 * https://github.com/docker/awesome-compose/tree/master

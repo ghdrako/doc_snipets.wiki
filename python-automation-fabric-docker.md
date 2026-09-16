@@ -1,3 +1,11 @@
+---
+tags:
+  - containers
+  - docker
+  - programming
+  - python
+---
+
 # Python automation fabric docker
 
 * https://github.com/fabric/fabric

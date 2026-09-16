@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pg stat io
 
 #### pg_stat_io - Postgres 16+

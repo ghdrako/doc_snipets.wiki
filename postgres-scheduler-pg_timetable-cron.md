@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres scheduler pg timetable cron
 
 * https://github.com/cybertec-postgresql/pg_timetable

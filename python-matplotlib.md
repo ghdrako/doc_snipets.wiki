@@ -1,3 +1,11 @@
+---
+tags:
+  - analytics
+  - data-science
+  - programming
+  - python
+---
+
 # Python matplotlib
 
 * https://pandas.pydata.org/pandas-docs/stable/visualization.html

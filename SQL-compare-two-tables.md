@@ -1,3 +1,8 @@
+---
+tags:
+  - sql
+---
+
 # SQL compare two tables
 
 * https://neon.com/postgresql/postgresql-tutorial/compare-two-tables-in-postgresql

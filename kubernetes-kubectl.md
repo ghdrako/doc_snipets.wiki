@@ -1,3 +1,13 @@
+---
+tags:
+  - cheatsheet
+  - cli
+  - containers
+  - devops
+  - kubectl
+  - kubernetes
+---
+
 # Kubernetes kubectl
 
 kubectl - tool to administer inside cluster. But is not for create cluster, change cluster shape

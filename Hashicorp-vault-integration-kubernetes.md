@@ -1,3 +1,10 @@
+---
+tags:
+  - secrets
+  - security
+  - vault
+---
+
 # Hashicorp vault integration kubernetes
 
 * https://craftech.io/blog/manage-your-kubernetes-secrets-with-hashicorp-vault/

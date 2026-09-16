@@ -1,3 +1,11 @@
+---
+tags:
+  - data-modeling
+  - database
+  - partitioning
+  - postgres
+---
+
 # Postgres declarative partitioning
 
 * https://postgresql.itversity.com/05_partitioning_tables_and_indexes/03_list_partitioning.html

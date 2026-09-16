@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - database
+  - postgres
+---
+
 # Postgres database object relational modeling
 
 ![obraz](https://github.com/user-attachments/assets/b921bd31-8c54-488f-89ea-ed601b2be66b)

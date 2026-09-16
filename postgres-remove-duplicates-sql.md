@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres remove duplicates sql
 
 * https://sqlfordevs.com/delete-duplicate-rows

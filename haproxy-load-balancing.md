@@ -1,3 +1,8 @@
+---
+tags:
+  - haproxy
+---
+
 # Haproxy load balancing
 
 haproxy

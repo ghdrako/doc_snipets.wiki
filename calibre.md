@@ -1,3 +1,8 @@
+---
+tags:
+  - calibre
+---
+
 # Calibre
 
 * https://manual.calibre-ebook.com/gui.html

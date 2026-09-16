@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pg upgrade patching upgrade
 
 * https://www.postgresql.org/docs/current/pgupgrade.html

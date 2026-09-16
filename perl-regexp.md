@@ -1,3 +1,9 @@
+---
+tags:
+  - perl
+  - scripting
+---
+
 # Perl regexp
 
 * https://perldoc.perl.org/perlre

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres ddl schema evolution
 
 * https://www.postgresql.org/docs/current/functions-event-triggers.html

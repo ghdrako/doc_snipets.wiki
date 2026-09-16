@@ -1,3 +1,8 @@
+---
+tags:
+  - data
+---
+
 # Data science resource
 
 #### Books on web

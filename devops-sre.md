@@ -1,3 +1,8 @@
+---
+tags:
+  - devops
+---
+
 # Devops sre
 
 * https://devopsdays.org/

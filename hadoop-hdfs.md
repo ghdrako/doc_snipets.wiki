@@ -1,3 +1,8 @@
+---
+tags:
+  - hadoop
+---
+
 # Hadoop hdfs
 
 ```

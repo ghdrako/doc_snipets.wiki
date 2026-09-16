@@ -1,3 +1,12 @@
+---
+tags:
+  - internals
+  - linux
+  - performance
+  - profiling
+  - sysadmin
+---
+
 # Linux strace ltrace bpftrace dtrace
 
 strace is a diagnostic, debugging and instructional userspace utility for Linux.

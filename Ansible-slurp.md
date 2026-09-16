@@ -1,3 +1,10 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+---
+
 # Ansible slurp
 
 http://www.freekb.net/Article?id=2389

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres Hot Heap Only Tuples fillfactor
 
 * https://github.com/postgres/postgres/blob/master/src/backend/access/heap/README.HOT

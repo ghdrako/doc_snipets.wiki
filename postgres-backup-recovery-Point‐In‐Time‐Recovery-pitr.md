@@ -1,3 +1,11 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - postgres
+---
+
 # Postgres backup recovery Point‐In‐Time‐Recovery PITR
 
 To do a PITR , you need a full backup and WALs generated to the point of recovery you want. 

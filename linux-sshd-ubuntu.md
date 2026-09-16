@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux sshd ubuntu
 
 * https://www.ssh.com/academy/ssh/sshd_config

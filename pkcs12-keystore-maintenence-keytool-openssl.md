@@ -1,3 +1,8 @@
+---
+tags:
+  - pkcs12
+---
+
 # Pkcs12 keystore maintenence keytool openssl
 
 https://www.misterpki.com/pkcs12/

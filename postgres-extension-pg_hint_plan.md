@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - extensions
+  - postgres
+---
+
 # Postgres extension pg hint plan
 
 * https://github.com/ossc-db/pg_hint_plan

@@ -1,3 +1,8 @@
+---
+tags:
+  - sql
+---
+
 # Sql function sqlserver postgres oracle
 
 Funkcja | SQL Server | Oracle | Postgres

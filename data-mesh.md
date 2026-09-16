@@ -1,3 +1,8 @@
+---
+tags:
+  - data
+---
+
 # Data mesh
 
 * https://www.datamesh-architecture.com/

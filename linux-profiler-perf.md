@@ -1,3 +1,12 @@
+---
+tags:
+  - internals
+  - linux
+  - performance
+  - profiling
+  - sysadmin
+---
+
 # Linux profiler perf
 
 * https://www.brendangregg.com/perf.html

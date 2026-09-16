@@ -1,3 +1,10 @@
+---
+tags:
+  - database
+  - db2
+  - ibm
+---
+
 # Db2 db2look extract ddl
 
  db2look-d DBname [-u Creator] [-s] [-g] [-a] [-t Tname1 Tname2 ... TnameN]

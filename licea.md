@@ -1,3 +1,8 @@
+---
+tags:
+  - licea
+---
+
 # Licea
 
 * https://www.miastopociech.pl/aktualnosci/progi-punktowe-do-liceow-i-technikow-w-warszawie

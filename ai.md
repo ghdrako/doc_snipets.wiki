@@ -1,3 +1,8 @@
+---
+tags:
+  - ogolne
+---
+
 # Ai
 
 * https://cursor.sh/

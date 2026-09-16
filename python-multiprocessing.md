@@ -1,3 +1,11 @@
+---
+tags:
+  - async
+  - concurrency
+  - programming
+  - python
+---
+
 # Python multiprocessing
 
 * https://superfastpython.com/multiprocessing-in-python/

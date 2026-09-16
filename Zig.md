@@ -1,3 +1,8 @@
+---
+tags:
+  - zig
+---
+
 # Zig
 
 * https://ziglang.org/

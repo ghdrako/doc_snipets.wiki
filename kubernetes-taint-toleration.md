@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes taint toleration
 
 * https://www.densify.com/kubernetes-autoscaling/kubernetes-taints/

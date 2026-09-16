@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres data types jsonb json
 
 * https://www.youtube.com/watch?v=-60ZceCdtSY&list=PLTw6f6dqzO1tTW6Ka_bou9rs5YTNxD8Xr

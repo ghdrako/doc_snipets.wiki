@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash executable shc bashc
 
 #### Shell Script Compiler (shc)

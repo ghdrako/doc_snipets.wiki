@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Cloud Build
 
 * https://cloud.google.com/build/docs/optimize-builds/speeding-up-builds

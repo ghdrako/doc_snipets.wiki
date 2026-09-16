@@ -1,3 +1,9 @@
+---
+tags:
+  - golang
+  - programming
+---
+
 # Go handling errors
 
 Go has a built-in error type called error. error is based on the interface type, with

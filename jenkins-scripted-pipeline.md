@@ -1,3 +1,7 @@
+---
+tags:
+  - jenkins
+---
 
 # Jenkins scripted pipeline
 

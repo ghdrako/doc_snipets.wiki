@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash readlink
 
 * https://www.geeksforgeeks.org/readlink-command-in-linux-with-examples/

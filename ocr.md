@@ -1,3 +1,8 @@
+---
+tags:
+  - ocr
+---
+
 # Ocr
 
 * https://news.ycombinator.com/item?id=42952605

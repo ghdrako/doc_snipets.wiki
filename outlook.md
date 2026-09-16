@@ -1,3 +1,8 @@
+---
+tags:
+  - outlook
+---
+
 # Outlook
 
 1.zamknać outlooka 

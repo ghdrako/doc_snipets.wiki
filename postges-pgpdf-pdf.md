@@ -1,3 +1,8 @@
+---
+tags:
+  - postges
+---
+
 # Postges pgpdf pdf
 
 * https://tselai.com/full-text-search-pdf-postgres

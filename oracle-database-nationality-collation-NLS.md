@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - database
+  - oracle
+---
+
 # Oracle database nationality collation NLS
 
 * https://learnsql.com/blog/collations-in-oracle/

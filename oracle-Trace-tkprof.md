@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - oracle
+  - performance
+  - sql
+  - tuning
+---
+
 # Oracle Trace tkprof
 
 ```

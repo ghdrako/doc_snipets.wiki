@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # PostgreSQL clone db
 
 ### PostgreSQL copy database within the same server

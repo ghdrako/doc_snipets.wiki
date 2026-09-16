@@ -1,3 +1,12 @@
+---
+tags:
+  - containers
+  - devops
+  - infrastructure
+  - kubernetes
+  - storage
+---
+
 # Kubernetes data storage
 
 ### Pods and Volumes

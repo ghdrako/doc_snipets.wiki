@@ -1,3 +1,8 @@
+---
+tags:
+  - log
+---
+
 # Log colector metric
 
 * Vector -  - A high-performance observability data pipeline. 

@@ -1,3 +1,8 @@
+---
+tags:
+  - excel
+---
+
 # Excel funkcje
 
 ``` 

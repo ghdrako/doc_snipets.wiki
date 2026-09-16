@@ -1,3 +1,8 @@
+---
+tags:
+  - jenkins
+---
+
 # Jenkins groovy
 
 * https://www.eficode.com/blog/jenkins-groovy-tutorial

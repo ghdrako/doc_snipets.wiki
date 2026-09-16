@@ -1,3 +1,11 @@
+---
+tags:
+  - networking
+  - security
+  - sysadmin
+  - traffic-analysis
+---
+
 # Network wireshark
 
 https://youtube.com/@chrisgreer?si=7bHCTQBXZRUv5s44

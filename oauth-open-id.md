@@ -1,3 +1,8 @@
+---
+tags:
+  - oauth
+---
+
 # Oauth open id
 
 * https://www.ducktyped.org/p/an-illustrated-guide-to-oauth

@@ -1,3 +1,8 @@
+---
+tags:
+  - data
+---
+
 # Data pipeline sql
 
 #### Orchestration and scheduling

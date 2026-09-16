@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Cloud CDN
 
 Through Google's global edge network, Cloud CDN can accelerate

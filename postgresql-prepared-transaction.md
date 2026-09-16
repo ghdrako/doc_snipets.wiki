@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgresql prepared transaction
 
 Transactions are attached to a session. 

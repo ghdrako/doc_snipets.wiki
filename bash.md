@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash
 
 * https://mywiki.wooledge.org/BashGuide

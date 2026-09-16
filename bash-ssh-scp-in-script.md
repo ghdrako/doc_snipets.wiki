@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - best-practices
+  - scripting
+  - shell
+---
+
 # Bash ssh scp in script
 
 ```

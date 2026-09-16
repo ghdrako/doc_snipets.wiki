@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pg prewarm
 
 * https://www.postgresql.org/docs/current/pgprewarm.html

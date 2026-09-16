@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres isolation level
 
 Isolation level | Dirty read | Nonrepeatable read | Phantom read | Serialization anomaly

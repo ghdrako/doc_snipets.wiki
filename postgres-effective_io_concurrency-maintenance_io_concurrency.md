@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres effective io concurrency maintenance io concurrency
 
 Ilu operacji odczytu z dysku baza może próbować dokonać jednocześnie (asynchronicznie)

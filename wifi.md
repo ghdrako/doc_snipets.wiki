@@ -1,3 +1,8 @@
+---
+tags:
+  - wifi
+---
+
 # Wifi
 
 * https://systemweakness.com/check-if-your-wireless-adapter-supports-monitor-mode-packet-injection-e3c6b2938beb

@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform CLI
 
 * **terraform console** - open a Terraform console to test or get the output of the code of certain Terraform functions.

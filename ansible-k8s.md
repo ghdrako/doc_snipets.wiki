@@ -1,3 +1,10 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+---
+
 # Ansible Kubernetes
 
 To interact with the Kubernetes cluster using the **kubernetes.core** Ansible collection.

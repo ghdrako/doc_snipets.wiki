@@ -1,3 +1,12 @@
+---
+tags:
+  - concurrency
+  - database
+  - internals
+  - locking
+  - postgres
+---
+
 # Postgres locks release
 
 * https://stackoverflow.com/questions/10317114/postgresql-drop-table-doesnt-work

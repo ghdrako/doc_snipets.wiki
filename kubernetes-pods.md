@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes pods
 
 * _Labels_ let you group Pods and associate them with other objects in powerful ways.

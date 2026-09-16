@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - design-patterns
+  - distributed-systems
+---
+
 # Microservices
 
 Microservices.io

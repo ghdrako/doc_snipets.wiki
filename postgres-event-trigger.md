@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - plpgsql
+  - postgres
+  - programmability
+  - sql
+---
+
 # Postgres event trigger
 
 * https://www.postgresql.org/docs/current/event-trigger-matrix.html

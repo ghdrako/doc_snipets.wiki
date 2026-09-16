@@ -1,3 +1,8 @@
+---
+tags:
+  - sql
+---
+
 # Sql learn platform
 
 * https://leetcode.com/problemset/database/

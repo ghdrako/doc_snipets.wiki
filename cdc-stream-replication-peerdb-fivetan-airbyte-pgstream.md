@@ -1,3 +1,11 @@
+---
+tags:
+  - cdc
+  - data-engineering
+  - replication
+  - streaming
+---
+
 # Cdc stream replication peerdb fivetan airbyte pgstream
 
 Modern cloud data warehouses, such as BigQuery, can handle and transform vast amounts of data using just SQL. This capability has led many to switch from the traditional ETL to extract, load, transform (ELT), where data is first extracted, then loaded, and finally transformed within the warehouse itself. This change means the data warehouse, which is optimized for such tasks, executes the transformation workload instead of specialized ETL tools.

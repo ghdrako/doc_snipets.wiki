@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP gcloud storage cp
 
 * https://cloud.google.com/sdk/gcloud/reference/storage/cp

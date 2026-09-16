@@ -1,3 +1,9 @@
+---
+tags:
+  - networking
+  - sysadmin
+---
+
 # Network bash lsof
 
 * https://man7.org/linux/man-pages/man8/lsof.8.html

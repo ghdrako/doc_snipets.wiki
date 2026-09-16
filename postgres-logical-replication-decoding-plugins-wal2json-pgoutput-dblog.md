@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - high-availability
+  - postgres
+  - replication
+---
+
 # Postgres logical replication decoding plugins wal2json pgoutput dblog
 
 * https://wiki.postgresql.org/wiki/Logical_Decoding_Plugins

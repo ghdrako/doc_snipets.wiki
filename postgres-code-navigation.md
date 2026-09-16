@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres code navigation
 
 * https://github.com/postgres/postgres

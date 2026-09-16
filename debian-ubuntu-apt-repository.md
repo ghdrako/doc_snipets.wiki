@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Debian ubuntu apt repository
 
 * https://www.baeldung.com/linux/default-repositories-debian-ubuntu

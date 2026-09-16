@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres sql function
 
 * ``now()`` function will return the transaction time

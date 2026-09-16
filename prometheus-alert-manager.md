@@ -1,3 +1,8 @@
+---
+tags:
+  - prometheus
+---
+
 # Prometheus alert manager
 
  Prometheus evaluates alerting rules in a constant loop and sends them to one or more Alertmanager instances once they meet a

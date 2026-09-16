@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git remote repository
 
 Zdalne gałęzie są referencjami (wskaźnikami) na stan gałęzi znajdujący się w zdalnym repozytorium - zakładki przypominające w jakim stanie była gałąź przed ostatnim kontakcie z serwerem. Pomagają zrozumieć różnicę między pracą lokalną a dostępną publicznie.

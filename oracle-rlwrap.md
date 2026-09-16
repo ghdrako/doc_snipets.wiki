@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle rlwrap
 
 rlwrap to małe narzędzie, które „owija” interaktywne programy, dodając wsparcie dla historii i edycji linii (readline). 

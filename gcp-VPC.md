@@ -1,3 +1,10 @@
+---
+tags:
+  - cloud
+  - gcp
+  - networking
+---
+
 # GCP VPC
 
 VPC - Virtual Private Cloud

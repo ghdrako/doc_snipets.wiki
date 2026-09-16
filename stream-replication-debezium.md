@@ -1,3 +1,11 @@
+---
+tags:
+  - cdc
+  - data-engineering
+  - replication
+  - streaming
+---
+
 # Stream replication debezium
 
 ### Debezium

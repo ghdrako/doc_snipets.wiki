@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubectl nodeSelector node selector
 
 show the existing labels on each node in our cluster 

@@ -1,3 +1,8 @@
+---
+tags:
+  - word
+---
+
 # Skróty klawiszowe MS Word – Edycja pracy dyplomowej
 
 Zestawienie najprzydatniejszych skrótów klawiszowych do formatowania tekstu, zarządzania strukturą, przypisami oraz czyszczenia stylów w pracach dyplomowych.

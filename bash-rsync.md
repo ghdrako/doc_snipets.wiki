@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash rsync
 
 * https://github.com/ghdrako/doc_snipets/wiki/linux-rsync

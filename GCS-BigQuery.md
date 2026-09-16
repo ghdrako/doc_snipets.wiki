@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS BigQuery
 
 Data in a BigQuery table is encrypted using a data encryption key. 

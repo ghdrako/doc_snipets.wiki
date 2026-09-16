@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - database
+  - oracle
+---
+
 # Oracle database gateway
 
 * https://aws.amazon.com/blogs/database/using-an-oracle-database-gateway-to-connect-amazon-rds-custom-for-oracle-to-postgresql/

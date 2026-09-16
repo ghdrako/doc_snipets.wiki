@@ -1,3 +1,8 @@
+---
+tags:
+  - ogolne
+---
+
 # Ml ensemble method
 
 Celem metod zespołowych (ang. ensemble method) jest łączenie różnych klasyfikatorów w jeden meta-klasyfikator wykazujący większa skuteczność uogólniania niż każdy ze składowych algorytmów.Istnieje kilka rożnych sposobów tworzenia zespołu klasyfikatorów.  

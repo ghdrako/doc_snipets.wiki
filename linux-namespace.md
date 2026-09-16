@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux namespace
 
 Główne rodzaje przestrzeni nazw (Namespaces) w Linuksie

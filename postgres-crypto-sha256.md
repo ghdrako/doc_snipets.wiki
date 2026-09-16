@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres crypto sha256
 
 * https://www.postgresql.org/docs/11/functions-binarystring.html

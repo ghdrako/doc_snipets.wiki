@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS CloudSQL WAL
 
 * https://cloud.google.com/sql/docs/postgres/backup-recovery/pitr

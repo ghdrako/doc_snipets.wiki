@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres configuration auto.conf
 
 * https://www.postgresql.org/docs/current/config-setting.html

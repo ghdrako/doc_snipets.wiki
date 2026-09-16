@@ -1,3 +1,8 @@
+---
+tags:
+  - raspberry
+---
+
 # Raspberry pi
 
 Konfiguracja w windiws aby pisac w c

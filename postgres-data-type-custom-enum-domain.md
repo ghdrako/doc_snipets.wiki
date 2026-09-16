@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres data type custom enum domain
 
 #### SQL structure types

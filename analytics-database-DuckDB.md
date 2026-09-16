@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - database
+  - nosql
+---
+
 # Analytics database DuckDB
 
 * https://duckdb.org

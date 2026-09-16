@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - oracle
+  - plsql
+  - programmability
+  - sql
+---
+
 # Oracle plsql logging
 
 ### Own maintain logging

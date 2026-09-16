@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash bzip2
 
 bzip2 is a powerful compression tool that compresses files using the Burrows-Wheeler block sorting

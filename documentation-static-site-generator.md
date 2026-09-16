@@ -1,3 +1,8 @@
+---
+tags:
+  - documentation
+---
+
 # Documentation static site generator
 
 * https://www.mkdocs.org/

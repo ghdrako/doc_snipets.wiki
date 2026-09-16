@@ -1,3 +1,11 @@
+---
+tags:
+  - automation
+  - linux
+  - sysadmin
+  - systemd
+---
+
 # Linux crontab
 
 * https://crontab.guru/

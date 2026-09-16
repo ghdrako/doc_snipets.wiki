@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - best-practices
+  - scripting
+  - shell
+---
+
 # Bash script example
 
 ### Disk usage monitoring

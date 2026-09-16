@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP dataform
 
 * https://github.com/Dataform-co/Dataform

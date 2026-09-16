@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux supervisord
 
 supervisor ma /etc/supervisord/acp-stunnel.ini i z jej uruchamia procesy. Jesli proces nie moze sie zespawnowac 5 razy to składa Pod-a

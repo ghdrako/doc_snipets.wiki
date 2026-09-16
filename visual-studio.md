@@ -1,3 +1,8 @@
+---
+tags:
+  - visual
+---
+
 # Visual studio
 
 #### visual studio 2022

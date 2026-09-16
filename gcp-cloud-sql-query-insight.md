@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP cloud sql query insight
 
 * https://www.dbi-services.com/blog/google_insights/

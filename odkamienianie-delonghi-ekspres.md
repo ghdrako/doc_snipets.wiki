@@ -1,3 +1,8 @@
+---
+tags:
+  - odkamienianie
+---
+
 # Odkamienianie delonghi ekspres
 
 Jeśli po walczeniu przycisk pary migotał to znaczy ze ekspres wymaga odkamienienia. To jest raz na 2-3 miesiące powinno się odkamieniać.

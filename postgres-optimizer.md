@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - performance
+  - postgres
+  - sql
+  - tuning
+---
+
 # Postgres optimizer
 
 * https://github.com/ghdrako/doc_snipets/wiki/Postgresql-performance-parameters-tunning

@@ -1,3 +1,8 @@
+---
+tags:
+  - sql
+---
+
 # Sql learn practice
 
 * [Practice SQL - SQL Zoo](https://sqlzoo.net/wiki/SQL_Tutorial)

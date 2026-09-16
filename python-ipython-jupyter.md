@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python ipython jupyter
 
 * https://jupysql.ploomber.io/en/latest/quick-start.html

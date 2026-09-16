@@ -1,3 +1,8 @@
+---
+tags:
+  - jwt
+---
+
 # JWT
 
 debuger  https://jwt.io/  

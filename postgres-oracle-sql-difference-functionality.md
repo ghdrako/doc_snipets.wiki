@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres oracle sql difference functionality
 
 * https://www.crunchydata.com/blog/oracle-to-postgres-post-migration-improvements

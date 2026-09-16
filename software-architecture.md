@@ -1,3 +1,8 @@
+---
+tags:
+  - software
+---
+
 # Software architecture
 
 * https://www.youtube.com/watch?v=rX0ItVEVjHc

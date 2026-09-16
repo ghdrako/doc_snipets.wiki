@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - nosql
+  - programming
+  - python
+---
+
 # Python sqlite
 
 * https://remusao.github.io/posts/few-tips-sqlite-perf.html

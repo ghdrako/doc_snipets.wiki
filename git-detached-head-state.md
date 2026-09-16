@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git detached head state
 
 If HEAD isn't a branch and is acommit instead - ist name detached HEAD state

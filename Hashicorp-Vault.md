@@ -1,3 +1,10 @@
+---
+tags:
+  - secrets
+  - security
+  - vault
+---
+
 # Hashicorp Vault
 
 * Open source fork: https://openbao.org/

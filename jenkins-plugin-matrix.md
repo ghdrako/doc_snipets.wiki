@@ -1,3 +1,8 @@
+---
+tags:
+  - jenkins
+---
+
 # Jenkins plugin matrix
 
 Most Jenkins jobs are designed to run a single build. Sometimes multiple builds are daisy-chained together to create a pipeline, but even with a pipeline, each step in the chain represents a single build job being run. In this Jenkins Matrix plugin  a single Jenkins build job can actually run multiple, parameterized builds simultaneously.

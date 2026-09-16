@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git configuration settings
 
 * https://blog.gitbutler.com/how-git-core-devs-configure-git/

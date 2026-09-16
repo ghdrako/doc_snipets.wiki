@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Cloud Functions
 
 A serverless compute platform for executing code written in

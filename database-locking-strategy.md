@@ -1,3 +1,9 @@
+---
+tags:
+  - architecture
+  - database
+---
+
 # Database locking strategy
 
 1. Optymistyczne blokowanie (Optimistic Locking)

@@ -1,3 +1,8 @@
+---
+tags:
+  - prometheus
+---
+
 # Prometheus
 
 #### Client library

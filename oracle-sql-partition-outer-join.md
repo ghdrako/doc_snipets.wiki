@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle sql partition outer join
 
 Using to fill gap in data , especially in dates

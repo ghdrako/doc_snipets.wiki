@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - orm
+  - programming
+  - python
+  - sql
+---
+
 # Python sqlalchemy
 
 https://www.sqlalchemy.org/

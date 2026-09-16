@@ -1,3 +1,8 @@
+---
+tags:
+  - challange
+---
+
 # Challange Lab Set Up and Configure a Cloud Environment in Google Cloud
 
 Complete the following tasks:

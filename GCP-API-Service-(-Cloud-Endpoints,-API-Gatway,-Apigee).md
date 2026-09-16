@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP API Service ( Cloud Endpoints, API Gatway, Apigee)
 
 The main service offerings for API management on GCP are:

@@ -1,3 +1,8 @@
+---
+tags:
+  - ogolne
+---
+
 # Ml K‐nearest neighbours
 
 ### K-nearest neighbours

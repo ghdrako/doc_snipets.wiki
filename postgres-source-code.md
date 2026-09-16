@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres source code
 
  Installing PostgreSQL Server Using Source Code

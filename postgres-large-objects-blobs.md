@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres large objects blobs
 
 * https://www.postgresql.org/docs/current/lo-funcs.html

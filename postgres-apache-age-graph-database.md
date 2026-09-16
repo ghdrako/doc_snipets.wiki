@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres apache age graph database
 
 * [Apache AGE Graph Database](https://age.apache.org/)

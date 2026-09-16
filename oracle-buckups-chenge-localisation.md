@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle buckups chenge localisation
 
 To zostało zrobione:

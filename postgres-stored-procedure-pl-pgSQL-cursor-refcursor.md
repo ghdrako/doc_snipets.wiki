@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - plpgsql
+  - postgres
+  - programmability
+  - sql
+---
+
 # Postgres stored procedure pl pgSQL cursor refcursor
 
  Podczas wykonywania operatorów SQL w środowisku PL/pgSQL system zarządzania bazą danych przydziela obszar roboczej pamięci, który zawiera informacje niezbędne do wykonania operatorów SQL oraz zestaw danych zwracanych lub przetwarzanych przez te operatory.

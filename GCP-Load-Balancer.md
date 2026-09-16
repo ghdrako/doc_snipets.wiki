@@ -1,3 +1,10 @@
+---
+tags:
+  - cloud
+  - gcp
+  - networking
+---
+
 # GCP Load Balancer
 
 ### Load balancer types

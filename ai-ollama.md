@@ -1,3 +1,10 @@
+---
+tags:
+  - ai
+  - llm
+  - rag
+---
+
 # Ai ollama
 
 * https://klu.ai/glossary/ollama

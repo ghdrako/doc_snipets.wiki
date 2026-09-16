@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux ssh Certificate‐Based Authentication
 
 * https://goteleport.com/blog/how-to-configure-ssh-certificate-based-authentication/

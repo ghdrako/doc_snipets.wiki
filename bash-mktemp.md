@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash mktemp
 
 * https://www.baeldung.com/linux/mktemp-command

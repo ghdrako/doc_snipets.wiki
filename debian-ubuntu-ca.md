@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Debian ubuntu ca
 
 * https://www.baeldung.com/linux/ca-certificate-management

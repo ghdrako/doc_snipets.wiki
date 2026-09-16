@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres scheduler pgAgent
 
 * https://www.pgadmin.org/docs/pgadmin4/latest/pgagent_install.html

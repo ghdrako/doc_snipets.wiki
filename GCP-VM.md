@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - compute-engine
+  - gcp
+  - infrastructure
+---
+
 # GCP VM
 
 Architektura

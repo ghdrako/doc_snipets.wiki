@@ -1,3 +1,13 @@
+---
+tags:
+  - containers
+  - devops
+  - istio
+  - kubernetes
+  - networking
+  - service-mesh
+---
+
 # Kubernetes istio certificate management
 
 * https://blog.christianposta.com/diving-into-istio-1-6-certificate-rotation/

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres 14
 
 *  Septembre 2021 ‑ Novembre 2026

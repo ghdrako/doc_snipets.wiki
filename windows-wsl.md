@@ -1,3 +1,9 @@
+---
+tags:
+  - devtools
+  - environment
+---
+
 # Windows wsl
 
 ## WSL2

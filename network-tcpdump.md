@@ -1,3 +1,11 @@
+---
+tags:
+  - networking
+  - security
+  - sysadmin
+  - traffic-analysis
+---
+
 # Network tcpdump
 
 * https://www.tcpdump.org/manpages/tcpdump.1.html#lbAF

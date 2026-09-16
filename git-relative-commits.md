@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git relative commits
 
 * ``HEAD``: Indicates the current commit (most recent commit)

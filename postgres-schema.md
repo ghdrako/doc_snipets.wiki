@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres schema
 
 [schema](https://www.postgresql.org/docs/current/ddl-schemas.html) is a logical namespace that organizes database objects such as tables, views, [sequences](https://www.dbvis.com/thetable/postgresql-sequence-a-beginner%E2%80%99s-guide/), indexes, materialized views, as well as custom data types, functions, and operators.

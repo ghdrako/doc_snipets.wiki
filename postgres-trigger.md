@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - plpgsql
+  - postgres
+  - programmability
+  - sql
+---
+
 # Postgres trigger
 
 *  https://www.postgresql.org/docs/current/sql-createtrigger.html

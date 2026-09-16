@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres internals
 
 * https://postgrespro.com/blog/pgsql/5969985

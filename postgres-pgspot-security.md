@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pgspot security
 
 * https://github.com/timescale/pgspot/blob/main/REFERENCE.md

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres cluster table
 
 * https://www.postgresql.org/docs/15/sql-cluster.html

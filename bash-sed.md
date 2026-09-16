@@ -1,3 +1,12 @@
+---
+tags:
+  - bash
+  - cli-tools
+  - scripting
+  - shell
+  - text-processing
+---
+
 # Bash sed
 
 * https://github.com/moldabekov/chess-sed/blob/master/chess.sed

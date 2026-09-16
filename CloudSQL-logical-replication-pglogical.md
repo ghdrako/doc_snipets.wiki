@@ -1,3 +1,10 @@
+---
+tags:
+  - high-availability
+  - postgres
+  - replication
+---
+
 # CloudSQL logical replication pglogical
 
 Resource

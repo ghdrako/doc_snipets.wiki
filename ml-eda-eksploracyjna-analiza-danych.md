@@ -1,3 +1,7 @@
+---
+tags:
+  - ogolne
+---
 
 # Ml eda eksploracyjna analiza danych
 

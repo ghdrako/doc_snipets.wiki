@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - gcp
+  - iam
+  - security
+---
+
 # GCP IAM
 
 https://cloud.google.com/iam/docs/understanding-roles#cloud-sql-roles

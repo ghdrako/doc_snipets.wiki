@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres blogs mailing list
 
 * https://planet.postgresql.org/

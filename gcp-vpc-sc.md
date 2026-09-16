@@ -1,3 +1,10 @@
+---
+tags:
+  - cloud
+  - gcp
+  - networking
+---
+
 # GCP vpc sc
 
 VPC Service Control

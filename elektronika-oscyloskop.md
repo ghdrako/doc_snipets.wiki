@@ -1,3 +1,10 @@
+---
+tags:
+  - elektronika
+  - hardware
+  - iot
+---
+
 # Elektronika oscyloskop
 
 * [B002 Zrozumieć Elektronikę multimetr](https://www.youtube.com/watch?v=PRJrZaakTMc)

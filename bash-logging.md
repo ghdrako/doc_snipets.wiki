@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash logging
 
 * rsyslog Configuration guide: https://www.rsyslog.com/doc/v8-stable/

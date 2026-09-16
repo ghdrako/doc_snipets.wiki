@@ -1,3 +1,8 @@
+---
+tags:
+  - message
+---
+
 # Message queues
 
 * https://sudhir.io/the-big-little-guide-to-message-queues

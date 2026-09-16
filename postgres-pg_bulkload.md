@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pg bulkload
 
 * https://ossc-db.github.io/pg_bulkload/pg_bulkload.html

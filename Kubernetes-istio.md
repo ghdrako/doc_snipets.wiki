@@ -1,3 +1,13 @@
+---
+tags:
+  - containers
+  - devops
+  - istio
+  - kubernetes
+  - networking
+  - service-mesh
+---
+
 # Kubernetes istio
 
 * [Release](https://istio.io/latest/news/releases/)

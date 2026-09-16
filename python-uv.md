@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python uv
 
 * https://docs.astral.sh/uv/

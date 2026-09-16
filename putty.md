@@ -1,3 +1,8 @@
+---
+tags:
+  - putty
+---
+
 # Putty
 
 putty

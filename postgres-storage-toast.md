@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - internals
+  - postgres
+  - storage
+---
+
 # Postgres storage toast
 
 #### TOAST (The Oversized-Attribute Storage Technique)

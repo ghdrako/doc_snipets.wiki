@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux ubuntu clean old kernels
 
 * https://superuser.com/questions/1601194/update-initramfs-error-24-write-error-cannot-write-compressed-block

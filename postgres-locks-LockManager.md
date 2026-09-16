@@ -1,3 +1,12 @@
+---
+tags:
+  - concurrency
+  - database
+  - internals
+  - locking
+  - postgres
+---
+
 # Postgres locks LockManager
 
 * https://momjian.us/main/writings/pgsql/locking.pdf

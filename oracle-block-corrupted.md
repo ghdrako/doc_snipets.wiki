@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle block corrupted
 
 V$DATABASE_BLOCK_CORRUPTION

@@ -1,3 +1,8 @@
+---
+tags:
+  - jenkins
+---
+
 # Jenkins confluence‐publisher crowd2 plugin
 
 #### Confluence

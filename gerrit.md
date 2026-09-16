@@ -1,3 +1,8 @@
+---
+tags:
+  - gerrit
+---
+
 # Gerrit
 
 * https://gerritcodereview-test.gsrc.io/

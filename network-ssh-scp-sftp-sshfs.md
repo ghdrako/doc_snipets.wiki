@@ -1,3 +1,11 @@
+---
+tags:
+  - networking
+  - security
+  - sysadmin
+  - traffic-analysis
+---
+
 # Network ssh scp sftp sshfs
 
 #### Escape Sequence

@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python prometheus
 
 * https://oreil.ly/-IbFJ

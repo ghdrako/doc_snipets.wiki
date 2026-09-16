@@ -1,3 +1,8 @@
+---
+tags:
+  - dynamic
+---
+
 # Dynamic programming
 
 ### Memoization 

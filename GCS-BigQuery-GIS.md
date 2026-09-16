@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS BigQuery GIS
 
 ST_GEOGPOINT

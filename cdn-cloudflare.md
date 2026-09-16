@@ -1,3 +1,8 @@
+---
+tags:
+  - cdn
+---
+
 # Cdn cloudflare
 
 Cloudflare daje w jednym miejscu m.in.:

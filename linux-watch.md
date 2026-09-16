@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux watch
 
 https://github.com/blacknon/hwatch

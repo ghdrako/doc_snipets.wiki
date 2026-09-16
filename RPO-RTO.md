@@ -1,3 +1,8 @@
+---
+tags:
+  - rpo
+---
+
 # RPO RTO
 
 * RPO(Recovery Point Objective) is a common term in business continuity. In the context of a database system, it describes the amount of data that may be lost following an unexpected outage before it is once again operational. It's important to understand this at an early stage because it will drive decisions such as node count, data synchronization methods, and backup technologies

@@ -1,3 +1,10 @@
+---
+tags:
+  - analytics
+  - data-engineering
+  - pipeline
+---
+
 # Kafka
 
 * https://www.kai-waehner.de/blog/2020/03/12/can-apache-kafka-replace-database-acid-storage-transactions-sql-nosql-data-lake/

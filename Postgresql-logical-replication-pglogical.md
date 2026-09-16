@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - high-availability
+  - postgres
+  - replication
+---
+
 # Postgresql logical replication pglogical
 
 * https://www.postgresql.org/docs/current/logical-replication

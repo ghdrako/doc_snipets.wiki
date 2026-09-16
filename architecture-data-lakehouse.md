@@ -1,3 +1,8 @@
+---
+tags:
+  - architecture
+---
+
 # Architecture data lakehouse
 
 It is possible to run typical data warehousing workloads (SQL queries and business

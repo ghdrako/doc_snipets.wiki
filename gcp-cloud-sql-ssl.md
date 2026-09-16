@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP cloud sql ssl
 
 * https://cloud.google.com/sql/docs/postgres/configure-ssl-instance

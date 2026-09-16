@@ -1,3 +1,8 @@
+---
+tags:
+  - zabbix
+---
+
 # Zabbix
 
 Zabbix

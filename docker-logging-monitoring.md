@@ -1,3 +1,8 @@
+---
+tags:
+  - containers
+  - docker
+---
 
 # Docker logging monitoring
 

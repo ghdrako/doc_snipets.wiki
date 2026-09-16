@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux iostat
 
 * http://www.igvita.com/2009/06/23/measuring-optimizing-io-performance/

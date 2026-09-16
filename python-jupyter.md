@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python jupyter
 
 * http://jupyter-notebook.readthedocs.io/en/latest/index.html

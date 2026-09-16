@@ -1,3 +1,10 @@
+---
+tags:
+  - analytics
+  - data-engineering
+  - pipeline
+---
+
 # DBT Model
 
 In dbt, models are a fundamental concept. A model, in this context, is a file composed of a

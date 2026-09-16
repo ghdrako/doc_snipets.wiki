@@ -1,3 +1,11 @@
+---
+tags:
+  - fintech
+  - payments
+  - security
+  - standards
+---
+
 # Bank dora
 
 * DORA Digital Operational Resilence Act

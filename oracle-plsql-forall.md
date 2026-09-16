@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - oracle
+  - plsql
+  - programmability
+  - sql
+---
+
 # Oracle plsql forall
 
  Write data back to the database in bulk

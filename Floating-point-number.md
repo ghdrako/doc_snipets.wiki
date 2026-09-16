@@ -1,3 +1,8 @@
+---
+tags:
+  - floating
+---
+
 # Floating point number
 
 * https://hackernoon.com/an-essential-guide-to-binary-representation-of-floating-point-numbers-uw2n37tc

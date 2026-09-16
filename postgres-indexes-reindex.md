@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres indexes reindex
 
 * https://www.postgresql.org/docs/current/btree-implementation.html

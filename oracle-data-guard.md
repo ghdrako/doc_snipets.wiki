@@ -1,3 +1,11 @@
+---
+tags:
+  - data-guard
+  - database
+  - high-availability
+  - oracle
+---
+
 # Oracle data guard
 
 * https://www.ludovicocaldara.net/dba/dg23c-new-views/

@@ -1,3 +1,8 @@
+---
+tags:
+  - database
+  - oracle
+---
 
 # Oracle sqldeveloper hints
 

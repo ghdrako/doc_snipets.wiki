@@ -1,3 +1,11 @@
+---
+tags:
+  - cli
+  - database
+  - postgres
+  - psql
+---
+
 # PostgreSQL psql
 
 * https://phili.pe/posts/postgresql-on-the-command-line/

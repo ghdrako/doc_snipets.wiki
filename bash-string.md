@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+  - syntax
+---
+
 # Bash string
 
 * https://www.thegeekstuff.com/2010/07/bash-string-manipulation/

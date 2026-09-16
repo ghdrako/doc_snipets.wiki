@@ -1,3 +1,11 @@
+---
+tags:
+  - automation
+  - linux
+  - sysadmin
+  - systemd
+---
+
 # Linux rsyslogd jurnald
 
 syslog i rsyslog to dwa rozne serwisy. syslog dziala by default. Do niego mozemy dodac rsyslog ale musi zawsze dzialac syslog.

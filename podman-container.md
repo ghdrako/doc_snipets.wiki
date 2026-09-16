@@ -1,3 +1,9 @@
+---
+tags:
+  - containers
+  - podman
+---
+
 # Podman container
 
 * https://betterstack.com/community/guides/scaling-docker/podman-vs-docker/

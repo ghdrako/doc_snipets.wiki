@@ -1,3 +1,9 @@
+---
+tags:
+  - rust
+  - systems-programming
+---
+
 # Rust
 
 Documentation

@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash history
 
 * https://www.cherryservers.com/blog/a-complete-guide-to-linux-bash-history

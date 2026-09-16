@@ -1,3 +1,11 @@
+---
+tags:
+  - networking
+  - security
+  - sysadmin
+  - traffic-analysis
+---
+
 # Network ss
 
 * https://man7.org/linux/man-pages/man8/ss.8.html

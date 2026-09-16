@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash envsubst
 
 Template, configuration, or initialization files keep the names of bash variables as placeholders.Thus, we need to fill in the variables’ values before actual use.

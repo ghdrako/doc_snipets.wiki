@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle runstat
 
 * https://datacadamia.com/db/oracle/runstats

@@ -1,3 +1,11 @@
+---
+tags:
+  - internals
+  - linux
+  - storage
+  - sysadmin
+---
+
 # Linux lvm logical volume manager
 
 ```

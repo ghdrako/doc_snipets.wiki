@@ -1,3 +1,8 @@
+---
+tags:
+  - ogolne
+---
+
 # Ml drzewa decyzyjne
 
 Model drzew decyzyjnych to efektywny kwalifikator, który wykorzystuje strukturę drzewa do modelowania relacji pomiędzy cechami a potencjalnymi wynikami. 

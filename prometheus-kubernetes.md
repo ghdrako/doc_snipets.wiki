@@ -1,3 +1,8 @@
+---
+tags:
+  - prometheus
+---
+
 # Prometheus kubernetes
 
 * https://prometheus.io/docs/prometheus/1.8/configuration/configuration/

@@ -1,3 +1,10 @@
+---
+tags:
+  - ansible
+  - automation
+  - devops
+---
+
 # Ansible template
 
 In Ansible, templates use the [Jinja2 templating engine](https://github.com/ghdrako/doc_snipets/wiki/python-jinja)

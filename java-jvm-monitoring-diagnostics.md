@@ -1,3 +1,10 @@
+---
+tags:
+  - backend
+  - java
+  - jvm
+---
+
 # Java jvm monitoring diagnostics
 
 * jstat

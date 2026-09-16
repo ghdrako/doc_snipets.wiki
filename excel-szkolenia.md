@@ -1,3 +1,8 @@
+---
+tags:
+  - excel
+---
+
 # Excel szkolenia
 
 * [Data Ninja](https://www.youtube.com/channel/UCoik15_uxN2ZYEmri97mj7g)

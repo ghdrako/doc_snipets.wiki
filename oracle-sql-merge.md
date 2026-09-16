@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle sql merge
 
 * https://www.oratable.com/oracle-merge-command-for-upsert/

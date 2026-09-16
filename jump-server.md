@@ -1,3 +1,8 @@
+---
+tags:
+  - jump
+---
+
 # Jump server
 
 * https://www.ssh.com/academy/iam/jump-server

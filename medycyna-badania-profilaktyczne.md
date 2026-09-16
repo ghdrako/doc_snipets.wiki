@@ -1,3 +1,9 @@
+---
+tags:
+  - medycyna
+  - zdrowie
+---
+
 # Medycyna badania profilaktyczne
 
 * morfologia

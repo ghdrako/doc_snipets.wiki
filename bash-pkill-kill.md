@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash pkill kill
 
 kill all Nginx Processes - Remember to keep first letter in bracket !!!

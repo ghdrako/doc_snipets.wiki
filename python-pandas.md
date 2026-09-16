@@ -1,3 +1,11 @@
+---
+tags:
+  - analytics
+  - data-science
+  - programming
+  - python
+---
+
 # Python pandas
 
 * https://www.askpython.com/python-modules/pandas/conditionally-grouping-values

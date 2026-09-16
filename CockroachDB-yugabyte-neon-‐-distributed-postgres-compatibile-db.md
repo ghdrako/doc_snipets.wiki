@@ -1,3 +1,8 @@
+---
+tags:
+  - cockroachdb
+---
+
 # CockroachDB yugabyte neon ‐ distributed postgres compatibile db
 
 #### Neon

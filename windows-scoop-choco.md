@@ -1,3 +1,8 @@
+---
+tags:
+  - windows
+---
+
 # Windows scoop choco
 
 * https://github.com/ScoopInstaller/Scoop

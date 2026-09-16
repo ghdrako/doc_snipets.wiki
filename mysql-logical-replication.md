@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - mysql
+---
+
 # Mysql logical replication
 
 * https://github.com/shyiko/mysql-binlog-connector-java

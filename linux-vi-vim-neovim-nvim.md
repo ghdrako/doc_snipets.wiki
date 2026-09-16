@@ -1,3 +1,11 @@
+---
+tags:
+  - devtools
+  - environment
+  - linux
+  - sysadmin
+---
+
 # Linux vi vim neovim nvim
 
 ### nvim

@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash process management
 
 * https://mywiki.wooledge.org/ProcessManagement

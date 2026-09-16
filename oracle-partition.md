@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle partition
 
 * https://docs.oracle.com/en/database/oracle/oracle-database/23/vldbg/partition-create-tables-indexes.html#GUID-0CAB4231-E7DB-4245-9C43-C9CA352EC298

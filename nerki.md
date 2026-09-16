@@ -1,3 +1,9 @@
+---
+tags:
+  - medycyna
+  - zdrowie
+---
+
 # Nerki
 
 ADPKD  Autosomal Dominant Polycystic Kidney Disease

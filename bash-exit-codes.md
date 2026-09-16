@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash exit codes
 
 * https://www.linuxjournal.com/content/return-values-bash-functions

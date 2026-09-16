@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP CICD Cloud Source Repository Build Scheduler Registry Endpoints
 
 * **Cloud Source Repositories**: These are fully featured GitHub repositories that are

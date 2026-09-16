@@ -1,3 +1,8 @@
+---
+tags:
+  - laptop
+---
+
 # Laptop
 
 * https://www.cpubenchmark.net/laptop.html

@@ -1,3 +1,9 @@
+---
+tags:
+  - containers
+  - docker
+---
+
 # Docker Multistage build
 
 #### GO

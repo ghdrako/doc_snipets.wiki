@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres kubernetes operator Kubernetes
 
 * https://stackgres.io/

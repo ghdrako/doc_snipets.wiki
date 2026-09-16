@@ -1,3 +1,13 @@
+---
+tags:
+  - containers
+  - devops
+  - istio
+  - kubernetes
+  - networking
+  - service-mesh
+---
+
 # Kubernetes istio routing virtual service
 
 ### Prerequisites for Istio routing

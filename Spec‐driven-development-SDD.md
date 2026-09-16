@@ -1,3 +1,8 @@
+---
+tags:
+  - spec‐driven
+---
+
 # Spec‐driven development SDD
 
 * https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html

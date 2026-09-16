@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform moved block
 
 * https://developer.hashicorp.com/terraform/language/modules/develop/refactoring

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle Immutable Table
 
 Oracle Database 21c introduced the concept of immutable tables. Immutable tables 

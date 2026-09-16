@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres Constraint Exclusion Constraints Exclude
 
 * https://www.postgresql.org/docs/current/sql-set-constraints.html

@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP prometheus manage
 
 * https://github.com/GoogleCloudPlatform/prometheus-engine

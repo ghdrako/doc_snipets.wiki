@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - internals
+  - postgres
+  - storage
+---
+
 # Postgres storage
 
 * https://postgresql.org/docs/14/storage-file-layout.html

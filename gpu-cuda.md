@@ -1,3 +1,8 @@
+---
+tags:
+  - gpu
+---
+
 # Gpu cuda
 
 * https://damek.github.io/random/basic-facts-about-gpus/

@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python pathlib
 
 The pathlib module allows for an enhanced representation of filesystem

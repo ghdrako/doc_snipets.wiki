@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - cloudsql
+  - database
+  - gcp
+---
+
 # GCP cloudsql postgres pg cron
 
 * https://cloud.google.com/sql/docs/postgres/extensions#pg_cron

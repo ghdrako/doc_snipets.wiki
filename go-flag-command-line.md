@@ -1,3 +1,9 @@
+---
+tags:
+  - golang
+  - programming
+---
+
 # Go flag command line
 
 With flag, you can set up default values for your flags, provide descriptions for flags, and

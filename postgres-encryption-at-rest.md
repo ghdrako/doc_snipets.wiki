@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres encryption at rest
 
 * https://stackoverflow.com/questions/45848457/postgresql-database-encryption-at-rest

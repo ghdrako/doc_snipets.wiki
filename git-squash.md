@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git squash
 
  Squashowanie (squashing) w Gicie to sposób na połączenie wielu commitów w jeden. Przydaje się, gdy chcesz „posprzątać historię” przed wrzuceniem zmian na główne repozytorium – np. zamiast 10 commitów typu fix typo, another fix, added logging, zrobisz z nich jeden czysty commit: Add logging feature.

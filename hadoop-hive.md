@@ -1,3 +1,8 @@
+---
+tags:
+  - hadoop
+---
+
 # HIVE
 
 ## General rule

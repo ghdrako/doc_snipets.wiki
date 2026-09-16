@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - high-availability
+  - postgres
+  - replication
+---
+
 # Postgres logical replication verify monitoring pglogical
 
 #### Tales without pk

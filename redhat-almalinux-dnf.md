@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Redhat almalinux dnf
 
 * https://technixleo.com/epel-remi-centos-almalinux-rhel/

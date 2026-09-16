@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle locks
 
 Blokady na poziomie aplikacji, tj. blokady wierszy i tabel, mają tę negatywną cechę, że znacznie utrudniają wykonywanie. Domyślnie sesja oczekująca jest blokowana do momentu zwolnienia blokady przez sesję oczekującą. Aby to zrobić, konieczne jest zidentyfikowanie sesji blokujących i oczekujących.

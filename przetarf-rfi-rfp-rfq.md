@@ -1,3 +1,8 @@
+---
+tags:
+  - przetarf
+---
+
 # Przetarf rfi rfp rfq
 
 ```

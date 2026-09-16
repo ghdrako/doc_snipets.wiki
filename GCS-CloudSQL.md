@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS CloudSQL
 
 * https://docs.cloud.google.com/sql/docs/postgres

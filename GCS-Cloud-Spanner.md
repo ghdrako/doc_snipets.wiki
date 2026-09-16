@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS Cloud Spanner
 
 We should look to use Cloud Spanner when we have

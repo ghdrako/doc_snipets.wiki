@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python conda
 
 To have a distinct Python interpreter for your project, you can use conda to manage

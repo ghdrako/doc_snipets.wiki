@@ -1,3 +1,11 @@
+---
+tags:
+  - machine-learning
+  - nlp
+  - python
+  - scikit-learn
+---
+
 # Ml tf idf
 
 ### TF-IDF(Term Frequency Inverse Document Frequency).

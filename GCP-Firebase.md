@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Firebase
 
 It's a powerful platform for building mobile and web applications that can be scaled up

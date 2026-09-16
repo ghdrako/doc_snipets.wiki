@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - high-availability
+  - postgres
+  - replication
+---
+
 # Postgres logical replication parameters tables
 
 * https://www.postgresql.org/docs/current/logical-replication.html

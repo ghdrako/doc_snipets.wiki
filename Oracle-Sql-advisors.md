@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - oracle
+  - performance
+  - sql
+  - tuning
+---
+
 # Oracle Sql advisors
 
 ### SQL Tunning Advisor

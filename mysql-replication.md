@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - mysql
+---
+
 # Mysql replication
 
 MySQL supports several types of replications

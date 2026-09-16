@@ -1,3 +1,10 @@
+---
+tags:
+  - cpp
+  - memory-management
+  - systems-programming
+---
+
 # Cpp serialization
 
 * https://github.com/USCiLab/cereal

@@ -1,3 +1,8 @@
+---
+tags:
+  - cncf
+---
+
 # Cncf cloud native
 
 * https://landscape.cncf.io/

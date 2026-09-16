@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes windows
 
 * https://minikube.sigs.k8s.io/docs/tutorials/docker_desktop_replacement/

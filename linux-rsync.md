@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux rsync
 
 * https://github.com/ghdrako/doc_snipets/wiki/bash-rsync

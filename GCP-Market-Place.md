@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Market Place
 
 GCP Marketplace uses Deployment Manager templates underneath (often with

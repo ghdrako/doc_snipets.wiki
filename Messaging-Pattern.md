@@ -1,3 +1,8 @@
+---
+tags:
+  - messaging
+---
+
 # Messaging Pattern
 
 [Asynchronous messaging](https://blogs.mulesoft.com/dev/mule-dev/asynchronous-message-processing-with-mule/) enables applications to decouple from one another to improve performance, scalability, and reliability.

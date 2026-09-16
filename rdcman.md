@@ -1,3 +1,8 @@
+---
+tags:
+  - rdcman
+---
+
 # Rdcman
 
 RDCMan (Remote Desktop Connection Manager) konfiguruje się tak: serwer docelowy, to <adres cyberark-a http>, a użytkownik, to użytkownik domenowy Nxxxxxxx i jego hasło domenowe.

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres fast count
 
 * https://www.citusdata.com/blog/2016/10/12/count-performance/

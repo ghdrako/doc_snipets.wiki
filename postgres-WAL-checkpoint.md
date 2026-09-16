@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - internals
+  - postgres
+  - storage
+---
+
 # Postgres WAL checkpoint
 
 * [Add custom record to wal](https://www.highgo.ca/2023/11/18/experiencing-wal-redo-in-postgresql/)

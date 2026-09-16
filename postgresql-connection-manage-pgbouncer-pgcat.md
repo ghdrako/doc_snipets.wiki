@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgresql connection manage pgbouncer pgcat
 
 ## [Connection pools](https://brandur.org/postgres-connections#connection-pool)

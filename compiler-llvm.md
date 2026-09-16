@@ -1,3 +1,8 @@
+---
+tags:
+  - compiler
+---
+
 # Compiler llvm
 
 * "The Architecture of Open Source Applications (Volume 1) : LLVM" https://aosabook.org/en/v1/llvm.html

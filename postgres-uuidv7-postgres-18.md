@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres uuidv7 postgres 18
 
 * https://aiven.io/blog/exploring-postgresql-18-new-uuidv7-support

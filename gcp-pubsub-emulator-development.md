@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP pubsub emulator development
 
 * https://guidebook.devops.uis.cam.ac.uk/en/latest/howtos/enable-pubsub-for-local-development/

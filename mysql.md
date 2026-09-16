@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - mysql
+---
+
 # Mysql
 
 * https://proxysql.com/

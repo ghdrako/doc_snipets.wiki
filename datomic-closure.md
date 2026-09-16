@@ -1,3 +1,8 @@
+---
+tags:
+  - datomic
+---
+
 # Datomic closure
 
 * https://docs.datomic.com/datomic-overview.html

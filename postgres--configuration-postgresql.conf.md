@@ -1,3 +1,8 @@
+---
+tags:
+  - database
+  - postgres
+---
 
 # Postgres configuration postgresql.conf
 

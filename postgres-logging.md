@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres logging
 
 * https://www.postgresql.org/docs/current/runtime-config-logging.html

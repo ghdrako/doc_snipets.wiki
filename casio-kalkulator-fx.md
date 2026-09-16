@@ -1,3 +1,7 @@
+---
+tags:
+  - casio
+---
 
 # Casio kalkulator fx
 

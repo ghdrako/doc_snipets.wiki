@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres internal development
 
 * https://git.postgresql.org/ - Głównym repozytorium PostgreSQ

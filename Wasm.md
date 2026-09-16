@@ -1,3 +1,8 @@
+---
+tags:
+  - wasm
+---
+
 # Wasm
 
 * https://webassembly.github.io/spec/core/binary/instructions.html

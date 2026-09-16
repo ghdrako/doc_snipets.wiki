@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python decorator function
 
 Decoration converts the original function to a closure, which is an inner function created from the decorator.

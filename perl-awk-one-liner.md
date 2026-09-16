@@ -1,3 +1,9 @@
+---
+tags:
+  - perl
+  - scripting
+---
+
 # Perl awk one liner
 
 * https://lifecs.likai.org/2008/10/using-perl-like-awk-and-sed.html

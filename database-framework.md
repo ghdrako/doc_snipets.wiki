@@ -1,3 +1,9 @@
+---
+tags:
+  - architecture
+  - database
+---
+
 # Database framework
 
 ## 1. Warstwa parsera i planera zapytań (SQL Frontend)

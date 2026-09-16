@@ -1,3 +1,8 @@
+---
+tags:
+  - jenkins
+---
+
 # Jenkins sharedlib
 
 * https://www.jenkins.io/doc/book/pipeline/shared-libraries/

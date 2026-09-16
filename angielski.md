@@ -1,3 +1,9 @@
+---
+tags:
+  - edukacja
+  - nauka
+---
+
 # Angielski
 
 * Kindly note that - uprzejmie informuj ze

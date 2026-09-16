@@ -1,3 +1,11 @@
+---
+tags:
+  - fintech
+  - payments
+  - security
+  - standards
+---
+
 # Bank card pci dss
 
 * https://en.wikipedia.org/wiki/Payment_Card_Industry_Data_Security_Standard

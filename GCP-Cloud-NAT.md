@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+  - networking
+---
 
 # GCP Cloud NAT
 

@@ -1,3 +1,10 @@
+---
+tags:
+  - backend
+  - java
+  - jvm
+---
+
 # Java spring data
 
 Spring Data offers two main options for integrating applications with a relational

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres query processing
 
 * https://internals-for-interns.com/series/the-sql-query-roadtrip/

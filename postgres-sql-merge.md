@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres sql merge
 
 upsert: https://github.com/ghdrako/doc_snipets/wiki/postgres-upsert

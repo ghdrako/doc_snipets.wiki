@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS CMEK
 
 https://cloud.google.com/sql/docs/mysql/cmek

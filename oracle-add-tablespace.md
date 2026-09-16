@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - database-admin
+  - oracle
+  - sysadmin
+---
+
 # Oracle add tablespace
 
 ### Dodanie pliku do przestrzeni tabel

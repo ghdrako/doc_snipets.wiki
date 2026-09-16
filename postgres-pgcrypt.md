@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pgcrypt
 
 * https://neon.tech/docs/extensions/pgcrypto

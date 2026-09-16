@@ -1,3 +1,11 @@
+---
+tags:
+  - machine-learning
+  - nlp
+  - python
+  - scikit-learn
+---
+
 # Ml nlp
 
 * https://github.com/ghdrako/doc_snipets/wiki/ml-spam-detector

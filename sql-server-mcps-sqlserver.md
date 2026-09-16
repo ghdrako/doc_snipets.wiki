@@ -1,3 +1,8 @@
+---
+tags:
+  - sql
+---
+
 # Sql server mcps sqlserver
 
 cmd Win + R → services.msc

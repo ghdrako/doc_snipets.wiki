@@ -1,3 +1,11 @@
+---
+tags:
+  - containers
+  - database
+  - docker
+  - oracle
+---
+
 # Oracle docker
 
 Oracle Container Registry site at https://container-registry.oracle.com.

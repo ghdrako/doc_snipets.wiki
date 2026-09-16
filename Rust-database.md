@@ -1,3 +1,9 @@
+---
+tags:
+  - rust
+  - systems-programming
+---
+
 # Rust database
 
 #### SeaORM look like jqoo - use sql under the hood

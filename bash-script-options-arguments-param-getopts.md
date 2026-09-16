@@ -1,3 +1,11 @@
+---
+tags:
+  - bash
+  - best-practices
+  - scripting
+  - shell
+---
+
 # Bash script options arguments param getopts
 
 * https://github.com/ghdrako/doc_snipets/wiki/bash-script-handling-arguments-parameters

@@ -1,3 +1,10 @@
+---
+tags:
+  - backend
+  - java
+  - jvm
+---
+
 # Java collection framework jcf
 
 ![obraz](https://github.com/ghdrako/doc_snipets/assets/5157184/1d79538b-b6a2-47a6-85c6-09f593b3e516)

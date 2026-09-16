@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - high-availability
+  - postgres
+  - replication
+  - wal
+---
+
 # Postgres physical replication
 
 * https://mindhub365.com/sql/postgresql-streaming-replication-wal-what-it-is-and-how-to-configure-one/

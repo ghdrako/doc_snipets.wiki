@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Digital transformation
 
 **Digital transformation** is the application of digital capabilities to processes,

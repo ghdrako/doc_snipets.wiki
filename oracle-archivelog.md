@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle archivelog
 
 #### Przelaczenie w tryb archivelog

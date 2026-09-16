@@ -1,3 +1,8 @@
+---
+tags:
+  - procrastination
+---
+
 # Procrastination
 
 * https://waitbutwhy.com/2013/10/why-procrastinators-procrastinate.html

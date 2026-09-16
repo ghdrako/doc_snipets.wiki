@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle sqldeveloper
 
 #### Wlaczenie numerowania lini w edytorze

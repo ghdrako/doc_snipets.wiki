@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP pubsub
 
 * https://cloud.google.com/pubsub/docs/release-notes

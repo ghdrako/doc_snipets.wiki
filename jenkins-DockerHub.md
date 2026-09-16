@@ -1,3 +1,9 @@
+---
+tags:
+  - containers
+  - docker
+---
+
 # Jenkins DockerHub
 
 1. Click on Manage Jenkins in the left-hand menu to install the plugins

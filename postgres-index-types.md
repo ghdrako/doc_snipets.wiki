@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres index types
 
 * https://www.postgresql.org/docs/current/indexes.html

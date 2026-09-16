@@ -1,3 +1,8 @@
+---
+tags:
+  - yaml
+---
+
 # Yaml
 
 YAML

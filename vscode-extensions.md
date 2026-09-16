@@ -1,3 +1,9 @@
+---
+tags:
+  - devtools
+  - environment
+---
+
 # Vscode extensions
 
 * [opensslutils](https://marketplace.visualstudio.com/items?itemName=ffaraone.opensslutils)

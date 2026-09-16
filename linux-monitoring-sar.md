@@ -1,3 +1,12 @@
+---
+tags:
+  - internals
+  - linux
+  - performance
+  - profiling
+  - sysadmin
+---
+
 # Linux monitoring sar
 
 sar (meaning System Activity Report ) monitors CPU activity, memory, paging, device load, and network activity. It’s readily available (and usually already running) on most modern Linux installations via the sysstat package; this makes it very useful for situations where the customer either doesn’t have monitoring set up or won’t let you access it.

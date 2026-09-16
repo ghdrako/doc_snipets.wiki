@@ -1,3 +1,13 @@
+---
+tags:
+  - data-migration
+  - database
+  - database-admin
+  - etl
+  - oracle
+  - sysadmin
+---
+
 # Oracle transportable tablespace
 
 * https://support.dbagenesis.com/oracle-database/oracle-transportable-tablespace

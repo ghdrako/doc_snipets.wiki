@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres dont do this
 
 * https://wiki.postgresql.org/wiki/Don%27t_Do_This

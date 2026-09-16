@@ -1,3 +1,9 @@
+---
+tags:
+  - containers
+  - docker
+---
+
 # Docker storage volume
 
 The only time for attaching storage to containers is during initial creation, using options in the docker run command. There’s no going back to edit or add it later

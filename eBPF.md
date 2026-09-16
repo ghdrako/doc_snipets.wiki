@@ -1,3 +1,8 @@
+---
+tags:
+  - ebpf
+---
+
 # EBPF
 
 * https://ebpf.io/

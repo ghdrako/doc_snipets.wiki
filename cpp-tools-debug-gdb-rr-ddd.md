@@ -1,3 +1,10 @@
+---
+tags:
+  - cpp
+  - memory-management
+  - systems-programming
+---
+
 # Cpp tools debug gdb rr ddd
 
 * https://rr-project.org/ - C/C++ debugging tool for Linux

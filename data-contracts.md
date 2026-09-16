@@ -1,3 +1,8 @@
+---
+tags:
+  - data
+---
+
 # Data contracts
 
 Data contracts shift the data quality paradigm from reactive to proactive. By

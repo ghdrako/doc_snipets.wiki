@@ -1,3 +1,12 @@
+---
+tags:
+  - cpp
+  - memory-management
+  - networking
+  - sysadmin
+  - systems-programming
+---
+
 # Network tcptraceruote tcpping intrace
 
 utilities:

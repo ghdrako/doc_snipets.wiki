@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform tips
 
 It is considered a best practice to keep ``depends_on`` usage to a minimum and let Terraform figure out the dependencies as much as

@@ -1,3 +1,7 @@
+---
+tags:
+  - pgp
+---
 
 # Pgp gpg
 

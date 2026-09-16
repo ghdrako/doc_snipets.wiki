@@ -1,3 +1,10 @@
+---
+tags:
+  - backend
+  - java
+  - jvm
+---
+
 # Java cache
 
 * https://blog.devops.dev/easy-to-use-caffeine-cache-1-3db5861f6f39

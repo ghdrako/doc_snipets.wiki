@@ -1,3 +1,8 @@
+---
+tags:
+  - streaming
+---
+
 # Streaming database
 
 * https://www.epsio.io/blog/how-to-create-a-streaming-sql-engine

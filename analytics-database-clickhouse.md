@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - database
+  - nosql
+---
+
 # Analytics database clickhouse
 
 * https://clickhouse.com/blog/a-new-powerful-json-data-type-for-clickhouse

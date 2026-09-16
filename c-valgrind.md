@@ -1,3 +1,10 @@
+---
+tags:
+  - cpp
+  - memory-management
+  - systems-programming
+---
+
 # C valgrind
 
 [valgrind](https://valgrind.org/)

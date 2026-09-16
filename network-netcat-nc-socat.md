@@ -1,3 +1,9 @@
+---
+tags:
+  - networking
+  - sysadmin
+---
+
 # Network netcat nc socat
 
 netcat and socat commands provide efficient and reliable solutions for copying files

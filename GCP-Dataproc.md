@@ -1,3 +1,11 @@
+---
+tags:
+  - bigquery
+  - cloud
+  - data-engineering
+  - gcp
+---
+
 # GCP Dataproc
 
 Dataproc is GCP's big-data-managed service for running Hadoop and Spark clusters.

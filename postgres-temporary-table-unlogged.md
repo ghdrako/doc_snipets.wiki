@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres temporary table unlogged
 
 #### Temp buffers

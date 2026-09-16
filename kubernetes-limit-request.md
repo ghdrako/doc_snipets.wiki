@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes limit request
 
 * https://home.robusta.dev/blog/stop-using-cpu-limits

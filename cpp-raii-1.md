@@ -1,3 +1,10 @@
+---
+tags:
+  - cpp
+  - memory-management
+  - systems-programming
+---
+
 # Cpp raii 1
 
 #### Resource Acquisition Is Initialization

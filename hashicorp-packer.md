@@ -1,3 +1,9 @@
+---
+tags:
+  - infrastructure
+  - virtualization
+---
+
 # Hashicorp packer
 
 Hashicorp provides Packer to help you create immutable

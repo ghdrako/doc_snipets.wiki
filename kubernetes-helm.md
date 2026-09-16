@@ -1,3 +1,10 @@
+---
+tags:
+  - containers
+  - devops
+  - kubernetes
+---
+
 # Kubernetes helm
 
 * https://helm.sh/docs/chart_best_practices/templates/#helm

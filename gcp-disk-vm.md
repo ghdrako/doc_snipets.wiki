@@ -1,3 +1,11 @@
+---
+tags:
+  - cloud
+  - compute-engine
+  - gcp
+  - infrastructure
+---
+
 # GCP disk vm
 
 https://cloud.google.com/compute/docs/disks/

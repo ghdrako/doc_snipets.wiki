@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Cloud Vertex AI
 
 Vertex AI is a Google Cloud AI platform service that allows you to build, deploy and scale

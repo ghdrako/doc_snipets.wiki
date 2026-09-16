@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - high-availability
+  - postgres
+  - replication
+---
+
 # Postgres logical replication decoding plugins wal2json
 
 * https://neon.tech/docs/extensions/wal2json

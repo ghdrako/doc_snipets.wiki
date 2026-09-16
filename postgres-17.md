@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres 17
 
 * https://www.postgresql.org/docs/17/release-17.html

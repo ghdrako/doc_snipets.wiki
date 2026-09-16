@@ -1,3 +1,9 @@
+---
+tags:
+  - perl
+  - scripting
+---
+
 # Perl excel
 
 * https://metacpan.org/pod/Excel::Writer::XLSX

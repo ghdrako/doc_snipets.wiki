@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres Table Access Method
 
 * https://www.postgresql.org/docs/current/tableam.html

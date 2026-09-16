@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - sysadmin
+---
+
 # Linux man
 
 Sometimes a man page with the same name will exist in different sections. To specify a section,

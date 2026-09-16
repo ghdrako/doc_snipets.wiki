@@ -1,3 +1,8 @@
+---
+tags:
+  - graphics
+---
+
 # Graphics
 
 ##### Graphics

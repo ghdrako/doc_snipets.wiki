@@ -1,3 +1,9 @@
+---
+tags:
+  - git
+  - vcs
+---
+
 # Git reflog
 
 * Git reflog keeps track all of your action in git like switching branches, making commits itd

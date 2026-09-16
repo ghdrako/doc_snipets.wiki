@@ -1,3 +1,11 @@
+---
+tags:
+  - database
+  - high-availability
+  - postgres
+  - replication
+---
+
 # Postgresql logical replication native
 
 * https://www.postgresql.fastware.com/blog/inside-logical-replication-in-postgresql

@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - plpgsql
+  - postgres
+  - programmability
+  - sql
+---
+
 # Postgres stored procedure pl pgSQL transaction managament
 
 * https://www.postgresql.org/docs/current/plpgsql-transactions.html

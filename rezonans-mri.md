@@ -1,3 +1,8 @@
+---
+tags:
+  - rezonans
+---
+
 # Rezonans mri
 
 Przy pomocy MRI można zarejestrować dwa podstawowe typy obrazów: T1 i T2.

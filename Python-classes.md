@@ -1,3 +1,8 @@
+---
+tags:
+  - programming
+  - python
+---
 
 # Python classes
 

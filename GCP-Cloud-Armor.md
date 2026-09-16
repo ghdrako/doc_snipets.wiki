@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP Cloud Armor
 
 Cloud Armor uses Google's global infrastructure to provide defense at scale against DDoS

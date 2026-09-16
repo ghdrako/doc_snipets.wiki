@@ -1,3 +1,11 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - oracle
+  - rman
+---
 
 # Oracle RMAN fra fast recovery area
 

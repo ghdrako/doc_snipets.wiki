@@ -1,3 +1,9 @@
+---
+tags:
+  - perl
+  - scripting
+---
+
 # Perl CPAN
 
 * Konfiguracja CPAN

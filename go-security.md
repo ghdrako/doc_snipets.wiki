@@ -1,3 +1,9 @@
+---
+tags:
+  - golang
+  - programming
+---
+
 # Go security
 
 * https://jarosz.dev/article/writing-secure-go-code/

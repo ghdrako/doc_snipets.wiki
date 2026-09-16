@@ -1,3 +1,11 @@
+---
+tags:
+  - data-modeling
+  - database
+  - partitioning
+  - postgres
+---
+
 # Postgres inheritence etl table schema migration
 
 * https://www.percona.com/blog/performing-etl-using-inheritance-in-postgresql/

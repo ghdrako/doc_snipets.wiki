@@ -1,3 +1,12 @@
+---
+tags:
+  - architecture
+  - database
+  - database-admin
+  - oracle
+  - sysadmin
+---
+
 # Oracle admin database drop create
 
 #### Drop database

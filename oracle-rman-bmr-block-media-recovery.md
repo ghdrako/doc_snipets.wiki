@@ -1,3 +1,12 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - oracle
+  - rman
+---
+
 # Oracle RMAN bmr block media recovery
 
 ### Block Media Recovery (BMR) 

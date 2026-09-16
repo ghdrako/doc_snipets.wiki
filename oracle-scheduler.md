@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - oracle
+---
+
 # Oracle scheduler
 
 ### Oracle Database Scheduler (DBMS_SCHEDULER)

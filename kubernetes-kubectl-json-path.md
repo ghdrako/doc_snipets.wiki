@@ -1,3 +1,13 @@
+---
+tags:
+  - cheatsheet
+  - cli
+  - containers
+  - devops
+  - kubectl
+  - kubernetes
+---
+
 # Kubernetes kubectl json path
 
 kubectl does not allow regular expressions using JSONPath. The simplest solution is to use [jq](https://stedolan.github.io/jq/) instead to be able to parse the JSON output using regular expressions.

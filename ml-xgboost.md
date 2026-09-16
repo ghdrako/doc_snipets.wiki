@@ -1,3 +1,10 @@
+---
+tags:
+  - algorithms
+  - data-science
+  - machine-learning
+---
+
 # Ml xgboost
 
 ### XGBoost(Extreme Gradient Boosting)

@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - performance
+  - postgres
+  - sql
+  - tuning
+---
+
 # Postgresql performance parameters tunning
 
 * https://www.postgresql.org/docs/current/runtime-config.html

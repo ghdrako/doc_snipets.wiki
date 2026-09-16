@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres sql distinct
 
 * https://boringsql.com/posts/distinct-in-your-count/

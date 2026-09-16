@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pg filedump
 
 * https://www.highgo.ca/2021/07/14/first-contact-with-the-pg_filedump/

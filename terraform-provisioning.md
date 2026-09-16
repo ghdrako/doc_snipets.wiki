@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform provisioning
 
 The execution of Terraform provisioners does not need to be idempotent or atomic, since 

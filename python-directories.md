@@ -1,3 +1,9 @@
+---
+tags:
+  - programming
+  - python
+---
+
 # Python directories
 
 https://builtin.com/data-science/python-list-files-in-directory

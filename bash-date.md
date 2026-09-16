@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash date
 
 * https://github.com/ghdrako/doc_snipets/wiki/bash-time

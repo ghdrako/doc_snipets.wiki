@@ -1,3 +1,8 @@
+---
+tags:
+  - daily
+---
+
 # Daily routine
 
 * https://chasingcode.dev/blog/how-i-work-in-an-async-team/

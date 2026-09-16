@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres crosstable
 
 * https://www.sqlshack.com/how-to-use-the-crosstab-function-in-postgresql/

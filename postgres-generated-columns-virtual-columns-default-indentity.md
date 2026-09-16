@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres generated columns virtual columns default indentity
 
 * https://www.postgresql.org/docs/current/ddl-generated-columns.html

@@ -1,3 +1,12 @@
+---
+tags:
+  - backup
+  - database
+  - disaster-recovery
+  - oracle
+  - rman
+---
+
 # Oracle RMAN recovery catalog
 
 * https://docs.oracle.com/en/database/oracle/oracle-database/19/bradv/managing-recovery-catalog.html

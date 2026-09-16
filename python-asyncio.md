@@ -1,3 +1,11 @@
+---
+tags:
+  - async
+  - concurrency
+  - programming
+  - python
+---
+
 # Python asyncio
 
 * https://jacobpadilla.com/articles/recreating-asyncio

@@ -1,3 +1,8 @@
+---
+tags:
+  - bsd
+---
+
 # Bsd unix
 
 * https://www.dragonflybsd.org/

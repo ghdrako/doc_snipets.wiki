@@ -1,3 +1,10 @@
+---
+tags:
+  - devops
+  - iac
+  - terraform
+---
+
 # Terraform function
 
 * https://www.terraform.io/docs/configuration/functions.html.

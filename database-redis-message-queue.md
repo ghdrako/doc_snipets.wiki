@@ -1,3 +1,10 @@
+---
+tags:
+  - architecture
+  - database
+  - nosql
+---
+
 # Database redis message queue
 
 * https://redis.io/

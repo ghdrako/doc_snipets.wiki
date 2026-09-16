@@ -1,3 +1,10 @@
+---
+tags:
+  - elektronika
+  - hardware
+  - iot
+---
+
 # Elektronika l298
 
 * [Dokumentacja sterownika L298](https://botland.com.pl/index.php?controller=attachment&id_attachment=33)

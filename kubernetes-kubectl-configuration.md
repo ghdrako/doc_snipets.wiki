@@ -1,3 +1,13 @@
+---
+tags:
+  - cheatsheet
+  - cli
+  - containers
+  - devops
+  - kubectl
+  - kubernetes
+---
+
 # Kubernetes kubectl configuration
 
 https://kubernetes.io/docs/reference/kubectl/overview/

@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres security
 
 * https://www.highgo.ca/2021/08/06/understanding-the-security-around-postgresql/

@@ -1,3 +1,8 @@
+---
+tags:
+  - games
+---
+
 # Games dev
 
 * https://github.com/hanatos/sioux

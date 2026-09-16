@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCS BigQuery partitioning clustering
 
 ### Partitioning

@@ -1,3 +1,9 @@
+---
+tags:
+  - cloud
+  - gcp
+---
+
 # GCP google sdk redhat
 
 * https://www.servertribe.com/attune-hub/install-google-cloud-sdk-on-red-hat-fedora-centos/

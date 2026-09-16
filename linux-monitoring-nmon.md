@@ -1,3 +1,12 @@
+---
+tags:
+  - internals
+  - linux
+  - performance
+  - profiling
+  - sysadmin
+---
+
 # Linux monitoring nmon
 
 ```

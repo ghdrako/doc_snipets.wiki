@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres pg stat activity
 
 * https://www.depesz.com/2022/07/05/understanding-pg_stat_activity/

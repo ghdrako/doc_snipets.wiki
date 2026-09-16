@@ -1,3 +1,10 @@
+---
+tags:
+  - bash
+  - scripting
+  - shell
+---
+
 # Bash functions
 
 * https://www.gnu.org/software/bash/manual/bash.html#Shell-Functions

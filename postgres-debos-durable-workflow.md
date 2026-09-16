@@ -1,3 +1,9 @@
+---
+tags:
+  - database
+  - postgres
+---
+
 # Postgres debos durable workflow
 
 * https://github.com/dbos-inc/dbos-transact-py

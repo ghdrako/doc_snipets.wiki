@@ -1,3 +1,12 @@
+---
+tags:
+  - database
+  - maintenance
+  - postgres
+  - storage
+  - tuning
+---
+
 # Postgres Autovacuum Autoanalyze ANALYZE SKIP LOCKED
 
 * https://github.com/ghdrako/doc_snipets/wiki/postgres-vacuume-analyze

@@ -1,3 +1,8 @@
+---
+tags:
+  - ogolne
+---
+
 # Ml python jax
 
 JAX – NumPy na sterydach

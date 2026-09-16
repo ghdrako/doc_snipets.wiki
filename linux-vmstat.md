@@ -1,3 +1,12 @@
+---
+tags:
+  - internals
+  - linux
+  - performance
+  - profiling
+  - sysadmin
+---
+
 # Linux vmstat
 
 ``vmstat`` -  tool for monitoring system performance and analyzing

@@ -1,3 +1,10 @@
+---
+tags:
+  - linux
+  - security
+  - sysadmin
+---
+
 # Linux acl
 
 ACL (Access Control Lists) nie są dostępne we wszystkich dystrybucjach Linuksa w sposób domyślny. Wspierane przez ext3, ext4 
