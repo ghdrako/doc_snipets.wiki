@@ -40,3 +40,9 @@ Zeby obserwowac % zajetosci kontekstu doinstalowac status line pluginy
 
 
 Skills dla webu: https://impeccable.style/
+
+instalacja:
+<img width="342" height="28" alt="obraz" src="https://github.com/user-attachments/assets/baad539e-5809-4b8b-a8f8-a8f71411a8d1" />
+
+
+agent-teams
