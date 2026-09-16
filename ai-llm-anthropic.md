@@ -46,3 +46,7 @@ instalacja:
 
 
 agent-teams
+<img width="584" height="238" alt="obraz" src="https://github.com/user-attachments/assets/659d5629-657e-4828-8433-e8c1da1dd481" />
+
+
+Mozna tez ustWIC ZMIENNA SRODOWISOWA AGENT_TEAMS_EXPERIMENTAl i ustawic na true lub 1
