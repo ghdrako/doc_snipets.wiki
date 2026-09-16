@@ -45,8 +45,13 @@ instalacja:
 <img width="342" height="28" alt="obraz" src="https://github.com/user-attachments/assets/baad539e-5809-4b8b-a8f8-a8f71411a8d1" />
 
 
-agent-teams
+### agent-teams
 <img width="584" height="238" alt="obraz" src="https://github.com/user-attachments/assets/659d5629-657e-4828-8433-e8c1da1dd481" />
 
 
 Mozna tez ustawic zmienna srodowiskowa AGENT_TEAMS_EXPERIMENTAL_AGENT_TEAMS i ustawic na true lub 1
+
+
+Promt uzycia agentow:
+
+<img width="1405" height="115" alt="obraz" src="https://github.com/user-attachments/assets/7031e9f7-21d0-498a-8806-f7be19371ee8" />
