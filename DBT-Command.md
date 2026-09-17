@@ -1,5 +1,6 @@
 ---
 tags:
+  - dbt
   - analytics
   - data-engineering
   - pipeline
