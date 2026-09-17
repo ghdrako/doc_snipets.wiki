@@ -1,6 +1,5 @@
 ---
 tags:
-  - math
 ---
 
 # Math conditional probabilities

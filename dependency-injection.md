@@ -1,6 +1,5 @@
 ---
 tags:
-  - dependency
 ---
 
 # Dependency injection

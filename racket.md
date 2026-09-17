@@ -1,6 +1,5 @@
 ---
 tags:
-  - racket
 ---
 
 # Racket

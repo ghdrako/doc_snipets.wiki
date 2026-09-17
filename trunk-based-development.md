@@ -1,6 +1,5 @@
 ---
 tags:
-  - trunk
 ---
 
 # Trunk based development

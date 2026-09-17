@@ -1,6 +1,5 @@
 ---
 tags:
-  - telefon
 ---
 
 # Telefon smartphone

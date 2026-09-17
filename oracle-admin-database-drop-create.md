@@ -1,8 +1,6 @@
 ---
 tags:
-  - architecture
   - database
-  - database-admin
   - oracle
   - sysadmin
 ---

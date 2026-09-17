@@ -1,6 +1,5 @@
 ---
 tags:
-  - word
 ---
 
 # Skróty klawiszowe MS Word – Edycja pracy dyplomowej

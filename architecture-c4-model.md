@@ -1,6 +1,5 @@
 ---
 tags:
-  - architecture
 ---
 
 # Architecture c4 model

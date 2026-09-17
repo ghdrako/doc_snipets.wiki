@@ -1,6 +1,5 @@
 ---
 tags:
-  - graphics
 ---
 
 # Graphics

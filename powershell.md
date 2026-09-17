@@ -1,6 +1,5 @@
 ---
 tags:
-  - powershell
 ---
 
 # Powershell

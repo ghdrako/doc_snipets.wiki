@@ -1,6 +1,5 @@
 ---
 tags:
-  - gcloud
 ---
 
 # Gcloud configuration

@@ -1,6 +1,5 @@
 ---
 tags:
-  - raspberry
 ---
 
 # Raspberry pi

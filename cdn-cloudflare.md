@@ -1,6 +1,5 @@
 ---
 tags:
-  - cdn
 ---
 
 # Cdn cloudflare

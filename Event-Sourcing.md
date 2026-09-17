@@ -1,8 +1,5 @@
 ---
 tags:
-  - architecture
-  - design-patterns
-  - distributed-systems
 ---
 
 # Event Sourcing

@@ -1,7 +1,5 @@
 ---
 tags:
-  - algorithms
-  - data-science
   - machine-learning
 ---
 

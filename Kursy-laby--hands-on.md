@@ -1,6 +1,5 @@
 ---
 tags:
-  - kursy
 ---
 
 # Kursy laby hands on

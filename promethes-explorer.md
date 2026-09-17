@@ -1,6 +1,5 @@
 ---
 tags:
-  - promethes
 ---
 
 # Promethes explorer

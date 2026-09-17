@@ -1,6 +1,5 @@
 ---
 tags:
-  - cypher
 ---
 
 # Cypher neo4j ONgDB

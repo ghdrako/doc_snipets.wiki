@@ -1,6 +1,5 @@
 ---
 tags:
-  - compiler
 ---
 
 # Compiler llvm

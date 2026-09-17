@@ -1,9 +1,7 @@
 ---
 tags:
   - database
-  - distributed-database
   - postgres
-  - sharding
 ---
 
 # Postgres sharding pooler

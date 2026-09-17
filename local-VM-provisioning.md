@@ -1,6 +1,5 @@
 ---
 tags:
-  - local
 ---
 
 # Local VM provisioning

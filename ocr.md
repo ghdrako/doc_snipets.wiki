@@ -1,6 +1,5 @@
 ---
 tags:
-  - ocr
 ---
 
 # Ocr

@@ -1,6 +1,5 @@
 ---
 tags:
-  - procrastination
 ---
 
 # Procrastination

@@ -1,6 +1,5 @@
 ---
 tags:
-  - pracuj
 ---
 
 # Pracuj mądrze

@@ -2,7 +2,6 @@
 tags:
   - database
   - db2
-  - ibm
 ---
 
 # Db2 db2look extract ddl

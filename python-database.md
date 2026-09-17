@@ -1,7 +1,6 @@
 ---
 tags:
   - database
-  - orm
   - programming
   - python
   - sql

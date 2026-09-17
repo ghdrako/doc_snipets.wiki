@@ -1,6 +1,5 @@
 ---
 tags:
-  - hashicorp
 ---
 
 # Hashicorp Valut Kubernetes integration

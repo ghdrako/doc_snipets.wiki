@@ -1,8 +1,6 @@
 ---
 tags:
-  - architecture
   - database
-  - orm
   - programming
   - python
   - sql

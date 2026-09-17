@@ -1,6 +1,5 @@
 ---
 tags:
-  - alghoritm
 ---
 
 # Alghoritm raft

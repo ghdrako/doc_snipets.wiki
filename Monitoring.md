@@ -1,6 +1,5 @@
 ---
 tags:
-  - monitoring
 ---
 
 # Monitoring

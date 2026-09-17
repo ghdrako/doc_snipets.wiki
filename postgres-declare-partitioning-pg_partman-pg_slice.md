@@ -1,6 +1,5 @@
 ---
 tags:
-  - data-modeling
   - database
   - partitioning
   - postgres

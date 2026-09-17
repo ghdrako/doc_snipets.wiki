@@ -1,6 +1,5 @@
 ---
 tags:
-  - vector
 ---
 
 # Vector database

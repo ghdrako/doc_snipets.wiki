@@ -1,6 +1,5 @@
 ---
 tags:
-  - spiffe
 ---
 
 # SPIFFE SPIRE

@@ -1,6 +1,5 @@
 ---
 tags:
-  - internet
 ---
 
 # Internet Domene

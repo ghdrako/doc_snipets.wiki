@@ -1,6 +1,5 @@
 ---
 tags:
-  - słownik
 ---
 
 # Słownik dictionary eng

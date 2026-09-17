@@ -3,7 +3,6 @@ tags:
   - automation
   - linux
   - sysadmin
-  - systemd
 ---
 
 # Linux rsyslogd jurnald

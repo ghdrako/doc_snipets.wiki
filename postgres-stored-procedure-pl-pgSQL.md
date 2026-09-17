@@ -3,7 +3,6 @@ tags:
   - database
   - plpgsql
   - postgres
-  - programmability
   - sql
 ---
 

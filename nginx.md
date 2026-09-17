@@ -1,6 +1,5 @@
 ---
 tags:
-  - nginx
 ---
 
 # Nginx

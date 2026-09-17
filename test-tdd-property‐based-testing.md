@@ -1,6 +1,5 @@
 ---
 tags:
-  - test
 ---
 
 # Test tdd property‐based testing

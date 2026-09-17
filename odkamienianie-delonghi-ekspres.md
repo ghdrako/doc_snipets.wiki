@@ -1,6 +1,5 @@
 ---
 tags:
-  - odkamienianie
 ---
 
 # Odkamienianie delonghi ekspres

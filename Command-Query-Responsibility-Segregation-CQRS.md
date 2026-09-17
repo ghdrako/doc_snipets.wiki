@@ -1,8 +1,5 @@
 ---
 tags:
-  - architecture
-  - design-patterns
-  - distributed-systems
 ---
 
 # Command Query Responsibility Segregation CQRS

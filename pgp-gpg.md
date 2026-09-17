@@ -1,6 +1,5 @@
 ---
 tags:
-  - pgp
 ---
 
 # Pgp gpg

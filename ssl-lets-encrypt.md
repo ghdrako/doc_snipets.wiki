@@ -1,6 +1,5 @@
 ---
 tags:
-  - ssl
 ---
 
 # Ssl lets encrypt

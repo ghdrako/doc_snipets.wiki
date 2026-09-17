@@ -1,8 +1,6 @@
 ---
 tags:
   - bash
-  - best-practices
-  - cli
   - database
   - postgres
   - psql

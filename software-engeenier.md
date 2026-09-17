@@ -1,6 +1,5 @@
 ---
 tags:
-  - software
 ---
 
 # Software engeenier

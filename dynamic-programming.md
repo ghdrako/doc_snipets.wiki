@@ -1,6 +1,5 @@
 ---
 tags:
-  - dynamic
 ---
 
 # Dynamic programming

@@ -1,6 +1,5 @@
 ---
 tags:
-  - rower
 ---
 
 # Rower ‐ szlaki

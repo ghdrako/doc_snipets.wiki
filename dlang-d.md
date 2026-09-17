@@ -1,6 +1,5 @@
 ---
 tags:
-  - dlang
 ---
 
 # Dlang d

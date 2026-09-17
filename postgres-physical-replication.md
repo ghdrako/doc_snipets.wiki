@@ -4,7 +4,6 @@ tags:
   - high-availability
   - postgres
   - replication
-  - wal
 ---
 
 # Postgres physical replication

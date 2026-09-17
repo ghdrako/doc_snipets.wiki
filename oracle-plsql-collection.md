@@ -3,7 +3,6 @@ tags:
   - database
   - oracle
   - plsql
-  - programmability
   - sql
 ---
 

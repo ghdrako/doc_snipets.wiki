@@ -1,6 +1,5 @@
 ---
 tags:
-  - second
 ---
 
 # Second brain information management

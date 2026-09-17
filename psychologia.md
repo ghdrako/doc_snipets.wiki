@@ -1,6 +1,5 @@
 ---
 tags:
-  - psychologia
 ---
 
 # Psychologia

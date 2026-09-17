@@ -1,6 +1,5 @@
 ---
 tags:
-  - jenkins
 ---
 
 # Jenkins

@@ -1,6 +1,5 @@
 ---
 tags:
-  - messaging
 ---
 
 # Messaging Pattern

@@ -1,7 +1,6 @@
 ---
 tags:
   - database
-  - maintenance
   - postgres
   - storage
   - tuning

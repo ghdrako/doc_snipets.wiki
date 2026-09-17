@@ -1,6 +1,5 @@
 ---
 tags:
-  - games
 ---
 
 # Games dev

@@ -1,6 +1,5 @@
 ---
 tags:
-  - architecture
   - database
   - postgres
 ---

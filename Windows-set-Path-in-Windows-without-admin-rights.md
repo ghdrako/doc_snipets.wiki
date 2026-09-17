@@ -1,6 +1,5 @@
 ---
 tags:
-  - windows
 ---
 
 # Windows set Path in Windows without admin rights

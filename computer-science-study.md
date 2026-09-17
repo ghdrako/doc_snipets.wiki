@@ -1,6 +1,5 @@
 ---
 tags:
-  - computer
 ---
 
 # Computer science study

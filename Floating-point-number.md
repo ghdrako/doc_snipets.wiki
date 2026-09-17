@@ -1,6 +1,5 @@
 ---
 tags:
-  - floating
 ---
 
 # Floating point number

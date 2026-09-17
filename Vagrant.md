@@ -1,7 +1,6 @@
 ---
 tags:
   - infrastructure
-  - virtualization
 ---
 
 # Vagrant

@@ -1,6 +1,5 @@
 ---
 tags:
-  - ansi
 ---
 
 # Ansi sql standard

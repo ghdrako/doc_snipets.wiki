@@ -1,6 +1,5 @@
 ---
 tags:
-  - http2
 ---
 
 # Http2

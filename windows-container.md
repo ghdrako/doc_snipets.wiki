@@ -1,6 +1,5 @@
 ---
 tags:
-  - windows
 ---
 
 # Windows container

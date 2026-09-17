@@ -1,7 +1,6 @@
 ---
 tags:
   - cpp
-  - memory-management
   - networking
   - sysadmin
   - systems-programming

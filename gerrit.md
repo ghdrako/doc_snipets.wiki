@@ -1,6 +1,5 @@
 ---
 tags:
-  - gerrit
 ---
 
 # Gerrit

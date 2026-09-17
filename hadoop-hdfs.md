@@ -1,6 +1,5 @@
 ---
 tags:
-  - hadoop
 ---
 
 # Hadoop hdfs

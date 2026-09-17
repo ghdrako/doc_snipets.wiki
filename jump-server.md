@@ -1,6 +1,5 @@
 ---
 tags:
-  - jump
 ---
 
 # Jump server

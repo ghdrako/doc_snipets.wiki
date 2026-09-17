@@ -1,6 +1,5 @@
 ---
 tags:
-  - pg_receivexlog
 ---
 
 # Pg receivexlog pg receivewal

@@ -1,7 +1,5 @@
 ---
 tags:
-  - cheatsheet
-  - cli
   - containers
   - devops
   - kubectl

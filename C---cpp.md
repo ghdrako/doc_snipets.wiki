@@ -1,7 +1,6 @@
 ---
 tags:
   - cpp
-  - memory-management
   - systems-programming
 ---
 

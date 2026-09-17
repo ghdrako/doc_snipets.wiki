@@ -1,6 +1,5 @@
 ---
 tags:
-  - development
 ---
 
 # Development agent llm skills

@@ -1,6 +1,5 @@
 ---
 tags:
-  - cli
   - database
   - postgres
   - psql

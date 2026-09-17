@@ -1,6 +1,5 @@
 ---
 tags:
-  - postges
 ---
 
 # Postges pgpdf pdf

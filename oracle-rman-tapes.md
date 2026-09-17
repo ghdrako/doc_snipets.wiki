@@ -4,7 +4,6 @@ tags:
   - database
   - disaster-recovery
   - oracle
-  - rman
 ---
 
 # Oracle RMAN tapes

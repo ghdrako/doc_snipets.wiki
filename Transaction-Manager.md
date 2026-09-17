@@ -1,6 +1,5 @@
 ---
 tags:
-  - transaction
 ---
 
 # Transaction Manager

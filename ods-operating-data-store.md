@@ -1,6 +1,5 @@
 ---
 tags:
-  - ods
 ---
 
 # Ods operating data store

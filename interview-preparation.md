@@ -1,6 +1,5 @@
 ---
 tags:
-  - interview
 ---
 
 # Interview preparation

@@ -1,6 +1,5 @@
 ---
 tags:
-  - prince2
 ---
 
 # Prince2

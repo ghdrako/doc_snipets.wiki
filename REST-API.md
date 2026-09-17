@@ -1,6 +1,5 @@
 ---
 tags:
-  - rest
 ---
 
 # REST API

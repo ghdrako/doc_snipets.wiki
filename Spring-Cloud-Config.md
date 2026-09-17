@@ -1,6 +1,5 @@
 ---
 tags:
-  - spring
 ---
 
 # Spring Cloud Config

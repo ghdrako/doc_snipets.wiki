@@ -1,6 +1,5 @@
 ---
 tags:
-  - tls
 ---
 
 # Tls ssl cert

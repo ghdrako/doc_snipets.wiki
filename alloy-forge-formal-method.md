@@ -1,6 +1,5 @@
 ---
 tags:
-  - alloy
 ---
 
 # Alloy forge formal method

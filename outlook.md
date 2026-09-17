@@ -1,6 +1,5 @@
 ---
 tags:
-  - outlook
 ---
 
 # Outlook

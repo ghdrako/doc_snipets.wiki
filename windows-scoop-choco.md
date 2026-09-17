@@ -1,6 +1,5 @@
 ---
 tags:
-  - windows
 ---
 
 # Windows scoop choco

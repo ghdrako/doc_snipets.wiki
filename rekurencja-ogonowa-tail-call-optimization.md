@@ -1,6 +1,5 @@
 ---
 tags:
-  - rekurencja
 ---
 
 # Rekurencja ogonowa tail call optimization

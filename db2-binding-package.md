@@ -2,7 +2,6 @@
 tags:
   - database
   - db2
-  - ibm
 ---
 
 # Db2 binding package

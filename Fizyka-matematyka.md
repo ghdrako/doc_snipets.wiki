@@ -1,6 +1,5 @@
 ---
 tags:
-  - fizyka
 ---
 
 # Fizyka matematyka

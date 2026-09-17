@@ -1,6 +1,5 @@
 ---
 tags:
-  - firefox
 ---
 
 # Firefox

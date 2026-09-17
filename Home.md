@@ -1,213 +1,75 @@
 # 📚 Baza Wiedzy & Kompendium Inżynierskie
 
-Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
+Wszystkich notatek: **1354** | Zweryfikowanych tagów: **100**
 
-### 📊 Podsumowanie zasobów
+### 📊 Podsumowanie według domen technologii
 
-| Kategoria / Tag | Kategoria / Tag | Kategoria / Tag |
+#### 🐘 Bazy Danych & Storage
+
+| Tag / Obszar | Tag / Obszar | Tag / Obszar |
 | :--- | :--- | :--- |
-| `1000` (1) | `[1, 2, 3]` (1) | `[4, 5, 6]` (1) |
-| ``packet receive errors`` (1) | ``receive buffer errors`` (1) | ``rx-drp` – odrzucone pakiety.` (1) |
-| ``rx-err` – błędy odbioru,` (1) | ``rx-ok` – poprawnie odebrane pakiety,` (1) | ``rx` – receive, czyli kolejka odbieranych pakietów,` (1) |
-| ``tx` – transmit, czyli kolejka wysyłanych pakietów.` (1) | `active` (1) | `ai` (6) |
-| `alghoritm` (2) | `algorithms` (7) | `alloy` (1) |
-| `analytics` (13) | `android` (1) | `anglieski` (1) |
-| `ansi` (1) | `ansible` (23) | `apache2` (1) |
-| `app.yaml` (1) | `architecture` (28) | `asciidoc` (1) |
-| `asembler` (1) | `async` (3) | `auto_delete: 'true` (1) |
-| `automatic` (1) | `automation` (27) | `autoscaling` (4) |
-| `backend` (21) | `backup` (17) | `bash` (85) |
-| `best-practices` (9) | `bigquery` (4) | `blockchain` (1) |
-| `books` (1) | `bsd` (1) | `cad` (1) |
-| `calibre` (1) | `card` (1) | `casio` (1) |
-| `cdc` (5) | `cdn` (1) | `challange` (1) |
-| `chatgpt` (1) | `cheatsheet` (4) | `chrome` (1) |
-| `cli` (8) | `cli-tools` (10) | `cloud` (103) |
-| `cloudsql` (9) | `cmake` (1) | `cncf` (1) |
-| `cockroachdb` (1) | `compiler` (1) | `compute-engine` (9) |
-| `computer` (1) | `concurrency` (7) | `configmapref:` (1) |
-| `confluence` (1) | `containerport: 80` (3) | `containerport: 8080` (1) |
-| `containers` (72) | `cpp` (16) | `cryptography` (2) |
-| `cypher` (1) | `dagger` (1) | `daily` (1) |
-| `data` (6) | `data-engineering` (25) | `data-guard` (4) |
-| `data-migration` (3) | `data-modeling` (4) | `data-science` (8) |
-| `database` (439) | `database-admin` (10) | `datomic` (1) |
-| `db2` (8) | `dbeaver` (1) | `debug:` (1) |
-| `dependency` (1) | `design-patterns` (6) | `dev` (1) |
-| `development` (2) | `devops` (105) | `devtools` (6) |
-| `diagrams` (1) | `disaster-recovery` (17) | `distributed-database` (2) |
-| `distributed-systems` (6) | `dlang` (1) | `docker` (22) |
-| `docker-compose` (3) | `documentation` (1) | `dora` (1) |
-| `dynamic` (1) | `ebpf` (1) | `edukacja` (7) |
-| `elektronika` (9) | `english` (1) | `enterprise` (1) |
-| `entropy` (1) | `envfrom:` (1) | `environment` (6) |
-| `envoy` (1) | `etcd` (1) | `etl` (3) |
-| `excel` (2) | `extensions` (18) | `ffmpeg` (1) |
-| `file-formats` (6) | `fintech` (5) | `firefox` (2) |
-| `fizyka` (1) | `floating` (1) | `freefilesync` (1) |
-| `frontend` (1) | `games` (1) | `gcloud` (1) |
-| `gcp` (103) | `gerrit` (1) | `gist` (1) |
-| `git` (38) | `gke` (1) | `godot` (1) |
-| `golang` (7) | `gpg` (1) | `gpu` (1) |
-| `grafana` (1) | `graph` (1) | `graphics` (1) |
-| `graphite-playground` (1) | `groovy` (1) | `grpc` (1) |
-| `hadoop` (2) | `haproxy` (1) | `hardware` (9) |
-| `hashicorp` (1) | `high-availability` (16) | `hosts: all` (1) |
-| `hosts: dbservers` (1) | `hosts: jenkins` (1) | `hosts: localhost` (2) |
-| `hosts: tomcat-node` (1) | `hosts: webserver` (1) | `hosts: webservers` (1) |
-| `htmlx` (1) | `http` (1) | `http2` (1) |
-| `https://www.googleapis.com/auth/compute` (1) | `hydraulika` (1) | `iac` (35) |
-| `iam` (6) | `ibm` (8) | `image: nginx:1.18.0` (1) |
-| `imagemagick` (1) | `indicator: remove extra newlines after block` (1) | `infrastructure` (13) |
-| `internals` (24) | `internet` (1) | `interpreter` (1) |
-| `interview` (1) | `iot` (9) | `istio` (7) |
-| `java` (21) | `jenkins` (11) | `jira` (1) |
-| `json` (1) | `julia` (1) | `jump` (1) |
-| `jvm` (21) | `jwt` (1) | `kind: pod` (1) |
-| `kubectl` (4) | `kubernetes` (49) | `kursy` (1) |
-| `kvm` (1) | `lakehouse` (2) | `laptop` (1) |
-| `libapache2-mod-php` (1) | `librus` (1) | `licea` (1) |
-| `linki` (1) | `linux` (79) | `liquidbase` (1) |
-| `llm` (7) | `local` (1) | `locking` (4) |
-| `log` (1) | `lsp` (1) | `machine` (1) |
-| `machine-learning` (8) | `maintenance` (5) | `make` (1) |
-| `markdown` (1) | `math` (2) | `medycyna` (3) |
-| `memory-management` (16) | `mental` (1) | `message` (1) |
-| `messaging` (1) | `microsoft` (3) | `monitoring` (1) |
-| `mpp` (1) | `mssql` (3) | `multilife` (1) |
-| `my-gcp-project-id` (1) | `mysql` (4) | `mysql-server` (1) |
-| `name: add nginx container to custom network` (1) | `name: ansible playbook to retrieve environment variables on linux servers.` (1) | `name: ansible playbook to retrieve environment variables on windows servers.` (1) |
-| `name: app` (1) | `name: app-secret` (1) | `name: apply hpa` (1) |
-| `name: busybox` (1) | `name: cloud.common` (1) | `name: configure nginx` (1) |
-| `name: create a instance` (1) | `name: create custom network` (1) | `name: create deployment` (1) |
-| `name: create horizontal pod autoscaler` (1) | `name: custom_network` (1) | `name: daily backup of web content` (1) |
-| `name: deploy nginx application on kubernetes` (1) | `name: deployment present` (1) | `name: display the result` (1) |
-| `name: ensure nginx image is present` (1) | `name: generate nginx configuration` (1) | `name: http` (1) |
-| `name: install cobbler` (1) | `name: install packages` (1) | `name: k8s deployment` (1) |
-| `name: k8s ns` (1) | `name: kubernetes.core` (1) | `name: list all namespaces` (1) |
-| `name: manage docker network` (1) | `name: my_var` (1) | `name: myapp` (1) |
-| `name: namespace present` (1) | `name: nginx` (2) | `name: ping all servers` (1) |
-| `name: print all the facts` (1) | `name: przekazywanie tajnych inf.` (1) | `name: pull nginx image` (1) |
-| `name: remove backup job` (1) | `name: run script during business hours` (1) | `name: service_name` (1) |
-| `name: setting up the remote environment to use an environment variable.` (1) | `name: start and enable apache service` (1) | `name: start and enable mysql service` (1) |
-| `name: update backup time to 4:00 am` (1) | `nauka` (7) | `networking` (47) |
-| `nginx` (1) | `nim` (1) | `nlp` (3) |
-| `nosql` (13) | `oauth` (1) | `ocalm` (1) |
-| `ocr` (1) | `odkamienianie` (1) | `ods` (1) |
-| `ogolne` (14) | `open` (1) | `open-table-formats` (2) |
-| `openssl` (1) | `operating` (1) | `oracle` (111) |
-| `orm` (6) | `outlook` (1) | `pandoc` (1) |
-| `partitioning` (4) | `payments` (5) | `pepper` (1) |
-| `performance` (22) | `perl` (13) | `pg_receivexlog` (1) |
-| `pgp` (1) | `php` (1) | `php-mysql` (1) |
-| `pipeline` (9) | `pkcs12` (1) | `plantuml` (1) |
-| `plpgsql` (10) | `plsql` (9) | `podman` (1) |
-| `port: 80` (1) | `postges` (1) | `postgres` (282) |
-| `powershell` (1) | `pracuj` (1) | `prince2` (1) |
-| `procrastination` (1) | `profiling` (6) | `programmability` (19) |
-| `programming` (92) | `projektowanie` (1) | `prolog` (1) |
-| `promethes` (1) | `prometheus` (8) | `protocol: tcp` (1) |
-| `proxy` (1) | `przetarf` (1) | `psql` (3) |
-| `psychologia` (1) | `putty` (1) | `python` (89) |
-| `python-pymysql` (1) | `racket` (1) | `rag` (6) |
-| `raspberry` (1) | `rbac` (4) | `rdcman` (1) |
-| `redshift` (1) | `regexp` (1) | `rekurencja` (1) |
-| `replication` (17) | `rest` (1) | `rezonans` (1) |
-| `risc` (1) | `rman` (8) | `rower` (1) |
-| `rpo` (1) | `rust` (3) | `scikit-learn` (3) |
-| `scripting` (98) | `scrum` (1) | `second` (1) |
-| `secret.yaml` (1) | `secretref:` (1) | `secrets` (5) |
-| `secrets.properties` (1) | `security` (32) | `service-mesh` (7) |
-| `sharding` (2) | `shell` (85) | `simd` (1) |
-| `sleep` (1) | `software` (2) | `solidworks` (1) |
-| `spec‐driven` (1) | `spiffe` (1) | `spring` (1) |
-| `sql` (50) | `ssl` (1) | `standards` (5) |
-| `stas` (1) | `storage` (27) | `streaming` (6) |
-| `striim` (1) | `syntax` (10) | `sysadmin` (120) |
-| `systemd` (4) | `systems-programming` (19) | `słownik` (1) |
-| `telefon` (1) | `terraform` (35) | `test` (1) |
-| `text-processing` (10) | `tls` (1) | `tomcat` (1) |
-| `traffic-analysis` (7) | `transaction` (1) | `transformers.yaml` (1) |
-| `treafik` (1) | `troubleshooting` (1) | `trunk` (1) |
-| `tuning` (16) | `type: resource` (1) | `ukraina` (1) |
-| `uml` (1) | `utf8` (1) | `value` (1) |
-| `value 1` (1) | `value 2` (1) | `value 3` (1) |
-| `vault` (5) | `vcs` (38) | `vector` (1) |
-| `virtualization` (3) | `visual` (1) | `wal` (1) |
-| `wasm` (1) | `webassembly` (1) | `wifi` (1) |
-| `wiki` (1) | `windows` (5) | `word` (1) |
-| `yaml` (1) | `zabbix` (1) | `zdrowie` (3) |
-| `zig` (1) | `{role: install-tomcat}` (1) | `{role: start-tomcat}` (1) |
+| `database` (439) | `postgres` (282) | `oracle` (111) |
+| `db2` (8) | `mssql` (3) | `mysql` (4) |
+| `nosql` (13) | `internals` (24) | `storage` (27) |
+| `tuning` (16) | `performance` (22) | `sql` (50) |
+| `plpgsql` (10) | `plsql` (9) | `replication` (17) |
+| `high-availability` (16) | `backup` (17) | `disaster-recovery` (17) |
+| `extensions` (18) | `psql` (3) | `partitioning` (4) |
+| `concurrency` (7) | `locking` (4) |  |
+
+#### ☁️ Cloud, K8s & Infrastruktura
+
+| Tag / Obszar | Tag / Obszar | Tag / Obszar |
+| :--- | :--- | :--- |
+| `cloud` (103) | `gcp` (103) | `compute-engine` (9) |
+| `cloudsql` (9) | `bigquery` (4) | `iam` (6) |
+| `kubernetes` (49) | `kubectl` (4) | `istio` (7) |
+| `service-mesh` (7) | `rbac` (4) | `autoscaling` (4) |
+| `containers` (72) | `docker` (22) | `docker-compose` (3) |
+| `podman` (1) | `infrastructure` (13) |  |
+
+#### 🛠️ DevOps, IaC & Automatyzacja
+
+| Tag / Obszar | Tag / Obszar | Tag / Obszar |
+| :--- | :--- | :--- |
+| `devops` (105) | `terraform` (35) | `iac` (35) |
+| `ansible` (23) | `automation` (27) | `vault` (5) |
+| `secrets` (5) | `git` (38) | `vcs` (38) |
+| `devtools` (6) | `environment` (6) |  |
+
+#### 🐧 Linux, Sieci & Narzędzia CLI
+
+| Tag / Obszar | Tag / Obszar | Tag / Obszar |
+| :--- | :--- | :--- |
+| `linux` (79) | `sysadmin` (120) | `networking` (47) |
+| `traffic-analysis` (7) | `security` (32) | `bash` (85) |
+| `shell` (85) | `scripting` (98) | `syntax` (10) |
+| `text-processing` (10) | `cli-tools` (10) | `troubleshooting` (1) |
+| `profiling` (6) |  |  |
+
+#### 💻 Języki Programowania & Inżynieria
+
+| Tag / Obszar | Tag / Obszar | Tag / Obszar |
+| :--- | :--- | :--- |
+| `programming` (92) | `python` (89) | `cpp` (16) |
+| `systems-programming` (19) | `golang` (7) | `rust` (3) |
+| `java` (21) | `jvm` (21) | `backend` (21) |
+| `perl` (13) | `concurrency` (7) | `async` (3) |
+
+#### 📊 Data Engineering & AI/ML
+
+| Tag / Obszar | Tag / Obszar | Tag / Obszar |
+| :--- | :--- | :--- |
+| `data-engineering` (25) | `pipeline` (9) | `streaming` (6) |
+| `cdc` (5) | `file-formats` (6) | `open-table-formats` (2) |
+| `lakehouse` (2) | `machine-learning` (8) | `nlp` (3) |
+| `scikit-learn` (3) | `ai` (6) | `llm` (7) |
+| `rag` (6) | `analytics` (13) | `fintech` (5) |
+| `payments` (5) | `standards` (5) |  |
 
 ---
 
 ### 🏷️ Przegląd notatek według tagów
-
-<details><summary><b>1000</b> (1)</summary>
-
-- [Kubernetes kubectl](kubernetes-kubectl)
-
-</details>
-
-<details><summary><b>[1, 2, 3]</b> (1)</summary>
-
-- [Yaml](yaml)
-
-</details>
-
-<details><summary><b>[4, 5, 6]</b> (1)</summary>
-
-- [Yaml](yaml)
-
-</details>
-
-<details><summary><b>`packet receive errors`</b> (1)</summary>
-
-- [Diagnostyka odbioru ruchu sieciowego w Linux](network-linux-troubleshooting)
-
-</details>
-
-<details><summary><b>`receive buffer errors`</b> (1)</summary>
-
-- [Diagnostyka odbioru ruchu sieciowego w Linux](network-linux-troubleshooting)
-
-</details>
-
-<details><summary><b>`rx-drp` – odrzucone pakiety.</b> (1)</summary>
-
-- [Diagnostyka odbioru ruchu sieciowego w Linux](network-linux-troubleshooting)
-
-</details>
-
-<details><summary><b>`rx-err` – błędy odbioru,</b> (1)</summary>
-
-- [Diagnostyka odbioru ruchu sieciowego w Linux](network-linux-troubleshooting)
-
-</details>
-
-<details><summary><b>`rx-ok` – poprawnie odebrane pakiety,</b> (1)</summary>
-
-- [Diagnostyka odbioru ruchu sieciowego w Linux](network-linux-troubleshooting)
-
-</details>
-
-<details><summary><b>`rx` – receive, czyli kolejka odbieranych pakietów,</b> (1)</summary>
-
-- [Diagnostyka odbioru ruchu sieciowego w Linux](network-linux-troubleshooting)
-
-</details>
-
-<details><summary><b>`tx` – transmit, czyli kolejka wysyłanych pakietów.</b> (1)</summary>
-
-- [Diagnostyka odbioru ruchu sieciowego w Linux](network-linux-troubleshooting)
-
-</details>
-
-<details><summary><b>active</b> (1)</summary>
-
-- [Active Directory ADFS AD](Active-Directory-ADFS-AD)
-
-</details>
 
 <details><summary><b>ai</b> (6)</summary>
 
@@ -217,31 +79,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Ai ollama](ai-ollama)
 - [Ai RAG](ai-RAG)
 - [GCP Pretrained ML models](GCP-Pretrained-ML-models)
-
-</details>
-
-<details><summary><b>alghoritm</b> (2)</summary>
-
-- [Alghoritm bloom filter](alghoritm-bloom-filter)
-- [Alghoritm raft](alghoritm-raft)
-
-</details>
-
-<details><summary><b>algorithms</b> (7)</summary>
-
-- [Algorithms](algorithms)
-- [Algorithms sort](algorithms-sort)
-- [Ml decision tree](ml-decision-tree)
-- [Ml GBM Gradient Boosting Machines](ml-GBM-Gradient-Boosting-Machines)
-- [Ml Naive Bayes](ml-Naive-Bayes)
-- [Ml pca](ml-pca)
-- [Ml xgboost](ml-xgboost)
-
-</details>
-
-<details><summary><b>alloy</b> (1)</summary>
-
-- [Alloy forge formal method](alloy-forge-formal-method)
 
 </details>
 
@@ -260,24 +97,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Python matplotlib](python-matplotlib)
 - [Python numpy](python-numpy)
 - [Python pandas](python-pandas)
-
-</details>
-
-<details><summary><b>android</b> (1)</summary>
-
-- [Android](android)
-
-</details>
-
-<details><summary><b>anglieski</b> (1)</summary>
-
-- [Anglieski tryb warunkowy](anglieski-tryb-warunkowy)
-
-</details>
-
-<details><summary><b>ansi</b> (1)</summary>
-
-- [Ansi sql standard](Ansi-sql-standard)
 
 </details>
 
@@ -309,80 +128,11 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>apache2</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>app.yaml</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
-
-</details>
-
-<details><summary><b>architecture</b> (28)</summary>
-
-- [Analytics database clickhouse](analytics-database-clickhouse)
-- [Analytics database DuckDB](analytics-database-DuckDB)
-- [Architecture c4 model](architecture-c4-model)
-- [Architecture data lakehouse](architecture-data-lakehouse)
-- [Clean architecture](clean-architecture)
-- [Command Query Responsibility Segregation CQRS](Command-Query-Responsibility-Segregation-CQRS)
-- [Database framework](database-framework)
-- [Database locking strategy](database-locking-strategy)
-- [Database MVCC](Database-mvcc)
-- [Database normalization](database-normalization)
-- [Database redis message queue](database-redis-message-queue)
-- [Database SELECT FOR UPDATE SKIP LOCKED](database-SELECT-FOR-UPDATE-SKIP-LOCKED)
-- [Database Star schema model](database-Star-schema-model)
-- [Database tools](Database-tools)
-- [Database workload simulation hammerdb tpc](database-workload-simulation-hammerdb-tpc)
-- [Distributed system](distributed-system)
-- [Event Sourcing](Event-Sourcing)
-- [Microservices](Microservices)
-- [Oracle admin database drop create](oracle-admin-database-drop-create)
-- [Oracle database gateway](oracle-database-gateway)
-- [Oracle database nationality collation NLS](oracle-database-nationality-collation-NLS)
-- [Postgres database nationality collation characterset](postgres-database-nationality-collation-characterset)
-- [Postgres database object relational modeling](postgres-database-object-relational-modeling)
-- [Python database migration replication](python-database-migration-replication)
-- [Python database oracle](python-database-oracle)
-- [Python database postgres psycopy2 pg8000](python-database-postgres-psycopy2-pg8000)
-- [RDBMS](RDBMS)
-- [Saga](Saga)
-
-</details>
-
-<details><summary><b>asciidoc</b> (1)</summary>
-
-- [Asciidoc markdown reStructuredText mdx formats](asciidoc-markdown-reStructuredText-mdx-formats)
-
-</details>
-
-<details><summary><b>asembler</b> (1)</summary>
-
-- [Asembler intel x86 arm](asembler-intel-x86-arm)
-
-</details>
-
 <details><summary><b>async</b> (3)</summary>
 
 - [Python asyncio](python-asyncio)
 - [Python concurrency](python-concurrency)
 - [Python multiprocessing](python-multiprocessing)
-
-</details>
-
-<details><summary><b>auto_delete: 'true</b> (1)</summary>
-
-- [Ansible GCP](Ansible-gcp)
-
-</details>
-
-<details><summary><b>automatic</b> (1)</summary>
-
-- [Automatic speach recognition asr](automatic-speach-recognition-asr)
 
 </details>
 
@@ -565,68 +315,12 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>best-practices</b> (9)</summary>
-
-- [Bash error handling](bash-error-handling)
-- [Bash script best practice](bash-script-best-practice)
-- [Bash script command](bash-script-command)
-- [Bash script example](bash-script-example)
-- [Bash script handling arguments parameters](bash-script-handling-arguments-parameters)
-- [Bash script input file stream](bash-script-input-file-stream)
-- [Bash script options arguments param getopts](bash-script-options-arguments-param-getopts)
-- [Bash ssh scp in script](bash-ssh-scp-in-script)
-- [Postgres psql bash script](postgres-psql-bash-script)
-
-</details>
-
 <details><summary><b>bigquery</b> (4)</summary>
 
 - [GCP Bigquery datastreem postgres](GCP-Bigquery-datastreem-postgres)
 - [GCP Dataflow](GCP-Dataflow)
 - [GCP Dataproc](GCP-Dataproc)
 - [GCP datastream](gcp-datastream)
-
-</details>
-
-<details><summary><b>blockchain</b> (1)</summary>
-
-- [Blockchain](blockchain)
-
-</details>
-
-<details><summary><b>books</b> (1)</summary>
-
-- [Books](books)
-
-</details>
-
-<details><summary><b>bsd</b> (1)</summary>
-
-- [Bsd unix](bsd-unix)
-
-</details>
-
-<details><summary><b>cad</b> (1)</summary>
-
-- [Cad cam](cad-cam)
-
-</details>
-
-<details><summary><b>calibre</b> (1)</summary>
-
-- [Calibre](calibre)
-
-</details>
-
-<details><summary><b>card</b> (1)</summary>
-
-- [Card payment systems](Card-payment-systems)
-
-</details>
-
-<details><summary><b>casio</b> (1)</summary>
-
-- [Casio kalkulator fx](casio-kalkulator-fx)
 
 </details>
 
@@ -637,52 +331,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Mssql cdc](mssql-cdc)
 - [Stream replication debezium](stream-replication-debezium)
 - [Stream replication debezium server](stream-replication-debezium-server)
-
-</details>
-
-<details><summary><b>cdn</b> (1)</summary>
-
-- [Cdn cloudflare](cdn-cloudflare)
-
-</details>
-
-<details><summary><b>challange</b> (1)</summary>
-
-- [Challange Lab Set Up and Configure a Cloud Environment in Google Cloud](Challange-Lab-Set-Up-and-Configure-a-Cloud-Environment-in-Google-Cloud)
-
-</details>
-
-<details><summary><b>chatgpt</b> (1)</summary>
-
-- [Chatgpt perplexity bard](chatgpt-perplexity-bard)
-
-</details>
-
-<details><summary><b>cheatsheet</b> (4)</summary>
-
-- [Kubernetes kubectl](kubernetes-kubectl)
-- [Kubernetes kubectl cheatsheet](kubernetes-kubectl-cheatsheet)
-- [Kubernetes kubectl configuration](kubernetes-kubectl-configuration)
-- [Kubernetes kubectl json path](kubernetes-kubectl-json-path)
-
-</details>
-
-<details><summary><b>chrome</b> (1)</summary>
-
-- [Chrome](chrome)
-
-</details>
-
-<details><summary><b>cli</b> (8)</summary>
-
-- [CLI guideline](cli-guideline)
-- [Kubernetes kubectl](kubernetes-kubectl)
-- [Kubernetes kubectl cheatsheet](kubernetes-kubectl-cheatsheet)
-- [Kubernetes kubectl configuration](kubernetes-kubectl-configuration)
-- [Kubernetes kubectl json path](kubernetes-kubectl-json-path)
-- [Postgres psql bash script](postgres-psql-bash-script)
-- [PostgreSQL psql](PostgreSQL-psql)
-- [PostgreSQL psql Commnads](PostgreSQL-psql-Commnads)
 
 </details>
 
@@ -823,30 +471,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>cmake</b> (1)</summary>
-
-- [Cmake](cmake)
-
-</details>
-
-<details><summary><b>cncf</b> (1)</summary>
-
-- [Cncf cloud native](cncf-cloud-native)
-
-</details>
-
-<details><summary><b>cockroachdb</b> (1)</summary>
-
-- [CockroachDB yugabyte neon ‐ distributed postgres compatibile db](CockroachDB-yugabyte-neon-‐-distributed-postgres-compatibile-db)
-
-</details>
-
-<details><summary><b>compiler</b> (1)</summary>
-
-- [Compiler llvm](compiler-llvm)
-
-</details>
-
 <details><summary><b>compute-engine</b> (9)</summary>
 
 - [GCP cloudsql upgrade migration import export pg dump](gcp-cloudsql-upgrade-migration-import-export-pg_dump)
@@ -861,12 +485,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>computer</b> (1)</summary>
-
-- [Computer science study](computer-science-study)
-
-</details>
-
 <details><summary><b>concurrency</b> (7)</summary>
 
 - [Postgres concurently](postgres-concurently)
@@ -876,32 +494,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Python asyncio](python-asyncio)
 - [Python concurrency](python-concurrency)
 - [Python multiprocessing](python-multiprocessing)
-
-</details>
-
-<details><summary><b>configmapref:</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
-
-</details>
-
-<details><summary><b>confluence</b> (1)</summary>
-
-- [Confluence](Confluence)
-
-</details>
-
-<details><summary><b>containerport: 80</b> (3)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-- [Ansible kubernetes](ansible-kubernetes)
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
-
-</details>
-
-<details><summary><b>containerport: 8080</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
 
 </details>
 
@@ -1003,42 +595,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>cryptography</b> (2)</summary>
-
-- [Cryptography](cryptography)
-- [Cryptography mac hmac](cryptography-mac-hmac)
-
-</details>
-
-<details><summary><b>cypher</b> (1)</summary>
-
-- [Cypher neo4j ONgDB](cypher-neo4j-ONgDB)
-
-</details>
-
-<details><summary><b>dagger</b> (1)</summary>
-
-- [Dagger](dagger)
-
-</details>
-
-<details><summary><b>daily</b> (1)</summary>
-
-- [Daily routine](daily-routine)
-
-</details>
-
-<details><summary><b>data</b> (6)</summary>
-
-- [Data contracts](data-contracts)
-- [Data lineage](data-lineage)
-- [Data mesh](data-mesh)
-- [Data pipeline sql](data-pipeline-sql)
-- [Data processing benchmark language](data-processing-benchmark-language)
-- [Data science resource](data-science-resource)
-
-</details>
-
 <details><summary><b>data-engineering</b> (25)</summary>
 
 - [Airflow](Airflow)
@@ -1066,45 +622,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Open Table Format iceberg](Open-Table-Format-iceberg)
 - [Stream replication debezium](stream-replication-debezium)
 - [Stream replication debezium server](stream-replication-debezium-server)
-
-</details>
-
-<details><summary><b>data-guard</b> (4)</summary>
-
-- [Oracle data guard](oracle-data-guard)
-- [Oracle data guard broker](oracle-data-guard-broker)
-- [Oracle data guard installation](oracle-data-guard-installation)
-- [Oracle data guard monitor](oracle-data-guard--monitor)
-
-</details>
-
-<details><summary><b>data-migration</b> (3)</summary>
-
-- [Oracle datapump](oracle-datapump)
-- [Oracle sqlldr](oracle-sqlldr)
-- [Oracle transportable tablespace](oracle-transportable-tablespace)
-
-</details>
-
-<details><summary><b>data-modeling</b> (4)</summary>
-
-- [Postgres declarative partitioning](postgres-declarative-partitioning)
-- [Postgres declare partitioning pg partman pg slice](postgres-declare-partitioning-pg_partman-pg_slice)
-- [Postgres inheritence etl table schema migration](postgres-inheritence-etl-table-schema-migration)
-- [Postgres inheritence partitioning](postgres-inheritence-partitioning)
-
-</details>
-
-<details><summary><b>data-science</b> (8)</summary>
-
-- [Ml decision tree](ml-decision-tree)
-- [Ml GBM Gradient Boosting Machines](ml-GBM-Gradient-Boosting-Machines)
-- [Ml Naive Bayes](ml-Naive-Bayes)
-- [Ml pca](ml-pca)
-- [Ml xgboost](ml-xgboost)
-- [Python matplotlib](python-matplotlib)
-- [Python numpy](python-numpy)
-- [Python pandas](python-pandas)
 
 </details>
 
@@ -1552,27 +1069,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>database-admin</b> (10)</summary>
-
-- [Oracle add tablespace](oracle-add-tablespace)
-- [Oracle admin alert tracę log](oracle-admin-alert-tracę-log)
-- [Oracle admin alert.log](oracle-admin-alert.log)
-- [Oracle admin database drop create](oracle-admin-database-drop-create)
-- [Oracle admin datafiles tablespace](oracle-admin-datafiles-tablespace)
-- [Oracle admin sysaux](oracle-admin-sysaux)
-- [Oracle admin user profile](oracle-admin-user-profile)
-- [Oracle olvm](oracle-olvm)
-- [Oracle temporary tablespace](oracle-temporary-tablespace)
-- [Oracle transportable tablespace](oracle-transportable-tablespace)
-
-</details>
-
-<details><summary><b>datomic</b> (1)</summary>
-
-- [Datomic closure](datomic-closure)
-
-</details>
-
 <details><summary><b>db2</b> (8)</summary>
 
 - [Db2](db2)
@@ -1583,48 +1079,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Db2 db2look extract ddl](db2-db2look-extract-ddl)
 - [Db2 ddf](db2-ddf)
 - [Db2 extract ddl db2look](db2-extract-ddl-db2look)
-
-</details>
-
-<details><summary><b>dbeaver</b> (1)</summary>
-
-- [Dbeaver](dbeaver)
-
-</details>
-
-<details><summary><b>debug:</b> (1)</summary>
-
-- [Ansible enviroment variable](ansible-enviroment-variable)
-
-</details>
-
-<details><summary><b>dependency</b> (1)</summary>
-
-- [Dependency injection](dependency-injection)
-
-</details>
-
-<details><summary><b>design-patterns</b> (6)</summary>
-
-- [Clean architecture](clean-architecture)
-- [Command Query Responsibility Segregation CQRS](Command-Query-Responsibility-Segregation-CQRS)
-- [Distributed system](distributed-system)
-- [Event Sourcing](Event-Sourcing)
-- [Microservices](Microservices)
-- [Saga](Saga)
-
-</details>
-
-<details><summary><b>dev</b> (1)</summary>
-
-- [Dev docs](dev-docs)
-
-</details>
-
-<details><summary><b>development</b> (2)</summary>
-
-- [Development actor model](development-actor-model)
-- [Development agent llm skills](development-agent-llm-skills)
 
 </details>
 
@@ -1749,12 +1203,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>diagrams</b> (1)</summary>
-
-- [Diagrams](diagrams)
-
-</details>
-
 <details><summary><b>disaster-recovery</b> (17)</summary>
 
 - [Oracle RMAN](oracle-rman)
@@ -1774,30 +1222,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Postgres barman](postgres-barman)
 - [Postgres pg dump pg dumpall](postgres-pg_dump-pg_dumpall)
 - [Postgres PITR](postgres-pitr)
-
-</details>
-
-<details><summary><b>distributed-database</b> (2)</summary>
-
-- [Postgres extension citus](postgres-extension-citus)
-- [Postgres sharding pooler](postgres-sharding-pooler)
-
-</details>
-
-<details><summary><b>distributed-systems</b> (6)</summary>
-
-- [Clean architecture](clean-architecture)
-- [Command Query Responsibility Segregation CQRS](Command-Query-Responsibility-Segregation-CQRS)
-- [Distributed system](distributed-system)
-- [Event Sourcing](Event-Sourcing)
-- [Microservices](Microservices)
-- [Saga](Saga)
-
-</details>
-
-<details><summary><b>dlang</b> (1)</summary>
-
-- [Dlang d](dlang-d)
 
 </details>
 
@@ -1836,30 +1260,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>documentation</b> (1)</summary>
-
-- [Documentation static site generator](documentation-static-site-generator)
-
-</details>
-
-<details><summary><b>dora</b> (1)</summary>
-
-- [DORA](DORA)
-
-</details>
-
-<details><summary><b>dynamic</b> (1)</summary>
-
-- [Dynamic programming](dynamic-programming)
-
-</details>
-
-<details><summary><b>ebpf</b> (1)</summary>
-
-- [EBPF](eBPF)
-
-</details>
-
 <details><summary><b>edukacja</b> (7)</summary>
 
 - [Angielski](angielski)
@@ -1886,30 +1286,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>english</b> (1)</summary>
-
-- [English](english)
-
-</details>
-
-<details><summary><b>enterprise</b> (1)</summary>
-
-- [Enterprise architecture](enterprise-architecture)
-
-</details>
-
-<details><summary><b>entropy</b> (1)</summary>
-
-- [Entropy](entropy)
-
-</details>
-
-<details><summary><b>envfrom:</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
-
-</details>
-
 <details><summary><b>environment</b> (6)</summary>
 
 - [Linux vi vim neovim nvim](linux-vi-vim-neovim-nvim)
@@ -1918,33 +1294,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Vscode code](vscode-code)
 - [Vscode extensions](vscode-extensions)
 - [Windows wsl](windows-wsl)
-
-</details>
-
-<details><summary><b>envoy</b> (1)</summary>
-
-- [Envoy](envoy)
-
-</details>
-
-<details><summary><b>etcd</b> (1)</summary>
-
-- [Etcd](etcd)
-
-</details>
-
-<details><summary><b>etl</b> (3)</summary>
-
-- [Oracle datapump](oracle-datapump)
-- [Oracle sqlldr](oracle-sqlldr)
-- [Oracle transportable tablespace](oracle-transportable-tablespace)
-
-</details>
-
-<details><summary><b>excel</b> (2)</summary>
-
-- [Excel funkcje](excel-funkcje)
-- [Excel szkolenia](excel-szkolenia)
 
 </details>
 
@@ -1971,12 +1320,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>ffmpeg</b> (1)</summary>
-
-- [Ffmpeg](ffmpeg)
-
-</details>
-
 <details><summary><b>file-formats</b> (6)</summary>
 
 - [Binary file format](binary-file-format)
@@ -1995,49 +1338,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [BASE24 PTLF – Struktura rekordu autoryzacji](authorization-ptlf)
 - [Card bank ISO 8583](card-bank-ISO-8583)
 - [Cards ipm](cards-ipm)
-
-</details>
-
-<details><summary><b>firefox</b> (2)</summary>
-
-- [Firefox](firefox)
-- [Firefox certificate](firefox-certificate)
-
-</details>
-
-<details><summary><b>fizyka</b> (1)</summary>
-
-- [Fizyka matematyka](Fizyka-matematyka)
-
-</details>
-
-<details><summary><b>floating</b> (1)</summary>
-
-- [Floating point number](Floating-point-number)
-
-</details>
-
-<details><summary><b>freefilesync</b> (1)</summary>
-
-- [Freefilesync](freefilesync)
-
-</details>
-
-<details><summary><b>frontend</b> (1)</summary>
-
-- [Frontend react](frontend-react)
-
-</details>
-
-<details><summary><b>games</b> (1)</summary>
-
-- [Games dev](games-dev)
-
-</details>
-
-<details><summary><b>gcloud</b> (1)</summary>
-
-- [Gcloud configuration](gcloud-configuration)
 
 </details>
 
@@ -2149,18 +1449,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>gerrit</b> (1)</summary>
-
-- [Gerrit](gerrit)
-
-</details>
-
-<details><summary><b>gist</b> (1)</summary>
-
-- [Gist snipets opengist](gist-snipets-opengist)
-
-</details>
-
 <details><summary><b>git</b> (38)</summary>
 
 - [Digital Identity Authorization Authentication](Digital-Identity-Authorization-Authentication)
@@ -2204,18 +1492,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>gke</b> (1)</summary>
-
-- [GKE App Engine](GKE-App-Engine)
-
-</details>
-
-<details><summary><b>godot</b> (1)</summary>
-
-- [Godot](Godot)
-
-</details>
-
 <details><summary><b>golang</b> (7)</summary>
 
 - [Go concurrency](go-concurrency)
@@ -2225,67 +1501,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Go modules](go-modules)
 - [Go security](go-security)
 - [Golang](golang)
-
-</details>
-
-<details><summary><b>gpg</b> (1)</summary>
-
-- [Gpg](gpg)
-
-</details>
-
-<details><summary><b>gpu</b> (1)</summary>
-
-- [Gpu cuda](gpu-cuda)
-
-</details>
-
-<details><summary><b>grafana</b> (1)</summary>
-
-- [Grafana](grafana)
-
-</details>
-
-<details><summary><b>graph</b> (1)</summary>
-
-- [Graph database](graph-database)
-
-</details>
-
-<details><summary><b>graphics</b> (1)</summary>
-
-- [Graphics](graphics)
-
-</details>
-
-<details><summary><b>graphite-playground</b> (1)</summary>
-
-- [Ansible GCP](Ansible-gcp)
-
-</details>
-
-<details><summary><b>groovy</b> (1)</summary>
-
-- [Groovy](groovy)
-
-</details>
-
-<details><summary><b>grpc</b> (1)</summary>
-
-- [GRPC](gRPC)
-
-</details>
-
-<details><summary><b>hadoop</b> (2)</summary>
-
-- [Hadoop hdfs](hadoop-hdfs)
-- [HIVE](hadoop-hive)
-
-</details>
-
-<details><summary><b>haproxy</b> (1)</summary>
-
-- [Haproxy load balancing](haproxy-load-balancing)
 
 </details>
 
@@ -2300,12 +1515,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Elektronika smt32](Elektronika-smt32)
 - [Elektronika zlacza](elektronika-zlacza)
 - [Iot esp32](iot-esp32)
-
-</details>
-
-<details><summary><b>hashicorp</b> (1)</summary>
-
-- [Hashicorp Valut Kubernetes integration](Hashicorp-Valut-Kubernetes-integration)
 
 </details>
 
@@ -2327,79 +1536,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Postgresql logical replication pglogical](Postgresql-logical-replication-pglogical)
 - [Postgresql logical replication pglogical monitoring](Postgresql-logical-replication-pglogical-monitoring)
 - [Postgresql logical replication pglogical snapshot](Postgresql-logical-replication-pglogical-snapshot)
-
-</details>
-
-<details><summary><b>hosts: all</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>hosts: dbservers</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>hosts: jenkins</b> (1)</summary>
-
-- [Jenkins](jenkins)
-
-</details>
-
-<details><summary><b>hosts: localhost</b> (2)</summary>
-
-- [Ansible GCP](Ansible-gcp)
-- [Ansible troubleshooting](ansible-troubleshooting)
-
-</details>
-
-<details><summary><b>hosts: tomcat-node</b> (1)</summary>
-
-- [Ansible role](Ansible-role)
-
-</details>
-
-<details><summary><b>hosts: webserver</b> (1)</summary>
-
-- [Ansible cron job](ansible-cron-job)
-
-</details>
-
-<details><summary><b>hosts: webservers</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>htmlx</b> (1)</summary>
-
-- [Htmlx](htmlx)
-
-</details>
-
-<details><summary><b>http</b> (1)</summary>
-
-- [Http](http)
-
-</details>
-
-<details><summary><b>http2</b> (1)</summary>
-
-- [Http2](http2)
-
-</details>
-
-<details><summary><b>https://www.googleapis.com/auth/compute</b> (1)</summary>
-
-- [Ansible GCP](Ansible-gcp)
-
-</details>
-
-<details><summary><b>hydraulika</b> (1)</summary>
-
-- [Hydraulika](hydraulika)
 
 </details>
 
@@ -2454,37 +1590,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>ibm</b> (8)</summary>
-
-- [Db2](db2)
-- [Db2 audit field](db2-audit-field)
-- [Db2 binding package](db2-binding-package)
-- [Db2 client configuration](db2-client-configuration)
-- [Db2 connect config](db2-connect-config)
-- [Db2 db2look extract ddl](db2-db2look-extract-ddl)
-- [Db2 ddf](db2-ddf)
-- [Db2 extract ddl db2look](db2-extract-ddl-db2look)
-
-</details>
-
-<details><summary><b>image: nginx:1.18.0</b> (1)</summary>
-
-- [Kubernetes kubectl](kubernetes-kubectl)
-
-</details>
-
-<details><summary><b>imagemagick</b> (1)</summary>
-
-- [ImageMagick](ImageMagick)
-
-</details>
-
-<details><summary><b>indicator: remove extra newlines after block</b> (1)</summary>
-
-- [Yaml](yaml)
-
-</details>
-
 <details><summary><b>infrastructure</b> (13)</summary>
 
 - [GCP cloudsql upgrade migration import export pg dump](gcp-cloudsql-upgrade-migration-import-export-pg_dump)
@@ -2529,24 +1634,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Postgres storage toast](postgres-storage-toast)
 - [Postgres storage type](postgres-storage-type)
 - [Postgres WAL checkpoint](postgres-WAL-checkpoint)
-
-</details>
-
-<details><summary><b>internet</b> (1)</summary>
-
-- [Internet Domene](Internet-Domene)
-
-</details>
-
-<details><summary><b>interpreter</b> (1)</summary>
-
-- [Interpreter language parser lexer compiler](interpreter-language-parser-lexer-compiler)
-
-</details>
-
-<details><summary><b>interview</b> (1)</summary>
-
-- [Interview preparation](interview-preparation)
 
 </details>
 
@@ -2602,46 +1689,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>jenkins</b> (11)</summary>
-
-- [Jenkins](jenkins)
-- [Jenkins confluence‐publisher crowd2 plugin](jenkins-confluence‐publisher-crowd2-plugin)
-- [Jenkins groovy](jenkins-groovy)
-- [Jenkins jenkinsfile Declarative pipeline](jenkins-jenkinsfile-Declarative-pipeline)
-- [Jenkins pipelines](jenkins-pipelines)
-- [Jenkins plugin configuration as code](jenkins-plugin-configuration-as-code)
-- [Jenkins plugin matrix](jenkins-plugin-matrix)
-- [Jenkins plugins](jenkins-plugins)
-- [Jenkins scripted pipeline](jenkins-scripted-pipeline)
-- [Jenkins sharedlib](jenkins-sharedlib)
-- [Jenkins webhook](Jenkins-webhook)
-
-</details>
-
-<details><summary><b>jira</b> (1)</summary>
-
-- [Jira](jira)
-
-</details>
-
-<details><summary><b>json</b> (1)</summary>
-
-- [Json](json)
-
-</details>
-
-<details><summary><b>julia</b> (1)</summary>
-
-- [Julia](julia)
-
-</details>
-
-<details><summary><b>jump</b> (1)</summary>
-
-- [Jump server](jump-server)
-
-</details>
-
 <details><summary><b>jvm</b> (21)</summary>
 
 - [Java](java)
@@ -2665,18 +1712,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Java ssl](java-ssl)
 - [Java thread](java-thread)
 - [Java vavr](java-vavr)
-
-</details>
-
-<details><summary><b>jwt</b> (1)</summary>
-
-- [JWT](JWT)
-
-</details>
-
-<details><summary><b>kind: pod</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
 
 </details>
 
@@ -2743,52 +1778,10 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>kursy</b> (1)</summary>
-
-- [Kursy laby hands on](Kursy-laby--hands-on)
-
-</details>
-
-<details><summary><b>kvm</b> (1)</summary>
-
-- [Kvm ipkvm](kvm-ipkvm)
-
-</details>
-
 <details><summary><b>lakehouse</b> (2)</summary>
 
 - [Hudi iceberg](hudi-iceberg)
 - [Open Table Format iceberg](Open-Table-Format-iceberg)
-
-</details>
-
-<details><summary><b>laptop</b> (1)</summary>
-
-- [Laptop](laptop)
-
-</details>
-
-<details><summary><b>libapache2-mod-php</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>librus</b> (1)</summary>
-
-- [Librus](librus)
-
-</details>
-
-<details><summary><b>licea</b> (1)</summary>
-
-- [Licea](licea)
-
-</details>
-
-<details><summary><b>linki</b> (1)</summary>
-
-- [Linki](linki)
 
 </details>
 
@@ -2876,12 +1869,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>liquidbase</b> (1)</summary>
-
-- [Liquidbase](liquidbase)
-
-</details>
-
 <details><summary><b>llm</b> (7)</summary>
 
 - [Ai llm anthropic](ai-llm-anthropic)
@@ -2894,36 +1881,12 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>local</b> (1)</summary>
-
-- [Local VM provisioning](local-VM-provisioning)
-
-</details>
-
 <details><summary><b>locking</b> (4)</summary>
 
 - [Postgres concurently](postgres-concurently)
 - [Postgres locks LockManager](postgres-locks-LockManager)
 - [Postgres locks pg locks](postgres-locks-pg_locks)
 - [Postgres locks release](postgres-locks-release)
-
-</details>
-
-<details><summary><b>log</b> (1)</summary>
-
-- [Log colector metric](log-colector-metric)
-
-</details>
-
-<details><summary><b>lsp</b> (1)</summary>
-
-- [LSP Language Server Protocol](LSP--Language-Server-Protocol)
-
-</details>
-
-<details><summary><b>machine</b> (1)</summary>
-
-- [Machine learning deep learning ml dl](machine-learning-deep-learning-ml-dl)
 
 </details>
 
@@ -2940,99 +1903,11 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>maintenance</b> (5)</summary>
-
-- [Postgres Autovacuum Autoanalyze ANALYZE SKIP LOCKED](postgres-Autovacuum--Autoanalyze-ANALYZE-SKIP_LOCKED)
-- [Postgres table and index bloat](postgres-table-and-index-bloat)
-- [Postgres tempfile work mem sort](postgres-tempfile-work_mem-sort)
-- [Postgres vacuume analyze](postgres-vacuume-analyze)
-- [Postgres‐vacuume‐pg repack‐cloudsql pg squeeze](postgres‐vacuume‐pg_repack‐cloudsql-pg_squeeze)
-
-</details>
-
-<details><summary><b>make</b> (1)</summary>
-
-- [Make](make)
-
-</details>
-
-<details><summary><b>markdown</b> (1)</summary>
-
-- [Markdown](Markdown)
-
-</details>
-
-<details><summary><b>math</b> (2)</summary>
-
-- [Math conditional probabilities](math-conditional-probabilities)
-- [Math furier transformation](math-furier-transformation)
-
-</details>
-
 <details><summary><b>medycyna</b> (3)</summary>
 
 - [Adpkd ciliopatie](adpkd-ciliopatie)
 - [Medycyna badania profilaktyczne](medycyna-badania-profilaktyczne)
 - [Nerki](nerki)
-
-</details>
-
-<details><summary><b>memory-management</b> (16)</summary>
-
-- [C clang](c-clang)
-- [C cpp](C---cpp)
-- [C valgrind](c-valgrind)
-- [Cpp c features](cpp-c-features)
-- [Cpp json](cpp-json)
-- [Cpp logging](cpp-logging)
-- [Cpp multithreading](cpp--multithreading)
-- [Cpp package menager conan](cpp-package-menager-conan)
-- [Cpp raii](cpp---raii)
-- [Cpp raii](cpp-raii)
-- [Cpp raii 1](cpp-raii-1)
-- [Cpp serialization](cpp-----serialization)
-- [Cpp sfml](cpp---sfml)
-- [Cpp std](cpp-std)
-- [Cpp tools debug gdb rr ddd](cpp-tools-debug-gdb-rr-ddd)
-- [Network tcptraceruote tcpping intrace](Network-tcptraceruote-tcpping-intrace)
-
-</details>
-
-<details><summary><b>mental</b> (1)</summary>
-
-- [Mental models](mental-models)
-
-</details>
-
-<details><summary><b>message</b> (1)</summary>
-
-- [Message queues](Message-queues)
-
-</details>
-
-<details><summary><b>messaging</b> (1)</summary>
-
-- [Messaging Pattern](Messaging-Pattern)
-
-</details>
-
-<details><summary><b>microsoft</b> (3)</summary>
-
-- [Mssql cdc](mssql-cdc)
-- [Mssql server docker](mssql-server-docker)
-- [Mssql sql functions](Mssql-sql-functions)
-
-</details>
-
-<details><summary><b>monitoring</b> (1)</summary>
-
-- [Monitoring](Monitoring)
-
-</details>
-
-<details><summary><b>mpp</b> (1)</summary>
-
-- [Mpp Massively parallel processing](mpp--Massively-parallel-processing)
 
 </details>
 
@@ -3044,289 +1919,12 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>multilife</b> (1)</summary>
-
-- [MultiLife](multiLife)
-
-</details>
-
-<details><summary><b>my-gcp-project-id</b> (1)</summary>
-
-- [Ansible GCP](Ansible-gcp)
-
-</details>
-
 <details><summary><b>mysql</b> (4)</summary>
 
 - [Mariadb upgrade mysql](mariadb-upgrade-mysql)
 - [Mysql](mysql)
 - [Mysql logical replication](mysql-logical-replication)
 - [Mysql replication](mysql-replication)
-
-</details>
-
-<details><summary><b>mysql-server</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>name: add nginx container to custom network</b> (1)</summary>
-
-- [Ansible docker](ansible-docker)
-
-</details>
-
-<details><summary><b>name: ansible playbook to retrieve environment variables on linux servers.</b> (1)</summary>
-
-- [Ansible enviroment variable](ansible-enviroment-variable)
-
-</details>
-
-<details><summary><b>name: ansible playbook to retrieve environment variables on windows servers.</b> (1)</summary>
-
-- [Ansible enviroment variable](ansible-enviroment-variable)
-
-</details>
-
-<details><summary><b>name: app</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
-
-</details>
-
-<details><summary><b>name: app-secret</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
-
-</details>
-
-<details><summary><b>name: apply hpa</b> (1)</summary>
-
-- [Ansible kubernetes](ansible-kubernetes)
-
-</details>
-
-<details><summary><b>name: busybox</b> (1)</summary>
-
-- [Kubernetes kubectl](kubernetes-kubectl)
-
-</details>
-
-<details><summary><b>name: cloud.common</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>name: configure nginx</b> (1)</summary>
-
-- [Ansible template](ansible-template)
-
-</details>
-
-<details><summary><b>name: create a instance</b> (1)</summary>
-
-- [Ansible GCP](Ansible-gcp)
-
-</details>
-
-<details><summary><b>name: create custom network</b> (1)</summary>
-
-- [Ansible docker](ansible-docker)
-
-</details>
-
-<details><summary><b>name: create deployment</b> (1)</summary>
-
-- [Ansible kubernetes](ansible-kubernetes)
-
-</details>
-
-<details><summary><b>name: create horizontal pod autoscaler</b> (1)</summary>
-
-- [Ansible kubernetes](ansible-kubernetes)
-
-</details>
-
-<details><summary><b>name: custom_network</b> (1)</summary>
-
-- [Ansible docker](ansible-docker)
-
-</details>
-
-<details><summary><b>name: daily backup of web content</b> (1)</summary>
-
-- [Ansible cron job](ansible-cron-job)
-
-</details>
-
-<details><summary><b>name: deploy nginx application on kubernetes</b> (1)</summary>
-
-- [Ansible kubernetes](ansible-kubernetes)
-
-</details>
-
-<details><summary><b>name: deployment present</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>name: display the result</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>name: ensure nginx image is present</b> (1)</summary>
-
-- [Ansible docker](ansible-docker)
-
-</details>
-
-<details><summary><b>name: generate nginx configuration</b> (1)</summary>
-
-- [Ansible template](ansible-template)
-
-</details>
-
-<details><summary><b>name: http</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>name: install cobbler</b> (1)</summary>
-
-- [Ansible enviroment variable](ansible-enviroment-variable)
-
-</details>
-
-<details><summary><b>name: install packages</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>name: k8s deployment</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>name: k8s ns</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>name: kubernetes.core</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>name: list all namespaces</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>name: manage docker network</b> (1)</summary>
-
-- [Ansible docker](ansible-docker)
-
-</details>
-
-<details><summary><b>name: my_var</b> (1)</summary>
-
-- [Yaml](yaml)
-
-</details>
-
-<details><summary><b>name: myapp</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
-
-</details>
-
-<details><summary><b>name: namespace present</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>name: nginx</b> (2)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-- [Ansible kubernetes](ansible-kubernetes)
-
-</details>
-
-<details><summary><b>name: ping all servers</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>name: print all the facts</b> (1)</summary>
-
-- [Ansible troubleshooting](ansible-troubleshooting)
-
-</details>
-
-<details><summary><b>name: przekazywanie tajnych inf.</b> (1)</summary>
-
-- [Ansible Vault](Ansible-Vault)
-
-</details>
-
-<details><summary><b>name: pull nginx image</b> (1)</summary>
-
-- [Ansible docker](ansible-docker)
-
-</details>
-
-<details><summary><b>name: remove backup job</b> (1)</summary>
-
-- [Ansible cron job](ansible-cron-job)
-
-</details>
-
-<details><summary><b>name: run script during business hours</b> (1)</summary>
-
-- [Ansible cron job](ansible-cron-job)
-
-</details>
-
-<details><summary><b>name: service_name</b> (1)</summary>
-
-- [Yaml](yaml)
-
-</details>
-
-<details><summary><b>name: setting up the remote environment to use an environment variable.</b> (1)</summary>
-
-- [Ansible enviroment variable](ansible-enviroment-variable)
-
-</details>
-
-<details><summary><b>name: start and enable apache service</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>name: start and enable mysql service</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>name: update backup time to 4:00 am</b> (1)</summary>
-
-- [Ansible cron job](ansible-cron-job)
 
 </details>
 
@@ -3394,18 +1992,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>nginx</b> (1)</summary>
-
-- [Nginx](nginx)
-
-</details>
-
-<details><summary><b>nim</b> (1)</summary>
-
-- [Nim](Nim)
-
-</details>
-
 <details><summary><b>nlp</b> (3)</summary>
 
 - [Ml nlp](ml-nlp)
@@ -3432,36 +2018,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>oauth</b> (1)</summary>
-
-- [Oauth open id](oauth-open-id)
-
-</details>
-
-<details><summary><b>ocalm</b> (1)</summary>
-
-- [Ocalm](ocalm)
-
-</details>
-
-<details><summary><b>ocr</b> (1)</summary>
-
-- [Ocr](ocr)
-
-</details>
-
-<details><summary><b>odkamienianie</b> (1)</summary>
-
-- [Odkamienianie delonghi ekspres](odkamienianie-delonghi-ekspres)
-
-</details>
-
-<details><summary><b>ods</b> (1)</summary>
-
-- [Ods operating data store](ods-operating-data-store)
-
-</details>
-
 <details><summary><b>ogolne</b> (14)</summary>
 
 - [Ai](ai)
@@ -3481,28 +2037,10 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>open</b> (1)</summary>
-
-- [Open telemetry otel](open-telemetry-otel)
-
-</details>
-
 <details><summary><b>open-table-formats</b> (2)</summary>
 
 - [Hudi iceberg](hudi-iceberg)
 - [Open Table Format iceberg](Open-Table-Format-iceberg)
-
-</details>
-
-<details><summary><b>openssl</b> (1)</summary>
-
-- [Openssl](openssl)
-
-</details>
-
-<details><summary><b>operating</b> (1)</summary>
-
-- [Operating system kernel](operating-system-kernel)
 
 </details>
 
@@ -3622,29 +2160,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>orm</b> (6)</summary>
-
-- [Postgres python psycopg2](postgres--python-psycopg2)
-- [Python database](python-database)
-- [Python database migration replication](python-database-migration-replication)
-- [Python database oracle](python-database-oracle)
-- [Python database postgres psycopy2 pg8000](python-database-postgres-psycopy2-pg8000)
-- [Python sqlalchemy](python-sqlalchemy)
-
-</details>
-
-<details><summary><b>outlook</b> (1)</summary>
-
-- [Outlook](outlook)
-
-</details>
-
-<details><summary><b>pandoc</b> (1)</summary>
-
-- [Pandoc](pandoc)
-
-</details>
-
 <details><summary><b>partitioning</b> (4)</summary>
 
 - [Postgres declarative partitioning](postgres-declarative-partitioning)
@@ -3661,12 +2176,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [BASE24 PTLF – Struktura rekordu autoryzacji](authorization-ptlf)
 - [Card bank ISO 8583](card-bank-ISO-8583)
 - [Cards ipm](cards-ipm)
-
-</details>
-
-<details><summary><b>pepper</b> (1)</summary>
-
-- [Pepper](pepper)
 
 </details>
 
@@ -3715,30 +2224,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>pg_receivexlog</b> (1)</summary>
-
-- [Pg receivexlog pg receivewal](pg_receivexlog-pg_receivewal)
-
-</details>
-
-<details><summary><b>pgp</b> (1)</summary>
-
-- [Pgp gpg](pgp-gpg)
-
-</details>
-
-<details><summary><b>php</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>php-mysql</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
 <details><summary><b>pipeline</b> (9)</summary>
 
 - [Airflow](Airflow)
@@ -3750,18 +2235,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [DBT Model](DBT-Model)
 - [Etl airflow mongodb](etl-airflow-mongodb)
 - [Kafka](kafka)
-
-</details>
-
-<details><summary><b>pkcs12</b> (1)</summary>
-
-- [Pkcs12 keystore maintenence keytool openssl](pkcs12-keystore-maintenence-keytool-openssl)
-
-</details>
-
-<details><summary><b>plantuml</b> (1)</summary>
-
-- [Plantuml uml](plantuml-uml)
 
 </details>
 
@@ -3797,18 +2270,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 <details><summary><b>podman</b> (1)</summary>
 
 - [Podman container](podman-container)
-
-</details>
-
-<details><summary><b>port: 80</b> (1)</summary>
-
-- [Kubernetes kubectl](kubernetes-kubectl)
-
-</details>
-
-<details><summary><b>postges</b> (1)</summary>
-
-- [Postges pgpdf pdf](postges-pgpdf-pdf)
 
 </details>
 
@@ -4099,30 +2560,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>powershell</b> (1)</summary>
-
-- [Powershell](powershell)
-
-</details>
-
-<details><summary><b>pracuj</b> (1)</summary>
-
-- [Pracuj mądrze](pracuj-mądrze)
-
-</details>
-
-<details><summary><b>prince2</b> (1)</summary>
-
-- [Prince2](prince2)
-
-</details>
-
-<details><summary><b>procrastination</b> (1)</summary>
-
-- [Procrastination](procrastination)
-
-</details>
-
 <details><summary><b>profiling</b> (6)</summary>
 
 - [Linux monitoring nmon](linux-monitoring-nmon)
@@ -4131,30 +2568,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Linux profiler perf](linux-profiler-perf)
 - [Linux strace ltrace bpftrace dtrace](linux-strace-ltrace-bpftrace-dtrace)
 - [Linux vmstat](linux-vmstat)
-
-</details>
-
-<details><summary><b>programmability</b> (19)</summary>
-
-- [Oracle plsql bulk collect](oracle-plsql-bulk-collect)
-- [Oracle plsql collection](oracle-plsql-collection)
-- [Oracle plsql compound trigger](oracle-plsql-compound-trigger)
-- [Oracle plsql DBMS REDEFINITION](oracle-plsql-DBMS_REDEFINITION)
-- [Oracle plsql EXECUTE IMMEDIATE](oracle-plsql-EXECUTE-IMMEDIATE)
-- [Oracle plsql forall](oracle-plsql-forall)
-- [Oracle plsql logging](oracle-plsql-logging)
-- [Oracle plsql testing](oracle-plsql-testing)
-- [Oracle trigger](oracle-trigger)
-- [Postgres event trigger](postgres-event-trigger)
-- [Postgres set returning functions SRF](postgres-set-returning-functions-SRF)
-- [Postgres stored procedure](postgres-stored-procedure)
-- [Postgres stored procedure pl pgSQL](postgres-stored-procedure-pl-pgSQL)
-- [Postgres stored procedure pl pgSQL cursor refcursor](postgres-stored-procedure-pl-pgSQL-cursor-refcursor)
-- [Postgres stored procedure pl pgSQL tablice](postgres-stored-procedure-pl-pgSQL-tablice)
-- [Postgres stored procedure pl pgSQL transaction managament](postgres-stored-procedure-pl-pgSQL-transaction-managament)
-- [Postgres stored procedure sql](Postgres--stored-procedure-sql)
-- [Postgres trigger](postgres-trigger)
-- [Postgres trigger constraints](postgres-trigger-constraints)
 
 </details>
 
@@ -4255,72 +2668,11 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>projektowanie</b> (1)</summary>
-
-- [Projektowanie wnetrz](projektowanie-wnetrz)
-
-</details>
-
-<details><summary><b>prolog</b> (1)</summary>
-
-- [Prolog logic programming](prolog-logic-programming)
-
-</details>
-
-<details><summary><b>promethes</b> (1)</summary>
-
-- [Promethes explorer](promethes-explorer)
-
-</details>
-
-<details><summary><b>prometheus</b> (8)</summary>
-
-- [Prometheus](prometheus)
-- [Prometheus alert manager](prometheus-alert-manager)
-- [Prometheus Google Cloud Managed Service for Prometheus](prometheus-Google-Cloud-Managed-Service-for-Prometheus)
-- [Prometheus istio](prometheus-istio)
-- [Prometheus kubernetes](prometheus-kubernetes)
-- [Prometheus metrics exporters](prometheus-metrics-exporters)
-- [Prometheus PromQL](prometheus-PromQL)
-- [Prometheus service discovery relabeling](prometheus-service-discovery-relabeling)
-
-</details>
-
-<details><summary><b>protocol: tcp</b> (1)</summary>
-
-- [Ansible Kubernetes](ansible-k8s)
-
-</details>
-
-<details><summary><b>proxy</b> (1)</summary>
-
-- [Proxy](proxy)
-
-</details>
-
-<details><summary><b>przetarf</b> (1)</summary>
-
-- [Przetarf rfi rfp rfq](przetarf-rfi-rfp-rfq)
-
-</details>
-
 <details><summary><b>psql</b> (3)</summary>
 
 - [Postgres psql bash script](postgres-psql-bash-script)
 - [PostgreSQL psql](PostgreSQL-psql)
 - [PostgreSQL psql Commnads](PostgreSQL-psql-Commnads)
-
-</details>
-
-<details><summary><b>psychologia</b> (1)</summary>
-
-- [Psychologia](psychologia)
-
-</details>
-
-<details><summary><b>putty</b> (1)</summary>
-
-- [Putty](putty)
 
 </details>
 
@@ -4418,18 +2770,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>python-pymysql</b> (1)</summary>
-
-- [Ansible](Ansible)
-
-</details>
-
-<details><summary><b>racket</b> (1)</summary>
-
-- [Racket](racket)
-
-</details>
-
 <details><summary><b>rag</b> (6)</summary>
 
 - [Ai llm anthropic](ai-llm-anthropic)
@@ -4441,42 +2781,12 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>raspberry</b> (1)</summary>
-
-- [Raspberry pi](raspberry-pi)
-
-</details>
-
 <details><summary><b>rbac</b> (4)</summary>
 
 - [Kubernetes admission webhook](kubernetes-admission-webhook)
 - [Kubernetes external secret operator Sealed Secrets](kubernetes-external-secret-operator-Sealed-Secrets)
 - [Kubernetes istio security](Kubernetes-istio-security)
 - [Kubernetes RBAC](kubernetes-RBAC)
-
-</details>
-
-<details><summary><b>rdcman</b> (1)</summary>
-
-- [Rdcman](rdcman)
-
-</details>
-
-<details><summary><b>redshift</b> (1)</summary>
-
-- [Redshift](Redshift)
-
-</details>
-
-<details><summary><b>regexp</b> (1)</summary>
-
-- [Regexp](regexp)
-
-</details>
-
-<details><summary><b>rekurencja</b> (1)</summary>
-
-- [Rekurencja ogonowa tail call optimization](rekurencja-ogonowa-tail-call-optimization)
 
 </details>
 
@@ -4499,49 +2809,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Postgresql logical replication pglogical snapshot](Postgresql-logical-replication-pglogical-snapshot)
 - [Stream replication debezium](stream-replication-debezium)
 - [Stream replication debezium server](stream-replication-debezium-server)
-
-</details>
-
-<details><summary><b>rest</b> (1)</summary>
-
-- [REST API](REST-API)
-
-</details>
-
-<details><summary><b>rezonans</b> (1)</summary>
-
-- [Rezonans mri](rezonans-mri)
-
-</details>
-
-<details><summary><b>risc</b> (1)</summary>
-
-- [Risc milkv](risc-milkv)
-
-</details>
-
-<details><summary><b>rman</b> (8)</summary>
-
-- [Oracle RMAN](oracle-rman)
-- [Oracle RMAN bct block change tracking](oracle-rman--bct-block-change-tracking)
-- [Oracle RMAN bmr block media recovery](oracle-rman-bmr-block-media-recovery)
-- [Oracle RMAN fra fast recovery area](oracle-rman-fra-fast-recovery-area)
-- [Oracle RMAN recovery](oracle-rman-recovery)
-- [Oracle RMAN recovery catalog](oracle-rman-recovery-catalog)
-- [Oracle RMAN tapes](oracle-rman-tapes)
-- [Oracle RMAN validate backup](oracle-rman-validate-backup)
-
-</details>
-
-<details><summary><b>rower</b> (1)</summary>
-
-- [Rower ‐ szlaki](rower-‐-szlaki)
-
-</details>
-
-<details><summary><b>rpo</b> (1)</summary>
-
-- [RPO RTO](RPO-RTO)
 
 </details>
 
@@ -4664,30 +2931,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>scrum</b> (1)</summary>
-
-- [Scrum](Scrum)
-
-</details>
-
-<details><summary><b>second</b> (1)</summary>
-
-- [Second brain information management](second-brain-information-management)
-
-</details>
-
-<details><summary><b>secret.yaml</b> (1)</summary>
-
-- [Ansible Vault](Ansible-Vault)
-
-</details>
-
-<details><summary><b>secretref:</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
-
-</details>
-
 <details><summary><b>secrets</b> (5)</summary>
 
 - [Ansible Vault](Ansible-Vault)
@@ -4695,12 +2938,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Hashicorp Vault](Hashicorp-Vault)
 - [Hashicorp vault integration kubernetes](Hashicorp-vault-integration-kubernetes)
 - [Jenkins plugin vault](jenkins-plugin-vault)
-
-</details>
-
-<details><summary><b>secrets.properties</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
 
 </details>
 
@@ -4750,13 +2987,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Kubernetes istio routing virtual service](Kubernetes-istio-routing-virtual-service)
 - [Kubernetes istio security](Kubernetes-istio-security)
 - [Kubernetes istio Service Entry](kubernetes-istio-Service-Entry)
-
-</details>
-
-<details><summary><b>sharding</b> (2)</summary>
-
-- [Postgres extension citus](postgres-extension-citus)
-- [Postgres sharding pooler](postgres-sharding-pooler)
 
 </details>
 
@@ -4850,49 +3080,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>simd</b> (1)</summary>
-
-- [Simd](simd)
-
-</details>
-
-<details><summary><b>sleep</b> (1)</summary>
-
-- [Kubernetes kubectl](kubernetes-kubectl)
-
-</details>
-
-<details><summary><b>software</b> (2)</summary>
-
-- [Software architecture](software-architecture)
-- [Software engeenier](software-engeenier)
-
-</details>
-
-<details><summary><b>solidworks</b> (1)</summary>
-
-- [Solidworks](solidworks)
-
-</details>
-
-<details><summary><b>spec‐driven</b> (1)</summary>
-
-- [Spec‐driven development SDD](Spec‐driven-development-SDD)
-
-</details>
-
-<details><summary><b>spiffe</b> (1)</summary>
-
-- [SPIFFE SPIRE](SPIFFE-SPIRE)
-
-</details>
-
-<details><summary><b>spring</b> (1)</summary>
-
-- [Spring Cloud Config](Spring-Cloud-Config)
-
-</details>
-
 <details><summary><b>sql</b> (50)</summary>
 
 - [Oracle awr](oracle-awr)
@@ -4948,12 +3135,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>ssl</b> (1)</summary>
-
-- [Ssl lets encrypt](ssl-lets-encrypt)
-
-</details>
-
 <details><summary><b>standards</b> (5)</summary>
 
 - [Bank card pci dss](bank-card-pci-dss)
@@ -4961,12 +3142,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [BASE24 PTLF – Struktura rekordu autoryzacji](authorization-ptlf)
 - [Card bank ISO 8583](card-bank-ISO-8583)
 - [Cards ipm](cards-ipm)
-
-</details>
-
-<details><summary><b>stas</b> (1)</summary>
-
-- [mama w domu](stas)
 
 </details>
 
@@ -5010,12 +3185,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Stream replication debezium](stream-replication-debezium)
 - [Stream replication debezium server](stream-replication-debezium-server)
 - [Streaming database](streaming-database)
-
-</details>
-
-<details><summary><b>striim</b> (1)</summary>
-
-- [Striim](Striim)
 
 </details>
 
@@ -5159,15 +3328,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>systemd</b> (4)</summary>
-
-- [Linux cron crontab](linux-cron-crontab)
-- [Linux crontab](linux-crontab)
-- [Linux rsyslogd jurnald](linux-rsyslogd-jurnald)
-- [Linux systemd](linux-systemd)
-
-</details>
-
 <details><summary><b>systems-programming</b> (19)</summary>
 
 - [C clang](c-clang)
@@ -5189,18 +3349,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [PKI Public Key Infrustructure](PKI-Public-Key-Infrustructure)
 - [Rust](Rust)
 - [Rust database](Rust-database)
-
-</details>
-
-<details><summary><b>słownik</b> (1)</summary>
-
-- [Słownik dictionary eng](Słownik-dictionary-eng)
-
-</details>
-
-<details><summary><b>telefon</b> (1)</summary>
-
-- [Telefon smartphone](telefon-smartphone)
 
 </details>
 
@@ -5244,12 +3392,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>test</b> (1)</summary>
-
-- [Test tdd property‐based testing](test-tdd-property‐based-testing)
-
-</details>
-
 <details><summary><b>text-processing</b> (10)</summary>
 
 - [Bash awk](bash-awk)
@@ -5265,18 +3407,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>tls</b> (1)</summary>
-
-- [Tls ssl cert](tls-ssl-cert)
-
-</details>
-
-<details><summary><b>tomcat</b> (1)</summary>
-
-- [Tomcat](tomcat)
-
-</details>
-
 <details><summary><b>traffic-analysis</b> (7)</summary>
 
 - [Network hping hping3](network-hping-hping3)
@@ -5289,33 +3419,9 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>transaction</b> (1)</summary>
-
-- [Transaction Manager](Transaction-Manager)
-
-</details>
-
-<details><summary><b>transformers.yaml</b> (1)</summary>
-
-- [Kubernetes deploy tool kustomize helm kubes](kubernetes-deploy-tool-kustomize-helm-kubes)
-
-</details>
-
-<details><summary><b>treafik</b> (1)</summary>
-
-- [Treafik](Treafik)
-
-</details>
-
 <details><summary><b>troubleshooting</b> (1)</summary>
 
 - [Diagnostyka odbioru ruchu sieciowego w Linux](network-linux-troubleshooting)
-
-</details>
-
-<details><summary><b>trunk</b> (1)</summary>
-
-- [Trunk based development](trunk-based-development)
 
 </details>
 
@@ -5337,54 +3443,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 - [Postgres vacuume analyze](postgres-vacuume-analyze)
 - [Postgresql performance parameters tunning](Postgresql-performance-parameters-tunning)
 - [Postgres‐vacuume‐pg repack‐cloudsql pg squeeze](postgres‐vacuume‐pg_repack‐cloudsql-pg_squeeze)
-
-</details>
-
-<details><summary><b>type: resource</b> (1)</summary>
-
-- [Ansible kubernetes](ansible-kubernetes)
-
-</details>
-
-<details><summary><b>ukraina</b> (1)</summary>
-
-- [Ukraina](ukraina)
-
-</details>
-
-<details><summary><b>uml</b> (1)</summary>
-
-- [Uml](uml)
-
-</details>
-
-<details><summary><b>utf8</b> (1)</summary>
-
-- [Utf8](utf8)
-
-</details>
-
-<details><summary><b>value</b> (1)</summary>
-
-- [Yaml](yaml)
-
-</details>
-
-<details><summary><b>value 1</b> (1)</summary>
-
-- [Yaml](yaml)
-
-</details>
-
-<details><summary><b>value 2</b> (1)</summary>
-
-- [Yaml](yaml)
-
-</details>
-
-<details><summary><b>value 3</b> (1)</summary>
-
-- [Yaml](yaml)
 
 </details>
 
@@ -5441,84 +3499,6 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>vector</b> (1)</summary>
-
-- [Vector database](vector-database)
-
-</details>
-
-<details><summary><b>virtualization</b> (3)</summary>
-
-- [Hashicorp packer](hashicorp-packer)
-- [Vagrant](Vagrant)
-- [Virtualbox](Virtualbox)
-
-</details>
-
-<details><summary><b>visual</b> (1)</summary>
-
-- [Visual studio](visual-studio)
-
-</details>
-
-<details><summary><b>wal</b> (1)</summary>
-
-- [Postgres physical replication](postgres-physical-replication)
-
-</details>
-
-<details><summary><b>wasm</b> (1)</summary>
-
-- [Wasm](Wasm)
-
-</details>
-
-<details><summary><b>webassembly</b> (1)</summary>
-
-- [WebAssembly](WebAssembly)
-
-</details>
-
-<details><summary><b>wifi</b> (1)</summary>
-
-- [Wifi](wifi)
-
-</details>
-
-<details><summary><b>wiki</b> (1)</summary>
-
-- [Wiki markdown standalone](wiki-markdown-standalone)
-
-</details>
-
-<details><summary><b>windows</b> (5)</summary>
-
-- [Windows](windows)
-- [Windows container](windows-container)
-- [Windows scoop choco](windows-scoop-choco)
-- [Windows set Path in Windows without admin rights](Windows-set-Path-in-Windows-without-admin-rights)
-- [Windows Terminal](Windows-Terminal)
-
-</details>
-
-<details><summary><b>word</b> (1)</summary>
-
-- [Skróty klawiszowe MS Word – Edycja pracy dyplomowej](word)
-
-</details>
-
-<details><summary><b>yaml</b> (1)</summary>
-
-- [Yaml](yaml)
-
-</details>
-
-<details><summary><b>zabbix</b> (1)</summary>
-
-- [Zabbix](Zabbix)
-
-</details>
-
 <details><summary><b>zdrowie</b> (3)</summary>
 
 - [Adpkd ciliopatie](adpkd-ciliopatie)
@@ -5527,20 +3507,230 @@ Wszystkich notatek: **1354** | Zdefiniowanych unikalnych tagów: **396**
 
 </details>
 
-<details><summary><b>zig</b> (1)</summary>
+<details><summary>📁 <b>Pozostałe notatki (bez tagów)</b> (223)</summary>
 
+- [Active Directory ADFS AD](Active-Directory-ADFS-AD)
+- [Alghoritm bloom filter](alghoritm-bloom-filter)
+- [Alghoritm raft](alghoritm-raft)
+- [Algorithms](algorithms)
+- [Algorithms sort](algorithms-sort)
+- [Alloy forge formal method](alloy-forge-formal-method)
+- [Android](android)
+- [Anglieski tryb warunkowy](anglieski-tryb-warunkowy)
+- [Ansi sql standard](Ansi-sql-standard)
+- [Architecture c4 model](architecture-c4-model)
+- [Architecture data lakehouse](architecture-data-lakehouse)
+- [Asciidoc markdown reStructuredText mdx formats](asciidoc-markdown-reStructuredText-mdx-formats)
+- [Asembler intel x86 arm](asembler-intel-x86-arm)
+- [Automatic speach recognition asr](automatic-speach-recognition-asr)
+- [Blockchain](blockchain)
+- [Books](books)
+- [Bsd unix](bsd-unix)
+- [Cad cam](cad-cam)
+- [Calibre](calibre)
+- [Card payment systems](Card-payment-systems)
+- [Casio kalkulator fx](casio-kalkulator-fx)
+- [Cdn cloudflare](cdn-cloudflare)
+- [Challange Lab Set Up and Configure a Cloud Environment in Google Cloud](Challange-Lab-Set-Up-and-Configure-a-Cloud-Environment-in-Google-Cloud)
+- [Chatgpt perplexity bard](chatgpt-perplexity-bard)
+- [Chrome](chrome)
+- [Clean architecture](clean-architecture)
+- [CLI guideline](cli-guideline)
+- [Cmake](cmake)
+- [Cncf cloud native](cncf-cloud-native)
+- [CockroachDB yugabyte neon ‐ distributed postgres compatibile db](CockroachDB-yugabyte-neon-‐-distributed-postgres-compatibile-db)
+- [Command Query Responsibility Segregation CQRS](Command-Query-Responsibility-Segregation-CQRS)
+- [Compiler llvm](compiler-llvm)
+- [Computer science study](computer-science-study)
+- [Confluence](Confluence)
+- [Cryptography](cryptography)
+- [Cryptography mac hmac](cryptography-mac-hmac)
+- [Cypher neo4j ONgDB](cypher-neo4j-ONgDB)
+- [Dagger](dagger)
+- [Daily routine](daily-routine)
+- [Data contracts](data-contracts)
+- [Data lineage](data-lineage)
+- [Data mesh](data-mesh)
+- [Data pipeline sql](data-pipeline-sql)
+- [Data processing benchmark language](data-processing-benchmark-language)
+- [Data science resource](data-science-resource)
+- [Datomic closure](datomic-closure)
+- [Dbeaver](dbeaver)
+- [Dependency injection](dependency-injection)
+- [Dev docs](dev-docs)
+- [Development actor model](development-actor-model)
+- [Development agent llm skills](development-agent-llm-skills)
+- [Diagrams](diagrams)
+- [Distributed system](distributed-system)
+- [Dlang d](dlang-d)
+- [Documentation static site generator](documentation-static-site-generator)
+- [DORA](DORA)
+- [Dynamic programming](dynamic-programming)
+- [EBPF](eBPF)
+- [English](english)
+- [Enterprise architecture](enterprise-architecture)
+- [Entropy](entropy)
+- [Envoy](envoy)
+- [Etcd](etcd)
+- [Event Sourcing](Event-Sourcing)
+- [Excel funkcje](excel-funkcje)
+- [Excel szkolenia](excel-szkolenia)
+- [Ffmpeg](ffmpeg)
+- [Firefox](firefox)
+- [Firefox certificate](firefox-certificate)
+- [Fizyka matematyka](Fizyka-matematyka)
+- [Floating point number](Floating-point-number)
+- [Freefilesync](freefilesync)
+- [Frontend react](frontend-react)
+- [Games dev](games-dev)
+- [Gcloud configuration](gcloud-configuration)
+- [Gerrit](gerrit)
+- [Gist snipets opengist](gist-snipets-opengist)
+- [GKE App Engine](GKE-App-Engine)
+- [Godot](Godot)
+- [Gpg](gpg)
+- [Gpu cuda](gpu-cuda)
+- [Grafana](grafana)
+- [Graph database](graph-database)
+- [Graphics](graphics)
+- [Groovy](groovy)
+- [GRPC](gRPC)
+- [Hadoop hdfs](hadoop-hdfs)
+- [Haproxy load balancing](haproxy-load-balancing)
+- [Hashicorp Valut Kubernetes integration](Hashicorp-Valut-Kubernetes-integration)
+- [HIVE](hadoop-hive)
+- [Htmlx](htmlx)
+- [Http](http)
+- [Http2](http2)
+- [Hydraulika](hydraulika)
+- [ImageMagick](ImageMagick)
+- [Internet Domene](Internet-Domene)
+- [Interpreter language parser lexer compiler](interpreter-language-parser-lexer-compiler)
+- [Interview preparation](interview-preparation)
+- [Jenkins](jenkins)
+- [Jenkins confluence‐publisher crowd2 plugin](jenkins-confluence‐publisher-crowd2-plugin)
+- [Jenkins groovy](jenkins-groovy)
+- [Jenkins jenkinsfile Declarative pipeline](jenkins-jenkinsfile-Declarative-pipeline)
+- [Jenkins pipelines](jenkins-pipelines)
+- [Jenkins plugin configuration as code](jenkins-plugin-configuration-as-code)
+- [Jenkins plugin matrix](jenkins-plugin-matrix)
+- [Jenkins plugins](jenkins-plugins)
+- [Jenkins scripted pipeline](jenkins-scripted-pipeline)
+- [Jenkins sharedlib](jenkins-sharedlib)
+- [Jenkins webhook](Jenkins-webhook)
+- [Jira](jira)
+- [Json](json)
+- [Julia](julia)
+- [Jump server](jump-server)
+- [JWT](JWT)
+- [Kursy laby hands on](Kursy-laby--hands-on)
+- [Kvm ipkvm](kvm-ipkvm)
+- [Laptop](laptop)
+- [Librus](librus)
+- [Licea](licea)
+- [Linki](linki)
+- [Liquidbase](liquidbase)
+- [Local VM provisioning](local-VM-provisioning)
+- [Log colector metric](log-colector-metric)
+- [LSP Language Server Protocol](LSP--Language-Server-Protocol)
+- [Machine learning deep learning ml dl](machine-learning-deep-learning-ml-dl)
+- [Make](make)
+- [mama w domu](stas)
+- [Markdown](Markdown)
+- [Math conditional probabilities](math-conditional-probabilities)
+- [Math furier transformation](math-furier-transformation)
+- [Mental models](mental-models)
+- [Message queues](Message-queues)
+- [Messaging Pattern](Messaging-Pattern)
+- [Microservices](Microservices)
+- [Monitoring](Monitoring)
+- [Mpp Massively parallel processing](mpp--Massively-parallel-processing)
+- [MultiLife](multiLife)
+- [Nginx](nginx)
+- [Nim](Nim)
+- [Oauth open id](oauth-open-id)
+- [Ocalm](ocalm)
+- [Ocr](ocr)
+- [Odkamienianie delonghi ekspres](odkamienianie-delonghi-ekspres)
+- [Ods operating data store](ods-operating-data-store)
+- [Open telemetry otel](open-telemetry-otel)
+- [Openssl](openssl)
+- [Operating system kernel](operating-system-kernel)
+- [Outlook](outlook)
+- [Pandoc](pandoc)
+- [Pepper](pepper)
+- [Pg receivexlog pg receivewal](pg_receivexlog-pg_receivewal)
+- [Pgp gpg](pgp-gpg)
+- [Pkcs12 keystore maintenence keytool openssl](pkcs12-keystore-maintenence-keytool-openssl)
+- [Plantuml uml](plantuml-uml)
+- [Postges pgpdf pdf](postges-pgpdf-pdf)
+- [Powershell](powershell)
+- [Pracuj mądrze](pracuj-mądrze)
+- [Prince2](prince2)
+- [Procrastination](procrastination)
+- [Projektowanie wnetrz](projektowanie-wnetrz)
+- [Prolog logic programming](prolog-logic-programming)
+- [Promethes explorer](promethes-explorer)
+- [Prometheus](prometheus)
+- [Prometheus alert manager](prometheus-alert-manager)
+- [Prometheus Google Cloud Managed Service for Prometheus](prometheus-Google-Cloud-Managed-Service-for-Prometheus)
+- [Prometheus istio](prometheus-istio)
+- [Prometheus kubernetes](prometheus-kubernetes)
+- [Prometheus metrics exporters](prometheus-metrics-exporters)
+- [Prometheus PromQL](prometheus-PromQL)
+- [Prometheus service discovery relabeling](prometheus-service-discovery-relabeling)
+- [Proxy](proxy)
+- [Przetarf rfi rfp rfq](przetarf-rfi-rfp-rfq)
+- [Psychologia](psychologia)
+- [Putty](putty)
+- [Racket](racket)
+- [Raspberry pi](raspberry-pi)
+- [Rdcman](rdcman)
+- [Redshift](Redshift)
+- [Regexp](regexp)
+- [Rekurencja ogonowa tail call optimization](rekurencja-ogonowa-tail-call-optimization)
+- [REST API](REST-API)
+- [Rezonans mri](rezonans-mri)
+- [Risc milkv](risc-milkv)
+- [Rower ‐ szlaki](rower-‐-szlaki)
+- [RPO RTO](RPO-RTO)
+- [Saga](Saga)
+- [Scrum](Scrum)
+- [Second brain information management](second-brain-information-management)
+- [Simd](simd)
+- [Skróty klawiszowe MS Word – Edycja pracy dyplomowej](word)
+- [Software architecture](software-architecture)
+- [Software engeenier](software-engeenier)
+- [Solidworks](solidworks)
+- [Spec‐driven development SDD](Spec‐driven-development-SDD)
+- [SPIFFE SPIRE](SPIFFE-SPIRE)
+- [Spring Cloud Config](Spring-Cloud-Config)
+- [Ssl lets encrypt](ssl-lets-encrypt)
+- [Striim](Striim)
+- [Słownik dictionary eng](Słownik-dictionary-eng)
+- [Telefon smartphone](telefon-smartphone)
+- [Test tdd property‐based testing](test-tdd-property‐based-testing)
+- [Tls ssl cert](tls-ssl-cert)
+- [Tomcat](tomcat)
+- [Transaction Manager](Transaction-Manager)
+- [Treafik](Treafik)
+- [Trunk based development](trunk-based-development)
+- [Ukraina](ukraina)
+- [Uml](uml)
+- [Utf8](utf8)
+- [Vector database](vector-database)
+- [Visual studio](visual-studio)
+- [Wasm](Wasm)
+- [WebAssembly](WebAssembly)
+- [Wifi](wifi)
+- [Wiki markdown standalone](wiki-markdown-standalone)
+- [Windows](windows)
+- [Windows container](windows-container)
+- [Windows scoop choco](windows-scoop-choco)
+- [Windows set Path in Windows without admin rights](Windows-set-Path-in-Windows-without-admin-rights)
+- [Windows Terminal](Windows-Terminal)
+- [Yaml](yaml)
+- [Zabbix](Zabbix)
 - [Zig](Zig)
-
-</details>
-
-<details><summary><b>{role: install-tomcat}</b> (1)</summary>
-
-- [Ansible role](Ansible-role)
-
-</details>
-
-<details><summary><b>{role: start-tomcat}</b> (1)</summary>
-
-- [Ansible role](Ansible-role)
 
 </details>

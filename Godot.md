@@ -1,6 +1,5 @@
 ---
 tags:
-  - godot
 ---
 
 # Godot

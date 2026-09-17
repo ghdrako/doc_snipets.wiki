@@ -1,6 +1,5 @@
 ---
 tags:
-  - gke
 ---
 
 # GKE App Engine

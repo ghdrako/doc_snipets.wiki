@@ -1,6 +1,5 @@
 ---
 tags:
-  - stas
 ---
 
 # mama w domu

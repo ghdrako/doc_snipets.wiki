@@ -1,6 +1,5 @@
 ---
 tags:
-  - math
 ---
 
 # Math furier transformation

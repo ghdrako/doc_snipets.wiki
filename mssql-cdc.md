@@ -3,7 +3,6 @@ tags:
   - cdc
   - data-engineering
   - database
-  - microsoft
   - mssql
   - replication
   - streaming

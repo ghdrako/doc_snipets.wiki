@@ -1,6 +1,5 @@
 ---
 tags:
-  - interpreter
 ---
 
 # Interpreter language parser lexer compiler

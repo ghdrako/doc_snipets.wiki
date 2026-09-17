@@ -1,6 +1,5 @@
 ---
 tags:
-  - gpu
 ---
 
 # Gpu cuda

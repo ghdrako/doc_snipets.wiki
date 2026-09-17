@@ -1,6 +1,5 @@
 ---
 tags:
-  - android
 ---
 
 # Android

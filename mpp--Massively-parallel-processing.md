@@ -1,6 +1,5 @@
 ---
 tags:
-  - mpp
 ---
 
 # Mpp Massively parallel processing

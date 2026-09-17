@@ -1,6 +1,5 @@
 ---
 tags:
-  - gist
 ---
 
 # Gist snipets opengist

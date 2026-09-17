@@ -1,6 +1,5 @@
 ---
 tags:
-  - oauth
 ---
 
 # Oauth open id

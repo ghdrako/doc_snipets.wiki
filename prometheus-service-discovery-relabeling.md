@@ -1,6 +1,5 @@
 ---
 tags:
-  - prometheus
 ---
 
 # Prometheus service discovery relabeling

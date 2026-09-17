@@ -1,8 +1,6 @@
 ---
 tags:
-  - data-migration
   - database
-  - etl
   - oracle
 ---
 

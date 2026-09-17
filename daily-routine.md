@@ -1,6 +1,5 @@
 ---
 tags:
-  - daily
 ---
 
 # Daily routine

@@ -1,6 +1,5 @@
 ---
 tags:
-  - pkcs12
 ---
 
 # Pkcs12 keystore maintenence keytool openssl

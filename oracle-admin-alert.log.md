@@ -1,7 +1,6 @@
 ---
 tags:
   - database
-  - database-admin
   - oracle
   - sysadmin
 ---

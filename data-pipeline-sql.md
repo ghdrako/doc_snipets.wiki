@@ -1,6 +1,5 @@
 ---
 tags:
-  - data
 ---
 
 # Data pipeline sql

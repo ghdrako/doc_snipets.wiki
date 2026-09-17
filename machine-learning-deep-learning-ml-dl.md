@@ -1,6 +1,5 @@
 ---
 tags:
-  - machine
 ---
 
 # Machine learning deep learning ml dl

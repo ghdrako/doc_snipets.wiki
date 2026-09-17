@@ -1,6 +1,5 @@
 ---
 tags:
-  - pepper
 ---
 
 # Pepper

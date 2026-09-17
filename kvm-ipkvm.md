@@ -1,6 +1,5 @@
 ---
 tags:
-  - kvm
 ---
 
 # Kvm ipkvm

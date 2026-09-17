@@ -1,6 +1,5 @@
 ---
 tags:
-  - operating
 ---
 
 # Operating system kernel

@@ -1,6 +1,5 @@
 ---
 tags:
-  - projektowanie
 ---
 
 # Projektowanie wnetrz

@@ -1,9 +1,6 @@
 ---
 tags:
-  - data-migration
   - database
-  - database-admin
-  - etl
   - oracle
   - sysadmin
 ---

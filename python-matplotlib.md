@@ -1,7 +1,6 @@
 ---
 tags:
   - analytics
-  - data-science
   - programming
   - python
 ---

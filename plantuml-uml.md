@@ -1,6 +1,5 @@
 ---
 tags:
-  - plantuml
 ---
 
 # Plantuml uml

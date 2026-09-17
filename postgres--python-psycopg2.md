@@ -1,7 +1,6 @@
 ---
 tags:
   - database
-  - orm
   - postgres
   - python
   - sql

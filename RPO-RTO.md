@@ -1,6 +1,5 @@
 ---
 tags:
-  - rpo
 ---
 
 # RPO RTO

@@ -1,6 +1,5 @@
 ---
 tags:
-  - haproxy
 ---
 
 # Haproxy load balancing

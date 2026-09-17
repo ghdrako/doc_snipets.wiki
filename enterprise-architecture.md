@@ -1,6 +1,5 @@
 ---
 tags:
-  - enterprise
 ---
 
 # Enterprise architecture

@@ -1,6 +1,5 @@
 ---
 tags:
-  - log
 ---
 
 # Log colector metric

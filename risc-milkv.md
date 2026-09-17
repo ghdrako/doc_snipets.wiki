@@ -1,6 +1,5 @@
 ---
 tags:
-  - risc
 ---
 
 # Risc milkv

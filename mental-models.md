@@ -1,6 +1,5 @@
 ---
 tags:
-  - mental
 ---
 
 # Mental models

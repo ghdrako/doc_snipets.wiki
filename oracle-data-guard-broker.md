@@ -1,6 +1,5 @@
 ---
 tags:
-  - data-guard
   - database
   - high-availability
   - oracle

@@ -1,6 +1,5 @@
 ---
 tags:
-  - automatic
 ---
 
 # Automatic speach recognition asr

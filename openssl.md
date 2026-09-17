@@ -1,6 +1,5 @@
 ---
 tags:
-  - openssl
 ---
 
 # Openssl

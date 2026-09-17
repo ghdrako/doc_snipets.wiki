@@ -1,7 +1,6 @@
 ---
 tags:
   - bash
-  - best-practices
   - scripting
   - shell
 ---

@@ -1,6 +1,5 @@
 ---
 tags:
-  - lsp
 ---
 
 # LSP Language Server Protocol

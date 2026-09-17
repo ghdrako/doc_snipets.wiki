@@ -1,6 +1,5 @@
 ---
 tags:
-  - excel
 ---
 
 # Excel szkolenia

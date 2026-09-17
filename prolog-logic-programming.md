@@ -1,6 +1,5 @@
 ---
 tags:
-  - prolog
 ---
 
 # Prolog logic programming

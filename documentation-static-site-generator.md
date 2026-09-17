@@ -1,6 +1,5 @@
 ---
 tags:
-  - documentation
 ---
 
 # Documentation static site generator

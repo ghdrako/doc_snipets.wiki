@@ -1,6 +1,5 @@
 ---
 tags:
-  - chatgpt
 ---
 
 # Chatgpt perplexity bard

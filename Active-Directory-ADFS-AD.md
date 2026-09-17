@@ -1,6 +1,5 @@
 ---
 tags:
-  - active
 ---
 
 # Active Directory ADFS AD

@@ -3,7 +3,6 @@ tags:
   - containers
   - database
   - docker
-  - microsoft
   - mssql
 ---
 

@@ -1,6 +1,5 @@
 ---
 tags:
-  - dev
 ---
 
 # Dev docs

@@ -1,6 +1,5 @@
 ---
 tags:
-  - anglieski
 ---
 
 # Anglieski tryb warunkowy

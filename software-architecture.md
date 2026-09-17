@@ -1,6 +1,5 @@
 ---
 tags:
-  - software
 ---
 
 # Software architecture

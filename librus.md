@@ -1,6 +1,5 @@
 ---
 tags:
-  - librus
 ---
 
 # Librus

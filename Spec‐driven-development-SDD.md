@@ -1,6 +1,5 @@
 ---
 tags:
-  - spec‐driven
 ---
 
 # Spec‐driven development SDD

@@ -1,7 +1,6 @@
 ---
 tags:
   - database
-  - microsoft
   - mssql
 ---
 

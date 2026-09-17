@@ -1,6 +1,5 @@
 ---
 tags:
-  - cncf
 ---
 
 # Cncf cloud native

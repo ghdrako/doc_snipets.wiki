@@ -1,10 +1,8 @@
 ---
 tags:
   - database
-  - distributed-database
   - extensions
   - postgres
-  - sharding
 ---
 
 # Postgres extension citus

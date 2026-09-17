@@ -1,6 +1,5 @@
 ---
 tags:
-  - card
 ---
 
 # Card payment systems
