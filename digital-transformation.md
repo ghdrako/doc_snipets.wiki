@@ -1,7 +1,9 @@
 ---
 tags:
-  - git
-  - vcs
+  - algorithms
+  - consensus
+  - distributed-systems
+  - replication
 ---
 
 # Digital transformation
