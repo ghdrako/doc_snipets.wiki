@@ -1,8 +1,9 @@
 ---
 tags:
-  - analytics
+  - dbt
   - data-engineering
-  - pipeline
+  - elt
+  - sql
 ---
 
 # DBT
