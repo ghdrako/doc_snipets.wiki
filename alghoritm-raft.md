@@ -1,5 +1,9 @@
 ---
 tags:
+  - algorithms
+  - consensus
+  - distributed-systems
+  - replication
 ---
 
 # Alghoritm raft
