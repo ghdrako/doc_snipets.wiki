@@ -13,3 +13,5 @@ tags:
 #### Go
 * https://go.dev/blog/simd-experiment
 * https://go-review.googlesource.com/c/go/+/791740
+#### Matlab
+* https://www.mathworks.com/help/fixedpoint/ref/half.fma.html
