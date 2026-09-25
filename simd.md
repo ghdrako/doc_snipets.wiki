@@ -12,3 +12,4 @@ tags:
 * https://shnatsel.medium.com/the-state-of-simd-in-rust-in-2025-32c263e5f53d
 #### Go
 * https://go.dev/blog/simd-experiment
+* https://go-review.googlesource.com/c/go/+/791740
