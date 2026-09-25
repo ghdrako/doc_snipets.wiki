@@ -5,6 +5,7 @@ tags:
 # Simd
 
 * https://www.youtube.com/watch?v=0-eViUyPwso
+* https://linebender.org/blog/fearless-simd-1-0/
 #### C++
 * https://github.com/jfalcou/eve
 * https://google.github.io/highway/en/master/index.html  -  portable SIMD/vector intrinsics
