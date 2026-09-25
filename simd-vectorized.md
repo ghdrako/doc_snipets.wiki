@@ -11,6 +11,7 @@ tags:
 * https://google.github.io/highway/en/master/index.html  -  portable SIMD/vector intrinsics
 #### Rust
 * https://shnatsel.medium.com/the-state-of-simd-in-rust-in-2025-32c263e5f53d
+* https://doc.rust-lang.org/std/simd/index.html
 * https://linebender.org/blog/fearless-simd-1-0/
 #### Go
 * https://go.dev/blog/simd-experiment
