@@ -5,6 +5,10 @@ tags:
   - sysadmin
   - traffic-analysis
 ---
+Weryfikacja portu 22
+```
+powershell -NoProfile -Command "Test-NetConnection 10.90.247.4 -Port 22"
+```
 
 # Network ssh scp sftp sshfs
 
