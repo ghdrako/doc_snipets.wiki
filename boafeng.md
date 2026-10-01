@@ -9,7 +9,7 @@ Przy wyłączonym radiu ustawiasz odpowiedni kanał, wciskasz i trzymasz PTT (ż
 Kanał | Funkcja włączana / wyłączana | Zastosowanie w terenie
 -- | -- | --
 1 | Kopiowanie częstotliwości (Sweep) | Zgrywanie radia z obcymi krótkofalówkami.
-2 | Klonowanie bezprzewodowe | Przesyłanie swoich ustawień na radio żony/syna.
+2 | Klonowanie bezprzewodowe | Przesyłanie swoich ustawień na radio.
 5 | VOX on/off(Aktywacja głosem) | Rozmowa bez wciskania żółtego przycisku (PTT). (np. podczas jazdy lub pracy).
 10 | Komunikaty głosowe (Wyciszenie) | Przejście w tryb dyskretny (tylko piknięcia, brak głosu).
 14 | Skaner kanałów szyfrowanych | Automatyczne szukanie, czy ktoś z rodziny nadaje.
