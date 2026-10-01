@@ -3,6 +3,18 @@
 * czarny przycisk (SK1) - to przycisk "Monitor" do wyłączania blokady szumów i nasłuchiwania bardzo słabych sygnałów. Jednak najważniejsza uwaga z tekstu to: Monitor działa wyłącznie na kanałach analogowych. Jeśli jesteś na kanale szyfrowanym i go wciśniesz, radio nie zaszumi. To drugi sposób na błyskawiczne sprawdzenie, w jakim trybie pracuje dany kanał.
 * Oznaczenia świetlne diody W trybie szyfrowanym przy nadawaniu dioda świeci na czerwono, a po puszczeniu przycisku nadawania (PTT) krótko mrugnie na żółto. Kiedy ktoś do Ciebie nadaje w trybie szyfrowanym, dioda świeci na żółto.
 
+
+####
+* UHF400-480MHz, full-band reception and transmission*
+* 16-Channel memory, can be digital channel, analog channel
+* 51 Groups of standard CTCSS, 105 groups of standard DCS, support non-standard analog CTCSS
+* 4 Groups of squelch: Normally open, Normal, Strengthened, Strict
+* VOX voice-activated emission and 5-Level voice-activated level setting
+* Channel scan and scan channel addition (analog channel, digital channel)
+* High and low transmit power selection
+
+
+
 #### funkcje
 Przy wyłączonym radiu ustawiasz odpowiedni kanał, wciskasz i trzymasz PTT (żółty) + SK1 (czarny), a następnie włączasz radio pokrętłem.
 
