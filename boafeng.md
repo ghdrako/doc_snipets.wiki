@@ -10,9 +10,37 @@ Kanał | Funkcja włączana / wyłączana | Zastosowanie w terenie
 -- | -- | --
 1 | Kopiowanie częstotliwości (Sweep) | Zgrywanie radia z obcymi krótkofalówkami.
 2 | Klonowanie bezprzewodowe | Przesyłanie swoich ustawień na radio żony/syna.
-5 | VOX (Aktywacja głosem) | Rozmowa bez użycia rąk (np. podczas jazdy lub pracy).
+5 | VOX on/off(Aktywacja głosem) | Rozmowa bez wciskania żółtego przycisku (PTT). (np. podczas jazdy lub pracy).
 10 | Komunikaty głosowe (Wyciszenie) | Przejście w tryb dyskretny (tylko piknięcia, brak głosu).
 14 | Skaner kanałów szyfrowanych | Automatyczne szukanie, czy ktoś z rodziny nadaje.
 15 | Zmiana języka (ENG / CN) | Powrót do angielskiego w razie przypadkowej zmiany.
 16 | Skaner kanałów analogowych | Automatyczne szukanie obcych rozmów na otwartych kanałach.
 
+#### Wyłączenie "gadaczki" (Komunikatów głosowych)
+
+Jeśli głośny głos informujący o numerze kanału i szyfrowaniu ("Channel One", "Encryption") przeszkadza w domu lub w terenie, możesz zmienić go na dyskretne, krótkie piknięcie.
+
+Jak to wyciszyć (krok po kroku):
+* Włącz radio i ustaw je na kanał 10.
+* Wyłącz całkowicie radio górnym pokrętłem.
+* Wciśnij jednocześnie i trzymaj dwa boczne przyciski: żółty nadawania (PTT) oraz mały czarny pod nim (SK1).
+* Cały czas trzymając je wciśnięte, włącz radio pokrętłem.
+* Głos zniknie. Aby go przywrócić, wystarczy powtórzyć dokładnie tę samą procedurę.
+
+#### Kody CTCSS / DCS
+Jeśli ustawisz na analogowym kanale kod CTCSS, Twój Baofeng otworzy głośnik tylko wtedy, gdy usłyszy nadawcę z tym samym kodem. Nie będziesz słyszeć rozmów innych ludzi na tym kanale (np. budowlańców z okolicy), co daje wrażenie "prywatnego kanału".
+
+Kody te blokują odbiór u Ciebie, ale nie ukrywają Twojej transmisji. Ktoś, kto nasłuchuje na Quanshengu bez ustawionych kodów CTCSS, usłyszy Twoją rozmowę czysto i wyraźnie. Dlatego do prawdziwej prywatności musicie używać cyfrowego szyfrowania z kanałów 11-16, a kody CTCSS traktować tylko jako filtr antyszumowy na kanałach analogowych (PMR).
+
+
+#### Quick group formation (Klonowanie ustawień na inne radia)
+Jeśli zestroisz idealnie jedno "główne" radio (np. ustawisz odpowiednie kanały cyfrowe i analogowe przez kabel), możesz przenieść tę konfigurację w powietrzu na pozostałe egzemplarze, bez podłączania ich do PC.
+* Ustaw oba radia (główne i docelowe) na kanał 2.
+* Wyłącz je, a następnie wciśnij i trzymaj na obu PTT + SK1 (oba boczne przyciski) i włącz zasilanie. Usłyszysz piknięcie.
+* Na głównym radiu wciśnij przycisk nadawania (PTT). Zacznie się bezprzewodowe przesyłanie całej tabeli 16 kanałów do drugiego radia.
+#### Frequency sweep (Kopiowanie częstotliwości z powietrza)
+Ta funkcja to "skaner-kopierka", która idealnie zgra się z Twoim nowym Quanshengiem. Pozwala przypisać do pustego kanału w Baofengu częstotliwość, na której ktoś właśnie nadaje w bliskiej odległości.
+*  Ustaw Baofenga na kanał 1, przytrzymaj PTT + SK1 i włącz radio. Zielona dioda zacznie migać.
+* Wciśnij krótko czarny przycisk SK1, aby rozpocząć nasłuch (dioda świeci ciągłym światłem).
+* Weź Quanshenga i nadaj sygnał na interesującej Cię częstotliwości analogowej (np. PMR). Baofeng go przechwyci, "piknie" dwa razy i przypisze na stałe do kanału 1.
+* Następnie przekręcasz pokrętło Baofenga na kanał 2, znów wciskasz SK1, nadajesz z Quanshenga inną częstotliwość i radio zapisuje ją na "dwójce".
