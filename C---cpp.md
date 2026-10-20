@@ -9,7 +9,7 @@ tags:
 * [Google C++ style guide](https://google.github.io/styleguide/cppguide.html)
 
 * [Safe C++](https://safecpp.org/draft.html)
-
+* https://verdagon.dev/blog/vale-memory-safe-cpp
 * https://www.sandordargo.com/blog/2023/11/15/most-important-complexities
 * https://hackingcpp.com/cpp/guidelines.html
 * https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
