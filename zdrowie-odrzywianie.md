@@ -1,0 +1,1 @@
+blonnik->bialko i tłuszcze -> skrobia i cukry
