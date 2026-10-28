@@ -18,3 +18,5 @@ blonnik to bialko strukturalne roslin
 salatka przed posilkiem zaraz ale posilek po do 2 godzin
 
 ryz,chleb,ziemniaki,makaron to skrobia,
+
+fruktoza jest gorsza od glukozy. Powoduje wieksze stany zapalne i chetniej odklada sie jako tluszcz.
