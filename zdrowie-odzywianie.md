@@ -8,3 +8,5 @@ W rezultacie blonnik wyplaszcza nasza krzywe cukrowe. To samo robia bialka i tlu
 
 
 Kanapka - chleb skrobia jemy na koncu
+
+grelina - hormon glodu. Po blonniku dluzej wraca do normy niz weglowodorow i dluzej czujemy sie syci
