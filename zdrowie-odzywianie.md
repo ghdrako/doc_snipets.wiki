@@ -17,4 +17,4 @@ blonnik to bialko strukturalne roslin
 
 salatka przed posilkiem zaraz ale posilek po do 2 godzin
 
-ryz,chleb,ziemniaki to skrobia,
+ryz,chleb,ziemniaki,makaron to skrobia,
