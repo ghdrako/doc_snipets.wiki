@@ -20,3 +20,5 @@ sałatka przed posiłkiem zaraz ale posiłek po do 2 godzin
 ryz,chleb,ziemniaki,makaron to skrobia,
 
 fruktoza jest gorsza od glukozy. Powoduje większe stany zapalne, bardziej przyspiesza proces starzenia i chętniej odkłada się jako tłuszcz.
+
+obnizenie insuliny stanowi podstawowy czynnik ktory zawsze poprzedza utrate wagi
