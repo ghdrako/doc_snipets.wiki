@@ -22,3 +22,5 @@ ryz,chleb,ziemniaki,makaron to skrobia,
 fruktoza jest gorsza od glukozy. Powoduje większe stany zapalne, bardziej przyspiesza proces starzenia i chętniej odkłada się jako tłuszcz.
 
 obnizenie insuliny stanowi podstawowy czynnik ktory zawsze poprzedza utrate wagi
+
+hipoglikemia reaktywna - gwaltowne obnizenie poziomu cukru przez wydzielenie insuliny
