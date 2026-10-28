@@ -12,3 +12,5 @@ Kanapka - chleb skrobia jemy na koncu
 grelina - hormon glodu. Po blonniku dluzej wraca do normy niz weglowodorow i dluzej czujemy sie syci
 
 owoce to cukry - jemy na koncu
+
+blonnik to bialko strukturalne roslin
