@@ -7,3 +7,4 @@ blonnik
 W rezultacie blonnik wyplaszcza nasza krzywe cukrowe. To samo robia bialka i tluszcze. Weglowodany jemy na samym koncu.
 
 
+Kanapka - chleb skrobia jemy na koncu
