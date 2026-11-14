@@ -108,6 +108,20 @@ $(echo prog1; echo prog2) | parallel
 # Or
 $parallel ::: prog1 prog2
 ```
+
+ https://www.gnu.org/software/parallel/sem.html
+```
+  sem --id jobs -j 2 'sleep 1; echo FIRST'
+  sem --id jobs -j 2 'echo SECOND'
+  sem --id jobs -j 2 'echo THIRD'
+  sem --id jobs --wait
+
+  SECOND
+  THIRD
+  FIRST
+```
+
+
 #### Process big JSON file
 
 * Parallel can split up files in an efficient manner using the ``--pipe-part`` option
