@@ -32,6 +32,18 @@ wait # for all the something with stuff
 ```
 
 ```
+(
+        trap 'kill 0' SIGINT;
+        for i in {1..$N}
+        do
+            whatever_command $i &
+        done
+        wait
+    )
+```
+
+
+```
 #!/bin/bash
 
 echo "Started at `date +%Y-%m-%d\ %H:%M:%S`"
