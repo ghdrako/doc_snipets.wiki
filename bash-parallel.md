@@ -136,4 +136,40 @@ parallel -a '<file>' --pipepart --keep-order --line-buffer --block 100M --recend
 * https://www.gnu.org/software/parallel/sem.html
 
 
-#### queue (managed by [mkfifo](https://man7.org/linux/man-pages/man1/mkfifo.1.html)
+### queue (managed by [mkfifo](https://man7.org/linux/man-pages/man1/mkfifo.1.html)
+
+### make
+```
+make -j <concurrency>
+```
+Example
+```
+  BASE  := https://example.com/files
+  FILES := a.txt b.txt c.txt d.txt e.txt
+
+  .DELETE_ON_ERROR:
+
+  all: $(FILES)
+
+  $(FILES):
+        curl -sS --fail --max-time 30 -o $@ $(BASE)/$@
+
+Or, to emulate one of the examples in the blog post:
+
+  SHELL := bash
+  .SHELLFLAGS := -o pipefail -c
+
+  N    := 1 2 3 4 5
+  REQS := $(N:%=req-%)
+
+  .PHONY: all $(REQS)
+  all: $(REQS)
+
+  $(REQS): req-%:
+        @curl -sS --fail-with-body --max-time 10 -X POST -H 'Content-Type: application/json' \
+        -d '{"request": $*}' https://postman-echo.com/post | jq -c .json
+```
+Run with:
+```
+  $ make -O -j 3
+```
