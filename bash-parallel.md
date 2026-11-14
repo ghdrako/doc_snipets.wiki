@@ -120,3 +120,6 @@ parallel -a '<file>' --pipepart --keep-order --line-buffer --block 100M --recend
 
 ### sem - parallel with semaphores
 * https://www.gnu.org/software/parallel/sem.html
+
+
+#### queue (managed by [mkfifo](https://man7.org/linux/man-pages/man1/mkfifo.1.html)
