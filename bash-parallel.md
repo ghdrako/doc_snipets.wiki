@@ -4,6 +4,7 @@ tags:
   - scripting
   - shell
 ---
+* https://emmer.dev/blog/concurrent-shell-command-queues/
 
 # Bash parallel
 
