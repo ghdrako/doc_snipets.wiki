@@ -4,7 +4,7 @@ tags:
   - scripting
   - shell
 ---
-
+* https://blog.infected.systems/posts/2026-11-03-i-deleted-all-my-ssh-keys/
 # Bash ssh scp in script
 
 ```
