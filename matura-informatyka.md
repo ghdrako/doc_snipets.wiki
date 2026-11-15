@@ -38,6 +38,7 @@ tags:
 * https://www.korepetycjezinformatyki.pl/teoria-z-informatyki/
 
 #### Access i SQL
+* https://www.youtube.com/watch?v=GGcvQRREI3s - Access top 10 na mature
 * https://www.youtube.com/watch?v=7A2RQfU6ptY&list=PLKmH7u1gA9hpm3ZqWhsn2XvGAeX3b9SM0 - kurs
 * https://www.korepetycjezinformatyki.pl/microsoft-access-przydatne-narzedzie-na-maturze-z-informatyki/
 * https://www.korepetycjezinformatyki.pl/nie-zdefiniowana-funkcja-maksimum-w-wyrazeniu-jak-sobie-z-tym-poradzic/
