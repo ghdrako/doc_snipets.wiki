@@ -1,6 +1,6 @@
 * https://www.postgresql.org/docs/19/release-19.html
 
-* [REPACK](https://postgresweekly.com/link/193098/be37fb2811) reclaims bloat and can reorder a table to match an index, and REPACK (CONCURRENTLY) does it without blocking reads or writes until the final swap. It supersedes VACUUM FULL and CLUSTER (which remain for compatibility).
+* [REPACK](https://postgresweekly.com/link/193098/be37fb2811) reclaims bloat and can reorder a table to match an index, and REPACK (CONCURRENTLY) does it without blocking reads or writes until the final swap. It supersedes VACUUM FULL and CLUSTER (which remain for compatibility). https://www.snowflake.com/en/blog/engineering/postgres-19-repack-table-bloat/
 
 * For developers, [INSERT ... ON CONFLICT DO SELECT](https://postgresweekly.com/link/193099/be37fb2811) handles 'get or create' in one round trip, COPY can output JSON, and window functions gain IGNORE NULLS.
 
