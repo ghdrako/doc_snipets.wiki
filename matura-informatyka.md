@@ -385,6 +385,18 @@ W SQL dopisujesz czytelną linijkę:
 ```SQL
 HAVING COUNT(*) >= 5 AND AVG(Cena) > 100
 ```
+#### IIF
+```
+IIF(condition, value_if_true, value_if_false)
+```
+```
+SELECT
+    StudentName,
+    Score,
+    IIF(Score >= 50, 'Pass', 'Fail') AS Result
+FROM ExamResults;
+```
+
 
 #### Wyciąganie czołówki z remisami (TOP N WITH TIES)
 ```
