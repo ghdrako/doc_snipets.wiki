@@ -72,3 +72,7 @@ Key Features
 * Powerful Transformations - Filter and transform data on-the-fly ([see rules](https://github.com/pgflo/pg_flo/blob/main/pkg/rules/README.md))
 * Flexible Routing - Route to different tables and remap columns ([see routing](https://github.com/pgflo/pg_flo/blob/main/pkg/routing/README.md))
 * Production Ready - Supports resumable streaming, DDL tracking, and more
+
+### Manson - cdc replicating pg to duckdb to fast query
+* https://github.com/embeddable-hq/mason-data#readme
+* https://news.ycombinator.com/item?id=50630294
