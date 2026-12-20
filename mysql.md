@@ -67,6 +67,11 @@ a cost. Without transactional safety or crash recovery mechanisms, MyISAM tables
 more vulnerable to corruption, especially in the event of system failures or unexpected 
 shutdowns. What it gains in speed, it sacrifices in reliability and data integrity.
 
+#### Database
+ A “database” in MySQL is roughly comparable to a “schema” in PostgreSQL, while a PostgreSQL “database” is a higher-level container that sits inside a cluster. . You cannot freely query across databases the way you might switch between MySQL databases.
+
+
+
 Default Page size 16KB (in postgres 8kb)
 
 Trade-off
